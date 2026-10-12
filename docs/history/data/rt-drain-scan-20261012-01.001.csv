@@ -1,0 +1,1064 @@
+member,line_in_preview,record,key,value
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,stock_baseline,null
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-drain-scan-20261012-01/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/wk-20261011T235356Z.tar.gz
+rt-drain-scan-20261012-01/native-linux-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-source.o""], ""rc"": 0}"
+rt-drain-scan-20261012-01/native-linux-source.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/native-drain.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-drain.o""], ""rc"": 0}"
+rt-drain-scan-20261012-01/native-drain.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/unit.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/idioms.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/sections.so"","
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/clamp.so"","
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/fences.so"","
+rt-drain-scan-20261012-01/lower-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-drain-scan-20261012-01/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/drain.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/drain-source.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/final-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/assembly-requirements.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-drain-scan-20261012-01/final-ir.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/final-ir.log.gz,562,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,589,observation,text,"!29 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !16, file: !17, line: 20, baseType: !30, size: 32, offset: 320)"
+rt-drain-scan-20261012-01/final-ir.log.gz,616,observation,text,"!56 = distinct !DICompileUnit(language: DW_LANG_C11, file: !57, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !58, retainedTypes: !1087, globals: !7593, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,1563,observation,text,"!1003 = !DIEnumerator(name: ""___GFP_RETRY_MAYFAIL_BIT"", value: 14)"
+rt-drain-scan-20261012-01/final-ir.log.gz,1564,observation,text,"!1004 = !DIEnumerator(name: ""___GFP_NOFAIL_BIT"", value: 15)"
+rt-drain-scan-20261012-01/final-ir.log.gz,2291,observation,text,"!1731 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1728, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,5227,observation,text,"!4667 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !4664, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,5372,observation,text,"!4812 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4803, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,6282,observation,text,"!5722 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5709, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,6299,observation,text,"!5739 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5734, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,6574,observation,text,"!6014 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1539, file: !84, line: 100, baseType: !6015, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,8156,observation,text,"!7596 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7597, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7598, retainedTypes: !8043, globals: !15582, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,8376,observation,text,"!7816 = !DIEnumerator(name: ""FS_CONTEXT_FAILED"", value: 6)"
+rt-drain-scan-20261012-01/final-ir.log.gz,9217,observation,text,"!8657 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8654, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,9708,observation,text,"!9148 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !9139, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,9868,observation,text,"!9308 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !9303, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,10614,observation,text,"!10054 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !10051, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,10759,observation,text,"!10199 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !10190, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,11683,observation,text,"!11123 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !11115, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,11700,observation,text,"!11140 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !11135, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,12280,observation,text,"!11720 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !11614, file: !7775, line: 567, baseType: !9357, size: 320, offset: 2944)"
+rt-drain-scan-20261012-01/final-ir.log.gz,14434,observation,text,"!13874 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8484, file: !84, line: 100, baseType: !13875, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,14849,observation,text,"!14289 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14279, line: 54, size: 128, elements: !14290)"
+rt-drain-scan-20261012-01/final-ir.log.gz,16147,observation,text,"!15587 = distinct !DICompileUnit(language: DW_LANG_C11, file: !15588, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !15589, retainedTypes: !23475, globals: !23910, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,16703,observation,text,"!16143 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !16140, file: !16132, line: 79, baseType: !27, size: 32, offset: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,17703,observation,text,"!17143 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17140, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,18256,observation,text,"!17696 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !17688, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,18381,observation,text,"!17821 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17817, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,18866,observation,text,"!18306 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !18303, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,19011,observation,text,"!18451 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !18442, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,20336,observation,text,"!19776 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !19768, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,20353,observation,text,"!19793 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !19788, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,20761,observation,text,"!20201 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !20112, file: !7775, line: 567, baseType: !17865, size: 320, offset: 2944)"
+rt-drain-scan-20261012-01/final-ir.log.gz,21994,observation,text,"!21434 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !16978, file: !84, line: 100, baseType: !21435, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,23658,observation,text,"!23098 = !DIDerivedType(tag: DW_TAG_typedef, name: ""rx_handler_result_t"", file: !15757, line: 507, baseType: !23099)"
+rt-drain-scan-20261012-01/final-ir.log.gz,23659,observation,text,"!23099 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""rx_handler_result"", file: !15757, line: 501, baseType: !27, size: 32, elements: !23100)"
+rt-drain-scan-20261012-01/final-ir.log.gz,23664,observation,text,"!23104 = !DIEnumerator(name: ""RX_HANDLER_PASS"", value: 3)"
+rt-drain-scan-20261012-01/final-ir.log.gz,24478,observation,text,"!23918 = distinct !DICompileUnit(language: DW_LANG_C11, file: !23919, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !23920, retainedTypes: !24137, globals: !30674, imports: !30679, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,25592,observation,text,"!25032 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !25029, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,28074,observation,text,"!27514 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !27511, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,28219,observation,text,"!27659 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !27650, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,29070,observation,text,"!28510 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !28502, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,29087,observation,text,"!28527 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !28522, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,29485,observation,text,"!28925 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !28918, file: !84, line: 100, baseType: !28926, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,31257,observation,text,"!30697 = distinct !DICompileUnit(language: DW_LANG_C11, file: !30698, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !30699, retainedTypes: !30895, globals: !35183, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,32116,observation,text,"!31556 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !31553, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,34947,observation,text,"!34387 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !34380, file: !84, line: 100, baseType: !34388, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,35746,observation,text,"!35186 = distinct !DICompileUnit(language: DW_LANG_C11, file: !35187, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !35188, retainedTypes: !35489, globals: !39541, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,36291,observation,text,"!35731 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !35728, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,37203,observation,text,"!36643 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !36432, file: !84, line: 100, baseType: !36644, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,40068,observation,text,"!39508 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !35567, file: !35356, line: 1530, baseType: !35217, size: 32, offset: 31424)"
+rt-drain-scan-20261012-01/final-ir.log.gz,40105,observation,text,"!39545 = distinct !DICompileUnit(language: DW_LANG_C11, file: !39546, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !39547, retainedTypes: !48722, globals: !48990, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,40456,observation,text,"!39896 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !39893, file: !16132, line: 79, baseType: !27, size: 32, offset: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,41534,observation,text,"!40974 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !40971, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,42080,observation,text,"!41520 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !41512, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,42205,observation,text,"!41645 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41641, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,42753,observation,text,"!42193 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !42190, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,42898,observation,text,"!42338 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !42329, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,44271,observation,text,"!43711 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !43703, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,44288,observation,text,"!43728 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !43723, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,46424,observation,text,"!45864 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !40809, file: !84, line: 100, baseType: !45865, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,48055,observation,text,"!47495 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47374, line: 345, size: 128, elements: !47496)"
+rt-drain-scan-20261012-01/final-ir.log.gz,49560,observation,text,"!49000 = distinct !DICompileUnit(language: DW_LANG_C11, file: !49001, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !49002, retainedTypes: !49248, globals: !55522, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,49986,observation,text,"!49426 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !49423, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,50879,observation,text,"!50319 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !50118, file: !84, line: 100, baseType: !50320, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,52048,observation,text,"!51488 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !51485, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,52193,observation,text,"!51633 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !51624, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,53069,observation,text,"!52509 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !52501, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,53086,observation,text,"!52526 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !52521, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,56085,observation,text,"!55525 = distinct !DICompileUnit(language: DW_LANG_C11, file: !55526, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !55527, retainedTypes: !55558, globals: !57286, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,56108,observation,text,"!55548 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""wd_result"", file: !55549, line: 247, baseType: !27, size: 32, elements: !55550)"
+rt-drain-scan-20261012-01/final-ir.log.gz,56504,observation,text,"!55944 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !55941, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,57835,observation,text,"!57275 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !57271, file: !55549, line: 261, baseType: !55548, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,57851,observation,text,"!57291 = distinct !DICompileUnit(language: DW_LANG_C11, file: !57292, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !57293, retainedTypes: !57501, globals: !64003, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,58630,observation,text,"!58070 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !58067, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,61700,observation,text,"!61140 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !61137, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,61845,observation,text,"!61285 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !61276, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,62696,observation,text,"!62136 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !62128, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,62713,observation,text,"!62153 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !62148, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,63137,observation,text,"!62577 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !57897, file: !84, line: 100, baseType: !62578, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,64566,observation,text,"!64006 = distinct !DICompileUnit(language: DW_LANG_C11, file: !64007, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !64008, retainedTypes: !64269, globals: !71018, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,64893,observation,text,"!64333 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !64294, file: !64176, line: 92, baseType: !27, size: 32, offset: 672)"
+rt-drain-scan-20261012-01/final-ir.log.gz,65017,observation,text,"!64457 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !64454, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,66516,observation,text,"!65956 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !65210, file: !84, line: 100, baseType: !65957, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,68743,observation,text,"!68183 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !68180, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,68888,observation,text,"!68328 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !68319, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,69739,observation,text,"!69179 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !69171, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,69756,observation,text,"!69196 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !69191, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,71375,observation,text,"!70815 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !70811, file: !70808, line: 13, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,71609,observation,text,"!71049 = distinct !DICompileUnit(language: DW_LANG_C11, file: !71050, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !71051, retainedTypes: !71238, globals: !75273, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,71610,observation,text,"!71050 = !DIFile(filename: ""/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109/build"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-drain-scan-20261012-01/final-ir.log.gz,71622,observation,text,"!71062 = !DIFile(filename: ""kernel-src/include/linux/panic.h"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""e0f113522c17c0e5b27bc05863c25545"")"
+rt-drain-scan-20261012-01/final-ir.log.gz,72397,observation,text,"!71837 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !71834, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,75215,observation,text,"!74655 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !74648, file: !84, line: 100, baseType: !74656, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,75836,observation,text,"!75276 = !DIFile(filename: ""kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-drain-scan-20261012-01/final-ir.log.gz,75837,observation,text,"!75277 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75278, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75279, retainedTypes: !75442, globals: !75513, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,76076,observation,text,"!75516 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75517, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75518, retainedTypes: !75701, globals: !81759, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,76884,observation,text,"!76324 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !76321, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,79562,observation,text,"!79002 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !78999, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,79707,observation,text,"!79147 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !79138, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,80558,observation,text,"!79998 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !79990, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,80575,observation,text,"!80015 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !80010, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,81020,observation,text,"!80460 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !76151, file: !84, line: 100, baseType: !80461, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,82323,observation,text,"!81763 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81764, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !81765, retainedTypes: !89633, globals: !89637, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,82850,observation,text,"!82290 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !82287, file: !16132, line: 79, baseType: !27, size: 32, offset: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,83866,observation,text,"!83306 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83303, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,84408,observation,text,"!83848 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !83840, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,84533,observation,text,"!83973 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83969, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,85035,observation,text,"!84475 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !84472, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,85180,observation,text,"!84620 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !84611, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,86486,observation,text,"!85926 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !85918, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,86503,observation,text,"!85943 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !85938, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,87231,observation,text,"!86671 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !83141, file: !84, line: 100, baseType: !86672, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,89308,observation,text,"!88748 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47374, line: 345, size: 128, elements: !88749)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90025,observation,text,"!89465 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_NONE"", value: 0)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90026,observation,text,"!89466 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_AUTO"", value: 1)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90027,observation,text,"!89467 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_DISABLE"", value: 2)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90028,observation,text,"!89468 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_PRCTL"", value: 3)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90029,observation,text,"!89469 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_SECCOMP"", value: 4)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90200,observation,text,"!89640 = distinct !DICompileUnit(language: DW_LANG_C11, file: !89641, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !89642, retainedTypes: !89648, globals: !90916, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,90321,observation,text,"!89761 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !89758, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,91481,observation,text,"!90921 = distinct !DICompileUnit(language: DW_LANG_C11, file: !90922, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !90923, retainedTypes: !90924, globals: !92219, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,91684,observation,text,"!91124 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !91121, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,92782,observation,text,"!92222 = distinct !DICompileUnit(language: DW_LANG_C11, file: !92223, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !92224, retainedTypes: !92257, globals: !94812, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,93303,observation,text,"!92743 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !92740, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,95375,observation,text,"!94815 = distinct !DICompileUnit(language: DW_LANG_C11, file: !94816, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !94817, retainedTypes: !94844, globals: !97387, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,95882,observation,text,"!95322 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !95319, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,97954,observation,text,"!97394 = distinct !DICompileUnit(language: DW_LANG_C11, file: !97395, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !97396, retainedTypes: !97401, globals: !99402, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,98206,observation,text,"!97646 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !97643, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,99965,observation,text,"!99405 = distinct !DICompileUnit(language: DW_LANG_C11, file: !99406, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !99407, retainedTypes: !99414, globals: !102112, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,100326,observation,text,"!99766 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !99763, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,102679,observation,text,"!102119 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102120, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102121, retainedTypes: !102129, globals: !102135, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,102698,observation,text,"!102138 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102139, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102140, retainedTypes: !102141, globals: !102147, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,102712,observation,text,"!102152 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102153, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102154, retainedTypes: !102366, globals: !110000, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,103028,observation,text,"!102468 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !102465, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,104505,observation,text,"!103945 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !103118, file: !84, line: 100, baseType: !103946, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,104884,observation,text,"!104324 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !104235, file: !7775, line: 567, baseType: !104325, size: 320, offset: 2944)"
+rt-drain-scan-20261012-01/final-ir.log.gz,107010,observation,text,"!106450 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !106447, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,107155,observation,text,"!106595 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !106586, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,108006,observation,text,"!107446 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !107438, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,108023,observation,text,"!107463 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !107458, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,109066,observation,text,"!108506 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !108498, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,109185,observation,text,"!108625 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !108621, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,110564,observation,text,"!110004 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110005, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110006, retainedTypes: !110014, globals: !110015, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,110579,observation,text,"!110019 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110020, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110021, retainedTypes: !110022, globals: !111867, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,110912,observation,text,"!110352 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !110349, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,112433,observation,text,"!111873 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111874, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111875, retainedTypes: !111876, globals: !111877, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,112440,observation,text,"!111880 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111881, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111882, retainedTypes: !112080, globals: !118226, imports: !118229, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,112896,observation,text,"!112336 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !112333, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,113806,observation,text,"!113246 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !113045, file: !84, line: 100, baseType: !113247, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,114907,observation,text,"!114347 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !114344, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,115052,observation,text,"!114492 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !114483, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,115928,observation,text,"!115368 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !115360, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,115945,observation,text,"!115385 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !115380, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,118792,observation,text,"!118232 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118233, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118234, retainedTypes: !118244, globals: !118253, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,118947,observation,text,"!118387 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118388, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118389, retainedTypes: !118401, globals: !118517, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,119081,observation,text,"!118521 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118522, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118523, retainedTypes: !118524, globals: !121808, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,119743,observation,text,"!119183 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !119180, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,121745,observation,text,"!121185 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !121178, file: !84, line: 100, baseType: !121186, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,122374,observation,text,"!121814 = distinct !DICompileUnit(language: DW_LANG_C11, file: !121815, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !121816, retainedTypes: !121883, globals: !125252, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,123092,observation,text,"!122532 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !122529, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,124151,observation,text,"!123591 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !122357, file: !84, line: 100, baseType: !123592, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,125815,observation,text,"!125255 = distinct !DICompileUnit(language: DW_LANG_C11, file: !125256, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !125257, retainedTypes: !125258, globals: !127965, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,126400,observation,text,"!125840 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !125837, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,128333,observation,text,"!127773 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !127766, file: !84, line: 100, baseType: !127774, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,128529,observation,text,"!127969 = distinct !DICompileUnit(language: DW_LANG_C11, file: !127970, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !127971, retainedTypes: !137152, globals: !137467, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,128881,observation,text,"!128321 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !128312, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,129670,observation,text,"!129110 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129107, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,130133,observation,text,"!129573 = !DIDerivedType(tag: DW_TAG_member, name: ""skc_bypass_prot_mem"", scope: !129538, file: !129535, line: 183, baseType: !186, size: 1, offset: 159, flags: DIFlagBitField, extraData: i64 152)"
+rt-drain-scan-20261012-01/final-ir.log.gz,130493,observation,text,"!129933 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129930, file: !16132, line: 79, baseType: !27, size: 32, offset: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,130774,observation,text,"!130214 = !DIDerivedType(tag: DW_TAG_member, name: ""res_failed"", scope: !130209, file: !130013, line: 123, baseType: !138, size: 64, offset: 192)"
+rt-drain-scan-20261012-01/final-ir.log.gz,131539,observation,text,"!130979 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !130976, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,132064,observation,text,"!131504 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !131496, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,132081,observation,text,"!131521 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !131516, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,132480,observation,text,"!131920 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47374, line: 345, size: 128, elements: !131921)"
+rt-drain-scan-20261012-01/final-ir.log.gz,133935,observation,text,"!133375 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133366, file: !133253, line: 167, baseType: !30, size: 32, offset: 192)"
+rt-drain-scan-20261012-01/final-ir.log.gz,133970,observation,text,"!133410 = !DIDerivedType(tag: DW_TAG_member, name: ""bpf_bypass_getsockopt"", scope: !129582, file: !129535, line: 1333, baseType: !133411, size: 64, offset: 1152)"
+rt-drain-scan-20261012-01/final-ir.log.gz,134147,observation,text,"!133587 = !DIDerivedType(tag: DW_TAG_member, name: ""link_failure"", scope: !133551, file: !16539, line: 28, baseType: !130080, size: 64, offset: 576)"
+rt-drain-scan-20261012-01/final-ir.log.gz,134186,observation,text,"!133626 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133540, file: !133541, line: 77, baseType: !2428, size: 16, offset: 768)"
+rt-drain-scan-20261012-01/final-ir.log.gz,134428,observation,text,"!133868 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !133860, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,134547,observation,text,"!133987 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !133983, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,135583,observation,text,"!135023 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !128937, file: !84, line: 100, baseType: !135024, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,137360,observation,text,"!136800 = !DIDerivedType(tag: DW_TAG_member, name: ""nospec_result"", scope: !136706, file: !128148, line: 614, baseType: !1462, size: 8, offset: 520)"
+rt-drain-scan-20261012-01/final-ir.log.gz,138030,observation,text,"!137470 = distinct !DICompileUnit(language: DW_LANG_C11, file: !137471, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !137472, retainedTypes: !137654, globals: !143601, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,138303,observation,text,"!137743 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !137740, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,139213,observation,text,"!138653 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !138452, file: !84, line: 100, baseType: !138654, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,140410,observation,text,"!139850 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !139847, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,140555,observation,text,"!139995 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !139986, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,141431,observation,text,"!140871 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !140863, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,141448,observation,text,"!140888 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !140883, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,144166,observation,text,"!143606 = distinct !DICompileUnit(language: DW_LANG_C11, file: !143607, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !143608, retainedTypes: !143861, globals: !150145, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,144977,observation,text,"!144417 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !144414, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,147678,observation,text,"!147118 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !147115, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,147823,observation,text,"!147263 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !147254, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,148674,observation,text,"!148114 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !148106, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,148691,observation,text,"!148131 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !148126, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,149127,observation,text,"!148567 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !144244, file: !84, line: 100, baseType: !148568, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,150708,observation,text,"!150148 = distinct !DICompileUnit(language: DW_LANG_C11, file: !150149, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !150150, retainedTypes: !150326, globals: !153786, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,150894,observation,text,"!150334 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !150328, file: !150318, line: 61, baseType: !30, size: 32, offset: 160)"
+rt-drain-scan-20261012-01/final-ir.log.gz,150989,observation,text,"!150429 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !150426, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,152995,observation,text,"!152435 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !152428, file: !84, line: 100, baseType: !152436, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,154298,observation,text,"!153738 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !153732, file: !150318, line: 50, baseType: !150341, size: 64, offset: 256)"
+rt-drain-scan-20261012-01/final-ir.log.gz,154349,observation,text,"!153789 = distinct !DICompileUnit(language: DW_LANG_C11, file: !153790, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !153791, retainedTypes: !161506, globals: !161829, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,154620,observation,text,"!154060 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !154057, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,156241,observation,text,"!155681 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !154868, file: !84, line: 100, baseType: !155682, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,156620,observation,text,"!156060 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !155971, file: !7775, line: 567, baseType: !156061, size: 320, offset: 2944)"
+rt-drain-scan-20261012-01/final-ir.log.gz,158813,observation,text,"!158253 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !158250, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,158958,observation,text,"!158398 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !158389, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,159809,observation,text,"!159249 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !159241, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,159826,observation,text,"!159266 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !159261, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,160759,observation,text,"!160199 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !160161, file: !64176, line: 92, baseType: !27, size: 32, offset: 672)"
+rt-drain-scan-20261012-01/final-ir.log.gz,161046,observation,text,"!160486 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !160478, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,161161,observation,text,"!160601 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !160597, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,162065,observation,text,"!161505 = !DIEnumerator(name: ""fail"", value: 2)"
+rt-drain-scan-20261012-01/final-ir.log.gz,162400,observation,text,"!161840 = distinct !DICompileUnit(language: DW_LANG_C11, file: !161841, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !161842, retainedTypes: !162040, globals: !168712, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,162740,observation,text,"!162180 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !162177, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,164278,observation,text,"!163718 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !162972, file: !84, line: 100, baseType: !163719, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,166533,observation,text,"!165973 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !165970, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,166678,observation,text,"!166118 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !166109, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,167529,observation,text,"!166969 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !166961, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,167546,observation,text,"!166986 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !166981, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,168397,observation,text,"!167837 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !167799, file: !64176, line: 92, baseType: !27, size: 32, offset: 672)"
+rt-drain-scan-20261012-01/final-ir.log.gz,168487,observation,text,"!167927 = !DIDerivedType(tag: DW_TAG_member, name: ""rejected"", scope: !167920, file: !167892, line: 42, baseType: !22, size: 64, offset: 320)"
+rt-drain-scan-20261012-01/final-ir.log.gz,169289,observation,text,"!168729 = distinct !DICompileUnit(language: DW_LANG_C11, file: !168730, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !168731, retainedTypes: !168898, globals: !174792, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,169696,observation,text,"!169136 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !169133, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,170592,observation,text,"!170032 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !169831, file: !84, line: 100, baseType: !170033, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,174253,observation,text,"!173693 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !173690, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,174398,observation,text,"!173838 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !173829, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,175249,observation,text,"!174689 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !174681, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,175266,observation,text,"!174706 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !174701, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,175355,observation,text,"!174795 = distinct !DICompileUnit(language: DW_LANG_C11, file: !174796, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !174797, retainedTypes: !174814, globals: !176053, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,175479,observation,text,"!174919 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !174916, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,175728,observation,text,"!175168 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !175163, file: !174799, line: 342, baseType: !138, size: 64, offset: 256)"
+rt-drain-scan-20261012-01/final-ir.log.gz,176616,observation,text,"!176056 = distinct !DICompileUnit(language: DW_LANG_C11, file: !176057, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !176058, retainedTypes: !176232, globals: !182536, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,176925,observation,text,"!176365 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !176362, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,177835,observation,text,"!177275 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !177074, file: !84, line: 100, baseType: !177276, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,179446,observation,text,"!178886 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !178883, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,179591,observation,text,"!179031 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !179022, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,180467,observation,text,"!179907 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !179899, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,180484,observation,text,"!179924 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !179919, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,183100,observation,text,"!182540 = distinct !DICompileUnit(language: DW_LANG_C11, file: !182541, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !182542, retainedTypes: !182551, globals: !185819, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,183683,observation,text,"!183123 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !183120, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,186172,observation,text,"!185612 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !185605, file: !84, line: 100, baseType: !185613, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,186817,observation,text,"!186257 = distinct !DICompileUnit(language: DW_LANG_C11, file: !186258, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !186259, retainedTypes: !186426, globals: !192423, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,187627,observation,text,"!187067 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !187064, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,190094,observation,text,"!189534 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !189531, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,190239,observation,text,"!189679 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !189670, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,191090,observation,text,"!190530 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !190522, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,191107,observation,text,"!190547 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !190542, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,191504,observation,text,"!190944 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !190937, file: !84, line: 100, baseType: !190945, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,193014,observation,text,"!192454 = distinct !DICompileUnit(language: DW_LANG_C11, file: !192455, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !192456, retainedTypes: !192634, globals: !198669, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,193404,observation,text,"!192844 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !192841, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,194223,observation,text,"!193663 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !193462, file: !84, line: 100, baseType: !193664, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,195368,observation,text,"!194808 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !194805, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,195513,observation,text,"!194953 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !194944, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,196389,observation,text,"!195829 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !195821, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,196406,observation,text,"!195846 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !195841, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,199235,observation,text,"!198675 = distinct !DICompileUnit(language: DW_LANG_C11, file: !198676, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !198677, retainedTypes: !198854, globals: !202139, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,200234,observation,text,"!199674 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !199671, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,202075,observation,text,"!201515 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !201508, file: !84, line: 100, baseType: !201516, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,202702,observation,text,"!202142 = distinct !DICompileUnit(language: DW_LANG_C11, file: !202143, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !202144, retainedTypes: !202319, globals: !208261, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,203315,observation,text,"!202755 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !202752, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,203460,observation,text,"!202900 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !202891, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,204200,observation,text,"!203640 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !203637, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,206481,observation,text,"!205921 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !203488, file: !84, line: 100, baseType: !205922, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,208732,observation,text,"!208172 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !208164, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,208749,observation,text,"!208189 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !208184, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,208824,observation,text,"!208264 = distinct !DICompileUnit(language: DW_LANG_C11, file: !208265, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !208266, retainedTypes: !208277, globals: !211787, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,209165,observation,text,"!208605 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !208602, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,212207,observation,text,"!211647 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !208426, file: !84, line: 100, baseType: !211648, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,212352,observation,text,"!211792 = distinct !DICompileUnit(language: DW_LANG_C11, file: !211793, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !211794, retainedTypes: !211961, globals: !217941, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,212621,observation,text,"!212061 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !212058, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,213531,observation,text,"!212971 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !212770, file: !84, line: 100, baseType: !212972, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,214685,observation,text,"!214125 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !214122, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,214830,observation,text,"!214270 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !214261, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,215706,observation,text,"!215146 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !215138, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,215723,observation,text,"!215163 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !215158, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,218504,observation,text,"!217944 = distinct !DICompileUnit(language: DW_LANG_C11, file: !217945, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !217946, retainedTypes: !218173, globals: !224739, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,218905,observation,text,"!218345 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !218342, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,219798,observation,text,"!219238 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !219037, file: !84, line: 100, baseType: !219239, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,221113,observation,text,"!220553 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !220550, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,221258,observation,text,"!220698 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !220689, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,222115,observation,text,"!221555 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !221547, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,222132,observation,text,"!221572 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !221567, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,225320,observation,text,"!224760 = distinct !DICompileUnit(language: DW_LANG_C11, file: !224761, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !224762, retainedTypes: !225062, globals: !231537, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,225574,observation,text,"!225014 = !DIEnumerator(name: ""TP_ERR_FAIL_REG_PROBE"", value: 55)"
+rt-drain-scan-20261012-01/final-ir.log.gz,226257,observation,text,"!225697 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !225694, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,228949,observation,text,"!228389 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !228386, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,229094,observation,text,"!228534 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !228525, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,229945,observation,text,"!229385 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !229377, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,229962,observation,text,"!229402 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !229397, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,230208,observation,text,"!229648 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !225524, file: !84, line: 100, baseType: !229649, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,232100,observation,text,"!231540 = distinct !DICompileUnit(language: DW_LANG_C11, file: !231541, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !231542, retainedTypes: !231748, globals: !238214, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,232494,observation,text,"!231934 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !231931, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,233386,observation,text,"!232826 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !232615, file: !84, line: 100, baseType: !232827, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,233957,observation,text,"!233397 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !233307, file: !7775, line: 567, baseType: !231832, size: 320, offset: 2944)"
+rt-drain-scan-20261012-01/final-ir.log.gz,235259,observation,text,"!234699 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !234696, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,235404,observation,text,"!234844 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !234835, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,236280,observation,text,"!235720 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !235712, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,236297,observation,text,"!235737 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !235732, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,237439,observation,text,"!236879 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14279, line: 54, size: 128, elements: !236880)"
+rt-drain-scan-20261012-01/final-ir.log.gz,238778,observation,text,"!238218 = distinct !DICompileUnit(language: DW_LANG_C11, file: !238219, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !238220, retainedTypes: !238417, globals: !242375, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,239549,observation,text,"!238989 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !238986, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,240802,observation,text,"!240242 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !238820, file: !84, line: 100, baseType: !240243, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,242939,observation,text,"!242379 = distinct !DICompileUnit(language: DW_LANG_C11, file: !242380, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !242381, retainedTypes: !242554, globals: !248976, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,243781,observation,text,"!243221 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !243218, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,244485,observation,text,"!243925 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !243710, file: !84, line: 100, baseType: !243926, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,246849,observation,text,"!246289 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !246286, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,246994,observation,text,"!246434 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !246425, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,247845,observation,text,"!247285 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !247277, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,247862,observation,text,"!247302 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !247297, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,249272,observation,text,"!248712 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !248684, file: !35356, line: 1530, baseType: !242410, size: 32, offset: 31424)"
+rt-drain-scan-20261012-01/final-ir.log.gz,249540,observation,text,"!248980 = distinct !DICompileUnit(language: DW_LANG_C11, file: !248981, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !248982, retainedTypes: !249200, globals: !255656, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,250327,observation,text,"!249767 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !249764, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,252982,observation,text,"!252422 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !252419, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,253127,observation,text,"!252567 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !252558, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,253984,observation,text,"!253424 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !253416, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,254001,observation,text,"!253441 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !253436, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,254486,observation,text,"!253926 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !249594, file: !84, line: 100, baseType: !253927, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,256220,observation,text,"!255660 = distinct !DICompileUnit(language: DW_LANG_C11, file: !255661, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !255662, retainedTypes: !255877, globals: !259825, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,256987,observation,text,"!256427 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !256424, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,259314,observation,text,"!258754 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !256264, file: !84, line: 100, baseType: !258755, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,260388,observation,text,"!259828 = distinct !DICompileUnit(language: DW_LANG_C11, file: !259829, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !259830, retainedTypes: !110014, globals: !259997, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,261157,observation,text,"!260597 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !260594, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,263355,observation,text,"!262795 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !262792, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,263500,observation,text,"!262940 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !262931, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,264404,observation,text,"!263844 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !263836, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,264421,observation,text,"!263861 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !263856, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,264913,observation,text,"!264353 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !260424, file: !84, line: 100, baseType: !264354, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,266478,observation,text,"!265918 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14279, line: 54, size: 128, elements: !265919)"
+rt-drain-scan-20261012-01/final-ir.log.gz,266521,observation,text,"!265961 = distinct !DICompileUnit(language: DW_LANG_C11, file: !265962, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !265963, retainedTypes: !266178, globals: !272519, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,267299,observation,text,"!266739 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !266736, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,267914,observation,text,"!267354 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14279, line: 54, size: 128, elements: !267355)"
+rt-drain-scan-20261012-01/final-ir.log.gz,270427,observation,text,"!269867 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !269864, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,270572,observation,text,"!270012 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !270003, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,271439,observation,text,"!270879 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !270871, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,271456,observation,text,"!270896 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !270891, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,271938,observation,text,"!271378 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !266576, file: !84, line: 100, baseType: !271379, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,273090,observation,text,"!272530 = distinct !DICompileUnit(language: DW_LANG_C11, file: !272531, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !272532, retainedTypes: !272533, globals: !275215, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,273556,observation,text,"!272996 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !272993, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,275778,observation,text,"!275218 = distinct !DICompileUnit(language: DW_LANG_C11, file: !275219, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !275220, retainedTypes: !275414, globals: !281556, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,276599,observation,text,"!276039 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276036, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,277206,observation,text,"!276646 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !276638, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,277325,observation,text,"!276765 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276761, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,277952,observation,text,"!277392 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !277389, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,278097,observation,text,"!277537 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !277528, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,279001,observation,text,"!278441 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !278433, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,279018,observation,text,"!278458 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !278453, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,280975,observation,text,"!280415 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !275880, file: !84, line: 100, baseType: !280416, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,282119,observation,text,"!281559 = distinct !DICompileUnit(language: DW_LANG_C11, file: !281560, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !281561, retainedTypes: !281748, globals: !288007, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,282956,observation,text,"!282396 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !282393, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,283576,observation,text,"!283016 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !283008, file: !9140, line: 20, baseType: !182, size: 8, offset: 176)"
+rt-drain-scan-20261012-01/final-ir.log.gz,283695,observation,text,"!283135 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !283131, file: !9304, line: 17, baseType: !30, size: 32, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,284322,observation,text,"!283762 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !283759, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,284467,observation,text,"!283907 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !283898, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,285371,observation,text,"!284811 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !284803, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,285388,observation,text,"!284828 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !284823, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,287363,observation,text,"!286803 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !282241, file: !84, line: 100, baseType: !286804, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,288572,observation,text,"!288012 = distinct !DICompileUnit(language: DW_LANG_C11, file: !288013, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !288014, retainedTypes: !288181, globals: !292694, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,289314,observation,text,"!288754 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !288751, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,291599,observation,text,"!291039 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !288581, file: !84, line: 100, baseType: !291040, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,293257,observation,text,"!292697 = distinct !DICompileUnit(language: DW_LANG_C11, file: !292698, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !292699, retainedTypes: !292873, globals: !296933, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,294300,observation,text,"!293740 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !293737, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,295502,observation,text,"!294942 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !293585, file: !84, line: 100, baseType: !294943, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,297498,observation,text,"!296938 = distinct !DICompileUnit(language: DW_LANG_C11, file: !296939, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !296940, retainedTypes: !297120, globals: !300902, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,298263,observation,text,"!297703 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !297700, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,299583,observation,text,"!299023 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !297530, file: !84, line: 100, baseType: !299024, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301465,observation,text,"!300905 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300906, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !300907, globals: !300912, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301496,observation,text,"!300936 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300937, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !300938, retainedTypes: !301070, globals: !301252, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301569,observation,text,"!301009 = !DIEnumerator(name: ""ZSTD_error_dictionaryCreation_failed"", value: 34)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301591,observation,text,"!301031 = !DIEnumerator(name: ""ZSTD_error_sequenceProducer_failed"", value: 106)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301816,observation,text,"!301256 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301257, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301258, retainedTypes: !301289, globals: !301307, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,301870,observation,text,"!301310 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301311, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301312, retainedTypes: !301350, globals: !303408, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,302331,observation,text,"!301771 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !301768, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,303979,observation,text,"!303419 = distinct !DICompileUnit(language: DW_LANG_C11, file: !303420, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !303421, retainedTypes: !303432, globals: !305735, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,304360,observation,text,"!303800 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !303797, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,306300,observation,text,"!305740 = distinct !DICompileUnit(language: DW_LANG_C11, file: !305741, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !305742, retainedTypes: !305743, globals: !308159, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,306791,observation,text,"!306231 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !306228, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,308725,observation,text,"!308165 = distinct !DICompileUnit(language: DW_LANG_C11, file: !308166, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !308167, retainedTypes: !308182, globals: !312434, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,309457,observation,text,"!308897 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !308894, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,311827,observation,text,"!311267 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !311260, file: !84, line: 100, baseType: !311268, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,313001,observation,text,"!312441 = distinct !DICompileUnit(language: DW_LANG_C11, file: !312442, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !312443, retainedTypes: !316297, globals: !316301, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,313726,observation,text,"!313166 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !313163, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,316870,observation,text,"!316310 = distinct !DICompileUnit(language: DW_LANG_C11, file: !316311, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !316312, retainedTypes: !316313, globals: !320211, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,317586,observation,text,"!317026 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !317023, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,320780,observation,text,"!320220 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320221, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320222, retainedTypes: !110014, globals: !320223, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,320787,observation,text,"!320227 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320228, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320229, retainedTypes: !320230, globals: !324204, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,321512,observation,text,"!320952 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !320949, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,324167,observation,text,"!323607 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !323600, file: !84, line: 100, baseType: !323608, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,324771,observation,text,"!324211 = distinct !DICompileUnit(language: DW_LANG_C11, file: !324212, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !324213, retainedTypes: !324380, globals: !328861, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,325634,observation,text,"!325074 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !325071, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,326321,observation,text,"!325761 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !325563, file: !84, line: 100, baseType: !325762, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,329424,observation,text,"!328864 = distinct !DICompileUnit(language: DW_LANG_C11, file: !328865, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !328866, retainedTypes: !328867, globals: !332817, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,330296,observation,text,"!329736 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !329733, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,332549,observation,text,"!331989 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !331841, file: !84, line: 100, baseType: !331990, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,333380,observation,text,"!332820 = distinct !DICompileUnit(language: DW_LANG_C11, file: !332821, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !332822, retainedTypes: !332823, globals: !336740, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,333492,observation,text,"!332932 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !332929, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,335161,observation,text,"!334601 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !334402, file: !84, line: 100, baseType: !334602, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,337303,observation,text,"!336743 = distinct !DICompileUnit(language: DW_LANG_C11, file: !336744, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !336745, retainedTypes: !336746, globals: !341013, imports: !341021, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,337965,observation,text,"!337405 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !337402, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,340641,observation,text,"!340081 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !340074, file: !84, line: 100, baseType: !340082, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,341585,observation,text,"!341025 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341026, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341027, retainedTypes: !341028, globals: !341041, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,341604,observation,text,"!341044 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341045, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341046, retainedTypes: !341239, globals: !345778, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,342475,observation,text,"!341915 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !341912, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,344209,observation,text,"!343649 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !343642, file: !84, line: 100, baseType: !343650, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346347,observation,text,"!345787 = distinct !DICompileUnit(language: DW_LANG_C11, file: !345788, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !345789, retainedTypes: !345860, globals: !350665, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346384,observation,text,"!345824 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""dmaengine_tx_result"", file: !345791, line: 545, baseType: !27, size: 32, elements: !345825)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346387,observation,text,"!345827 = !DIEnumerator(name: ""DMA_TRANS_READ_FAILED"", value: 1)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346388,observation,text,"!345828 = !DIEnumerator(name: ""DMA_TRANS_WRITE_FAILED"", value: 2)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346392,observation,text,"!345832 = !DIEnumerator(name: ""SUM_CHECK_P_RESULT"", value: 1)"
+rt-drain-scan-20261012-01/final-ir.log.gz,346393,observation,text,"!345833 = !DIEnumerator(name: ""SUM_CHECK_Q_RESULT"", value: 2)"
+rt-drain-scan-20261012-01/final-ir.log.gz,347131,observation,text,"!346571 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !346568, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,349939,observation,text,"!349379 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !349372, file: !84, line: 100, baseType: !349380, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,350940,observation,text,"!350380 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !350363, file: !345791, line: 622, baseType: !350381, size: 64, offset: 384)"
+rt-drain-scan-20261012-01/final-ir.log.gz,350941,observation,text,"!350381 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345791, line: 557, baseType: !350382)"
+rt-drain-scan-20261012-01/final-ir.log.gz,350947,observation,text,"!350387 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345791, line: 552, size: 64, elements: !350388)"
+rt-drain-scan-20261012-01/final-ir.log.gz,350949,observation,text,"!350389 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !350387, file: !345791, line: 553, baseType: !345824, size: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,351228,observation,text,"!350668 = distinct !DICompileUnit(language: DW_LANG_C11, file: !350669, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !350670, retainedTypes: !350671, globals: !355431, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,351942,observation,text,"!351382 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !351379, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,354253,observation,text,"!353693 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !353686, file: !84, line: 100, baseType: !353694, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,355721,observation,text,"!355161 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !355146, file: !345791, line: 622, baseType: !355162, size: 64, offset: 384)"
+rt-drain-scan-20261012-01/final-ir.log.gz,355722,observation,text,"!355162 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345791, line: 557, baseType: !355163)"
+rt-drain-scan-20261012-01/final-ir.log.gz,355728,observation,text,"!355168 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345791, line: 552, size: 64, elements: !355169)"
+rt-drain-scan-20261012-01/final-ir.log.gz,355730,observation,text,"!355170 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !355168, file: !345791, line: 553, baseType: !345824, size: 32)"
+rt-drain-scan-20261012-01/final-ir.log.gz,356000,observation,text,"!355440 = distinct !DICompileUnit(language: DW_LANG_C11, file: !355441, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !355442, retainedTypes: !355443, globals: !359228, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,356662,observation,text,"!356102 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !356099, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,358104,observation,text,"!357544 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !357348, file: !84, line: 100, baseType: !357545, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,359791,observation,text,"!359231 = distinct !DICompileUnit(language: DW_LANG_C11, file: !359232, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !359233, retainedTypes: !359242, globals: !361243, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,360159,observation,text,"!359599 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !359596, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,361807,observation,text,"!361247 = distinct !DICompileUnit(language: DW_LANG_C11, file: !361248, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !361249, retainedTypes: !361428, globals: !365357, imports: !365364, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,362544,observation,text,"!361984 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !361981, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,364064,observation,text,"!363504 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !361811, file: !84, line: 100, baseType: !363505, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,365921,observation,text,"!365361 = distinct !DIGlobalVariable(name: ""i8042_bypass_aux_irq_test"", scope: !361247, file: !361417, line: 135, type: !1462, isLocal: true, isDefinition: true)"
+rt-drain-scan-20261012-01/final-ir.log.gz,365938,observation,text,"!365378 = distinct !DICompileUnit(language: DW_LANG_C11, file: !365379, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !365380, retainedTypes: !365381, globals: !369266, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,366648,observation,text,"!366088 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !366085, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,369829,observation,text,"!369269 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369270, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369271, retainedTypes: !369278, globals: !369279, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,369842,observation,text,"!369282 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369283, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369284, retainedTypes: !369291, globals: !373040, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,370830,observation,text,"!370270 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !370267, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,373607,observation,text,"!373047 = distinct !DICompileUnit(language: DW_LANG_C11, file: !373048, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !373049, retainedTypes: !373050, globals: !376675, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,374562,observation,text,"!374002 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !373999, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,377238,observation,text,"!376678 = distinct !DICompileUnit(language: DW_LANG_C11, file: !376679, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !376680, retainedTypes: !376708, globals: !380556, imports: !380559, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,378095,observation,text,"!377535 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !377532, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,381123,observation,text,"!380563 = distinct !DICompileUnit(language: DW_LANG_C11, file: !380564, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !380565, retainedTypes: !380782, globals: !384777, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,382074,observation,text,"!381514 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !381511, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,383177,observation,text,"!382617 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !382464, file: !84, line: 100, baseType: !382618, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,385345,observation,text,"!384785 = distinct !DICompileUnit(language: DW_LANG_C11, file: !384786, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !384787, retainedTypes: !384918, globals: !387093, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,385466,observation,text,"!384906 = !DIEnumerator(name: ""THERMAL_TRIP_PASSIVE"", value: 1)"
+rt-drain-scan-20261012-01/final-ir.log.gz,385850,observation,text,"!385290 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !385287, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,387656,observation,text,"!387096 = distinct !DICompileUnit(language: DW_LANG_C11, file: !387097, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !387098, retainedTypes: !387116, globals: !389132, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,387675,observation,text,"!387115 = !DIEnumerator(name: ""POWER_SUPPLY_CHARGE_TYPE_BYPASS"", value: 8)"
+rt-drain-scan-20261012-01/final-ir.log.gz,388047,observation,text,"!387487 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !387484, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,389695,observation,text,"!389135 = distinct !DICompileUnit(language: DW_LANG_C11, file: !389136, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !389137, retainedTypes: !389327, globals: !395699, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,390534,observation,text,"!389974 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !389971, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,391224,observation,text,"!390664 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !390463, file: !84, line: 100, baseType: !390665, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,393165,observation,text,"!392605 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !392602, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,393310,observation,text,"!392750 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !392741, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,394161,observation,text,"!393601 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !393593, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,394178,observation,text,"!393618 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !393613, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,396262,observation,text,"!395702 = distinct !DICompileUnit(language: DW_LANG_C11, file: !395703, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !395704, retainedTypes: !395705, globals: !397851, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,396601,observation,text,"!396041 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !396038, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,398414,observation,text,"!397854 = distinct !DICompileUnit(language: DW_LANG_C11, file: !397855, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !397856, retainedTypes: !398023, globals: !404283, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,399196,observation,text,"!398636 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !398633, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,401966,observation,text,"!401406 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !401403, file: !497, line: 1797, baseType: !122, size: 64, offset: 64)"
+rt-drain-scan-20261012-01/final-ir.log.gz,402111,observation,text,"!401551 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !401542, file: !398, line: 1720, baseType: !1090, size: 32, offset: 288)"
+rt-drain-scan-20261012-01/final-ir.log.gz,402962,observation,text,"!402402 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !402394, file: !497, line: 1318, baseType: !1462, size: 8, offset: 392)"
+rt-drain-scan-20261012-01/final-ir.log.gz,402979,observation,text,"!402419 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !402414, file: !497, line: 1787, baseType: !1462, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-drain-scan-20261012-01/final-ir.log.gz,403410,observation,text,"!402850 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !398463, file: !84, line: 100, baseType: !402851, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,404846,observation,text,"!404286 = distinct !DICompileUnit(language: DW_LANG_C11, file: !404287, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !404288, retainedTypes: !404289, globals: !406399, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,405178,observation,text,"!404618 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !404615, file: !1639, line: 625, baseType: !138, size: 64, offset: 128)"
+rt-drain-scan-20261012-01/final-ir.log.gz,406964,observation,text,"!406404 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406405, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !110014, globals: !1409, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,406966,observation,text,"!406406 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406407, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !406408, splitDebugInlining: false, nameTableKind: None)"
+rt-drain-scan-20261012-01/final-ir.log.gz,406986,observation,text,"!406426 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-drain-scan-20261012-01/final-ir.log.gz,407327,observation,text,"!406767 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !406757, file: !406410, line: 20, baseType: !30, size: 32, offset: 320)"
+rt-drain-scan-20261012-01/compiler-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+rt-drain-scan-20261012-01/compiler-version.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/compiler-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+rt-drain-scan-20261012-01/compiler-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+rt-drain-scan-20261012-01/compiler-version.log.gz,4,observation,text,Thread model: posix
+rt-drain-scan-20261012-01/compiler-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/optimize.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/memory.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/bounds.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/cttz.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/returns.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/offsets.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/loop-counts.so"","
+rt-drain-scan-20261012-01/lower-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiled-guest/initramfs.gz
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+rt-drain-scan-20261012-01/compiled-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-drain-scan-20261012-01/link-test-closure.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/source.bc"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/drain.bc"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/fixture.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/linked.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/link-test-closure.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/summary.json.gz,0,json,cases,69
+rt-drain-scan-20261012-01/summary.json.gz,0,json,snapshots,352
+rt-drain-scan-20261012-01/summary.json.gz,0,json,source_calls,138
+rt-drain-scan-20261012-01/summary.json.gz,0,json,failures,0
+rt-drain-scan-20261012-01/summary.json.gz,0,json,differences,0
+rt-drain-scan-20261012-01/lower-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"","
+rt-drain-scan-20261012-01/lower-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-drain-scan-20261012-01/lower-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/memory-lowering.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"","
+rt-drain-scan-20261012-01/lower-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler_run,/workspaces/repository/results/wk-20261011T235356Z
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-drain-scan-20261012-01/context.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages.length,7
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][0],idioms
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][1].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][1][0],sections
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][1][1],clamp
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][1][2],fences
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1][0],assembly
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1][1].length,2
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1][1][0],kop-bindings
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1][1][1],assembly
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][0],optimize
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1].length,6
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][0],memory
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][1],bounds
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][2],cttz
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][3],returns
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][4],offsets
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][1][5],loop-counts
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[3].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[3][0],memory-lowering
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[3][1].length,1
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[3][1][0],assembly
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[3][2],p-x86-memory-lower
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][0],refine
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1].length,8
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][0],induction
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][1],loop-counts
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][2],scaled
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][3],rounded
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][4],identities
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][5],roundtrips
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][6],tables
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][1][7],scalar-switches
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][0],types
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1].length,6
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][0],types
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][1],abi
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][2],arg-packets
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][3],subprograms
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][4],fences
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][1][5],wide-integers
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[6].length,3
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[6][0],assembly-requirements
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[6][1].length,1
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[6][1][0],assembly
+rt-drain-scan-20261012-01/context.json.gz,0,json,stages[6][2],"p-x86-require-lowered,verify"
+rt-drain-scan-20261012-01/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-drain-scan-20261012-01/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-drain-scan-20261012-01/context.json.gz,0,json,source_run,/workspaces/repository/results/rt-loaded-exports-20261012-04
+rt-drain-scan-20261012-01/context.json.gz,0,json,source_unit_sha256,4329a33a8ff5724cd03e509b2fe6f72cf0da72f5cd5742606d78fe37cbb063df
+rt-drain-scan-20261012-01/context.json.gz,0,json,scope,Cold inspection of explicit execution records plus original Linux min/max calls; not a concurrent switch.
+rt-drain-scan-20261012-01/lower-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/types.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-types.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/types.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/abi.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/arg-packets.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/subprograms.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/fences.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/wide-integers.so"","
+rt-drain-scan-20261012-01/lower-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-drain-scan-20261012-01/lower-types.log.gz,3,observation,text,"{""call_parameters"":6,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":18,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,call_parameters,6
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,container_relations,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,field_accesses,14
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,forward_enums,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,import_prototypes,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,pointer_values,14
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,prototypes,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,read_chain_loads,18
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-drain-scan-20261012-01/lower-types.log.gz,3,json_log_field,user_address_copies,0
+rt-drain-scan-20261012-01/emit-drain.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/drain.o""], ""rc"": 0}"
+rt-drain-scan-20261012-01/emit-drain.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/emit-drain.log.gz,1,field,mtriple,"bpf"","
+rt-drain-scan-20261012-01/emit-drain.log.gz,1,field,mcpu,"v3"","
+rt-drain-scan-20261012-01/emit-drain.log.gz,1,field,filetype,"obj"","
+rt-drain-scan-20261012-01/lower-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/assembly.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-assembly.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/kop-bindings.so"","
+rt-drain-scan-20261012-01/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/assembly.so"","
+rt-drain-scan-20261012-01/lower-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv.length,16
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[3],host
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[5],4
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[6],-m
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[7],1024
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-guest/initramfs.gz
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[12],-append
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+rt-drain-scan-20261012-01/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-drain-scan-20261012-01/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/drain_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/fixture.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/fixture-source.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/refine.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/induction.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/loop-counts.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/scaled.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/rounded.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/identities.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/roundtrips.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/tables.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-drain-scan-20261012-01/work/compiler/scalar-switches.so"","
+rt-drain-scan-20261012-01/lower-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-drain-scan-20261012-01/disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/drain.o""], ""rc"": 0}"
+rt-drain-scan-20261012-01/disassembly.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/drain_control.cpp"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-source.o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-drain.o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-fixture.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/control""], ""rc"": 0}"
+rt-drain-scan-20261012-01/control.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+rt-drain-scan-20261012-01/native-serial.log.gz,157,observation,text,PROTO_RESULTS_END
+rt-drain-scan-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-drain-scan-20261012-01/compiled-serial.log.gz,336,observation,text,PROTO_RESULTS_END
+rt-drain-scan-20261012-01/native-fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-Drt_drain_entry=native_drain_entry"", ""-Drt_drain_data=native_drain_data"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/drain_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/native-fixture.o""], ""rc"": 0}"
+rt-drain-scan-20261012-01/native-fixture.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/native-fixture.log.gz,1,field,Drt_drain_entry,"native_drain_entry"","
+rt-drain-scan-20261012-01/native-fixture.log.gz,1,field,Drt_drain_data,"native_drain_data"","
+rt-drain-scan-20261012-01/keep-entries.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,globaldce,verify"", ""-internalize-public-api-list=rt_drain_entry,rt_drain_license,minmax_running_min,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-drain-scan-20261012-01/work/unit.bc""], ""rc"": 0}"
+rt-drain-scan-20261012-01/keep-entries.log.gz,1,json_log_field,rc,0
+rt-drain-scan-20261012-01/keep-entries.log.gz,1,field,passes,"internalize,globaldce,verify"","
+rt-drain-scan-20261012-01/keep-entries.log.gz,1,field,internalize-public-api-list,"rt_drain_entry,rt_drain_license,minmax_running_min,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"","
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,rows,352
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns.length,20
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[0],case
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[1],name
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[2],step
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[3],operation
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[4],result
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[5],version
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[6],generation
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[7],remaining
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[8],blockers
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[9],blocked_kinds
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[10],finished
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[11],error
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[12],returned
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[13],calls
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[14],t0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[15],v0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[16],t1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[17],v1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[18],t2
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,columns[19],v2
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,true
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,schema_known,true
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,schema_source,named header
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.0,307
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.-16,29
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.-11,2
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.-116,4
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.-95,6
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.result.-22,4
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.0,263
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.2,13
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.4,18
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.8,15
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.16,12
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.32,12
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.64,12
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.6,1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.14,1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.30,1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.62,1
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,counts.blocked_kinds.126,3
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,352
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.count,352
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.min,0.0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.max,2.0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.sum,352.0
+rt-drain-scan-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,352
+rt-drain-scan-20261012-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-drain-scan-20261012-01/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-drain-scan-20261012-01/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,rows,2
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,columns.length,1
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,2
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,1
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],error
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,1
+rt-drain-scan-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,4
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,columns[3],column_4
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,4
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],snapshots
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],source_calls
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][3],failures
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,4
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],69
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],352
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],138
+rt-drain-scan-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][3],0
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,rows,2
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,columns.length,3
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,columns[0],column_1
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,columns[1],column_2
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,columns[2],column_3
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,header_recognized,false
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,schema_known,false
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,schema_source,unknown
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,outcomes.length,0
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows.length,2
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[0].length,3
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[0][0],instructions
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[0][1],jit_bytes
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[0][2],jit_functions
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[1].length,3
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[1][0],315
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[1][1],1494
+rt-drain-scan-20261012-01/compiled/code.csv.gz,0,json,small_rows[1][2],7
+rt-drain-scan-20261012-01/compiled/verifier.log.gz,1601,observation,text,processed 360 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,rows,352
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns.length,20
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[0],case
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[1],name
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[2],step
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[3],operation
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[4],result
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[5],version
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[6],generation
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[7],remaining
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[8],blockers
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[9],blocked_kinds
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[10],finished
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[11],error
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[12],returned
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[13],calls
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[14],t0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[15],v0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[16],t1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[17],v1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[18],t2
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,columns[19],v2
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.0,307
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.-16,29
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.-11,2
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.-116,4
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.-95,6
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.result.-22,4
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.0,263
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.2,13
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.4,18
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.8,15
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.16,12
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.32,12
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.64,12
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.6,1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.14,1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.30,1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.62,1
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,counts.blocked_kinds.126,3
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,outcomes.length,352
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,numeric.calls.count,352
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,numeric.calls.min,0.0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,numeric.calls.max,2.0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,numeric.calls.sum,352.0
+rt-drain-scan-20261012-01/native/cases.csv.gz,0,json,small_rows.length,352
+rt-drain-scan-20261012-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-drain-scan-20261012-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-drain-scan-20261012-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,rows,2
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,columns.length,4
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,columns[0],column_1
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,columns[1],column_2
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,columns[2],column_3
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,columns[3],column_4
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,malformed_rows,0
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,header_recognized,false
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,preface.length,0
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,schema_known,false
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,schema_source,unknown
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,outcomes.length,0
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows.length,2
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[0].length,4
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[0][0],cases
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[0][1],snapshots
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[0][2],source_calls
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[0][3],failures
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[1].length,4
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[1][0],69
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[1][1],352
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[1][2],138
+rt-drain-scan-20261012-01/native/verdict.csv.gz,0,json,small_rows[1][3],0
+rt-drain-scan-20261012-01:artifact-counts,0,json,regular_files,62
+rt-drain-scan-20261012-01:artifact-counts,0,json,member_bytes,19876051
+rt-drain-scan-20261012-01:artifact-counts,0,json,extensions..gz,62

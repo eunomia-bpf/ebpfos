@@ -1,0 +1,295 @@
+member,line_in_preview,record,key,value
+p-guest-lifecycle-20261012/audit-counts.json,0,json,scanned,256
+p-guest-lifecycle-20261012/audit-counts.json,0,json,fixed,19
+p-guest-lifecycle-20261012/audit-counts.json,0,json,remaining_visible_ownership_gaps,237
+p-guest-lifecycle-20261012/audit-counts.json,0,json,other_ownership_requires_review,0
+p-guest-lifecycle-20261012/host-controls.log,10,observation,text,Ran 7 tests in 6.425s
+p-guest-lifecycle-20261012/host-controls.log,12,observation,text,OK
+p-guest-lifecycle-20261012/image.json,0,json,path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-lifecycle-20261012/image.json,0,json,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+p-guest-lifecycle-20261012/key.csv,0,json,rows,13
+p-guest-lifecycle-20261012/key.csv,0,json,columns.length,6
+p-guest-lifecycle-20261012/key.csv,0,json,columns[0],column_1
+p-guest-lifecycle-20261012/key.csv,0,json,columns[1],column_2
+p-guest-lifecycle-20261012/key.csv,0,json,columns[2],column_3
+p-guest-lifecycle-20261012/key.csv,0,json,columns[3],column_4
+p-guest-lifecycle-20261012/key.csv,0,json,columns[4],column_5
+p-guest-lifecycle-20261012/key.csv,0,json,columns[5],column_6
+p-guest-lifecycle-20261012/key.csv,0,json,malformed_rows,0
+p-guest-lifecycle-20261012/key.csv,0,json,header_recognized,false
+p-guest-lifecycle-20261012/key.csv,0,json,preface.length,0
+p-guest-lifecycle-20261012/key.csv,0,json,schema_known,false
+p-guest-lifecycle-20261012/key.csv,0,json,schema_source,unknown
+p-guest-lifecycle-20261012/key.csv,0,json,outcomes.length,0
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows.length,13
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][0],control
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][1],count
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][2],verdict
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][3],seconds
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][4],rc
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[0][5],source
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][0],operator incident
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][1],23
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][2],operator-reported orphaned guests; not independently reproduced
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][3],28-62 minutes
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][4],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[1][5],coordinator message 2026-10-12
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][0],operator OOM
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][1],16
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][2],operator-reported single-process OOM kills
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][3],one hour
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][4],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[2][5],coordinator message 2026-10-12
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][0],KVM poweroff
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][1],1
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][2],guest requested poweroff; image halted; host reclaimed after grace
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][3],6.728
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][4],0
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[3][5],poweroff.serial.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][0],KVM timeout
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][1],1
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][2],bounded timeout
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][3],20.096
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][4],124
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[4][5],timeout.serial.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][0],KVM controller-death
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][1],1
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][2],zero guest/timeout survivors after controller SIGKILL
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][3],1.182
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][4],-9
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[5][5],controller-death.serial.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][0],host lifecycle
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][1],7
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][2],pass
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][3],6.425
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][4],0
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[6][5],host-controls.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][0],WK scoped host
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][1],64
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][2],pass
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][3],2.203
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][4],0
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[7][5],wk-host-controls.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][0],P launcher syntax
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][1],18
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][2],pass
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][3],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][4],0
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[8][5],syntax.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][0],source launchers fixed
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][1],19
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][2],18 P; 1 WK; loaded controllers require refresh
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][3],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][4],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[9][5],launcher-audit.csv
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][0],source QEMU mentions
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][1],256
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][2],"237 without visible ownership markers; review inventory, not execution proof"
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][3],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][4],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[10][5],launcher-audit.csv
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][0],initial poweroff control
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][1],1
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][2],image halted; independent timeout reclaimed; exit expectation corrected
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][3],60
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][4],124
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[11][5],poweroff-initial.serial.log
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12].length,6
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][0],initial controller-death control
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][1],1
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][2],cleanup passed; timeout supervisor killed itself; exit expectation corrected
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][3],
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][4],-9
+p-guest-lifecycle-20261012/key.csv,0,json,small_rows[12][5],kvm-controls-initial.log
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,observation,text,"{""mode"": ""poweroff"", ""rc"": 0, ""seconds"": 6.728, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-lifecycle-20261012/poweroff.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512}"
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,json_log_field,mode,poweroff
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,json_log_field,rc,0
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,json_log_field,seconds,6.728
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,json_log_field,ready,true
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,json_log_field,guest_memory_mb,512
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,field,console,ttyS0
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,field,loglevel,3
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,field,panic,-1
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,field,kunit.enable,0
+p-guest-lifecycle-20261012/kvm-controls-initial.log,1,field,init,"/init"","
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,observation,text,"{""mode"": ""timeout"", ""rc"": 124, ""seconds"": 20.096, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-lifecycle-20261012/timeout.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512}"
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,json_log_field,mode,timeout
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,json_log_field,rc,124
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,json_log_field,seconds,20.096
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,json_log_field,ready,true
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,json_log_field,guest_memory_mb,512
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,field,console,ttyS0
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,field,loglevel,3
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,field,panic,-1
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,field,kunit.enable,0
+p-guest-lifecycle-20261012/kvm-controls-initial.log,2,field,init,"/init"","
+p-guest-lifecycle-20261012/kvm-controls-initial.log,8,observation,text,"RuntimeError: controller-death: exit -9, expected (137,)"
+p-guest-lifecycle-20261012/kvm-controls.log,1,observation,text,"{""mode"": ""controller-death"", ""rc"": -9, ""seconds"": 1.182, ""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-m"", ""512"", ""-smp"", ""1"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/p-guest-lifecycle-20261012/controller-death.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""ready"": true, ""guest_memory_mb"": 512, ""guest_pid"": 2021541, ""timeout_pid"": 2021540, ""controller_pid"": 2021539, ""survivors"": 0}"
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,mode,controller-death
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,rc,-9
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,seconds,1.182
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,ready,true
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,guest_memory_mb,512
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,guest_pid,2021541
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,timeout_pid,2021540
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,controller_pid,2021539
+p-guest-lifecycle-20261012/kvm-controls.log,1,json_log_field,survivors,0
+p-guest-lifecycle-20261012/kvm-controls.log,1,field,console,ttyS0
+p-guest-lifecycle-20261012/kvm-controls.log,1,field,loglevel,3
+p-guest-lifecycle-20261012/kvm-controls.log,1,field,panic,-1
+p-guest-lifecycle-20261012/kvm-controls.log,1,field,kunit.enable,0
+p-guest-lifecycle-20261012/kvm-controls.log,1,field,init,"/init"","
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,rows,256
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns.length,6
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[0],path
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[1],lane
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[2],owner_cleanup_visible
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[3],wall_bound_visible
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[4],guest_shutdown_visible
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,columns[5],status
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,malformed_rows,0
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,header_recognized,true
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,preface.length,0
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,schema_known,true
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,schema_source,named header
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,counts.status.QEMU mention; ownership not visible; review,237
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,counts.status.fixed,19
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,outcomes.length,0
+p-guest-lifecycle-20261012/launcher-audit.csv,0,json,small_rows.length,256
+p-guest-lifecycle-20261012/observations.json,0,json,.length,3
+p-guest-lifecycle-20261012/observations.json,0,json,[0].mode,poweroff
+p-guest-lifecycle-20261012/observations.json,0,json,[0].rc,0
+p-guest-lifecycle-20261012/observations.json,0,json,[0].seconds,6.728
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv.length,16
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[0],qemu-system-x86_64
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[1],-enable-kvm
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[2],-cpu
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[3],host
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[4],-m
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[5],512
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[6],-smp
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[7],1
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[8],-kernel
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[10],-initrd
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[11],/workspaces/repository/.build/p-guest-lifecycle-20261012/poweroff.gz
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[12],-append
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[14],-nographic
+p-guest-lifecycle-20261012/observations.json,0,json,[0].argv[15],-no-reboot
+p-guest-lifecycle-20261012/observations.json,0,json,[0].ready,true
+p-guest-lifecycle-20261012/observations.json,0,json,[0].guest_memory_mb,512
+p-guest-lifecycle-20261012/observations.json,0,json,[1].mode,timeout
+p-guest-lifecycle-20261012/observations.json,0,json,[1].rc,124
+p-guest-lifecycle-20261012/observations.json,0,json,[1].seconds,20.096
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv.length,16
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[0],qemu-system-x86_64
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[1],-enable-kvm
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[2],-cpu
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[3],host
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[4],-m
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[5],512
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[6],-smp
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[7],1
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[8],-kernel
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[10],-initrd
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[11],/workspaces/repository/.build/p-guest-lifecycle-20261012/timeout.gz
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[12],-append
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[14],-nographic
+p-guest-lifecycle-20261012/observations.json,0,json,[1].argv[15],-no-reboot
+p-guest-lifecycle-20261012/observations.json,0,json,[1].ready,true
+p-guest-lifecycle-20261012/observations.json,0,json,[1].guest_memory_mb,512
+p-guest-lifecycle-20261012/observations.json,0,json,[2].mode,controller-death
+p-guest-lifecycle-20261012/observations.json,0,json,[2].rc,-9
+p-guest-lifecycle-20261012/observations.json,0,json,[2].seconds,1.182
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv.length,16
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[0],qemu-system-x86_64
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[1],-enable-kvm
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[2],-cpu
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[3],host
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[4],-m
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[5],512
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[6],-smp
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[7],1
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[8],-kernel
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[10],-initrd
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[11],/workspaces/repository/.build/p-guest-lifecycle-20261012/controller-death.gz
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[12],-append
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[14],-nographic
+p-guest-lifecycle-20261012/observations.json,0,json,[2].argv[15],-no-reboot
+p-guest-lifecycle-20261012/observations.json,0,json,[2].ready,true
+p-guest-lifecycle-20261012/observations.json,0,json,[2].guest_memory_mb,512
+p-guest-lifecycle-20261012/observations.json,0,json,[2].guest_pid,2021541
+p-guest-lifecycle-20261012/observations.json,0,json,[2].timeout_pid,2021540
+p-guest-lifecycle-20261012/observations.json,0,json,[2].controller_pid,2021539
+p-guest-lifecycle-20261012/observations.json,0,json,[2].survivors,0
+p-guest-lifecycle-20261012/p-family-help.log,56,observation,text,widths and check rejection of an actually misaligned
+p-guest-lifecycle-20261012/p-family-help.log,101,observation,text,rejection of actually misaligned words
+p-guest-lifecycle-20261012/poweroff-initial.serial.log,11,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2019726 (timeout)
+p-guest-lifecycle-20261012/process-inventory.json,0,json,.length,1
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].pid,2020406
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].ppid,1990491
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv.length,16
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[0],qemu-system-x86_64
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[1],-enable-kvm
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[2],-cpu
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[3],host
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[4],-smp
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[5],4
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[6],-m
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[7],4096
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[8],-kernel
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[9],/workspaces/repository/.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[10],-initrd
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[11],/workspaces/repository/.build/wk-whole-kernel/20261012T032234Z/guest-30/initramfs.gz
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[12],-append
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[14],-nographic
+p-guest-lifecycle-20261012/process-inventory.json,0,json,[0].argv[15],-no-reboot
+p-guest-lifecycle-20261012/qemu-version.log,1,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+p-guest-lifecycle-20261012/qemu-version.log,2,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+p-guest-lifecycle-20261012/syntax.log,1,observation,text,18 P QEMU launchers: Python compile() / sh -n passed
+p-guest-lifecycle-20261012/timeout.serial.log,11,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2020799 (timeout)
+p-guest-lifecycle-20261012/wk-host-controls.log,5,observation,text,test_report_stream_preserves_named_success_in_failed_interleaved_load (test_batch.RawAuditReader.test_report_stream_preserves_named_success_in_failed_interleaved_load) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,10,observation,text,test_by_value_abi_failures_do_not_split_on_callee_or_source_context (test_batch.Results.test_by_value_abi_failures_do_not_split_on_callee_or_source_context) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,18,observation,text,test_failed_alternate_image_waits_for_a_real_input_change (test_batch.Results.test_failed_alternate_image_waits_for_a_real_input_change) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,19,observation,text,test_failed_bundle_validation_retains_source_logs (test_batch.Results.test_failed_bundle_validation_retains_source_logs) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,20,observation,text,test_failed_evidence_audit_preserves_raw_run_without_completed_baseline (test_batch.Results.test_failed_evidence_audit_preserves_raw_run_without_completed_baseline) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,21,observation,text,test_first_body_failure_keeps_its_instruction_and_evidence (test_batch.Results.test_first_body_failure_keeps_its_instruction_and_evidence) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,22,observation,text,test_first_failure_precedes_statistics (test_batch.Results.test_first_failure_precedes_statistics) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,24,observation,text,test_global_caller_success_survives_failing_callee (test_batch.Results.test_global_caller_success_survives_failing_callee) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,35,observation,text,test_native_extern_sections_are_elf_metadata_failures (test_batch.Results.test_native_extern_sections_are_elf_metadata_failures) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,37,observation,text,test_optional_btf_diagnostic_does_not_hide_terminal_failure (test_batch.Results.test_optional_btf_diagnostic_does_not_hide_terminal_failure) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,38,observation,text,test_page_displays_resolved_opcode_without_inventing_failures (test_batch.Results.test_page_displays_resolved_opcode_without_inventing_failures) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,40,observation,text,test_partial_compilation_keeps_completed_success_and_failure (test_batch.Results.test_partial_compilation_keeps_completed_success_and_failure) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,43,observation,text,test_preparation_process_exits_are_batch_failures_without_body_verdicts (test_batch.Results.test_preparation_process_exits_are_batch_failures_without_body_verdicts) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,44,observation,text,test_preparation_retry_preserves_killed_logs_and_keeps_compiler_failures (test_batch.Results.test_preparation_retry_preserves_killed_logs_and_keeps_compiler_failures) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,45,observation,text,test_prohibited_pointer_operation_is_the_terminal_failure (test_batch.Results.test_prohibited_pointer_operation_is_the_terminal_failure) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,49,observation,text,test_recursive_call_graph_failure_precedes_zero_work_statistics (test_batch.Results.test_recursive_call_graph_failure_precedes_zero_work_statistics) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,51,observation,text,test_resume_reuses_prepared_objects_and_real_failure_diagnostics (test_batch.Results.test_resume_reuses_prepared_objects_and_real_failure_diagnostics) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,57,observation,text,test_unavailable_assembly_dependency_keeps_its_failure_owner (test_batch.Results.test_unavailable_assembly_dependency_keeps_its_failure_owner) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,61,observation,text,test_watch_survives_preparation_failure_and_reloads_changed_compiler (test_batch.Results.test_watch_survives_preparation_failure_and_reloads_changed_compiler) ... ok
+p-guest-lifecycle-20261012/wk-host-controls.log,72,observation,text,Ran 64 tests in 2.203s
+p-guest-lifecycle-20261012/wk-host-controls.log,74,observation,text,OK
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,regular_files,23
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,member_bytes,82362
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,extensions..json,4
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,extensions..log,13
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,extensions..csv,2
+p-guest-lifecycle-20261012.tar.gz:artifact-counts,0,json,extensions..gz,4
