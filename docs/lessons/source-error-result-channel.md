@@ -47,3 +47,16 @@ Memory safety does not establish that a return commits the intended source
 state. This finite invalid-record test leaves typed string lifetime, actual
 source faults and compiled re-entry open; it does not restore the retired file
 adapter. The existing design owns source semantics, with no new rule added.
+
+## Migration abort reason, 2026-10-12
+
+RT's [loaded layout comparison/CSVs](../../experiments/rt-component-runtime/loaded-layout-analysis.md)
+initially retained old state correctly when the generated inverse refused an
+unsupported prefix with ERANGE. Run 03's fixture then labelled every explicit
+abort EIO, so its journal lost that actual failure reason even though separate
+native/eBPF state tables matched. The fixture now passes ERANGE to the existing
+runtime abort API and checks the retained error. Run 04 preserves the source
+state, descriptor, binding and actual error, alongside eight explicit EIO
+cancellations. Equal differential output alone cannot catch a shared controller
+translation error; compare the originating error with its journal too. This
+changes the authored fixture's caller, with no Linux error convention rewritten.

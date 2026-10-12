@@ -21,6 +21,9 @@ int native_reference_manager(const rt_reference_request *);
 extern struct rt_reference_data native_reference_data;
 volatile struct rt_reference_hold native_reference_hold;
 struct pcpu_block_md native_reference_owned;
+#ifdef RT_REFERENCE_LAYOUT
+struct pcpu_block_md_v2 native_reference_owned_v2;
+#endif
 int native_reference_worker_1(rt_reference_call *);
 int native_reference_worker_2(rt_reference_call *);
 long ebpfos_test_sys_bpf(unsigned cmd,void *attr,unsigned size)
@@ -47,12 +50,19 @@ int main(int argc,char **argv)
 {
  if(argc!=2)return 2;bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  bpf_object *manager_object=nullptr;int manager_fd=-1;Blob manager_memory;struct rt_reference_data data={};
+#ifdef RT_REFERENCE_LAYOUT
+ Blob layout_memory[2];
+#endif
  if(compiled){manager_object=bpf_object__open_file("/manager.o",nullptr);if(libbpf_get_error(manager_object))return 3;
   auto *program=bpf_object__find_program_by_name(manager_object,"rt_reference_manager");if(!program)return 3;
   std::vector<char> log(32<<20);bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());
   auto *map=source_bss(manager_object);
   int error=bpf_object__load(manager_object);std::ofstream("/output/manager-admission.csv")<<"error\n"<<error<<'\n';std::ofstream("/output/manager-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)return 4;
   manager_fd=bpf_program__fd(program);manager_memory.locate(manager_object,map,".bss","rt_reference_data",sizeof(data));
+#ifdef RT_REFERENCE_LAYOUT
+  layout_memory[0].locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.layout.old"),".data.layout.old","rt_reference_owned",sizeof(pcpu_block_md));
+  layout_memory[1].locate(manager_object,bpf_object__find_map_by_name(manager_object,".data.layout.new"),".data.layout.new","rt_reference_owned_v2",sizeof(pcpu_block_md_v2));
+#endif
  }
  auto read=[&](){if(compiled)manager_memory.read(&data,sizeof(data));else data=native_reference_data;};
  auto write=[&](){if(compiled)manager_memory.write(&data,sizeof(data));else native_reference_data=data;};
@@ -64,21 +74,37 @@ int main(int argc,char **argv)
  };
  unsigned failures=0,calls=0,publications=0,closed=0,stale=0,reused=0,blocked=0,failed_loads=0;
  auto expect=[&](long long actual,long long required,const char *label){if(actual!=required){fprintf(stderr,"%s: %lld expected %lld\n",label,actual,required);++failures;}};
+#ifdef RT_REFERENCE_LAYOUT
+ unsigned cancelled_copies=0,reverse_refusals=0,stale_migrations=0;
+ std::ofstream migrations("/output/migrations.csv");migrations<<"trial,event,generation,binding,closed,token,retiring,selected,expected,completed,phase,error,reference0,reference1,old_storage,new_storage,transaction_storage\n";
+ auto storage=[&](unsigned variant){std::vector<unsigned char> bytes(variant==1?sizeof(pcpu_block_md):sizeof(pcpu_block_md_v2));
+  if(compiled)layout_memory[variant-1].read(bytes.data(),bytes.size());
+  else memcpy(bytes.data(),variant==1?(const void *)&native_reference_owned:(const void *)&native_reference_owned_v2,bytes.size());return bytes;};
+ auto observe_migration=[&](unsigned trial,const char *event){read();auto &cursor=data.migration.transaction.cursor;
+  migrations<<trial<<','<<event<<','<<data.domain.inventory.generation<<','<<data.domain.binding.code_version<<','<<data.domain.binding.closed<<','<<cursor.token<<','<<cursor.retiring_version<<','<<cursor.selected_version<<','<<cursor.expected<<','<<cursor.completed<<','<<cursor.phase<<','<<cursor.error<<','<<rt_reference_program(&data,0)->state<<','<<rt_reference_program(&data,1)->state;
+  auto hex=[&](const void *pointer,unsigned count){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<count;++i)migrations<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  for(unsigned variant=1;variant<=2;++variant){auto bytes=storage(variant);migrations<<',';hex(bytes.data(),bytes.size());}
+  migrations<<',';hex(&data.migration,sizeof(data.migration));migrations<<'\n';migrations.flush();};
+#endif
 #ifdef RT_REFERENCE_EFFECTS
  unsigned rollbacks=0,removed_ledgers=0,inverse_refusals=0;
  std::ofstream effects("/output/effects.csv");effects<<"trial,event,owner0,state0,inc0,applied0,owner1,state1,inc1,applied1,cell0_owner,cell0_target,cell0_inc,cell1_owner,cell1_target,cell1_inc,complete_storage\n";
  auto observe_effects=[&](unsigned trial,const char *event){read();effects<<trial<<','<<event;
   for(auto &entry:data.registrations)effects<<','<<entry.ledger.owner<<','<<entry.ledger.state<<','<<entry.ledger.incarnation<<','<<entry.ledger.applied;
-  for(unsigned i=0;i<2;++i){auto &cell=data.registry.cells[i];effects<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation;}
+  for(unsigned i=0;i<2;++i){auto &cell=(*rt_reference_registry(&data)).cells[i];effects<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation;}
   effects<<',';auto dump=[&](const void *pointer,unsigned size){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)effects<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
-  dump(&data.registry,sizeof(data.registry));for(auto &entry:data.registrations)dump(&entry.ledger,sizeof(entry.ledger));effects<<'\n';effects.flush();};
+  dump(&(*rt_reference_registry(&data)),sizeof((*rt_reference_registry(&data))));for(auto &entry:data.registrations)dump(&entry.ledger,sizeof(entry.ledger));effects<<'\n';effects.flush();};
 #endif
  std::ofstream policy("/output/policy.csv");policy<<"trial,event,generation,binding,closed,binding_incarnation,owner,ref0,state0,ref1,state1,slot0,holders0,kind0,inc0,slot1,holders1,kind1,inc1,scan_version,scan_generation,remaining,blockers,finished,error,selected,matches,selection_finished,selection_error\n";
  auto observe=[&](unsigned trial,const char *event){read();policy<<trial<<','<<event<<','<<(*rt_reference_inventory(&data)).generation<<','<<(*rt_reference_binding(&data)).code_version<<','<<(*rt_reference_binding(&data)).closed<<','<<(*rt_reference_binding(&data)).incarnation<<','<<data.owner.next_handle;
   for(unsigned j=0;j<2;++j){auto &ref=*rt_reference_program(&data,j);policy<<','<<ref.handle<<','<<ref.state;}
   for(auto &slot:data.slots)policy<<','<<slot.record.code_version<<','<<slot.record.holders<<','<<slot.record.kind<<','<<slot.incarnation;
   policy<<','<<data.scan.retiring_version<<','<<data.scan.inventory_generation<<','<<data.scan.remaining<<','<<data.scan.blockers<<','<<data.scan.finished<<','<<data.scan.error<<','<<data.selection.selected<<','<<data.selection.matches<<','<<data.selection.finished<<','<<data.selection.error<<'\n';policy.flush();};
+#ifdef RT_REFERENCE_LAYOUT
+ ebpfos_link_contract contracts[2];for(unsigned variant=1;variant<=2;++variant){std::ifstream contract("/contract"+std::to_string(variant)+".bin",std::ios::binary);contract.read((char *)&contracts[variant-1],sizeof(data.contract));if(!contract)return 6;}data.contract=contracts[0];write();
+#else
  std::ifstream contract("/contract.bin",std::ios::binary);contract.read((char *)&data.contract,sizeof(data.contract));if(!contract)return 6;write();
+#endif
  bpf_object *objects[2]={};Blob holds[2],owned[2];int fds[2]={-1,-1},previous_fds[2]={-1,-1};unsigned variants[2]={};ebpfos_u64 previous_handles[2]={};
  std::vector<char> child_log(8192);std::ofstream programs("/output/programs.csv"),timings("/output/timings.csv"),ordinary("/output/ordinary.csv"),inflight("/output/inflight.csv");
  programs<<"load,index,variant,fd,program_id,btf_id,slots,jit_bytes,functions\n";timings<<"trial,load_ns,publication_ns,retirement_ns,close_to_publication_ns,release_to_join_ns\n";ordinary<<"iteration,entry_and_call_ns\n";
@@ -89,13 +115,28 @@ int main(int argc,char **argv)
   int other=index^1;
   // reuse_fd adopts the kernel's short display name. Retain the source map
   // object rather than searching its possibly renamed display name later.
+#ifdef RT_REFERENCE_LAYOUT
+  const char *section=variant==1?".data.layout.old":".data.layout.new";
+  auto *map=bpf_object__find_map_by_name(objects[index],section);auto *control_map=bpf_object__find_map_by_name(objects[index],".data.reference");if(!map || !control_map)std::exit(7);
+  if(compiled && bpf_map__reuse_fd(map,layout_memory[variant-1].fd))std::exit(7);
+  if(objects[other] && bpf_map__reuse_fd(control_map,holds[other].fd))std::exit(7);
+#else
   auto *map=source_bss(objects[index]);auto *control_map=bpf_object__find_map_by_name(objects[index],".data.reference");if(!map || !control_map)std::exit(7);
   if(objects[other] && (bpf_map__reuse_fd(map,owned[other].fd) || bpf_map__reuse_fd(control_map,holds[other].fd)))std::exit(7);
+#endif
   if(bpf_object__prepare(objects[index]))std::exit(7);
-  holds[index].locate(objects[index],control_map,".data.reference","rt_reference_hold",sizeof(rt_reference_hold));owned[index].locate(objects[index],map,".bss","rt_reference_owned",sizeof(rt_reference_owned));
+  holds[index].locate(objects[index],control_map,".data.reference","rt_reference_hold",sizeof(rt_reference_hold));
+#ifdef RT_REFERENCE_LAYOUT
+  owned[index].locate(objects[index],map,section,variant==1?"rt_reference_owned":"rt_reference_owned_v2",variant==1?sizeof(pcpu_block_md):sizeof(pcpu_block_md_v2));
+#else
+  owned[index].locate(objects[index],map,".bss","rt_reference_owned",sizeof(rt_reference_owned));
+#endif
   if(objects[other] && (holds[index].size!=holds[other].size || holds[index].offset!=holds[other].offset || owned[index].offset!=owned[other].offset))std::exit(7);
   if(!load_number){pcpu_block_md initial={};initial.first_free=128;initial.nr_bits=128;owned[index].write(&initial,sizeof(initial));native_reference_owned=initial;}
   auto *program=bpf_object__find_program_by_name(objects[index],"rt_pcpu_reference");if(!program)std::exit(7);read();data.load={};
+#ifdef RT_REFERENCE_LAYOUT
+  data.contract=contracts[variant-1];
+#endif
   data.load.description={(unsigned)bpf_program__type(program),bpf_program__flags(program)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(program),(unsigned)btf__fd(bpf_object__btf(objects[index])),bpf_program__func_info_cnt(program),(unsigned)child_log.size(),4,(unsigned long long)child_log.data()};
   if(data.load.description.instructions>1024 || data.load.description.functions>32)std::exit(7);
   memcpy(data.load.instructions,bpf_program__insns(program),data.load.description.instructions*sizeof(bpf_insn));memcpy(data.load.functions,bpf_program__func_info(program),data.load.description.functions*sizeof(bpf_func_info));
@@ -148,22 +189,64 @@ int main(int argc,char **argv)
   expect(invoke(RT_REF_SCAN,0,old_handle),0,"drain old");expect(invoke(RT_REF_SELECT,current),0,"wrong selected reference");
   expect(invoke(RT_REF_PUBLISH,candidate),-116,"selection/reference mismatch");observe(trial,"wrong_reference_refused");
   expect(invoke(RT_REF_SELECT,candidate),0,"reselect candidate");
-#ifdef RT_REFERENCE_EFFECTS
-  auto before_registry=data.registry;pcpu_block_md completed={};if(compiled)owned[current].read(&completed,sizeof(completed));else completed=native_reference_owned;
+#ifdef RT_REFERENCE_LAYOUT
+  auto completed=storage(variants[current]);auto before_registry=(*rt_reference_registry(&data));
+  auto cancelled_token=invoke(RT_REF_PUBLISH,candidate);if(cancelled_token<=0)return 14;
+  expect(invoke(RT_REF_RELEASE,candidate,rt_reference_program(&data,candidate)->handle),-11,"migration pins loaded candidate");
+  expect(invoke(RT_REF_BEGIN,1),-11,"migration keeps arrivals closed");
+  expect(invoke(RT_REF_MIG_COPY,candidate,cancelled_token),0,"copy actual owned object before cancellation");observe_migration(trial,"copied_before_cancel");
+  expect(invoke(RT_REF_MIG_ABORT,candidate,cancelled_token),-5,"cancel copied candidate");++cancelled_copies;
+  failures+=storage(variants[current])!=completed || memcmp(&before_registry,rt_reference_registry(&data),sizeof(before_registry))!=0 ||
+   rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);observe_migration(trial,"cancel_preserved_completed_old_state");
+  expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"prepare after cancellation");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh cancelled scan");
+  if(variants[current]==2){
+   expect(invoke(RT_REF_MIG_PREFIX),0,"set unsupported added field");auto unsupported=storage(2);
+   auto inverse_token=invoke(RT_REF_PUBLISH,candidate);if(inverse_token<=0)return 14;
+   expect(invoke(RT_REF_MIG_COPY,candidate,inverse_token),-34,"generated inverse refusal");++reverse_refusals;
+   expect(invoke(RT_REF_MIG_ABORT,candidate,inverse_token,34),-34,"abort refused inverse with its actual error");
+   failures+=storage(2)!=unsupported || !alive(fds[candidate]) || rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || data.migration.transaction.cursor.error!=-34;
+   observe_migration(trial,"unsupported_inverse_preserved_current_state");expect(invoke(RT_REF_MIG_PREFIX),0,"repair current added field");
+   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"prepare repaired inverse");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh repaired inverse scan");
+  }
+  expect(invoke(RT_REF_LEDGER_DAMAGE,candidate),0,"damage second publication predecessor");
+  auto rollback_token=invoke(RT_REF_PUBLISH,candidate);if(rollback_token<=0)return 14;
+  auto reserved_generation=rt_reference_inventory(&data)->generation;
+  expect(invoke(RT_REF_MIG_ABORT,candidate,cancelled_token),-116,"stale migration abort");
+  expect(invoke(RT_REF_MIG_PUBLISH,candidate,cancelled_token),-116,"stale migration publication");stale_migrations+=2;
+  expect(invoke(RT_REF_MIG_ABORT,current,rollback_token),-116,"wrong loaded reference cannot abort migration");
+  expect(invoke(RT_REF_MIG_PUBLISH,current,rollback_token),-116,"wrong loaded reference cannot publish migration");stale_migrations+=2;
+  failures+=rt_reference_inventory(&data)->generation!=reserved_generation || rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_MIGRATING || !alive(fds[candidate]);
+  expect(invoke(RT_REF_MIG_COPY,candidate,rollback_token),0,"copy before partial publication");
+  expect(invoke(RT_REF_MIG_PUBLISH,candidate,rollback_token),-116,"partial migration publication rollback");++rollbacks;
+  failures+=storage(variants[current])!=completed || memcmp(&before_registry,rt_reference_registry(&data),sizeof(before_registry))!=0 ||
+   rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);observe_migration(trial,"publication_rollback_preserved_old_state");observe_effects(trial,"rolled_back_with_loaded_candidate");
+  expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"prepare final migration");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh scan after migration rollback");
+#elif defined(RT_REFERENCE_EFFECTS)
+  auto before_registry=(*rt_reference_registry(&data));pcpu_block_md completed={};if(compiled)owned[current].read(&completed,sizeof(completed));else completed=native_reference_owned;
   expect(invoke(RT_REF_LEDGER_DAMAGE,candidate),0,"damage second inverse predecessor");
   expect(invoke(RT_REF_PUBLISH,candidate),-116,"partial effect publication rollback");++rollbacks;
-  failures+=memcmp(&before_registry,&data.registry,sizeof(before_registry))!=0 ||
+  failures+=memcmp(&before_registry,&(*rt_reference_registry(&data)),sizeof(before_registry))!=0 ||
    data.registrations[candidate].ledger.state!=EBPFOS_EFFECT_ROLLED_BACK || data.registrations[candidate].ledger.applied ||
    data.registrations[candidate].reference.state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);
   pcpu_block_md after_rollback={};if(compiled)owned[current].read(&after_rollback,sizeof(after_rollback));else after_rollback=native_reference_owned;
   failures+=memcmp(&completed,&after_rollback,sizeof(completed))!=0;observe_effects(trial,"rolled_back_with_loaded_candidate");
   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"reprepare effects");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh scan after rollback");
 #endif
-  auto started=std::chrono::steady_clock::now();expect(invoke(RT_REF_PUBLISH,candidate),0,"publish loaded reference");
+  auto started=std::chrono::steady_clock::now();
+#ifdef RT_REFERENCE_LAYOUT
+  auto published_token=invoke(RT_REF_PUBLISH,candidate);if(published_token<=0)return 14;
+  expect(invoke(RT_REF_MIG_COPY,candidate,published_token),0,"generated migration of actual owned state");
+  expect(invoke(RT_REF_MIG_PUBLISH,candidate,published_token),0,"publish loaded code and layout");
+#else
+  expect(invoke(RT_REF_PUBLISH,candidate),0,"publish loaded reference");
+#endif
   auto publication_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();
   auto switch_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-switch_started).count();++publications;observe(trial,"published");
 #ifdef RT_REFERENCE_EFFECTS
   observe_effects(trial,"published");
+#endif
+#ifdef RT_REFERENCE_LAYOUT
+  observe_migration(trial,"published_loaded_layout");
 #endif
   auto pending=invoke(RT_REF_BEGIN,1);if(pending<=0)return 11;
   expect(invoke(RT_REF_RELEASE,current,old_handle),-116,"stale drain retirement");failures+=!alive(old_fd);observe(trial,"stale_drain_preserved_old");
@@ -174,8 +257,8 @@ int main(int argc,char **argv)
   previous_handles[current]=old_handle;previous_fds[current]=old_fd;
 #ifdef RT_REFERENCE_EFFECTS
   ++removed_ledgers;observe_effects(trial,"old_exports_removed_new_exports_preserved");
-  auto new_registry=data.registry;expect(invoke(RT_REF_LEDGER_REMOVE,current),-114,"delayed duplicate ledger removal");
-  failures+=memcmp(&new_registry,&data.registry,sizeof(new_registry))!=0;observe_effects(trial,"duplicate_removal_refused");
+  auto new_registry=(*rt_reference_registry(&data));expect(invoke(RT_REF_LEDGER_REMOVE,current),-114,"delayed duplicate ledger removal");
+  failures+=memcmp(&new_registry,&(*rt_reference_registry(&data)),sizeof(new_registry))!=0;observe_effects(trial,"duplicate_removal_refused");
 #endif
   bpf_object__close(objects[current]);objects[current]=nullptr;
   expect(invoke(RT_REF_CHANGE,1,pending,EBPFOS_PENDING_ENTRY,0),0,"release pending");current=candidate;
@@ -192,9 +275,9 @@ int main(int argc,char **argv)
  expect(invoke(RT_REF_CLOSE),0,"close final");expect(invoke(RT_REF_SCAN,0,final_handle),0,"final drain");
 #ifdef RT_REFERENCE_EFFECTS
  expect(invoke(RT_REF_REGISTRY_DAMAGE,current),0,"damage owned current export");
- auto damaged_registry=data.registry;auto current_reference=*rt_reference_program(&data,current);auto current_binding=*rt_reference_binding(&data);
+ auto damaged_registry=(*rt_reference_registry(&data));auto current_reference=*rt_reference_program(&data,current);auto current_binding=*rt_reference_binding(&data);
  expect(invoke(RT_REF_REMOVE,current,final_handle),-116,"refuse unrepresentable removal inverse");++inverse_refusals;
- failures+=memcmp(&damaged_registry,&data.registry,sizeof(damaged_registry))!=0 ||
+ failures+=memcmp(&damaged_registry,&(*rt_reference_registry(&data)),sizeof(damaged_registry))!=0 ||
   memcmp(&current_reference,rt_reference_program(&data,current),sizeof(current_reference))!=0 ||
   memcmp(&current_binding,rt_reference_binding(&data),sizeof(current_binding))!=0 || !alive(final_fd);
  observe_effects(8,"inverse_refused_reference_and_closed_binding_preserved");observe(8,"inverse_refused");
@@ -203,9 +286,12 @@ int main(int argc,char **argv)
 #endif
  expect(invoke(RT_REF_REMOVE,current,final_handle),0,"remove final entry/reference");errno=0;int checked=fcntl(final_fd,F_GETFD);failures+=checked>=0 || errno!=EBADF;++closed;observe(8,"removed_final");
 #ifdef RT_REFERENCE_EFFECTS
- ++removed_ledgers;for(auto &cell:data.registry.cells)failures+=cell.owner || cell.target || cell.incarnation;
+ ++removed_ledgers;for(auto &cell:(*rt_reference_registry(&data)).cells)failures+=cell.owner || cell.target || cell.incarnation;
  observe_effects(8,"final_exports_and_reference_removed");
  std::ofstream("/output/effect-verdict.csv")<<"partial_rollbacks,removed_ledgers,inverse_refusals,failures\n"<<rollbacks<<','<<removed_ledgers<<','<<inverse_refusals<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_LAYOUT
+ std::ofstream("/output/migration-verdict.csv")<<"cancelled_copies,reverse_refusals,stale_commands,publications,failures\n"<<cancelled_copies<<','<<reverse_refusals<<','<<stale_migrations<<','<<publications<<','<<failures<<'\n';
 #endif
  bpf_object__close(objects[current]);if(manager_object)bpf_object__close(manager_object);
  std::ofstream("/output/verdict.csv")<<"loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures\n"<<9<<','<<publications<<','<<calls<<','<<closed<<','<<stale<<','<<reused<<','<<blocked<<','<<failed_loads<<','<<failures<<'\n';

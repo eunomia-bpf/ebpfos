@@ -250,3 +250,21 @@ superseded and duplicate removal, and damaged-current removal refusal/retry in
 separate KVM guests. These two runtime exports describe directly linked private
 source call sites; the selected Linux helper registers no callbacks, timers or
 work. General source registration discovery and live Linux routing remain open.
+
+`compiled/program_migration.c` couples independently loaded registrations to
+the existing migration writer. Begin takes the candidate's actual journal,
+checks its selected load handle and pins its reference in the migrating state.
+Generated copying and advance occur while the closed, drained writer is reserved.
+Abort retains the descriptor as prepared; commit publishes it and archives the
+actual completed journal with that reference before another transaction starts.
+Saved tokens and the loaded candidate must both match. A failed inverse keeps
+the writer and reference reserved for repair. Cold-owner serialization covers
+the reference/journal updates after the underlying writer operation returns;
+ordinary source calls read none of this metadata.
+[Loaded layout analysis/CSVs](../experiments/rt-component-runtime/loaded-layout-analysis.md)
+compare original allocator source in independently loaded 32/40-byte graphs,
+actual map-state migration, cancellation, publication rollback, checked reverse
+migration and old-descriptor retirement. One private object has no escaping
+aliases; both inactive storage allocations stay resident. Complete Linux object
+and producer discovery, pointer rebasing, physical reclamation, compiled ELF/BTF
+preparation and live BusyBox-path routing remain open.

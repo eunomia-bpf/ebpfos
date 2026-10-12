@@ -5,6 +5,10 @@
 #endif
 #define SEC(s) __attribute__((section(s),used))
 struct rt_reference_data rt_reference_data;
+#if defined(RT_REFERENCE_LAYOUT) && !defined(EBPFOS_LOAD_NATIVE_ORACLE)
+struct pcpu_block_md rt_reference_owned SEC(".data.layout.old")={0};
+struct pcpu_block_md_v2 rt_reference_owned_v2 SEC(".data.layout.new")={0};
+#endif
 SEC("syscall") int rt_reference_manager(const struct rt_reference_request *request)
 {
  if(request->index>=2)return -22;
@@ -26,8 +30,8 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
   if(!result)result=ebpfos_link_consider(&data->selection,&data->contract,rt_reference_program(data,index)->handle);
   if(!result)result=ebpfos_link_finish(&data->selection);
   if(!result)result=ebpfos_effect_begin(&data->registrations[index].ledger,rt_reference_program(data,index)->handle,2);
-  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&data->registrations[index].ledger,&data->registry,i,rt_reference_program(data,index)->handle);
-  if(!result)result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,&data->registrations[index],&data->registry);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&data->registrations[index].ledger,rt_reference_registry(data),i,rt_reference_program(data,index)->handle);
+  if(!result)result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,&data->registrations[index],rt_reference_registry(data));
 #else
   if(rt_reference_binding(data)->code_version || rt_reference_program(data,index)->state!=EBPFOS_PROGRAM_PREPARED)return -22;
   /* Fixture bootstrap only. Later publication uses the complete cold scan. */
@@ -49,22 +53,36 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
   if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(rt_reference_inventory(data)));break;
  }
 #ifdef RT_REFERENCE_EFFECTS
- case RT_REF_PUBLISH:result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,&data->registrations[index],&data->registry);break;
- case RT_REF_RELEASE:result=ebpfos_program_release_effects(&data->domain,&data->scan,&data->registrations[index],&data->registry,request->expected);break;
- case RT_REF_REMOVE:result=ebpfos_program_remove_effects(&data->domain,&data->scan,&data->registrations[index],&data->registry,request->expected);break;
+#ifdef RT_REFERENCE_LAYOUT
+ case RT_REF_PUBLISH:
+  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
+  result=ebpfos_program_migration_begin(&data->domain,&data->scan,&data->migration,&data->registrations[index]);break;
+ case RT_REF_MIG_COPY:
+  if(data->migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING || data->migration.transaction.cursor.token!=request->expected)return -116;
+  if(data->migration.transaction.cursor.selected_version!=rt_reference_program(data,index)->handle || rt_reference_program(data,index)->state!=EBPFOS_PROGRAM_MIGRATING)return -116;
+  result=index?rt_migrate_forward(&rt_reference_owned,&rt_reference_owned_v2):rt_migrate_reverse(&rt_reference_owned_v2,&rt_reference_owned);
+  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);break;
+ case RT_REF_MIG_ABORT:result=ebpfos_program_migration_abort(&data->domain,&data->migration,&data->registrations[index],request->expected,-(int)(request->from?request->from:5));break;
+ case RT_REF_MIG_PUBLISH:result=ebpfos_program_migration_publish(&data->domain,&data->migration,&data->registrations[index],request->expected);break;
+ case RT_REF_MIG_PREFIX:rt_reference_owned_v2.reserved^=1;result=0;break;
+#else
+ case RT_REF_PUBLISH:result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,&data->registrations[index],rt_reference_registry(data));break;
+#endif
+ case RT_REF_RELEASE:result=ebpfos_program_release_effects(&data->domain,&data->scan,&data->registrations[index],rt_reference_registry(data),request->expected);break;
+ case RT_REF_REMOVE:result=ebpfos_program_remove_effects(&data->domain,&data->scan,&data->registrations[index],rt_reference_registry(data),request->expected);break;
  case RT_REF_LEDGER_PREPARE:
   result=ebpfos_effect_begin(&data->registrations[index].ledger,rt_reference_program(data,index)->handle,2);
-  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&data->registrations[index].ledger,&data->registry,i,rt_reference_program(data,index)->handle);break;
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&data->registrations[index].ledger,rt_reference_registry(data),i,rt_reference_program(data,index)->handle);break;
  case RT_REF_LEDGER_DAMAGE:
   data->registrations[index].ledger.records[1].before.target^=1;result=0;break;
  case RT_REF_LEDGER_REPAIR:
   data->registrations[index].ledger.records[1].before.target^=1;result=0;break;
  case RT_REF_REGISTRY_DAMAGE:
-  data->registry.cells[1].target^=1;result=0;break;
+  rt_reference_registry(data)->cells[1].target^=1;result=0;break;
  case RT_REF_LEDGER_REMOVE:
   /* Diagnostic repeat of an old removal, under the inventory writer. */
   {ebpfos_u64 generation;result=claim(rt_reference_inventory(data),&generation);
-   if(!result){result=ebpfos_effect_remove(&data->registrations[index].ledger,&data->registry);release(rt_reference_inventory(data),generation);}break;}
+   if(!result){result=ebpfos_effect_remove(&data->registrations[index].ledger,rt_reference_registry(data));release(rt_reference_inventory(data),generation);}break;}
 #else
  case RT_REF_PUBLISH:result=ebpfos_program_reference_publish(rt_reference_inventory(data),rt_reference_binding(data),&data->scan,&data->selection,rt_reference_program(data,index));break;
  case RT_REF_RELEASE:result=ebpfos_program_reference_release(rt_reference_inventory(data),rt_reference_binding(data),&data->scan,rt_reference_program(data,index),request->expected);break;

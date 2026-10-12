@@ -514,3 +514,17 @@ allocator state under actual BusyBox workload; live-path replacement is zero.
 python3 experiments/rt-component-runtime/run_load.py --effects --out results/rt-loaded-effects-NEW
 python3 experiments/rt-component-runtime/extract_loaded_effects.py
 ```
+
+[Independent loading with layout migration](loaded-layout-analysis.md) connects
+actual loaded allocator programs to the existing BTF-generated 32-to-40-byte
+migration, inverse and publication journal. Separate native/eBPF KVM matches
+eight layout publications and 272 source calls. Cancellation and partial
+publication retain completed old state and the candidate descriptor; unsupported
+reverse migration refuses, and stale tokens or another loaded reference cannot
+publish or abort the current migration. Ordinary source calls access their typed
+owned map directly. Live BusyBox-path replacement remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --layout --out results/rt-loaded-layout-NEW
+python3 experiments/rt-component-runtime/extract_loaded_layout.py
+```

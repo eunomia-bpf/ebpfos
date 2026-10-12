@@ -49,6 +49,29 @@ def retained_blob(run, name):
     raise FileNotFoundError('missing retained artifact '+name+' in '+str(archive))
 
 
+def retained_work_members(run, names):
+    """Stream only selected build members from a direct or nested work archive."""
+    run=Path(run);names=set(names)
+    def selected(stream):
+        result={}
+        for member in stream:
+            name=Path(member.name).name
+            if member.isfile() and name in names:
+                result[name]=stream.extractfile(member).read()
+        if result.keys()!=names:raise FileNotFoundError('missing selected work members: '+str(names-result.keys()))
+        return result
+    if (run/'work.tar.gz').is_file():
+        with tarfile.open(run/'work.tar.gz','r|gz') as stream:return selected(stream)
+    archive=run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
+    base=archive.name.removesuffix('.tar.gz')
+    with tarfile.open(archive,'r|gz') as outer:
+        for member in outer:
+            path=Path(member.name)
+            if member.isfile() and path.parent.name==base and path.name=='work.tar.gz':
+                with tarfile.open(fileobj=outer.extractfile(member),mode='r|gz') as inner:return selected(inner)
+    raise FileNotFoundError('missing retained work archive in '+str(archive))
+
+
 def restore_work_compiler(stream, compiler, names):
     compiler.mkdir();restored=set()
     for member in stream:

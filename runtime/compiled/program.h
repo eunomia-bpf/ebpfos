@@ -3,7 +3,8 @@
 #define EBPFOS_COMPILED_PROGRAM_H
 #include "load.h"
 #include "execution.h"
-enum ebpfos_program_reference_state { EBPFOS_PROGRAM_EMPTY, EBPFOS_PROGRAM_PREPARED, EBPFOS_PROGRAM_PUBLISHED };
+enum ebpfos_program_reference_state { EBPFOS_PROGRAM_EMPTY, EBPFOS_PROGRAM_PREPARED, EBPFOS_PROGRAM_PUBLISHED,
+ EBPFOS_PROGRAM_MIGRATING };
 struct ebpfos_program_owner { ebpfos_u64 next_handle; };
 struct ebpfos_program_reference { ebpfos_u64 handle; unsigned int fd,state; };
 /* One serialized cold owner retains each descriptor exclusively; references,

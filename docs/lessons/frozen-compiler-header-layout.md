@@ -496,3 +496,13 @@ is not a complete external-module build environment.
 [Container argument controls/CSV](../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) initially froze a live implementation with a not-yet-published `inlineSources` header and failed compilation. The successful snapshot archives the complete committed componentizer at `b6e3c547e`, then overlays only the owned changes. The six upstream BPF selftest cases also needed the SDK's `BPF_NO_KFUNC_PROTOTYPES` switch to avoid stale generated kfunc declarations; their successful frontend compile is not a selftest execution. Failed and corrected logs remain in `results/v-container-20261012/host-and-source.tar.gz`.
 
 The [original container scoped check/CSV](../../experiments/v-verifier/CONTAINER-SCOPED-20261012.md) repeats that recipe mismatch: the live runner asks older WK plugins for `ebpfos-source-loop-progress`, which they lack. Replaying the actual `wk-20261012T212637Z` lowering stages emits all five selected original callbacks. This host correction supplies no original KVM admission or whole-image gain; failed and corrected commands remain compressed in `results/v-container-scope-20261012/`.
+
+RT's [independently loaded layouts/CSVs](../../experiments/rt-component-runtime/loaded-layout-analysis.md)
+repeat the archive trap for selected source providers. Host run 02 tried a
+completed run's direct `work.tar.gz` after it had been packed inside its outer
+results archive. The shared orchestration reader now streams either form and
+restores only the named allocator providers/native references; no complete work
+tree or canonical input is unpacked. Runs 03/04 and the effect-only regression
+complete separate KVM comparisons with the retained compiler and source bodies.
+Run 01 separately records the authored runtime file's missing errno include,
+fixed by including its actual dependency; neither setup failure ran a guest.
