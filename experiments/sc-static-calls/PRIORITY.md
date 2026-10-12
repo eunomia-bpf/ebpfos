@@ -1,10 +1,10 @@
 # SC call barriers, current priorities
 
-Completed WK `115821`: **18,287 compiled / 3,179 admitted / 2,873 closed**
-of 20,965 originals. Its compiler and verifier contexts both changed; no
-isolated SC gain. [Full result and CSV](../../docs/history/wk-runs/wk-20261012T115821Z.md),
-[named changes](../../docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv).
-WK alone measures full runs; the next wave uses SC's fixed-memory image.
+Completed WK `163930`: **18,309 compiled / 3,184 admitted / 2,872 closed**
+of 20,965 originals. Its sole admission/closure loss is U's `tk_xtime_add`;
+there is no new SC-owned loss. [Completed named delta/CSV](../../docs/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md).
+WK's sole native wave uses eleven imports; its admission/closure results remain
+pending. This lane runs only scoped checks.
 
 Regressions first: `use_tsc_delay`, `use_tpause_delay`, `use_mwaitx_delay`,
 `read_current_timer` still need their callback storage closed before encoding.
@@ -12,28 +12,37 @@ The saved failures stop at missing callable BTF, before checking the bodies.
 Required facts remain the INT3 saved-frame argument relation and generated
 native-address reader/writer flows; neither symbol absence nor deleting module
 assembly supplies them. [Named losses/CSV](WK-032234-READBACK-20261012.md),
-[address exposure/CSV](NATIVE-ADDRESS-EXPOSURE-20261012.md).
+[address exposure/CSV](NATIVE-ADDRESS-EXPOSURE-20261012.md). The
+[initializer check/CSV](NATIVE-DELAY-IDENTITIES-20261012.md) additionally finds
+skipped native function data relocations. The provisional prototype repair
+reaches map ownership for one caller; no body admits. Materialize the stored
+identities before adding delay registrations or restoring encoding.
 
 After those regressions, APIC read/write retain the coordinator's priority,
 then clock read. Counts overlap; they cannot be summed or treated as gains.
 
-| Barrier | CORE roots | Historical image roots | Current compiled closures blocked |
+| Barrier or nominal ops family | CORE roots | Original roots | WK compiled closures blocked |
 |---|---:|---:|---:|
-| `__const_udelay` / `delay_fn` | 1586 | 14894 | 13230 |
-| `__ebpfos_bound_apic_call_read` | 1584 | 14893 | 13234 |
-| `ktime_get_with_offset` / `clocksource.read` | 1583 | 14884 | 13206 |
-| `fwnode_operations.get_parent` | 1582 | 14871 | — |
-| `fwnode_operations.put` | 1582 | 14864 | — |
-| `pmu.pmu_enable` | 1581 | 14859 | — |
-| `pmu.pmu_disable` | 1581 | 14858 | — |
-| `__ebpfos_bound_apic_call_write` | 1577 | 14874 | 13215 |
+| `fwnode_operations.get_parent` | 1596 | 15014 | — |
+| `fwnode_operations.put` | 1596 | 15007 | — |
+| `pmu.pmu_enable` | 1595 | 15002 | — |
+| `pmu.pmu_disable` | 1595 | 15001 | — |
+| `__const_udelay` / `delay_fn` | 1593 | 15010 | 13269 |
+| `ktime_get_with_offset` / `clocksource.read` | 1593 | 15005 | 13268 |
+| `wait_queue_entry.func` | 1592 | 14998 | — |
+| `fwnode_property_read_int_array` | 1591 | 15005 | 13267 |
+| `__ebpfos_bound_apic_call_read` | 1591 | 14994 | 13258 |
+| `__ebpfos_bound_apic_call_write` | 1591 | 14994 | 13258 |
+| `devres.release` / `dr_node_release` | 1591 | 14996 | 13269 |
 
-CORE/image columns retain the frozen `032234` graph's **1,928 CORE members /
-21,462 historical roots**; compiled blockers are WK `115821`'s current ranking.
-[Source ranking CSV](priority-032234-20261012.csv),
+CORE/original columns use saved `163930` literal reach through its auxiliaries:
+**1,928 frozen CORE image members, 1,924 exact original-name joins / 20,965
+original roots**. Ops rows union actual unresolved-call sites by field label;
+this is a ranking family, not an ABI identity or closed target set. Compiled
+blockers are WK's final overlapping sets and cannot be attributed to one field.
+[Current ranking/check CSV](native-delay-identities-20261012.csv),
 [current WK barrier table](../wk-whole-kernel/STATUS.md).
-WK also ranks `fwnode_property_read_int_array` at 13,205 compiled closures;
-that function's count is not attributed to one particular operations field.
+[Earlier frozen ranking](priority-032234-20261012.csv) remains historical.
 
 APIC boot registrations already retain both non-NULL targets for each binding.
 The matching full-image authority table leaves these writers:

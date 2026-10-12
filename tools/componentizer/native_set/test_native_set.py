@@ -164,6 +164,20 @@ NATIVE_ALIAS(__SCT__sample, __SCT__sample)
            'EBPFOS_STATIC_BINDINGS_OUT': str(work / 'static-bindings.json'),
            'EBPFOS_STATIC_CALL_OUT': str(work / 'static-discovery.json')}
     static = '-load-pass-plugin=' + str(static_plugin.resolve())
+    failed = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types', work / 'static-source.bc',
+                 '-disable-output', env=env, good=False)
+    assert 'unmaterialized native function address in global initializer sample_reference' in failed.stderr
+    print('native_static_call_data_initializer_refusal PASS')
+    # Keep the code-reference checks separate from the unsupported stored
+    # address. Removing a test initializer supplies no source/runtime credit.
+    source = source.replace(
+        'const struct binding_reference { binding_function call; } sample_reference = { __SCT__sample };',
+        'struct binding_reference { binding_function call; };')
+    (work / 'static-source.c').write_text(source + '''
+extern long __ebpfos_bound_sample(long);
+long early_bound_caller(long n) { return __ebpfos_bound_sample(n); }
+''')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'static-source.c', '-o', work / 'static-source.bc')
     run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'static-source.bc',
         '-o', work / 'static-native.bc', env=env)
     before = run('llvm-dis', work / 'static-native.bc', '-o', '-').stdout
@@ -459,6 +473,27 @@ define i1 @caller(i64 %n) {
                      '-disable-output', env=env, good=False)
         assert 'callsite ABI differs' in failed.stderr, failed.stderr
         print('callsite_abi_refusal PASS')
+        # A native declaration does not relocate its address into global
+        # data. Preserve that initialization obligation; retention lists
+        # alone have no runtime initializer to materialize.
+        identity_prefix = 'target datalayout = "e-p:64:64"\ndeclare i1 @native_bool(i32)\n'
+        for name, initializer in (
+                ('pointer', '@slot = global ptr @native_bool'),
+                ('aggregate', '@slot = global { i64, [1 x ptr] } { i64 7, [1 x ptr] [ptr @native_bool] }'),
+                ('integer', '@slot = global i64 ptrtoint (ptr @native_bool to i64)')):
+            path = work / ('native-initializer-' + name + '.ll')
+            path.write_text(identity_prefix + initializer + '\n')
+            failed = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types', path,
+                         '-disable-output', env=env, good=False)
+            assert 'unmaterialized native function address in global initializer slot' in failed.stderr, failed.stderr
+            print('native_initializer_' + name + '_refusal PASS')
+        for name in ('llvm.used', 'llvm.compiler.used'):
+            path = work / ('native-retention-' + name + '.ll')
+            path.write_text(identity_prefix + '@' + name +
+                            ' = appending global [1 x ptr] [ptr @native_bool], section "llvm.metadata"\n')
+            run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
+                '-disable-output', env=env)
+            print('native_initializer_' + name + '_retention PASS')
         for name, source, expected in [
                 ('fastcc_width', 'declare fastcc i1 @native_bool(i64)', 'source ABI differs'),
                 ('target_convention', 'declare x86_fastcallcc i1 @native_bool(i32)', 'source ABI differs'),

@@ -314,3 +314,9 @@ The [original inline CR4 check/CSV](../experiments/sc-static-calls/NATIVE-INLINE
 adds list-driven original header-body retention and exact zero-argument scalar
 frame restoration. Two original TLB callers load; the other three retain
 map-ownership or ordinary-callee barriers. Hardware calls were not executed.
+
+The [delay initializer check/CSV](../experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
+finds that importing a native function does not materialize its address in
+global data: libbpf skips the emitted data relocation. Emission now refuses
+remaining native data addresses after callback lowering; retention lists remain valid.
+No delay registration or original admission is added by this check.

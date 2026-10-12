@@ -1,0 +1,42 @@
+category,function,stage,rc,core_roots,image_original_roots,wk_compiled_closures_blocked,evidence,detail
+saved WK ranking,__const_udelay,,,1593,15010,13269,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,__ebpfos_bound_apic_call_read,,,1591,14994,13258,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,__ebpfos_bound_apic_call_write,,,1591,14994,13258,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,fwnode_property_read_int_array,,,1591,15005,13267,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,dr_node_release,,,1591,14996,13269,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,do_swap,,,1591,15000,13264,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,ktime_get_with_offset,,,1593,15005,13268,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,delay_loop,,,1594,15015,,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,delay_tsc,,,1591,14994,,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+saved WK ranking,delay_halt,,,1,10,6,latest-ranking.json.gz,"overlapping literal source reach; final compiled blocker count is WK summary, not a gain"
+KVM load only,read_current_timer,open,-2,,,,original-before.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_mwaitx_delay,open,-2,,,,original-before.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_tpause_delay,open,-2,,,,original-before.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_tsc_delay,open,-2,,,,original-before.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,read_current_timer,open,-2,,,,provisional-after.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_mwaitx_delay,open,-2,,,,provisional-after.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_tpause_delay,open,-2,,,,provisional-after.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+KVM load only,use_tsc_delay,load,-16,,,,provisional-after.verifiers.tar.gz,body unmeasured; guest completed with four failures; no program executed
+corrected compiler,use_tsc_delay,final type recovery,-6,,,,guard-original-refusals.json.gz,remaining delay_fn initializer refused after callback lowering; no output; proposed delay entries unregistered
+corrected compiler,use_tpause_delay,final type recovery,-6,,,,guard-original-refusals.json.gz,remaining delay_fn initializer refused after callback lowering; no output; proposed delay entries unregistered
+corrected compiler,use_mwaitx_delay,final type recovery,-6,,,,guard-original-refusals.json.gz,remaining delay_fn initializer refused after callback lowering; no output; proposed delay entries unregistered
+corrected compiler,read_current_timer,final type recovery,-6,,,,guard-original-refusals.json.gz,remaining delay_fn initializer refused after callback lowering; no output; proposed delay entries unregistered
+host controls,48 groups,passed,0,,,,guard-host-controls-corrected.json.gz,"three aggregate/scalar native initializer refusals, static-trampoline initializer refusal, two retention positives; existing checks pass"
+before compiler,new refusal control,incorrect acceptance,1,,,,before-guard-new-controls.json.gz,old compiler imports native_bool despite its unresolved data initializer
+compatibility,__native_tlb_flush_global,unchanged bitcode,0,,,,existing-native-type-compatibility.json.gz,final type-pass bitcode remains identical; NativeSet stage is also unchanged
+compatibility,__flush_tlb_all,unchanged bitcode,0,,,,existing-native-type-compatibility.json.gz,final type-pass bitcode remains identical; NativeSet stage is also unchanged
+compatibility,cr4_init,unchanged bitcode,0,,,,existing-native-type-compatibility.json.gz,final type-pass bitcode remains identical; NativeSet stage is also unchanged
+compatibility,cache_disable,unchanged bitcode,0,,,,existing-native-type-compatibility.json.gz,final type-pass bitcode remains identical; NativeSet stage is also unchanged
+compatibility,cache_enable,unchanged bitcode,0,,,,existing-native-type-compatibility.json.gz,final type-pass bitcode remains identical; NativeSet stage is also unchanged
+compiler dependencies,57 included project files,all match HEAD,0,,,,compiler-dependencies.json.gz,new helper and own CPP changes compared separately; foreign shared CPP edits excluded
+actual KVM image,thirteen registered entries,load only,,,,,provisional-after.identity.json.gz,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+frozen CORE membership,1928,exact original name join,1924,,,,latest-ranking.json.gz,1928 image members; 123 auxiliary rows excluded; initial unfiltered query retained
+ELF initialization,delay_fn,unmaterialized,,,,,provisional-after.serial.log.gz,libbpf skips .rel.data; initializer-only delay_loop has no object FUNC BTF; no corrupted execution claimed
+ops family ranking,struct fwnode_operations.get_parent,,,1596,15014,,latest-ranking.json.gz,actual unresolved-call-site union; 13 source callers; overlapping literal reach
+ops family ranking,struct fwnode_operations.put,,,1596,15007,,latest-ranking.json.gz,actual unresolved-call-site union; 13 source callers; overlapping literal reach
+ops family ranking,struct pmu.pmu_enable,,,1595,15002,,latest-ranking.json.gz,actual unresolved-call-site union; 15 source callers; overlapping literal reach
+ops family ranking,struct pmu.pmu_disable,,,1595,15001,,latest-ranking.json.gz,actual unresolved-call-site union; 13 source callers; overlapping literal reach
+ops family ranking,struct wait_queue_entry.func,,,1592,14998,,latest-ranking.json.gz,actual unresolved-call-site union; 1 source callers; overlapping literal reach
+ops family ranking,struct fwnode_operations.property_read_int_array,,,1591,15005,,latest-ranking.json.gz,actual unresolved-call-site union; 1 source callers; overlapping literal reach
+ops family ranking,struct devres.release,,,1591,14996,,latest-ranking.json.gz,actual unresolved-call-site union; 1 source callers; overlapping literal reach
+ranking checks,49 forward/reverse memberships,passed,0,,,,latest-ranking.json.gz,seven affected/leaf original roots for seven ops families

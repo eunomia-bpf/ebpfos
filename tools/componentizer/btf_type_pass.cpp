@@ -27,6 +27,7 @@
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
 #include "native_set/forwarded_addresses.h"
+#include "native_set/initializer_references.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -1175,6 +1176,14 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
+    // Callback encoding and source lowering may materialize an initializer.
+    // Refuse only native addresses still present at the final type stage.
+    SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
+    for(unsigned kind=0;kind<metadataKinds.size();++kind)if(metadataKinds[kind]=="ebpfos.native.entry")
+      for(Function &function:module)if(function.isDeclaration() && function.getMetadata(kind))
+        if(auto *global=ebpfos::native_set::nativeDataInitializer(function))
+          report_fatal_error(Twine("native function ")+function.getName()+
+              ": unmaterialized native function address in global initializer "+global->getName());
     ImageTypes types(path,module.getDataLayout());
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");

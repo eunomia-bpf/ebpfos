@@ -73,6 +73,19 @@ not remote allocation validity. Four paired KVM loads retain both rejections;
 Raw `results/u-cpu-template-addresses-20261011/` retains source IR, complete
 verifier messages and identities. Scalar CPU deltas remain scalars.
 
+## Native function initializer recurrence, 2026-10-12
+
+The [delay identity check/CSV](../../experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
+imports actual BTF prototypes but leaves a native function-pointer initializer
+in `.rel.data`, which libbpf explicitly skips. An initializer-only extern also
+has no emitted FUNC BTF. Two complete KVM guests check four original callers;
+none reaches an admitted body, and no initialization is executed. The final type stage
+refuses these unmaterialized native values before output, through nested
+aggregate/cast/alias constants; `llvm.used` and `llvm.compiler.used` remain
+compiler retention. Forty-eight host groups pass; existing CR4 bitcode is
+unchanged. A prototype or code relocation cannot stand in for a stored source
+address. Raw: `results/sc-native-delay-identities-20261012/` (compressed).
+
 ## Related lessons
 
 [Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](frozen-compiler-header-layout.md).
