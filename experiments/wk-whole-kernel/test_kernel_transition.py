@@ -128,6 +128,35 @@ class Transition(unittest.TestCase):
                 execute.assert_not_called()
             self.assertTrue(marker.exists())
 
+    def test_queued_archive_replaces_prior_guest_override(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            archive = image/'tools/libbpf.a'; archive.parent.mkdir(); archive.write_bytes(b'new archive')
+            native = image/'native.def'; native.write_text('NATIVE_FUNCTION(f, f, 0)\n')
+            marker.write_text(json.dumps(dict(kernel_build=str(image), libbpf_archive=str(archive), native_set=str(native))))
+            with patch.dict(kernel_transition.os.environ, {'EBPFOS_LIBBPF_ARCHIVE':'old-guest.a'}):
+                with patch.object(kernel_transition.os, 'execv') as execute:
+                    kernel_transition.refresh(args, runner)
+                execute.assert_called_once()
+                self.assertEqual(kernel_transition.os.environ['EBPFOS_LIBBPF_ARCHIVE'], str(archive.resolve()))
+                argv = execute.call_args.args[1]
+                self.assertEqual(argv[argv.index('--native-set')+1], str(native.resolve()))
+                self.assertEqual(argv[argv.index('--kernel-build')+1], str(image.resolve()))
+
+    def test_missing_queued_archive_preserves_request_and_prior_override(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            marker.write_text(json.dumps(dict(kernel_build=str(image), libbpf_archive=str(image/'missing.a'))))
+            with patch.dict(kernel_transition.os.environ, {'EBPFOS_LIBBPF_ARCHIVE':'old-guest.a'}):
+                with patch.object(kernel_transition.os, 'execv') as execute:
+                    with self.assertRaisesRegex(RuntimeError, 'libbpf archive is missing'):
+                        kernel_transition.refresh(args, runner)
+                    execute.assert_not_called()
+                self.assertEqual(kernel_transition.os.environ['EBPFOS_LIBBPF_ARCHIVE'], 'old-guest.a')
+            self.assertTrue(marker.exists())
+
     def test_descriptor_refresh_missing_image_keeps_request(self):
         with tempfile.TemporaryDirectory() as directory:
             runner, args, baseline, image, marker = self.setup(directory, alternate=True)

@@ -1,0 +1,11 @@
+metric,value
+controls_passed,10
+new_kvm_runs,0
+candidate_image,.build/sc-native-set/image
+config_delta,{}
+default_archive,.build/sc-native-set/source/tools/lib/bpf/libbpf.a
+default_archive_exists,false
+matching_archive,.build/sc-native-set/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+matching_archive_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+image_sha256,122c6444e8aa770b6e12bcd1d1b902f488b370d8714afdecc0037c3efe8da194
+handoff_queued,false

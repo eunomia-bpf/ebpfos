@@ -57,6 +57,11 @@ def refresh(args, runner):
     for path in [build / 'vmlinux', build / 'arch/x86/boot/bzImage']:
         if not path.is_file():
             raise RuntimeError('guest refresh image build is incomplete: ' + str(path))
+    archive = request.get('libbpf_archive')
+    if archive:
+        archive = Path(archive).resolve()
+        if not archive.is_file():
+            raise RuntimeError('guest refresh libbpf archive is missing: ' + str(archive))
     # Fresh source compilation consumes the new descriptor BTF. Never replay
     # numeric KOperation bindings or the old image's permission table.
     argv = [sys.executable, str(runner.HERE / 'run.py'), '--jobs', str(args.jobs),
@@ -69,6 +74,8 @@ def refresh(args, runner):
         argv.extend(['--load-jobs', str(args.load_jobs)])
     if args.publish:
         argv.append('--publish')
+    if archive:
+        os.environ['EBPFOS_LIBBPF_ARCHIVE'] = str(archive)
     marker.rename(marker.with_suffix('.running.json'))
     print('completed baseline/timing; refreshing sole guest descriptors: ' + str(build), flush=True)
     os.execv(sys.executable, argv)
