@@ -5,9 +5,6 @@
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "f75e03849e1d349cb9c2ed6c784690f4328c56ed4f7d75aaa50868f18ab4c122",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T150408728268Z",
-        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
         "compiler_diagnostic": "opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
@@ -32,9 +29,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "ecac0740cf67fc56fca42299515ca27cb0ff0dfadf0b134a8dd453876eaa168d",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T150408728268Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -67,8 +61,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "6bb21dbbde74961495788b0083256fa19cec6c5859b11c1a3c870b448ee615de",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -157,9 +149,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "866042605d4a6268ca9b106b63ff10c0bbd5e7ffa639530847be05a3cac6222a",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T150408728268Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -190,8 +179,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "c73c686c27c6e26de2dc4194fe380fbdf4d51a479951abc79611031dc62a9254",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -231,9 +218,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "62aae0bcf5e3f0de86d0d8f5b721477b882a3c9d509972ef8d1e8ee19f0fc37c",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T150408728268Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -276,8 +260,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "079ba420323256bfeeefe54cce432e220776db0fec6f94bad1c115a685a3465d",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -312,6 +294,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T154610684777Z",
-  "note": "Pushed rules `247a802af5d4`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T154610684777Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T155533332312Z",
+  "note": "Pushed rules `314ce23d9b80`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T155533332312Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
