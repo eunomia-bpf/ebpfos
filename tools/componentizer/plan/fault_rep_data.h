@@ -21,7 +21,11 @@ inline void emitFaultRepData(StringRef directory) {
     semantics+="u64=remaining-count;forward-sequential-byte-accesses;source-flags-preserved";
     header+="#define EBPFOS_FAULT_REP_MOVSB_SHA256_"+std::to_string(type)+" { "+cBytes(digest(semantics))+" }\n";
   }
-  auto wordSetup=nativeBytes("movq %rsi,%rcx\nshrq $3,%rcx\nmovq %rdx,%rsi");
+  // The ABI supplies a checked byte footprint, whereas MOVSQ consumes an
+  // element count. SHR changes arithmetic flags; REP MOVS does not. Save the
+  // current flags internally around that conversion, never caller-supplied
+  // flag bits. Both stack operations finish before the faulting instruction.
+  auto wordSetup=nativeBytes("movq %rsi,%rcx\npushfq\nshrq $3,%rcx\npopfq\nmovq %rdx,%rsi");
   auto wordMove=encode("rep movsq");
   if (wordMove.size()!=1 || wordMove.front().opcode!="MOVSQ")
     report_fatal_error("REP word fault recipe must contain one MOVSQ");
@@ -32,10 +36,10 @@ inline void emitFaultRepData(StringRef directory) {
   header+="#define EBPFOS_FAULT_REP_MOVSQ_INSN "+std::to_string(wordSetup.size())+"\n";
   header+="#define EBPFOS_FAULT_REP_MOVSQ_FIXUP "+std::to_string(wordFixup)+"\n";
   for (unsigned type:{3U,14U}) {
-    std::string semantics="fault-rep-movsq-v1:single-REP-MOVSQ;DF=0;";
+    std::string semantics="fault-rep-movsq-v2:single-REP-MOVSQ;DF=0;";
     semantics+="both-source-and-destination-typed-footprints=byte-count;native-count=byte-count/8;";
     semantics+="Linux-exception-type="+std::to_string(type)+";u64=remaining-element-count;";
-    semantics+="forward-sequential-qword-accesses;source-flags-preserved";
+    semantics+="forward-sequential-qword-accesses;source-flags-preserved;internal-balanced-flags-save-around-count-conversion";
     header+="#define EBPFOS_FAULT_REP_MOVSQ_SHA256_"+std::to_string(type)+" { "+cBytes(digest(semantics))+" }\n";
   }
   write(directory,"koperation_fault_rep.generated.h",header);

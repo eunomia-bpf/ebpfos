@@ -1,0 +1,9 @@
+rule,functions_newly_admitted,test,cases,failures,evidence
+rep_movsq_flags,0,native_bpf_family,1024,0,family/summary.json
+rep_movsq_flags,0,physical_candidate,1024,0,family/native-execution.log
+rep_movsq_flags,0,physical_old_negative_control,1024,1024,family/native-execution.log
+rep_movsq_flags,0,physical_copy_guards_and_progress,1024,0,family/native-execution.log
+rep_movsq_flags,0,host_recovery_controls,3,0,host-controls.log
+rep_movsq_flags,0,stock_bounds_rejections,3,0,"family/admission-{null,bounds,source-bounds}-verifier.log"
+rep_movsq_flags,0,stock_processed_instructions,989,0,family/bpf-verifier.log
+rep_movsq_flags,0,stock_jit_bytes,2972,0,family/bpf-execution.log

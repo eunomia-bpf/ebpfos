@@ -60,7 +60,9 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";
 #else
+int rep_word_encoding_check(void);
 int main(void) {
+ if (rep_word_encoding_check()) return 1;
  for(unsigned function=0;function<2;function++)for(unsigned seed=0;seed<512;seed++) {
   struct request request={function,seed};write_closure_driver(&request);
   printf("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,closure_answer.result,

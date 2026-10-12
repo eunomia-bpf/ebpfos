@@ -362,6 +362,9 @@ try:
         if args.family=='combined-cr3':
             command('native-kernel-transport',['clang-18','-target','bpf','-O2','-g','-DNATIVE_KERNEL_ORACLE',source,'-o',build/'native.o','-c'])
         else:
+            if args.family=='rep-words':
+                native_objects.append(HERE/'rep_word_encoding_control.c')
+                defines+=['-I'+str(ROOT/'kernel/kernel/ebpfos')]
             command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,*(['-fno-stack-protector'] if args.family=='fsbase-read' else []),source,*native_objects,'-o',build/'oracle'])
     runner_source=HERE/'fsbase_runner.c' if args.family=='fsbase-read' else ROOT/'experiments/u-imports/write_closure_runner.c'
     runner_defines=['-fno-stack-protector'] if args.family=='fsbase-read' else ['-DWRITE_VALUE_WORDS=64'] if args.family=='avx2' else ['-DWRITE_VALUE_WORDS=16'] if args.family=='indexed-frames' else []
@@ -448,6 +451,16 @@ try:
                 normalized.append(' '.join(fields[:5]+list(map(str,(state,data)))))
             return normalized
         native=irq_states(native);bpf=irq_states(bpf)
+    if args.family=='rep-words':
+        encoding=(out/'native-execution.log').read_text()
+        rows=[line for line in encoding.splitlines() if line.startswith('ENCODING ')]
+        if len(rows)!=1:
+            raise RuntimeError('REP native encoding control missing; raw retained')
+        counts=dict(part.split('=') for part in rows[0].split()[1:])
+        if (counts.get('cases')!='1024' or counts.get('candidate_flags')!='0' or
+                counts.get('data_errors')!='0' or counts.get('seed_errors')!='0' or
+                int(counts.get('baseline_flags','0'))<=0):
+            raise RuntimeError('REP native encoding/flags control failed; raw retained')
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     if args.string_ports or args.family in ('irq-regions','wrmsr-unchecked','rdmsr-unchecked','user-windows','selector-read','fsbase-read','cache-control','rep-words','ntstores','local-bits','locked-addsub','locked-incdec','locked-compare','memory-exchange','merged-exchanges','conditional-moves','pointer-compare','following-paths'):
         if any(line.split()[4]!='0' for line in native+bpf):

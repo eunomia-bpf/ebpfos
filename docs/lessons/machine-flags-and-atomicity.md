@@ -223,3 +223,18 @@ and compare transitions outside the tested routine. The failed family is
 preserved under `results/p-user-window-20261011/family-repaired/`; the later
 run alone supplies the reported differential verdict. Initial physical flags
 may differ between native and BPF guests; no equal-entry-flags claim follows.
+
+## REP count-conversion glue, 2026-10-12
+
+The [REP repair/CSV](../../experiments/p-asm-files/rep-flags-20261012.md)
+finds that the descriptor’s byte-to-qword SHR changed flags before its
+flag-preserving MOVSQ. The old family’s logical flag outputs did not expose
+physical ABI glue. A static native-guest encoding control records 1,024 old
+flag mismatches despite correct data/progress; internal PUSHFQ/POPFQ reduces
+that to zero. The existing separate native/eBPF family still matches all
+1,024 cases and rejects both short extents/null. Raw:
+`results/p-rep-flags-20261012/`, retained compressed. Actual faults/MCE and
+kernel-context physical flags are not measured by the encoding control.
+Test observable state at the emitted instruction boundary as well as lifted
+IR results; preserve the current flags internally, never restore supplied
+flag bits. No verifier rule or bounds requirement changed.
