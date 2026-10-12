@@ -1,0 +1,4 @@
+attempt,build_rc,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,1,not_run,not_run,0,not_run,controller started before native call observer connected; undefined native_call; no guest ran,results/proto-continuation-caller-callee-20261012-01
+2,0,0,0,4413,0,all comparisons pass; hidden child symbols lack independent checks; report assertion catches boundary,results/proto-continuation-caller-callee-20261012-02
+3,0,0,0,4413,0,public child visibility; parent and children independently verify; all source and argument streams match,results/proto-continuation-caller-callee-20261012-03

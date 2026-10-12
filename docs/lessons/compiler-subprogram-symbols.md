@@ -29,6 +29,19 @@ helper's actual boundary; the Linux step, reader and copy remain independently
 checked globals. All three raw attempts and function/code CSVs are cited in
 the prototype analysis.
 
+The [separate caller/callee prototype](../../experiments/proto/continuation-caller-callee/README.md),
+October 12, clones source helpers with inherited ELF `GLOBAL HIDDEN` but global
+BTF. The caller-context run admits and passes all 4,413 source comparisons;
+its logs contain no named independent child checks. The report assertion
+catches that missing boundary. Libbpf's restricted-visibility handling marks
+these helpers static before verification. Resetting generated clones to
+external/default visibility produces named independent caller and child
+checks at unchanged limits. Executable sections and all case/read/call streams
+are identical; separate one/sixteen work falls 653/724→633/704. The initial
+controller link failure and the missing-check report failure remain compressed
+with all three attempts. Raw BTF linkage alone did not establish the actual
+loaded verification boundary; original native helper interfaces are retained.
+
 ## Root cause
 
 On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../../experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.

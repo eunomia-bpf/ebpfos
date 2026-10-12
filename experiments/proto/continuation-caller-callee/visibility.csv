@@ -1,0 +1,7 @@
+variant,function,old_binding,old_visibility,new_binding,new_visibility,body_equal,caller_context_raw,independent_raw
+101,strlen_step,1,2,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03
+101,strncmp_step,1,2,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03
+101,option_step,1,0,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03
+116,strlen_step,1,2,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03
+116,strncmp_step,1,2,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03
+116,option_step,1,0,1,0,1,results/proto-continuation-caller-callee-20261012-02,results/proto-continuation-caller-callee-20261012-03

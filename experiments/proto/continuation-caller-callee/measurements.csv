@@ -1,0 +1,4 @@
+variant,separate_callees,parent_calls_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,strlen_bytes,strncmp_bytes,map_bytes,independent_parent,independent_callees,raw
+1,0,1,0,324,1823,497,1000000,36,36,1,360,360,0,0,21576,1,0,results/proto-continuation-caller-callee-20261012-03
+101,1,1,0,463,2595,633,1000000,41,41,1,240,512,80,192,21576,1,1,results/proto-continuation-caller-callee-20261012-03
+116,1,16,0,526,2880,704,1000000,49,49,1,240,512,80,192,21576,1,1,results/proto-continuation-caller-callee-20261012-03

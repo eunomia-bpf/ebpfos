@@ -1,0 +1,6 @@
+function,one_bytes,sixteen_bytes,equal
+option_step,1800,1800,1
+strlen_step,288,288,1
+strncmp_step,704,704,1
+probe_read,472,472,1
+probe_call,320,320,1

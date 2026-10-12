@@ -503,9 +503,17 @@ pointers, arrays and 2,317,850 ordered reads, zero errors. Complete entry traces
 check 44,271 source entries and 30,974 ceiling changes; every schedule completes
 the same longest 261,631-handoff call. Native re-entry, typed source lifetime
 and CPU/context retention remain open.
-Next compiler question: retain caller live values while a real callee yields
-pending and later returns, with separate verified steps instead of inlining
-the caller and callee loops together.
+The [separate caller/callee steps](../experiments/proto/continuation-caller-callee/README.md)
+retain the real option matcher and both string helpers as independent globals.
+Caller/length/comparison records use 240/80/192 bytes, total 512 versus 360
+inlined. All 4,413 final comparisons preserve results, arrays, 1,104,111 ordered
+reads and 60,516 call-argument tuples; zero errors. Caller pending counts equal
+the inlined control. One/sixteen work is 633/704 with unchanged limits.
+The incomplete controller link and hidden-child caller-context run are retained;
+public visibility repairs the independent checks without changing executable
+sections or results. Native re-entry, typed strings and CPU/context remain open.
+Next compiler question: propagate a failed child resume without committing a
+source result or completion phase in the caller.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

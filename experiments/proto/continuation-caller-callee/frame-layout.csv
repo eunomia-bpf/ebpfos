@@ -1,0 +1,5 @@
+variant,callee,offset,bytes,parent_own_bytes,parent_total_bytes,raw
+101,strlen,240,80,240,512,results/proto-continuation-caller-callee-20261012-03
+101,strncmp,320,192,240,512,results/proto-continuation-caller-callee-20261012-03
+116,strlen,240,80,240,512,results/proto-continuation-caller-callee-20261012-03
+116,strncmp,320,192,240,512,results/proto-continuation-caller-callee-20261012-03

@@ -1,0 +1,5 @@
+id,result,strlen_calls,strncmp_calls,compare_list_offsets,compare_lengths
+149,1,1,1,0,3
+153,0,1,2,0;8,6;6
+156,0,0,0,,
+157,0,0,0,,

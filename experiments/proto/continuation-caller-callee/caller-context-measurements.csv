@@ -1,0 +1,4 @@
+variant,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,independent_children,cases,errors,raw
+1,0,324,1823,497,1000000,36,36,0,1471,0,results/proto-continuation-caller-callee-20261012-02
+101,0,463,2595,653,1000000,42,42,0,1471,0,results/proto-continuation-caller-callee-20261012-02
+116,0,526,2880,724,1000000,50,50,0,1471,0,results/proto-continuation-caller-callee-20261012-02
