@@ -275,3 +275,31 @@ compiler_failure_cause,,,1,"assembly: opcode=XSAVES64; exception recovery requir
 compiler_failure_cause,,,1,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
 compiler_failure_cause,,,1,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256
 source_roots_with_uncompiled_callees,,,12628,host graph only; KVM verdicts pending
+previous_own_body_admitted,__const_udelay,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__ebpfos_dispatch_30': -2
+previous_closure_complete,__const_udelay,False,pending,prior completed full table
+previous_own_body_admitted,__delay,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__ebpfos_dispatch_32': -2
+previous_closure_complete,__delay,False,pending,prior completed full table
+previous_own_body_admitted,acpi_walk_dep_device_list,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+previous_closure_complete,acpi_walk_dep_device_list,False,pending,prior completed full table
+previous_own_body_admitted,atkbd_attr_set_helper,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__mutex_lock_interruptible_slowpath': -2
+previous_closure_complete,atkbd_attr_set_helper,False,pending,prior completed full table
+previous_own_body_admitted,calibrate_delay,False,not compiled,not_checked: libbpf: failed to find BTF for extern 'calibration_delay_done' [4] section: -2
+previous_closure_complete,calibrate_delay,False,pending,prior completed full table
+previous_own_body_admitted,d_walk,False,not compiled,not_checked: libbpf: failed to find BTF for extern '_raw_spin_lock': -2
+previous_closure_complete,d_walk,False,pending,prior completed full table
+previous_own_body_admitted,delay_halt,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__ebpfos_dispatch_31': -2
+previous_closure_complete,delay_halt,False,pending,prior completed full table
+previous_own_body_admitted,folio_batch_move_lru,False,not compiled,not_checked: libbpf: failed to find BTF for extern '_raw_spin_unlock_irqrestore' [88] section: -2
+previous_closure_complete,folio_batch_move_lru,False,pending,prior completed full table
+previous_own_body_admitted,perf_event_for_each_child,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+previous_closure_complete,perf_event_for_each_child,False,pending,prior completed full table
+previous_own_body_admitted,perf_iterate_sb,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__ebpfos_dispatch_12': -2
+previous_closure_complete,perf_iterate_sb,False,pending,prior completed full table
+previous_own_body_admitted,proc_lookupfd_common,False,not compiled,not_checked: libbpf: failed to find BTF for extern 'get_pid_task' [352] section: -2
+previous_closure_complete,proc_lookupfd_common,False,pending,prior completed full table
+previous_own_body_admitted,push_callback_call,False,not compiled,not_checked: libbpf: failed to find BTF for extern 'btf_check_subprog_call' [299] section: -2
+previous_closure_complete,push_callback_call,False,pending,prior completed full table
+previous_own_body_admitted,setup_func_entry,False,not compiled,not_checked: libbpf: failed to find BTF for extern '__ebpfos_direct_varargs_verbose' [164] section: -2
+previous_closure_complete,setup_func_entry,False,pending,prior completed full table
+previous_own_body_admitted,vc_t416_color,False,not compiled,rejected: R4 invalid mem access 'mem_or_null'
+previous_closure_complete,vc_t416_color,False,pending,prior completed full table
