@@ -6,38 +6,43 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "ea9235eca974933d4b3ed7fd47cd680ac2a1a5142328a2fe8e630b3e8bfb6e69",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T083246033013Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
+        "errno": 22,
         "failed_subprogram": null,
         "function": "_copy_from_user",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "4f4d2e7411258a82b91193e8720f226a0fd307c189d87cfea23f498be5a86a3d",
+        "input_ir_hash": "e30cf0984da762911c837d43c63303c2f1d4bfb328939ccf9207d290ca25d7df",
         "instructions": 37,
         "load_instructions": 206,
         "load_verification": "verifier_failure",
         "load_verifier_class": "btf_prototype",
         "load_verifier_instruction": 7,
-        "load_verifier_message": "Caller passes invalid args into func#1 ('__wk_btf_5f636f70795f66726f6d5f75736572')",
+        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
         "loaded_global_bodies_not_admitted": [
           "_copy_from_user",
           "rep_movs_alternative"
         ],
-        "normalized_cause": "btf_prototype: Caller passes invalid args into func## ('<symbol>')",
+        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
-        "rc": -13,
+        "preparation_cache_key": "73081679144327a9da595458b9fe9e004b4290b891489a9735a6ecd3207883b5",
+        "preparation_cached": true,
+        "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "b1a556860107c838f73ce962693eab456dbed225c8e6a9883ae8ee650a46d7ce",
+        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 15345,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T080429930433Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
         },
         "verdict_cached": true,
         "verification": "not_checked",
@@ -46,11 +51,11 @@
         "verifier_log_bytes": 21465,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "Caller passes invalid args into func#1 ('__wk_btf_5f636f70795f66726f6d5f75736572')"
+        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
       },
       "own_body_verdict": "not checked",
       "owner": "P",
-      "reason": "btf_prototype: Caller passes invalid args into func## ('<symbol>')"
+      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
     },
     {
       "compiled": true,
@@ -58,39 +63,44 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "20a338ce78648e99b2cf4127662b426678948d6b8cd586bfabde6bcc3212c49e",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T083246033013Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
+        "errno": 22,
         "failed_subprogram": null,
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "59bc53d86942fad87e4acef974c1620e655ebcdab12926ac75118e5a7885f996",
+        "input_ir_hash": "25aed0f46811a1c8942cf865bcfd820ca7a4643fccdd11abcef5d57813783bf8",
         "instructions": 91,
         "load_instructions": 125,
         "load_verification": "verifier_failure",
         "load_verifier_class": "btf_prototype",
         "load_verifier_instruction": 7,
-        "load_verifier_message": "Caller passes invalid args into func#1 ('__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74')",
+        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "btf_prototype: Caller passes invalid args into func## ('<symbol>')",
+        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
-        "rc": -13,
+        "preparation_cache_key": "73192006ac4bcc42ffafea37ee6fea603092cd895db88dd4e6b774dce2b72e25",
+        "preparation_cached": true,
+        "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "133bacd59dcfbb280b30ad9c842524bc2408810ee057fea320df57733fb15fd6",
+        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 11038,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T080429930433Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
         },
         "verdict_cached": true,
         "verification": "not_checked",
@@ -99,11 +109,11 @@
         "verifier_log_bytes": 16044,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "Caller passes invalid args into func#1 ('__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74')"
+        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
       },
       "own_body_verdict": "not checked",
       "owner": "V (U storage)",
-      "reason": "btf_prototype: Caller passes invalid args into func## ('<symbol>')"
+      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
     },
     {
       "binding": {
@@ -160,6 +170,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "1239939ace9ba4f6a21bc8ad21020d126d35ccefda86238aa0858095b172adc2",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T083246033013Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -190,6 +203,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "6048519586d9418cab49769f8028fccbbdf8db7a8338aa60da027e79e41cae93",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -229,6 +244,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "52cfe0e7ccbf124fcf93e41d716ee7c9978f6833038b254e6f49cd5ca84c0f6f",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T083246033013Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -271,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "270729ede4290585c6e790404cd7489a0e5a03b7dd46aa1c80eebf88e351abef",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -305,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T083320080745Z",
-  "note": "Pushed rules `61d20885c84a`; verifier image `8d816ff92c1c`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T083320080745Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T084013365030Z",
+  "note": "Pushed rules `224aa3b40754`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T084013365030Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
