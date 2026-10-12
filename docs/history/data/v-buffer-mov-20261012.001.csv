@@ -1,0 +1,508 @@
+member,line_in_preview,record,key,value
+v-buffer-mov-20261012/differential2/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=421
+v-buffer-mov-20261012/differential2/bpf-kvm.log,12,field,btf,13
+v-buffer-mov-20261012/differential2/bpf-kvm.log,12,field,functions,2
+v-buffer-mov-20261012/differential2/bpf-kvm.log,12,field,globals,2
+v-buffer-mov-20261012/differential2/bpf-kvm.log,12,field,instructions,421
+v-buffer-mov-20261012/differential2/commands.json,0,json,.length,8
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv.length,9
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[2],-O2
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[3],-g
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[4],-emit-llvm
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[5],-c
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[7],-o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential2/commands.json,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/fixed.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/fixed.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/program.o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native.bc
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native
+v-buffer-mov-20261012/differential2/commands.json,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf
+v-buffer-mov-20261012/differential2/commands.json,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native-initramfs.gz
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf-initramfs.gz
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential2/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential2/comparison.json,0,json,entry,copy_fixed_width
+v-buffer-mov-20261012/differential2/comparison.json,0,json,paired_cases,8192
+v-buffer-mov-20261012/differential2/comparison.json,0,json,differences,0
+v-buffer-mov-20261012/differential2/comparison.json,0,json,writer_address_input_mask,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,scalar_input_limit,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,scalar_argument_masks.length,0
+v-buffer-mov-20261012/differential2/comparison.json,0,json,percpu_scalar_storage,false
+v-buffer-mov-20261012/differential2/comparison.json,0,json,observation_start,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,observation_selector,false
+v-buffer-mov-20261012/differential2/comparison.json,0,json,writer_view,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,pinned_guest_cpu,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-buffer-mov-20261012/differential2/comparison.json,0,json,distinct_results.length,1591
+v-buffer-mov-20261012/differential2/comparison.json,0,json,first_argument_range.length,2
+v-buffer-mov-20261012/differential2/comparison.json,0,json,first_argument_range[0],0
+v-buffer-mov-20261012/differential2/comparison.json,0,json,first_argument_range[1],64
+v-buffer-mov-20261012/differential2/comparison.json,0,json,vcpus,4
+v-buffer-mov-20261012/differential2/comparison.json,0,json,input_seed_stride,1
+v-buffer-mov-20261012/differential2/comparison.json,0,json,scalar_global_words.length,0
+v-buffer-mov-20261012/differential2/comparison.json,0,json,linker_map,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,linker_map_sha256,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential2/comparison.json,0,json,native_control_bitcode,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-buffer-mov-20261012/differential2/comparison.json,0,json,bpf_unit,null
+v-buffer-mov-20261012/differential2/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control2.bpf.bc
+v-buffer-mov-20261012/differential2/comparison.json,0,json,image,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential2/comparison.json,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/differential2/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential2/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-mov-20261012/differential2/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-mov-20261012/differential2/comparison.json,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-mov-20261012/differential2/stock-verifier.log,14323,observation,text,processed 1631 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-buffer-mov-20261012/differential/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-buffer-mov-20261012/differential/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-buffer-mov-20261012/differential/bpf-kvm.log,14,observation,text,libbpf: failed to load object '/program.o'
+v-buffer-mov-20261012/differential/commands.json,0,json,.length,8
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv.length,9
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[2],-O2
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[3],-g
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[4],-emit-llvm
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[5],-c
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[7],-o
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential/commands.json,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential/fixed.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential/fixed.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential/program.o
+v-buffer-mov-20261012/differential/commands.json,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native.bc
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native
+v-buffer-mov-20261012/differential/commands.json,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf
+v-buffer-mov-20261012/differential/commands.json,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native-initramfs.gz
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf-initramfs.gz
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential/stock-verifier.log,1800,observation,text,R3 bitwise operator |= on pointer prohibited
+v-buffer-mov-20261012/differential/stock-verifier.log,1801,observation,text,processed 264 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-buffer-mov-20261012/differential3/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=421
+v-buffer-mov-20261012/differential3/bpf-kvm.log,12,field,btf,13
+v-buffer-mov-20261012/differential3/bpf-kvm.log,12,field,functions,2
+v-buffer-mov-20261012/differential3/bpf-kvm.log,12,field,globals,2
+v-buffer-mov-20261012/differential3/bpf-kvm.log,12,field,instructions,421
+v-buffer-mov-20261012/differential3/commands.json,0,json,.length,8
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].argv.length,4
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].argv[1],-passes=verify
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].argv[3],-disable-output
+v-buffer-mov-20261012/differential3/commands.json,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential3/commands.json,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/fixed.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/fixed.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/program.o
+v-buffer-mov-20261012/differential3/commands.json,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native.bc
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native
+v-buffer-mov-20261012/differential3/commands.json,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf
+v-buffer-mov-20261012/differential3/commands.json,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native-initramfs.gz
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf-initramfs.gz
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential3/commands.json,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential3/comparison.json,0,json,entry,copy_fixed_width
+v-buffer-mov-20261012/differential3/comparison.json,0,json,paired_cases,8192
+v-buffer-mov-20261012/differential3/comparison.json,0,json,differences,0
+v-buffer-mov-20261012/differential3/comparison.json,0,json,writer_address_input_mask,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,scalar_input_limit,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,scalar_argument_masks.length,0
+v-buffer-mov-20261012/differential3/comparison.json,0,json,percpu_scalar_storage,false
+v-buffer-mov-20261012/differential3/comparison.json,0,json,observation_start,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,observation_selector,false
+v-buffer-mov-20261012/differential3/comparison.json,0,json,writer_view,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,pinned_guest_cpu,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-buffer-mov-20261012/differential3/comparison.json,0,json,distinct_results.length,1591
+v-buffer-mov-20261012/differential3/comparison.json,0,json,first_argument_range.length,2
+v-buffer-mov-20261012/differential3/comparison.json,0,json,first_argument_range[0],0
+v-buffer-mov-20261012/differential3/comparison.json,0,json,first_argument_range[1],64
+v-buffer-mov-20261012/differential3/comparison.json,0,json,vcpus,4
+v-buffer-mov-20261012/differential3/comparison.json,0,json,input_seed_stride,1
+v-buffer-mov-20261012/differential3/comparison.json,0,json,scalar_global_words.length,0
+v-buffer-mov-20261012/differential3/comparison.json,0,json,linker_map,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,linker_map_sha256,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential3/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control3.source.bc
+v-buffer-mov-20261012/differential3/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-buffer-mov-20261012/differential3/comparison.json,0,json,bpf_unit,null
+v-buffer-mov-20261012/differential3/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control3.bpf.bc
+v-buffer-mov-20261012/differential3/comparison.json,0,json,image,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential3/comparison.json,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/differential3/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential3/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-mov-20261012/differential3/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-mov-20261012/differential3/comparison.json,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-mov-20261012/differential3/stock-verifier.log,14323,observation,text,processed 1631 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-buffer-mov-20261012:artifact-counts,0,json,regular_files,32
+v-buffer-mov-20261012:artifact-counts,0,json,member_bytes,7067119
+v-buffer-mov-20261012:artifact-counts,0,json,extensions..log,27
+v-buffer-mov-20261012:artifact-counts,0,json,extensions..json,5

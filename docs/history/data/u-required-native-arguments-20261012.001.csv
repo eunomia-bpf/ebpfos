@@ -1,0 +1,28 @@
+member,line_in_preview,record,key,value
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,observation,text,param0->.zone_pgdat->.kswapd->.mm->..user_ns->.ns.stashed->.d_inode->.i_op->->.setattr->arg3->.ia_file->.f_op->->.owner->.mkobj.kobj.ktype->->.default_groups->->->.is_bin_visible->arg2->->.f_mapping->arg0->.a_ops->->.read_folio->arg2->....pgmap->.ops->->.memory_failure native=1261: kind=2 source= tag=15 native_size=1262 source_bits=64
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,field,native,1261:
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,field,kind,2
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,field,tag,15
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,field,native_size,1262
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,211,field,source_bits,64
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,observation,text,param0->.zone_pgdat->.kswapd->.mm->..user_ns->.ns.stashed->.d_inode->.i_op->->.setattr->arg3->.ia_file->.f_op->->.owner->.mkobj.kobj.ktype->->.default_groups->->->.is_bin_visible->arg2->->.f_mapping->arg0->.a_ops->->.read_folio->arg2->....pgmap->.ops->->.memory_failure-> native=1262: kind=13 source= tag=21 native_size=36357 source_bits=0
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,field,native,1262:
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,field,kind,13
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,field,tag,21
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,field,native_size,36357
+u-required-native-arguments-20261012/agent-zone-layout-v-buffer.log.gz,212,field,source_bits,0
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,observation,text,param0->.zone_pgdat->.kswapd->.mm->..user_ns->.ns.stashed->.d_inode->.i_op->->.setattr->arg3->.ia_file->.f_op->->.owner->.mkobj.kobj.ktype->->.default_groups->->->.is_bin_visible->arg2->->.f_mapping->arg0->.a_ops->->.read_folio->arg2->....pgmap->.ops->->.memory_failure native=1261: kind=2 source= tag=15 native_size=1262 source_bits=64
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,field,native,1261:
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,field,kind,2
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,field,tag,15
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,field,native_size,1262
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,211,field,source_bits,64
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,observation,text,param0->.zone_pgdat->.kswapd->.mm->..user_ns->.ns.stashed->.d_inode->.i_op->->.setattr->arg3->.ia_file->.f_op->->.owner->.mkobj.kobj.ktype->->.default_groups->->->.is_bin_visible->arg2->->.f_mapping->arg0->.a_ops->->.read_folio->arg2->....pgmap->.ops->->.memory_failure-> native=1262: kind=13 source= tag=21 native_size=36375 source_bits=0
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,field,native,1262:
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,field,kind,13
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,field,tag,21
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,field,native_size,36375
+u-required-native-arguments-20261012/agent-zone-layout-wk-fixture-free.log.gz,212,field,source_bits,0
+u-required-native-arguments-20261012:artifact-counts,0,json,regular_files,5
+u-required-native-arguments-20261012:artifact-counts,0,json,member_bytes,20502
+u-required-native-arguments-20261012:artifact-counts,0,json,extensions..gz,5

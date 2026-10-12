@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+u-subtraction-followup-20261012/before-disassemble.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-subtraction-followup/before/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/before/optimize.ll""], ""rc"": 0}"
+u-subtraction-followup-20261012/before-disassemble.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/driver-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/before/types.bc"", ""--entry"", ""iter_div_u64_rem"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-subtraction-followup/before/driver.bc""], ""rc"": 0}"
+u-subtraction-followup-20261012/driver-before.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-source-instruction-writers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/before/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-subtraction-followup/before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-subtraction-followup/before/fields"", ""--report"", ""/workspaces/repository/.build/u-subtraction-followup/before/sites""], ""rc"": 0}"
+u-subtraction-followup-20261012/before-fields.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012:artifact-counts,0,json,regular_files,19
+u-subtraction-followup-20261012:artifact-counts,0,json,member_bytes,5926
+u-subtraction-followup-20261012:artifact-counts,0,json,extensions..gz,19
