@@ -6,3 +6,12 @@ host disk inventory,active_references,0
 host disk inventory,published_records,6
 host disk inventory,before_used_percent,83.42042098681306
 host disk inventory,removal,pending after inventory publication
+host retirement,at,2026-10-12T12:25:44.743281+00:00
+host retirement,target_removed,true
+host retirement,allocated_bytes_removed,2005417984
+host retirement,active_references_at_removal,[]
+host retirement,retained_build_exists,true
+host retirement,after_available_bytes,23976521728
+host retirement,after_used_percent,82.11395809453808
+host retirement,inventory_commit,9d63f8909
+host retirement,scope,host retirement; no new compiler or guest call
