@@ -1,0 +1,435 @@
+scope,metric,direction,function,previous,current,own_body_verdict,current_cause
+counts,compiled,,,17932,18287,,
+named delta,compiled,gained,BUG_func,False,True,admitted,
+named delta,compiled,gained,__apply_relocation,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__bpf_map_area_alloc,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__change_page_attr_set_clr,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__cpuhp_remove_state_cpuslocked,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__cpuhp_state_remove_instance,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__d_move,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dec_node_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,__dec_zone_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,__devm_ioremap_resource,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dma_map_sg_attrs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dma_sync_sg_for_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dma_sync_sg_for_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dma_sync_single_for_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__dma_sync_single_for_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__e820__range_update,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__early_set_fixmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__enqueue_entity,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__filemap_remove_folio,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__get_user_pages,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__get_vm_area_node,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__inc_node_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,__inc_zone_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,__init_extra_mapping,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__initstub__kmod_n_null__317_44_n_null_init6,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__initstub__kmod_pid__670_877_pid_namespace_sysctl_init4,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__kfifo_dma_in_prepare_r,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__kfifo_dma_out_prepare_r,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__kmem_cache_shutdown,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__mmdrop,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__native_set_fixmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__page_get_link,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__pmd_alloc,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__ptrace_link,False,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+named delta,compiled,gained,__ptrace_unlink,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__pud_alloc,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__put_cred,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__sched_setscheduler,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__static_call_validate,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__swiotlb_sync_single_for_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__swiotlb_sync_single_for_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__swiotlb_tbl_unmap_single,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__vmap_pages_range_noflush,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__vunmap_range_noflush,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_adjtimex,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_copy_file_range,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_fstatfs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_fstatfs64,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_getrlimit,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_getrusage,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_old_getrlimit,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_prlimit64,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_sched_getparam,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_sigaltstack,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_sigpending,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_statfs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_statfs64,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_sysinfo,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,__x64_sys_ustat,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,abort,False,True,admitted,
+named delta,compiled,gained,abort_creds,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_ec_mask_events,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_ec_unmask_events,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_os_delete_semaphore,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_os_initialize1,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_os_read_memory,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_os_write_memory,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,acpi_processor_set_per_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,add_dr,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,add_sysfs_param,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,alloc_low_pages,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,alloc_vmap_area,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,allocate_resource,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,alternatives_enable_smp,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,amd_pstate_register_driver,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,analyze_patch_site,False,True,rejected,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds
+named delta,compiled,gained,anon_transport_class_unregister,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,apply_microcode_amd,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,arch_early_irq_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,async_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,attribute_container_add_attrs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,begin_new_exec,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_arch_poke_desc_update,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_check_btf_info,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_check_btf_info_early,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_check_btf_line,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_copy_to_user,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_ebpfos_effect_atomic_and8,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,bpf_ebpfos_effect_atomic_or16,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,bpf_ebpfos_effect_atomic_or8,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,bpf_ebpfos_effect_fatal_bug,False,True,admitted,
+named delta,compiled,gained,bpf_patch_insn_single,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,bpf_prog_array_copy_to_user,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,branch_post_xol_op,False,True,admitted,
+named delta,compiled,gained,cblist_init_generic,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,change_page_attr_set_clr,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,change_protection,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,chip_data_update,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,clear_inode,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,commit_creds,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,completion_ioctl,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,con_get_cmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,con_get_trans_old,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,con_shutdown,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,control_ioctl,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,copy_fsxattr_to_user,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,copy_mnt_ns,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,copy_siginfo_to_user,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,copy_to_user_nofault,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cp_data_write,False,True,rejected,pointer_provenance: # invalid mem access 'scalar'
+named delta,compiled,gained,cp_new_stat,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,cp_old_stat,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cp_statx,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,cpa_flush_all,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpu_stop_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpufreq_core_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpufreq_notify_transition,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpuhp_issue_call,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpuhp_report_idle_dead,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,cpuhp_threads_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,d_instantiate,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,d_instantiate_new,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,d_mark_tmpfile,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,d_splice_alias_ops,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dec_node_page_state,False,True,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+named delta,compiled,gained,dec_zone_page_state,False,True,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+named delta,compiled,gained,dentry_open,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dequeue_rt_stack,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dget_parent,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dl_add_task_root_domain,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_alloc_noncontiguous,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_direct_get_sgtable,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_direct_sync_sg_for_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_direct_sync_sg_for_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_direct_unmap_sg,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_map_phys,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_unmap_phys,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,dma_unmap_sg_attrs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_kernel_cp_fault,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_kmem_cache_create,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_nanosleep,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_pagemap_cmd,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_remap_pfn_range,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,do_task_dead,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,e820__reallocate_tables,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,e820__update_table,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,early_alloc_pgt_buf,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,early_iounmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,ebpfos_ioctl,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,env_type_is_resolve_sink,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,expand_files,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,extend_brk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,extract_iter_to_sg,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,fd_array_map_free,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,filemap_remove_folio,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,finalize_log,False,True,not_checked,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #
+named delta,compiled,gained,finish_open,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,first_iovec_segment,False,True,not_checked,verifier_limit: BPF program is too large. Processed # insn
+named delta,compiled,gained,fixup_bad_iret,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,fixup_user_fault,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,folio_add_new_anon_rmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,folio_mkclean,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,force_hpet_resume,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,free_vm_area,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,free_vmap_block,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,futex_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,futex_unqueue,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,futex_unqueue_pi,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,futex_wait_requeue_pi,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,get_task_cred,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,getrusage,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,hrtimers_cpu_dying,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,idt_install_sysvec,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,inc_node_page_state,False,True,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+named delta,compiled,gained,inc_zone_page_state,False,True,rejected,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+named delta,compiled,gained,init_cache_modes,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,init_cpu_worker_pool,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,init_pwq,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,init_vdso_image,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,inode_cgwb_move_to_attached,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,inode_io_list_move_locked,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,inode_sleep_on_writeback,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,inode_sync_complete,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,inode_wait_for_writeback,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,input_event_to_user,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,insert_vm_struct,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,int3_selftest,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,iounmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,iov_iter_discard,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,iov_iter_folio_queue,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,iov_iter_get_pages2,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,iov_iter_revert,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,iov_iter_xarray,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,irq_matrix_assign_system,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,irq_matrix_online,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,irq_move_masked_irq,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,irq_work_run_list,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,irqentry_nmi_enter,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,irqentry_nmi_exit,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,kernel_add_sysfs_param,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,kernfs_get_inode,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,kernfs_node_dentry,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,kswapd_run,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,lockref_mark_dead,False,True,admitted,
+named delta,compiled,gained,map_lookup_elem,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mark_wakeup_next_waiter,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mas_store,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mas_store_prealloc,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mas_update_gap,False,True,rejected,pointer_provenance: # invalid mem access '<symbol>'
+named delta,compiled,gained,may_delete_dentry,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mayday_cursor_func,False,True,admitted,
+named delta,compiled,gained,memblock_double_array,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,memblock_insert_region,False,True,rejected,pointer_provenance: # invalid mem access 'scalar'
+named delta,compiled,gained,memblock_merge_regions,False,True,rejected,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+named delta,compiled,gained,mempool_alloc_from_pool,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mempool_free_bulk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,memweight,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mincore_hugetlb,False,True,admitted,
+named delta,compiled,gained,mm_drop_all_locks,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mm_take_all_locks,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mod_node_page_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,mod_zone_page_state,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,mp_irqdomain_free,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mp_unregister_ioapic,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,mpparse_get_smp_config,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,nanosleep_copyout,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,native_set_fixmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,ns_capable_common,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,once_deferred,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,page_writeback_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pagecache_isize_extended,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_depopulate_chunk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_dump_alloc_info,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_embed_first_chunk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_get_vm_areas,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_page_first_chunk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pcpu_setup_first_chunk,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,percpu_counter_add_batch,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,perf_trace_sched_switch,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pgd_free,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pick_next_pushable_task,False,True,rejected,loop_bound: infinite loop detected at insn #
+named delta,compiled,gained,pick_task_rt,False,True,admitted,
+named delta,compiled,gained,pipe_double_lock,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,plist_requeue,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,poking_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,preload_this_cpu_lock,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,prep_patch_site,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,prio_changed_idle,False,True,admitted,
+named delta,compiled,gained,prio_changed_stop,False,True,admitted,
+named delta,compiled,gained,proc_get_inode,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,proc_pid_cmdline_read,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,propagate_mount_unlock,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,ptrace_link,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,ptrace_notify,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,pud_free_pmd_page,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,put_itimerspec64,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,put_old_itimerspec32,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,put_old_timespec32,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,put_timespec64,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,queue_io,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,radix_tree_extend,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,radix_tree_insert,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,radix_tree_node_alloc,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,radix_tree_tag_set,False,True,rejected,other: # cannot write into rdonly_untrusted_mem
+named delta,compiled,gained,ramfs_tmpfile,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,readlink_copy,False,True,not_checked,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,compiled,gained,redirty_tail_locked,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,refresh_cpu_vm_stats,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,register_filesystem,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,release_task,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,relocate_vma_down,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,remove_nodes,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,remove_waiter,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,repair_env_string,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,rt_mutex_slowlock_block,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sched_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sched_init_smp,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,select_fallback_rq,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,send_sigio_to_task,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_buf_path,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_dentry,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_escape_mem,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_hex_dump,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_path,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,seq_path_root,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,serial_do_unlink,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,setup_arg_pages,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,setup_sgl_buf,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sg_alloc_append_table_from_pages,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sg_init_one,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sg_last,False,True,rejected,verifier_limit: The sequence of # jumps is too complex.
+named delta,compiled,gained,shmem_tmpfile,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,shmem_write_end,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,simple_read_folio,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,simple_transaction_set,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,simple_write_begin,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,simple_write_end,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,slow_virt_to_phys,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,smp_shutdown_nonboot_cpus,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,smp_text_poke_batch_add,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,smp_text_poke_int3_handler,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,sparse_init_early_section,False,True,rejected,pointer_provenance: # invalid mem access 'scalar'
+named delta,compiled,gained,spawn_ksoftirqd,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,srcu_init_notifier_head,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,stop_machine_from_inactive_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,strlcat,False,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+named delta,compiled,gained,swiotlb_tbl_map_single,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,switching_to_idle,False,True,admitted,
+named delta,compiled,gained,switching_to_stop,False,True,admitted,
+named delta,compiled,gained,sync_global_pgds,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,syscall_user_dispatch_get_config,False,True,not_checked,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+named delta,compiled,gained,sysctl_head_grab,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,task_blocks_on_rt_mutex,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,task_clear_jobctl_pending,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,task_set_jobctl_pending,False,True,admitted,
+named delta,compiled,gained,tick_broadcast_control,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,tick_device_uses_broadcast,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,tick_install_broadcast_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,tick_offline_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,tick_setup_device,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,topa_insert_table,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,trace_event_raw_event_sched_switch,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,trace_seq_acquire,False,True,rejected,other: pointer store: destination is not writable
+named delta,compiled,gained,tracefs_create_file,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,try_to_free_pmd_page,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,try_to_take_rt_mutex,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,try_to_unlazy,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,uart_get_iso7816_config,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,uart_get_rs485_config,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,uart_register_driver,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,update_cache_mode_entry,False,True,admitted,
+named delta,compiled,gained,uprobe_buffer_disable,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,uprobes_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,user_namespace_sysctl_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vfree,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vfree_atomic,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vm_area_add_early,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,vm_area_register_early,False,True,rejected,pointer_provenance: # invalid mem access 'mem_or_null'
+named delta,compiled,gained,vm_insert_page,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vm_map_ram,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vm_unmap_ram,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vmap_range_noflush,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vmf_insert_pfn_prot,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vread_iter,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,vunmap,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,wake_up_klogd_work_func,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,work_ioctl,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,workqueue_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,workqueue_init_early,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,workqueue_offline_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,workqueue_online_cpu,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,wq_calc_pod_cpumask,False,True,rejected,pointer_provenance: # invalid mem access 'scalar'
+named delta,compiled,gained,wq_cpu_intensive_thresh_init,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,writeback_iter,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,x86_vector_alloc_irqs,False,True,not_checked,dependency not compiled
+named delta,compiled,gained,yield_task_stop,False,True,admitted,
+named delta,compiled,lost,account_system_index_time,True,False,not_compiled,assembly: typed CPU/context storage binding required
+counts,admitted,,,3176,3179,,
+named delta,admitted,gained,BUG_func,False,True,admitted,
+named delta,admitted,gained,__dec_node_page_state,False,True,admitted,
+named delta,admitted,gained,__inc_node_page_state,False,True,admitted,
+named delta,admitted,gained,__x64_sys_personality,False,True,admitted,
+named delta,admitted,gained,abort,False,True,admitted,
+named delta,admitted,gained,bpf_ebpfos_effect_fatal_bug,False,True,admitted,
+named delta,admitted,gained,branch_post_xol_op,False,True,admitted,
+named delta,admitted,gained,check_css_task_iter_allowlist,False,True,admitted,
+named delta,admitted,gained,early_memblock,False,True,admitted,
+named delta,admitted,gained,exit_task_stack_account,False,True,admitted,
+named delta,admitted,gained,filter_assign_type,False,True,admitted,
+named delta,admitted,gained,folio_add_pins,False,True,admitted,
+named delta,admitted,gained,lockref_mark_dead,False,True,admitted,
+named delta,admitted,gained,mayday_cursor_func,False,True,admitted,
+named delta,admitted,gained,memalloc_apply_gfp_scope,False,True,admitted,
+named delta,admitted,gained,memalloc_restore_scope,False,True,admitted,
+named delta,admitted,gained,mincore_hugetlb,False,True,admitted,
+named delta,admitted,gained,pick_task_rt,False,True,admitted,
+named delta,admitted,gained,prio_changed_idle,False,True,admitted,
+named delta,admitted,gained,prio_changed_stop,False,True,admitted,
+named delta,admitted,gained,ptrace_triggered,False,True,admitted,
+named delta,admitted,gained,set_personality_ia32,False,True,admitted,
+named delta,admitted,gained,strict_iomem,False,True,admitted,
+named delta,admitted,gained,switching_to_idle,False,True,admitted,
+named delta,admitted,gained,switching_to_stop,False,True,admitted,
+named delta,admitted,gained,task_set_jobctl_pending,False,True,admitted,
+named delta,admitted,gained,update_cache_mode_entry,False,True,admitted,
+named delta,admitted,gained,uprobe_pre_sstep_notifier,False,True,admitted,
+named delta,admitted,gained,yield_task_stop,False,True,admitted,
+named delta,admitted,lost,LZ4_decompress_fast_usingDict,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,LZ4_decompress_safe_usingDict,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,__control_devkmsg,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,acpi_get_subtable_type,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,acpi_tb_get_rsdp_length,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,acpi_tb_validate_rsdp,True,False,rejected,other: # type=scalar expected=fp
+named delta,admitted,lost,bcmp,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,bpf_strcasecmp,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strcasestr,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strcmp,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strncasecmp,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strncasestr,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strncmp,True,False,rejected,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'"
+named delta,admitted,lost,bpf_strnstr,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,bpf_strstr,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,check_attach_modify_return,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,cpufreq_parse_policy,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,eprobe_dyn_event_match,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,pnpacpi_setup,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,probe_sched_switch,True,False,not_checked,other: [#] TYPE_TAG rcu type_id=#
+named delta,admitted,lost,regex_match_front,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,regex_match_full,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,serial_base_match,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+named delta,admitted,lost,special_hex_number,True,False,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+named delta,admitted,lost,tracing_record_tgid,True,False,not_checked,other: [#] TYPE_TAG rcu type_id=#
+named delta,admitted,lost,trackpoint_is_dt_capable,True,False,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+counts,closure_complete,,,2866,2873,,
+named delta,closure_complete,gained,__x64_sys_personality,False,True,admitted,
+named delta,closure_complete,gained,check_css_task_iter_allowlist,False,True,admitted,
+named delta,closure_complete,gained,memalloc_apply_gfp_scope,False,True,admitted,
+named delta,closure_complete,gained,memalloc_restore_scope,False,True,admitted,
+named delta,closure_complete,gained,ptrace_triggered,False,True,admitted,
+named delta,closure_complete,gained,set_personality_ia32,False,True,admitted,
+named delta,closure_complete,gained,uprobe_pre_sstep_notifier,False,True,admitted,
+context,previous_image,,,,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f,,
+context,current_image,,,,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b,,
+context,denominator,,,,20965,,
+context,scope,,,,named compiler/image-context comparison; same canonical source; no isolated rule attribution; no entry execution,,
+context,audit_complete_at_extraction,,,,False,,
+context,compiler_calls,,,,0,,
+context,kvm_calls,,,,0,,
+admission loss cause,,,,,12,,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+admission loss cause,,,,,10,,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+admission loss cause,,,,,2,,other: [#] TYPE_TAG rcu type_id=#
+admission loss cause,,,,,1,,other: # type=scalar expected=fp
+admission loss cause,,,,,1,,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'"
