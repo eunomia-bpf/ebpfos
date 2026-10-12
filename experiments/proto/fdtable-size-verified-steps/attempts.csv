@@ -1,0 +1,4 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+01,134,unrun,fixture extent assertion aborts native setup for out-of-range stored tail bits; incomplete output; no compiled guest,results/proto-fdtable-size-20261012-01
+02,0,0,larger fixture; 1442 original/clone/model and 2884 compiled comparisons; both source edges checked,results/proto-fdtable-size-20261012-02
+03,unrun,0,exact positive objects/image; complete named loads only; no source execution,results/proto-fdtable-size-20261012-03

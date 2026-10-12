@@ -1,0 +1,9 @@
+category,cases,events,first_backedges,second_backedges,maximum_events,maximum_result,raw
+empty_first_search,189,30870,30702,0,1024,64,results/proto-fdtable-size-20261012-02
+range_removes_all,536,24527,18134,4509,1027,64,results/proto-fdtable-size-20261012-02
+second_search_has_answer,27,4614,24,4482,1025,32832,results/proto-fdtable-size-20261012-02
+range_absent_or_ignored,690,15378,13972,0,1026,65536,results/proto-fdtable-size-20261012-02
+partial_word,1190,36362,30100,3203,1027,65536,results/proto-fdtable-size-20261012-02
+out_of_range_bits,175,31014,30702,0,1026,64,results/proto-fdtable-size-20261012-02
+full_fixture_size,49,33883,28672,5102,1027,65536,results/proto-fdtable-size-20261012-02
+second_search_backedge,157,9768,149,8991,1027,32832,results/proto-fdtable-size-20261012-02

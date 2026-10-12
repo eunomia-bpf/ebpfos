@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-7,0,0,0,48,0,2,2,0,1000001,1000000,9886,9855,7,0,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,210,results/proto-fdtable-size-20261012-02,unrun
+1,0,364,1783,110816,272,28,2,0,2,1811,1000000,176,118,8,1,0,1442,75389,0,76149,71823,1023,0,,946431,results/proto-fdtable-size-20261012-03,results/proto-fdtable-size-20261012-02
+16,0,427,2068,110816,272,28,2,0,2,1874,1000000,184,126,8,1,1,1442,75389,0,8588,4262,63,0,,961674,results/proto-fdtable-size-20261012-03,results/proto-fdtable-size-20261012-02

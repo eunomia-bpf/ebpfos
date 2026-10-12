@@ -1,0 +1,3 @@
+phase,source_loop,header,executed_backedges,cases,raw
+1,first_descending_search,_find_last_bit.bb.2.i2,62832,1141,results/proto-fdtable-size-20261012-02
+2,search_below_removed_range,_find_last_bit.bb.2.i,8991,157,results/proto-fdtable-size-20261012-02

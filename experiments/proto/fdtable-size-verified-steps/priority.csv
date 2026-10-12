@@ -1,0 +1,3 @@
+kind,function,metric,value,state,cause,owner,evidence
+trace_function,sane_fdtable_size,closure_complete,False,not_checked,,,docs/history/wk-runs/wk-busybox-coverage-20261012.csv
+blocker,sane_fdtable_size,trace_functions_blocked,842,not_checked,load_entry: BPF program is too large. Processed # insn,V,docs/history/wk-runs/wk-busybox-coverage-20261012.csv

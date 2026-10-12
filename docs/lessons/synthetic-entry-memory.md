@@ -83,3 +83,15 @@ read returns an unconstrained scalar. The verifier refuses the ledger-array
 access. Keeping the validated slot in a local value retains its bound across
 those calls. This repairs the compiled private manager's input handling;
 it changes neither the Linux source nor verifier rules or budgets.
+
+The [October 12 descriptor-table search prototype](../../experiments/proto/fdtable-size-verified-steps/analysis.md)
+retains another extent failure in `results/proto-fdtable-size-20261012-01/`.
+Its 8,192-byte logical bitmap at offset 128 fits an 8,320-byte allocation,
+but deliberately storing an out-of-range tail bit at position 65,536 reaches
+byte 8,320. Fixture initialization's bounds assertion aborts native setup
+with 134; buffered output is incomplete and no compiled guest runs. The
+`-02` retry enlarges only private input to 8,384 bytes and completes all
+2,884 separate-native/JIT comparisons and 150,778 ordered reads with zero
+errors. Test allocation capacity must include deliberately stored tail data,
+not just the source's logical bitmap extent. The source counts, loop work and
+verifier limits remain unchanged; live descriptor ownership stays unmeasured.
