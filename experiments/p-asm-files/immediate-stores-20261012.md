@@ -2,13 +2,22 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Decode immediate MOV stores with type-1/3 recovery; retain exact byte width, imm32 sign-extension and original continuation through existing typed store KOperations | WK pending; five newly compile: `__x64_sys_waitid`, `fault_in_writeable`, `fillonedir`, `filldir`, `filldir64` | Existing MOV-store family extended: 1,024 separate-native/L1 pairs match; byte guards, carry and source value pass; four NULL/short destinations reject |
+| Decode immediate MOV stores with type-1/3 recovery; retain exact byte width, imm32 sign-extension and original continuation through existing typed store KOperations | None measured; all seven now stop at V's required runtime-value capture | Existing MOV-store family extended: 1,024 separate-native/L1 pairs match; byte guards, carry and source value pass; four NULL/short destinations reject |
 
-Seven identical WK inputs checked before/after; all clear immediate stores.
-`x64_setup_rt_frame` next stops at LAR, `get_futex_key` at a call ABI.
+Frozen P-only comparison newly compiles five: `__x64_sys_waitid`,
+`fault_in_writeable`, `fillonedir`, `filldir`, `filldir64`; signal-frame code
+next stops at LAR and one futex body at a call ABI. The seven same-input
+combined-source checks now all refuse unbound `runtime_ptr_USER_PTR_MAX`.
 Five host methods pass, including 64 immediate width/type/value/refusal probes.
 No kernel/verifier change or new user-address authority; actual store faults
 remain untested. Original admission belongs to WK.
+
+P's `5edbfcd28` captured V's concurrent shared-header decoder hook before
+its dependency. [WK recorded that build stop](../../docs/history/wk-runs/wk-20261012T115821Z-hub-build-header-readback.md);
+V published the verified header/tests in `57a8cdd98`. P's combined producer
+emits byte-identical family code and BTF; the prior KVM result applies to
+those bytes, with no extra execution claim. The first comparison used the
+wrong compile-only output path; its correction remains raw.
 
 The first guard loop rejects at 1,000,001 processed instructions, zero BPF
 executions. Equivalent branch-free guards match 32,768 host byte checks;
