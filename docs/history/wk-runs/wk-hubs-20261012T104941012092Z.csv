@@ -1,14 +1,97 @@
 scope,function,metric,value
-scoped context,,revision,
-scoped context,,parent,
-scoped context,,required_real_units,
-scoped context,,compiled,
-scoped context,,admitted,
-scoped context,,closure_complete,
-scoped context,,closed_names,
-scoped context,,image,
-scoped context,,btf,
-scoped context,,loader,
-scoped context,,protocol,
-scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+hub,_copy_from_user,compiled,True
+hub,_copy_from_user,own_body_verdict,rejected
+hub,_copy_from_user,reason,other: # type=scalar expected=fp
+hub,_copy_from_user,owner,P
+hub,copy_from_kernel_nofault,compiled,True
+hub,copy_from_kernel_nofault,own_body_verdict,rejected
+hub,copy_from_kernel_nofault,reason,no_diagnostic
+hub,copy_from_kernel_nofault,owner,V (U storage)
+P9 operations,,blob_decode_executed,46
+P9 operations,,blob_decode_reused,6
+P9 operations,,build/abi.so_reused,1
+P9 operations,,build/arg-packets.so_reused,1
+P9 operations,,build/asm-files.so_executed,1
+P9 operations,,build/assembly.so_executed,1
+P9 operations,,build/bindings.so_executed,1
+P9 operations,,build/bounds.so_reused,1
+P9 operations,,build/clamp.so_executed,1
+P9 operations,,build/compiled-calls_reused,1
+P9 operations,,build/cttz.so_reused,1
+P9 operations,,build/driver_reused,1
+P9 operations,,build/fences.so_executed,1
+P9 operations,,build/field-tool_executed,1
+P9 operations,,build/field_authority_load_reused,1
+P9 operations,,build/field_authority_reused,1
+P9 operations,,build/identities.so_reused,1
+P9 operations,,build/induction.so_reused,1
+P9 operations,,build/kop-bindings.so_executed,1
+P9 operations,,build/linker_reused,1
+P9 operations,,build/loader_executed,1
+P9 operations,,build/loop-counts.so_reused,1
+P9 operations,,build/memory.so_executed,1
+P9 operations,,build/offsets.so_reused,1
+P9 operations,,build/result-codec_reused,1
+P9 operations,,build/returns.so_reused,1
+P9 operations,,build/rounded.so_reused,1
+P9 operations,,build/roundtrips.so_reused,1
+P9 operations,,build/scalar-switches.so_reused,1
+P9 operations,,build/scaled.so_reused,1
+P9 operations,,build/sections.so_reused,1
+P9 operations,,build/subprograms.so_reused,1
+P9 operations,,build/tables.so_reused,1
+P9 operations,,build/types.so_reused,1
+P9 operations,,build/units_executed,1
+P9 operations,,build/wide-integers.so_reused,1
+P9 operations,,function_prefix_executed,5
+P9 operations,,function_prefix_saved_executed,5
+P9 operations,,function_result_executed,5
+P9 operations,,hubs/extraction_executed,1
+P9 operations,,image/assembly_executed,1
+P9 operations,,image/bindings_executed,1
+P9 operations,,image/compiled-calls_executed,1
+P9 operations,,image/field-authority_executed,1
+P9 operations,,image/prepare_executed,1
+P9 operations,,image/prepared-inventory_executed,1
+P9 operations,,image/source-names_reused,1
+P9 operations,,leaf_symbols_reused,3
+P9 operations,,link/codegen_executed,1
+P9 operations,,link/driver_executed,3
+P9 operations,,link/source_executed,2
+P9 operations,,lower/assembly-requirements_executed,7
+P9 operations,,lower/assembly_executed,7
+P9 operations,,lower/codegen_executed,3
+P9 operations,,lower/codegen_reused,4
+P9 operations,,lower/idioms_executed,3
+P9 operations,,lower/idioms_reused,4
+P9 operations,,lower/memory-lowering_executed,7
+P9 operations,,lower/optimize_executed,7
+P9 operations,,lower/refine_executed,3
+P9 operations,,lower/refine_reused,4
+P9 operations,,lower/types_executed,3
+P9 operations,,lower/types_reused,4
+P9 operations,,preparation_failure_executed,3
+P9 operations,,preparation_result_executed,3
+P9 operations,,preparation_result_reused,2
+P9 operations,,stock_load_executed,5
+scoped context,,revision,4ed6fa97cd67de1ea5c2f1392f2404b366b49f44
+scoped context,,parent,results/wk-20261012T082200Z
+scoped context,,required_real_units,5
+scoped context,,compiled,5
+scoped context,,admitted,2
+scoped context,,closure_complete,2
+scoped context,,closed_names,"['copy_from_kernel_nofault_allowed', 'do_no_restart_syscall']"
+scoped context,,image,b08eed32ca0aa060e493d988fca405cb66a1c320ebdf7f27a6d34f61ee82a236
+scoped context,,btf,80371effedd7c55f22b3ae026076da3b7a857081b7ad083fe4a52e5d97d10608
+scoped context,,loader,0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad
+scoped context,,protocol,"{'field_authority_sha256': 'a55c266c051697a7a332e2f0e6aeabe272c9c25066fb874922c3f86f54c52740', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'guest_sysfs': 'mounted before loading', 'section_layout': 'ordinary BPF sections', 'verifier_log_level': 2}"
+scoped context,,entries_executed,False
+fixed selected-hub delta,,previous_raw,results/wk-hubs-20261012T104631705514Z
+fixed selected-hub delta,,matched_hubs,"['_copy_from_user', 'copy_from_kernel_nofault']"
+fixed selected-hub delta,,compiled,0
+fixed selected-hub delta,,own_body_admitted,0
+fixed selected-hub delta,,closure_complete,0
+hub diagnostic change,_copy_from_user,previous,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+hub diagnostic change,_copy_from_user,current,other: # type=scalar expected=fp
+hub diagnostic change,copy_from_kernel_nofault,previous,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+hub diagnostic change,copy_from_kernel_nofault,current,no_diagnostic
