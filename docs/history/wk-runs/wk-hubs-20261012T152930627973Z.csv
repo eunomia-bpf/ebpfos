@@ -11,4 +11,4 @@ scoped context,,btf,
 scoped context,,loader,
 scoped context,,protocol,
 scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+incomplete check,,failure,"Command '['clang++-18', '-O2', '-I/usr/lib/llvm-18/include', '-std=c++17', '-fno-exceptions', '-funwind-tables', '-D_GNU_SOURCE', '-D__STDC_CONSTANT_MACROS', '-D__STDC_FORMAT_MACROS', '-D__STDC_LIMIT_MACROS', '-L/usr/lib/llvm-18/lib', '-lLLVM-18', '-std=c++17', '-I', '/workspaces/repository/.build/wk-hub-checks/20261012T152930627973Z/sources/5edbfcd28044fd60120ebb6ccec903527e2b8d8d/kernel/tools/lib', '-I', '/workspaces/repository/.build/wk-hub-checks/20261012T152930627973Z/sources/5edbfcd28044fd60120ebb6ccec903527e2b8d8d/kernel/tools/include', '-shared', '-fPIC', '-Wl,-z,defs', '/workspaces/repository/.build/wk-hub-checks/20261012T152930627973Z/sources/5edbfcd28044fd60120ebb6ccec903527e2b8d8d/tools/componentizer/static_calls/pass.cpp', '-l:libbpf.so.1', '-lelf', '-lz', '-lzstd', '-MM', '-MT', 'output']' returned non-zero exit status 1."
