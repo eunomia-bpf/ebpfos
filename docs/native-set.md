@@ -173,10 +173,12 @@ as a satisfied dependency.
 | `memset` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `memset_orig` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
 | `nop_func` | Native no-op leaf: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
-| `save_fpregs_to_fpstate` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `restore_fpregs_from_fpstate` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `xsaves` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `xrstors` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `save_fpregs_to_fpstate` | XSAVES64 exception recovery; 843 historical BusyBox roots blocked; configured extent and fpregs ownership required | P (SC prototype/dispatch) |
+| `restore_fpregs_from_fpstate` | XRSTORS64 exception recovery; 841 historical BusyBox roots blocked; configured extent, XFD and CPU ownership required | P (SC prototype/dispatch) |
+| `kernel_fpu_begin_mask` | LDMXCSR lowering unavailable; 842 historical BusyBox roots blocked; original IRQ/no-nesting ownership scope required | P (SC prototype/dispatch) |
+| `kernel_fpu_end` | compiled, own body not checked: missing `__local_bh_enable_ip`; 841 historical BusyBox roots blocked; balance original begin on the same CPU | P / U (SC prototype/dispatch) |
+| `xsaves` | XSAVES64 exception recovery; independent supervisor-state extent and mask required; registration pending | P (SC prototype/dispatch) |
+| `xrstors` | XRSTORS64 exception recovery; initialized independent supervisor state and CPU ownership required; registration pending | P (SC prototype/dispatch) |
 | `__monitor` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__monitorx` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__mwait` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -234,6 +236,8 @@ WK extends this table from its ranking, staying within the 200-function target.
 The ranked extension contains 44 additional original-source functions: **50 functions in the initial ranked extension**, including the first six. Counts are overlapping compiled roots blocked in completed `wk-20261012T115821Z`; every added entry has no admitted eBPF form in that cohort. [Ranking/CSV and accounting evidence](history/wk-runs/wk-native-set-accounting-20261012.md). Native registration and admission gains remain pending; these counts are not projected gains.
 
 The hardware-first extension adds 122 smallest original source boundaries from [P’s per-family handoff](../experiments/p-asm-files/native-boundaries-20261012.md), giving **172 functions total**. [Selection, source contracts and skipped-ABI CSV](history/wk-runs/wk-native-boundary-selection-20261012.md). The six initial hubs remain first; the hardware/low-level boundaries precede broader ranked entries. Registration and matching-image verifier checks remain pending.
+
+The [FPU ownership selection/CSV](history/wk-runs/wk-native-fpu-selection-20261012.md) adds the original `kernel_fpu_begin_mask`/`kernel_fpu_end` pair, giving **174 functions total**. The four task/supervisor state boundaries were already declared. Preserve P’s [source contracts](../experiments/p-asm-files/native-fpu-boundaries-20261012.md), dynamic extent, CPU ownership and balanced begin/end context; registration and matching-image admission remain pending.
 
 APIC calls use the original `__SCT__apic_call_read` and
 `__SCT__apic_call_write` dispatch entries, with BTF prototypes preserved from
