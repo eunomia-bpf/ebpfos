@@ -20,8 +20,12 @@ def main():
         result = subprocess.run(['opt-18', '-load-pass-plugin='+str(args.plugin.resolve()),
             '-passes=function(ebpfos-subtraction-loops),verify', source, '-o', fixed],
             capture_output=True, text=True, check=True)
-        assert result.stderr == 'SUBTRACTION_LOOPS guarded_nonzero loops=1\n'
-        for name in ('underflow', 'zero_may_spin', 'volatile_effect', 'previous_value'):
+        assert result.stderr == ('SUBTRACTION_LOOPS guarded_nonzero loops=1\n'
+                                 'SUBTRACTION_LOOPS zero_may_spin loops=1\n')
+        text = subprocess.check_output(['llvm-dis-18', fixed, '-o', '-'], text=True)
+        zero = text.split('@zero_may_spin(', 1)[1].split('\n}', 1)[0]
+        assert 'subtraction.zero' in zero and 'subtraction.positive' in zero
+        for name in ('underflow', 'volatile_effect', 'previous_value'):
             before, after = work/'before.bc', work/'after.bc'
             for input_file, output_file in ((source, before), (fixed, after)):
                 subprocess.run(['llvm-extract-18', '--func='+name, input_file,
@@ -39,7 +43,7 @@ def main():
         for value in range(4096):
             initial = (0xffffffff - value * 97) & 0xffffffff
             assert libraries[0](value, initial) == libraries[1](value, initial)
-    print('Four excluded loops unchanged; 4096 defined arithmetic outputs match.')
+    print('Three excluded loops unchanged; zero-divisor path retained; 4096 defined arithmetic outputs match.')
 
 
 if __name__ == '__main__':

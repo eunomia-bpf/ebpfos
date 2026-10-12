@@ -17,6 +17,7 @@
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "finite_effect_loops.h"
 #include "subtraction_loops.h"
+#include "source_loop_progress.h"
 #include "halving_loop_bounds.h"
 #include "scalar_shift_counts.h"
 #include "scalar_pair_progress.h"
@@ -135,6 +136,9 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-source-loop-progress") {
+        passes.addPass(ebpfos::SourcePureProgress()); return true;
+      }
       if (name!="ebpfos-scalar-shift-counts") return false;
       passes.addPass(ebpfos::ScalarShiftCounts()); return true;
     });

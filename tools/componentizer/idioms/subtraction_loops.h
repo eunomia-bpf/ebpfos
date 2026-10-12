@@ -102,6 +102,10 @@ struct SubtractionLoops : PassInfoMixin<SubtractionLoops> {
       // zero-divisor behavior unless an actual value/edge proof excludes it.
       bool nonzero = isKnownNonZero(divisor, function.getParent()->getDataLayout(),
                                     0, nullptr, header->getTerminator(), &tree);
+      // A source-pure loop's original progress promise excludes D=0 from
+      // defined executions: its arithmetic cannot make observable progress.
+      // A late mustprogress tag alone is insufficient after effect lowering.
+      nonzero |= branch->getMetadata("ebpfos.source.pure-progress") != nullptr;
       // Undef may choose differently at each use. Freeze selected SSA values
       // at their definition, including the existing entry comparison, so its
       // no-underflow proof and the quotient use the same choices. This refines

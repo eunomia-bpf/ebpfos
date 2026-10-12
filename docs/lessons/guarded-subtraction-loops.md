@@ -2,6 +2,18 @@
 
 A loop can compute a finite remainder and coupled increments without a stock-verifier proof of its source iteration count. Replacing it requires proving the arithmetic and all observable effects; a termination cap or discarded intermediate effect would change Linux.
 
+The [clock regression repair](../../experiments/u-imports/clock-progress-20261012.md)
+on 2026-10-12 distinguishes the original source-pure progress promise from a
+tag left after effect lowering. The corrected zero-preserving summary rejects
+`tk_xtime_add` at instruction34; its original two scalar loops contain no
+observable iteration effects and carry the input LLVM loop progress promise.
+Capturing that fact before lowering restores direct arithmetic and admission.
+An original call prevents capture even when a later control erases the call;
+unpromised and function-only controls retain their zero loops. No clock-field
+range is inferred. An initial comparison used an older frozen plugin that
+already erased zero and admitted; the corrected same-plugin/source comparison
+is the recovery evidence, with separate-native whole-state coverage.
+
 ## What happened
 
 On 2026-10-10 [b8dccdc7](https://github.com/eunomia-bpf/ebpfos/commit/b8dccdc7) added a generic C++ summary for pure, guarded unsigned subtraction loops. The canonical `tk_xtime_add` baseline rejected at instruction 38 with an infinite-loop diagnostic after 45 processed instructions. Summarizing its two loops changed its body from 57 to 54 instructions; the named global independently admitted after 75 processed instructions under unchanged stock limits. [Analysis and CSV](../../experiments/u-imports/subtraction-loops-20261010.md) cite `results/u-subtraction-loops-20261010.tar.gz`, including failed setup and saturated logs. LLVM 18.1.3 and canonical `2d3e88d9f` inputs were used in place; execution used existing L1 image #32, with native Linux separately. All 256 tested actual-body outputs match the complete 640-byte state and leave inputs unchanged. Four negative shapes remain LLVM-identical, and 4,096 defined host arithmetic comparisons match. Full-image gain and performance remain unmeasured.

@@ -1,0 +1,17 @@
+kind,case,rc,processed,states,count,detail
+kvm_load,before,-22,35,3,68,current zero-preserving plugin; original named body
+kvm_load,after,0,69,4,66,current zero-preserving plugin; original named body
+differential,complete_private_state,0,,,256,640 bytes; input unchanged; separate native Linux
+host,source_progress,0,,,4,one source-pure promise; erased effect/no promise/function-only retain zero
+host,mixed_width,0,,,4096,32 summaries; three exclusions; two retained zero forms
+host,guards,0,,,4096,three excluded loops unchanged; zero path retained
+compiler_fact,scoped_source_pure_loops,,,,2,original loop progress promise plus source purity; no clock range fact
+scope,manual_annotations_added,,,,0,
+scope,manual_annotations_total,,,,1,
+scope,new_KOperations,,,,0,
+scope,focused_original_recoveries,,,,1,
+scope,WK_acceptance_pending,,,,1,
+identity,source,,,,,9539b1e5383b7fc312f17360ffbfbe7e5270ec2b34de645e796c2cca8b39acc3
+identity,loop_plugin,,,,,e4406edb8273899b72a88eef2a2a5161f56afa77dc91b0bad1775fe379eb6ba3
+identity,l1_image,,,,,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+identity,native_image,,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3

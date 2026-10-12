@@ -8,6 +8,15 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Clock regression recovery/CSV](clock-progress-20261012.md) restores the
+original tk_xtime_add on the same L1 image: current zero-preserving baseline
+rejects instruction34 at35 processed, after admits at69 with its real read
+helper. The first stage captures2 original source-pure progress promises;
+erased-effect, absent-promise and function-only controls retain zero behavior.
+256 complete640-byte states match separate native Linux;8192 host arithmetic
+comparisons pass. One focused original recovery, next WK acceptance pending.
+Manual annotations+0/total1; inferred source-loop facts2; new KOperations0.
+
 [Returning loop implementations/CSV](returning-steps-20261012.md) takes the
 BusyBox bitmap/allocator blockers first. Generic C++ cuts preserve source
 exits, saved values, typed pointers and existing argument contracts. Both

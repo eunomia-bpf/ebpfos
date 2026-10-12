@@ -23,6 +23,24 @@ attributes are removed. A saved progress flag after lowering an opaque source
 operation supplies no new source nonzero fact. This split preserves source
 behavior; it is not a termination cap or an early return.
 
+The first lowering stage may capture the original loop's progress promise
+with `source_loop_progress.h`. It accepts only one-block source loops whose
+loop metadata says `llvm.loop.mustprogress` and whose instructions are pure
+PHIs, arithmetic, casts, comparisons, selects and branches (debug records
+excluded). Calls, memory accesses and other effects refuse, even when a later
+pass could erase them. This audit runs before section, assembly and effect
+lowering. Its fact stays on the source backedge for the subtraction rule.
+
+In a source-pure loop, zero D cannot make observable progress or take the
+unsigned exit. An infinite execution at zero violates that original LLVM
+progress promise and lies outside the source-defined domain. The summary
+may therefore use division directly, as for a source nonzero proof. This is
+not a clock-field range assertion or a new argument/field annotation. A late
+progress flag, a function-only promise, an unpromised source loop or an
+effectful source iteration supplies no such fact: their zero path remains.
+The [clock regression check](../../experiments/u-imports/clock-progress-20261012.md)
+records two captured source facts and checks an erased-effect counterexample.
+
 The existing freeze of selected SSA operands keeps the source entry comparison
 and arithmetic consistent for undef choices. It changes no defined arithmetic.
 No pointer, lifetime, field authority, kernel contract, verifier budget or
