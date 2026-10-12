@@ -1,0 +1,10 @@
+phase,metric,value
+inventory,completed_load_objects,9864
+inventory,allocated_bytes,988401664
+inventory,frozen_git,e9379fd46a0119f18f25411e38b481c8a98bfd37
+inventory,skipped_active_folder,0
+inventory,skipped_open_file,0
+inventory,skipped_invalid_gzip,0
+inventory,skipped_missing_blob,0
+inventory,skipped_invalid_blob,0
+inventory,skipped_already_linked,0
