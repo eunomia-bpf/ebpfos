@@ -237,3 +237,11 @@ and `publication-commit.diff.gz` retain the refusal summary and committed scope.
 The [October 12 scoped receipt/publication recovery/CSV](../history/wk-runs/wk-20261011T235356Z-hub-receipt-recovery.md) retains another actual remote `cannot lock ref` race. The scoped publisher had retried index locks only; it now retries this existing shared-push race with a bounded count and retains raw after any final failure. Its host control simulates rejection then success without a real push. The first fixture omitted the repository history directory and is preserved before the corrected 47-test run. No reset, stash, force push or foreign staging is used.
 
 The [October 12 WK image-tree retention record/CSV](../history/wk-runs/wk-20261012T032234Z-kernel-build-retention.md) retains another shared-document recurrence: `7a6866abe` included PX2’s continuation-cell hunk alongside WK’s disk-policy change in `docs/implementation.md`. A script printed the diff and continued to commit without a separate ownership decision. The foreign text is preserved and the compressed actual diff identifies both owners; WK claims no prototype execution. Inspect the hunk set before a dependent commit, and isolate the owned hunk when a shared document has foreign changes.
+
+The [protected-CALL DF step/CSV](../../experiments/p-asm-files/protected-call-df-20261012.md)
+stopped before staging when the shared plan also contained a prototype hunk.
+P withdrew only its own row addition and published eight independent paths
+in `d856fa2f8`; the foreign edit remained and its owner published it separately.
+The later clean-plan update selects only P's row. Raw `publication.json` and
+`publication-plan.json` retain the refusal and selected scope; no foreign
+staging or worktree rewrite followed.

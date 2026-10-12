@@ -1121,3 +1121,4 @@ diagnostic context,,,,,,,,,initial serial controls,First construction expected o
 diagnostic context,,,,,,,,,linked summaries,An image-free fixture supplies no callee DF summary. Use the actually linked native ELF/map.
 diagnostic context,,,,,,,,,scoped start retry,Initial diagnostic started before baseline build completed; no original compilation ran. Retained FileNotFoundError then rerun after completion.
 diagnostic context,,,,,,,,,original scope,"Raw canonical units, not WK prepared units; same inputs in before/after, no original guest load"
+publication,,,,,,,,,shared plan refusal,Stopped before staging; withdrew only own P-row insertion. Code d856fa2f8 excludes shared plan. Foreign prototype hunk separately published by its owner in bfa53195d.

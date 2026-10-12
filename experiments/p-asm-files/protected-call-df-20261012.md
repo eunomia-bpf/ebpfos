@@ -17,6 +17,8 @@ Real checks use raw canonical source units and WK's recorded recipe with
 identical before/after inputs; no original body is loaded. Native CALL faults
 and compiled hardware exception entry remain untested. Initial construction
 and premature-build diagnostic failures are retained.
+The initial shared-plan ownership refusal preceded staging; its P row is
+published separately after the foreign owner committed their hunk.
 
 Raw `results/p-protected-call-df-20261012/`, compressed after publication as
 `results/p-protected-call-df-20261012.tar.gz`; [key CSV](protected-call-df-20261012.csv).
