@@ -1,0 +1,120 @@
+member,line_in_preview,record,key,value
+u-module-writer-facts-20261012/diff-baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-module-writer-facts/differential/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-module-writer-facts/differential/program.o"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/baseline.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/baseline.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/differential/baseline.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/baseline.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/differential/baseline.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-baseline-fields.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/diff-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-DBPF"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/differential/source.bc""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-source.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/diff-bpf.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O1"", ""-g"", ""-DBPF"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/differential/program.o""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-bpf.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/diff-bpf.log.gz,1,field,mcpu,"v3"","
+u-module-writer-facts-20261012/ring-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/baseline.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/baseline.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/ring/baseline.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/baseline.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/ring/baseline.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/ring-baseline.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/srcu-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/rule.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/rule.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/rule.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/rule.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/rule.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/srcu-rule.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/nofault-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/baseline.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/baseline.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/baseline.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/baseline.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/baseline.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/nofault-baseline.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/final-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", ""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--out"", "".build/u-module-writer-facts/final-host""], ""rc"": 0}"
+u-module-writer-facts-20261012/final-host.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/final-host.log.gz,2,observation,text,POINTER_FACT_CONTROLS passed=22 deterministic=1 source_unchanged=1 read_promotions=0
+u-module-writer-facts-20261012/final-host.log.gz,2,field,passed,22
+u-module-writer-facts-20261012/final-host.log.gz,2,field,deterministic,1
+u-module-writer-facts-20261012/final-host.log.gz,2,field,source_unchanged,1
+u-module-writer-facts-20261012/final-host.log.gz,2,field,read_promotions,0
+u-module-writer-facts-20261012/differential.json.gz,0,json,records,2048
+u-module-writer-facts-20261012/differential.json.gz,0,json,differences,0
+u-module-writer-facts-20261012/differential.json.gz,0,json,input_guards,5
+u-module-writer-facts-20261012/differential.json.gz,0,json,neighbor_markers,2
+u-module-writer-facts-20261012/differential.json.gz,0,json,private_representation_storage,true
+u-module-writer-facts-20261012/differential.json.gz,0,json,pointers_dereferenced,false
+u-module-writer-facts-20261012/differential.json.gz,0,json,annotations_added,0
+u-module-writer-facts-20261012/native-writer-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/tests/typed-kernel-memory/module_writer_execute.cpp"", ""/workspaces/repository/.build/u-module-writer-facts/native/writer.o"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/native/executor""], ""rc"": 0}"
+u-module-writer-facts-20261012/native-writer-link.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv.length,16
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[2],-cpu
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[3],host
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[4],-smp
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[5],4
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[6],-m
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[7],1024
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[8],-kernel
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[10],-initrd
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-module-writer-facts/module-writer-compatibility-native-initramfs.gz
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[12],-append
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[14],-nographic
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,argv[15],-no-reboot
+u-module-writer-facts-20261012/module-writer-compatibility-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv.length,16
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[2],-cpu
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[3],host
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[4],-smp
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[5],4
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[6],-m
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[7],1024
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[8],-kernel
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[10],-initrd
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-module-writer-facts/module-writer-compatibility-bpf-initramfs.gz
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[12],-append
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[14],-nographic
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-module-writer-facts-20261012/module-writer-compatibility-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-module-writer-facts-20261012/diff-rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--input"", ""/workspaces/repository/.build/u-module-writer-facts/differential/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-module-writer-facts/differential/program.o"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/rule.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/rule.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/differential/rule.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/differential/rule.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/differential/rule.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-rule-fields.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/ring-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/rule.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/rule.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/ring/rule.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/ring/rule.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/ring/rule.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/ring-rule.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/bounded-compatibility.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_bounded_pointer_writers.py"", ""--baseline"", ""/workspaces/repository/.build/u-cpu-witnesses/products/field-tool"", ""--tool"", ""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--out"", ""/workspaces/repository/.build/u-module-writer-facts/bounded-compatibility""], ""rc"": 0}"
+u-module-writer-facts-20261012/bounded-compatibility.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-module-writer-facts/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/field-tool""], ""rc"": 0}"
+u-module-writer-facts-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-module-writer-facts-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv.length,16
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[2],-cpu
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[3],host
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[4],-smp
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[5],4
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[6],-m
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[7],1024
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[8],-kernel
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[10],-initrd
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-module-writer-facts/module-writer-native-initramfs.gz
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[12],-append
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[14],-nographic
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,argv[15],-no-reboot
+u-module-writer-facts-20261012/module-writer-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-module-writer-facts-20261012/initial-extract-failure.log.gz,1,observation,text,"Initial CSV extraction used the TSV reader for checks.csv, which uses commas; KeyError: case. Corrected to csv.DictReader with its comma delimiter before publishing any extract."
+u-module-writer-facts-20261012/nofault-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/rule.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/rule.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/rule.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/rule.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/nofault/rule.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/nofault-rule.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/differential/bpf-executor""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/native-writer-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-c"", ""/workspaces/repository/.build/u-module-writer-facts/fixed-host/module-asm-writer.c"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/native/writer.o""], ""rc"": 0}"
+u-module-writer-facts-20261012/native-writer-object.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/baseline-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-module-writer-facts/baseline-host""], ""rc"": 1}"
+u-module-writer-facts-20261012/baseline-host.log.gz,1,json_log_field,rc,1
+u-module-writer-facts-20261012/baseline-host.log.gz,6,observation,text,"AssertionError: ('module-asm-writer', {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '1', 'nulls': '0', 'maybe': '0', 'nonnull_candidates': '1', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '1', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'})"
+u-module-writer-facts-20261012/fixed-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", ""/workspaces/repository/.build/u-module-writer-facts/field-tool"", ""--out"", ""/workspaces/repository/.build/u-module-writer-facts/fixed-host""], ""rc"": 0}"
+u-module-writer-facts-20261012/fixed-host.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/fixed-host.log.gz,2,observation,text,POINTER_FACT_CONTROLS passed=22 deterministic=1 source_unchanged=1 read_promotions=0
+u-module-writer-facts-20261012/fixed-host.log.gz,2,field,passed,22
+u-module-writer-facts-20261012/fixed-host.log.gz,2,field,deterministic,1
+u-module-writer-facts-20261012/fixed-host.log.gz,2,field,source_unchanged,1
+u-module-writer-facts-20261012/fixed-host.log.gz,2,field,read_promotions,0
+u-module-writer-facts-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/differential/native.o""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/srcu-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/baseline.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/baseline.load"", ""--report"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/baseline.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/baseline.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-module-writer-facts/srcu/baseline.facts""], ""rc"": 0}"
+u-module-writer-facts-20261012/srcu-baseline.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_execute.cpp"", ""/workspaces/repository/.build/u-module-writer-facts/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-module-writer-facts/differential/native-executor""], ""rc"": 0}"
+u-module-writer-facts-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-module-writer-facts-20261012.tar.gz:artifact-counts,0,json,regular_files,39
+u-module-writer-facts-20261012.tar.gz:artifact-counts,0,json,member_bytes,9029924
+u-module-writer-facts-20261012.tar.gz:artifact-counts,0,json,extensions..gz,39

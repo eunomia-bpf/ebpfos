@@ -1,0 +1,846 @@
+member,line_in_preview,record,key,value
+u-narrow-gs-xadd-20261012/source-narrow.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/source-narrow.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-field_authority.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority.o""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-field_authority.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/product-kernel-build.log.gz,3084,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+u-narrow-gs-xadd-20261012/product-kernel-build.log.gz,3087,observation,text,"{""rc"": 0}"
+u-narrow-gs-xadd-20261012/product-kernel-build.log.gz,3087,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/load-matrix.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_arithmetic.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/matrix""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/load-matrix.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-diff-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/driver.bc"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/context.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-diff-context.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/diff-driver-narrow-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/driver.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-driver-narrow-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/field-tool""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-baseline-build-field-tool.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-field-tool.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/normalized-baseline-build-field-tool.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/diff-driver-baseline-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/driver.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-driver-baseline-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/native-raw-values.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_xadd_values.cpp"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/raw-native""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/native-raw-values.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv.length,16
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[1],-enable-kvm
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[2],-cpu
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[3],host
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[4],-smp
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[5],4
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[6],-m
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[7],1024
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[8],-kernel
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-narrow-gs-xadd/image/arch/x86/boot/bzImage
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[10],-initrd
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-narrow-gs-xadd/narrow-gs-product-initramfs.gz
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[12],-append
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[14],-nographic
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,argv[15],-no-reboot
+u-narrow-gs-xadd-20261012/narrow-gs-product-command.json.gz,0,json,image_sha256,00e0f3a3c79186f999d826df014b4e2530e2e14fc523886017928b5aff6d7f7c
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,.length,2
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[0].id,11525
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[0].arm,baseline
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[0].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=XADD8rm; typed CPU/context storage binding required in __dec_node_state at line 2157101488
+"
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[1].id,11525
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[1].arm,rule
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[1].stage,compiled
+u-narrow-gs-xadd-20261012/core-dec-compile.json.gz,0,json,[1].diagnostic,
+u-narrow-gs-xadd-20261012/bpf-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/narrow-bpf""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/bpf-executor-narrow.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/diff-context-baseline-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/driver.bc"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/context.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-context-baseline-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/core-fields-11525.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/core-fields-11525.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017533,repeated_observation,occurrences,22
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017533,repeated_observation,last_source_line,1019075
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1019104,repeated_observation,occurrences,11
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1019104,repeated_observation,last_source_line,1019639
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1419372,repeated_observation,occurrences,38
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1419372,repeated_observation,last_source_line,1424416
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,304980,observation,text,"E_LOCK_GUAR  D561_ | 1_(_lDoEcFaIlN_El_oUcNkL_OnCeKs_tGeUdA_RbDh(,_ nlaomcea, _type,l_l ock_t __u_npleorcckp,u ,_"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,326906,observation,text,585500 | # | dsetfaitniec  D_E_FaIlNwEa_ysL_OiCnlKi_nGeU AcRlDas_s_1#_#C_nOaNmeD#(#X_.t. c.l)a sCs_O#N#C_AnaTmEeN#A#T_Ec(oDnEstFrIuNcEt_oLrO(C_Kt_yGpUeA R*Dl_)1 _\CON
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,439378,observation,text,"500 | sta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,529409,observation,text,"500 | sta  t583ic |  D_E_FaIlNwEa_yLsO_CiK_nGlUiAnRDe_ 1(crlawa_sspsi_n#l#o_ckn_ianimte,# #r_atw_ scplinalsosc_k_#t#,_ rnaawm_esp#i#n__lcocokn_sitnriutc(_tTo-r>(l_octky)p,e  /** l*)/ )"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,561358,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__ianlicnqe ucilarsess_#(#._n.a.me)## _t         _cl_asas_c#q#_uniarmee#s#__concsttruxc_torl(o_tcykpe( _*_lV)A \_
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,566879,observation,text,500 |   st301a | t#ic d_e_failnwea y_s__ianclqiunier ecsl(a.s..s)_ #        #___naacmqeu#i#r_ets _clcatssx__#l#o_cnka(m_e#_#V_Ac_oAnsRtrGuSc_t_o)r
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,567712,observation,text,"294 | s   t26a | t#icd e__failwnaey sC_OiNnClAiTneE cNlaAsTsE_(#a#,_ nbam)e ##__t_ CcOlNaCsAsT_(#a#,_n ambe)#"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,593472,observation,text,294 | s  t301at | ic# d_e_failnwea y_s__aicnqluiirens(e. .c.l)a s        s___#a#c_quniarmees#_#c_txt_l occk(l__aVsAs__A#R#_GnSa_m_e#)#
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,673288,observation,text,500 | s  ta168t | i#c  d_e_failnwea y_s__ianclqiunie rcelass_s_c#t#x_n_almeo#c#k_(t. .c.l)a s_s__c#t#x_n_abmet#f#__acocnqsutriurcteosr((__t_yVpAe_ A*RlG)S _\_
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,722107,observation,text,"500 | sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,855573,observation,text,"294 | sta  t551i | c D_E_FaIlNwEay_sL_OiCnKl_iGnUeA RcDl_as1s(_r#a#_namwe_#s#p_itn lcolacssk__#i#r_qn,a mrea#w#e_xts#p#i_constructor(n_lioncitk_a_rgts,)"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1016643,observation,text,CC      kernel/panic.o
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017455,observation,text,168 | # define __acquires_ctx_lock(In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017533,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017626,observation,text,500 | static __always_inline class_#In file included from #_na/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.cme:#14#_:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1017856,observation,text,674 | DECIn file included from LA/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.cR:E14_:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018270,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/include/linux/seqlock.h:In file included from 20/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018342,observation,text,261 | DECLARE_LOCK_GUARIn file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018465,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/include/linux/cleanup.h/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c::585:1440:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018778,observation,text,270 | In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018808,observation,text,"_1(rwsem_write, structIn file included from  /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018847,observation,text,"_write(_T->lock), up_In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1018955,observation,text,"(rwsem_write, _try, down_wrIn file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:14:"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1019104,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/kernel/panic.c:15:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1143263,observation,text,"500 | st   at26i | c# d_e_failnew aCyONsCA_TEiNnAlTiEn(ae,  bc) l__aCsOsN_C#A#T_(naa,m eb#)#"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1240684,observation,text,107 | cl  a270ss | _lDoEcFaIlN_El_oLcOkC_Ki_nGiUtA_RcDo_n1(srtwrsuecm_tworirte
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1307429,observation,text,40 | c   l14a | s#s _dleocfailn_et r_y_lcotcxk__bitnit_confs_traucctqouri
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1320554,observation,text,500 | s  ta168t | i#c  _d_efailnew a_y_sa_ciqnuliirnese_c tcx_lalsosc_k#(#._.n.a)m e_##__tc ctlxa_sbstf__a#cq#ui_nraesm(e_#_#V_A_cAonRstGruSct_o_r)(
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1414209,observation,text,CC      arch/x86/boot/compressed/error.o
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1419372,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1420008,observation,text,In file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/include/linux/cleanup.h::7294:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1420314,observation,text,"In file included from e_/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c_((btf_decl_tag(""context_acquire:"" #__VA_ARGS__)))"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1420452,observation,text,/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/include/linux/compiler-context-analysis.h:/workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c14:49: note: expanded from macro '__ctx_btf_acquires'
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1420521,observation,text,92 | DEFINE_LOCK_GUARD_1(lIn file included from /workspaces/repository/.build/u-narrow-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1424652,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1424655,observation,text,"{""rc"": 0}"
+u-narrow-gs-xadd-20261012/private-kernel-build.log.gz,1424655,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,rc,-13
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,errno,13
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,stage,load
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,load_instructions,58
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,global_functions,0
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,verifier_log_capacity,8388608
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,verifier_log_bytes,7093
+u-narrow-gs-xadd-20261012/core-11521.json.gz,0,json,verifier_log_full,false
+u-narrow-gs-xadd-20261012/xadd-compatibility.json.gz,0,json,cases,10
+u-narrow-gs-xadd-20261012/xadd-compatibility.json.gz,0,json,passed,10
+u-narrow-gs-xadd-20261012/pointer-stores.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/pointer-stores""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/pointer-stores.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_narrow_xadd.py"", ""--bindings"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/normalized-baseline-host""], ""rc"": 1}"
+u-narrow-gs-xadd-20261012/normalized-baseline-host.log.gz,1,json_log_field,rc,1
+u-narrow-gs-xadd-20261012/normalized-baseline-host.log.gz,6,observation,text,"AssertionError: ('gs8', 'ptr noundef %0, i8 noundef zeroext %1) local_unnamed_addr #0 !dbg !15 {\n  tail call void @llvm.dbg.value(metadata ptr %0, metadata !33, metadata !DIExpression()), !dbg !35\n  tail call void @llvm.dbg.value(metadata i8 %1, metadata !34, metadata !DIExpression()), !dbg !35\n  %3 = getelementptr inbounds %struct.sample, ptr %0, i64 0, i32 1, !dbg !36\n  %4 = tail call i8 asm sideeffect ""xaddb $0,%gs:$1"", ""=q,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}""(ptr nonnull elementtype(i8) %3, i8 %1, ptr nonnull elementtype(i8) %3) #2, !dbg !37, !srcloc !38, !ebpfos.asm.mc-refusal !39\n  tail call void @llvm.dbg.value(metadata i8 %4, metadata !34, metadata !DIExpression()), !dbg !35\n  ret i8 %4, !dbg !40')"
+u-narrow-gs-xadd-20261012/normalized-diff-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-diff-fields.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv.length,16
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[2],-cpu
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[3],host
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[4],-smp
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[5],4
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[6],-m
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[7],1024
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[8],-kernel
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-narrow-gs-xadd/image/arch/x86/boot/bzImage
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[10],-initrd
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-narrow-gs-xadd/narrow-gs-core-load-initramfs.gz
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[12],-append
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[14],-nographic
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,argv[15],-no-reboot
+u-narrow-gs-xadd-20261012/narrow-gs-core-load-command.json.gz,0,json,image_sha256,e8ac7d8ba6445890018e883541c1df51b3770f015dbd6a62540be645bdf15395
+u-narrow-gs-xadd-20261012/diff-fields-baseline-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-fields-baseline-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/source-baseline.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/source-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,commit,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,accidental_ref,refs/heads/main
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,tracking_ref,refs/heads/ebpfos/v7.1.8
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,tracking_push_succeeded,true
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,accidental_ref_removed_with_expected_value_lease,true
+u-narrow-gs-xadd-20261012/git-ref-repair.json.gz,0,json,final_remote,"0243138642ac25d1c6e8d4f157f03e7bd9dc9823	refs/heads/ebpfos/v7.1.8
+"
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,rc,-13
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,errno,13
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,stage,load
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,load_instructions,55
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,global_functions,0
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,verifier_log_capacity,8388608
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,verifier_log_bytes,6883
+u-narrow-gs-xadd-20261012/core-11525.json.gz,0,json,verifier_log_full,false
+u-narrow-gs-xadd-20261012/refresh-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority.o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/baseline-bpf""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/refresh-executor-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/types.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-baseline-build-types.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-types.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/normalized-baseline-build-types.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/native-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DXADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline-native.o"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/baseline-native""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/native-executor-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/bpf-raw-values.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_xadd_values.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/raw-bpf""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/bpf-raw-values.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,.length,10
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[0].id,11509
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[0].arm,baseline
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[0].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=CMPXCHG8rm; typed CPU/context storage binding required in mod_node_page_state at line 2157160075
+"
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[0].object,null
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[1].id,11509
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[1].arm,rule
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[1].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: segmented opcode=CMPXCHG8rm; typed CPU/context storage binding required in mod_node_page_state at line 2157160075
+"
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[1].object,null
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[2].id,11515
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[2].arm,baseline
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[2].stage,compiled
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[2].diagnostic,
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[2].object,/workspaces/repository/.build/u-narrow-gs-xadd/core/11515/baseline/program.o
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[3].id,11515
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[3].arm,rule
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[3].stage,compiled
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[3].diagnostic,
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[3].object,/workspaces/repository/.build/u-narrow-gs-xadd/core/11515/rule/program.o
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[4].id,11521
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[4].arm,baseline
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[4].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[4].diagnostic,"error: unlowered x86 assembly: segmented opcode=XADD8rm; typed CPU/context storage binding required in __inc_node_state at line 2157064262
+"
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[4].object,null
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[5].id,11521
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[5].arm,rule
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[5].stage,compiled
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[5].diagnostic,
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[5].object,/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/rule/program.o
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[6].id,5228
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[6].arm,baseline
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[6].stage,compiled
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[6].diagnostic,
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[6].object,/workspaces/repository/.build/u-narrow-gs-xadd/core/5228/baseline/program.o
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[7].id,5228
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[7].arm,rule
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[7].stage,compiled
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[7].diagnostic,
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[7].object,/workspaces/repository/.build/u-narrow-gs-xadd/core/5228/rule/program.o
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[8].id,9441
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[8].arm,baseline
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[8].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[8].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+"
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[8].object,null
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[9].id,9441
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[9].arm,rule
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[9].stage,assembly-requirements
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[9].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+"
+u-narrow-gs-xadd-20261012/core-compile.json.gz,0,json,[9].object,null
+u-narrow-gs-xadd-20261012/private-identities.json.gz,0,json,private_image,e8ac7d8ba6445890018e883541c1df51b3770f015dbd6a62540be645bdf15395
+u-narrow-gs-xadd-20261012/private-identities.json.gz,0,json,private_btf,78d6bec53978468571fccdf3286b0375e6b5062a445c4c6c2ed4617ce63f2943
+u-narrow-gs-xadd-20261012/private-identities.json.gz,0,json,config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-narrow-gs-xadd-20261012/private-identities.json.gz,0,json,kernel_base,3efbed3925c0b34c5802984f8b7364749a10d6c2
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,image,00e0f3a3c79186f999d826df014b4e2530e2e14fc523886017928b5aff6d7f7c
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,btf,f07841854a1b94f41d8789d834c981489d219113964226a4f6462f71a8f8aaf9
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,kernel,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,private_carrier,false
+u-narrow-gs-xadd-20261012/product-identities.json.gz,0,json,path,/workspaces/repository/.build/u-narrow-gs-xadd/image
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,source_records_per_arm,1024
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,source_arms,3
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,raw_register_records,4096
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,differences,0
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,cpus,4
+u-narrow-gs-xadd-20261012/differential.json.gz,0,json,annotations_added,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,1,observation,text,ARITH_CASE name=product_xadd8 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/product-product.log.gz,1,field,name,product_xadd8
+u-narrow-gs-xadd-20261012/product-product.log.gz,1,field,admitted,1
+u-narrow-gs-xadd-20261012/product-product.log.gz,1,field,errno,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,1,field,executed,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,2,observation,text,ARITH_CASE name=product_xadd16 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/product-product.log.gz,2,field,name,product_xadd16
+u-narrow-gs-xadd-20261012/product-product.log.gz,2,field,admitted,1
+u-narrow-gs-xadd-20261012/product-product.log.gz,2,field,errno,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,2,field,executed,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,3,observation,text,ARITH_CASE name=product_xadd32 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/product-product.log.gz,3,field,name,product_xadd32
+u-narrow-gs-xadd-20261012/product-product.log.gz,3,field,admitted,1
+u-narrow-gs-xadd-20261012/product-product.log.gz,3,field,errno,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,3,field,executed,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,4,observation,text,ARITH_CASE name=product_xadd64 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/product-product.log.gz,4,field,name,product_xadd64
+u-narrow-gs-xadd-20261012/product-product.log.gz,4,field,admitted,1
+u-narrow-gs-xadd-20261012/product-product.log.gz,4,field,errno,0
+u-narrow-gs-xadd-20261012/product-product.log.gz,4,field,executed,0
+u-narrow-gs-xadd-20261012/diff-driver-baseline-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/driver.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-driver-baseline-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/kop-bindings.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-baseline-build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/normalized-baseline-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/diff-context-narrow-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/driver.bc"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/context.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-context-narrow-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/refresh-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority.o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/narrow-bpf""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/refresh-executor-narrow.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv.length,16
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[1],-enable-kvm
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[2],-cpu
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[3],host
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[4],-smp
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[5],4
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[6],-m
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[7],1024
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[8],-kernel
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-narrow-gs-xadd/image/arch/x86/boot/bzImage
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[10],-initrd
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-narrow-gs-xadd/narrow-gs-private-initramfs.gz
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[12],-append
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[14],-nographic
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,argv[15],-no-reboot
+u-narrow-gs-xadd-20261012/narrow-gs-private-command.json.gz,0,json,image_sha256,e8ac7d8ba6445890018e883541c1df51b3770f015dbd6a62540be645bdf15395
+u-narrow-gs-xadd-20261012/private-build.json.gz,0,json,elapsed,703.2196000637487
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv.length,16
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[2],-cpu
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[3],host
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[4],-smp
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[5],4
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[6],-m
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[7],1024
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[8],-kernel
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[10],-initrd
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-narrow-gs-xadd/narrow-gs-native-initramfs.gz
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[12],-append
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[14],-nographic
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,argv[15],-no-reboot
+u-narrow-gs-xadd-20261012/narrow-gs-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-narrow-gs-xadd-20261012/product-loader.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_xadd_load_only.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/product-loader""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/product-loader.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/diff-fields-baseline-baseline.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/baseline/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-fields-baseline-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/native-object-narrow.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow-native.o""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/native-object-narrow.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/core-fields-11521.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/core-fields-11521.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/types.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/arithmetic-compatibility.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/arithmetic-compatibility""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/arithmetic-compatibility.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/native-object-baseline.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline-native.o""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/native-object-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/core-driver-11525.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/rule/types.bc"", ""--entry"", ""__dec_node_state"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11525/load/source.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/core-driver-11525.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/bpf-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/baseline-bpf""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/bpf-executor-baseline.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/diff-fields-narrow-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/load/fields"", ""--report"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow/rule/load/sites""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-fields-narrow-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/xadd-baseline.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_xadd.py"", ""--bindings"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/host-baseline""], ""rc"": 1}"
+u-narrow-gs-xadd-20261012/xadd-baseline.log.gz,1,json_log_field,rc,1
+u-narrow-gs-xadd-20261012/xadd-baseline.log.gz,6,observation,text,"AssertionError: ('gs8', 'ptr noundef %0, i8 noundef zeroext %1) local_unnamed_addr #0 !dbg !15 {\n  tail call void @llvm.dbg.value(metadata ptr %0, metadata !33, metadata !DIExpression()), !dbg !35\n  tail call void @llvm.dbg.value(metadata i8 %1, metadata !34, metadata !DIExpression()), !dbg !35\n  %3 = getelementptr inbounds %struct.sample, ptr %0, i64 0, i32 1, !dbg !36\n  %4 = tail call i8 asm sideeffect ""xaddb $0,%gs:$1"", ""=q,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}""(ptr nonnull elementtype(i8) %3, i8 %1, ptr nonnull elementtype(i8) %3) #2, !dbg !37, !srcloc !38, !ebpfos.asm.mc-refusal !39\n  tail call void @llvm.dbg.value(metadata i8 %4, metadata !34, metadata !DIExpression()), !dbg !35\n  ret i8 %4, !dbg !40')"
+u-narrow-gs-xadd-20261012/normalized-diff-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/normalized-baseline/driver.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-diff-driver.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/native-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/narrow-native.o"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/executors/narrow-native""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/native-executor-narrow.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/assembly.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/kop-bindings.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/normalized-baseline-build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/baseline-products/assembly.so""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/normalized-baseline-build-assembly.so.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-baseline-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/normalized-baseline-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,parent_base,8cd0f1e04a3271420ef293c8df29f7926059a6b4
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,kernel_base,3efbed3925c0b34c5802984f8b7364749a10d6c2
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,private_storage,true
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions.length,5
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions[0],mod_node_page_state
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions[1],__mod_node_page_state
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions[2],__inc_node_state
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions[3],__console_rewind_all
+u-narrow-gs-xadd-20261012/snapshot.json.gz,0,json,selected_functions[4],__bpf_local_storage_insert_cache
+u-narrow-gs-xadd-20261012/core-driver-11521.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/rule/types.bc"", ""--entry"", ""__inc_node_state"", ""--btf"", ""/workspaces/repository/.build/u-narrow-gs-xadd/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/core/11521/load/source.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/core-driver-11521.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/config.log.gz,23,observation,text,"{""rc"": 0}"
+u-narrow-gs-xadd-20261012/config.log.gz,23,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core.length,6
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[0].id,11509
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[0].baseline_stage,assembly-requirements
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[1].id,11515
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[1].baseline_stage,compiled
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[2].id,11521
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[2].baseline_stage,assembly-requirements
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[3].id,11525
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[3].baseline_stage,assembly-requirements
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[4].id,5228
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[4].baseline_stage,compiled
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[5].id,9441
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,core[5].baseline_stage,assembly-requirements
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,exact_wide_loaded_object_and_tables,true
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,unchanged_scoped_states,true
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,initial_missing_output_directory,true
+u-narrow-gs-xadd-20261012/normalized-pair.json.gz,0,json,failed_stage_only_retried,true
+u-narrow-gs-xadd-20261012/xadd-rule.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_xadd.py"", ""--bindings"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-narrow-gs-xadd/host-rule""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/xadd-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/build-field_authority_load.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-c"", ""/workspaces/repository/.build/u-narrow-gs-xadd/snapshot/tools/componentizer/idioms/field_authority_load.c"", ""-o"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field_authority_load.o""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/build-field_authority_load.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/diff-context-baseline-rule.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/driver.bc"", ""/workspaces/repository/.build/u-narrow-gs-xadd/differential/baseline/rule/context.bc""], ""rc"": 0}"
+u-narrow-gs-xadd-20261012/diff-context-baseline-rule.log.gz,1,json_log_field,rc,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,1,observation,text,ARITH_CASE name=and8_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,1,field,name,and8_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,1,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,1,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,1,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,2,observation,text,ARITH_CASE name=and8_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,2,field,name,and8_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,2,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,2,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,2,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,3,observation,text,ARITH_CASE name=and8_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,3,field,name,and8_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,3,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,3,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,3,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,4,observation,text,ARITH_CASE name=or8_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,4,field,name,or8_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,4,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,4,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,4,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,5,observation,text,ARITH_CASE name=or8_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,5,field,name,or8_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,5,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,5,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,5,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,6,observation,text,ARITH_CASE name=or8_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,6,field,name,or8_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,6,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,6,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,6,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,7,observation,text,ARITH_CASE name=xor8_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,7,field,name,xor8_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,7,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,7,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,7,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,8,observation,text,ARITH_CASE name=xor8_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,8,field,name,xor8_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,8,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,8,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,8,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,9,observation,text,ARITH_CASE name=xor8_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,9,field,name,xor8_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,9,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,9,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,9,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,10,observation,text,ARITH_CASE name=and16_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,10,field,name,and16_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,10,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,10,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,10,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,11,observation,text,ARITH_CASE name=and16_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,11,field,name,and16_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,11,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,11,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,11,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,12,observation,text,ARITH_CASE name=and16_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,12,field,name,and16_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,12,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,12,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,12,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,13,observation,text,ARITH_CASE name=or16_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,13,field,name,or16_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,13,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,13,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,13,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,14,observation,text,ARITH_CASE name=or16_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,14,field,name,or16_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,14,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,14,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,14,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,15,observation,text,ARITH_CASE name=or16_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,15,field,name,or16_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,15,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,15,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,15,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,16,observation,text,ARITH_CASE name=xor16_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,16,field,name,xor16_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,16,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,16,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,16,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,17,observation,text,ARITH_CASE name=xor16_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,17,field,name,xor16_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,17,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,17,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,17,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,18,observation,text,ARITH_CASE name=xor16_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,18,field,name,xor16_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,18,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,18,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,18,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,19,observation,text,ARITH_CASE name=add32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,19,field,name,add32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,19,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,19,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,19,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,20,observation,text,ARITH_CASE name=add32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,20,field,name,add32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,20,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,20,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,20,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,21,observation,text,ARITH_CASE name=add32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,21,field,name,add32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,21,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,21,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,21,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,22,observation,text,ARITH_CASE name=sub32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,22,field,name,sub32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,22,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,22,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,22,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,23,observation,text,ARITH_CASE name=sub32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,23,field,name,sub32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,23,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,23,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,23,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,24,observation,text,ARITH_CASE name=sub32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,24,field,name,sub32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,24,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,24,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,24,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,25,observation,text,ARITH_CASE name=inc32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,25,field,name,inc32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,25,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,25,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,25,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,26,observation,text,ARITH_CASE name=inc32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,26,field,name,inc32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,26,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,26,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,26,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,27,observation,text,ARITH_CASE name=inc32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,27,field,name,inc32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,27,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,27,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,27,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,28,observation,text,ARITH_CASE name=dec32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,28,field,name,dec32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,28,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,28,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,28,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,29,observation,text,ARITH_CASE name=dec32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,29,field,name,dec32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,29,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,29,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,29,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,30,observation,text,ARITH_CASE name=dec32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,30,field,name,dec32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,30,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,30,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,30,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,31,observation,text,ARITH_CASE name=and32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,31,field,name,and32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,31,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,31,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,31,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,32,observation,text,ARITH_CASE name=and32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,32,field,name,and32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,32,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,32,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,32,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,33,observation,text,ARITH_CASE name=and32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,33,field,name,and32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,33,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,33,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,33,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,34,observation,text,ARITH_CASE name=or32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,34,field,name,or32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,34,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,34,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,34,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,35,observation,text,ARITH_CASE name=or32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,35,field,name,or32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,35,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,35,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,35,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,36,observation,text,ARITH_CASE name=or32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,36,field,name,or32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,36,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,36,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,36,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,37,observation,text,ARITH_CASE name=xor32_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,37,field,name,xor32_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,37,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,37,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,37,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,38,observation,text,ARITH_CASE name=xor32_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,38,field,name,xor32_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,38,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,38,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,38,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,39,observation,text,ARITH_CASE name=xor32_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,39,field,name,xor32_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,39,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,39,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,39,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,40,observation,text,ARITH_CASE name=add64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,40,field,name,add64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,40,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,40,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,40,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,41,observation,text,ARITH_CASE name=add64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,41,field,name,add64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,41,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,41,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,41,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,42,observation,text,ARITH_CASE name=add64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,42,field,name,add64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,42,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,42,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,42,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,43,observation,text,ARITH_CASE name=sub64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,43,field,name,sub64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,43,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,43,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,43,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,44,observation,text,ARITH_CASE name=sub64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,44,field,name,sub64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,44,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,44,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,44,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,45,observation,text,ARITH_CASE name=sub64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,45,field,name,sub64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,45,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,45,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,45,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,46,observation,text,ARITH_CASE name=inc64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,46,field,name,inc64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,46,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,46,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,46,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,47,observation,text,ARITH_CASE name=inc64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,47,field,name,inc64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,47,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,47,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,47,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,48,observation,text,ARITH_CASE name=inc64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,48,field,name,inc64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,48,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,48,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,48,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,49,observation,text,ARITH_CASE name=dec64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,49,field,name,dec64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,49,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,49,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,49,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,50,observation,text,ARITH_CASE name=dec64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,50,field,name,dec64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,50,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,50,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,50,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,51,observation,text,ARITH_CASE name=dec64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,51,field,name,dec64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,51,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,51,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,51,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,52,observation,text,ARITH_CASE name=and64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,52,field,name,and64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,52,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,52,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,52,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,53,observation,text,ARITH_CASE name=and64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,53,field,name,and64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,53,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,53,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,53,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,54,observation,text,ARITH_CASE name=and64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,54,field,name,and64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,54,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,54,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,54,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,55,observation,text,ARITH_CASE name=or64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,55,field,name,or64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,55,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,55,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,55,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,56,observation,text,ARITH_CASE name=or64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,56,field,name,or64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,56,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,56,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,56,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,57,observation,text,ARITH_CASE name=or64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,57,field,name,or64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,57,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,57,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,57,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,58,observation,text,ARITH_CASE name=xor64_flag0 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,58,field,name,xor64_flag0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,58,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,58,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,58,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,59,observation,text,ARITH_CASE name=xor64_flag1 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,59,field,name,xor64_flag1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,59,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,59,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,59,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,60,observation,text,ARITH_CASE name=xor64_flag2 admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,60,field,name,xor64_flag2
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,60,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,60,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,60,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,61,observation,text,ARITH_CASE name=xadd8_old_value admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,61,field,name,xadd8_old_value
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,61,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,61,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,61,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,62,observation,text,ARITH_CASE name=xadd8_missing_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,62,field,name,xadd8_missing_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,62,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,62,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,62,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,63,observation,text,ARITH_CASE name=xadd8_another_function_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,63,field,name,xadd8_another_function_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,63,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,63,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,63,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,64,observation,text,ARITH_CASE name=xadd8_null_template admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,64,field,name,xadd8_null_template
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,64,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,64,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,64,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,65,observation,text,ARITH_CASE name=xadd8_readonly_scalar admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,65,field,name,xadd8_readonly_scalar
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,65,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,65,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,65,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,66,observation,text,ARITH_CASE name=xadd8_partial_pointer admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,66,field,name,xadd8_partial_pointer
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,66,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,66,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,66,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,67,observation,text,ARITH_CASE name=xadd16_old_value admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,67,field,name,xadd16_old_value
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,67,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,67,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,67,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,68,observation,text,ARITH_CASE name=xadd16_missing_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,68,field,name,xadd16_missing_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,68,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,68,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,68,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,69,observation,text,ARITH_CASE name=xadd16_another_function_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,69,field,name,xadd16_another_function_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,69,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,69,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,69,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,70,observation,text,ARITH_CASE name=xadd16_null_template admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,70,field,name,xadd16_null_template
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,70,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,70,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,70,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,71,observation,text,ARITH_CASE name=xadd16_readonly_scalar admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,71,field,name,xadd16_readonly_scalar
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,71,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,71,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,71,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,72,observation,text,ARITH_CASE name=xadd16_partial_pointer admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,72,field,name,xadd16_partial_pointer
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,72,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,72,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,72,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,73,observation,text,ARITH_CASE name=xadd32_old_value admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,73,field,name,xadd32_old_value
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,73,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,73,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,73,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,74,observation,text,ARITH_CASE name=xadd64_old_value admitted=1 errno=0 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,74,field,name,xadd64_old_value
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,74,field,admitted,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,74,field,errno,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,74,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,75,observation,text,ARITH_CASE name=unmarked_raw_entry admitted=0 errno=1 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,75,field,name,unmarked_raw_entry
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,75,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,75,field,errno,1
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,75,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,76,observation,text,ARITH_CASE name=missing_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,76,field,name,missing_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,76,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,76,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,76,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,77,observation,text,ARITH_CASE name=another_function_authority admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,77,field,name,another_function_authority
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,77,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,77,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,77,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,78,observation,text,ARITH_CASE name=scalar_template admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,78,field,name,scalar_template
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,78,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,78,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,78,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,79,observation,text,ARITH_CASE name=shifted_template admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,79,field,name,shifted_template
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,79,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,79,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,79,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,80,observation,text,ARITH_CASE name=readonly_scalar admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,80,field,name,readonly_scalar
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,80,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,80,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,80,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,81,observation,text,ARITH_CASE name=readonly_scalar_or8 admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,81,field,name,readonly_scalar_or8
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,81,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,81,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,81,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,82,observation,text,ARITH_CASE name=readonly_scalar_or16 admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,82,field,name,readonly_scalar_or16
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,82,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,82,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,82,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,83,observation,text,ARITH_CASE name=readonly_scalar_or32 admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,83,field,name,readonly_scalar_or32
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,83,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,83,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,83,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,84,observation,text,ARITH_CASE name=readonly_scalar_or64 admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,84,field,name,readonly_scalar_or64
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,84,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,84,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,84,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,85,observation,text,ARITH_CASE name=outside_object admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,85,field,name,outside_object
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,85,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,85,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,85,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,86,observation,text,ARITH_CASE name=pointer_arithmetic_store admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,86,field,name,pointer_arithmetic_store
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,86,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,86,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,86,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,87,observation,text,ARITH_CASE name=pointer_and64_store admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,87,field,name,pointer_and64_store
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,87,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,87,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,87,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,88,observation,text,ARITH_CASE name=pointer_or64_store admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,88,field,name,pointer_or64_store
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,88,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,88,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,88,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,89,observation,text,ARITH_CASE name=pointer_xor64_store admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,89,field,name,pointer_xor64_store
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,89,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,89,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,89,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,90,observation,text,ARITH_CASE name=partial_pointer_store admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,90,field,name,partial_pointer_store
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,90,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,90,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,90,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,91,observation,text,ARITH_CASE name=negative_offset admitted=0 errno=13 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,91,field,name,negative_offset
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,91,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,91,field,errno,13
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,91,field,executed,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,92,observation,text,ARITH_CASE name=unsupported_flag admitted=0 errno=22 executed=0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,92,field,name,unsupported_flag
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,92,field,admitted,0
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,92,field,errno,22
+u-narrow-gs-xadd-20261012/bpf-matrix.log.gz,92,field,executed,0
+u-narrow-gs-xadd-20261012.tar.gz:artifact-counts,0,json,regular_files,499
+u-narrow-gs-xadd-20261012.tar.gz:artifact-counts,0,json,member_bytes,54472053
+u-narrow-gs-xadd-20261012.tar.gz:artifact-counts,0,json,extensions..gz,499

@@ -1,0 +1,925 @@
+member,line_in_preview,record,key,value
+rt-minmax-20261012-02/emit-component.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/component.o""], ""rc"": 0}"
+rt-minmax-20261012-02/emit-component.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/emit-component.log.gz,1,field,mtriple,"bpf"","
+rt-minmax-20261012-02/emit-component.log.gz,1,field,mcpu,"v3"","
+rt-minmax-20261012-02/emit-component.log.gz,1,field,filetype,"obj"","
+rt-minmax-20261012-02/lower-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/component.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/idioms.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-idioms.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/sections.so"","
+rt-minmax-20261012-02/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/clamp.so"","
+rt-minmax-20261012-02/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/fences.so"","
+rt-minmax-20261012-02/lower-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-minmax-20261012-02/final-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/assembly-requirements.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-minmax-20261012-02/final-ir.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/final-ir.log.gz,358,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,385,observation,text,"!29 = distinct !DICompileUnit(language: DW_LANG_C11, file: !30, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !31, retainedTypes: !1061, globals: !7568, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,1333,observation,text,"!977 = !DIEnumerator(name: ""___GFP_RETRY_MAYFAIL_BIT"", value: 14)"
+rt-minmax-20261012-02/final-ir.log.gz,1334,observation,text,"!978 = !DIEnumerator(name: ""___GFP_NOFAIL_BIT"", value: 15)"
+rt-minmax-20261012-02/final-ir.log.gz,2062,observation,text,"!1706 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1703, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,4998,observation,text,"!4642 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !4639, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,5143,observation,text,"!4787 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4778, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,6053,observation,text,"!5697 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5684, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,6070,observation,text,"!5714 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5709, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,6345,observation,text,"!5989 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1514, file: !57, line: 100, baseType: !5990, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,7927,observation,text,"!7571 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7572, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7573, retainedTypes: !8018, globals: !15557, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,8147,observation,text,"!7791 = !DIEnumerator(name: ""FS_CONTEXT_FAILED"", value: 6)"
+rt-minmax-20261012-02/final-ir.log.gz,8988,observation,text,"!8632 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8629, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,9479,observation,text,"!9123 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !9114, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,9639,observation,text,"!9283 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !9278, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,10385,observation,text,"!10029 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !10026, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,10530,observation,text,"!10174 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !10165, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,11454,observation,text,"!11098 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !11090, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,11471,observation,text,"!11115 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !11110, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,12051,observation,text,"!11695 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !11589, file: !7750, line: 567, baseType: !9332, size: 320, offset: 2944)"
+rt-minmax-20261012-02/final-ir.log.gz,14205,observation,text,"!13849 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8459, file: !57, line: 100, baseType: !13850, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,14620,observation,text,"!14264 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14254, line: 54, size: 128, elements: !14265)"
+rt-minmax-20261012-02/final-ir.log.gz,15918,observation,text,"!15562 = distinct !DICompileUnit(language: DW_LANG_C11, file: !15563, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !15564, retainedTypes: !23450, globals: !23885, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,16474,observation,text,"!16118 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !16115, file: !16107, line: 79, baseType: !23, size: 32, offset: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,17474,observation,text,"!17118 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17115, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,18027,observation,text,"!17671 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !17663, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,18152,observation,text,"!17796 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17792, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,18637,observation,text,"!18281 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !18278, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,18782,observation,text,"!18426 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !18417, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,20107,observation,text,"!19751 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !19743, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,20124,observation,text,"!19768 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !19763, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,20532,observation,text,"!20176 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !20087, file: !7750, line: 567, baseType: !17840, size: 320, offset: 2944)"
+rt-minmax-20261012-02/final-ir.log.gz,21765,observation,text,"!21409 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !16953, file: !57, line: 100, baseType: !21410, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,23429,observation,text,"!23073 = !DIDerivedType(tag: DW_TAG_typedef, name: ""rx_handler_result_t"", file: !15732, line: 507, baseType: !23074)"
+rt-minmax-20261012-02/final-ir.log.gz,23430,observation,text,"!23074 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""rx_handler_result"", file: !15732, line: 501, baseType: !23, size: 32, elements: !23075)"
+rt-minmax-20261012-02/final-ir.log.gz,23435,observation,text,"!23079 = !DIEnumerator(name: ""RX_HANDLER_PASS"", value: 3)"
+rt-minmax-20261012-02/final-ir.log.gz,24249,observation,text,"!23893 = distinct !DICompileUnit(language: DW_LANG_C11, file: !23894, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !23895, retainedTypes: !24112, globals: !30649, imports: !30654, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,25363,observation,text,"!25007 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !25004, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,27845,observation,text,"!27489 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !27486, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,27990,observation,text,"!27634 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !27625, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,28841,observation,text,"!28485 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !28477, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,28858,observation,text,"!28502 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !28497, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,29256,observation,text,"!28900 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !28893, file: !57, line: 100, baseType: !28901, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,31028,observation,text,"!30672 = distinct !DICompileUnit(language: DW_LANG_C11, file: !30673, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !30674, retainedTypes: !30870, globals: !35158, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,31887,observation,text,"!31531 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !31528, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,34718,observation,text,"!34362 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !34355, file: !57, line: 100, baseType: !34363, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,35517,observation,text,"!35161 = distinct !DICompileUnit(language: DW_LANG_C11, file: !35162, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !35163, retainedTypes: !35464, globals: !39516, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,36062,observation,text,"!35706 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !35703, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,36974,observation,text,"!36618 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !36407, file: !57, line: 100, baseType: !36619, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,39839,observation,text,"!39483 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !35542, file: !35331, line: 1530, baseType: !35192, size: 32, offset: 31424)"
+rt-minmax-20261012-02/final-ir.log.gz,39876,observation,text,"!39520 = distinct !DICompileUnit(language: DW_LANG_C11, file: !39521, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !39522, retainedTypes: !48697, globals: !48965, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,40227,observation,text,"!39871 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !39868, file: !16107, line: 79, baseType: !23, size: 32, offset: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,41305,observation,text,"!40949 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !40946, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,41851,observation,text,"!41495 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !41487, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,41976,observation,text,"!41620 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41616, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,42524,observation,text,"!42168 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !42165, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,42669,observation,text,"!42313 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !42304, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,44042,observation,text,"!43686 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !43678, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,44059,observation,text,"!43703 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !43698, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,46195,observation,text,"!45839 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !40784, file: !57, line: 100, baseType: !45840, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,47826,observation,text,"!47470 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47349, line: 345, size: 128, elements: !47471)"
+rt-minmax-20261012-02/final-ir.log.gz,49331,observation,text,"!48975 = distinct !DICompileUnit(language: DW_LANG_C11, file: !48976, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !48977, retainedTypes: !49223, globals: !55497, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,49757,observation,text,"!49401 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !49398, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,50650,observation,text,"!50294 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !50093, file: !57, line: 100, baseType: !50295, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,51819,observation,text,"!51463 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !51460, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,51964,observation,text,"!51608 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !51599, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,52840,observation,text,"!52484 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !52476, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,52857,observation,text,"!52501 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !52496, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,55856,observation,text,"!55500 = distinct !DICompileUnit(language: DW_LANG_C11, file: !55501, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !55502, retainedTypes: !55533, globals: !57261, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,55879,observation,text,"!55523 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""wd_result"", file: !55524, line: 247, baseType: !23, size: 32, elements: !55525)"
+rt-minmax-20261012-02/final-ir.log.gz,56275,observation,text,"!55919 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !55916, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,57606,observation,text,"!57250 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !57246, file: !55524, line: 261, baseType: !55523, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,57622,observation,text,"!57266 = distinct !DICompileUnit(language: DW_LANG_C11, file: !57267, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !57268, retainedTypes: !57476, globals: !63978, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,58401,observation,text,"!58045 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !58042, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,61471,observation,text,"!61115 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !61112, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,61616,observation,text,"!61260 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !61251, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,62467,observation,text,"!62111 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !62103, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,62484,observation,text,"!62128 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !62123, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,62908,observation,text,"!62552 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !57872, file: !57, line: 100, baseType: !62553, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,64337,observation,text,"!63981 = distinct !DICompileUnit(language: DW_LANG_C11, file: !63982, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !63983, retainedTypes: !64244, globals: !70993, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,64664,observation,text,"!64308 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !64269, file: !64151, line: 92, baseType: !23, size: 32, offset: 672)"
+rt-minmax-20261012-02/final-ir.log.gz,64788,observation,text,"!64432 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !64429, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,66287,observation,text,"!65931 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !65185, file: !57, line: 100, baseType: !65932, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,68514,observation,text,"!68158 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !68155, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,68659,observation,text,"!68303 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !68294, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,69510,observation,text,"!69154 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !69146, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,69527,observation,text,"!69171 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !69166, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,71146,observation,text,"!70790 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !70786, file: !70783, line: 13, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,71380,observation,text,"!71024 = distinct !DICompileUnit(language: DW_LANG_C11, file: !71025, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !71026, retainedTypes: !71213, globals: !75248, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,71381,observation,text,"!71025 = !DIFile(filename: ""/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109/build"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-minmax-20261012-02/final-ir.log.gz,71393,observation,text,"!71037 = !DIFile(filename: ""kernel-src/include/linux/panic.h"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""e0f113522c17c0e5b27bc05863c25545"")"
+rt-minmax-20261012-02/final-ir.log.gz,72168,observation,text,"!71812 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !71809, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,74986,observation,text,"!74630 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !74623, file: !57, line: 100, baseType: !74631, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,75607,observation,text,"!75251 = !DIFile(filename: ""kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-minmax-20261012-02/final-ir.log.gz,75608,observation,text,"!75252 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75253, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75254, retainedTypes: !75417, globals: !75488, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,75847,observation,text,"!75491 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75492, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75493, retainedTypes: !75676, globals: !81734, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,76655,observation,text,"!76299 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !76296, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,79333,observation,text,"!78977 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !78974, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,79478,observation,text,"!79122 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !79113, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,80329,observation,text,"!79973 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !79965, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,80346,observation,text,"!79990 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !79985, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,80791,observation,text,"!80435 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !76126, file: !57, line: 100, baseType: !80436, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,82094,observation,text,"!81738 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81739, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !81740, retainedTypes: !89608, globals: !89612, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,82621,observation,text,"!82265 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !82262, file: !16107, line: 79, baseType: !23, size: 32, offset: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,83637,observation,text,"!83281 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83278, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,84179,observation,text,"!83823 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !83815, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,84304,observation,text,"!83948 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83944, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,84806,observation,text,"!84450 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !84447, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,84951,observation,text,"!84595 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !84586, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,86257,observation,text,"!85901 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !85893, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,86274,observation,text,"!85918 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !85913, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,87002,observation,text,"!86646 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !83116, file: !57, line: 100, baseType: !86647, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,89079,observation,text,"!88723 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47349, line: 345, size: 128, elements: !88724)"
+rt-minmax-20261012-02/final-ir.log.gz,89796,observation,text,"!89440 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_NONE"", value: 0)"
+rt-minmax-20261012-02/final-ir.log.gz,89797,observation,text,"!89441 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_AUTO"", value: 1)"
+rt-minmax-20261012-02/final-ir.log.gz,89798,observation,text,"!89442 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_DISABLE"", value: 2)"
+rt-minmax-20261012-02/final-ir.log.gz,89799,observation,text,"!89443 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_PRCTL"", value: 3)"
+rt-minmax-20261012-02/final-ir.log.gz,89800,observation,text,"!89444 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_SECCOMP"", value: 4)"
+rt-minmax-20261012-02/final-ir.log.gz,89971,observation,text,"!89615 = distinct !DICompileUnit(language: DW_LANG_C11, file: !89616, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !89617, retainedTypes: !89623, globals: !90891, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,90092,observation,text,"!89736 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !89733, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,91252,observation,text,"!90896 = distinct !DICompileUnit(language: DW_LANG_C11, file: !90897, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !90898, retainedTypes: !90899, globals: !92194, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,91455,observation,text,"!91099 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !91096, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,92553,observation,text,"!92197 = distinct !DICompileUnit(language: DW_LANG_C11, file: !92198, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !92199, retainedTypes: !92232, globals: !94787, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,93074,observation,text,"!92718 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !92715, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,95146,observation,text,"!94790 = distinct !DICompileUnit(language: DW_LANG_C11, file: !94791, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !94792, retainedTypes: !94819, globals: !97362, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,95653,observation,text,"!95297 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !95294, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,97725,observation,text,"!97369 = distinct !DICompileUnit(language: DW_LANG_C11, file: !97370, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !97371, retainedTypes: !97376, globals: !99377, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,97977,observation,text,"!97621 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !97618, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,99736,observation,text,"!99380 = distinct !DICompileUnit(language: DW_LANG_C11, file: !99381, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !99382, retainedTypes: !99389, globals: !102087, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,100097,observation,text,"!99741 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !99738, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,102450,observation,text,"!102094 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102095, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102096, retainedTypes: !102104, globals: !102110, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,102469,observation,text,"!102113 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102114, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102115, retainedTypes: !102116, globals: !102122, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,102483,observation,text,"!102127 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102128, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102129, retainedTypes: !102341, globals: !109975, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,102799,observation,text,"!102443 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !102440, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,104276,observation,text,"!103920 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !103093, file: !57, line: 100, baseType: !103921, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,104655,observation,text,"!104299 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !104210, file: !7750, line: 567, baseType: !104300, size: 320, offset: 2944)"
+rt-minmax-20261012-02/final-ir.log.gz,106781,observation,text,"!106425 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !106422, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,106926,observation,text,"!106570 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !106561, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,107777,observation,text,"!107421 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !107413, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,107794,observation,text,"!107438 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !107433, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,108837,observation,text,"!108481 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !108473, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,108956,observation,text,"!108600 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !108596, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,110335,observation,text,"!109979 = distinct !DICompileUnit(language: DW_LANG_C11, file: !109980, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !109981, retainedTypes: !109989, globals: !109990, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,110350,observation,text,"!109994 = distinct !DICompileUnit(language: DW_LANG_C11, file: !109995, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !109996, retainedTypes: !109997, globals: !111842, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,110683,observation,text,"!110327 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !110324, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,112204,observation,text,"!111848 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111849, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111850, retainedTypes: !111851, globals: !111852, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,112211,observation,text,"!111855 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111856, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111857, retainedTypes: !112055, globals: !118201, imports: !118204, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,112667,observation,text,"!112311 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !112308, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,113577,observation,text,"!113221 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !113020, file: !57, line: 100, baseType: !113222, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,114678,observation,text,"!114322 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !114319, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,114823,observation,text,"!114467 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !114458, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,115699,observation,text,"!115343 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !115335, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,115716,observation,text,"!115360 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !115355, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,118563,observation,text,"!118207 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118208, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118209, retainedTypes: !118219, globals: !118228, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,118718,observation,text,"!118362 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118363, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118364, retainedTypes: !118376, globals: !118492, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,118852,observation,text,"!118496 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118497, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118498, retainedTypes: !118499, globals: !121783, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,119514,observation,text,"!119158 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !119155, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,121516,observation,text,"!121160 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !121153, file: !57, line: 100, baseType: !121161, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,122145,observation,text,"!121789 = distinct !DICompileUnit(language: DW_LANG_C11, file: !121790, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !121791, retainedTypes: !121858, globals: !125227, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,122863,observation,text,"!122507 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !122504, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,123922,observation,text,"!123566 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !122332, file: !57, line: 100, baseType: !123567, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,125586,observation,text,"!125230 = distinct !DICompileUnit(language: DW_LANG_C11, file: !125231, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !125232, retainedTypes: !125233, globals: !127940, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,126171,observation,text,"!125815 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !125812, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,128104,observation,text,"!127748 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !127741, file: !57, line: 100, baseType: !127749, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,128300,observation,text,"!127944 = distinct !DICompileUnit(language: DW_LANG_C11, file: !127945, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !127946, retainedTypes: !137127, globals: !137442, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,128652,observation,text,"!128296 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !128287, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,129441,observation,text,"!129085 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129082, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,129904,observation,text,"!129548 = !DIDerivedType(tag: DW_TAG_member, name: ""skc_bypass_prot_mem"", scope: !129513, file: !129510, line: 183, baseType: !160, size: 1, offset: 159, flags: DIFlagBitField, extraData: i64 152)"
+rt-minmax-20261012-02/final-ir.log.gz,130264,observation,text,"!129908 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129905, file: !16107, line: 79, baseType: !23, size: 32, offset: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,130545,observation,text,"!130189 = !DIDerivedType(tag: DW_TAG_member, name: ""res_failed"", scope: !130184, file: !129988, line: 123, baseType: !112, size: 64, offset: 192)"
+rt-minmax-20261012-02/final-ir.log.gz,131310,observation,text,"!130954 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !130951, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,131835,observation,text,"!131479 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !131471, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,131852,observation,text,"!131496 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !131491, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,132251,observation,text,"!131895 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47349, line: 345, size: 128, elements: !131896)"
+rt-minmax-20261012-02/final-ir.log.gz,133706,observation,text,"!133350 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133341, file: !133228, line: 167, baseType: !97, size: 32, offset: 192)"
+rt-minmax-20261012-02/final-ir.log.gz,133741,observation,text,"!133385 = !DIDerivedType(tag: DW_TAG_member, name: ""bpf_bypass_getsockopt"", scope: !129557, file: !129510, line: 1333, baseType: !133386, size: 64, offset: 1152)"
+rt-minmax-20261012-02/final-ir.log.gz,133918,observation,text,"!133562 = !DIDerivedType(tag: DW_TAG_member, name: ""link_failure"", scope: !133526, file: !16514, line: 28, baseType: !130055, size: 64, offset: 576)"
+rt-minmax-20261012-02/final-ir.log.gz,133957,observation,text,"!133601 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133515, file: !133516, line: 77, baseType: !2403, size: 16, offset: 768)"
+rt-minmax-20261012-02/final-ir.log.gz,134199,observation,text,"!133843 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !133835, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,134318,observation,text,"!133962 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !133958, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,135354,observation,text,"!134998 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !128912, file: !57, line: 100, baseType: !134999, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,137131,observation,text,"!136775 = !DIDerivedType(tag: DW_TAG_member, name: ""nospec_result"", scope: !136681, file: !128123, line: 614, baseType: !1437, size: 8, offset: 520)"
+rt-minmax-20261012-02/final-ir.log.gz,137801,observation,text,"!137445 = distinct !DICompileUnit(language: DW_LANG_C11, file: !137446, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !137447, retainedTypes: !137629, globals: !143576, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,138074,observation,text,"!137718 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !137715, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,138984,observation,text,"!138628 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !138427, file: !57, line: 100, baseType: !138629, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,140181,observation,text,"!139825 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !139822, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,140326,observation,text,"!139970 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !139961, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,141202,observation,text,"!140846 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !140838, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,141219,observation,text,"!140863 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !140858, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,143937,observation,text,"!143581 = distinct !DICompileUnit(language: DW_LANG_C11, file: !143582, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !143583, retainedTypes: !143836, globals: !150120, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,144748,observation,text,"!144392 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !144389, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,147449,observation,text,"!147093 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !147090, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,147594,observation,text,"!147238 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !147229, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,148445,observation,text,"!148089 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !148081, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,148462,observation,text,"!148106 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !148101, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,148898,observation,text,"!148542 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !144219, file: !57, line: 100, baseType: !148543, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,150479,observation,text,"!150123 = distinct !DICompileUnit(language: DW_LANG_C11, file: !150124, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !150125, retainedTypes: !150301, globals: !153761, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,150665,observation,text,"!150309 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !150303, file: !150293, line: 61, baseType: !97, size: 32, offset: 160)"
+rt-minmax-20261012-02/final-ir.log.gz,150760,observation,text,"!150404 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !150401, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,152766,observation,text,"!152410 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !152403, file: !57, line: 100, baseType: !152411, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,154069,observation,text,"!153713 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !153707, file: !150293, line: 50, baseType: !150316, size: 64, offset: 256)"
+rt-minmax-20261012-02/final-ir.log.gz,154120,observation,text,"!153764 = distinct !DICompileUnit(language: DW_LANG_C11, file: !153765, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !153766, retainedTypes: !161481, globals: !161804, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,154391,observation,text,"!154035 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !154032, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,156012,observation,text,"!155656 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !154843, file: !57, line: 100, baseType: !155657, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,156391,observation,text,"!156035 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !155946, file: !7750, line: 567, baseType: !156036, size: 320, offset: 2944)"
+rt-minmax-20261012-02/final-ir.log.gz,158584,observation,text,"!158228 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !158225, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,158729,observation,text,"!158373 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !158364, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,159580,observation,text,"!159224 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !159216, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,159597,observation,text,"!159241 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !159236, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,160530,observation,text,"!160174 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !160136, file: !64151, line: 92, baseType: !23, size: 32, offset: 672)"
+rt-minmax-20261012-02/final-ir.log.gz,160817,observation,text,"!160461 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !160453, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,160932,observation,text,"!160576 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !160572, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,161836,observation,text,"!161480 = !DIEnumerator(name: ""fail"", value: 2)"
+rt-minmax-20261012-02/final-ir.log.gz,162171,observation,text,"!161815 = distinct !DICompileUnit(language: DW_LANG_C11, file: !161816, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !161817, retainedTypes: !162015, globals: !168687, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,162511,observation,text,"!162155 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !162152, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,164049,observation,text,"!163693 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !162947, file: !57, line: 100, baseType: !163694, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,166304,observation,text,"!165948 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !165945, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,166449,observation,text,"!166093 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !166084, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,167300,observation,text,"!166944 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !166936, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,167317,observation,text,"!166961 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !166956, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,168168,observation,text,"!167812 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !167774, file: !64151, line: 92, baseType: !23, size: 32, offset: 672)"
+rt-minmax-20261012-02/final-ir.log.gz,168258,observation,text,"!167902 = !DIDerivedType(tag: DW_TAG_member, name: ""rejected"", scope: !167895, file: !167867, line: 42, baseType: !1078, size: 64, offset: 320)"
+rt-minmax-20261012-02/final-ir.log.gz,169060,observation,text,"!168704 = distinct !DICompileUnit(language: DW_LANG_C11, file: !168705, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !168706, retainedTypes: !168873, globals: !174767, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,169467,observation,text,"!169111 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !169108, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,170363,observation,text,"!170007 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !169806, file: !57, line: 100, baseType: !170008, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,174024,observation,text,"!173668 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !173665, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,174169,observation,text,"!173813 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !173804, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,175020,observation,text,"!174664 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !174656, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,175037,observation,text,"!174681 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !174676, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,175126,observation,text,"!174770 = distinct !DICompileUnit(language: DW_LANG_C11, file: !174771, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !174772, retainedTypes: !174789, globals: !176028, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,175250,observation,text,"!174894 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !174891, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,175499,observation,text,"!175143 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !175138, file: !174774, line: 342, baseType: !112, size: 64, offset: 256)"
+rt-minmax-20261012-02/final-ir.log.gz,176387,observation,text,"!176031 = distinct !DICompileUnit(language: DW_LANG_C11, file: !176032, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !176033, retainedTypes: !176207, globals: !182511, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,176696,observation,text,"!176340 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !176337, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,177606,observation,text,"!177250 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !177049, file: !57, line: 100, baseType: !177251, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,179217,observation,text,"!178861 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !178858, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,179362,observation,text,"!179006 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !178997, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,180238,observation,text,"!179882 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !179874, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,180255,observation,text,"!179899 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !179894, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,182871,observation,text,"!182515 = distinct !DICompileUnit(language: DW_LANG_C11, file: !182516, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !182517, retainedTypes: !182526, globals: !185794, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,183454,observation,text,"!183098 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !183095, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,185943,observation,text,"!185587 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !185580, file: !57, line: 100, baseType: !185588, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,186588,observation,text,"!186232 = distinct !DICompileUnit(language: DW_LANG_C11, file: !186233, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !186234, retainedTypes: !186401, globals: !192398, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,187398,observation,text,"!187042 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !187039, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,189865,observation,text,"!189509 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !189506, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,190010,observation,text,"!189654 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !189645, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,190861,observation,text,"!190505 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !190497, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,190878,observation,text,"!190522 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !190517, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,191275,observation,text,"!190919 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !190912, file: !57, line: 100, baseType: !190920, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,192785,observation,text,"!192429 = distinct !DICompileUnit(language: DW_LANG_C11, file: !192430, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !192431, retainedTypes: !192609, globals: !198644, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,193175,observation,text,"!192819 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !192816, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,193994,observation,text,"!193638 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !193437, file: !57, line: 100, baseType: !193639, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,195139,observation,text,"!194783 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !194780, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,195284,observation,text,"!194928 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !194919, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,196160,observation,text,"!195804 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !195796, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,196177,observation,text,"!195821 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !195816, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,199006,observation,text,"!198650 = distinct !DICompileUnit(language: DW_LANG_C11, file: !198651, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !198652, retainedTypes: !198829, globals: !202114, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,200005,observation,text,"!199649 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !199646, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,201846,observation,text,"!201490 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !201483, file: !57, line: 100, baseType: !201491, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,202473,observation,text,"!202117 = distinct !DICompileUnit(language: DW_LANG_C11, file: !202118, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !202119, retainedTypes: !202294, globals: !208236, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,203086,observation,text,"!202730 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !202727, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,203231,observation,text,"!202875 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !202866, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,203971,observation,text,"!203615 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !203612, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,206252,observation,text,"!205896 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !203463, file: !57, line: 100, baseType: !205897, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,208503,observation,text,"!208147 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !208139, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,208520,observation,text,"!208164 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !208159, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,208595,observation,text,"!208239 = distinct !DICompileUnit(language: DW_LANG_C11, file: !208240, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !208241, retainedTypes: !208252, globals: !211762, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,208936,observation,text,"!208580 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !208577, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,211978,observation,text,"!211622 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !208401, file: !57, line: 100, baseType: !211623, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,212123,observation,text,"!211767 = distinct !DICompileUnit(language: DW_LANG_C11, file: !211768, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !211769, retainedTypes: !211936, globals: !217916, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,212392,observation,text,"!212036 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !212033, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,213302,observation,text,"!212946 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !212745, file: !57, line: 100, baseType: !212947, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,214456,observation,text,"!214100 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !214097, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,214601,observation,text,"!214245 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !214236, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,215477,observation,text,"!215121 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !215113, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,215494,observation,text,"!215138 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !215133, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,218275,observation,text,"!217919 = distinct !DICompileUnit(language: DW_LANG_C11, file: !217920, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !217921, retainedTypes: !218148, globals: !224714, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,218676,observation,text,"!218320 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !218317, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,219569,observation,text,"!219213 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !219012, file: !57, line: 100, baseType: !219214, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,220884,observation,text,"!220528 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !220525, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,221029,observation,text,"!220673 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !220664, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,221886,observation,text,"!221530 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !221522, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,221903,observation,text,"!221547 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !221542, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,225091,observation,text,"!224735 = distinct !DICompileUnit(language: DW_LANG_C11, file: !224736, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !224737, retainedTypes: !225037, globals: !231512, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,225345,observation,text,"!224989 = !DIEnumerator(name: ""TP_ERR_FAIL_REG_PROBE"", value: 55)"
+rt-minmax-20261012-02/final-ir.log.gz,226028,observation,text,"!225672 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !225669, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,228720,observation,text,"!228364 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !228361, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,228865,observation,text,"!228509 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !228500, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,229716,observation,text,"!229360 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !229352, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,229733,observation,text,"!229377 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !229372, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,229979,observation,text,"!229623 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !225499, file: !57, line: 100, baseType: !229624, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,231871,observation,text,"!231515 = distinct !DICompileUnit(language: DW_LANG_C11, file: !231516, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !231517, retainedTypes: !231723, globals: !238189, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,232265,observation,text,"!231909 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !231906, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,233157,observation,text,"!232801 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !232590, file: !57, line: 100, baseType: !232802, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,233728,observation,text,"!233372 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !233282, file: !7750, line: 567, baseType: !231807, size: 320, offset: 2944)"
+rt-minmax-20261012-02/final-ir.log.gz,235030,observation,text,"!234674 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !234671, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,235175,observation,text,"!234819 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !234810, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,236051,observation,text,"!235695 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !235687, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,236068,observation,text,"!235712 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !235707, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,237210,observation,text,"!236854 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14254, line: 54, size: 128, elements: !236855)"
+rt-minmax-20261012-02/final-ir.log.gz,238549,observation,text,"!238193 = distinct !DICompileUnit(language: DW_LANG_C11, file: !238194, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !238195, retainedTypes: !238392, globals: !242350, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,239320,observation,text,"!238964 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !238961, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,240573,observation,text,"!240217 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !238795, file: !57, line: 100, baseType: !240218, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,242710,observation,text,"!242354 = distinct !DICompileUnit(language: DW_LANG_C11, file: !242355, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !242356, retainedTypes: !242529, globals: !248951, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,243552,observation,text,"!243196 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !243193, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,244256,observation,text,"!243900 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !243685, file: !57, line: 100, baseType: !243901, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,246620,observation,text,"!246264 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !246261, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,246765,observation,text,"!246409 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !246400, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,247616,observation,text,"!247260 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !247252, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,247633,observation,text,"!247277 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !247272, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,249043,observation,text,"!248687 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !248659, file: !35331, line: 1530, baseType: !242385, size: 32, offset: 31424)"
+rt-minmax-20261012-02/final-ir.log.gz,249311,observation,text,"!248955 = distinct !DICompileUnit(language: DW_LANG_C11, file: !248956, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !248957, retainedTypes: !249175, globals: !255631, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,250098,observation,text,"!249742 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !249739, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,252753,observation,text,"!252397 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !252394, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,252898,observation,text,"!252542 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !252533, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,253755,observation,text,"!253399 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !253391, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,253772,observation,text,"!253416 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !253411, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,254257,observation,text,"!253901 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !249569, file: !57, line: 100, baseType: !253902, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,255991,observation,text,"!255635 = distinct !DICompileUnit(language: DW_LANG_C11, file: !255636, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !255637, retainedTypes: !255852, globals: !259800, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,256758,observation,text,"!256402 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !256399, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,259085,observation,text,"!258729 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !256239, file: !57, line: 100, baseType: !258730, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,260159,observation,text,"!259803 = distinct !DICompileUnit(language: DW_LANG_C11, file: !259804, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !259805, retainedTypes: !109989, globals: !259972, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,260928,observation,text,"!260572 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !260569, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,263126,observation,text,"!262770 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !262767, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,263271,observation,text,"!262915 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !262906, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,264175,observation,text,"!263819 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !263811, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,264192,observation,text,"!263836 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !263831, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,264684,observation,text,"!264328 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !260399, file: !57, line: 100, baseType: !264329, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,266249,observation,text,"!265893 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14254, line: 54, size: 128, elements: !265894)"
+rt-minmax-20261012-02/final-ir.log.gz,266292,observation,text,"!265936 = distinct !DICompileUnit(language: DW_LANG_C11, file: !265937, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !265938, retainedTypes: !266153, globals: !272494, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,267070,observation,text,"!266714 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !266711, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,267685,observation,text,"!267329 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14254, line: 54, size: 128, elements: !267330)"
+rt-minmax-20261012-02/final-ir.log.gz,270198,observation,text,"!269842 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !269839, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,270343,observation,text,"!269987 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !269978, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,271210,observation,text,"!270854 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !270846, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,271227,observation,text,"!270871 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !270866, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,271709,observation,text,"!271353 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !266551, file: !57, line: 100, baseType: !271354, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,272861,observation,text,"!272505 = distinct !DICompileUnit(language: DW_LANG_C11, file: !272506, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !272507, retainedTypes: !272508, globals: !275190, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,273327,observation,text,"!272971 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !272968, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,275549,observation,text,"!275193 = distinct !DICompileUnit(language: DW_LANG_C11, file: !275194, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !275195, retainedTypes: !275389, globals: !281531, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,276370,observation,text,"!276014 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276011, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,276977,observation,text,"!276621 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !276613, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,277096,observation,text,"!276740 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276736, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,277723,observation,text,"!277367 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !277364, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,277868,observation,text,"!277512 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !277503, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,278772,observation,text,"!278416 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !278408, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,278789,observation,text,"!278433 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !278428, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,280746,observation,text,"!280390 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !275855, file: !57, line: 100, baseType: !280391, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,281890,observation,text,"!281534 = distinct !DICompileUnit(language: DW_LANG_C11, file: !281535, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !281536, retainedTypes: !281723, globals: !287982, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,282727,observation,text,"!282371 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !282368, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,283347,observation,text,"!282991 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !282983, file: !9115, line: 20, baseType: !156, size: 8, offset: 176)"
+rt-minmax-20261012-02/final-ir.log.gz,283466,observation,text,"!283110 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !283106, file: !9279, line: 17, baseType: !97, size: 32, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,284093,observation,text,"!283737 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !283734, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,284238,observation,text,"!283882 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !283873, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,285142,observation,text,"!284786 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !284778, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,285159,observation,text,"!284803 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !284798, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,287134,observation,text,"!286778 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !282216, file: !57, line: 100, baseType: !286779, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,288343,observation,text,"!287987 = distinct !DICompileUnit(language: DW_LANG_C11, file: !287988, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !287989, retainedTypes: !288156, globals: !292669, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,289085,observation,text,"!288729 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !288726, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,291370,observation,text,"!291014 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !288556, file: !57, line: 100, baseType: !291015, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,293028,observation,text,"!292672 = distinct !DICompileUnit(language: DW_LANG_C11, file: !292673, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !292674, retainedTypes: !292848, globals: !296908, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,294071,observation,text,"!293715 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !293712, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,295273,observation,text,"!294917 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !293560, file: !57, line: 100, baseType: !294918, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,297269,observation,text,"!296913 = distinct !DICompileUnit(language: DW_LANG_C11, file: !296914, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !296915, retainedTypes: !297095, globals: !300877, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,298034,observation,text,"!297678 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !297675, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,299354,observation,text,"!298998 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !297505, file: !57, line: 100, baseType: !298999, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,301236,observation,text,"!300880 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300881, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !300882, globals: !300887, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,301267,observation,text,"!300911 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300912, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !300913, retainedTypes: !301045, globals: !301227, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,301340,observation,text,"!300984 = !DIEnumerator(name: ""ZSTD_error_dictionaryCreation_failed"", value: 34)"
+rt-minmax-20261012-02/final-ir.log.gz,301362,observation,text,"!301006 = !DIEnumerator(name: ""ZSTD_error_sequenceProducer_failed"", value: 106)"
+rt-minmax-20261012-02/final-ir.log.gz,301587,observation,text,"!301231 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301232, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301233, retainedTypes: !301264, globals: !301282, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,301641,observation,text,"!301285 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301286, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301287, retainedTypes: !301325, globals: !303383, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,302102,observation,text,"!301746 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !301743, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,303750,observation,text,"!303394 = distinct !DICompileUnit(language: DW_LANG_C11, file: !303395, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !303396, retainedTypes: !303407, globals: !305710, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,304131,observation,text,"!303775 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !303772, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,306071,observation,text,"!305715 = distinct !DICompileUnit(language: DW_LANG_C11, file: !305716, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !305717, retainedTypes: !305718, globals: !308134, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,306562,observation,text,"!306206 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !306203, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,308496,observation,text,"!308140 = distinct !DICompileUnit(language: DW_LANG_C11, file: !308141, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !308142, retainedTypes: !308157, globals: !312409, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,309228,observation,text,"!308872 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !308869, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,311598,observation,text,"!311242 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !311235, file: !57, line: 100, baseType: !311243, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,312772,observation,text,"!312416 = distinct !DICompileUnit(language: DW_LANG_C11, file: !312417, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !312418, retainedTypes: !316272, globals: !316276, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,313497,observation,text,"!313141 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !313138, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,316641,observation,text,"!316285 = distinct !DICompileUnit(language: DW_LANG_C11, file: !316286, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !316287, retainedTypes: !316288, globals: !320186, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,317357,observation,text,"!317001 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !316998, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,320551,observation,text,"!320195 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320196, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320197, retainedTypes: !109989, globals: !320198, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,320558,observation,text,"!320202 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320203, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320204, retainedTypes: !320205, globals: !324179, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,321283,observation,text,"!320927 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !320924, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,323938,observation,text,"!323582 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !323575, file: !57, line: 100, baseType: !323583, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,324542,observation,text,"!324186 = distinct !DICompileUnit(language: DW_LANG_C11, file: !324187, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !324188, retainedTypes: !324355, globals: !328836, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,325405,observation,text,"!325049 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !325046, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,326092,observation,text,"!325736 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !325538, file: !57, line: 100, baseType: !325737, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,329195,observation,text,"!328839 = distinct !DICompileUnit(language: DW_LANG_C11, file: !328840, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !328841, retainedTypes: !328842, globals: !332792, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,330067,observation,text,"!329711 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !329708, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,332320,observation,text,"!331964 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !331816, file: !57, line: 100, baseType: !331965, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,333151,observation,text,"!332795 = distinct !DICompileUnit(language: DW_LANG_C11, file: !332796, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !332797, retainedTypes: !332798, globals: !336715, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,333263,observation,text,"!332907 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !332904, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,334932,observation,text,"!334576 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !334377, file: !57, line: 100, baseType: !334577, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,337074,observation,text,"!336718 = distinct !DICompileUnit(language: DW_LANG_C11, file: !336719, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !336720, retainedTypes: !336721, globals: !340988, imports: !340996, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,337736,observation,text,"!337380 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !337377, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,340412,observation,text,"!340056 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !340049, file: !57, line: 100, baseType: !340057, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,341356,observation,text,"!341000 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341001, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341002, retainedTypes: !341003, globals: !341016, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,341375,observation,text,"!341019 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341020, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341021, retainedTypes: !341214, globals: !345753, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,342246,observation,text,"!341890 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !341887, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,343980,observation,text,"!343624 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !343617, file: !57, line: 100, baseType: !343625, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,346118,observation,text,"!345762 = distinct !DICompileUnit(language: DW_LANG_C11, file: !345763, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !345764, retainedTypes: !345835, globals: !350640, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,346155,observation,text,"!345799 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""dmaengine_tx_result"", file: !345766, line: 545, baseType: !23, size: 32, elements: !345800)"
+rt-minmax-20261012-02/final-ir.log.gz,346158,observation,text,"!345802 = !DIEnumerator(name: ""DMA_TRANS_READ_FAILED"", value: 1)"
+rt-minmax-20261012-02/final-ir.log.gz,346159,observation,text,"!345803 = !DIEnumerator(name: ""DMA_TRANS_WRITE_FAILED"", value: 2)"
+rt-minmax-20261012-02/final-ir.log.gz,346163,observation,text,"!345807 = !DIEnumerator(name: ""SUM_CHECK_P_RESULT"", value: 1)"
+rt-minmax-20261012-02/final-ir.log.gz,346164,observation,text,"!345808 = !DIEnumerator(name: ""SUM_CHECK_Q_RESULT"", value: 2)"
+rt-minmax-20261012-02/final-ir.log.gz,346902,observation,text,"!346546 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !346543, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,349710,observation,text,"!349354 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !349347, file: !57, line: 100, baseType: !349355, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,350711,observation,text,"!350355 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !350338, file: !345766, line: 622, baseType: !350356, size: 64, offset: 384)"
+rt-minmax-20261012-02/final-ir.log.gz,350712,observation,text,"!350356 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345766, line: 557, baseType: !350357)"
+rt-minmax-20261012-02/final-ir.log.gz,350718,observation,text,"!350362 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345766, line: 552, size: 64, elements: !350363)"
+rt-minmax-20261012-02/final-ir.log.gz,350720,observation,text,"!350364 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !350362, file: !345766, line: 553, baseType: !345799, size: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,350999,observation,text,"!350643 = distinct !DICompileUnit(language: DW_LANG_C11, file: !350644, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !350645, retainedTypes: !350646, globals: !355406, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,351713,observation,text,"!351357 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !351354, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,354024,observation,text,"!353668 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !353661, file: !57, line: 100, baseType: !353669, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,355492,observation,text,"!355136 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !355121, file: !345766, line: 622, baseType: !355137, size: 64, offset: 384)"
+rt-minmax-20261012-02/final-ir.log.gz,355493,observation,text,"!355137 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345766, line: 557, baseType: !355138)"
+rt-minmax-20261012-02/final-ir.log.gz,355499,observation,text,"!355143 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345766, line: 552, size: 64, elements: !355144)"
+rt-minmax-20261012-02/final-ir.log.gz,355501,observation,text,"!355145 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !355143, file: !345766, line: 553, baseType: !345799, size: 32)"
+rt-minmax-20261012-02/final-ir.log.gz,355771,observation,text,"!355415 = distinct !DICompileUnit(language: DW_LANG_C11, file: !355416, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !355417, retainedTypes: !355418, globals: !359203, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,356433,observation,text,"!356077 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !356074, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,357875,observation,text,"!357519 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !357323, file: !57, line: 100, baseType: !357520, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,359562,observation,text,"!359206 = distinct !DICompileUnit(language: DW_LANG_C11, file: !359207, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !359208, retainedTypes: !359217, globals: !361218, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,359930,observation,text,"!359574 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !359571, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,361578,observation,text,"!361222 = distinct !DICompileUnit(language: DW_LANG_C11, file: !361223, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !361224, retainedTypes: !361403, globals: !365332, imports: !365339, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,362315,observation,text,"!361959 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !361956, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,363835,observation,text,"!363479 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !361786, file: !57, line: 100, baseType: !363480, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,365692,observation,text,"!365336 = distinct !DIGlobalVariable(name: ""i8042_bypass_aux_irq_test"", scope: !361222, file: !361392, line: 135, type: !1437, isLocal: true, isDefinition: true)"
+rt-minmax-20261012-02/final-ir.log.gz,365709,observation,text,"!365353 = distinct !DICompileUnit(language: DW_LANG_C11, file: !365354, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !365355, retainedTypes: !365356, globals: !369241, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,366419,observation,text,"!366063 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !366060, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,369600,observation,text,"!369244 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369245, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369246, retainedTypes: !369253, globals: !369254, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,369613,observation,text,"!369257 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369258, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369259, retainedTypes: !369266, globals: !373015, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,370601,observation,text,"!370245 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !370242, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,373378,observation,text,"!373022 = distinct !DICompileUnit(language: DW_LANG_C11, file: !373023, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !373024, retainedTypes: !373025, globals: !376650, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,374333,observation,text,"!373977 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !373974, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,377009,observation,text,"!376653 = distinct !DICompileUnit(language: DW_LANG_C11, file: !376654, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !376655, retainedTypes: !376683, globals: !380531, imports: !380534, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,377866,observation,text,"!377510 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !377507, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,380894,observation,text,"!380538 = distinct !DICompileUnit(language: DW_LANG_C11, file: !380539, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !380540, retainedTypes: !380757, globals: !384752, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,381845,observation,text,"!381489 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !381486, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,382948,observation,text,"!382592 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !382439, file: !57, line: 100, baseType: !382593, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,385116,observation,text,"!384760 = distinct !DICompileUnit(language: DW_LANG_C11, file: !384761, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !384762, retainedTypes: !384893, globals: !387068, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,385237,observation,text,"!384881 = !DIEnumerator(name: ""THERMAL_TRIP_PASSIVE"", value: 1)"
+rt-minmax-20261012-02/final-ir.log.gz,385621,observation,text,"!385265 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !385262, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,387427,observation,text,"!387071 = distinct !DICompileUnit(language: DW_LANG_C11, file: !387072, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !387073, retainedTypes: !387091, globals: !389107, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,387446,observation,text,"!387090 = !DIEnumerator(name: ""POWER_SUPPLY_CHARGE_TYPE_BYPASS"", value: 8)"
+rt-minmax-20261012-02/final-ir.log.gz,387818,observation,text,"!387462 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !387459, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,389466,observation,text,"!389110 = distinct !DICompileUnit(language: DW_LANG_C11, file: !389111, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !389112, retainedTypes: !389302, globals: !395674, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,390305,observation,text,"!389949 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !389946, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,390995,observation,text,"!390639 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !390438, file: !57, line: 100, baseType: !390640, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,392936,observation,text,"!392580 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !392577, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,393081,observation,text,"!392725 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !392716, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,393932,observation,text,"!393576 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !393568, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,393949,observation,text,"!393593 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !393588, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,396033,observation,text,"!395677 = distinct !DICompileUnit(language: DW_LANG_C11, file: !395678, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !395679, retainedTypes: !395680, globals: !397826, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,396372,observation,text,"!396016 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !396013, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,398185,observation,text,"!397829 = distinct !DICompileUnit(language: DW_LANG_C11, file: !397830, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !397831, retainedTypes: !397998, globals: !404258, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,398967,observation,text,"!398611 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !398608, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,401737,observation,text,"!401381 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !401378, file: !471, line: 1797, baseType: !95, size: 64, offset: 64)"
+rt-minmax-20261012-02/final-ir.log.gz,401882,observation,text,"!401526 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !401517, file: !372, line: 1720, baseType: !1064, size: 32, offset: 288)"
+rt-minmax-20261012-02/final-ir.log.gz,402733,observation,text,"!402377 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !402369, file: !471, line: 1318, baseType: !1437, size: 8, offset: 392)"
+rt-minmax-20261012-02/final-ir.log.gz,402750,observation,text,"!402394 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !402389, file: !471, line: 1787, baseType: !1437, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-minmax-20261012-02/final-ir.log.gz,403181,observation,text,"!402825 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !398438, file: !57, line: 100, baseType: !402826, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,404617,observation,text,"!404261 = distinct !DICompileUnit(language: DW_LANG_C11, file: !404262, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !404263, retainedTypes: !404264, globals: !406374, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,404949,observation,text,"!404593 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !404590, file: !1614, line: 625, baseType: !112, size: 64, offset: 128)"
+rt-minmax-20261012-02/final-ir.log.gz,406735,observation,text,"!406379 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406380, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !109989, globals: !1384, splitDebugInlining: false, nameTableKind: None)"
+rt-minmax-20261012-02/final-ir.log.gz,406740,observation,text,"!406384 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-minmax-20261012-02/compiler-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+rt-minmax-20261012-02/compiler-version.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/compiler-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+rt-minmax-20261012-02/compiler-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+rt-minmax-20261012-02/compiler-version.log.gz,4,observation,text,Thread model: posix
+rt-minmax-20261012-02/compiler-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,rows,2
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,columns.length,3
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,columns[0],caller
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,columns[1],callee
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,columns[2],kind
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,malformed_rows,0
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,header_recognized,true
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,preface.length,0
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,schema_known,true
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,schema_source,named header
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,counts.kind.compiled_direct,2
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,outcomes.length,0
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows.length,2
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[0].length,3
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[0][0],minmax_running_min
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[0][1],minmax_subwin_update
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[0][2],compiled_direct
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[1].length,3
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[1][0],minmax_running_max
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[1][1],minmax_subwin_update
+rt-minmax-20261012-02/source-calls.tsv.gz,0,json,small_rows[1][2],compiled_direct
+rt-minmax-20261012-02/select-component.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/members.txt"", ""--entry"", ""minmax_running_min"", ""--entry"", ""minmax_running_max"", ""--out"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/selected-module.bc"", ""--graph"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/source-calls.tsv""], ""rc"": 0}"
+rt-minmax-20261012-02/select-component.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,.length,10
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].id,1192
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].function,__text_poke
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].compiled,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].instructions,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].compiler_message,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in __text_poke
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[0].verifier_message,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].id,2643
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].function,bpf_arch_text_poke
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].instructions,50
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[1].verifier_message,libbpf: failed to find BTF for extern '_stext' [20] section: -2
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].id,2670
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].function,bpf_int_jit_compile
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].compiled,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].instructions,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[2].verifier_message,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].id,4333
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].function,__schedule
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].compiled,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].instructions,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[3].verifier_message,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].id,5827
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].function,synchronize_rcu
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].instructions,49
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[4].verifier_message,libbpf: failed to find BTF for extern 'synchronize_rcu_expedited' [4] section: -2
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].id,8409
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].function,bpf_prog_load
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].instructions,565
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[5].verifier_message,libbpf: failed to find BTF for extern 'memchr_inv' [79] section: -2
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].id,8631
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].function,bpf_check
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].compiled,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].own_body_admitted,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].closure_complete,false
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].instructions,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].compiler_message,"error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in bpf_check at line 5116026"
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[6].verifier_message,null
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].id,20834
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].function,minmax_running_min
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].own_body_admitted,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].closure_complete,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].instructions,34
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[7].verifier_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].id,20835
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].function,minmax_subwin_update
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].own_body_admitted,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].closure_complete,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].instructions,86
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[8].verifier_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].id,20836
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].function,minmax_running_max
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].compiled,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].own_body_admitted,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].closure_complete,true
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].instructions,34
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].compiler_message,
+rt-minmax-20261012-02/selected-wk-rows.json.gz,0,json,[9].verifier_message,
+rt-minmax-20261012-02/lower-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/optimize.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-optimize.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/memory.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/bounds.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/cttz.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/returns.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/offsets.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/loop-counts.so"","
+rt-minmax-20261012-02/lower-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv.length,16
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[2],-cpu
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[3],host
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[4],-smp
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[5],4
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[6],-m
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[7],1024
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[8],-kernel
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[10],-initrd
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-minmax-20261012-02/work/compiled-guest/initramfs.gz
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[12],-append
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[14],-nographic
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+rt-minmax-20261012-02/compiled-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-minmax-20261012-02/summary.json.gz,0,json,calls,32768
+rt-minmax-20261012-02/summary.json.gz,0,json,histories,1024
+rt-minmax-20261012-02/summary.json.gz,0,json,differences,0
+rt-minmax-20261012-02/summary.json.gz,0,json,scope,Private long-lived state; unchanged Linux exports; no runtime switch or Linux caller admission claim.
+rt-minmax-20261012-02/lower-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"","
+rt-minmax-20261012-02/lower-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-minmax-20261012-02/lower-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/memory-lowering.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"","
+rt-minmax-20261012-02/lower-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,rows,32768
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns.length,14
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[0],operation
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[1],seed
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[2],step
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[3],window
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[4],time
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[5],measurement
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[6],returned
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[7],calls
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[8],t0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[9],v0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[10],t1
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[11],v1
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[12],t2
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,columns[13],v2
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,header_recognized,true
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,preface.length,0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,schema_known,true
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,schema_source,named header
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.time.count,32768
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.time.min,0.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.time.max,4294967295.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.time.sum,32161762624512.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.calls.count,32768
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.calls.min,1.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.calls.max,32.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,numeric.calls.sum,540672.0
+rt-minmax-20261012-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+rt-minmax-20261012-02/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-minmax-20261012-02/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-minmax-20261012-02/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,rows,2
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,columns.length,1
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,header_recognized,false
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,preface.length,0
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,schema_known,false
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,small_rows.length,2
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0].length,1
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][0],error
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1].length,1
+rt-minmax-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+rt-minmax-20261012-02/compiled/verifier.log.gz,1664,observation,text,processed 388 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,rows,2
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,columns.length,4
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,columns[0],column_1
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,columns[1],column_2
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,columns[2],column_3
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,columns[3],column_4
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,malformed_rows,0
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,header_recognized,false
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,preface.length,0
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,schema_known,false
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,schema_source,unknown
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,outcomes.length,0
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows.length,2
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[0].length,4
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[0][0],instructions
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[0][1],jit_bytes
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[0][2],functions
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[0][3],btf_id
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[1].length,4
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[1][0],235
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[1][1],1055
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[1][2],6
+rt-minmax-20261012-02/compiled/program.csv.gz,0,json,small_rows[1][3],13
+rt-minmax-20261012-02/context.json.gz,0,json,compiler_run,/workspaces/repository/results/wk-20261011T235356Z
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-minmax-20261012-02/context.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-minmax-20261012-02/context.json.gz,0,json,stages.length,7
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][0],idioms
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][1].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][1][0],sections
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][1][1],clamp
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][1][2],fences
+rt-minmax-20261012-02/context.json.gz,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1][0],assembly
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1][1].length,2
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1][1][0],kop-bindings
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1][1][1],assembly
+rt-minmax-20261012-02/context.json.gz,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][0],optimize
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1].length,6
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][0],memory
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][1],bounds
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][2],cttz
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][3],returns
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][4],offsets
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][1][5],loop-counts
+rt-minmax-20261012-02/context.json.gz,0,json,stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-minmax-20261012-02/context.json.gz,0,json,stages[3].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[3][0],memory-lowering
+rt-minmax-20261012-02/context.json.gz,0,json,stages[3][1].length,1
+rt-minmax-20261012-02/context.json.gz,0,json,stages[3][1][0],assembly
+rt-minmax-20261012-02/context.json.gz,0,json,stages[3][2],p-x86-memory-lower
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][0],refine
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1].length,8
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][0],induction
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][1],loop-counts
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][2],scaled
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][3],rounded
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][4],identities
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][5],roundtrips
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][6],tables
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][1][7],scalar-switches
+rt-minmax-20261012-02/context.json.gz,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][0],types
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1].length,6
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][0],types
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][1],abi
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][2],arg-packets
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][3],subprograms
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][4],fences
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][1][5],wide-integers
+rt-minmax-20261012-02/context.json.gz,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-minmax-20261012-02/context.json.gz,0,json,stages[6].length,3
+rt-minmax-20261012-02/context.json.gz,0,json,stages[6][0],assembly-requirements
+rt-minmax-20261012-02/context.json.gz,0,json,stages[6][1].length,1
+rt-minmax-20261012-02/context.json.gz,0,json,stages[6][1][0],assembly
+rt-minmax-20261012-02/context.json.gz,0,json,stages[6][2],"p-x86-require-lowered,verify"
+rt-minmax-20261012-02/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-minmax-20261012-02/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-minmax-20261012-02/context.json.gz,0,json,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+rt-minmax-20261012-02/context.json.gz,0,json,source_ir_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-minmax-20261012-02/context.json.gz,0,json,kernel_revision,852c2c8c41ad025748f959e481bb9b685ef2f28c
+rt-minmax-20261012-02/keep-exports.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,globaldce,verify"", ""-internalize-public-api-list=minmax_running_min,minmax_running_max,rt_minmax_entry,rt_fixture_license"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/component.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/keep-exports.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/keep-exports.log.gz,1,field,passes,"internalize,globaldce,verify"","
+rt-minmax-20261012-02/keep-exports.log.gz,1,field,internalize-public-api-list,"minmax_running_min,minmax_running_max,rt_minmax_entry,rt_fixture_license"","
+rt-minmax-20261012-02/lower-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/types.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-types.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/types.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/abi.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/arg-packets.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/subprograms.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/fences.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/wide-integers.so"","
+rt-minmax-20261012-02/lower-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-minmax-20261012-02/lower-types.log.gz,3,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":22,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":11,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,call_parameters,3
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,container_relations,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,field_accesses,22
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,forward_enums,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,import_prototypes,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,pointer_values,23
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,prototypes,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,read_chain_loads,11
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-minmax-20261012-02/lower-types.log.gz,3,json_log_field,user_address_copies,0
+rt-minmax-20261012-02/lower-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/assembly.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-assembly.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/kop-bindings.so"","
+rt-minmax-20261012-02/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/assembly.so"","
+rt-minmax-20261012-02/lower-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv.length,16
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[2],-cpu
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[3],host
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[4],-smp
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[5],4
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[6],-m
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[7],1024
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[8],-kernel
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[10],-initrd
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-minmax-20261012-02/work/native-guest/initramfs.gz
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[12],-append
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[14],-nographic
+rt-minmax-20261012-02/native-command.json.gz,0,json,argv[15],-no-reboot
+rt-minmax-20261012-02/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-minmax-20261012-02/lower-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/refine.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/lower-refine.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/induction.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/loop-counts.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/scaled.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/rounded.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/identities.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/roundtrips.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/tables.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-minmax-20261012-02/work/compiler/scalar-switches.so"","
+rt-minmax-20261012-02/lower-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-minmax-20261012-02/control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/minmax_control.cpp"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/native-fixture.o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/native-source.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/control""], ""rc"": 0}"
+rt-minmax-20261012-02/control.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/native-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/native-source.o""], ""rc"": 0}"
+rt-minmax-20261012-02/native-source.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-minmax-20261012-02/native-serial.log.gz,5868,observation,text,PROTO_RESULTS_END
+rt-minmax-20261012-02/extract-source.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=minmax_running_min"", ""--func=minmax_running_max"", ""--func=minmax_subwin_update"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/selected-module.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/source.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/extract-source.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/extract-source.log.gz,1,field,func,"minmax_running_min"","
+rt-minmax-20261012-02/extract-source.log.gz,1,field,func,"minmax_running_max"","
+rt-minmax-20261012-02/extract-source.log.gz,1,field,func,"minmax_subwin_update"","
+rt-minmax-20261012-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-minmax-20261012-02/compiled-serial.log.gz,6034,observation,text,PROTO_RESULTS_END
+rt-minmax-20261012-02/fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/minmax_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/fixture.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/fixture.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/native-fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-Drt_minmax_entry=native_minmax_entry"", ""-Drt_observation=native_observation"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/minmax_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/native-fixture.o""], ""rc"": 0}"
+rt-minmax-20261012-02/native-fixture.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/native-fixture.log.gz,1,field,Drt_minmax_entry,"native_minmax_entry"","
+rt-minmax-20261012-02/native-fixture.log.gz,1,field,Drt_observation,"native_observation"","
+rt-minmax-20261012-02/link-fixture.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/source.bc"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/fixture.bc"", ""-o"", ""/workspaces/repository/results/rt-minmax-20261012-02/work/linked.bc""], ""rc"": 0}"
+rt-minmax-20261012-02/link-fixture.log.gz,1,json_log_field,rc,0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,rows,32768
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns.length,14
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[0],operation
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[1],seed
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[2],step
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[3],window
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[4],time
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[5],measurement
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[6],returned
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[7],calls
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[8],t0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[9],v0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[10],t1
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[11],v1
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[12],t2
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,columns[13],v2
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,malformed_rows,0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,header_recognized,true
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,preface.length,0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,schema_known,true
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,schema_source,named header
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,outcomes.length,0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.time.count,32768
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.time.min,0.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.time.max,4294967295.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.time.sum,32161762624512.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.calls.count,32768
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.calls.min,1.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.calls.max,32.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,numeric.calls.sum,540672.0
+rt-minmax-20261012-02/native/cases.csv.gz,0,json,small_rows.length,0
+rt-minmax-20261012-02/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-minmax-20261012-02/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-minmax-20261012-02/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-minmax-20261012-02.tar.gz:artifact-counts,0,json,regular_files,55
+rt-minmax-20261012-02.tar.gz:artifact-counts,0,json,member_bytes,21763056
+rt-minmax-20261012-02.tar.gz:artifact-counts,0,json,extensions..gz,55

@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+rt-loaded-exports-20261012-02/failure.log.gz,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261011T235356Z/identity.json.gz'
+rt-loaded-exports-20261012-02.tar.gz:artifact-counts,0,json,regular_files,7
+rt-loaded-exports-20261012-02.tar.gz:artifact-counts,0,json,member_bytes,8545
+rt-loaded-exports-20261012-02.tar.gz:artifact-counts,0,json,extensions..gz,7

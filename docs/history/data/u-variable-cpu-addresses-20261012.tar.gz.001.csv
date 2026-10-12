@@ -1,0 +1,237 @@
+member,line_in_preview,record,key,value
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-zone-load-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-zone-load-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-variable-cpu-addresses-20261012/writer-5310.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-field-identity/core-writers/5310.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5310/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5310/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5310/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5310/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5310/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/writer-5310.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,rc,-13
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,errno,13
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,stage,load
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,load_instructions,56
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,global_functions,0
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,verifier_log_capacity,8388608
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,verifier_log_bytes,6862
+u-variable-cpu-addresses-20261012/zone-load/zone.json.gz,0,json,verifier_log_full,false
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,.length,4
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[0].name,zone
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[0].arm,baseline
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[0].stage,assembly-requirements
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[1].name,zone
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[1].arm,rule
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[1].stage,compiled
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[1].diagnostic,
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[2].name,notifier
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[2].arm,baseline
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[2].stage,assembly-requirements
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[2].diagnostic,"error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in srcu_notifier_call_chain at line 2154798529
+"
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[3].name,notifier
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[3].arm,rule
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[3].stage,compiled
+u-variable-cpu-addresses-20261012/compile.json.gz,0,json,[3].diagnostic,
+u-variable-cpu-addresses-20261012/initial-btf-info-failure.log.gz,1,observation,text,The first generated reader lost its DISubprogram when Function::deleteBody was called; libbpf rejected relocation for missing .BTF.ext function info before verifier admission or execution. Restore that function record and instruction locations before recompiling. Initial source/products and guest output are retained separately.
+u-variable-cpu-addresses-20261012/writer-12514.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-field-identity/core-writers/12514.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12514/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12514/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12514/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12514/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12514/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/writer-12514.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/zone-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/zone-fields.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/zone-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-rule/types.bc"", ""--entry"", ""__mod_zone_page_state"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-variable-cpu-addresses/zone-load/source.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/zone-prepare.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-cpu-ring-load-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-cpu-ring-load-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-variable-cpu-addresses-20261012/initial-load-extract.log.gz,1,observation,text,KVM zone load rejected as recorded. The following assertion expected JSON whitespace absent in the actual compact output; corrected to json.loads and the actual first nullable formal diagnostic.
+u-variable-cpu-addresses-20261012/diff-builder.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-variable-cpu-addresses/snapshot/tools/componentizer/idioms/percpu_variable_number_source.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-builder.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-builder.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/diff-builder.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,rc,-13
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,errno,13
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,stage,load
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,load_instructions,34
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,global_functions,0
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,verifier_log_capacity,8388608
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,verifier_log_bytes,2973
+u-variable-cpu-addresses-20261012/refusals/null.json.gz,0,json,verifier_log_full,false
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,rc,-13
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,errno,13
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,stage,load
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,load_instructions,34
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,global_functions,0
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,verifier_log_capacity,8388608
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,verifier_log_bytes,3345
+u-variable-cpu-addresses-20261012/refusals/unchecked.json.gz,0,json,verifier_log_full,false
+u-variable-cpu-addresses-20261012/writer-12511.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-field-identity/core-writers/12511.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12511/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12511/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12511/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12511/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12511/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/writer-12511.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-cpu-final-diff-bpf-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,rc,-13
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,errno,13
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,stage,load
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,load_instructions,799
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,global_functions,0
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,verifier_log_capacity,8388608
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,verifier_log_bytes,224785
+u-variable-cpu-addresses-20261012/ring-load/ring.json.gz,0,json,verifier_log_full,false
+u-variable-cpu-addresses-20261012/writer-5209.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-field-identity/core-writers/5209.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5209/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5209/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5209/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5209/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-5209/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/writer-5209.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/writer-12525.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-field-identity/core-writers/12525.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12525/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12525/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12525/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12525/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/writer-12525/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/writer-12525.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-native-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.bc"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""native"", ""checked"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/native.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-native-source.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-bpf-checked-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/source.bc"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""bpf"", ""checked"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/checked.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-bpf-checked-source.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,records,1024
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,differences,0
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,cpus,4
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,guard_words,5
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,source_checked_zero_indices,512
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,source_skipped_nonzero_indices,512
+u-variable-cpu-addresses-20261012/differential.json.gz,0,json,annotations_added,0
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-cpu-diff-bpf-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-cpu-diff-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-variable-cpu-addresses-20261012/diff-old-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/source.bc"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""bpf"", ""checked"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/baseline-source.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-old-source.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-bpf-null-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/source.bc"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""bpf"", ""null"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/null.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-bpf-null-source.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-variable-cpu-addresses/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/types.so""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-variable-cpu-addresses/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-cpu-final-diff-native-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-cpu-final-diff-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-variable-cpu-addresses-20261012/arithmetic-compatibility.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-variable-cpu-addresses/arithmetic-compatibility""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/arithmetic-compatibility.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_variable_number_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/bpf-executor""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv.length,16
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[1],-enable-kvm
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[2],-cpu
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[3],host
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[4],-smp
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[5],4
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[6],-m
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[7],1024
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[8],-kernel
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[10],-initrd
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-variable-cpu-addresses/variable-cpu-final-refusals-initramfs.gz
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[12],-append
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[14],-nographic
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,argv[15],-no-reboot
+u-variable-cpu-addresses-20261012/variable-cpu-final-refusals-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-variable-cpu-addresses-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-variable-cpu-addresses/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/assembly.so""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/old-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-variable-cpu-addresses/old-host""], ""rc"": 1}"
+u-variable-cpu-addresses-20261012/old-host.log.gz,1,json_log_field,rc,1
+u-variable-cpu-addresses-20261012/old-host.log.gz,9,observation,text,"AssertionError: ('dynamic', 'ptr noundef %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #0 !dbg !178 {\n  tail call void @llvm.dbg.value(metadata ptr %0, metadata !182, metadata !DIExpression()), !dbg !185\n  tail call void @llvm.dbg.value(metadata i64 %1, metadata !183, metadata !DIExpression()), !dbg !185\n  tail call void @llvm.dbg.value(metadata i64 %2, metadata !184, metadata !DIExpression()), !dbg !185\n  %4 = getelementptr inbounds i64, ptr %0, i64 %1, !dbg !186\n  tail call void asm sideeffect ""movq $1,%gs:$0"", ""=*m,r,~{dirflag},~{fpsr},~{flags}""(ptr elementtype(i64) %4, i64 %2) #2, !dbg !187, !srcloc !188, !ebpfos.asm.mc-refusal !176\n  ret void, !dbg !189')"
+u-variable-cpu-addresses-20261012/ring-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/fields"", ""--report"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-variable-cpu-addresses/ring/facts""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/ring-fields.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-variable-cpu-addresses/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/kop-bindings.so""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-variable-cpu-addresses-20261012/new-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-variable-cpu-addresses/new-host""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/new-host.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/native.bc"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/native.o""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-native-object.log.gz,1,field,relocation-model,"pic"","
+u-variable-cpu-addresses-20261012/diff-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-variable-cpu-addresses-20261012/diff-native-object.log.gz,1,field,filetype,"obj"","
+u-variable-cpu-addresses-20261012/diff-bpf-unchecked-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/differential/builder"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/source.bc"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""bpf"", ""unchecked"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/unchecked.bc""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-bpf-unchecked-source.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DCPU_SLOT_OFFSET=81960"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_variable_number_execute.cpp"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-variable-cpu-addresses/differential/native-executor""], ""rc"": 0}"
+u-variable-cpu-addresses-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-variable-cpu-addresses-20261012/diff-native-executor.log.gz,1,field,DCPU_SLOT_OFFSET,"81960"","
+u-variable-cpu-addresses-20261012/initial-differential/bpf/execute.log.gz,4,observation,text,libbpf: prog '__v_scalar_driver': failed to relocate calls: -ENOENT
+u-variable-cpu-addresses-20261012.tar.gz:artifact-counts,0,json,regular_files,144
+u-variable-cpu-addresses-20261012.tar.gz:artifact-counts,0,json,member_bytes,19303769
+u-variable-cpu-addresses-20261012.tar.gz:artifact-counts,0,json,extensions..gz,144
