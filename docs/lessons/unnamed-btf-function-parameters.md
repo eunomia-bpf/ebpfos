@@ -51,6 +51,18 @@ passes independent global verification and 1,632 separate-native lookups.
 The missing-BTF attempt establishes neither result. Raw first attempts and
 the final wrapper source are retained in `results/u-halving-search-20261011/`.
 
+The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+cleared debug subprograms from every linked definition, including its C
+diagnostic readers. Native comparisons passed, but libbpf reported
+`probe_read: missing .BTF.ext function info` and returned -ENOENT while
+relocating both attempted objects. Their verifier logs are empty; neither
+is a verifier refusal or admission. Limiting cleanup to the three extracted
+kernel functions preserves the readers' existing C parameter and function
+descriptions. Raw
+`results/proto-percpu-hint-verified-steps-20261012-02/compiled/control.log.gz`
+retains the failure; the prototype's attempt CSV keeps this load failure
+separate from the subsequent corrected recipe.
+
 ## Generated scalar popcount helper recurrence (2026-10-11)
 
 The [bitmap prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)

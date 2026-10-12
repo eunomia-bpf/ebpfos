@@ -1,0 +1,5 @@
+attempt,quantum,load_rc,verifier_ran,processed,limit,total_states,peak_states,independently_verified_step,rejection,raw
+2,0,-2,0,,,,,0,missing .BTF.ext function info; libbpf relocation,results/proto-percpu-hint-verified-steps-20261012-02
+2,1,-2,0,,,,,0,missing .BTF.ext function info; libbpf relocation,results/proto-percpu-hint-verified-steps-20261012-02
+3,0,-22,1,300,1000000,27,27,0,infinite loop detected at insn 396,results/proto-percpu-hint-verified-steps-20261012-03
+3,1,-22,1,56957,1000000,5396,171,1,math between map_value pointer and register with unbounded min value is not allowed,results/proto-percpu-hint-verified-steps-20261012-03

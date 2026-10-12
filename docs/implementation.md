@@ -306,8 +306,19 @@ precede validation, including 33,666 pending returns with changed output.
 Primitive and sixteen-call group verify independently at 436/501 processed
 instructions, limits unchanged; unsplit rejects for an infinite loop.
 Concurrent ordering, typed clock storage/caller output authority, contexts
-and compiled re-entry remain open. Next unmeasured ranked question:
-`pcpu_chunk_refresh_hint` (12,264 overlapping compiled callers).
+and compiled re-entry remain open.
+The [allocator-hint returning steps](../experiments/proto/percpu-hint-verified-steps/README.md)
+retain `pcpu_chunk_refresh_hint` and its two real helpers, inlining and cutting
+all three resulting loops into a 720-byte record. All 960 JIT completions
+preserve the original Linux metadata and 758,174 ordered observation accesses,
+zero errors; 480 native cases also match an independent free-bit model.
+All 52,043 pending returns follow source writes and retain their memory prefix.
+Primitive and sixteen-call group verify independently at 57,046/57,109
+processed instructions, limits unchanged; unsplit rejects for an infinite
+loop. Earlier code-generation, function-description and diagnostic-writer
+failures are retained. Live allocator locking, typed objects/write authority,
+contexts and compiled re-entry remain open. Next unmeasured ranked question:
+`strcasecmp` (12,264 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

@@ -1,0 +1,5 @@
+attempt,codegen_rc,native_rc,compiled_rc,native_guest_ran,jit_completions,diagnostic,raw
+1,-6,,,0,0,LLVM unimplemented opcode 191; omitted existing portable cttz pass; adapter observation also corrected before execution,results/proto-percpu-hint-verified-steps-20261012-01
+2,0,0,4,1,0,480 original and observed calls pass; libbpf cannot relocate calls: diagnostic function info was cleared; verifier never reached,results/proto-percpu-hint-verified-steps-20261012-02
+3,0,0,4,1,0,480 original and observed calls pass; cut function and reader verify independently; writer loses checked-offset correspondence and rejects,results/proto-percpu-hint-verified-steps-20261012-03
+4,0,0,0,0,960,reuse attempt 3 native observations with identical native object; corrected diagnostic writer; both returning forms admit and execute,results/proto-percpu-hint-verified-steps-20261012-04

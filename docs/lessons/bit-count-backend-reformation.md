@@ -22,6 +22,19 @@ units, objects and KVM logs; its adjacent CSV retains the exact failures.
 
 ## Root cause
 
+The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+repeated the unsupported-operation trap before execution. Its first recipe
+ran the existing MC assembly pass but omitted the existing portable `cttz`
+pass. The selected root's two decoded TZCNT operations therefore reached
+LLVM 18.1.3 BPF code generation as `llvm.cttz.i64`; `llc` aborted with
+`unimplemented opcode: 191` (return -6). Adding the frozen WK
+`ebpfos-lower-cttz` pass reports two lowerings and permits emission. Native
+retains both source TZCNT instructions. Raw
+`results/proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz`
+and `results/proto-percpu-hint-verified-steps-20261012-02/cttz.log.gz`
+retain the failed and corrected recipes. The first recipe ran no KVM guest;
+this is a missing compiler step, not a verifier rejection or new product rule.
+
 The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) timer candidate's distinct [final count-range and proof-budget failure](population-count-range-reformation.md) now has its own file. The historical unsupported backend operations above remain separate from successful emission that still fails stock admission. The full optimized recipe, actual ENOSPC loads and discarded candidate are retained; no source execution or whole-image gain is credited.
 
 The records identify unsupported selected bit-count operations and stale rule precedence. Inference: checking transformed IR or a short native fixture without the complete optimization/codegen order missed the final target operation.

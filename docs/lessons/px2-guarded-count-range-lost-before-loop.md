@@ -89,6 +89,21 @@ its own matching raw snapshot and supplies no execution claim.
 
 ## Options and trade-offs
 
+The October 12 [allocator-hint prototype](../../experiments/proto/percpu-hint-verified-steps/analysis.md)
+reproduces missing range correspondence at a diagnostic store rather than
+a loop. In the third attempt, the cut function and reader verify independently,
+but the writer checks `address - base - 20` in R4 and adds
+`address - base` in R1 to the map pointer. The checked register is bounded
+to 0–31; the actual addition retains an unbounded minimum. The object rejects
+after 56,957 processed instructions with
+`math between map_value pointer and register with unbounded min value is not allowed`.
+Raw `results/proto-percpu-hint-verified-steps-20261012-03/compiled/1-verifier.log.gz`
+retains both operands. The next diagnostic recipe keeps the displacement
+separate with an empty compiler identity barrier before its guard and uses
+that checked displacement for the store. All checks remain visible to the
+verifier; no bytecode is patched, budget changed or source scan capped.
+This changes the private observation adapter, not a product memory contract.
+
 - Retain this compiler output. It preserves the checked native fixture outputs
   at little implementation effort but all six closures reject under the stock
   budget. The source guard alone cannot supply the missing emitted proof fact.
