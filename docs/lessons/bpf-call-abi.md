@@ -4,6 +4,21 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [October 12 allocator component differential](../../experiments/rt-component-runtime/pcpu-analysis.md)
+finds another public/private boundary: selected Linux `pcpu_block_update` uses
+LLVM `fastcc`, while a C component caller declares the ordinary convention.
+The product exporter creates a C entry that directly calls the unchanged Fast
+implementation; the import check still refuses incompatible conventions and
+source layouts. Its first export lacked formal debug descriptions before memory
+contract derivation, causing an actual L1 KVM `mem_or_null` rejection. Retaining
+the original argument types/annotations in that entry before lowering lets the
+existing closed writer analysis derive its checked extent. No trust, nonnull
+optimizer assumption or runtime NULL guard is added by the exporter. Eight
+publications and 368 source calls with generated 32-to-40-byte migration and
+rollback match separate native/eBPF KVM on private owned records. A correct
+source prototype and correct call instruction are necessary but insufficient:
+the new export must carry the formal descriptions used by later contract passes.
+
 The [October 11 bounded-memory candidate/CSV](../../experiments/v-verifier/BOUNDED-BTF-MEMORY-20261011.md)
 records a BTF argument-kind trap: `btf.c` recognizes a dynptr pointee before
 the ordinary trusted/untrusted memory branches and refuses any argument tag.
