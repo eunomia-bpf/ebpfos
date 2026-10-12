@@ -2,6 +2,16 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [October 12 TRAP transport repair and CSV](../../experiments/p-asm-files/trap-record-transport-20261012.md)
+finds handler records lost when unit extraction omits `llvm.compiler.used`,
+and stale records when optimization removes their trap. Emit the dependency
+section with the surviving operation instead of a separately retained global.
+Extracted inline/file traps retain both handlers; dead/plain controls retain
+neither. Five paired BPF text sections and two original bodies are unchanged;
+a fresh bounded KVM load admits the eight-instruction family, with terminal
+execution still refused. The raw numeric-ID reader retry is also retained in
+`results/p-trap-records-20261012/`; compiled exception entry remains open.
+
 The [October 12 DF extraction repair and CSV](../../experiments/p-asm-files/df-extraction-20261012.md)
 found a decoded register wrapper's hidden C prototype absent after unit
 extraction. `copy_folio_from_iter_atomic` consequently retained only one of

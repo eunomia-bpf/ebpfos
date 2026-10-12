@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "koperation_emitter.h"
-#include "llvm/Transforms/Utils/ModuleUtils.h"
 
 namespace asm_lifter {
 // These records can change trap dispatch or supply a returning continuation.
@@ -27,17 +26,16 @@ inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
   // the object so WK's existing compiled-dependency join cannot close a body
   // merely because the instruction itself admits. Neither entry is a native
   // implementation of this opcode, nor is its availability asserted here.
-  Module &module=*call->getModule();
-  auto *text=ConstantDataArray::getString(module.getContext(),
-      "asm_exc_invalid_op\nexc_invalid_op\n");
-  for (auto &global:module.globals())
-    if (global.isConstant() && global.hasInitializer() &&
-        global.getInitializer()==text && global.getSection()==".ebpfos.exceptions") {
-      appendToCompilerUsed(module,{&global});return;
-    }
-  auto *entries=new GlobalVariable(module,text->getType(),true,
-      GlobalValue::PrivateLinkage,text,"__ebpfos_ud2_entries");
-  entries->setSection(".ebpfos.exceptions");
-  appendToCompilerUsed(module,{entries});
+  // Keep the object record with the actual operation. Module retention roots
+  // are not copied by per-function extraction, and a metadata-only global can
+  // disappear in GlobalDCE. MC emits this non-executable section only when
+  // it emits the surviving trap; extraction/inlining cannot separate them.
+  auto *operation=cast<InlineAsm>(call->getCalledOperand());
+  std::string body=operation->getAsmString()+
+      "\n.pushsection .ebpfos.exceptions,\"a\",@progbits\n"
+      ".asciz \"asm_exc_invalid_op\\nexc_invalid_op\\n\"\n.popsection\n";
+  call->setCalledOperand(InlineAsm::get(operation->getFunctionType(),body,
+      operation->getConstraintString(),operation->hasSideEffects(),
+      operation->isAlignStack(),operation->getDialect(),operation->canThrow()));
 }
 } // namespace asm_lifter

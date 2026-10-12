@@ -57,7 +57,7 @@ define void @probe() {{
                 self.assertIn('unreachable',output)
                 self.assertIn('asm_exc_invalid_op',output)
                 self.assertIn('exc_invalid_op',output)
-                self.assertIn('section ".ebpfos.exceptions"',output)
+                self.assertIn('.pushsection .ebpfos.exceptions',output)
                 check=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
                     '-passes=p-x86-require-lowered,verify',work/'output.ll','-disable-output'],
                     capture_output=True,text=True)
@@ -165,7 +165,7 @@ ud2
                     output=subprocess.check_output(['llvm-dis-18',work/'output.bc','-o','-'],text=True)
                     if row['lifted']:
                         self.assertIn('unreachable',output)
-                        self.assertIn('section ".ebpfos.exceptions"',output)
+                        self.assertIn('.pushsection .ebpfos.exceptions',output)
                         self.assertNotIn('ret void',output)
 
 

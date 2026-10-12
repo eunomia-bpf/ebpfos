@@ -1,0 +1,38 @@
+scope,function,arm,metric,value,evidence
+host dependency transport,trap,before,handlers,,extraction-verified/rows.json
+host dependency transport,plain,before,handlers,,extraction-verified/rows.json
+host dependency transport,dead_site,before,handlers,,extraction-verified/rows.json
+host dependency transport,dead-only,before,handlers,"asm_exc_invalid_op,exc_invalid_op",extraction-verified/rows.json
+host dependency transport,file-trap,before,handlers,,extraction-verified/rows.json
+host dependency transport,trap,after,handlers,"asm_exc_invalid_op,exc_invalid_op",extraction-verified/rows.json
+host dependency transport,plain,after,handlers,,extraction-verified/rows.json
+host dependency transport,dead_site,after,handlers,,extraction-verified/rows.json
+host dependency transport,dead-only,after,handlers,,extraction-verified/rows.json
+host dependency transport,file-trap,after,handlers,"asm_exc_invalid_op,exc_invalid_op",extraction-verified/rows.json
+original compilation,repair_env_string,before,compiled,True,original-rows.json
+original compilation,repair_env_string,before,instructions,52,original-rows.json
+original compilation,repair_env_string,before,source_sha256,0cc817069b256ba91e4fa2c5834257334f61426f1d028349b613c8b0bd23faf6,original-rows.json
+original compilation,repair_env_string,before,plugin_sha256,ac3901341f16b66a190831f3a848ffeb496cf78bc16ff416a2ae2a51289f7dd3,original-rows.json
+original compilation,BUG_func,before,compiled,True,original-rows.json
+original compilation,BUG_func,before,instructions,2,original-rows.json
+original compilation,BUG_func,before,source_sha256,77058d16935e8e4b9f5cc4ff88788b06e90c74d1c0ea701a21626bd62065b43d,original-rows.json
+original compilation,BUG_func,before,plugin_sha256,ac3901341f16b66a190831f3a848ffeb496cf78bc16ff416a2ae2a51289f7dd3,original-rows.json
+original compilation,repair_env_string,after,compiled,True,original-rows.json
+original compilation,repair_env_string,after,instructions,52,original-rows.json
+original compilation,repair_env_string,after,source_sha256,0cc817069b256ba91e4fa2c5834257334f61426f1d028349b613c8b0bd23faf6,original-rows.json
+original compilation,repair_env_string,after,plugin_sha256,e8d8e9a7aab812b6dd90c80d82655de78681ace78b2824a429d6524b43a42308,original-rows.json
+original compilation,BUG_func,after,compiled,True,original-rows.json
+original compilation,BUG_func,after,instructions,2,original-rows.json
+original compilation,BUG_func,after,source_sha256,77058d16935e8e4b9f5cc4ff88788b06e90c74d1c0ea701a21626bd62065b43d,original-rows.json
+original compilation,BUG_func,after,plugin_sha256,e8d8e9a7aab812b6dd90c80d82655de78681ace78b2824a429d6524b43a42308,original-rows.json
+fresh KVM family load,terminal_trap_driver,after,admission,True,load-only/fixture-free-execution.log
+fresh KVM family load,terminal_trap_driver,after,JIT bytes,43,load-only/fixture-free-execution.log
+fresh KVM family load,terminal_trap_driver,after,instructions,8,load-only/fixture-free-execution.log
+fresh KVM family load,terminal_trap_driver,after,executed cases,0,load-only/fixture-free-execution.log
+fresh KVM family load,terminal_trap_driver,after,TEST_RUN errno,1,load-only/fixture-free-execution.log
+existing UD2 differential,terminal_trap_driver,previous,pairs,16,experiments/p-asm-files/terminal-trap-20261012.csv
+existing UD2 differential,terminal_trap_driver,previous,actual #UD pairs,8,experiments/p-asm-files/terminal-trap-20261012.csv
+existing UD2 differential,terminal_trap_driver,previous,differences,0,experiments/p-asm-files/terminal-trap-20261012.csv
+host controls,,after,methods,6,trap-controls.log;extraction-verified/rows.json;original-rows.json
+host controls,,after,instruction-identical paired controls,5,trap-controls.log;extraction-verified/rows.json;original-rows.json
+host controls,,after,instruction-identical originals,2,trap-controls.log;extraction-verified/rows.json;original-rows.json
