@@ -1,5 +1,10 @@
 # SC: whole-image call target sets
 
+[Private-key assembly repair/CSV](KEY-ASSEMBLY-EFFECTS-20261012.md) preserves
+symbolic writers outside LLVM use graphs and refuses unsafe publication.
+Both known ordinary keys survive. The eleven-body paired APIC rows stay
+identical and open; no admission gain or KVM differential is claimed.
+
 [APIC registration effects and CSV](APIC-REGISTRATIONS-20261011.md) recover
 the selected driver at four boot probe/installer loads using exact linker
 sections and source initializers. APIC read/write are the current priority;

@@ -51,7 +51,7 @@ void stored_destination(void) {
     __static_call_update(destination_holder.key,__SCT__red,red_target);
 }
 #endif
-#ifdef KEY_PRIVATE_CONTROL
+#if defined(KEY_PRIVATE_CONTROL) || defined(KEY_HIDDEN_CONTROL)
 static struct static_call_key *destination_slot=&__SCK__red;
 void change_private_destination(unsigned choose) {
     destination_slot=choose ? &__SCK__blue : &__SCK__red;
@@ -59,4 +59,9 @@ void change_private_destination(unsigned choose) {
 void private_destination(void) {
     __static_call_update(destination_slot,__SCT__red,red_target);
 }
+#endif
+#ifdef KEY_HIDDEN_CONTROL
+extern long __SCT__outside(long);
+struct static_call_key __SCK__outside={blue_target,1};
+long outside_caller(long x) { return __SCT__outside(x); }
 #endif

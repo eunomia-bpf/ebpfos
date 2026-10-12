@@ -33,6 +33,16 @@ and repaired controls: `results/sc-apic-registry-assembly-20261011.tar.gz`.
 
 Test register outputs before indirect outputs, mixed inputs, input-only constraints, scalar globals and bare memory clobbers. Validate fixture constraints with LLVM before using their failure as evidence about Linux lowering. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8a6a710a).
 
+The [private-key repair/CSV](../../experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md)
+reproduces the same omission in static-call update destinations: module
+assembly selects a third key through a private pointer slot, while the old
+use-graph analysis closes the two ordinary producers. The repaired module
+and inline controls preserve both known keys, retain the assembly obligation
+and refuse publication, including discovery without a source ELF. The paired
+eleven-body APIC rows remain unchanged and open. This is a compiler safety
+repair, with no admission or execution gain claimed. Failed and passing
+controls: `results/sc-key-assembly-20261012.tar.gz`.
+
 ## Related lessons
 
 [Scalar port effects](scalar-port-callback-effects.md), [invalid fixture constraints](invalid-inline-assembly-fixture.md), [field write-site reporting](field-binding-write-site-publication.md), [function/type safety](function-type-safety-units.md).

@@ -24,8 +24,15 @@ struct RegisteredObjectTables {
   std::vector<Table> tables;
   std::map<llvm::GlobalVariable *,unsigned> starts;
   llvm::Module &module;
+  bool assemblyWrites=false;
   explicit RegisteredObjectTables(llvm::Module &m,const char *path):module(m) {
     using namespace llvm;
+    // Symbolic assembly writes are outside global-use graphs, regardless
+    // of whether this query also has a native registration-section image.
+    assemblyWrites=!m.getModuleInlineAsm().empty();
+    for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
+      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm() && call->mayWriteToMemory())
+        assemblyWrites=true;
     if(!path || m.getDataLayout().getPointerSizeInBits()!=64)return;
     auto file=object::ObjectFile::createObjectFile(path);
     if(!file){consumeError(file.takeError());return;}
@@ -51,10 +58,6 @@ struct RegisteredObjectTables {
     // inline assembly can do the same through symbolic/absolute addresses.
     // Keep positive registrations, but do not certify their storage from
     // a use graph that cannot describe those writes.
-    bool assemblyWrites=!m.getModuleInlineAsm().empty();
-    for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
-      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm() && call->mayWriteToMemory())
-        assemblyWrites=true;
     for(auto section:elf->sections()) {
       auto name=section.getName();if(!name){consumeError(name.takeError());continue;}
       auto flags=object::ELFSectionRef(section).getFlags();

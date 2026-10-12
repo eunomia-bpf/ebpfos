@@ -303,6 +303,46 @@ def main():
         (out/(stem+'-selection.log')).write_bytes(result.stderr)
         assert (result.returncode==0)==(flag=='KEY_PRIVATE_CONTROL')
     print('Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass')
+    # Assembly can acquire a private slot by its source symbol without an
+    # LLVM operand. Retain the known IR keys and the unindexed writer too.
+    run(['clang','-O1','-g','-DKEY_HIDDEN_CONTROL','-emit-llvm','-c',effect_fixture,'-o',out/'hidden-key.bc'])
+    run(['clang','-target','bpf','-O1','-g','-DKEY_HIDDEN_CONTROL','-c',effect_fixture,'-o',out/'hidden-key.o'])
+    run(['llvm-dis',out/'hidden-key.bc','-o',out/'hidden-key.ll'])
+    hidden_text=(out/'hidden-key.ll').read_text()
+    assert '@destination_slot = internal' in hidden_text
+    hidden_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/'hidden-key.o')}
+    hidden_env.pop('EBPFOS_SOURCE_ELF',None)
+    # Validate symbolic writes with the native assembler; these controls are
+    # neither assembled for BPF nor executed as a fixture implementation.
+    for kind in ('module','inline'):
+        if kind=='module':
+            triple=next(line for line in hidden_text.splitlines() if line.startswith('target triple'))
+            text=hidden_text.replace(triple,triple+'\nmodule asm "movq $__SCK__outside, destination_slot(%rip)"')
+        else:
+            text=hidden_text
+            definition=next(line for line in text.splitlines() if line.startswith('define ') and '@private_destination(' in line)
+            text=text.replace(definition,definition+'\n  call void asm sideeffect "movq $$__SCK__outside, destination_slot(%rip)", "~{memory}"()')
+        source=out/(kind+'-hidden-key.ll');source.write_text(text)
+        run(['clang','-c',source,'-o',out/(kind+'-hidden-key-native.o')])
+        report=out/(kind+'-hidden-key.json')
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+             source,'-disable-output'],env={**hidden_env,'EBPFOS_STATIC_CALL_OUT':str(report)})
+        rows=json.loads(report.read_text())
+        destination=next(r['destination'] for r in rows['unassociated_updates'] if r['function']=='private_destination')
+        assert set(destination['known_keys'])=={'__SCK__red','__SCK__blue'}
+        assert 'unindexed_assembly_key_write' in destination['unknown'] and not destination['closed']
+        assert all('unassociated_update_sites' in r['unknown'] for r in rows['bindings'])
+        lowered=out/(kind+'-hidden-key.bc');bindings=out/(kind+'-hidden-bindings.json')
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-lower,verify',
+             source,'-o',lowered],env={**hidden_env,'EBPFOS_STATIC_BINDINGS_OUT':str(bindings)})
+        assert all(not r['complete'] for r in json.loads(bindings.read_text())['bindings'])
+        selection=out/(kind+'-hidden-selection.json');selection.write_text(json.dumps({'__SCK__outside':'blue_target'}))
+        rejected=subprocess.run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+            '-passes=ebpfos-static-call-bind,verify',str(lowered),'-disable-output'],
+            env={**hidden_env,'EBPFOS_STATIC_CALL_SELECTION':str(selection)},stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        (out/(kind+'-hidden-selection.log')).write_bytes(rejected.stderr)
+        assert rejected.returncode!=0
+    print('Symbolic module/inline assembly writers keep private update destinations open without dropping known keys: pass')
     for stem in ('constant_effect_fixture','mutable_effect_fixture'):
         fixture=Path(__file__).with_name(stem+'.c')
         run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/(stem+'.bc')])

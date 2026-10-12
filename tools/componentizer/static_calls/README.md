@@ -60,6 +60,13 @@ argument evaluation remain unchanged. Non-void NULL/RET0 bindings remain open
 until their source return rules are represented. In particular, an int-returning
 tracepoint iterator and a void-returning probe are not silently conflated.
 
+Private key-pointer slots retain their initializer and every ordinary store.
+Module assembly or a writing inline assembly call keeps their destinations
+open: a symbolic writer need not appear in the slot's LLVM use graph. The
+registration-table analysis supplies the same cached assembly obligation
+even when no source ELF was provided. This does not parse symbolic assembly
+into guessed key producers or suppress its other memory effects.
+
 Discovery follows typed field loads to source global initializers and pointer
 stores, retaining the writer's location and value flow as well as candidates.
 The field identity is the BTF source record and constant byte offset, rather

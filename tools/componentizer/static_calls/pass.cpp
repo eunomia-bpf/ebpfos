@@ -1770,9 +1770,9 @@ struct Analysis {
     unsigned visits=0;
   };
   bool privateKeySlot(GlobalVariable *global,std::vector<StoreInst *> &stores) {
-    // As with private callback tables, all writers of nonescaping scalar
-    // pointer storage are explicit IR stores. Escaped records need an effect
-    // summary; an initializer alone cannot close their destination values.
+    // Enumerate ordinary producers of nonescaping scalar pointer storage.
+    // The caller separately retains symbolic assembly writers, which have
+    // no LLVM use here. Escaped records need their own effect summary.
     if(!global->hasLocalLinkage() || !global->hasDefinitiveInitializer() ||
        global->isExternallyInitialized() || global->isThreadLocal() ||
        !global->getValueType()->isPointerTy() || global->getAddressSpace()!=0 ||
@@ -1841,9 +1841,14 @@ struct Analysis {
           if(auto *initial=initialAt(object,offset);initial && initial->getType()==load->getType())follow(initial,context);
           else out.unknown.insert("missing_key_initializer");
         }
-        if(privateSlot)for(auto *store:stores) {
-          std::set<Function *> path;unsigned count=0;
-          contexts(store->getFunction(),path,count,[&](const CallContext *frame) {follow(store->getValueOperand(),frame);});
+        if(privateSlot) {
+          for(auto *store:stores) {
+            std::set<Function *> path;unsigned count=0;
+            contexts(store->getFunction(),path,count,[&](const CallContext *frame) {follow(store->getValueOperand(),frame);});
+          }
+          // The ordinary use graph retains its positive key producers, but
+          // assembly may name this private slot without any LLVM operand.
+          if(registeredObjects.assemblyWrites)out.unknown.insert("unindexed_assembly_key_write");
         }
         else if(!readonly) {
           out.unknown.insert(object ? "mutable_key_memory" : "key_memory_flow");
