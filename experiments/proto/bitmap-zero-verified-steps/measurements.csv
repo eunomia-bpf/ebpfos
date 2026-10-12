@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,record_bytes,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,word_reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,191,1000000,17,17,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 35,results/proto-bitmap-zero-verified-steps-20261012-01
+1,0,184,924,184,292,1000000,24,24,1,1,0,1228,35835,39519,36942,1024,0,,results/proto-bitmap-zero-verified-steps-20261012-01
+16,0,247,1209,184,355,1000000,32,32,0,1,1,1228,2107,5791,36942,1024,0,,results/proto-bitmap-zero-verified-steps-20261012-01

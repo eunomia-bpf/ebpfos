@@ -267,8 +267,14 @@ the 248-byte record includes the cursor. One-call entries make 1,780 pending
 returns; sixteen-call entries complete every tested input in one source entry.
 The extracted source configuration omits multi-index handling. Typed-node
 lifetime, RCU context and compiled re-entry remain open. Initial host declaration
-error retained. Next ranked question: returning steps for `_find_next_zero_bit`
-(12,268 overlapping compiled callers in the priority table).
+error retained.
+The [zero-bit search returning steps](../experiments/proto/bitmap-zero-verified-steps/README.md)
+retain the actual `_find_next_zero_bit` result and read order across 2,456
+separate-native/JIT comparisons: 73,884 word reads, zero errors. The unsplit
+form rejects; primitive and sixteen-call group verify independently at
+292/355 processed instructions with a 184-byte record. Typed bitmap lifetime
+and compiled re-entry remain open. Next ranked question: returning steps for
+`strncasecmp` (12,268 overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
