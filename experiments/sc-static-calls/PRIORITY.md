@@ -1,6 +1,6 @@
 # SC call barriers, current priorities
 
-WK `175901` graph, ranked with M2's existing SCC tool against the frozen
+WK `235356` graph, ranked with M2's existing SCC tool against the frozen
 **1,928 CORE.md members / 21,462 historical image roots**. Each root counts
 once; sets overlap. These are source dependency counts, not admissions or
 an estimate of gain. WK's admission denominator remains 20,965 originals.
@@ -18,7 +18,7 @@ an estimate of gain. WK's admission denominator remains 20,965 originals.
 
 APIC read/write take priority under the coordinator's current hub assignment;
 clock read follows. Firmware and PMU callbacks retain the source ranking above.
-APIC read/write are the leading static bindings. WK `210138` separately ranks
+APIC read/write are the leading static bindings. WK `235356` separately ranks
 their blocked **compiled** closures at **12,631 / 12,630**, and
 `ktime_get_with_offset` at **12,626**. Known targets do not close these sets:
 all leading fields retain unattributed writes; APIC also retains unknown key
@@ -29,34 +29,40 @@ close. Rank their own source reach, rather than their number of stores:
 
 | Source writer | Retained writes | CORE reach | Image reach |
 | --- | ---: | ---: | ---: |
-| `put_dec_trunc8` | 4 | 1615 | 14931 |
 | `widen_string` | 3 | 1615 | 14923 |
 | `string_nocheck` | 1 | 1614 | 14922 |
-| `put_dec_full8` | 4 | 1611 | 14927 |
 | `number` | 9 | 1609 | 14917 |
 | `desc_read` | 2 | 1597 | 14915 |
+| `__mod_zone_page_state` | 1 | 1595 | 14905 |
+| `mtree_range_walk` | 8 | 1594 | 14914 |
 
 Formatting/output storage now leads the writer work order. These counts do
 not estimate admission gains: any remaining unattributed write can still
 modify a binding outside the writer's own closure. No source effect is dropped.
-The full extract retains 7,419 writer/reason groups totaling 19,538 writes.
+The full extract retains 8,013 writer/reason groups totaling 21,783 writes.
+`put_dec_trunc8` and `put_dec_full8` now have no retained unknown writes.
+
+WK's active `032234` compilation checkpoint adds SC's `__const_udelay` refusal
+blocking **12,427 compiled roots**; APIC read/write reach 12,431/12,412 there.
+These compilation-phase counts differ from completed load counts. Fourteen
+compilation losses have zero prior admitted bodies or complete closures;
+their new target-set refusals still require repair.
+[WK named checkpoint/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-compiler-context-readback.md).
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Rank saved unknown writers by CORE/image reach using M2's existing tool | 0; reporter only, call target sets unchanged | Four forward checks and eight independent reverse-writer checks pass; no new guest |
-| Read back WK's next complete run | No isolated SC credit; mixed run gains 34 own-body / 31 closure-complete, zero losses | WK's KVM admission; entries not executed, differential pending |
+| Refresh saved call/writer ranking with M2's existing tool | 0; reporter only | Four forward checks and nine independent reverse-writer checks pass; no new guest |
+| Descriptor NULL-edge candidate, withdrawn | None measured; actual stores unchanged | Eleven-body paired host analysis agrees; no KVM |
 
 The 2,205 call groups (3,529 unresolved sites / 374 incomplete static bindings)
 are byte-identical to the prior call-ranking extract. No SC-owned admission
 regression appears; the unresolved-call barrier still stops 2,189 originals.
-[WK analysis and key CSV](../../docs/history/wk-runs/wk-20261011T175901Z.md).
+[WK analysis and key CSV](../../docs/history/wk-runs/wk-20261011T235356Z.md).
 
-[Call groups](priority-175901-20261011.csv),
-[writer groups](writer-priority-175901-20261011.csv),
-[independent checks](priority-175901-checks-20261011.csv).
-Raw `results/sc-wk-175901-call-effects-20261011.tar.gz` retains the reporter,
-receipts, failed indentation/schema reads and successful corrections, checks
-and input hashes. Only saved WK/M2 reports were read; no compiler round,
-canonical asset copy or guest was launched. The prior trace-buffer check and
-ranking repair remain in `results/sc-call-priority-145603-20261011.tar.gz`,
-with [their key data](priority-145603-checks-20261011.csv).
+[Call groups](priority-235356-20261012.csv),
+[writer groups](writer-priority-235356-20261012.csv),
+[independent checks](priority-235356-checks-20261012.csv),
+[scoped analysis/CSV](NULL-POINTER-PATHS-20261012.md).
+Raw `results/sc-null-pointer-paths-20261012T042833Z.tar.gz` retains the reader,
+checks and receipts. Saved WK/M2 reports and selected source bodies were read;
+no whole-image compiler round, canonical asset copy or guest was launched.

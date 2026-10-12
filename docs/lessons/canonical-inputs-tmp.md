@@ -88,3 +88,12 @@ prepared-input query. The final controls and canonical six-body check are
 separate scopes. No whole-image rebuild or input copy was launched to fill
 the gap. Raw `final3-candidate-status.json`, input hashes and query results
 remain in `results/sc-core-atomic-effects-20261011.tar.gz`.
+
+The October 12 [descriptor-path check/CSV](../../experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
+also lost a WK hub's prepared path before both readers opened it (exit 2).
+The completed pair uses the retained `image/bindings` cache receipt, verifies
+the decompressed content hash and reads the leased blob into stdin without
+copying IR. It verifies only eleven named bodies. The failed file reads are
+setup failures, separate from the identical completed analysis; reconstructing
+the whole image was unnecessary. Commands and receipts remain in
+`results/sc-null-pointer-paths-20261012T042833Z.tar.gz`.

@@ -1,0 +1,48 @@
+kind,name,before,after,scope
+input_closure,desc_read,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,data_push_tail,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,desc_read_finalized_seq,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,prb_first_seq,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,prb_reserve,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,prb_reserve_in_last,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,_prb_read_valid,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,add_to_rb,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,data_alloc,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,prb_next_reserve_seq,false,false,11 LLVM-verified named bodies; host analysis only
+input_closure,vprintk_store,false,false,11 LLVM-verified named bodies; host analysis only
+store_data,56,false,false,desc_read; existing data-span classification
+caller_path,56:prb_reserve_in_last:45,false,false,desc_read; path impossible proof
+caller_path,56:data_push_tail:70,false,false,desc_read; path impossible proof
+caller_path,56:desc_read_finalized_seq:14,false,false,desc_read; path impossible proof
+caller_path,56:prb_first_seq:22,false,false,desc_read; path impossible proof
+caller_path,56:prb_reserve:82,false,false,desc_read; path impossible proof
+caller_path,56:prb_reserve:129,false,false,desc_read; path impossible proof
+store_data,62,false,false,desc_read; existing data-span classification
+caller_path,62:prb_reserve_in_last:45,false,false,desc_read; path impossible proof
+caller_path,62:data_push_tail:70,false,false,desc_read; path impossible proof
+caller_path,62:desc_read_finalized_seq:14,false,false,desc_read; path impossible proof
+caller_path,62:prb_first_seq:22,false,false,desc_read; path impossible proof
+caller_path,62:prb_reserve:82,false,false,desc_read; path impossible proof
+caller_path,62:prb_reserve:129,false,false,desc_read; path impossible proof
+store_data,95,true,true,desc_read; existing data-span classification
+caller_path,95:prb_reserve_in_last:45,false,false,desc_read; path impossible proof
+caller_path,95:data_push_tail:70,false,false,desc_read; path impossible proof
+caller_path,95:desc_read_finalized_seq:14,false,false,desc_read; path impossible proof
+caller_path,95:prb_first_seq:22,false,false,desc_read; path impossible proof
+caller_path,95:prb_reserve:82,false,false,desc_read; path impossible proof
+caller_path,95:prb_reserve:129,false,false,desc_read; path impossible proof
+command_exit,after-build-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,after-cached-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,after-controls-build-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,after-controls-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,after-stdin-build-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,after-verdict.json,2,2,initial absent-file returns are setup failures; no guest
+command_exit,before-build-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,before-cached-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,before-stdin-build-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+command_exit,before-verdict.json,2,2,initial absent-file returns are setup failures; no guest
+command_exit,ranking-verdict.json,0,0,initial absent-file returns are setup failures; no guest
+assembly_caller_set,unindexed,True,True,module/native callers remain obligations
+input,prepared_content_sha256,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118,existing WK cache blob leased and read into stdin; no IR file copy
+source_revision,frozen,8c18e5c406246badc952d88e73118785439f2395,8c18e5c406246badc952d88e73118785439f2395,relative headers and kernel/libbpf dependencies frozen before candidate
+admission,newly_admitted,unmeasured,unmeasured,no KVM; candidate withdrawn

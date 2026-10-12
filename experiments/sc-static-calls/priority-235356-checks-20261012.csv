@@ -1,0 +1,10 @@
+function,core_reach,image_reach,result,scope
+widen_string,1615,14923,pass,independent reverse BFS; saved reports only
+string_nocheck,1614,14922,pass,independent reverse BFS; saved reports only
+number,1609,14917,pass,independent reverse BFS; saved reports only
+desc_read,1597,14915,pass,independent reverse BFS; saved reports only
+__mod_zone_page_state,1595,14905,pass,independent reverse BFS; saved reports only
+mtree_range_walk,1594,14914,pass,independent reverse BFS; saved reports only
+mas_ascend,1593,14914,pass,independent reverse BFS; saved reports only
+mod_node_page_state,1593,14903,pass,independent reverse BFS; saved reports only
+ip4_string,1593,14901,pass,independent reverse BFS; saved reports only

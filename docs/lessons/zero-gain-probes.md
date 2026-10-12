@@ -287,6 +287,15 @@ List functions that would become admissible if this rule alone succeeded. If the
 
 ## Related lessons
 
+SC's [October 12 descriptor-path check/CSV](../../experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
+targets a writer reaching 1,597 CORE members, but the exact NULL-edge candidate
+cannot run its private-caller proof while incoming assembly callers remain
+unindexed. Both unknown stores and all eleven input-closure states are equal
+before/after. Generic controls pass without establishing applicability to
+those source bodies; the product candidate is withdrawn. Check the earlier
+incoming-set obligation before adding caller-path refinements. Raw:
+`results/sc-null-pointer-paths-20261012T042833Z.tar.gz`.
+
 U's [SRCU CPU storage follow-up](../../experiments/u-imports/srcu-cpu-binding-20261012.md)
 finds that the constant-offset counter already emits, but its own global body
 rejects an untrusted nullable per-CPU reload at eleven instructions. The
