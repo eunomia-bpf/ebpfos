@@ -1,30 +1,50 @@
 {
   "rows": [
     {
-      "compiled": false,
+      "compiled": true,
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "073bc6c1900a4fbc613b1633d28ee7bb381e6d5298652d4ac89b0b3d42eeb1f2",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
-        "compilation_cached": true,
-        "compiled": false,
-        "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
-        "compiler_diagnostic": "opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
-        "compiler_message": "error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in _copy_from_user at line 5116026",
-        "compiler_stage": "assembly-requirements",
+        "blocking_callees": [],
+        "compiled": true,
+        "compiler_message": "",
+        "compiler_stage": "compiled",
+        "errno": 22,
+        "failed_subprogram": null,
         "function": "_copy_from_user",
+        "global_functions": 0,
+        "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "6bb0e1c0d32c8bb28f06bb4e651cce2cea44f02031bb525115840da04dbbd241",
-        "instructions": null,
-        "normalized_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
-        "own_body_verdict": "not_compiled",
+        "input_ir_hash": "e30cf0984da762911c837d43c63303c2f1d4bfb328939ccf9207d290ca25d7df",
+        "instructions": 37,
+        "load_instructions": 206,
+        "load_verification": "verifier_failure",
+        "load_verifier_class": "btf_prototype",
+        "load_verifier_instruction": 7,
+        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+        "loaded_global_bodies_not_admitted": [
+          "_copy_from_user",
+          "rep_movs_alternative"
+        ],
+        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
+        "own_body_verdict": "not_checked",
+        "rc": -22,
         "shared_state_external": true,
-        "verification": "not_compiled"
+        "stage": "load",
+        "stock_verifier_attempted": true,
+        "subprogram_verdicts": [],
+        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
+        "verification": "not_checked",
+        "verifier_class": "load_entry",
+        "verifier_instruction": null,
+        "verifier_log_bytes": 21465,
+        "verifier_log_capacity": 8388608,
+        "verifier_log_full": false,
+        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
       },
-      "own_body_verdict": "not compiled",
+      "own_body_verdict": "not checked",
       "owner": "P",
-      "reason": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
     },
     {
       "compiled": true,
@@ -32,9 +52,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "09e499db7e5d020f8c69447350ee4301a378ae73b37dbcd604941030a141edc3",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -44,7 +61,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "40c0e5f300597c021529bac52d7b3cb6055093e6be6358719b5e81b0b7c052fa",
+        "input_ir_hash": "25aed0f46811a1c8942cf865bcfd820ca7a4643fccdd11abcef5d57813783bf8",
         "instructions": 91,
         "load_instructions": 125,
         "load_verification": "verifier_failure",
@@ -63,7 +80,7 @@
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "355c856527da2bee86a5ecb835fc6852d59513db9e657cedb08623fc95387be6",
+        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -130,9 +147,6 @@
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "e03830d5f70bcfb3278e1ec96ff658aebd09d42fc5d37492035ebb8aab3cb9e2",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
-        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
         "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
@@ -157,9 +171,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "e826837ef7c70a2f27261fe57dd2aab588bc5468ddb1b9fc02cd2fc793ee71df",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T030809365904Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -169,7 +180,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 5300,
-        "input_ir_hash": "5c460b69ad8d54a2489c008b2fe1d2fe9cad09c60f18291b003f3c1d22ce0869",
+        "input_ir_hash": "30db4cd256d83e13db7e3e2bfd45167aefa7df04b0887083c53fd69bc3469dec",
         "instructions": 205,
         "load_instructions": 799,
         "load_verification": "verifier_failure",
@@ -216,7 +227,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "a9cf383918f14c0088ece8110e264cd14c84e5415e6bc9d8a07fbea74854cba4",
+        "verdict_cache_key": "e1c5d91f5cf4dcb30503e9fb44f5722bdebf49f7c4f2efa1d5c203ac1fd5229a",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -230,6 +241,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T032542018159Z",
-  "note": "Pushed rules `0cb548a84215`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T032542018159Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T034214844337Z",
+  "note": "Pushed rules `98fbbb456027`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T034214844337Z.md). Fixed six-hub compiled/own-body/closure delta +1/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
