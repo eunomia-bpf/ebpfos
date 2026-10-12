@@ -107,8 +107,13 @@ int main(int argc,char **argv)
   else {data=native_layout_control_data;old=native_layout_old;next=native_layout_new;}
   return true;
  };
- auto invoke=[&](bool body,unsigned operation,unsigned slot=0,unsigned seed=0,unsigned method=0){
-  rt_layout_request request={operation,slot,seed,method};
+ auto invoke=[&](bool body,unsigned operation,unsigned slot=0,unsigned seed=0,unsigned method=0,ebpfos_u64 token=0){
+  rt_layout_request request={};request.operation=operation;request.slot=slot;request.seed=seed;request.method=method;
+#ifdef RT_LAYOUT_ARRIVALS
+  request.acceptance=token;
+#else
+  (void)token;
+#endif
   if(!compiled)return body?native_layout_worker(&request):native_layout_manager(&request);
   bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);
   if(bpf_prog_test_run_opts(body?worker:manager,&run))return -1000;return (int)run.retval;
@@ -128,6 +133,10 @@ int main(int argc,char **argv)
   for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if((value^1)==targets[v][m])return 101ULL+v*2+m;++failures;return 999ULL;};
  std::ofstream transactions("/output/transactions.csv");transactions<<"trial,stage,selected,journal_owner,journal_count,journal_applied,journal_state,prepared_count,unrelated_applied,unrelated_state,cell0_owner,cell1_owner,cell0_target,cell1_target\n";
  std::ofstream states("/output/storage.csv");states<<"trial,stage,result,normalized_storage_hex\n";
+#ifdef RT_LAYOUT_ARRIVALS
+ std::ofstream arrivals("/output/arrivals.csv");arrivals<<"trial,stage,result,slot,state,operation,acceptance,claimant,seed,method,calls\n";
+ unsigned accepted=0,completed=0,stale_entries=0,stale_completions=0,reserved_refusals=0;
+#endif
  printf("trial,stage,result,binding,closed,generation,phase,completed,migration_error,slot,incarnation,holders,record_version,first,second,returned,calls,"
 #ifdef RT_LAYOUT_PCPU
   "old_scan,old_scan_start,old_contig,old_contig_start,old_left,old_right,old_first,old_bits,new_scan,new_scan_start,new_contig,new_contig_start,new_left,new_right,new_first,new_bits,"
@@ -148,6 +157,10 @@ int main(int argc,char **argv)
    for(auto &sample:old.objects[slot].s)printf(",%u,%u",sample.t,sample.v);for(auto &sample:next.objects[slot].s)printf(",%u,%u",sample.t,sample.v);
 #endif
    printf(",%llu\n",next.objects[slot].reserved);}
+#ifdef RT_LAYOUT_ARRIVALS
+  for(unsigned slot=0;slot<3;++slot){auto &record=data.arrivals[slot];
+   arrivals<<trial<<','<<stage<<','<<result<<','<<slot<<','<<record.state<<','<<record.operation<<','<<record.acceptance<<','<<record.claimant<<','<<record.arguments.first<<','<<record.arguments.second<<','<<data.calls[slot]<<'\n';}
+#endif
   auto normalized=data;normalized.binding.code_version=version(normalized.binding.code_version);normalized.scan.retiring_version=version(normalized.scan.retiring_version);normalized.selection.selected=version(normalized.selection.selected);normalized.domain.cursor.retiring_version=version(normalized.domain.cursor.retiring_version);normalized.domain.cursor.selected_version=version(normalized.domain.cursor.selected_version);normalized.preparation.selection.selected=version(normalized.preparation.selection.selected);
   for(auto &record:normalized.slots)record.record.code_version=version(record.record.code_version);
   for(auto &provider:normalized.providers){provider.version=version(provider.version);for(auto &entry:provider.targets)entry=target(entry);}
@@ -439,6 +452,20 @@ int main(int argc,char **argv)
   unsigned before[3];for(unsigned slot=0;slot<3;++slot)before[slot]=data.calls[slot];
   auto scan=[&](){return invoke(false,1);};
   auto report=[&](const char *stage,int result,unsigned active,unsigned closed){return observe(trial,stage,result,active+1,closed);};
+#ifdef RT_LAYOUT_ARRIVALS
+  ebpfos_u64 tokens[3]={};
+  unsigned seeds[3]={};ebpfos_u64 operations[3]={};
+  auto accept=[&](unsigned slot,unsigned seed,ebpfos_u64 operation){int error=invoke(false,40,slot,seed,slot==1,operation);
+   failures+=error!=0;if(!read())return false;
+   tokens[slot]=data.arrivals[slot].acceptance;failures+=!tokens[slot] || data.arrivals[slot].state!=EBPFOS_ARRIVAL_WAITING;
+   seeds[slot]=seed;operations[slot]=operation;++accepted;return true;};
+  auto retained_waiting=[&](unsigned count){if(!read())return false;
+   for(unsigned slot=0;slot<count;++slot)failures+=data.arrivals[slot].acceptance!=tokens[slot] ||
+     data.arrivals[slot].state!=EBPFOS_ARRIVAL_WAITING || data.arrivals[slot].claimant ||
+     data.arrivals[slot].arguments.first!=seeds[slot] || data.arrivals[slot].arguments.second!=(slot==1) ||
+     data.arrivals[slot].operation!=operations[slot];
+   return true;};
+#endif
   failures+=invoke(false,6,candidate)!=0;failures+=scan()!=0;
   int result=invoke(false,20);failures+=result!=-16;if(!report("open_migration_refused",result,previous,0))return 7;
   int actor_results[2]={-999,-999};std::thread actors[2];
@@ -452,6 +479,10 @@ int main(int argc,char **argv)
    if(std::chrono::steady_clock::now()-wait_start>std::chrono::seconds(10)){invoke(false,0,0);invoke(false,0,1);for(auto &actor:actors)actor.join();return 8;}
    std::this_thread::yield();
   }
+#ifdef RT_LAYOUT_ARRIVALS
+  for(unsigned slot=0;slot<2;++slot)if(!accept(slot,trial*17+slot+9,1001+trial*3+slot))return 7;
+  if(!report("accepted_while_old_users_execute",0,previous,0))return 7;
+#endif
   auto start=std::chrono::steady_clock::now();failures+=invoke(false,3)!=0;
   auto close_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
   failures+=scan()!=-16;result=invoke(false,20);failures+=result!=-16;
@@ -459,6 +490,10 @@ int main(int argc,char **argv)
   auto deny=[&](){auto current=data;auto a=old;auto z=next;for(unsigned n=0;n<8;++n){int error=invoke(true,11,2,trial);failures+=error!=-11;denials+=error==-11;}if(!read())return false;
    failures+=memcmp(&current,&data,sizeof(data))||memcmp(&a,&old,sizeof(old))||memcmp(&z,&next,sizeof(next));return true;};
   if(!deny())return 7;
+#ifdef RT_LAYOUT_ARRIVALS
+  for(unsigned slot=0;slot<2;++slot)failures+=invoke(true,11,slot,999,0,tokens[slot])!=-11;
+  if(!retained_waiting(2) || !report("closed_entries_retain_accepted_inputs",-11,previous,1))return 7;
+#endif
   auto release=std::chrono::steady_clock::now();
   for(unsigned slot=0;slot<2;++slot){failures+=invoke(false,0,slot)!=0;actors[slot].join();failures+=actor_results[slot]!=0;failures+=scan()!=(slot?0:-16);if(!read())return 7;
    failures+=data.calls[slot]!=before[slot]+2 || data.first[slot]!=previous+1 || data.second[slot]!=previous+1;source_calls+=2;}
@@ -469,9 +504,19 @@ int main(int argc,char **argv)
   if(!report("incomplete_migration_cannot_publish",result,previous,1) || !deny())return 7;
   failures+=invoke(false,24,0)!=-116;failures+=invoke(false,21,0)!=0;
   if(!report("first_inactive_object_copied",0,previous,1))return 7;
+#ifdef RT_LAYOUT_ARRIVALS
+  auto before_accept=data.arrivals[2];result=invoke(false,40,2,trial*17+11,0,1003+trial*3);
+  failures+=result!=-11;reserved_refusals+=result==-11;
+  if(!read())return 7;failures+=memcmp(&before_accept,&data.arrivals[2],sizeof(before_accept));
+  if(!retained_waiting(2) || !report("reserved_migration_defers_unaccepted_input",result,previous,1))return 7;
+#endif
   result=invoke(false,21,1,1);failures+=result!=-22;aborts+=result==-22;
   if(!report("second_object_copy_refused_and_aborted",result,previous,1) || !deny())return 7;
   failures+=previous?memcmp(&active_new,&next,sizeof(next)):memcmp(&active_old,&old,sizeof(old));
+#ifdef RT_LAYOUT_ARRIVALS
+  if(!retained_waiting(2) || !accept(2,trial*17+11,1003+trial*3) ||
+     !report("closed_post_abort_acceptance_retained",0,previous,1))return 7;
+#endif
   failures+=invoke(false,4,previous)!=0;failures+=invoke(true,11,2,trial*17+2)!=0;source_calls+=2;
   if(!report("old_entry_retains_completed_work_after_abort",0,previous,0))return 7;
   if(previous==1){
@@ -488,6 +533,9 @@ int main(int argc,char **argv)
   if(!read())return 7;active_old=old;active_new=next;
   result=invoke(false,26,candidate);failures+=result!=-116;aborts+=result==-116;
   if(!report("partial_export_publication_reversed_after_all_copies",result,previous,1) || !deny())return 7;
+#ifdef RT_LAYOUT_ARRIVALS
+  if(!retained_waiting(3))return 7;
+#endif
   failures+=previous?memcmp(&active_new,&next,sizeof(next)):memcmp(&active_old,&old,sizeof(old));
   failures+=data.ledgers[candidate].records[0].state!=EBPFOS_EFFECT_REVERSED || data.ledgers[candidate].applied;
   failures+=invoke(false,6,candidate)!=0;failures+=scan()!=0;
@@ -498,7 +546,13 @@ int main(int argc,char **argv)
   // Independent retained-field check before any new ordinary user runs.
   for(unsigned slot=0;slot<3;++slot){failures+=!retained_equal(old.objects[slot],next.objects[slot]);failures+=next.objects[slot].reserved!=0;}
 
-  for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;
+  for(unsigned slot=0;slot<3;++slot){
+#ifdef RT_LAYOUT_ARRIVALS
+   failures+=invoke(true,11,slot,999,0,tokens[slot])!=0;++completed;
+#else
+   failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;
+#endif
+   source_calls+=2;
    if(!read())return 7;failures+=data.first[slot]!=candidate+1 || data.second[slot]!=candidate+1;}
   for(unsigned slot=0;slot<3;++slot)failures+=data.calls[slot]!=before[slot]+4+((previous==1 && slot==1)?4:0);
   if(!report("all_three_objects_called_in_new_layout",0,candidate,0))return 7;
@@ -513,16 +567,41 @@ int main(int argc,char **argv)
   // the private owned records. Actual kernel allocations remain separate.
   for(unsigned request=0;request<16;++request){unsigned iteration,seed;
    if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 12;
-   unsigned slot=request%3;auto called=std::chrono::steady_clock::now();int error=invoke(true,11,slot,seed,slot==1);
+   unsigned slot=request%3;
+#ifdef RT_LAYOUT_ARRIVALS
+   if(!read())return 7;auto previous_record=data.arrivals[slot];
+   if(!accept(slot,seed,iteration))return 7;
+   auto accepted_record=data.arrivals[slot];auto previous_slot=data.slots[slot];unsigned prior_calls=data.calls[slot];
+   int stale=invoke(true,11,slot,999,0,previous_record.acceptance);failures+=stale!=-116;stale_entries+=stale==-116;
+   stale=invoke(false,41,slot,0,0,previous_record.claimant);failures+=stale!=-116;stale_completions+=stale==-116;
+   if(!read())return 7;
+   failures+=memcmp(&accepted_record,&data.arrivals[slot],sizeof(accepted_record)) ||
+    memcmp(&previous_slot,&data.slots[slot],sizeof(previous_slot)) || data.calls[slot]!=prior_calls;
+   if(!report("delayed_entry_and_completion_refused_after_reuse",stale,candidate,0))return 7;
+#endif
+   auto called=std::chrono::steady_clock::now();int error=invoke(true,11,slot,seed,slot==1,
+#ifdef RT_LAYOUT_ARRIVALS
+     tokens[slot]
+#else
+     0
+#endif
+    );
    auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-called).count();
    ordinary_times<<iteration<<','<<candidate+1<<','<<elapsed<<'\n';
    failures+=error!=0;source_calls+=2;
+#ifdef RT_LAYOUT_ARRIVALS
+   ++completed;if(!read())return 7;failures+=data.arrivals[slot].state!=EBPFOS_ARRIVAL_DONE;
+#endif
    if(!report("busybox_allocation_ranges",error,candidate,0))return 7;
    std::ofstream("/ack")<<iteration;
   }
   failures+=invoke(false,25)!=0;
 #endif
  }
+#ifdef RT_LAYOUT_ARRIVALS
+ failures+=accepted!=completed;
+ std::ofstream("/output/arrival-verdict.csv")<<"accepted,completed,stale_entries,stale_completions,reserved_refusals,failures\n"<<accepted<<','<<completed<<','<<stale_entries<<','<<stale_completions<<','<<reserved_refusals<<','<<failures<<'\n';
+#endif
  std::ofstream("/output/verdict.csv")<<"trials,publications,observations,source_calls,copy_and_publication_aborts,inverse_refusals,denials,failures\n8,"<<publications<<','<<observations<<','<<source_calls<<','<<aborts<<','<<inverse_refusals<<','<<denials<<','<<failures<<'\n';
  if(object)bpf_object__close(object);return failures?10:0;
 }

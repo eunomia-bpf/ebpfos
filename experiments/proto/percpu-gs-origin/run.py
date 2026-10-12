@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Native GS-origin measurements and eight small landed-rule loads."""
-import argparse,base64,gzip,hashlib,io,json,shutil,subprocess,tarfile,time
+import argparse,base64,gzip,hashlib,io,json,shutil,subprocess,sys,tarfile,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'tools'))
+from kvm_guest import GuestProcess
 NATIVE=ROOT/'.build/kvm-test-kernel-x86_64'
 L1=ROOT/'.build/wk-typed-store-094d11884/image/arch/x86/boot/bzImage'
 HEADERS=ROOT/'results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz'
@@ -33,7 +35,8 @@ echo PROTO_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
 echo PROTO_RESULTS_END
 echo PROTO_COMPLETE
-while :; do /bin/busybox sleep 1; done
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
  listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
  cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
@@ -42,15 +45,17 @@ while :; do /bin/busybox sleep 1; done
  packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
  serial=fs.parent/'serial.log'
  with serial.open('wb') as stream:
-  p=subprocess.Popen(args,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
-  while p.poll() is None and time.monotonic()-start<240:
-   with serial.open('rb') as f:f.seek(max(0,serial.stat().st_size-8192));tail=f.read()
-   if b'PROTO_COMPLETE' in tail:break
-   time.sleep(.5)
-  if p.poll() is None:
-   p.terminate()
-   try:p.wait(timeout=10)
-   except subprocess.TimeoutExpired:p.kill();p.wait()
+  p=GuestProcess(args,timeout=240,stdout=stream,stderr=subprocess.STDOUT);start=time.monotonic()
+  packed(out/(label+'-owned-command.json.gz'),json.dumps(dict(argv=p.args)).encode())
+  try:
+   while p.poll() is None and time.monotonic()-start<240:
+    with serial.open('rb') as f:f.seek(max(0,serial.stat().st_size-8192));tail=f.read()
+    if b'PROTO_COMPLETE' in tail:break
+    time.sleep(.5)
+   p.shutdown(grace=5)
+  finally:
+   if p.poll() is None:p.kill();p.wait(timeout=10)
+  packed(out/(label+'-host-guest.json.gz'),json.dumps(dict(returncode=p.returncode,host_reclaimed=p.host_reclaimed)).encode())
  raw=serial.read_bytes();packed(out/(label+'-serial.log.gz'),raw)
  if b'PROTO_COMPLETE' not in raw:raise RuntimeError(label+' guest incomplete')
  data=base64.b64decode(b''.join(raw.split(b'PROTO_RESULTS_BEGIN',1)[1].split(b'PROTO_RESULTS_END',1)[0].split()),validate=True)

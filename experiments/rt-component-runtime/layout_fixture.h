@@ -2,8 +2,15 @@
 #ifndef RT_LAYOUT_FIXTURE_H
 #define RT_LAYOUT_FIXTURE_H
 #include "../../runtime/compiled/migration.h"
+#ifdef RT_LAYOUT_ARRIVALS
+#include "../../runtime/compiled/arrival.h"
+#endif
 /* Stable handover storage has no owned source-layout or by-value container. */
-struct rt_layout_request { unsigned int operation, slot, seed, method; };
+struct rt_layout_request { unsigned int operation, slot, seed, method;
+#ifdef RT_LAYOUT_ARRIVALS
+ ebpfos_u64 acceptance;
+#endif
+};
 struct rt_layout_provider { struct ebpfos_link_contract contract; ebpfos_u64 version, targets[2]; };
 struct rt_layout_control_data {
  struct ebpfos_execution_inventory inventory;
@@ -18,6 +25,10 @@ struct rt_layout_control_data {
  ebpfos_u64 stale_token; /* Test-owned delayed migration command. */
  struct ebpfos_effect_ledger unrelated; /* Test-owned independent preparation. */
  unsigned int waiting, released[3], first[3], second[3], returned[3], calls[3];
+#ifdef RT_LAYOUT_ARRIVALS
+ /* Stable scalar input and owned object index; no layout-dependent address. */
+ struct ebpfos_arrival_record arrivals[3];
+#endif
 };
 extern struct rt_layout_control_data rt_layout_control_data;
 int rt_layout_worker(const struct rt_layout_request *);

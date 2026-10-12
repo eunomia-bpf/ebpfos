@@ -1,0 +1,5 @@
+version,member,program_id,btf_id,function_btf_id,function_index,instructions,jit_bytes,jit_functions
+1,min,5,13,7,5,1799,8004,16
+1,max,5,13,7,5,1799,8004,16
+2,min,5,13,15,10,1799,8004,16
+2,max,5,13,15,10,1799,8004,16

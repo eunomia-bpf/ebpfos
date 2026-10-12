@@ -1,0 +1,8 @@
+run,mode,control_rc,expected_rc,trials,publications,observations,source_calls,copy_and_publication_aborts,inverse_refusals,denials,accepted,completed,stale_entries,stale_completions,reserved_refusals,failures
+rt-pcpu-arrivals-20261012-01,native,0,0,8,8,385,368,16,4,256,152,152,128,128,8,0
+rt-pcpu-arrivals-20261012-01,compiled,0,0,8,8,385,368,16,4,256,152,152,128,128,8,0
+rt-pcpu-arrivals-20261012-02,native,0,0,8,8,225,368,16,4,256,,,,,,0
+rt-pcpu-arrivals-20261012-02,compiled,0,0,8,8,225,368,16,4,256,,,,,,0
+rt-pcpu-arrivals-20261012-03,native,2,2,,,,,,,,,,,,,
+rt-pcpu-arrivals-20261012-04,native,0,0,8,8,385,368,16,4,256,152,152,128,128,8,0
+rt-pcpu-arrivals-20261012-04,compiled,0,0,8,8,385,368,16,4,256,152,152,128,128,8,0

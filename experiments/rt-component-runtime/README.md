@@ -466,3 +466,15 @@ replacement remains zero. No new KOperations or whole-image run.
 python3 experiments/rt-component-runtime/run_pcpu.py --out results/rt-busybox-pcpu-NEW
 python3 experiments/rt-component-runtime/rerun_pcpu.py --from-run results/rt-busybox-pcpu-NEW --out results/rt-busybox-pcpu-REPEAT
 ```
+
+[Accepted allocator work across layout changes](pcpu-arrivals-analysis.md)
+adds the existing compiled arrival protocol to this graph. All 152 accepted
+operations complete once across migration and rollback; 128 delayed entries
+and 128 delayed completions refuse after record reuse. Both source providers
+remain byte-identical to the earlier layout test. Separate native/eBPF KVM
+matches all source, input and journal state. Live replacement remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_pcpu.py --arrivals --out results/rt-pcpu-arrivals-NEW
+python3 experiments/rt-component-runtime/rerun_pcpu.py --arrivals --from-run results/rt-pcpu-arrivals-NEW --out results/rt-pcpu-arrivals-REPEAT
+```

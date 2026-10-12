@@ -6,13 +6,26 @@
 #include RT_LAYOUT_TYPES_HEADER
 #define SEC(s) __attribute__((section(s),used))
 struct rt_layout_control_data rt_layout_control_data;
-struct layout_boundary { unsigned int slot; ebpfos_u64 incarnation; int result; };
+struct layout_boundary { unsigned int slot; ebpfos_u64 incarnation; int result;
+#ifdef RT_LAYOUT_ARRIVALS
+ ebpfos_u64 acceptance,claimant;
+#endif
+};
 static long enter(unsigned int index,void *opaque)
 {
  (void)index;struct layout_boundary *ctx=opaque;
  if(ctx->slot>=3){ctx->result=-22;return 1;}
  if(!ctx->incarnation){
-  long long result=ebpfos_execution_begin_bound(&rt_layout_control_data.inventory,&rt_layout_control_data.slots[ctx->slot],
+  long long result;
+#ifdef RT_LAYOUT_ARRIVALS
+  if(ctx->acceptance){
+   struct ebpfos_arrival_entry entry={ctx->acceptance,EBPFOS_TASK_SEGMENT};
+   result=ebpfos_arrival_begin_bound(&rt_layout_control_data.inventory,&rt_layout_control_data.slots[ctx->slot],
+    &rt_layout_control_data.binding,&rt_layout_control_data.arrivals[ctx->slot],&entry);
+   if(result>0){ctx->claimant=result;result=rt_layout_control_data.slots[ctx->slot].incarnation;}
+  }else
+#endif
+  result=ebpfos_execution_begin_bound(&rt_layout_control_data.inventory,&rt_layout_control_data.slots[ctx->slot],
    &rt_layout_control_data.binding,EBPFOS_TASK_SEGMENT);
   if(result==-11 && !__sync_val_compare_and_swap(&rt_layout_control_data.binding.closed,0,0))return 0;
   if(result<0){ctx->result=result;return 1;}
@@ -36,6 +49,17 @@ static long released(unsigned int index,void *opaque)
  if(slot>=3)return 1;
  return __sync_val_compare_and_swap(&rt_layout_control_data.released[slot],0,0)!=0;
 }
+#ifdef RT_LAYOUT_ARRIVALS
+struct arrival_completion { unsigned int slot; ebpfos_u64 claimant; int result; };
+static long complete_arrival(unsigned int unused,void *opaque)
+{
+ (void)unused;struct arrival_completion *command=opaque;
+ if(command->slot>=3){command->result=-22;return 1;}
+ command->result=ebpfos_arrival_complete(&rt_layout_control_data.inventory,
+  &rt_layout_control_data.arrivals[command->slot],command->claimant);
+ return command->result!=-11;
+}
+#endif
 #ifdef RT_LAYOUT_NATIVE
 static long fixture_loop(unsigned int count,long (*callback)(unsigned int,void *),void *context,unsigned long flags)
 { (void)flags;for(unsigned int i=0;i<count;++i)if(callback(i,context))return i+1;return count; }
@@ -55,15 +79,34 @@ SEC("syscall") int rt_layout_worker(const struct rt_layout_request *request)
  unsigned int slot=request->slot,method=request->method;
  if(slot>=3 || method>1)return -22;
  struct layout_boundary ctx={slot,0,-11};
+#ifdef RT_LAYOUT_ARRIVALS
+ ctx.acceptance=request->acceptance;
+#endif
  fixture_loop(8388608,enter,&ctx,0);if(ctx.result)return ctx.result;
+ int result=-95;
+#ifdef RT_LAYOUT_ARRIVALS
+ struct rt_layout_request retained;
+ if(ctx.acceptance){
+  /* The claim and execution holder prevent this owner from being recycled.
+   * Keep the original validated slot; callback storage is not an index proof. */
+  retained=*request;retained.seed=rt_layout_control_data.arrivals[slot].arguments.first;
+  retained.method=rt_layout_control_data.arrivals[slot].arguments.second;
+  request=&retained;method=retained.method;
+  if(method>1){result=-22;goto completed;}
+ }
+#endif
  ebpfos_u64 selected=rt_layout_control_data.slots[slot].record.code_version;
  struct ebpfos_effect_cell *cell=&rt_layout_control_data.domain.exports.cells[method];
- int result=-95;
  if(cell->owner!=selected)result=-116;
  else if(selected==rt_layout_control_data.providers[0].version && cell->target==rt_layout_control_data.providers[0].targets[method])
   result=method?rt_layout_segment_v1_max(request):rt_layout_segment_v1_min(request);
  else if(selected==rt_layout_control_data.providers[1].version && cell->target==rt_layout_control_data.providers[1].targets[method])
   result=method?rt_layout_segment_v2_max(request):rt_layout_segment_v2_min(request);
+#ifdef RT_LAYOUT_ARRIVALS
+completed:
+ if(ctx.acceptance){struct arrival_completion command={slot,ctx.claimant,-11};
+  fixture_loop(8388608,complete_arrival,&command,0);if(command.result)result=command.result;}
+#endif
  ctx.result=-11;fixture_loop(8388608,leave,&ctx,0);
  return ctx.result?ctx.result:result;
 }
@@ -126,6 +169,18 @@ static int copy_object(unsigned int slot,unsigned int seed)
 SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
 {
  unsigned int operation=request->operation,slot=request->slot,seed=request->seed;
+#ifdef RT_LAYOUT_ARRIVALS
+ if(operation==40){
+  if(slot>=3 || request->method>1)return -22;
+  struct ebpfos_arrival_arguments arguments={seed,request->method};
+  long long result=ebpfos_arrival_accept(&rt_layout_control_data.inventory,&rt_layout_control_data.arrivals[slot],
+   request->acceptance,&arguments);
+  /* Store the full token in its owner record, never truncate it to BPF R0. */
+  return result<0?(int)result:0;
+ }
+ if(operation==41){if(slot>=3)return -22;
+  return ebpfos_arrival_complete(&rt_layout_control_data.inventory,&rt_layout_control_data.arrivals[slot],request->acceptance);}
+#endif
  if(operation==0){if(slot>=3)return -22;__sync_lock_test_and_set(&rt_layout_control_data.released[slot],1);return 0;}
  if(operation==3)return ebpfos_execution_close(&rt_layout_control_data.inventory,&rt_layout_control_data.binding);
  if(operation==4){if(slot>1)return -22;return ebpfos_execution_reopen(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,

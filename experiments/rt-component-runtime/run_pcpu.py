@@ -22,7 +22,8 @@ fi
 /workload > /requests 2>/output/workload.log &
 producer=$!
 cd /output
-'''+f'/control {mode} < /requests > /output/cases.csv 2>/output/control.log\necho $? > /output/control.rc\n'+'''
+'''+f'/control {mode} < /requests > /output/cases.csv 2>/output/control.log\ncontrol_rc=$?\necho "$control_rc" > /output/control.rc\n'+'''
+if [ "$control_rc" -ne 0 ]; then kill "$producer"; fi
 wait "$producer"
 echo $? > /output/workload.rc
 echo 0 > /sys/kernel/tracing/tracing_on
@@ -33,12 +34,13 @@ echo nop > /sys/kernel/tracing/current_tracer
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--arrivals',action='store_true',help='Retain accepted scalar operations through layout migration')
  p.add_argument('--source-run',type=Path,default=ROOT/'results/rt-busybox-pcpu-20261012-01')
  p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
  link=ROOT/'tools/componentizer/component_link';migrate=ROOT/'tools/componentizer/migrate'
- units=('execution','drain','link','effects','execution_effects','migration')
+ units=('execution','drain','link','effects','execution_effects','migration')+(('arrival',) if a.arrivals else ())
  try:
   inputs=[Path(__file__),HERE/'run_minmax.py',*[HERE/n for n in ('pcpu_types.h','pcpu_segment.c','pcpu_native.c',
    'layout_fixture.h','layout_fixture.c','layout_control.cpp','layout_storage.c','layout_schema.c')],
@@ -63,6 +65,7 @@ def main():
     '-lelf','-lz','-lzstd','-o',work/name],'build-'+name)
   source=work/'source.bc';command(out,[work/'export_abi',work/'original.bc',source],'export-source-c-abi')
   macros=['-DRT_LAYOUT_PCPU','-DRT_LAYOUT_TYPES_HEADER="pcpu_types.h"']
+  if a.arrivals:macros.append('-DRT_LAYOUT_ARRIVALS')
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,*macros]
   command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,*macros,'-c',HERE/'layout_schema.c','-o',work/'schema.o'],'schema')
   command(out,[work/'append-layout',source,work/'schema.o','pcpu_block_md',work/'schema.o','pcpu_block_md_v2',work/'changed.bc',work/'append.json'],'evolve-layout')
@@ -137,7 +140,7 @@ done
   (work/'workload').write_text(workload);packed(out/'workload.gz',workload.encode())
   image=a.kernel_build/'arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],
-   stages=record['lowering_stages'],source=str(a.source_run),scope='Three private allocator metadata objects; original source C export; generated BTF prefix migration; concurrent BusyBox FIFO; live kernel routing remains native.'),indent=2).encode())
+   stages=record['lowering_stages'],source=str(a.source_run),arrivals=a.arrivals,scope='Three private allocator metadata objects; original source C export; generated BTF prefix migration; concurrent BusyBox FIFO; live kernel routing remains native.'),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
   spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
@@ -147,7 +150,7 @@ done
    for name in ('control','workload'):
     if gzip.decompress((out/mode/(name+'.rc.gz')).read_bytes()).strip()!=b'0':raise RuntimeError(mode+' '+name+' failed')
    print(mode+' KVM complete',flush=True)
-  for name in ('cases.csv','storage.csv','transactions.csv','verdict.csv'):
+  for name in ('cases.csv','storage.csv','transactions.csv','verdict.csv')+(('arrivals.csv','arrival-verdict.csv') if a.arrivals else ()):
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   verdict=next(csv.DictReader(io.StringIO(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode())))
   if verdict['failures']!='0':raise RuntimeError('failed verdict')
