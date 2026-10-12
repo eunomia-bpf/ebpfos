@@ -326,3 +326,12 @@ copied and no KVM claim is made.
 ## Retired target and sibling ownership headers, 2026-10-11
 
 The [U core readback/CSV](../../experiments/u-imports/percpu-core-readback-20261011.md) first encountered a dangling old private `units` symlink (exit 127). Rebuilding a consistent `tools/componentizer` snapshot then failed the linker on `../../ownership/btf_model.h`. Capturing the existing sibling ownership directory, and compiling its implementation from that snapshot, repairs the one failed tool without rerunning successful builds. The five selected originals compile and reach actual KVM open/load verdicts, with zero admissions. Compressed failed build, symlink record, fixed recipe and snapshot are retained in `results/u-percpu-core-readback-20261011/`. Preserve sibling include layout and durable tool binaries; retained source alone does not keep a symlink target alive.
+
+On 2026-10-12 WK retired its completed temporary build while V was checking
+two selected functions. V retained those small derived units and restored
+the same frozen plugins from WK's compressed compiler artifacts, rather than
+copying canonical IR, BTF or images. The missing-unit/plugin attempts and
+restored checks are retained in `results/v-definition-parameters-20261012/raw.tar.gz`;
+[analysis/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md).
+Shared temporary paths are disposable; completed raw compiler snapshots
+supply the scoped diagnostic's dependencies.

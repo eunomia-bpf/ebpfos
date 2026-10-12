@@ -131,3 +131,11 @@ control obtains its nullable/aliased inputs from the existing four-way producer;
 8,192 separate native/eBPF pairs match. This isolates result argument decoding
 and does not repair arbitrary pointer selects. Both attempts are retained in
 `results/v-argument-symbol-results-20261011.tar.gz`.
+
+The 2026-10-12 [definition-input differential/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md)
+recurs at a pointer/NULL select: the GPL control rejects a masked frame pointer
+at 16 processed instructions, before any BPF cases. Its final generic source
+uses an observed volatile pointer choice; native and BPF compile that same
+source. This isolates input typing and preserves pointer-null/self comparisons,
+but supplies no general pointer-selection repair. Both controls remain in
+`results/v-definition-parameters-20261012/raw.tar.gz`.

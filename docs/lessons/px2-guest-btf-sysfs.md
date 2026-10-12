@@ -51,3 +51,11 @@ Check the guest mounts and expected BTF path before interpreting a loader discov
 ## Related lessons
 
 [workspace dev image](workspace-dev-image.md), [px2 optional program btf](px2-optional-program-btf.md).
+
+The 2026-10-12 [V definition-input differential/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md)
+repeats the omission in `run-scalar-differential.py`: its first guest returns
+`-ESRCH`, zero BPF cases and an empty verifier log. Adding `/sys` and mounting
+sysfs exposes BTF on the same frozen image; the next attempt reaches a real
+native-import prototype mismatch instead. Both attempts remain in
+`results/v-definition-parameters-20261012/raw.tar.gz`. The shared helper now
+mounts sysfs before loading.

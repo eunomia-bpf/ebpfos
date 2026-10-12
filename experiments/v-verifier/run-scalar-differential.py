@@ -273,7 +273,7 @@ def main():
 
     def guest(mode):
         fs = a.build / ('rootfs-' + mode)
-        for directory in ('bin', 'dev', 'proc'):
+        for directory in ('bin', 'dev', 'proc', 'sys'):
             (fs / directory).mkdir(parents=True, exist_ok=True)
         shutil.copy2('/bin/busybox', fs / 'bin/busybox')
         shutil.copy2(a.build / mode, fs / 'run')
@@ -282,6 +282,7 @@ def main():
         (fs / 'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 echo V_CPUS=$(/bin/busybox nproc)
 ''' + shlex.join(([] if a.pin_cpu is None else ['/bin/busybox','taskset','-c',str(a.pin_cpu)]) +

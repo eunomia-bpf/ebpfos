@@ -1,0 +1,129 @@
+kind,name,metric,value,evidence
+scoped,rb_erase_cached,executable_equal,true,results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,rb_erase_cached,instructions,"[21, 21]",results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,rb_erase_cached,baseline_tags,[],results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,rb_erase_cached,candidate_tags,"[[""arg:untrusted"", 0], [""arg:untrusted"", 1]]",results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,mas_state_walk,executable_equal,true,results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,mas_state_walk,instructions,"[40, 40]",results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,mas_state_walk,baseline_tags,[],results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+scoped,mas_state_walk,candidate_tags,"[[""arg:untrusted"", 0]]",results/v-definition-parameters-20261012/raw.tar.gz: .build/v-typed-inputs/scoped-summary.json
+host,plain,native_input_tag,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,plain,executable_bytes_unchanged,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,encoded,native_input_tag,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,encoded,executable_bytes_unchanged,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,missing,native_input_tag,False,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,missing,executable_bytes_unchanged,False,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,scope,native_input_tag,False,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,scope,executable_bytes_unchanged,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,linkage,native_input_tag,False,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,linkage,executable_bytes_unchanged,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,source,native_input_tag,False,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,source,executable_bytes_unchanged,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,native-versus-compiled-import,native_pointer_return_preserved,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+host,native-versus-compiled-import,compiled_scalar_return_preserved,True,results/v-definition-parameters-20261012/raw.tar.gz: host-tests-final-source/summary.json
+wk-readback,is_x86_event,id,210,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,is_x86_event,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,is_x86_event,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,is_x86_event,verifier_class,pointer_provenance,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,is_x86_event,verifier_message,R1 invalid mem access 'untrusted_ptr_or_null_',results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,init_scattered_cpuid_features,id,1473,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,init_scattered_cpuid_features,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,init_scattered_cpuid_features,own_body_verdict,admitted,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,init_scattered_cpuid_features,verifier_class,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,init_scattered_cpuid_features,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,rb_erase_cached,id,5081,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,rb_erase_cached,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,rb_erase_cached,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,rb_erase_cached,verifier_class,pointer_provenance,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,rb_erase_cached,verifier_message,R2 invalid mem access 'mem_or_null',results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regsafe,id,9514,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regsafe,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regsafe,own_body_verdict,admitted,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regsafe,verifier_class,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regsafe,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regs_exact,id,9515,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regs_exact,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regs_exact,own_body_verdict,admitted,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regs_exact,verifier_class,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,regs_exact,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,copy_from_kernel_nofault,id,11038,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,copy_from_kernel_nofault,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,copy_from_kernel_nofault,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,copy_from_kernel_nofault,verifier_class,linked_assembly-requirements,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,copy_from_kernel_nofault,verifier_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,mas_state_walk,id,20621,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,mas_state_walk,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,mas_state_walk,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,mas_state_walk,verifier_class,pointer_provenance,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,mas_state_walk,verifier_message,R1 invalid mem access 'mem_or_null',results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,inat_get_avx_attribute,id,20907,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,inat_get_avx_attribute,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,inat_get_avx_attribute,own_body_verdict,admitted,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,inat_get_avx_attribute,verifier_class,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-readback,inat_get_avx_attribute,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,llc_count_cores,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,llc_count_cores,verifier_message,infinite loop detected at insn 35,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,percpu_is_read_locked,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,percpu_is_read_locked,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,srcu_readers_active,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,srcu_readers_active,verifier_message,infinite loop detected at insn 89,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,dma_get_required_mask,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,dma_get_required_mask,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,ring_buffer_overruns,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,ring_buffer_overruns,verifier_message,infinite loop detected at insn 71,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,ring_buffer_entries,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,ring_buffer_entries,verifier_message,infinite loop detected at insn 89,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,get_total_entries,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,get_total_entries,verifier_message,infinite loop detected at insn 24,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bpf_prog_get_stats,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bpf_prog_get_stats,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bpf_map_sum_elem_count,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bpf_map_sum_elem_count,verifier_message,infinite loop detected at insn 33,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bp_constraints_is_locked,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,bp_constraints_is_locked,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,zone_reclaimable_pages,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,zone_reclaimable_pages,verifier_message,infinite loop detected at insn 72,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,mnt_get_count,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,mnt_get_count,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,mnt_get_writers,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,mnt_get_writers,verifier_message,The sequence of 8193 jumps is too complex.,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,lcm,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,lcm,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,cppc_perf_ctrs_in_pcc,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,cppc_perf_ctrs_in_pcc,verifier_message,infinite loop detected at insn 33,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,hybrid_set_capacity_of_cpus,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+wk-loss,hybrid_set_capacity_of_cpus,verifier_message,infinite loop detected at insn 33,results/wk-20261011T210138Z/per-function.jsonl.gz
+differential,observed_input,paired_cases,8192,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,differences,0,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,verifier_entry,__wk_btf_6f627365727665645f696e707574,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,vcpus,4,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,plugin_sha256,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,words_per_case,6,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/native-kvm.log and bpf-kvm.log
+differential,observed_input,memory_mib,1024,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/commands.json
+differential,observed_input,distinct_results,2184,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/comparison.json
+differential,observed_input,processed_instructions,158,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/stock-verifier.log
+differential,observed_input,verifier_limit,1000000,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/stock-verifier.log
+differential,observed_input,named_observer_admitted,True,results/v-definition-parameters-20261012/raw.tar.gz: differential-observed/stock-verifier.log
+excluded-attempt,differential,result,missing sysfs; libbpf -ESRCH,results/v-definition-parameters-20261012/raw.tar.gz: differential/bpf-kvm.log
+excluded-attempt,differential,bpf_executed_cases,0,results/v-definition-parameters-20261012/raw.tar.gz: differential/bpf-kvm.log
+excluded-attempt,differential-sysfs,result,incompatible native kfunc return prototype,results/v-definition-parameters-20261012/raw.tar.gz: differential-sysfs/bpf-kvm.log
+excluded-attempt,differential-sysfs,bpf_executed_cases,0,results/v-definition-parameters-20261012/raw.tar.gz: differential-sysfs/bpf-kvm.log
+excluded-attempt,differential-native-abi,result,missing GPL control license; 0 processed,results/v-definition-parameters-20261012/raw.tar.gz: differential-native-abi/bpf-kvm.log
+excluded-attempt,differential-native-abi,bpf_executed_cases,0,results/v-definition-parameters-20261012/raw.tar.gz: differential-native-abi/bpf-kvm.log
+excluded-attempt,differential-gpl,result,pointer selection bitwise AND; 16 processed,results/v-definition-parameters-20261012/raw.tar.gz: differential-gpl/bpf-kvm.log
+excluded-attempt,differential-gpl,bpf_executed_cases,0,results/v-definition-parameters-20261012/raw.tar.gz: differential-gpl/bpf-kvm.log
+host-diagnostic,existing-renaming-test,result,"pre-existing assertion: 2 arg tags including reader, expected 1; baseline reproduces",results/v-definition-parameters-20261012/raw.tar.gz: existing-renaming-tests/plain-old.o and plain.o
+candidate,return-only-without-encoded-name,native_parameter_tags,0,results/v-definition-parameters-20261012/raw.tar.gz: rb_erase_cached/candidate-return-only and mas_state_walk/candidate-return-only
+artifact,types-parameters.so,sha256,745b694bbf4b2183533fa32526c7f6260e06f22d98941b7566b73ef83821a42e,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,abi-native.so,sha256,fa05adc980c000393dbcfa3e5d115a5f4d59876a1b11391a4fb90e8f86cf09c0,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,reference.o,sha256,80ffdc58ec94dcc40f0a6f785f1dd7969b4b2052378d4a519ffbc84ed016615d,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,control.c,sha256,7bd4f803349a2e9ed789c807f4d5dba7c82bc6542e248153dbe3d9539763563a,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,typed-control.bc,sha256,b17f9aee846a293b8baacc8e838036c83ecf1e334f6231b6b26a940b5e4af602,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,frozen/types.so,sha256,71f8d8548fd6844321eb85650ab62f6574fe4b8bd08faa52decf5551c2dc010c,results/v-definition-parameters-20261012/raw.tar.gz
+artifact,frozen/abi.so,sha256,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4,results/v-definition-parameters-20261012/raw.tar.gz
+archive,results/v-definition-parameters-20261012/raw.tar.gz,sha256,106f5a354a5e40e58bcd647a1219176b79204c56ea7526e56acd32e225195961,results/v-definition-parameters-20261012/raw.tar.gz
+archive,results/v-definition-parameters-20261012/raw.tar.gz,bytes,66558046,results/v-definition-parameters-20261012/raw.tar.gz
+archive,results/v-definition-parameters-20261012/raw.tar.gz,file_members,1621,results/v-definition-parameters-20261012/raw.tar.gz
+archive,results/v-definition-parameters-20261012/raw.tar.gz,uncompressed_bytes,129157048,results/v-definition-parameters-20261012/raw.tar.gz

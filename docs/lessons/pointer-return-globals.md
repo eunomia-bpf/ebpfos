@@ -39,3 +39,16 @@ For a static pointer-returning call, inspect every emitted return path, includin
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [global verification attribution](global-verification-attribution.md), [loaded pointer is scalar](loaded-pointer-is-scalar.md).
+
+## Native imports retain their pointer prototype, 2026-10-12
+
+The [definition-input control/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md)
+reaches libbpf after mounting sysfs, then fails because ABI normalization
+describes native `bpf_rdonly_cast`'s result as an integer. A `.ksyms`
+declaration is a native kfunc import, not a compiled global subprogram;
+`normalizePointerResultABI` now preserves its actual result type. The host
+control checks both native pointer and ordinary compiled scalar descriptions,
+with identical instructions. The original incompatible-prototype failure and
+subsequent missing-GPL control refusal are retained under
+`results/v-definition-parameters-20261012/raw.tar.gz`. This repair adds no
+returned-object authority and changes no verifier rule or budget.

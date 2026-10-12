@@ -104,7 +104,10 @@ inline bool normalizePointerResultABI(llvm::Function &function) {
   auto *scope = function.getSubprogram();
   auto *result = dyn_cast<PointerType>(function.getReturnType());
   const auto &layout = module.getDataLayout();
-  if (!Triple(module.getTargetTriple()).isBPF() || !result || result->getAddressSpace() ||
+  // A .ksyms declaration is a native kfunc import, whose pointer-result
+  // prototype must match kernel BTF; it is not a BPF global subprogram.
+  if ((function.isDeclaration() && function.getSection() == ".ksyms") ||
+      !Triple(module.getTargetTriple()).isBPF() || !result || result->getAddressSpace() ||
       layout.isNonIntegralPointerType(result) || layout.getPointerSizeInBits(0) != 64 ||
       !scope || !scope->getType()) return false;
   auto original = scope->getType()->getTypeArray();

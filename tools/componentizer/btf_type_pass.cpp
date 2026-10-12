@@ -2,6 +2,7 @@
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
+#include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
 #include "idioms/readonly_source_types.h"
@@ -267,7 +268,9 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
 static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &function) {
   auto *scope=function.getSubprogram();
   if (function.isDeclaration() || function.isVarArg() || !scope || !scope->getType() ||
-      scope->getName()!=function.getName())return nullptr;
+      (scope->getName()!=function.getName() &&
+       (scope->getName()!=wk::btfFunctionName(function.getName()) ||
+        scope->getLinkageName()!=scope->getName())))return nullptr;
   auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
   if (ids.size()!=1 || types.functionSignatureTags.count(ids[0]))return nullptr;
   auto *proto=types.image.type(types.image.type(ids[0])->type);
@@ -1437,12 +1440,14 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       if (ids.size()==1 && types.functionSignatureTags.count(ids.front()))continue;
       auto *proto=ids.size()==1 ?
           types.image.type(types.image.type(ids.front())->type) : nullptr;
-      if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))proto=nullptr;
+      if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))
+        proto=nativeDefinitionParameters(types,function);
       // LLVM gives linked private bodies unique symbols while retaining their
       // original debug spelling. Generic memory contracts depend on the source
       // argument descriptions and complete access graph, not that spelling.
       // Native record identity still requires this actual symbol's matching
-      // prototype and the source layout checks below.
+      // parameter prototype and the source layout checks below. Return-only
+      // lowering must retain the same input contract as the earlier fact pass.
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
       auto nativeRecordParameter=[&](unsigned index,DIType *source) {

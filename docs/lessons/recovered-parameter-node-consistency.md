@@ -54,3 +54,15 @@ was itself invalid LLVM debug information; the final refusal control instead
 binds one source variable to two real SSA arguments. Inspect physical inputs,
 source variables, result lowering and extracted references together; linkage
 alone does not determine whether an argument was omitted.
+
+## Unused returns and encoded definition names, 2026-10-12
+
+[Scoped analysis/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md)
+finds two unchanged input signatures after LLVM removes their unused returns:
+`rb_erase_cached` and `mas_state_walk`. The first return-only repair still
+adds no native input tag because WK encodes debug names. Reusing WK's exact
+name encoder with the existing native FUNC/source-parameter checks restores
+three input tags, with identical 21/40 instruction bodies. Two positive and
+four mismatched-description controls distinguish retained inputs from an
+inherited or conflicting debug scope. Raw variants and commands remain in
+`results/v-definition-parameters-20261012/raw.tar.gz`; WK admission is pending.
