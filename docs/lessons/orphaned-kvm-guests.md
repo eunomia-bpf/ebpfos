@@ -48,6 +48,16 @@ controller SIGKILL and host reclamation of the halted power-off guest in
 `results/p-guest-consumers-20261012/`; broader unreviewed legacy launchers remain
 separate from the ten repaired paths.
 
+The [RT allocator migration/input run](../../experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
+adopts the same helper at the shared per-CPU prototype transport's actual launch.
+Fresh paired source comparisons retain wrapped argv and host reclamation after
+power-off; this is adoption evidence, not a new controller-SIGKILL test. Its
+acknowledged FIFO also requires terminating the producer when the controller
+fails: waiting for that producer otherwise waits for an acknowledgement the
+exited controller cannot send. A deliberate invalid-mode KVM control returns 2,
+terminates the producer and successfully collects the error output. Normal
+source/layout comparisons and the default regression complete separately.
+
 That repair also exposes a normal-exit race: polling only while QEMU is alive
 can miss the marker it wrote immediately before exiting. The
 [collection-tail host control](../../tools/test_guest_consumers.py) reproduces

@@ -8,6 +8,19 @@ On 2026-10-10 [69b45e3e](https://github.com/eunomia-bpf/ebpfos/commit/69b45e3e) 
 
 After drain, diagnostic references were released. Both implementations stayed allocated, migration and registry were manual, and neither individual unload, rollback, rearming nor BPF admission was tested. This lane did not repeat the run.
 
+The [October 12 compiled allocator input/layout test](../../experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
+covers a different pending-work representation: stable scalar arguments and an
+owned object index, without an old pointer or callback implementation. The
+existing compiled arrival protocol retains them across generated 32-to-40-byte
+migration and copy/publication rollback, then binds the entry to the new typed
+graph. Separate native/eBPF KVM matches all 152 accepted/completed operations,
+385 complete states and 368 source calls; 128 stale entries and 128 stale
+completions preserve recycled records. Eight acceptance attempts while migration
+reserves its writer defer; retry after abort accepts without discarding earlier
+work. This permits version-late entry for these private, layout-independent
+inputs, not rebinding an old captured address or partially executed callback.
+Actual kernel callback/queue integration and live BusyBox replacement remain open.
+
 ## Root cause
 
 Queued work had not entered a read-side section, so CPU quiescence did not exhaust future old-code holders. A matching callback signature and object size did not imply layout compatibility.
