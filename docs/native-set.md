@@ -86,7 +86,7 @@ as a satisfied dependency.
 | `native_set_ldt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__rdmsr` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__wrmsrq` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `native_read_msr_safe` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_msr_safe` | MSR recovery: original header body registered; eight-byte output checks and family differential pass; WK callers pending | P (SC prototype/dispatch) |
 | `native_write_msr_safe` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_read_pmc` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `rdmsr_safe_regs` | MSR and performance counters: existing .S function; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -321,6 +321,12 @@ registers the already-declared clock getter without changing its body. The same
 three original caller objects reject on the ten-entry image and admit on the
 eleven-entry image; eight enum controls pass. These are load checks, with no
 clock execution or whole-image gain claimed.
+
+The [safe MSR boundary/CSVs](../experiments/p-asm-files/native-msr-20261012.md)
+registers the original header body and preserves its source call ABI before
+optimization. Its frozen fifteen-entry image matches 4,096 read/status pairs;
+NULL, short and read-only outputs reject. Already-inlined argument-bearing
+frames and original caller admission remain SC/WK work.
 
 The [original inline CR4 check/CSV](../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 adds list-driven original header-body retention and exact zero-argument scalar
