@@ -664,3 +664,14 @@ ends repair the first uniform-length control's coverage gap. No record encoding,
 product or native-set changes; live typed lifetime and compiled re-entry remain
 open. Next distinct candidate: `anon_vma_interval_tree_iter_first`'s different
 field layout, subject to re-ranking against WK's completed native-set results.
+
+The [anonymous-memory interval search prototype/CSVs](../experiments/proto/anon-vma-interval-search-verified-steps/README.md)
+completes the next field-layout question. All 9,792 separate native/eBPF KVM
+comparisons preserve the returned chain or NULL, 118,704 ordered reads and the
+result sentinel through 11,736 pending returns, zero errors. Unsplit rejects
+at 8,193 jumps; step/group admit independently at 228/334 processed instructions,
+limits unchanged. Chains and their VMA objects have separate placements; mixed
+interval ends retain accurate subtree maxima. No record encoding, product,
+native registration or KOperation changes. Typed live objects and compiled
+re-entry remain open. Next candidate: `anon_vma_interval_tree_iter_next`,
+subject to WK's completed native-set ranking, which remains pending.
