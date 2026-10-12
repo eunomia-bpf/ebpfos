@@ -110,7 +110,19 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef GS_COMPARE_CONTROL
+#ifdef INDEXED_STORE_CONTROL
+      uint64_t before,full;memcpy(&before,io,8);memcpy(&full,io+16,8);
+      if(!(before&7)) {
+        uint64_t value=before^full;
+#ifdef INDEXED_IMMEDIATE_CONTROL
+        value=~0ULL;
+#endif
+        uint16_t h=value;uint32_t w=value;expected[8]=uint8_t(value);
+        memcpy(expected+10,&h,2);memcpy(expected+12,&w,4);memcpy(expected+16,&value,8);
+      }
+      uint16_t h;uint32_t w;memcpy(&h,expected+10,2);memcpy(&w,expected+12,4);
+      unsigned expectedAnswer=expected[8]+h+w;
+#elif defined(GS_COMPARE_CONTROL)
       uint64_t before,full,after;uint32_t word;uint16_t half;
       memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&after,io+24,8);
       memcpy(&word,io+12,4);memcpy(&half,io+10,2);

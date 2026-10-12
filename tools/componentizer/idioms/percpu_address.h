@@ -10,6 +10,16 @@
 #include <optional>
 
 namespace x86_effects {
+inline unsigned cpuAreaNumber(llvm::GlobalVariable &source,unsigned operand) {
+  auto *node=source.getMetadata("ebpfos.percpu.area");
+  auto *value=node && node->getNumOperands()==4 && operand<4 ?
+      llvm::mdconst::dyn_extract<llvm::ConstantInt>(node->getOperand(operand)):nullptr;
+  return value && value->getType()->isIntegerTy(32) ? value->getZExtValue():0;
+}
+inline bool cpuAreaBound(llvm::GlobalVariable &source) {
+  return cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3);
+}
+
 // Loaded/formal pointers keep their actual verifier type. Peel constant field
 // displacements into the payload. At a variable GEP, retain the complete source
 // pointer expression as the operand: ordinary verifier pointer arithmetic and
@@ -17,7 +27,7 @@ namespace x86_effects {
 // does not prove that expression non-null, in bounds or rooted at an object.
 struct CpuPointerOperand { llvm::Value *root; uint64_t offset; };
 inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
-    const llvm::DataLayout &layout) {
+    const llvm::DataLayout &layout,bool boundGlobals=false) {
   using namespace llvm;
   if (!address->getType()->isPointerTy() ||
       address->getType()->getPointerAddressSpace() ||
@@ -30,13 +40,25 @@ inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
     if (overflow)return {};
     base=gep->getPointerOperand()->stripPointerCasts();
   }
-  // Global operands still require the existing matching-image binding. A
-  // numeric cast is not a template producer, even when its bits are nonzero.
+  // Indexed global operands need the original matching-image area binding.
+  // The later template-address lowering replaces their source variable with
+  // that area's address plus its original symbol offset. Keep every index;
+  // neither the binding nor a source array declaration proves its bounds.
+  // A numeric cast is not a template producer, even with nonzero bits.
   Value *origin=base;
   while (auto *gep=dyn_cast<GEPOperator>(origin))
     origin=gep->getPointerOperand()->stripPointerCasts();
+  auto *global=dyn_cast<GlobalVariable>(origin);
+  if (global) {
+    if (!boundGlobals || !cpuAreaBound(*global) || !global->getMetadata("ebpfos.percpu.symbol") ||
+        global->isConstant() || global->isThreadLocal() ||
+        !global->getValueType()->isSized())return {};
+    auto size=layout.getTypeAllocSize(global->getValueType());
+    unsigned start=cpuAreaNumber(*global,2),extent=cpuAreaNumber(*global,3);
+    if (size.isScalable() || start>extent || size.getFixedValue()>extent-start)return {};
+  }
   if (origin->getType()->getPointerAddressSpace() ||
-      isa<Constant>(origin) || isa<IntToPtrInst>(origin) ||
+      (isa<Constant>(origin) && !global) || isa<IntToPtrInst>(origin) ||
       offset.isNegative() || offset.getActiveBits()>24)return {};
   return CpuPointerOperand{base,offset.getZExtValue()};
 }

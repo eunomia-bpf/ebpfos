@@ -82,3 +82,13 @@ both scratch clobbers. The source success flag uses old versus expected
 without another load. Pointer exchanges remain outside this scalar rule.
 Original `mod_node_page_state` now compiles but its nullable entry argument
 still rejects before CPU storage. No annotation or read promotion is added.
+
+[Indexed original-global stores](../../experiments/u-imports/indexed-gs-stores-20261012.md)
+retain every source index. The constant symbol/field displacement goes into
+the existing GS MOV payload; its template operand retains only variable byte
+adjustments. Stock CPU selection still rejects unproved or modified template
+roots, and unbounded writers receive no field span. A source zero-index
+condition admits the bounded test path; the compiler adds no condition.
+The original local-storage cache body now compiles, with its real slow-path
+callee still required before admission can be measured. Pointer lifetime,
+field nullability and the source's lock/counter invariants remain obligations.

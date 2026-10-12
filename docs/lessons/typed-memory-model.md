@@ -390,3 +390,18 @@ native/KVM private-storage records match. The two real core loads retain
 their old refusals; the fact repair supplies no admission or publication proof.
 
 V's October 12 [reader screen/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md) finds 59 nominal read-only argument matches in writing bodies, without a new rule or guest. In the actual `buffer_pipe_buf_get`, LLVM marks `pipe_buffer *` read-only while a loaded integer field is reconstructed as `buffer_ref *` and used for volatile and atomic writes. The existing native-object use walk stops at that integer load; its positive result alone does not close the transitive effects. Whole-function read-only filtering therefore cannot simply be replaced with the formal's `readonly` attribute. An enclosing hybrid-PMU cast in `nvl_latency_data` independently requires a construction-phase proof. Retain these source obligations before claiming an admission repair; raw queries and original instructions are in the cited compressed follow-up.
+
+### Indexed CPU store template displacement, 2026-10-12
+
+The [indexed store rule/CSV](../../experiments/u-imports/indexed-gs-stores-20261012.md)
+first passed an original symbol's constant section offset in the template
+operand. Stock CPU selection rejects that modified pointer even when the
+source proves the variable index zero. Put constant symbol/field displacement
+in the existing instruction payload and retain only the original variable
+terms in the template operand. The corrected source families match 2,048
+separate-native records; deleting the source index condition still rejects
+variable template access, and missing writer authority rejects before storage.
+Binding a global and preserving an index supplies neither its bounds nor a
+field span or pointer lifetime. The original cache body compiles but its real
+slow-path callee is missing from the standalone load, so its own admission
+remains unmeasured. Initial products and rejection logs remain compressed.

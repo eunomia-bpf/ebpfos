@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL) || defined(GS_COMPARE_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL) || defined(GS_COMPARE_CONTROL) || defined(INDEXED_STORE_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,23 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef GS_COMPARE_CONTROL
+#ifdef INDEXED_STORE_CONTROL
+  unsigned long index=io->input.before & 7;
+  unsigned long value=io->input.before ^ io->input.full;
+  if (!index) {
+#ifdef INDEXED_IMMEDIATE_CONTROL
+    asm volatile("movb $-1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.byte+index))::"memory");
+    asm volatile("movw $-1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.half+index))::"memory");
+    asm volatile("movl $-1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.word+index))::"memory");
+    asm volatile("movq $-1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.full+index))::"memory");
+#else
+    asm volatile("movb %1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.byte+index)):"r"((unsigned char)value):"memory");
+    asm volatile("movw %1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.half+index)):"r"((unsigned short)value):"memory");
+    asm volatile("movl %1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.word+index)):"r"((unsigned)value):"memory");
+    asm volatile("movq %1,%%gs:%0":"=m"(*(&ebpfos_percpu_store_sample.full+index)):"r"(value):"memory");
+#endif
+  }
+#elif defined(GS_COMPARE_CONTROL)
   unsigned long desired=io->input.before ^ io->input.full;
   unsigned char fail=io->input.after & 1;
   unsigned char old8=io->input.byte ^ fail,ok8;

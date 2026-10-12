@@ -1,0 +1,81 @@
+scope,name,metric,value
+host,indexed stores,passed,14
+host,formal/loaded pointer stores,passed,19
+host,total,passed,33
+core compiler before,cache,stage,assembly-requirements
+core compiler before,cache,diagnostic,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+core compiler after,cache,stage,compiled
+core compiler after,cache,diagnostic,
+core compiler before,zone,stage,compiled
+core compiler before,zone,diagnostic,
+core compiler after,zone,stage,compiled
+core compiler after,zone,diagnostic,
+core compiler before,ring,stage,compiled
+core compiler before,ring,diagnostic,
+core compiler after,ring,stage,compiled
+core compiler after,ring,diagnostic,
+compatibility,zone/ring objects,byte-identical before/after,1
+source differential,register,records,1024
+source differential,register,differences,0
+source differential,register,source store paths,128
+source differential,register,source skipped paths,896
+source KVM,register,processed,152
+source differential,immediate,records,1024
+source differential,immediate,differences,0
+source differential,immediate,source store paths,128
+source differential,immediate,source skipped paths,896
+source KVM,immediate,processed,136
+KVM load only,unchecked,rc,-13
+KVM load only,unchecked,errno,13
+KVM load only,unchecked,stage,load
+KVM load only,unchecked,load_instructions,138
+KVM load only,unchecked,global_functions,0
+KVM load only,unchecked,verifier_log_capacity,8388608
+KVM load only,unchecked,verifier_log_bytes,31847
+KVM load only,unchecked,verifier_log_full,False
+KVM load only,unchecked,executed,0
+KVM load only,unchecked,processed,86
+KVM load only,unchecked,reason,variable percpu_ptr_ access var_off=(0x0; 0x7) disallowed
+KVM load only,missing-authority,rc,-13
+KVM load only,missing-authority,errno,13
+KVM load only,missing-authority,stage,load
+KVM load only,missing-authority,load_instructions,127
+KVM load only,missing-authority,global_functions,0
+KVM load only,missing-authority,verifier_log_capacity,8388608
+KVM load only,missing-authority,verifier_log_bytes,25631
+KVM load only,missing-authority,verifier_log_full,False
+KVM load only,missing-authority,executed,0
+KVM load only,missing-authority,processed,47
+KVM load only,missing-authority,reason,pointer store: field authority missing for func#1 type=23379 off=142000 size=8
+KVM load only,core,rc,-2
+KVM load only,core,errno,2
+KVM load only,core,stage,open
+KVM load only,core,load_instructions,0
+KVM load only,core,global_functions,0
+KVM load only,core,verifier_log_capacity,8388608
+KVM load only,core,verifier_log_bytes,0
+KVM load only,core,verifier_log_full,False
+KVM load only,core,executed,0
+KVM load only,core,reason,missing real resilient_queued_spin_lock_slowpath BTF; own body unmeasured
+initial failed candidate,register,processed,86
+initial failed candidate,register,reason,dereference of modified percpu_ptr_ ptr R1 off=142008 disallowed
+initial failed candidate,register,executed,0
+initial failed candidate,immediate,processed,80
+initial failed candidate,immediate,reason,dereference of modified percpu_ptr_ ptr R1 off=142008 disallowed
+initial failed candidate,immediate,executed,0
+identity,frozen sources,parent_base,3a3f57725ecfc79943985b350183b0d98e1038a4
+identity,frozen sources,kernel_base,e538a77cc8a35f90582decefc2301e79445fe9a1
+identity,frozen sources,image_kernel,c7ce3bb8073413eef1c6b35caf1d8918bc3becdf
+identity,candidate image,sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+identity,native image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,configuration,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,candidate BTF,sha256,fc72bce890faf01fc9976c695b47f79556ccd2076c8965aee7bd6770a08ac958
+identity,LLVM,version,18.1.3
+annotations,added,count,0
+annotations,total,count,1
+current rule,original admission gains,count,0
+current rule,WK containing measurement,pending,1
+raw archive,source-and-products.tar.gz,bytes,32386409
+raw archive,source-and-products.tar.gz,sha256,4e83618b90d2db845b63be19643f83f84449141aa8e007ed534f4b846834fc8c
+raw archive,shared-tools.tar.gz,bytes,9415759
+raw archive,shared-tools.tar.gz,sha256,7afcb0a5fae4ccbac7e7717ec8319b9c9d7d13cafa07c248b15d56a4e1b3a179

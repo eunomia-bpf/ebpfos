@@ -1,5 +1,15 @@
 # U — generic effect compiler rules
 
+[Indexed CPU-global stores/CSV](indexed-gs-stores-20261012.md) now retain source
+indices through the original-area binding. Original
+`__bpf_local_storage_insert_cache` compiles; its standalone load opens neither
+body nor closure because the real spinlock slow-path callee is missing.
+An initial modified-template rejection is fixed by keeping constant symbol
+and field offsets in the existing payload. 33 host controls and 2,048
+separate-native source records pass; unchecked indices and missing authority
+still reject. Zone/ring objects remain byte-identical. No original admission
+gain; WK containing measurement pending. Annotations added 0, total 1.
+
 [Scalar GS compare-and-exchange/CSV](gs-compare-20261012.md) now binds all four
 widths through the typed original CPU area. Original `mod_node_page_state`
 compiles; its KVM load rejects the nullable node argument before CPU storage

@@ -21,16 +21,6 @@ namespace x86_effects {
 using namespace llvm;
 enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 
-inline unsigned cpuAreaNumber(GlobalVariable &source,unsigned operand) {
-  auto *node=source.getMetadata("ebpfos.percpu.area");
-  auto *value=node && node->getNumOperands()==4 && operand<4 ?
-      mdconst::dyn_extract<ConstantInt>(node->getOperand(operand)):nullptr;
-  return value && value->getType()->isIntegerTy(32) ? value->getZExtValue():0;
-}
-inline bool cpuAreaBound(GlobalVariable &source) {
-  return cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3);
-}
-
 // The area operand is the actual destination capability. Keep its original
 // source variable separately for callback-effect discovery; it supplies no
 // selected-pointer, field-write or stored-value authority.
@@ -215,6 +205,45 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
 // A source immediate MOV keeps GS selection and the write in one instruction.
 // Its proof calls stock this_cpu_ptr and writes the same field. Scalar symbols
 // remain read-only; pointer fields still pass the generic stored-value check.
+inline std::optional<CpuPointerOperand> cpuStorePointerOperand(
+    IRBuilder<> &builder,Value *address,unsigned payloadBits) {
+  auto &layout=builder.GetInsertBlock()->getModule()->getDataLayout();
+  auto operand=cpuPointerOperand(address,layout,true);if (!operand)return {};
+  Value *origin=address->stripPointerCasts();
+  while (auto *gep=dyn_cast<GEPOperator>(origin))
+    origin=gep->getPointerOperand()->stripPointerCasts();
+  auto *global=dyn_cast<GlobalVariable>(origin);if (!global)return operand;
+  origin=address->stripPointerCasts();
+  MapVector<Value *,APInt> terms;APInt constant(64,0);
+  while (auto *gep=dyn_cast<GEPOperator>(origin)) {
+    MapVector<Value *,APInt> part;APInt displacement(64,0);
+    if (!gep->collectOffset(layout,64,part,displacement))return {};
+    constant+=displacement;
+    for (auto &[index,scale]:part) {
+      if (!index->getType()->isIntegerTy() ||
+          index->getType()->getIntegerBitWidth()>64)return {};
+      auto [where,added]=terms.insert({index,scale});
+      if (!added)where->second+=scale;
+    }
+    origin=gep->getPointerOperand()->stripPointerCasts();
+  }
+  // this_cpu_ptr requires an unmodified template. Put all constant source
+  // displacement in the existing payload; retain only the original variable
+  // terms in its operand. Nonzero/unknown terms still need a source proof.
+  constant+=APInt(64,cpuAreaNumber(*global,2));
+  if (constant.isNegative() || constant.getActiveBits()>payloadBits)return {};
+  auto *root=cpuTemplate(*global);if (!root)return {};
+  exposeCpuSymbol(*global);
+  Value *index=builder.getInt64(0);
+  for (auto &[value,scale]:terms) {
+    auto *term=builder.CreateSExtOrTrunc(value,builder.getInt64Ty());
+    index=builder.CreateAdd(index,builder.CreateMul(term,
+        ConstantInt::get(builder.getContext(),scale)));
+  }
+  return CpuPointerOperand{builder.CreateGEP(builder.getInt8Ty(),root,index),
+                           constant.getZExtValue()};
+}
+
 inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
                                     unsigned bits, ConstantInt *value) {
   if (!value || (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
@@ -222,10 +251,11 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   if (bits==64 && !immediate.isSignedIntN(32))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field) {
-    auto operand=cpuPointerOperand(address,module->getDataLayout());
+  if (!field || !field->indices.empty()) {
     unsigned id=koperation_data::descriptorId(*module,"percpu_area_store"+std::to_string(bits));
-    if (!operand || !id || operand->offset>0xfffff)return false;
+    if (!id)return false;
+    auto operand=cpuStorePointerOperand(builder,address,20);
+    if (!operand || operand->offset>0xfffff)return false;
     uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
     auto *result=koperation_data::emitKoperation(builder,id,(word<<20)|operand->offset,
         {operand->root},64,true);
@@ -269,10 +299,11 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
       (bits!=8 && bits!=16 && bits!=32 && bits!=64))return false;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field) {
-    auto operand=cpuPointerOperand(address,module->getDataLayout());
+  if (!field || !field->indices.empty()) {
     unsigned id=koperation_data::descriptorId(*module,"percpu_area_regstore"+std::to_string(bits));
-    if (!operand || !id)return false;
+    if (!id)return false;
+    auto operand=cpuStorePointerOperand(builder,address,24);
+    if (!operand)return false;
     auto *result=koperation_data::emitKoperation(builder,id,operand->offset,
         {operand->root,value->getType()->isPointerTy() ? value :
                        builder.CreateZExtOrBitCast(value,builder.getInt64Ty())},
