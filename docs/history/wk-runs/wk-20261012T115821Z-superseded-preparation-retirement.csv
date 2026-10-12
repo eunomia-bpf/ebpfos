@@ -1,0 +1,7 @@
+phase,path,metric,value
+inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030301Z,file_count,32
+inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030301Z,allocated_bytes,17195008
+inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030425Z,file_count,40
+inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030425Z,allocated_bytes,321265664
+inventory,,active_references,0
+inventory,,disk_used_percent,85.24984898266645
