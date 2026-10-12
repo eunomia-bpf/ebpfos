@@ -641,3 +641,14 @@ the measured Linux prefix; earlier pointer-taking/sleepable registration;
 compiled saved-parent use during replacement; streaming-store publication before
 device doorbells; private-stack NMI nesting; acquire/release on a weaker memory
 model. Keep every control small and state its raw limitations.
+
+The [VMA interval-search prototype/CSVs](../experiments/proto/vma-interval-search-verified-steps/README.md)
+reuses the generic backedge cut without further record encoding work. All
+8,064 separate native/eBPF KVM comparisons preserve the first overlap and
+77,928 ordered reads, zero errors. Unsplit rejects at 8,193 jumps; step/group
+admit independently at 204/331 processed instructions with unchanged limits.
+The [current native-set plan](native-set.md) is followed; its completed WK
+failure ranking is pending. Next distinct prototype candidate:
+`vma_interval_tree_iter_next`'s parent climb and subtree descent, to be
+re-ranked against those results. Typed VMA lifetime and compiled re-entry
+remain open; this prototype changes no product code or WK headline.
