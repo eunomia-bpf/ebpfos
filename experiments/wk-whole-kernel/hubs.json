@@ -12,7 +12,7 @@
         "compiler_stage": "assembly-requirements",
         "function": "_copy_from_user",
         "id": 15345,
-        "input_ir_hash": "f34cab805654e8b71ddae8ff8714d1c64f9472722575f53695e287a0742e89d7",
+        "input_ir_hash": "6e508bc3b6ff50013d20229feba7bba2e9ecb0558ceec93bac75218be5fb329c",
         "instructions": null,
         "normalized_cause": "assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX",
         "own_body_verdict": "not_compiled",
@@ -32,71 +32,50 @@
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
-        "failed_subprogram": "copy_from_kernel_nofault",
+        "errno": 28,
+        "failed_subprogram": null,
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "b887e4a29ac0a5db4f9714fa32a1e41c1189b353fec41fb94978b4a45f902320",
-        "instructions": 91,
-        "load_instructions": 126,
+        "input_ir_hash": "bb0f0aae9aa0a81cf9f7860f4ca90d5933f0454daa1d1763a68093968f029cf0",
+        "instructions": 115,
+        "load_instructions": 150,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "no_diagnostic",
-        "load_verifier_instruction": 36,
-        "load_verifier_message": "",
-        "load_verifier_note": "no terminating verifier diagnostic (last instruction: instruction)",
+        "load_verifier_class": "verifier_limit",
+        "load_verifier_instruction": 47,
+        "load_verifier_message": "The sequence of 8193 jumps is too complex.",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "no_diagnostic",
-        "own_body_evidence": {
-          "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
-          "function": "copy_from_kernel_nofault",
-          "instruction": 36,
-          "load_id": 11038,
-          "message": "",
-          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-          "subprogram": 1,
-          "verdict": "rejected"
-        },
-        "own_body_verdict": "rejected",
-        "rc": -13,
+        "normalized_cause": "verifier_limit: The sequence of # jumps is too complex.",
+        "own_body_verdict": "not_checked",
+        "rc": -28,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [
-          {
-            "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
-            "function": "copy_from_kernel_nofault",
-            "instruction": 36,
-            "message": "",
-            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-            "subprogram": 1,
-            "verdict": "rejected"
-          }
-        ],
-        "verdict_cache_key": "11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17",
+        "subprogram_verdicts": [],
+        "verdict_cache_key": "01bf3fc85f3019fc4afba4a0fc2105e3006677d0d9aec5ceec3fc4cc36ff6813",
+        "verdict_cache_measurement_limit": "verifier log capacity (ENOSPC)",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 11038,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T121333212466Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T125228317280Z"
         },
         "verdict_cached": true,
-        "verification": "verifier_failure",
-        "verifier_class": "no_diagnostic",
-        "verifier_instruction": 36,
-        "verifier_log_bytes": 20094,
-        "verifier_log_capacity": 8388608,
-        "verifier_log_full": false,
-        "verifier_message": "",
-        "verifier_note": "no terminating verifier diagnostic (last instruction: instruction)"
+        "verification": "not_checked",
+        "verifier_class": "load_entry",
+        "verifier_instruction": null,
+        "verifier_log_bytes": 67108863,
+        "verifier_log_capacity": 67108864,
+        "verifier_log_full": true,
+        "verifier_message": "The sequence of 8193 jumps is too complex."
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "not checked",
       "owner": "V (U storage)",
-      "reason": "no_diagnostic"
+      "reason": "verifier_limit: The sequence of # jumps is too complex."
     },
     {
       "binding": {
@@ -300,6 +279,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T150408728268Z",
-  "note": "Pushed rules `57a8cdd98891`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T150408728268Z.md). Fixed selected-hub compiled/own-body/closure delta -1/+0/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T150454988596Z",
+  "note": "Pushed rules `57a8cdd98891`; verifier image `b50432c09d3a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T150454988596Z.md). Fixed selected-hub compiled/own-body/closure delta -1/-1/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
