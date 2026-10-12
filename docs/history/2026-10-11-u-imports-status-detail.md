@@ -335,3 +335,33 @@ traces/five packet guards pass. Verbose8/16/32/64MiB loads fail ENOSPC and
 remain failed; identical-object level1 replay succeeds with actual kernel
 program information. No new KOperation, annotation or field promotion;
 U annotation total1. Timer/retry/array and zone/ring obligations remain open.
+
+## Archived narrative (before the 2026-10-12 eighth condense)
+
+[Returning caller steps/CSV](returning-calls-20261012.md) carries source
+calls and scalar output locals through nested finite child steps. Both real
+BusyBox callers and children now load with real pcpu_block_update: bitmap
+caller261/388 processed, allocator1,020/1,115. 2,049 separate-native results
+and128 failed resumes match; a later NULL caller rejects the checked contract.
+800 host completions,1,200 compatibility controls and contract withdrawal pass.
+Two private inferred parameter facts, manual annotations+0/total1, new
+KOperations0. Original/BusyBox gains0: full-context entry completion remains
+open, next WK acceptance pending. Final objects equal the KVM-tested inputs.
+
+[Clock regression recovery/CSV](clock-progress-20261012.md) restores the
+original tk_xtime_add on the same L1 image: current zero-preserving baseline
+rejects instruction34 at35 processed, after admits at69 with its real read
+helper. The first stage captures2 original source-pure progress promises;
+erased-effect, absent-promise and function-only controls retain zero behavior.
+256 complete640-byte states match separate native Linux;8192 host arithmetic
+comparisons pass. One focused original recovery, next WK acceptance pending.
+Manual annotations+0/total1; inferred source-loop facts2; new KOperations0.
+
+[Returning loop implementations/CSV](returning-steps-20261012.md) takes the
+BusyBox bitmap/allocator blockers first. Generic C++ cuts preserve source
+exits, saved values, typed pointers and existing argument contracts. Both
+real primitives and sixteen-call groups load with unchanged limits: bitmap
+192/303 processed, allocator206/317. 2048 separate-native completions and
+1200 host controls pass; source entries never execute. Original/BusyBox gains0:
+compiled caller continuation and context-preserving completion remain open.
+Annotations+0/total1, new KOperations0; next WK acceptance pending.

@@ -8,33 +8,6 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-[Clock regression recovery/CSV](clock-progress-20261012.md) restores the
-original tk_xtime_add on the same L1 image: current zero-preserving baseline
-rejects instruction34 at35 processed, after admits at69 with its real read
-helper. The first stage captures2 original source-pure progress promises;
-erased-effect, absent-promise and function-only controls retain zero behavior.
-256 complete640-byte states match separate native Linux;8192 host arithmetic
-comparisons pass. One focused original recovery, next WK acceptance pending.
-Manual annotations+0/total1; inferred source-loop facts2; new KOperations0.
-
-[Returning loop implementations/CSV](returning-steps-20261012.md) takes the
-BusyBox bitmap/allocator blockers first. Generic C++ cuts preserve source
-exits, saved values, typed pointers and existing argument contracts. Both
-real primitives and sixteen-call groups load with unchanged limits: bitmap
-192/303 processed, allocator206/317. 2048 separate-native completions and
-1200 host controls pass; source entries never execute. Original/BusyBox gains0:
-compiled caller continuation and context-preserving completion remain open.
-Annotations+0/total1, new KOperations0; next WK acceptance pending.
-
-[Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
-initial/backedge word/index pair and exposes32/64 finite visits. Original
-hrtimer_bases_first now admits on the same L1 image: before rejects at186,
-after named body and real read helpers pass at81269 processed; one focused
-original gain, next WK acceptance pending.22 word controls,21 cursor controls
-and2048 separate-native ordered results/five packet guards pass. Source
-arithmetic and authority stay unchanged; no pointer, array or phase permission
-follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
-
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original
 hrtimer_bases_first now admits on the same L1 image: before rejects at186,
