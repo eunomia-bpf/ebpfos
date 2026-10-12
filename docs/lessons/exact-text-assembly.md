@@ -111,3 +111,5 @@ Raw `results/p-file-user-windows-20261012/host-controls/report.json` retains the
 false positive; `host-controls-shared/controls.json` and
 `inline-controls-shared/controls.json.gz` retain corrected prefix refusals.
 The final producer emitted the same ELF as the one family KVM differential.
+
+The [CR0/CR4 control-write check/CSV](../../experiments/p-asm-files/control-writes-20261012.md) initially expected an operand-size prefix to reject a 64-bit control-register MOV. LLVM MC decoded the prefixed transfer as `MOV64cr`; the expectation was wrong. Intel's [MOV control-register specification](https://cdrdv2-public.intel.com/868141/253667-089-sdm-vol-2b.pdf) states that 64-bit mode fixes the operand width at 64 bits and ignores `66H`. Corrected host controls and 512 prefixed cases within the 1,024-case native/L1 differential pass. Preserve the failed expectation in raw `results/p-control-writes-20261012/controls/`; do not impose a narrowing rule on an ignored prefix. Illegal control words and #GP delivery remain untested.

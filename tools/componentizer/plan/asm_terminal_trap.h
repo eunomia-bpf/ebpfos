@@ -18,10 +18,7 @@ inline bool exactTerminalTrap(const Instruction &item) {
   return item.size==2 && !item.inst.getFlags() && !item.inst.getNumOperands() &&
       !item.recovery && !item.branch && !item.hasRelocation;
 }
-inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
-  auto *call=cast<CallInst>(koperation_data::emitKoperation(builder,descriptor,
-      descriptor,{},64,true));
-  call->addFnAttr(Attribute::NoReturn);
+inline void retainHardwareEntries(CallInst &call,ArrayRef<StringRef> entries) {
   // Hardware exceptions are real control-flow dependencies. Carry them to
   // the object so WK's existing compiled-dependency join cannot close a body
   // merely because the instruction itself admits. Neither entry is a native
@@ -30,12 +27,19 @@ inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
   // are not copied by per-function extraction, and a metadata-only global can
   // disappear in GlobalDCE. MC emits this non-executable section only when
   // it emits the surviving trap; extraction/inlining cannot separate them.
-  auto *operation=cast<InlineAsm>(call->getCalledOperand());
+  auto *operation=cast<InlineAsm>(call.getCalledOperand());
   std::string body=operation->getAsmString()+
-      "\n.pushsection .ebpfos.exceptions,\"a\",@progbits\n"
-      ".asciz \"asm_exc_invalid_op\\nexc_invalid_op\\n\"\n.popsection\n";
-  call->setCalledOperand(InlineAsm::get(operation->getFunctionType(),body,
+      "\n.pushsection .ebpfos.exceptions,\"a\",@progbits\n.asciz \"";
+  for (StringRef entry:entries) body+=entry.str()+"\\n";
+  body+="\"\n.popsection\n";
+  call.setCalledOperand(InlineAsm::get(operation->getFunctionType(),body,
       operation->getConstraintString(),operation->hasSideEffects(),
       operation->isAlignStack(),operation->getDialect(),operation->canThrow()));
+}
+inline void emitTerminalTrap(IRBuilder<> &builder,unsigned descriptor) {
+  auto *call=cast<CallInst>(koperation_data::emitKoperation(builder,descriptor,
+      descriptor,{},64,true));
+  call->addFnAttr(Attribute::NoReturn);
+  retainHardwareEntries(*call,{"asm_exc_invalid_op","exc_invalid_op"});
 }
 } // namespace asm_lifter

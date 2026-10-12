@@ -955,6 +955,31 @@ public:
           emitTerminalTrap(builder,koperation_data::descriptorId(*function.getParent(),"ud2_terminal"));
           builder.CreateUnreachable();break;
         }
+        if (opcode=="MOV64rc" || opcode=="MOV64cr") {
+          if (inst.getNumOperands()!=2 || !inst.getOperand(0).isReg() ||
+              !inst.getOperand(1).isReg() || item.recovery)
+            return fail("control-register transfer requires two registers without a source fixup");
+          bool writing=opcode=="MOV64cr";
+          unsigned general=inst.getOperand(writing?1:0).getReg();
+          auto reg=machineRegister(decoder.registers->getName(general));
+          StringRef control=decoder.registers->getName(inst.getOperand(writing?0:1).getReg());
+          if (!reg || reg->bits!=64 || reg->shift ||
+              (control!="CR0" && control!="CR4" && (writing ||
+               (control!="CR2" && control!="CR3"))))
+            return fail("control-register transfer lacks its reviewed full-width operation");
+          std::string operation=(writing?"write_":"read_")+control.lower();
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
+          if (!descriptor) return fail("control-register transfer requires its image descriptor");
+          if (writing) {
+            Value *value=read(general);if (!value) return fail(error);
+            auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
+                descriptor,descriptor,{value},64,true));
+            retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
+                {"asm_exc_general_protection","exc_general_protection"});
+          } else if (!write(general,koperation_data::emitKoperation(builder,descriptor,
+              descriptor,{},64,true))) return fail(error);
+          continue;
+        }
         if (opcode=="STAC") {
           Value *word=koperation_data::emitKoperation(builder,userOpenId,userOpenId,{},64,true);
           builder.CreateStore(builder.CreateIntToPtr(word,builder.getPtrTy()),userWindow);

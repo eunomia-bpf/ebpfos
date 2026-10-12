@@ -1,0 +1,46 @@
+rule,function,scope,metric,value,evidence
+MOV64cr,x86_64_start_kernel,before,compiled,0,results/p-control-writes-20261012/original-rows.json
+MOV64cr,x86_64_start_kernel,before,first_result,error: unlowered x86 assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr in x86_64_start_kernel at line 2068506,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr0,before,compiled,0,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr0,before,first_result,error: unlowered x86 assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr in native_write_cr0 at line 12949,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr4,before,compiled,0,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr4,before,first_result,error: unlowered x86 assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr in native_write_cr4,results/p-control-writes-20261012/original-rows.json
+MOV64cr,x86_64_start_kernel,after,compiled,0,results/p-control-writes-20261012/original-rows.json
+MOV64cr,x86_64_start_kernel,after,first_result,error: unlowered x86 assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation in x86_64_start_kernel at line 2068506,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr0,after,compiled,1,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr0,after,first_result,14 instructions,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr4,after,compiled,1,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr4,after,first_result,22 instructions,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr0,after,hardware_dependencies,asm_exc_general_protection;exc_general_protection,results/p-control-writes-20261012/originals-dependencies-final.tsv
+MOV64cr,native_write_cr0,WK,original_admission,pending,results/p-control-writes-20261012/original-rows.json
+MOV64cr,native_write_cr4,after,hardware_dependencies,asm_exc_general_protection;exc_general_protection,results/p-control-writes-20261012/originals-dependencies-final.tsv
+MOV64cr,native_write_cr4,WK,original_admission,pending,results/p-control-writes-20261012/original-rows.json
+MC file bodies,all eligible real bodies,host producer,selected,120,results/p-control-writes-20261012/assembly-report.json
+MC file bodies,all eligible real bodies,host producer,lifted,46,results/p-control-writes-20261012/assembly-report.json
+MC file bodies,all eligible real bodies,host producer,assembly_aliases,47,results/p-control-writes-20261012/assembly-report.json
+MC file bodies,all eligible real bodies,host producer,unavailable,27,results/p-control-writes-20261012/assembly-report.json
+MC file bodies,all eligible real bodies,host producer,caller_variants,5,results/p-control-writes-20261012/assembly-report.json
+MOV64cr,CR0 and CR4,native/L1 KVM,paired_cases,1024,results/p-control-writes-20261012/family/summary.json
+MOV64cr,CR0 and CR4,native/L1 KVM,differences,0,results/p-control-writes-20261012/family/summary.json
+MOV64cr,CR0 and CR4,native/L1 KVM,invariant_failures,0,results/p-control-writes-20261012/family/native-kernel.log
+MOV64cr,CR0 and CR4,native/L1 KVM,prefix66_cases,512,results/p-control-writes-20261012/family/native-kernel.log
+MOV64cr,CR0 and CR4,native/L1 KVM,verifier_processed_insns,118,results/p-control-writes-20261012/family/bpf-verifier.log
+MOV64cr,CR0 and CR4,native/L1 KVM,jited_bytes,303,results/p-control-writes-20261012/family/bpf-execution.log
+MOV64cr,CR0 and CR4,native/L1 KVM,kernel_build,20,results/p-control-writes-20261012/family/native-kernel.log
+MOV64cr,family driver,fixture-free L1 KVM,admitted,1,results/p-control-writes-20261012/fixture-free-load/summary.json
+MOV64cr,family driver,fixture-free L1 KVM,executed_cases,0,results/p-control-writes-20261012/fixture-free-load/summary.json
+MOV64cr,family driver,fixture-free L1 KVM,jited_bytes,303,results/p-control-writes-20261012/fixture-free-load/admission-execution.log
+MOV64cr,family driver,fixture-free L1 KVM,kernel_build,21,results/p-control-writes-20261012/final-context.json
+MOV64cr,family driver,fixture-free L1 KVM,native_oracle_symbols_absent,1,results/p-control-writes-20261012/final-context.json
+MOV64cr,operand and descriptor controls,host,passed,9,results/p-control-writes-20261012/controls-published.log
+hardware event records,terminal trap controls,host,passed,6,results/p-control-writes-20261012/trap-helper-controls-final.log
+hardware event records,two CR4 write sites,host stale reader,failure,invalid exception entry name,results/p-control-writes-20261012/originals-controller.log
+hardware event records,two CR4 write sites,host current reader,dependencies_retained,2,results/p-control-writes-20261012/originals-dependencies-final.tsv
+guest ownership,experiments/u-imports/run-write-closures.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/closure_fixture_kvm.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/run-assembly-calls.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/run-scalar-differential.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+guest ownership,experiments/sc-static-calls/run-closure.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+guest ownership,experiments/sc-static-calls/run-ops.py,source audit,raw_Popen_and_idle_loop,1,results/p-control-writes-20261012/guest-source-audit.json
+WK image,fixture-free build #21,host,canonical_configuration_delta,{},results/p-control-writes-20261012/wk-image-handoff.json
+MOV64cr,live publication source,host,identical_executable_and_exception_sections,1,results/p-control-writes-20261012/live-family-comparison.json

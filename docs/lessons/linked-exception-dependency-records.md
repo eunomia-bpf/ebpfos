@@ -18,3 +18,5 @@ The format lives in `tools/componentizer/whole_kernel/compiled_calls.cpp`.
 Exercise linked records, including alignment, before relying on a compiler
 section to preserve real exception-handler closure obligations. These host
 controls do not establish compiled exception delivery or original admission.
+
+The [CR0/CR4 check/CSV](../../experiments/p-asm-files/control-writes-20261012.md) repeats this trap with the retained pre-fix reader: `native_write_cr0` has one terminated record, while `native_write_cr4` has two after lowering its two write sites. The latter fails with `invalid exception entry name`. Rebuilding the already-published reader from `a57ae64b2` retains both general-protection names for both original objects. Raw `results/p-control-writes-20261012/originals-controller.log` preserves the stale-reader failure; `originals-dependencies-final.tsv` is the corrected extract. A frozen compiler replay must select its compatible published record consumer as well as its producer. No new reader rule was needed.

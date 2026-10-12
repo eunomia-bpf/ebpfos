@@ -177,6 +177,8 @@ inline ArrayRef<OpcodeRecipe> opcodeRecipes() {
     {"OUTSB", "OUTSB", "outsb", "movw %di, %dx\noutsb\nmovl $0, %eax", "kop-outs8-v1:single-OUTSB;port=low16(arg0);read-8-bits-at-arg1;u64=0;source-RFLAGS-preserved;memory-size=1;source-index-update-by-lifter", "outs8", "u64(u64,u8*)", "true", "bind_flat_string_port_abi", true},
     {"OUTSW", "OUTSW", "outsw", "movw %di, %dx\noutsw\nmovl $0, %eax", "kop-outs16-v1:single-OUTSW;port=low16(arg0);read-16-bits-at-arg1;u64=0;source-RFLAGS-preserved;memory-size=2;source-index-update-by-lifter", "outs16", "u64(u64,u16*)", "true", "bind_flat_string_port_abi", true},
     {"OUTSL", "OUTSL", "outsl", "movw %di, %dx\noutsl\nmovl $0, %eax", "kop-outs32-v1:single-OUTSL;port=low16(arg0);read-32-bits-at-arg1;u64=0;source-RFLAGS-preserved;memory-size=4;source-index-update-by-lifter", "outs32", "u64(u64,u32*)", "true", "bind_flat_string_port_abi", true},
+    {"WRITE_CR0", "MOV64cr", "movq %rdi, %cr0", "movq %rdi, %cr0\nmovl $0, %eax", "kop-write-cr0-v1:single-MOV64cr;CR0=full64(arg0);source-GP-registers-and-RFLAGS-preserved;serializing-effect;u64=0;GP-entry-and-handler-remain-dependencies;Linux-pinning-and-retry-stay-compiled", "write_cr0", "u64(u64)", "IS_ENABLED(CONFIG_X86_64)", "bind_full_scalar_control_operand", true},
+    {"WRITE_CR4", "MOV64cr", "movq %rdi, %cr4", "movq %rdi, %cr4\nmovl $0, %eax", "kop-write-cr4-v1:single-MOV64cr;CR4=full64(arg0);source-GP-registers-and-RFLAGS-preserved;serializing-effect;u64=0;GP-entry-and-handler-remain-dependencies;Linux-pinning-and-retry-stay-compiled", "write_cr4", "u64(u64)", "IS_ENABLED(CONFIG_X86_64)", "bind_full_scalar_control_operand", true},
   };
   return rows;
 }
