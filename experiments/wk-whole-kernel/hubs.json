@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "a528cdec4f3e3b5dff21750bcc4813c1a648c773aa6ff86dcffce3bc46b39480",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -28,12 +31,20 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "d89e81ccc9cbcef012bb6310f6d84cf451d424873e12d1973f860c8310c13172",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "64165267734071914c24ee514021c264aec26d63fa93659c94e9534d8ccf2b9c",
+        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 15345,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -52,6 +63,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "f7afe2e2d494995f339c86700cb3c66c0571358b29248d5fc8d15c800f566698",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -75,12 +89,20 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "8b9f16adea832c492240ab8a085676d2b56cc7f3ed7f362ebf838dfb6a875017",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "85542bd489dfe4adbff0006512bfc2f855bec41be678a8f451475e240425a34a",
+        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11038,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -148,6 +170,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "f08819273f04fee8c8a5e36595365253bd08eeaf6e246ca9e8d550e8c3502f24",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -194,7 +219,13 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "d7a6cca5dc7e3b95d191d662113a12cbb161fed39e1a59a73723b60537066473",
+        "verdict_cache_key": "34158b6730f8e6cfcb877b11b9fccebddf4a848a2e4c973bf9216c8c10027be3",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11514,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -213,6 +244,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "08d14d62fe4724b486426f15e2f9296067a94fae63426dc2f450258e0ce05f44",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -255,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "17a801eba44d474e628d956e97e85135d1eb2c4f7b36b9dd64e3e79623afe285",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -269,7 +305,13 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "b20d9d5d5b2008667434f9323000421c12c34cde82b58a964150b7fb39997a56",
+        "verdict_cache_key": "e1c5d91f5cf4dcb30503e9fb44f5722bdebf49f7c4f2efa1d5c203ac1fd5229a",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 5300,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -283,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T102613202936Z",
-  "note": "Pushed rules `c9848152db5e`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T102613202936Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T104347649028Z",
+  "note": "Pushed rules `b6b1bfdd0f03`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T104347649028Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
