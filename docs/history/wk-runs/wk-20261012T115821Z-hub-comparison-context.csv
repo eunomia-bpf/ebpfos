@@ -17,3 +17,8 @@ same image/BTF and population,compiled,0
 same image/BTF and population,own_body_admitted,0
 same image/BTF and population,closure_complete,0
 same image/BTF and population,diagnostic_changes,0
+shared publication race,expected_raw,results/wk-hubs-20261012T123017258180Z
+shared publication race,actual_raw,results/wk-hubs-20261012T125059007636Z
+shared publication race,partial_commit,2d6866d53
+shared publication race,overwrite,stopped by assertion
+shared publication race,dependent_commit,continued because shell guard was late
