@@ -319,8 +319,9 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   });
   auto memoryPrototypes=memoryLibcallPrototypes(module,selection);
   AssemblyCallIndex index(module,selection,features);
-  SourceDirectionFlags directions(image && nativeSymbols?
-      nativeDirectionSummaries(module,selection,*image,*nativeSymbols,features):std::set<std::string>{},&features);
+  auto directionSummaries=image && nativeSymbols?
+      nativeDirectionSummaries(module,selection,*image,*nativeSymbols,features):std::set<std::string>{};
+  SourceDirectionFlags directions(directionSummaries,&features);
   struct Binding {
     Function *function=nullptr;FunctionRegisterABI abi;
     DISubroutineType *prototype=nullptr;
@@ -759,6 +760,11 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
       if (!success) binding.function->setSubprogram(declarationDebug);
       else {
+        // This contract belongs to the translated definition, not a caller
+        // name list. Extraction copies it onto the real callee declaration
+        // when its hidden source C prototype is no longer in the unit.
+        if (directionSummaries.count(name))
+          binding.function->addFnAttr("ebpfos.asm.df-preserves-if-clear");
         if (llvm::none_of(instructions,[&](const auto &item) {
               StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
               return decoder.opcodes->get(item.inst.getOpcode()).isCall() ||

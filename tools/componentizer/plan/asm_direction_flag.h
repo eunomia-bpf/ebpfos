@@ -147,7 +147,7 @@ inline DirectionFlag controlFlowDirection(CallBase &call,StringRef text,Directio
       }
       if (desc.isCall()) {
         if (state!=DirectionFlag::Clear || item.externalFunction.empty() ||
-            (!summaries.count(item.externalFunction) && !ordinaryDirectionABI(call.getModule()->getFunction(item.externalFunction))))
+            (!summaries.count(item.externalFunction) && !clearDirectionCallee(call.getModule()->getFunction(item.externalFunction))))
           return DirectionFlag::Unknown;
       } else if ((desc.isBranch() && !item.branch) ||
           !preservesDirection(item.inst,*decoder.opcodes,*decoder.registers)) return DirectionFlag::Unknown;
@@ -192,7 +192,7 @@ inline DirectionFlag assemblyDirection(CallBase &call,DirectionFlag state,
     if (description.isCall()) {
       auto target=targets.find(i);
       if (state!=DirectionFlag::Clear || target==targets.end() ||
-          (!summaries.count(target->second) && !ordinaryDirectionABI(call.getModule()->getFunction(target->second))))
+          (!summaries.count(target->second) && !clearDirectionCallee(call.getModule()->getFunction(target->second))))
         return DirectionFlag::Unknown;
       continue;
     }
@@ -269,7 +269,7 @@ class SourceDirectionFlags {
     // A source C callee's ABI requires clear DF at entry and return. Do not
     // assume it repairs an invalid caller's incoming set/unknown state.
     return state==DirectionFlag::Clear && call->getCallingConv()==callee->getCallingConv() &&
-        (ordinaryDirectionABI(callee) || summaries.count(callee->getName().str()))
+        (clearDirectionCallee(callee) || summaries.count(callee->getName().str()))
         ?DirectionFlag::Clear:DirectionFlag::Unknown;
   }
 public:

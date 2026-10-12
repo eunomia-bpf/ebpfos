@@ -1,0 +1,69 @@
+scope,function,metric,value,arm,evidence
+all assembly,,selected,120,candidate,assembly-report.json
+all assembly,,lifted,46,candidate,assembly-report.json
+all assembly,,assembly_aliases,47,candidate,assembly-report.json
+all assembly,,unavailable,27,candidate,assembly-report.json
+all assembly,,caller_variants,5,candidate,assembly-report.json
+all assembly,,lost definitions versus withheld draft,0,candidate,assembly-report-draft.json
+scoped original,copy_siginfo_to_user,compiled,False,before,scoped/3250/before
+scoped original,copy_siginfo_to_user,stage,codegen,before,scoped/3250/before
+scoped original,copy_siginfo_to_user,message,LLVM ERROR: Named registers not implemented for this target,before,scoped/3250/before
+scoped original,copy_siginfo_to_user,direction_clear,7,before,scoped/3250/before
+scoped original,copy_siginfo_to_user,direction_sites,7,before,scoped/3250/before
+scoped original,copy_siginfo_to_user,compiled,False,after,scoped/3250/after
+scoped original,copy_siginfo_to_user,stage,codegen,after,scoped/3250/after
+scoped original,copy_siginfo_to_user,message,LLVM ERROR: Named registers not implemented for this target,after,scoped/3250/after
+scoped original,copy_siginfo_to_user,direction_clear,7,after,scoped/3250/after
+scoped original,copy_siginfo_to_user,direction_sites,7,after,scoped/3250/after
+scoped original,iov_iter_zero,compiled,True,before,scoped/15209/before
+scoped original,iov_iter_zero,stage,compiled,before,scoped/15209/before
+scoped original,iov_iter_zero,message,,before,scoped/15209/before
+scoped original,iov_iter_zero,instructions,484,before,scoped/15209/before
+scoped original,iov_iter_zero,direction_clear,12,before,scoped/15209/before
+scoped original,iov_iter_zero,direction_sites,12,before,scoped/15209/before
+scoped original,iov_iter_zero,compiled,True,after,scoped/15209/after
+scoped original,iov_iter_zero,stage,compiled,after,scoped/15209/after
+scoped original,iov_iter_zero,message,,after,scoped/15209/after
+scoped original,iov_iter_zero,instructions,484,after,scoped/15209/after
+scoped original,iov_iter_zero,direction_clear,12,after,scoped/15209/after
+scoped original,iov_iter_zero,direction_sites,12,after,scoped/15209/after
+scoped original,copy_folio_from_iter_atomic,compiled,True,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,stage,compiled,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,message,,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,instructions,629,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,direction_clear,1,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,direction_sites,17,before,scoped/15256/before
+scoped original,copy_folio_from_iter_atomic,compiled,True,after,scoped/15256/after
+scoped original,copy_folio_from_iter_atomic,stage,compiled,after,scoped/15256/after
+scoped original,copy_folio_from_iter_atomic,message,,after,scoped/15256/after
+scoped original,copy_folio_from_iter_atomic,instructions,629,after,scoped/15256/after
+scoped original,copy_folio_from_iter_atomic,direction_clear,17,after,scoped/15256/after
+scoped original,copy_folio_from_iter_atomic,direction_sites,17,after,scoped/15256/after
+scoped original,read_zero,compiled,True,before,scoped/18400/before
+scoped original,read_zero,stage,compiled,before,scoped/18400/before
+scoped original,read_zero,message,,before,scoped/18400/before
+scoped original,read_zero,instructions,62,before,scoped/18400/before
+scoped original,read_zero,direction_clear,5,before,scoped/18400/before
+scoped original,read_zero,direction_sites,5,before,scoped/18400/before
+scoped original,read_zero,compiled,True,after,scoped/18400/after
+scoped original,read_zero,stage,compiled,after,scoped/18400/after
+scoped original,read_zero,message,,after,scoped/18400/after
+scoped original,read_zero,instructions,62,after,scoped/18400/after
+scoped original,read_zero,direction_clear,5,after,scoped/18400/after
+scoped original,read_zero,direction_sites,5,after,scoped/18400/after
+host control,retained,clear DF,True,candidate,host-verified/rows.json
+host control,missing,clear DF,False,candidate,host-verified/rows.json
+host control,set,clear DF,False,candidate,host-verified/rows.json
+KVM family,protected-CALL,paired_cases,1024,candidate,family/summary.json
+KVM family,protected-CALL,differences,0,candidate,family/summary.json
+KVM family,protected-CALL,stock_load,True,candidate,family/summary.json
+host controls,,source ABI cases,8,candidate,source-abi-controls.log
+host controls,,protected CALL cases,7,candidate,protected-controller.log
+WK regression readback,read_current_timer,admitted,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_mwaitx_delay,admitted,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_tpause_delay,admitted,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_tsc_delay,admitted,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,read_current_timer,closure_complete,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_mwaitx_delay,closure_complete,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_tpause_delay,closure_complete,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv
+WK regression readback,use_tsc_delay,closure_complete,False,P/U/V/SC (callees),docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.csv

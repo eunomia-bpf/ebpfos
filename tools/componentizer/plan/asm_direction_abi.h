@@ -24,4 +24,14 @@ inline bool ordinaryDirectionABI(llvm::Function *callee) {
   default:return false;
   }
 }
+// A translated register entry does not acquire the source C argument ABI.
+// Its separate decoded summary says only that clear DF remains clear. Keep
+// the same incoming-state check at every caller and across unit extraction.
+inline bool clearDirectionCallee(llvm::Function *callee) {
+  return ordinaryDirectionABI(callee) ||
+      (callee && !callee->hasFnAttribute(llvm::Attribute::Naked) &&
+       (callee->getCallingConv()==llvm::CallingConv::C ||
+        callee->getCallingConv()==llvm::CallingConv::Fast) &&
+       callee->hasFnAttribute("ebpfos.asm.df-preserves-if-clear"));
+}
 } // namespace asm_lifter

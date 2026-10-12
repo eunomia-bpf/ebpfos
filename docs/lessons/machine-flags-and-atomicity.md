@@ -2,6 +2,18 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [October 12 DF extraction repair and CSV](../../experiments/p-asm-files/df-extraction-20261012.md)
+found a decoded register wrapper's hidden C prototype absent after unit
+extraction. `copy_folio_from_iter_atomic` consequently retained only one of
+seventeen clear-DF facts. The conditional summary now belongs to the
+translated callee and is copied onto its real declaration; it grants no C
+argument ABI and cannot repair set/unknown DF. Removing that attribute
+reproduces the lost facts, while both scoped arms still emit 629 instructions.
+Three extraction controls, eight source-ABI controls and seven CALL controls
+pass; 1,024 fresh native/L1 CALL pairs match. This supplies no original
+admission gain. Raw `results/p-df-extraction-20261012/` retains the withdrawn
+caller-name draft and the final callee contract.
+
 ## What happened
 
 The 2026-10-10 random-instruction work has separate records for [independent hardware observations](random-instruction-differential.md) and [zero failure-path coverage](random-failure-unobserved.md). Its MC rules bind data and carry, retain condition outputs and stock memory bounds, and keep matched-image compilation distinct from admission.

@@ -97,3 +97,13 @@ copying IR. It verifies only eleven named bodies. The failed file reads are
 setup failures, separate from the identical completed analysis; reconstructing
 the whole image was unnecessary. Commands and receipts remain in
 `results/sc-null-pointer-paths-20261012T042833Z.tar.gz`.
+
+The [October 12 DF extraction repair and CSV](../../experiments/p-asm-files/df-extraction-20261012.md)
+recurs on smaller dependencies: WK completed `032234` and retired its catalog
+and unit tool between host checks. The next MC pass aborted at a missing
+catalog after descriptor binding, and extraction could not start its tool.
+The corrected diagnostic retains the small catalog and executable from
+`082200`, records their hashes, and reads canonical IR/BTF/images in place.
+Its scoped pair uses that run's recorded recipe and non-P plugins, separately
+from the older completed run. These are setup failures, not assembly or
+verifier rejections; raw `results/p-df-extraction-20261012/` retains them.
