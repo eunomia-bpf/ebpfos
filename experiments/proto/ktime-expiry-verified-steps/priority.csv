@@ -1,0 +1,3 @@
+kind,function,metric,value,state,cause,owner,evidence
+trace_function,ktime_expiry_to_cycles,closure_complete,False,rejected,,,docs/history/wk-runs/wk-busybox-coverage-20261012.csv
+blocker,ktime_expiry_to_cycles,trace_functions_blocked,842,rejected,loop_bound: infinite loop detected at insn #,U,docs/history/wk-runs/wk-busybox-coverage-20261012.csv

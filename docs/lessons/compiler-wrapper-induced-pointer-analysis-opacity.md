@@ -55,3 +55,15 @@ whole-image admission remains for WK.
 [loaded offsets versus pointer values](loaded-offset-versus-pointer-value.md),
 [optimizer effect attributes](optimizer-attributes-effects.md),
 [IR function identity](ir-function-order-reporting.md).
+
+The [October 12 expiry conversion prototype](../../experiments/proto/ktime-expiry-verified-steps/analysis.md)
+retains the same observation-order trap in
+`results/proto-ktime-expiry-20261012-01/`: source-clock observation runs after
+wrapping and includes the wrapper's argument loads, then aborts with
+`Unknown source global read`. No BPF object or guest is produced. The `-02`
+retry observes the original body before creating argument loads. Both source
+retry edges then compile and independently verify; 840 original stable calls
+and 840 scheduled compiled comparisons pass with unchanged limits. The
+wrapper loads are kept as wrapper operations rather than treated as clock
+reads or suppressed. Scheduled readers still establish no live memory or
+concurrent-writer authority.

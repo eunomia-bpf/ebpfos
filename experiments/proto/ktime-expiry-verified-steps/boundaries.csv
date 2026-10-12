@@ -1,0 +1,3 @@
+phase,source_loop,header,executed_backedges,cases,pending_output_writes,raw
+1,sequence_validation_retry,.preheader1,210,30,0,results/proto-ktime-expiry-20261012-02
+2,odd_sequence_wait,.preheader,3550,24,0,results/proto-ktime-expiry-20261012-02

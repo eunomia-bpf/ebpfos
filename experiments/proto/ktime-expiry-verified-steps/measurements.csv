@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,cut_record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,schedule_cases,source_events,source_reads,source_writes,pending,calls,maximum_pending,pending_output_writes,errors,log_bytes,raw,execution_raw
+0,-22,0,0,0,56,48,0,2,2,0,128,1000000,11,11,0,0,0,0,0,0,0,0,0,0,0,0,391,results/proto-ktime-expiry-20261012-02,unrun
+1,0,320,1651,199808,224,216,21,2,0,2,436,1000000,35,35,1,1,0,420,10490,10110,380,3760,5020,1169,0,0,76911,results/proto-ktime-expiry-20261012-03,results/proto-ktime-expiry-20261012-02
+16,0,383,1936,199808,224,216,21,2,0,2,501,1000000,43,43,1,1,1,420,10490,10110,380,226,1486,73,0,0,87387,results/proto-ktime-expiry-20261012-03,results/proto-ktime-expiry-20261012-02

@@ -1,0 +1,10 @@
+field,fixture_offset,width,raw
+sequence,64,4,results/proto-ktime-expiry-20261012-02
+clock_id,256,4,results/proto-ktime-expiry-20261012-02
+base_cycles,88,8,results/proto-ktime-expiry-20261012-02
+base_ns,112,8,results/proto-ktime-expiry-20261012-02
+xtime_nsec,104,8,results/proto-ktime-expiry-20261012-02
+read_shift,100,4,results/proto-ktime-expiry-20261012-02
+conversion_mult,260,4,results/proto-ktime-expiry-20261012-02
+conversion_shift,264,4,results/proto-ktime-expiry-20261012-02
+maximum_ns,272,8,results/proto-ktime-expiry-20261012-02

@@ -1,0 +1,9 @@
+category,schedule_cases,original_stable_calls,valid,events,output_unchanged,initial_final_differences,raw
+successful_conversion,380,760,380,7485,0,15,results/proto-ktime-expiry-20261012-02
+early_clock_id_mismatch,20,40,0,20,20,0,results/proto-ktime-expiry-20261012-02
+clock_id_changes_inside_retry,20,40,0,2985,20,20,results/proto-ktime-expiry-20261012-02
+odd_sequence_backedge,24,48,12,5140,12,21,results/proto-ktime-expiry-20261012-02
+failed_sequence_validation,30,60,15,5925,15,30,results/proto-ktime-expiry-20261012-02
+expired_stable_input,60,120,60,720,0,0,results/proto-ktime-expiry-20261012-02
+positive_delta_cap_zero,80,160,80,960,0,0,results/proto-ktime-expiry-20261012-02
+large_conversion_shift,90,180,90,1080,0,0,results/proto-ktime-expiry-20261012-02

@@ -1,0 +1,5 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+preflight,unrun,unrun,one canonical recursive extraction and native layout shaping; no guest,results/proto-ktime-expiry-20261012-preflight
+01,unrun,unrun,host shape abort: observer includes wrapper argument loads; Unknown source global read; no guest,results/proto-ktime-expiry-20261012-01
+02,0,0,observe source before wrapping; 840 stable original calls and 840 scheduled compiled comparisons pass,results/proto-ktime-expiry-20261012-02
+03,unrun,0,same positive objects/image; complete named loads only; no source execution,results/proto-ktime-expiry-20261012-03
