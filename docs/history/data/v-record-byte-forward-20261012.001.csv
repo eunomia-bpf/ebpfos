@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+v-record-byte-forward-20261012/archive.json,0,json,raw,results/v-record-byte-forward-20261012/raw.tar.gz
+v-record-byte-forward-20261012/archive.json,0,json,sha256,1936eda2f9d5c3583695c33b7f41f649d278d14cd61679a39da420940fe91be9
+v-record-byte-forward-20261012/archive.json,0,json,archive_bytes,26783052
+v-record-byte-forward-20261012/archive.json,0,json,files,1894
+v-record-byte-forward-20261012/archive.json,0,json,expanded_bytes,57401084
+v-record-byte-forward-20261012:artifact-counts,0,json,regular_files,2
+v-record-byte-forward-20261012:artifact-counts,0,json,member_bytes,26783273
+v-record-byte-forward-20261012:artifact-counts,0,json,extensions..gz,1
+v-record-byte-forward-20261012:artifact-counts,0,json,extensions..json,1

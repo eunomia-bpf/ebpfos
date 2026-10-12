@@ -1,0 +1,242 @@
+member,line_in_preview,record,key,value
+sc-callback-assembly-20261012/static-controls/registration-registration_unknown_store.json,0,json,unassociated_updates[1].value.origins[2].record,36
+sc-callback-assembly-20261012/static-controls/registration-registration_unknown_store.json,0,json,unassociated_updates[1].value.unknown.length,1
+sc-callback-assembly-20261012/static-controls/registration-registration_unknown_store.json,0,json,unassociated_updates[1].value.unknown[0],unattributed_memory_writes
+sc-callback-assembly-20261012/static-controls/registration-registration_unknown_store.json,0,json,update_site_count,3
+sc-callback-assembly-20261012/static-controls/selection.json,0,json,__SCK__table,field_xor
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].allows_null,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].btf_prototype,17
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].btf_storage_type,21
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].btf_variable,35
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].function,caller
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].instruction,2
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].call_sites[0].line,19
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].definition,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].definition_sites.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].definition_sites[0].line,13
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].direct_stores.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.allows_null,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.constant,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.known_functions.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.known_functions[0],first_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.operand,@first_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.origins.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].initial.unknown.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].ir_prototype,i64 (i64)
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].iterator,
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].key,__SCK__nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets.length,3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].btf_prototype,6
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].btf_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].definition,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].function,stored_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[0].ir_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].btf_prototype,2
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].btf_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].definition,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].function,first_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[1].ir_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].btf_prototype,4
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].btf_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].definition,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].function,second_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].known_targets[2].ir_prototype_matches,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].probe_registration_sites.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype.id,17
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters[0].name,
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype.parameters[0].type,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype.return_type,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].prototype_source,trampoline_definition
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].tracepoint,
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].trampoline,__SCT__nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].unknown.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].unknown[0],unattributed_memory_writes
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].function,update_from
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].instruction,4
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].line,16
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.allows_null,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.constant,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions.length,2
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions[0],second_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.known_functions[1],stored_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.operand,update_from:instruction:3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].function,update_from
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].instruction,3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].kind,field_effect
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].line,16
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].member,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].name,struct methods.run
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.origins[0].record,10
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.unknown.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_effects[0].value.unknown[0],unattributed_memory_writes
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].function,update_from
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].instruction,4
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.allows_null,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.constant,true
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.known_functions.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.operand,@__SCK__nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins[0].kind,value
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.origins[0].operand,@__SCK__nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.unknown.length,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].key.unknown[0],unresolved_value
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].line,16
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.allows_null,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.constant,false
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions.length,3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[0],first_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[1],second_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.known_functions[2],stored_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.operand,update_from:instruction:3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins.length,4
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].address,update_from:instruction:2
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].base,update_from:argument:0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].btf_type,13
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].byte_offset,8
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].function,update_from
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].instruction,3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].kind,load
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[0].line,16
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].byte_offset,16
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].kind,field_initializer
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].object,nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].record_type,10
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[1].value,@second_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].byte_offset,8
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].kind,field_initializer
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].object,wrapped
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].record_type,10
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[2].value,@first_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].address,"getelementptr inbounds (%struct.holder, ptr @nested, i64 0, i32 1, i32 1)"
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].byte_offset,8
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].directory,/workspaces/repository
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].file,tools/componentizer/static_calls/subobject_fixture.c
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].function,store_nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].instruction,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].kind,field_store
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].line,18
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].record_type,10
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].source_object,nested
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.origins[3].value,@stored_target
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown.length,2
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown[0],memory_flow
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,bindings[0].update_sites[0].value.unknown[1],mutable_memory
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,llvm,18.1.3
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,registered_object_tables.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,registration_effects.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,schema,1
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,unassociated_updates.length,0
+sc-callback-assembly-20261012/static-controls/subobjects.json,0,json,update_site_count,1
+sc-callback-assembly-20261012/static-test.log,29,observation,text,"Void static NULL compiles as a no-op state; arguments, source NULL and binding identity survive republishing; non-void/open/non-nullable NULL selections refuse: pass"
+sc-callback-assembly-20261012/static-test.log,30,observation,text,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+sc-callback-assembly-20261012/static-test.log,31,observation,text,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+sc-callback-assembly-20261012/static-test.log,32,observation,text,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+sc-callback-assembly-20261012/static-test.log,33,observation,text,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+sc-callback-assembly-20261012/static-test.log,34,observation,text,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+sc-callback-assembly-20261012/static-test.log,35,observation,text,Symbolic module/inline assembly writers keep private update destinations open without dropping known keys: pass
+sc-callback-assembly-20261012/static-test.log,36,observation,text,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+sc-callback-assembly-20261012/static-test.log,37,observation,text,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+sc-callback-assembly-20261012/static-test.log,38,observation,text,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+sc-callback-assembly-20261012/static-test.log,39,observation,text,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+sc-callback-assembly-20261012/static-test.log,40,observation,text,Static update uses copied source field effects; unknown writers remain open: pass
+sc-callback-assembly-20261012/static-test.log,41,observation,text,Nested record/union initializer leaves and nested source stores retained: pass
+sc-callback-assembly-20261012/static-verdict.json,0,json,exit_code,0
+sc-callback-assembly-20261012/unclobbered-native-writes.log,206,observation,text,0000000000000280:  R_X86_64_PC32	object_result-0x4
+sc-callback-assembly-20261012/unclobbered-native-writes.log,216,observation,text,000000000000029a:  R_X86_64_PC32	object_result-0x4
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,.length,2
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].btf_variable,37399
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].closed,true
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].encoded,true
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].object,delay_fn
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].prototype,3488
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers.length,7
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[0],__const_udelay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[1],__delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[2],calibrate_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[3],read_current_timer
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[4],timer_irq_works
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[5],tsc_enable_sched_clock
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readers[6],use_tsc_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].readonly,false
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].targets.length,3
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].targets[0],delay_halt
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].targets[1],delay_loop
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].targets[2],delay_tsc
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].unknown.length,0
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers.length,7
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[0],bsp_init_amd
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[1],bsp_init_hygon
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[2],tsc_enable_sched_clock
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[3],use_mwaitx_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[4],use_tpause_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[5],use_tsc_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[0].writers[6],x86_late_time_init
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].btf_variable,37401
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].closed,true
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].encoded,true
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].object,delay_halt_fn
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].prototype,13131
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].readers.length,1
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].readers[0],delay_halt
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].readonly,false
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].targets.length,2
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].targets[0],delay_halt_mwaitx
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].targets[1],delay_halt_tpause
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].unknown.length,0
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers.length,5
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers[0],bsp_init_amd
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers[1],bsp_init_hygon
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers[2],use_mwaitx_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers[3],use_tpause_delay
+sc-callback-assembly-20261012/wk-global-readback.json,0,json,[1].writers[4],x86_late_time_init
+sc-callback-assembly-20261012/wk-status-readback.md,15,observation,text,"Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation completed: **17,650/20,965 originals**, **484 auxiliaries**, original delta **+7/−0** across compiler/guest context ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-compiler-context-delta.csv)); named verdicts/closure pending on U’s refreshed L1 image `1d1d9af62b94`."
+sc-callback-assembly-20261012/wk-status-readback.md,17,observation,text,Delta from previous full run on the same IR/BTF/guest image: compiled +5 (5 gained/0 lost); own-body admitted -10 (6 gained/16 lost); closure-complete -8 (5 gained/13 lost). No per-rule attribution.
+sc-callback-assembly-20261012/wk-status-readback.md,26,observation,text,| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2189 | SC |
+sc-callback-assembly-20261012/wk-status-readback.md,28,observation,text,| pointer_provenance: # invalid mem access 'mem_or_null' | 340 | V |
+sc-callback-assembly-20261012/wk-status-readback.md,29,observation,text,| inline assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required | 306 | P |
+sc-callback-assembly-20261012/wk-status-readback.md,29,field,opcode,TRAP;
+sc-callback-assembly-20261012/wk-status-readback.md,31,observation,text,| loop_bound: infinite loop detected at insn # | 199 | U |
+sc-callback-assembly-20261012/wk-status-readback.md,33,observation,text,| pointer_provenance: # invalid mem access 'scalar' | 128 | V |
+sc-callback-assembly-20261012/wk-status-readback.md,38,observation,text,"U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T210138Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained."
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,regular_files,1912
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,member_bytes,56243904
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..h,195
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..cpp,139
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..json,536
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..log,127
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..so,5
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..bc,445
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..ll,194
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..o,196
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions.[no suffix],19
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..csv,5
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..btf,30
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..area,2
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..c,4
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..elf,3
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..lds,3
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..txt,1
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..md,6
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,extensions..py,2
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,5
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,160
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,36
+sc-callback-assembly-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_2,3

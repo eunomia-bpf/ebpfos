@@ -1,0 +1,133 @@
+member,line_in_preview,record,key,value
+u-cpu-link-repair-20261012/diff-fixed-read-adapter.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/read-adapter"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/prepared.bc"", ""read_cpu_number"", ""bpf"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-fixed-read-adapter.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/host-percpu.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/whole_kernel/test_load_driver_percpu.py"", ""--driver"", ""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--baseline"", ""/workspaces/repository/.build/u-core-cpu/products/driver"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux""], ""rc"": 0}"
+u-cpu-link-repair-20261012/host-percpu.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/compile.json.gz,0,json,.length,2
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[0].arm,baseline
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[0].function,_prb_read_valid
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[0].stage,assembly-requirements
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+"
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[1].arm,fixed
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[1].function,_prb_read_valid
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[1].stage,compiled
+u-cpu-link-repair-20261012/compile.json.gz,0,json,[1].diagnostic,
+u-cpu-link-repair-20261012/diff-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_number_source.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-source.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/fixed-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/source.bc"", ""--entry"", ""_prb_read_valid"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/fixed-driver.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-fixed-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""--entry"", ""read_cpu_number"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/fixed/prepared.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-fixed-prepare.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv.length,16
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[2],-cpu
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[3],host
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[4],-smp
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[5],4
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[6],-m
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[7],1024
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[8],-kernel
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[10],-initrd
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-link-repair/prb-fixed-initramfs.gz
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[12],-append
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[14],-nographic
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-link-repair-20261012/prb-fixed-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-link-repair-20261012/diff-bpf-adapter.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/read-adapter"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""read_cpu_number"", ""bpf"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/bpf.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-bpf-adapter.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv.length,16
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[3],host
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[5],4
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-link-repair/cpu-diff-bpf-initramfs.gz
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-link-repair-20261012/cpu-diff-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv.length,16
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[3],host
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[4],-smp
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[5],4
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[6],-m
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[7],1024
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-link-repair/cpu-diff-native-initramfs.gz
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[12],-append
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-link-repair-20261012/cpu-diff-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-link-repair-20261012/diff-baseline-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-cpu-regressions/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""--entry"", ""read_cpu_number"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/baseline/prepared.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-baseline-prepare.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/differential.json.gz,0,json,records,1024
+u-cpu-link-repair-20261012/differential.json.gz,0,json,cpus,4
+u-cpu-link-repair-20261012/differential.json.gz,0,json,records_per_cpu,256
+u-cpu-link-repair-20261012/differential.json.gz,0,json,differences,0
+u-cpu-link-repair-20261012/differential.json.gz,0,json,packet_guards,5
+u-cpu-link-repair-20261012/differential.json.gz,0,json,native_private_template,true
+u-cpu-link-repair-20261012/differential.json.gz,0,json,bpf_original_cpu_slot,true
+u-cpu-link-repair-20261012/differential.json.gz,0,json,annotations_added,0
+u-cpu-link-repair-20261012/host-sret.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/whole_kernel/test_load_driver_sret.py"", ""--driver"", ""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--baseline"", ""/workspaces/repository/.build/u-core-cpu/products/driver"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux""], ""rc"": 1}"
+u-cpu-link-repair-20261012/host-sret.log.gz,1,json_log_field,rc,1
+u-cpu-link-repair-20261012/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-cpu-link-repair/snapshot/tools/componentizer/whole_kernel/batch_driver.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/driver""], ""rc"": 0}"
+u-cpu-link-repair-20261012/build.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/build.log.gz,1,field,std,"c++17"","
+u-cpu-link-repair-20261012/build.log.gz,1,field,std,"c++17"","
+u-cpu-link-repair-20261012/diff-baseline-read-adapter.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/read-adapter"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/baseline/prepared.bc"", ""read_cpu_number"", ""bpf"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/baseline/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-baseline-read-adapter.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-bpf-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""--entry"", ""read_cpu_number"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/bpf.bc""], ""rc"": 2}"
+u-cpu-link-repair-20261012/diff-bpf-entry.log.gz,1,json_log_field,rc,2
+u-cpu-link-repair-20261012/read-adapter-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/.build/u-cpu-link-repair/read-adapter.cpp"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/read-adapter""], ""rc"": 0}"
+u-cpu-link-repair-20261012/read-adapter-build.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/read-adapter-build.log.gz,1,field,std,"c++17"","
+u-cpu-link-repair-20261012/read-adapter-build.log.gz,1,field,std,"c++17"","
+u-cpu-link-repair-20261012/diff-native-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""--entry"", ""read_cpu_number"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.bc"", ""--native""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-native-entry.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_number_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/bpf-executor""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/baseline-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-cpu-regressions/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/source.bc"", ""--entry"", ""_prb_read_valid"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/baseline/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/baseline-driver.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-native-adapter.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/read-adapter"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/source.bc"", ""read_cpu_number"", ""native"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-native-adapter.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.o""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-native-object.log.gz,1,field,relocation-model,"pic"","
+u-cpu-link-repair-20261012/diff-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-link-repair-20261012/diff-native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-link-repair-20261012/host-sret-fixed.log.gz,1,observation,text,"{""argv"": [""python3"", ""tools/componentizer/whole_kernel/test_load_driver_sret.py"", ""--driver"", "".build/u-cpu-link-repair/driver"", ""--btf"", "".build/u-cpu-image-172/fixture-free-image/vmlinux""], ""rc"": 0}"
+u-cpu-link-repair-20261012/host-sret-fixed.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_number_execute.cpp"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/native-executor""], ""rc"": 0}"
+u-cpu-link-repair-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/fixed-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-cpu-regressions/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-link-repair/fixed/sites""], ""rc"": 0}"
+u-cpu-link-repair-20261012/fixed-fields.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/inspect-no-output/diff-baseline-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-cpu-regressions/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/bpf.bc"", ""--inspect"", ""--out"", ""/workspaces/repository/.build/u-cpu-link-repair/differential/baseline/source.bc""], ""rc"": 0}"
+u-cpu-link-repair-20261012/inspect-no-output/diff-baseline-prepare.log.gz,1,json_log_field,rc,0
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,rc,-13
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,errno,13
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,stage,load
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,load_instructions,799
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,global_functions,0
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,verifier_log_bytes,224785
+u-cpu-link-repair-20261012/load/prb.json.gz,0,json,verifier_log_full,false
+u-cpu-link-repair-20261012:artifact-counts,0,json,regular_files,78
+u-cpu-link-repair-20261012:artifact-counts,0,json,member_bytes,31009797
+u-cpu-link-repair-20261012:artifact-counts,0,json,extensions..gz,78
