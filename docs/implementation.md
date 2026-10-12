@@ -286,8 +286,18 @@ All 4,728 separate-native/JIT comparisons retain the Boolean result,
 short-circuit exits and 227,100 ordered reads, zero errors. Primitive and
 sixteen-call group verify independently at 287/406 processed instructions;
 unsplit rejects for an infinite loop. Typed memory, RCU lifetime and compiled
-re-entry remain open. Next ranked question: returning steps for `strrchr`
-(12,266 overlapping compiled callers in the priority table).
+re-entry remain open.
+The [last-match string returning steps](../experiments/proto/strrchr-verified-steps/README.md)
+retain the actual `strrchr` pointer result and all 394,962 ordered byte reads
+across 2,104 separate-native/JIT comparisons, zero errors. A 112-byte record
+retains earlier candidates; the result cell stays untouched across all
+208,317 pending returns. Primitive and sixteen-call group verify independently
+at 111/174 processed instructions; unsplit rejects for an infinite loop.
+Typed string lifetime, typed result transport and compiled re-entry remain open.
+Rank twelve's source-bound question is already measured by
+[core-mask-unfold](../experiments/proto/core-mask-unfold/README.md).
+Next unmeasured ranked question: `ktime_get_coarse_real_ts64_mg`
+(12,265 overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

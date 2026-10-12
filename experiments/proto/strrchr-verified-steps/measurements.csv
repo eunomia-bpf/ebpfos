@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,record_bytes,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,byte_reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,142,1000000,9,9,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 30,results/proto-strrchr-verified-steps-20261012-01
+1,0,93,493,112,111,1000000,8,8,0,1,0,1052,196429,199585,197481,8192,0,,results/proto-strrchr-verified-steps-20261012-01
+16,0,156,778,112,174,1000000,16,16,0,1,1,1052,11888,15044,197481,8192,0,,results/proto-strrchr-verified-steps-20261012-01
