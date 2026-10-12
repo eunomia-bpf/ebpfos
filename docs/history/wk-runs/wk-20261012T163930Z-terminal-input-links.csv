@@ -17376,3 +17376,12 @@ terminal,9996,paired_allocated_bytes,372736
 terminal,9997,paired_allocated_bytes,544768
 terminal,9998,paired_allocated_bytes,270336
 terminal,9999,paired_allocated_bytes,270336
+outcome,,linked,34748
+outcome,,already_linked,0
+outcome,,missing_blob,0
+outcome,,invalid_blob,0
+outcome,,released_bytes,6329044992
+outcome,,decoded_link_readbacks,34748
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
+outcome,,disk_used_percent,81.42485984190026
