@@ -16,3 +16,6 @@ actual cleanup scope,hub_closure_delta,0
 active full wave,preparation_progress,21500
 active full wave,units,21577
 active full wave,admission_closure,pending
+active full wave,preparation_complete,true
+active full wave,compiled_original_and_auxiliary,18440
+active full wave,stock_load_candidates,18437
