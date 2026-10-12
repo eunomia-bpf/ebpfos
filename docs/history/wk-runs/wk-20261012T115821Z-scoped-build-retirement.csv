@@ -6,3 +6,10 @@ inventory,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,act
 inventory,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,board_verdict_records_crc_valid,4
 retained,results/wk-hubs-20261012T124925375596Z/result.json.gz,sha256,5eca23538e41daa101c5428d05645d288e77551b45588e869d20db201ae3cfdc
 retained,results/wk-hubs-20261012T124925375596Z/hub-comparison.json.gz,sha256,226e31fc8ad5ed11378f0ab08caba8f5de9fcf394e46be71fb6e469f616e77d9
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,state,retired
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,removed_file_count,573
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,removed_allocated_bytes,517824512
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,retained_hashes_unchanged,True
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,disk_used_percent,84.19177028593909
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,compiler_calls,0
+outcome,/workspaces/repository/.build/wk-hub-checks/20261012T124925375596Z,kvm_calls,0
