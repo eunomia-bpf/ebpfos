@@ -16,3 +16,6 @@ annotations,added,0,U total1
 identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
 identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
 identity,fixture,78be333df63e3881b04ab9cd17a0a5575db0d14413ca16e52834c1311f3d5e55,SHA-256
+wk_containing,revision,a50c7c3eedf0,contains d1595a861; actual zone/ring scoped feedback
+wk_containing,selected_hub_delta,0/0/0,same image/BTF; no isolated attribution
+wk_containing,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b,older image; no new untrusted/nonnull kernel acceptance

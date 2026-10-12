@@ -39,7 +39,11 @@ proving the containing object alone cannot bound it. Ring argument zero retains
 nullable descriptor field and construction/publication obligations remain open.
 The priority source slices retain these original address operations.
 
-Latest completed containing WK `247a802af5d4` precedes this change and reports
-six-hub delta 0/0/0 on image `5685a9928bbe`. Both priority bodies still reject
-nullable pointers. The next containing WK measurement is required for
-acceptance. **Annotations added 0; U total 1.**
+[Containing WK `a50c7c3eedf0`](../../docs/history/wk-runs/wk-hubs-20261012T160501385187Z.md)
+includes `d1595a861` and reports six-hub delta **0/0/0** on image
+`5685a9928bbe`, with unchanged zone/ring nullable-pointer refusals. It measures
+13 required units, twelve emitted and four admitted/closed callee bodies; those
+four are not hub gains. It supplies containing non-regression feedback, without
+isolated attribution or acceptance of the new kernel's untrusted/non-null
+pair on that older image. The separate source fixture above uses the actual
+new image. **Annotations added 0; U total 1.**

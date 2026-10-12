@@ -253,3 +253,11 @@ The [new-guest hub check/CSV](../history/wk-runs/wk-hubs-20261012T121333212466Z.
 The [scoped-build inventory/CSV](../history/wk-runs/wk-20261012T115821Z-scoped-build-retirement.md) repeats optional-field readback failure: unavailable APIC binding rows have no `measurement` member. Its first host inventory stops before deletion; the corrected receipt projection includes only actual verdict keys. Missing measurements remain unavailable, rather than fabricated verifier receipts. The [candidate-copy receipt readback/CSV](../history/wk-runs/wk-20261012T115821Z-copy-candidate-readback.md) additionally distinguishes machine `not_checked` from displayed `not checked`: the first host assertion mixes these layers and stops. Corrected parsing confirms the copy root admits before its real helper rejects, while capped nofault output has no named-body check. Compare schema values at their own layer; retain the same admitted/unmeasured distinctions.
 
 The [full preparation handoff/CSV](../history/wk-runs/wk-20261012T115821Z-verification-handoff.md) records three independently emitted originals whose linked codegen instead fails in retained `bad_inode_rename2` with a six-argument stack ABI. All 18,807 unit emissions do not imply 18,807 load objects: only 18,804 are prepared. Preserve the exact failing function and linked-stage diagnostic; the three requested roots have no KVM load and remain unmeasured, rather than caller rejections or uncompiled-unit claims.
+
+The [closed-cell scoped check/CSV](../../experiments/u-imports/global-pointer-cells-20261012.md)
+exposed a separate interface trap: `batch_units --prepare` ignored extraction
+selectors and wrote its full transformed module before returning. It now
+rejects selection/range/shard/inventory flags in that mode before input parsing;
+apply them during extraction. Eight rejected option combinations and existing
+selection controls pass. Corrected extraction retains only the two priority
+bodies; preparation output supplies neither compilation nor admission counts.

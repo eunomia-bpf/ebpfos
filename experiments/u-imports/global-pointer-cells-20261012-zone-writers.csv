@@ -1,0 +1,4 @@
+scope,function,path,line,field,value,nonnull,reason
+current-source named direct assignments,setup_zone_pageset,kernel/mm/page_alloc.c,6091,zone.per_cpu_zonestats,alloc_percpu(struct per_cpu_zonestat),0,GFP_KERNEL allocator can return NULL; no source NULL branch
+current-source named direct assignments,zone_pcp_init,kernel/mm/page_alloc.c,6187,zone.per_cpu_zonestats,&boot_zonestats,1,fixed original per-CPU boot object; lifetime/binding separate
+current-source named direct assignments,zone_pcp_reset,kernel/mm/page_alloc.c,7349,zone.per_cpu_zonestats,&boot_zonestats,1,fixed original per-CPU boot object; lifetime/binding separate

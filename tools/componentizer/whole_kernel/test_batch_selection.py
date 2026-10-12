@@ -9,6 +9,20 @@ import unittest
 UNITS=Path(os.environ['WK_UNITS']).resolve()
 
 class Selection(unittest.TestCase):
+    def test_preparation_does_not_ignore_extraction_scope(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            for options in [('--select','1'),('--select-function','wanted'),
+                            ('--limit','1'),('--start','1'),('--count','1'),
+                            ('--shards','2'),('--shards','2','--shard','1'),('--inventory',)]:
+                with self.subTest(options=options):
+                    out=work/'output'
+                    result=subprocess.run([UNITS,'--input',work/'missing.bc','--out',out,
+                                           '--prepare',*options],capture_output=True,text=True)
+                    self.assertEqual(result.returncode,2)
+                    self.assertIn('apply selection/range/shard/inventory options during extraction',result.stderr)
+                    self.assertFalse(out.exists())
+
     def test_selection_keeps_the_original_indices(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

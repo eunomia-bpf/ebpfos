@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <vector>
 #ifdef NATIVE
@@ -20,6 +21,11 @@ int main(int argc, char **argv) {
     int rc = bpf_object__load(object);
     std::ofstream("/output/execute.verifier") << log.data();
     if (rc) return 4;
+    if (!std::strcmp(argv[2], "--load-only")) {
+        std::printf("LOAD_ONLY admitted=1 executed=0\n");
+        bpf_object__close(object);
+        return 0;
+    }
     auto *program = bpf_object__find_program_by_name(object, "argument_reader");
     if (!program) return 5;
 #endif
@@ -35,9 +41,15 @@ int main(int argc, char **argv) {
         if (bpf_prog_test_run_opts(bpf_program__fd(program), &run) || run.retval) return 7;
 #endif
         uint64_t expected = (value << 17) ^ (value >> 11) ^ (value * 33);
+#ifdef RETURN_ONLY
+        if (data[0] != value || data[1] != 0) return 8;
+        std::printf("CHECK,%u,%llu,return=0,guard=%llu\n", cases,
+            (unsigned long long)value, (unsigned long long)data[1]);
+#else
         if (data[0] != value || data[1] != expected) return 8;
         std::printf("READ,%u,%llu,%llu\n", cases,
             (unsigned long long)value, (unsigned long long)data[1]);
+#endif
         ++cases;
     }
     if (std::ferror(input)) return 9;

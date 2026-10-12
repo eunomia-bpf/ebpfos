@@ -1,0 +1,27 @@
+scope,item,value,detail
+host,cell_controls,56,all-writer and memory-effect refusal controls
+host,integrated_argument_controls,9,before/after loads and stale fact invalidation; no LLVM nonnull
+host,argument_compatibility,65,existing source argument proofs retained
+host,assembly_compatibility,29,physical caller closure preserved
+host,contract_compatibility,13,existing argument contracts preserved
+host,extraction_tests,3,includes8 rejected preparation scope combinations
+fixture,cell_loads,1,all initializer/writer targets checked
+fixture,generated_arguments,1,checked untrusted/nonnull argument
+kvm,optimized_processed,36,executed valid fixture
+kvm,before_opt_processed,41,load only; actual backend forwards original pointer
+differential,checked_source_verdicts,2048,full64-bit source comparison; return0 and both input words match separate native
+source,pointer_cells,6206,readonly complete linked source inventory
+source,proved_cell_loads,0,unresolved writes and machine effects retained
+source,argument_candidates,813,unchanged 29820 source pointer formals
+source,prb_loads,46,ordinary pointer loads
+source,prb_stores,1,ordinary full-width store
+source,prb_targets,2,initializer/store original strong objects; closure stillopen
+source,prb_inferred,0,open_machine_effect; not a field phase proof
+source,zone_named_writers,3,not complete census; one unchecked nullable allocation
+source,zone_field_nonnull,0,nullable allocation cannot certify CPU pointee
+scope,extracted_originals,2,only zone/ring selected; compilation/admission not run
+originals,admission_gains,0,next WK containing measurement required
+annotations,added,0,U total1
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,d5b2c9559bc15539f6023916243071385b80c5eedd4317b2228b842d2ed390d2,SHA-256

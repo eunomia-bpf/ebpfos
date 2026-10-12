@@ -27,11 +27,11 @@ def command(name, arguments):
     return result.stdout
 
 
-def main():
+def main(source_name='image_address_equality_source.c', label='address-equality', optimize=False):
     BUILD.mkdir(parents=True, exist_ok=True)
     RAW.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'tests/typed-kernel-memory'
-    source = fixture / 'image_address_equality_source.c'
+    source = fixture / source_name
     includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include',
                 '-I', ROOT / 'kernel/tools/include/uapi']
     flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
@@ -46,13 +46,21 @@ def main():
     command('prepare-build', ['clang++-18', *flags, '-std=c++17', '-O2', *includes,
         fixture / 'image_nonnull_prepare.cpp', '-l:libbpf.so.1', '-o', BUILD / 'prepare'])
     command('prepare', [BUILD / 'prepare', BUILD / 'ssa.bc', BUILD / 'contract.bc'])
+    generated = BUILD / 'contract.bc'
+    if optimize:
+        command('unoptimized-codegen', ['llc-18', '-mtriple=bpf', '-filetype=obj',
+            generated, '-o', BUILD / 'unoptimized.o'])
+        command('ordinary-optimization', ['opt-18', '-passes=default<O2>', generated,
+            '-o', BUILD / 'optimized.bc'])
+        generated = BUILD / 'optimized.bc'
     command('codegen', ['llc-18', '-mtriple=bpf', '-filetype=obj',
-        BUILD / 'contract.bc', '-o', BUILD / 'fixture.o'])
+        generated, '-o', BUILD / 'fixture.o'])
     command('native-source-build', ['clang-18', '-O2', '-c', source, '-o', BUILD / 'native.o'])
+    result_mode = ['-DRETURN_ONLY'] if optimize else []
     command('native-build', ['clang++-18', '-std=c++17', '-O2', '-static', '-DNATIVE',
-        fixture / 'image_nonnull_execute.cpp', BUILD / 'native.o', '-o', BUILD / 'native'])
+        *result_mode, fixture / 'image_nonnull_execute.cpp', BUILD / 'native.o', '-o', BUILD / 'native'])
     command('execute-build', ['clang++-18', '-std=c++17', '-O2', '-static', *includes,
-        fixture / 'image_nonnull_execute.cpp', *libs, '-o', BUILD / 'execute'])
+        *result_mode, fixture / 'image_nonnull_execute.cpp', *libs, '-o', BUILD / 'execute'])
     values = [0, 1, 2, 0x7fffffffffffffff, 0x8000000000000000, 0xffffffffffffffff]
     generator = random.Random(20261012)
     values += [generator.getrandbits(64) for _ in range(2048 - len(values))]
@@ -67,19 +75,26 @@ def main():
     guests.BUILD.mkdir(parents=True, exist_ok=True)
     image = ROOT / '.build/u-image-nonnull/image/arch/x86/boot/bzImage'
     native_image = CANONICAL / 'image.bzImage'
-    native = guests.guest('address-equality-native', native_image,
+    native = guests.guest(label + '-native', native_image,
         '/native unused /inputs > /output/native.csv 2> /output/native.err\n'
         'echo $? > /output/native.rc', [(BUILD / 'native', 'native'), (BUILD / 'inputs', 'inputs')])
-    candidate = guests.guest('address-equality-candidate', image,
+    controls = ''
+    files = [(BUILD / 'execute', 'execute'), (BUILD / 'fixture.o', 'fixture.o'), (BUILD / 'inputs', 'inputs')]
+    if optimize:
+        files.append((BUILD / 'unoptimized.o', 'unoptimized.o'))
+        controls = '/execute /unoptimized.o --load-only > unoptimized.txt 2> unoptimized.err\n' \
+                   'echo $? > unoptimized.rc\n/bin/busybox mv execute.verifier unoptimized.verifier\n'
+    candidate = guests.guest(label + '-candidate', image,
         '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\n'
-        'cd /output\n/execute /fixture.o /inputs > bpf.csv 2> bpf.err\necho $? > bpf.rc',
-        [(BUILD / 'execute', 'execute'), (BUILD / 'fixture.o', 'fixture.o'), (BUILD / 'inputs', 'inputs')])
+        'cd /output\n' + controls + '/execute /fixture.o /inputs > bpf.csv 2> bpf.err\necho $? > bpf.rc', files)
+    if optimize and candidate['unoptimized.rc'].strip() != b'0':
+        raise RuntimeError('before-opt load control failed; never executed')
     for output, name in [(native, 'native'), (candidate, 'bpf')]:
         if output[name + '.rc'].strip() != b'0':
             raise RuntimeError(name + ' failed: ' + output.get(name + '.err', b'').decode())
     if native['native.csv'] != candidate['bpf.csv']:
         raise RuntimeError('separate-native differential mismatch')
-    print('ADDRESS_EQUALITY_DIFFERENTIAL matches=2048 separate_native=1')
+    print(label.upper().replace('-', '_') + '_DIFFERENTIAL matches=2048 separate_native=1')
     identities = {name: hashlib.file_digest(path.open('rb'), 'sha256').hexdigest()
         for name, path in [('candidate_image', image), ('native_image', native_image),
                            ('fixture', BUILD / 'fixture.o')]}

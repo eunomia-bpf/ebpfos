@@ -30,6 +30,9 @@ struct ImageNonnullOptions {
   // Literal assembler symbol references are not LLVM Value uses. The image
   // preparation supplies their open targets and unresolved call scope here.
   std::function<bool(const llvm::Function &)> openCallers;
+  // All initializers/writers and escapes of this original global cell must
+  // already be closed. Address nullability grants no modeled pointee.
+  std::function<bool(const llvm::LoadInst &)> nonnullGlobalLoad;
 };
 struct ImageNonnullArgument {
   llvm::Function *function = nullptr;
@@ -295,6 +298,8 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
     if (auto *argument = dyn_cast<Argument>(candidate))
       result = inferred.count(argument) || checkedNonnullArgument(*argument) ||
           (options.checkedNonnull && options.checkedNonnull(*argument));
+    else if (auto *load = dyn_cast<LoadInst>(candidate))
+      result = options.nonnullGlobalLoad && options.nonnullGlobalLoad(*load);
     else if (auto *cast = dyn_cast<BitCastOperator>(candidate)) result = prove(cast->getOperand(0));
     else if (auto *select = dyn_cast<SelectInst>(candidate))
       result = prove(select->getTrueValue()) && prove(select->getFalseValue());

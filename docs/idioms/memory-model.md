@@ -300,4 +300,14 @@ dominating equality to a known member. Invalid/variable/wrapped offsets refuse;
 source instructions and all actual caller checks remain. Sixty-five argument
 controls and 2,048 fresh separate-native records pass. Canonical candidates
 remain 813; zone indices/physical callers and ring phases remain unresolved,
-with no original gain or annotation. Next containing WK acceptance pending.
+with no original gain or annotation. Containing WK `a50c7c3eedf0` reports
+0/0/0 on its older image; new-kernel contract acceptance stays separate.
+
+[Closed global pointer cells/CSV](../../experiments/u-imports/global-pointer-cells-20261012.md)
+feed the same checked caller inference after initializer/every-writer, address
+escape and memory-effect closure. A NULL writer invalidates all load facts;
+scalar pointer bits acquire no verifier pointer type. Fifty-six cell and nine
+integrated controls plus 2,048 separate-native checked returns pass. Real `prb`
+machine writers and the zone's unchecked nullable CPU allocation remain open;
+no field promotion, phase/lifetime grant or annotation follows. Original gains
+0, next containing WK acceptance pending.

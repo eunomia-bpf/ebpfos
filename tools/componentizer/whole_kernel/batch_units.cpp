@@ -10,6 +10,7 @@
 #include "../idioms/percpu_sources.h"
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/image_nonnull_assembly.h"
+#include "../idioms/image_global_pointer_cells.h"
 #include "../idioms/percpu_selection.h"
 #include "../idioms/address_value_arguments.h"
 #include "../idioms/scalar_index_arguments.h"
@@ -182,6 +183,11 @@ public:
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   if (!Shards || Shard >= Shards) return 2;
+  if (Prepare && (!Select.empty() || !SelectFunctions.empty() || Limit || Start || Count ||
+                  Shard || Shards != 1 || Inventory)) {
+    errs() << "--prepare writes the complete prepared module; apply selection/range/shard/inventory options during extraction\n";
+    return 2;
+  }
   LLVMContext context; SMDiagnostic error;
   bool lazy = LazyInput && !Prepare && !Inventory && LinkerMap.empty();
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
@@ -269,10 +275,17 @@ int main(int argc, char **argv) {
     options.completeImage = true;
     auto assembly = ebpfos::collectImageNonnullAssembly(*source);
     options.openCallers = [&](const Function &function) { return assembly.opens(function); };
+    ebpfos::ImageGlobalCellOptions cellOptions;
+    cellOptions.completeImage = true;
+    auto cells = ebpfos::collectImageGlobalPointerCells(*source, cellOptions);
+    options.nonnullGlobalLoad = [&](const LoadInst &load) {
+      return ebpfos::globalCellNonnullAt(load, cells);
+    };
     auto nonnull = ebpfos::inferImageNonnullArguments(*source, options);
     errs() << "IMAGE_NONNULL_ARGUMENTS arguments=" << nonnull.inferred
            << " rounds=" << nonnull.rounds
-           << " assembly_open_exports=" << assembly.openExportedScope << '\n';
+           << " assembly_open_exports=" << assembly.openExportedScope
+           << " closed_global_cell_loads=" << cells.nonnullLoads.size() << '\n';
   }
   // Callee bodies are available here and become declarations in each unit.
   // Retain the compiler's required scalar-object ABI across that boundary.

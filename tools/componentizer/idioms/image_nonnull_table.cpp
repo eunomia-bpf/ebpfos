@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "image_nonnull_arguments.h"
 #include "image_nonnull_assembly.h"
+#include "image_global_pointer_cells.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/ModuleSlotTracker.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/FileSystem.h"
 using namespace llvm;
 static cl::opt<std::string> Input(cl::Positional, cl::Required, cl::desc("linked source IR"));
 static cl::opt<bool> Complete("complete-image",cl::desc("close noninterposable definitions within this complete image"));
 static cl::list<std::string> Explain("explain",cl::desc("emit source caller facts for this definition to stderr"));
+static cl::opt<std::string> CellTable("global-pointer-cells",cl::desc("write closed global pointer cell facts to this TSV"));
 static std::string operandText(Value *value, ModuleSlotTracker &slots) {
   std::string text; raw_string_ostream output(text);
   value->printAsOperand(output,true,slots); output.flush();
@@ -37,6 +40,21 @@ int main(int argc,char **argv) {
   ebpfos::ImageNonnullOptions options; options.completeImage = Complete;
   auto assembly = ebpfos::collectImageNonnullAssembly(*module);
   options.openCallers = [&](const Function &function) {return assembly.opens(function);};
+  ebpfos::ImageGlobalCellOptions cellOptions; cellOptions.completeImage = Complete;
+  auto cells = ebpfos::collectImageGlobalPointerCells(*module,cellOptions);
+  options.nonnullGlobalLoad = [&](const LoadInst &load) {return ebpfos::globalCellNonnullAt(load,cells);};
+  if (!CellTable.empty()) {
+    std::error_code failure; raw_fd_ostream output(CellTable,failure);
+    if (failure) {errs() << failure.message() << '\n';return 2;}
+    output << "cell\tloads\tstores\tinitializer_nonnull\tstores_nonnull\tclosed\tinferred_nonnull\ttargets\treason\n";
+    for (const auto &cell : cells.cells)
+      output << cell.cell->getName() << '\t' << cell.loads.size() << '\t' << cell.stores.size()
+             << '\t' << unsigned(cell.initializerNonnull) << '\t' << unsigned(cell.storesNonnull)
+             << '\t' << unsigned(cell.closed) << '\t' << unsigned(cell.inferred) << '\t'
+             << cell.targets.size() << '\t' << cell.reason << '\n';
+  }
+  errs() << "GLOBAL_POINTER_CELLS\tcells=" << cells.cells.size()
+         << "\tclosed_nonnull_loads=" << cells.nonnullLoads.size() << '\n';
   auto result = ebpfos::inferImageNonnullArguments(*module,options);
   outs() << "function\targument\tcallers\tinferred_nonnull\treason\n";
   SmallPtrSet<const Argument *,32> facts;

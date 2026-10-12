@@ -450,3 +450,13 @@ inside the complete object. A dominating comparison to an embedded member can
 justify `container_of`; a variable zone index still needs its own bound. The
 canonical count stays 813 and both priority functions remain unresolved. Do
 not confuse a non-null containing address with a published non-null field.
+
+The [closed global-cell check/CSV](../../experiments/u-imports/global-pointer-cells-20261012.md)
+found two distinct boundaries: a genuine all-writer source address fact still
+needs actual verifier pointer flow, and a source initializer alone cannot close
+machine writes or published target fields. Its initial load-only prediction
+was wrong because the backend forwarded the stored pointer instead of reloading
+bits; the saved trace and final control retain that valid admission. Unresolved
+external calls cannot be waived by optimizer memory attributes. Volatile loads
+and fences require their actual read/ordering semantics, while nonordinary
+accesses to the cell itself remain refused.

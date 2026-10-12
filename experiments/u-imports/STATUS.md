@@ -20,7 +20,15 @@ default tables stay exact, read promotions 0, annotations +0, original gains 0.
 constant containing-object addresses from dominating source comparisons. 65
 argument controls and 2,048 fresh separate-native records pass; canonical
 candidates stay 813. Zone variable indices/physical callers and ring field
-phases remain unresolved. Original gains 0; annotations +0, next WK check pending.
+phases remain unresolved. Original gains 0; annotations +0. Containing WK `a50c7c3eedf0` reports
+0/0/0 on its older image, with unchanged priority refusals.
+
+[Closed global pointer cells/CSV](global-pointer-cells-20261012.md) feeds
+initializer/every-writer facts into checked caller inference. 56 cell/9 integrated
+controls and 2,048 fresh separate-native checked returns pass. Canonical6,206
+cells yield0 proved loads; `prb` machine writes and zone nullable CPU allocation
+remain open. Two corrected source units extract; ignored preparation selectors
+now refuse before image reads. Original gains0, annotations+0, WK check pending.
 
 Latest completed WK `082200Z`: **17,932 compiled / 3,176 own-body admitted /
 2,866 closure-complete**; +101/+0/+0 versus `032234Z`, with zero named admission or closure losses on the same IR/BTF/guest image. The following selected-body readback retains the earlier `032234Z` context.
