@@ -1,0 +1,10 @@
+id,input,accept,result_offset,reads,input_reads,accept_reads
+0,,,NULL,1,1,0
+83,ba,ab,0,3,1,2
+62,ab,b,1,4,2,2
+64,ab,ba,0,3,1,2
+379,xyQ,Q,2,6,3,3
+359,Qxy,Q,0,2,1,1
+20,a,,NULL,3,2,1
+400,,NULL,NULL,1,1,0
+401,\0unread,NULL,NULL,1,1,0

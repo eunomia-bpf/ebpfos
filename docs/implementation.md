@@ -438,9 +438,17 @@ both arrays, zero errors; all 1,994,108 guard checks pass, including padding.
 One/sixteen-call work falls 228/300→207/290 processed instructions,
 159/222→148/211 BPF slots and 824/1,109→761/1,046 JIT bytes; limits unchanged.
 The fixed diagnostic map shows no total allocation or cycle saving.
-Next compiler question: resume the packed continuation from a different
-record allocation while retaining captured source pointers and read order
-in actual BPF execution. Typed source memory and compiled re-entry remain open.
+The [packed record relocation](../experiments/proto/continuation-record-relocation/README.md)
+executes from two separately allocated 80-byte map values, copying after
+pending returns and invalidating the old record. All 486,761 moves use a
+different actual BPF record address; 989,210 address comparisons and 997,054
+inactive-record checks pass. All 7,844 fixed/moving comparisons preserve
+separate native pointers, 1,854,280 ordered reads and both arrays, zero errors.
+Step/reader/groups verify independently at 256/319 processed instructions,
+limits unchanged. Source objects stay fixed; native controller copy/re-entry
+establishes no typed source lifetime, CPU/context retention or compiled runtime.
+Next compiler question: copy the packed record between these maps in an
+independently verified BPF function, retaining pointers and read order.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

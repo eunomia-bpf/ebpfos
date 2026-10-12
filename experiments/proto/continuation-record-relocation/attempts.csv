@@ -1,0 +1,2 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,0,0,7844,0,packed steps admit; fixed/moving records preserve source behavior; changed addresses and inactive records checked,results/proto-continuation-record-relocation-20261012-01

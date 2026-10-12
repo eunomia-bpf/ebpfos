@@ -1,0 +1,7 @@
+strategy,old_slot,observed_bits,byte_offset,storage_bits
+packed,6,64,48,64
+packed,9,64,56,64
+packed,11,64,64,64
+packed,7,8,72,8
+packed,8,8,73,8
+packed,10,8,74,8

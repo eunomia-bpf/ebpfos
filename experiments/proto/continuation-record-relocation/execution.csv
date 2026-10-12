@@ -1,0 +1,5 @@
+variant,variant_id,quantum,moving,cases,reads,input_reads,accept_reads,calls,pending,relocations,address_checks,inactive_checks,errors,raw
+packed,601,1,0,1961,463570,43082,420488,464308,458425,0,462347,464308,0,results/proto-continuation-record-relocation-20261012-01
+packed,601,1,1,1961,463570,43082,420488,464308,458425,458425,462347,464308,0,results/proto-continuation-record-relocation-20261012-01
+packed,616,16,0,1961,463570,43082,420488,34219,28336,0,32258,34219,0,results/proto-continuation-record-relocation-20261012-01
+packed,616,16,1,1961,463570,43082,420488,34219,28336,28336,32258,34219,0,results/proto-continuation-record-relocation-20261012-01
