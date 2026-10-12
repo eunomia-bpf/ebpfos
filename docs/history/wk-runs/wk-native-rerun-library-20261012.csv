@@ -1,0 +1,8 @@
+metric,value,raw_source
+host_controls_passed,18,readback.json.gz / host-controls.log.gz
+old_default_exists,False,readback.json.gz / host-controls.log.gz
+selected_library,/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,readback.json.gz / host-controls.log.gz
+selected_library_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,readback.json.gz / host-controls.log.gz
+native_rerun_command,python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /var/tmp/sc-native-set-20261012/image --native-set /workspaces/repository/.build/wk-whole-kernel/native-set-120db2307.def,readback.json.gz / host-controls.log.gz
+kvm_calls,0,readback.json.gz / host-controls.log.gz
+active_controller_changed,False,readback.json.gz / host-controls.log.gz

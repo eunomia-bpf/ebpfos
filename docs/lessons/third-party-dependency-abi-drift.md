@@ -25,6 +25,15 @@ Twenty-five host controls and the six-entry prepared inventory readback pass;
 caller prototype checks and whole-image effects remain pending. A successful
 handoff in one controller does not propagate its environment to another.
 
+The [fresh native rerun library repair/CSV](../history/wk-runs/wk-native-rerun-library-20261012.md)
+closes the same path mismatch in the full CLI: the generated command preserves
+image/list arguments but cannot inherit a prior controller's archive override.
+When the sibling source archive is absent, select the existing image archive;
+preserve explicit overrides and existing source/stock layouts. Eighteen host
+controls and actual-library readback match the verified `7adc6c16ff9f` handoff.
+This is library selection, not a new compiler/KVM admission or a replay of the
+earlier frozen compiler snapshot.
+
 ## Root cause
 
 The selected packages changed interface generations or mixed independently installed library sets. The October 4 driver and splitter similarly came from revisions exposing different command-line interfaces, as their retained error shows. The report distinguishes the systemic Thrift port from a missing-header fix.

@@ -101,7 +101,9 @@ def libbpf_archive():
     # L1 adds pre-load field-access options. The stock prebuilt archive drops
     # them even when its callback is compiled with the matching headers.
     if KERNEL_BUILD:
-        return (KERNEL_BUILD.parent/'source/tools/lib/bpf/libbpf.a').resolve()
+        source = (KERNEL_BUILD.parent/'source/tools/lib/bpf/libbpf.a').resolve()
+        image = (KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a').resolve()
+        return source if source.is_file() or not image.is_file() else image
     return (CANONICAL/'libbpf-current-cc0b.a').resolve()
 
 
