@@ -6,7 +6,10 @@ local_history_before,192190337,bytes,local-history-compaction.json.gz
 local_history_after,4098031,bytes,local-history-compaction.json.gz
 legacy_serial_tails_released,87994368,bytes,serial-tail-retirement.json.gz
 scoped_retention_tests_passed,26,host tests,scoped-retention-tests.log.gz
-shared_disk_used,83.25016319679398,percent,final-checkpoint.json.gz
+shared_disk_used,80.08240342687161,percent,active-links-checkpoint.json.gz
 final_recent_records_crc_checked,18719,records,migrated-record-final-audit.json.gz
 final_recent_bad_records,0,records,migrated-record-final-audit.json.gz
 wk_image_build_trees_retained,2,trees,final-checkpoint.json.gz
+active_generated_files_linked_to_cache,36880,files,active-cache-links.json.gz
+active_duplicate_allocation_released,6704369664,bytes,active-cache-links.json.gz
+active_generated_missing_blobs,0,files,active-cache-links.json.gz
