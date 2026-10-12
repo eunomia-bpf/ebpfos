@@ -5,6 +5,16 @@ allows a call at a particular boot stage. Bootstrap needs the relevant
 registration as well as type data, and registration still leaves ownership
 and execution-context checks intact.
 
+The [IRQ registration differential/CSVs](../../experiments/p-asm-files/native-irq-differential-20261012.md)
+finds a build-side registration gap before boot: adding a native-list entry
+changes the `__COUNTER__`-derived initcall section from `__419_42` to `__425_42`.
+Reusing the old LTO initcall-order script leaves it orphaned despite the existing
+flags body and FUNC prototype. Linux's `generate_initcall_order.pl` regenerates
+the placement from the changed thin archive. The corrected image admits and
+executes the new call in separate KVM, matching all 4,096 native-service pairs.
+The original warning and failed setup are retained; no initial guest with the
+orphaned registration was run. BTF presence alone did not verify this placement.
+
 ## What happened
 
 The [early BTF prototype](../../experiments/proto/bootstrap-btf-kfunc/README.md)

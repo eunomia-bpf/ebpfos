@@ -130,6 +130,15 @@ int main(int argc, char **argv) {
         if (btf_is_func(type)) {
           row["prototype_id"] = type->type;
           prototype(image, type->type, row);
+          json::Array tags;
+          for (auto target : {id, type->type}) {
+            auto found = image.storageDeclTags.find(target);
+            if (found == image.storageDeclTags.end()) continue;
+            for (const auto &[kflag, component, name] : found->second)
+              tags.push_back(json::Object{{"target", target == id ? "function" : "prototype"},
+                  {"component", component}, {"name", name}, {"kflag", kflag}});
+          }
+          row["declaration_tags"] = std::move(tags);
         } else if (btf_is_var(type)) {
           // A declaration variable retains its source function-pointer type.
           // It is not a FUNC, native body, registration or ABI/context proof.

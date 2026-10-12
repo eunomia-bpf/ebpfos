@@ -7,6 +7,16 @@
 #include EBPFOS_ORACLE_SOURCE
 #else
 #include <asm/special_insns.h>
+#ifdef EBPFOS_FLAGS_CONTROL
+#include <asm/irqflags.h>
+#endif
+#endif
+
+#ifndef EBPFOS_NATIVE_SCALAR_READER
+#define EBPFOS_NATIVE_SCALAR_READER native_read_cr4
+#endif
+#ifndef EBPFOS_ORACLE_SCALAR_READER
+#define EBPFOS_ORACLE_SCALAR_READER bpf_ebpfos_x86_read_cr4
 #endif
 
 #define SEC(name) __attribute__((section(name), used))
@@ -18,16 +28,26 @@ SEC("syscall") __no_profile int write_closure_driver(const struct request *reque
 {
 	unsigned long seed = request->seed & 511;
 #ifdef EBPFOS_ORACLE_SOURCE
-	unsigned long value = bpf_ebpfos_x86_read_cr4();
+	unsigned long value = EBPFOS_ORACLE_SCALAR_READER();
 #else
-	unsigned long value = native_read_cr4();
+	unsigned long value = EBPFOS_NATIVE_SCALAR_READER();
 #endif
 	closure_answer.result = 0;
 	closure_answer.untouched = request->function ^ 0xa5a5a5a5U;
 	closure_answer.values[0] = value;
+#ifdef EBPFOS_FLAGS_CONTROL
+	/* Linux's save_fl interface specifies IF; other returned bits are undefined.
+	 * Keep the complete snapshot in word zero while comparing only that contract.
+	 */
+	value &= X86_EFLAGS_IF;
+	closure_answer.values[1] = value;
+	closure_answer.values[2] = ~value;
+	closure_answer.values[3] = value ^ seed;
+#else
 	closure_answer.values[1] = ~value;
 	closure_answer.values[2] = (value >> (seed & 63)) ^ (seed << 32);
 	closure_answer.values[3] = value + seed;
+#endif
 	return 0;
 }
 

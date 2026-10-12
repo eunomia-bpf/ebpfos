@@ -27,6 +27,16 @@ image production. No KVM or whole-image verdict is claimed by this recovery.
 
 ## Root cause
 
+The [IRQ native-link differential/CSVs](../../experiments/p-asm-files/native-irq-differential-20261012.md)
+again finds default PATH pahole 1.25 against configured `CONFIG_PAHOLE_VERSION=131`.
+The unmodified Linux BTF script rejects its newer feature flags. Reusing the
+canonical 1.31 tool in place, with configured attributes/layout flags, preserves
+all thirteen existing kfunc contracts. Linux's compressor also requires exported
+`XZ`/`SRCARCH`; omitting `XZ` returns 127 before packaging. Correct environment
+and regenerated link/boot metadata produce the fourteen-entry image used in the
+passing KVM differential. Failed setup and commands remain compressed, with no
+canonical IR/BTF/image copy and no verifier change.
+
 The 2026-10-12 [WK image refresh/CSV](../../experiments/p-asm-files/l1-image-852c2c8c4-20261012.md)
 found the reusable P export missing U's committed narrow arithmetic delta.
 Its default system pahole also left `CONFIG_PAHOLE_VERSION=125`, while the

@@ -1,0 +1,32 @@
+scope,metric,value
+oracle,elapsed_seconds,8.568790260702372
+oracle,returncode,0
+oracle,host_reclaimed,True
+candidate,elapsed_seconds,9.53832832723856
+candidate,returncode,0
+candidate,host_reclaimed,True
+comparison,paired_cases,4096
+comparison,contract_mismatches,0
+comparison,full_snapshot_mismatches,0
+comparison,if_values,512
+image,registered_source_entries,14
+image,unchanged_previous_contracts,13
+image,original_flags_body_bytes,7
+image,base_kernel_pin,4de928bd548e37a3f39e7240e53c028b940b8f86
+image,registration_pin,6c3903a85
+image,inherited_version_object,Linux 7.1.8 #6 SMP PREEMPT Oct 12 21:05:48 UTC 2026
+image,base_bzImage_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2
+image,variant_bzImage_sha256,4066bb1a67feb29104eceb236f87af4399144c9ed5c9f0b1d1dea339673832d3
+image,variant_vmlinux_sha256,acae195d187fd9a4b4546798754ed3b9302f3bbdaa2c36e7bfae89fce1f9ee6e
+comparison,paired_csv_bytes,257507
+admission,new_original_bodies,0
+toolchain,pahole_configured,131
+toolchain,pahole_initial_PATH,125
+initcall,base_registration_section,__419_42_ebpfos_native_init
+initcall,new_registration_section,__425_42_ebpfos_native_init
+oracle,guest_btf_sha256,33e1402c73e7c4540239a2a06fae35b735dde2bafeb768b913c3b258c661660d
+candidate,guest_btf_sha256,33e1402c73e7c4540239a2a06fae35b735dde2bafeb768b913c3b258c661660d
+default CR4 control,unchanged syscall instruction bytes,208
+oracle,loaded_jit_bytes,108
+candidate,loaded_jit_bytes,108
+image,native_save_fl new declaration tag,bpf_kfunc

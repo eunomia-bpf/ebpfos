@@ -1,5 +1,17 @@
 # P to SC/WK: native assembly boundaries
 
+[Fourteen-entry image and IRQ differential/CSVs](../p-asm-files/native-irq-differential-20261012.md):
+`--kernel-build .build/p-native-irq-image-20261012/image --native-set
+.build/p-native-irq-image-20261012/image/native-list/linux/ebpfos_native_set.def`.
+All 4,096 complete snapshots/IF outputs match separate native-service execution;
+both diagnostic callers admit, with no original admission credit. Thirteen old
+contracts remain identical and the default CR4 instructions are unchanged.
+Objects/template/libbpf/config are reused in place; the kernel version object
+still says #6. Linux's initcall order must be regenerated after registration:
+the changed `__COUNTER__` section was orphaned by the old linker script. The
+new image fixes that metadata and uses configured pahole 1.31. Your queued
+thirteen-entry image is unchanged; WK remains the only whole-image runner.
+
 [IRQ flags registration/CSV](../p-asm-files/native-irq-flags-20261012.md)
 adds `native_save_fl` to the shared table (fourteen source entries). Its original
 `.S` body and no-argument unsigned 64-bit FUNC prototype already exist in your
