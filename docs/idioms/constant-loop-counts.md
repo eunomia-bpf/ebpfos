@@ -76,3 +76,45 @@ changes no verifier limit and proves no valid array access, pointer, publication
 state or lifetime. The arithmetic recognition does not rewrite the scan.
 [Timer core and separate-native control](../../experiments/u-imports/bitmap-word-20261012.md)
 records one focused original admission, with next WK acceptance pending.
+
+An array scan is a different loop: loading the next bitmap word does not
+decrease the population of one carried word. Arbitrary array lengths and
+allocator retries cannot inherit the 32/64-visit proof. Where no short source
+bound is established, `returning_loop_steps.h` cuts every natural-loop
+backedge into a pending return. The C++ tool `whole_kernel/returning_steps.cpp`
+emits that implementation and optional groups of up to sixteen finite calls;
+it leaves the original function and its callers intact.
+
+The compiler spills values used across blocks, including PHIs and exit
+values, into a private invocation record. PHI edge stores run before a cut;
+the compiler recomputes latch edges after demotion splits critical edges.
+Resumption dispatches to the original header, so initial reads and effects
+run once, nested-loop state survives, and source exits save the exact result.
+Scalar locals with no escaping address may use the same record. Escaping or
+variable-sized locals, unsupported carried types and cycles not covered by
+natural-loop latches refuse. Removing all covered backedges leaves an acyclic
+step. A group calls that independently verified step and returns immediately
+on completion; its quantum limits one entry's work, not the source operation.
+
+Induction over completed source edges establishes correspondence: at each
+pending return the saved values equal those on the removed source edge;
+dispatch restores its successor and values without replaying earlier effects.
+At a source return the saved result and visible effects equal the original.
+Completed records are idempotent. Pointer spills retain pointer type; pure
+argument-relative addresses are rebuilt from the original typed arguments.
+No stored scalar gains pointer authority. Cloned prototypes preserve source
+parameter types, names and checked BTF contracts at the same argument indices.
+The physical step/group cannot retain the source's `nocapture` promise:
+an argument may now live in the private record after a pending return.
+
+The record must belong exclusively to this invocation and remain disjoint
+from source storage. The completion dispatcher must retain the original
+arguments, CPU, interrupt/preemption state, locks, references, RCU scopes and
+code epoch until source completion, and satisfy the verifier's pointer and
+lifetime obligations at each entry. A pending result is never published as a
+source result. Ordinary caller replacement requires compiled continuation
+propagation through the caller chain; finite-step admission alone does not
+satisfy that dependency. The tool therefore emits implementations without
+silently replacing ordinary calls. [Scoped Linux steps and separate-native
+control](../../experiments/u-imports/returning-steps-20261012.md) records those
+limits and the next WK measurement obligation. No verifier budget changes.

@@ -1,0 +1,241 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Transforms/Utils/Local.h"
+#include <functional>
+
+namespace ebpfos::returning_steps {
+// A pending return is not a source return. The caller retains this private
+// record, the original arguments, their lifetimes and the execution context.
+struct Plan {
+  unsigned loops = 0, cuts = 0, slots = 0;
+  llvm::SmallVector<llvm::Type *, 32> fields;
+  std::string error;
+  explicit operator bool() const { return error.empty() && cuts; }
+};
+
+inline Plan cut(llvm::Function &function, llvm::Argument &record,
+                unsigned reserved = 2, unsigned phaseSlot = 0,
+                unsigned resultSlot = 1) {
+  using namespace llvm;
+  Plan plan;
+  auto refuse = [&](StringRef why) { plan.error = why.str(); return plan; };
+  if (record.getParent() != &function || !record.getType()->isPointerTy() ||
+      !function.getReturnType()->isIntegerTy(64) || reserved <= phaseSlot ||
+      reserved <= resultSlot || phaseSlot == resultSlot)
+    return refuse("unsupported_record_interface");
+  DominatorTree dominance(function);
+  LoopInfo loops(dominance);
+  auto sourceLoops = loops.getLoopsInPreorder();
+  if (sourceLoops.empty()) return refuse("no_loop");
+  SmallVector<std::pair<BasicBlock *, BasicBlock *>, 8> edges;
+  SmallVector<BasicBlock *, 8> headers;
+  for (Loop *loop : sourceLoops) {
+    headers.push_back(loop->getHeader());
+    SmallVector<BasicBlock *, 4> latches;
+    loop->getLoopLatches(latches);
+    for (BasicBlock *latch : latches) edges.emplace_back(latch, loop->getHeader());
+  }
+  // Natural-loop latches must cover every cycle, including irreducible ones.
+  SmallPtrSet<BasicBlock *, 32> visited, active;
+  std::function<bool(BasicBlock *)> acyclic = [&](BasicBlock *block) {
+    if (active.contains(block)) return false;
+    if (!visited.insert(block).second) return true;
+    active.insert(block);
+    for (BasicBlock *next : successors(block)) {
+      if (llvm::is_contained(edges, std::make_pair(block, next))) continue;
+      if (!acyclic(next)) return false;
+    }
+    active.erase(block);
+    return true;
+  };
+  if (!acyclic(&function.getEntryBlock())) return refuse("uncovered_cycle");
+  auto carried = [](Type *type) {
+    return type->isPointerTy() ||
+           (type->isIntegerTy() && type->getIntegerBitWidth() <= 64);
+  };
+  for (BasicBlock &block : function) for (Instruction &inst : block) {
+    if (block.isEHPad() || isa<InvokeInst>(inst) || isa<CallBrInst>(inst) ||
+        isa<IndirectBrInst>(inst)) return refuse("exception_or_indirect_edge");
+    if (auto *call = dyn_cast<CallInst>(&inst); call && call->isMustTailCall())
+      return refuse("musttail");
+    if (auto *allocation = dyn_cast<AllocaInst>(&inst)) {
+      auto *count = dyn_cast<ConstantInt>(allocation->getArraySize());
+      if (!count || !count->isOne() || !carried(allocation->getAllocatedType()))
+        return refuse("unsupported_local_storage");
+      for (User *user : allocation->users()) {
+        auto *load = dyn_cast<LoadInst>(user);
+        auto *store = dyn_cast<StoreInst>(user);
+        if (isa<DbgInfoIntrinsic>(user)) continue;
+        if (auto *intrinsic = dyn_cast<IntrinsicInst>(user);
+            intrinsic && (intrinsic->getIntrinsicID() == Intrinsic::lifetime_start ||
+                          intrinsic->getIntrinsicID() == Intrinsic::lifetime_end)) continue;
+        if (store && store->getValueOperand() == allocation)
+          return refuse("escaping_local_storage");
+        if ((!load || load->getPointerOperand() != allocation) &&
+            (!store || store->getPointerOperand() != allocation))
+          return refuse("escaping_local_storage");
+      }
+    }
+    if (!inst.getType()->isVoidTy() && !isa<AllocaInst>(inst)) {
+      bool cross = isa<PHINode>(inst);
+      for (User *user : inst.users()) if (auto *use = dyn_cast<Instruction>(user))
+        if (!isa<DbgInfoIntrinsic>(use))
+          cross |= use->getParent() != &block || isa<PHINode>(use);
+      if (cross && !carried(inst.getType())) return refuse("unsupported_carried_type");
+    }
+  }
+  // Nothing below can refuse. Keep edge stores before the pending return;
+  // in particular, resuming a nested header must not replay outer effects.
+  SmallVector<Instruction *, 32> debug;
+  for (BasicBlock &block : function) for (Instruction &inst : block) {
+    if (isa<DbgInfoIntrinsic>(inst)) debug.push_back(&inst);
+    else if (auto *intrinsic = dyn_cast<IntrinsicInst>(&inst);
+             intrinsic && (intrinsic->getIntrinsicID() == Intrinsic::lifetime_start ||
+                           intrinsic->getIntrinsicID() == Intrinsic::lifetime_end)) debug.push_back(&inst);
+    else { inst.setDebugLoc({}); inst.setMetadata(LLVMContext::MD_loop, nullptr); }
+  }
+  for (Instruction *inst : debug) inst->eraseFromParent();
+  // Rebuild pure argument-relative addresses at their uses. This retains the
+  // typed base argument instead of storing it in an untyped scalar cell.
+  std::function<bool(Value *)> relative = [&](Value *value) {
+    if (isa<Argument>(value) || isa<Constant>(value)) return true;
+    auto *inst = dyn_cast<Instruction>(value);
+    if (!inst || (!isa<GetElementPtrInst>(inst) && !isa<BitCastInst>(inst) &&
+                  !isa<AddrSpaceCastInst>(inst))) return false;
+    for (Value *operand : inst->operands())
+      if (operand->getType()->isPointerTy() && !relative(operand)) return false;
+    return true;
+  };
+  SmallVector<Instruction *, 16> addresses;
+  for (BasicBlock &block : function) for (Instruction &inst : block)
+    if (inst.getType()->isPointerTy() && relative(&inst)) addresses.push_back(&inst);
+  std::function<Value *(Value *, Instruction *)> rebuild = [&](Value *value, Instruction *before) -> Value * {
+    if (isa<Argument>(value) || isa<Constant>(value) || !value->getType()->isPointerTy()) return value;
+    auto *copy = cast<Instruction>(value)->clone();
+    for (unsigned i = 0; i < copy->getNumOperands(); ++i)
+      if (copy->getOperand(i)->getType()->isPointerTy())
+        copy->setOperand(i, rebuild(copy->getOperand(i), before));
+    copy->insertBefore(before);
+    return copy;
+  };
+  for (Instruction *address : addresses) {
+    SmallVector<Use *, 16> uses;
+    for (Use &use : address->uses()) uses.push_back(&use);
+    for (Use *use : uses) {
+      auto *consumer = cast<Instruction>(use->getUser());
+      if (consumer->getParent() == address->getParent() && !isa<PHINode>(consumer)) continue;
+      Instruction *before = consumer;
+      if (auto *phi = dyn_cast<PHINode>(consumer))
+        before = phi->getIncomingBlock(use->getOperandNo())->getTerminator();
+      use->set(rebuild(address, before));
+    }
+  }
+  BasicBlock *originalEntry = &function.getEntryBlock();
+  Instruction *anchor = originalEntry->getTerminator();
+  SmallVector<Instruction *, 64> values;
+  SmallVector<PHINode *, 16> phis;
+  auto collect = [&](bool includePhiUses) {
+    values.clear();
+    for (BasicBlock &block : function) for (Instruction &inst : block) {
+      if (isa<PHINode>(inst) || inst.getType()->isVoidTy() || isa<AllocaInst>(inst)) continue;
+      bool cross = false;
+      for (User *user : inst.users()) if (auto *use = dyn_cast<Instruction>(user))
+        cross |= use->getParent() != &block || (includePhiUses && isa<PHINode>(use));
+      if (cross) values.push_back(&inst);
+    }
+  };
+  for (BasicBlock &block : function) for (PHINode &phi : block.phis()) phis.push_back(&phi);
+  collect(true);
+  for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
+  for (PHINode *phi : phis) DemotePHIToStack(phi, anchor);
+  collect(false); // Includes loads introduced when nested-header PHIs were demoted.
+  for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
+  // Demotion can split a critical latch edge. Cut after its PHI stores,
+  // using the current CFG rather than the old predecessor's terminator.
+  DominatorTree demotedDominance(function);
+  LoopInfo demotedLoops(demotedDominance);
+  headers.clear(); edges.clear();
+  for (Loop *loop : demotedLoops.getLoopsInPreorder()) {
+    headers.push_back(loop->getHeader());
+    SmallVector<BasicBlock *, 4> latches;
+    loop->getLoopLatches(latches);
+    for (BasicBlock *latch : latches) edges.emplace_back(latch, loop->getHeader());
+  }
+  SmallVector<AllocaInst *, 64> spills;
+  for (BasicBlock &block : function) for (Instruction &inst : block)
+    if (auto *allocation = dyn_cast<AllocaInst>(&inst)) spills.push_back(allocation);
+  SmallVector<ReturnInst *, 8> sourceReturns;
+  for (BasicBlock &block : function)
+    if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator())) sourceReturns.push_back(ret);
+  auto &context = function.getContext();
+  auto *entry = BasicBlock::Create(context, "step.record", &function, originalEntry);
+  auto *dispatchBlock = BasicBlock::Create(context, "step.dispatch", &function, originalEntry);
+  auto *invalid = BasicBlock::Create(context, "step.invalid", &function);
+  IRBuilder<> bad(invalid); bad.CreateRet(bad.getInt64(2));
+  IRBuilder<> guard(entry);
+  guard.CreateCondBr(guard.CreateICmpEQ(&record,
+      ConstantPointerNull::get(cast<PointerType>(record.getType()))), invalid, dispatchBlock);
+  IRBuilder<> builder(dispatchBlock);
+  plan.slots = reserved + spills.size();
+  SmallVector<Value *, 64> fields;
+  for (unsigned i = 0; i < plan.slots; ++i)
+    fields.push_back(builder.CreateConstGEP1_64(builder.getInt64Ty(), &record, i));
+  plan.fields.assign(reserved, builder.getInt64Ty());
+  for (unsigned i = 0; i < spills.size(); ++i) {
+    AllocaInst *allocation = spills[i];
+    Type *type = allocation->getAllocatedType();
+    plan.fields.push_back(type);
+    // Preserve pointer values as pointers. Scalarizing a typed pointer here
+    // would discard the verifier's provenance and lifetime obligation.
+    SmallVector<Instruction *, 16> uses;
+    for (User *user : allocation->users()) uses.push_back(cast<Instruction>(user));
+    for (Instruction *use : uses) {
+      if (auto *load = dyn_cast<LoadInst>(use)) load->setOperand(0, fields[reserved + i]);
+      else cast<StoreInst>(use)->setOperand(1, fields[reserved + i]);
+    }
+    allocation->eraseFromParent();
+  }
+  auto *complete = BasicBlock::Create(context, "step.complete", &function);
+  IRBuilder<> done(complete); done.CreateRet(done.getInt64(1));
+  auto *phase = builder.CreateLoad(builder.getInt64Ty(), fields[phaseSlot]);
+  auto *dispatch = builder.CreateSwitch(phase, invalid, headers.size() + 2);
+  dispatch->addCase(builder.getInt64(0), originalEntry);
+  dispatch->addCase(builder.getInt64(headers.size() + 1), complete);
+  for (unsigned i = 0; i < headers.size(); ++i)
+    dispatch->addCase(builder.getInt64(i + 1), headers[i]);
+  for (auto [latch, header] : edges) {
+    auto *pending = BasicBlock::Create(context, "step.pending", &function);
+    IRBuilder<> at(pending);
+    unsigned ordinal = llvm::find(headers, header) - headers.begin() + 1;
+    at.CreateStore(at.getInt64(ordinal), fields[phaseSlot]);
+    at.CreateRet(at.getInt64(0));
+    auto *term = latch->getTerminator();
+    for (unsigned i = 0; i < term->getNumSuccessors(); ++i)
+      if (term->getSuccessor(i) == header) term->setSuccessor(i, pending);
+  }
+  for (ReturnInst *ret : sourceReturns) {
+      IRBuilder<> at(ret);
+      at.CreateStore(ret->getReturnValue(), fields[resultSlot]);
+      at.CreateStore(at.getInt64(headers.size() + 1), fields[phaseSlot]);
+      ret->setOperand(0, at.getInt64(1));
+  }
+  function.setSubprogram(nullptr);
+  function.setMetadata("ebpfos.source.value-abi", nullptr);
+  function.removeFnAttr("ebpfos.scalar-tail");
+  for (auto attr : {Attribute::Memory, Attribute::NoSync, Attribute::NoFree,
+                    Attribute::NoReturn, Attribute::WillReturn, Attribute::MustProgress})
+    function.removeFnAttr(attr);
+  record.removeAttr(Attribute::ReadOnly); record.removeAttr(Attribute::ReadNone);
+  record.removeAttr(Attribute::NoCapture);
+  function.addFnAttr(Attribute::NoInline);
+  DominatorTree finalDominance(function);
+  LoopInfo remaining(finalDominance);
+  if (!remaining.empty()) report_fatal_error("returning step retained a source cycle");
+  plan.loops = headers.size(); plan.cuts = edges.size();
+  return plan;
+}
+} // namespace ebpfos::returning_steps

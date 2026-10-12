@@ -8,6 +8,15 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Returning loop implementations/CSV](returning-steps-20261012.md) takes the
+BusyBox bitmap/allocator blockers first. Generic C++ cuts preserve source
+exits, saved values, typed pointers and existing argument contracts. Both
+real primitives and sixteen-call groups load with unchanged limits: bitmap
+192/303 processed, allocator206/317. 2048 separate-native completions and
+1200 host controls pass; source entries never execute. Original/BusyBox gains0:
+compiled caller continuation and context-preserving completion remain open.
+Annotations+0/total1, new KOperations0; next WK acceptance pending.
+
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original
 hrtimer_bases_first now admits on the same L1 image: before rejects at186,

@@ -2,6 +2,21 @@
 
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
+The [returning-step check](../../experiments/u-imports/returning-steps-20261012.md)
+recurs on 2026-10-12 with an added continuation parameter. Newly described
+parameters initially had no retained variables/debug values; BTF rejected
+unnamed arguments. Adding names alone then dropped existing argument
+contracts: the bitmap step rejected nullable pointer arithmetic and the
+allocator step rejected an incomplete pointee. The final compiler retains
+parameter descriptions and merges their existing annotations at unchanged
+argument indices, including artificial formals introduced by ABI lowering.
+Both steps and groups then load with their real read helpers on the same L1
+image. These are finite implementation admissions, not completed source calls;
+no new nullability assumption or field annotation is introduced.
+When merging descriptions, BTF tag tuples are ordinary metadata nodes;
+LLVM18's typed DINodeArray iterator asserts on them. Read the tuple's raw
+operands instead. The final four core objects retain their tested bytes.
+
 ## What happened
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).

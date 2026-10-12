@@ -1,0 +1,30 @@
+kind,case,rc,processed,total_states,instructions,record_bytes,count,detail
+kvm_load,scope-find-before,-7,90304,1251,112,,,8193 jumps
+kvm_load,scope-find-step,-22,,,155,104,,unnamed BTF argument
+kvm_load,scope-find-group,-22,,,266,104,,unnamed BTF argument
+kvm_load,scope-pcpu-before,-7,311268,3084,130,,,8193 jumps
+kvm_load,scope-pcpu-step,-22,,,178,176,,unnamed BTF argument
+kvm_load,scope-pcpu-group,-22,,,289,176,,unnamed BTF argument
+kvm_load,named-find-step,-13,21,1,155,104,,nullable pointer arithmetic
+kvm_load,named-find-group,-13,132,13,266,104,,nullable pointer arithmetic
+kvm_load,named-pcpu-step,-22,5,0,178,176,,incomplete pointee
+kvm_load,named-pcpu-group,-22,5,0,289,176,,incomplete pointee
+kvm_load,contracts-find-step,0,192,15,155,104,,admitted finite implementation
+kvm_load,contracts-find-group,0,303,27,266,104,,admitted finite implementation
+kvm_load,contracts-pcpu-step,0,206,12,178,176,,admitted finite implementation
+kvm_load,contracts-pcpu-group,0,317,24,289,176,,admitted finite implementation
+differential,separate_native_vs_bpf,0,,,,,2048,ordered results/effects/captured reads; independent equations also match
+execution,pending_returns,,,,,,12688,source completion never replaced by a quantum return
+execution,bpf_entries,,,,,,18832,includes 2048 completion and 2048 invalid-state controls
+host,four_loop_shapes,0,,,,,1200,16521 pending returns; scalar/nested/pointer/local; escape refusal; no pointer encoding
+identity,final_object_equality,0,,,,,4,four final core objects byte-identical to KVM-tested contracted objects
+identity,l1_image,,,,,,,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+identity,native_image,,,,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,find_source,,,,,,,1520afa96f05d3ccc55a248848c288d42db50ce83774ddcaa5e4925c019db051
+identity,pcpu_source,,,,,,,d4f182e659a6a05993afd6ae832862f57ea8eef09f62f075da55325dc71866db
+identity,product_tool,,,,,,,d3f613ab41d4944168633cec05444026753973ef74223754c59927373d3d2fc9
+scope,new_KOperations,,,,,,0,
+scope,new_annotations,,,,,,0,
+scope,total_manual_annotations,,,,,,1,
+scope,original_admission_gains,,,,,,0,
+scope,BusyBox_closure_gains,,,,,,0,
