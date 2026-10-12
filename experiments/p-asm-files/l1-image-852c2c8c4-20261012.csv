@@ -1,0 +1,69 @@
+kind,name,value,evidence
+image,kernel_pin,852c2c8c41ad025748f959e481bb9b685ef2f28c,results/p-l1-image-852c2c8c4-20261012/image.json
+image,source_base,3fde97bea,results/p-l1-image-852c2c8c4-20261012/image.json
+image,build,/workspaces/repository/.build/p-l1-image-852c2c8c4/image,results/p-l1-image-852c2c8c4-20261012/image.json
+image,pahole,v1.31,results/p-l1-image-852c2c8c4-20261012/image.json
+image,build_rc,0,results/p-l1-image-852c2c8c4-20261012/image.json
+image,scope,one committed L1 image; affected protected CALL/IRQ load controls only; no full batch,results/p-l1-image-852c2c8c4-20261012/image.json
+image,guest_uname,Linux (none) 7.1.8 #12 SMP PREEMPT Mon Oct 12 02:54:48 UTC 2026 x86_64 GNU/Linux,results/p-l1-image-852c2c8c4-20261012/image.json
+image,load_controls,17,results/p-l1-image-852c2c8c4-20261012/image.json
+image,control_failures,0,results/p-l1-image-852c2c8c4-20261012/image.json
+image,entries_executed,0,results/p-l1-image-852c2c8c4-20261012/image.json
+image,initial_pahole_version,1.25 (observed CONFIG_PAHOLE_VERSION=125 before rebuilding),results/p-l1-image-852c2c8c4-20261012/image.json
+image,initial_source_difference,kernel/ebpfos/percpu_arithmetic.c,results/p-l1-image-852c2c8c4-20261012/image.json
+image,descriptors_matching,185,results/p-l1-image-852c2c8c4-20261012/image.json
+SHA256,arch/x86/boot/bzImage,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f,results/p-l1-image-852c2c8c4-20261012/image.json
+SHA256,vmlinux,aa7ead319e35566706765c45770e0f0c4ab97147ad5075a63b7f35a5c25d9476,results/p-l1-image-852c2c8c4-20261012/image.json
+SHA256,.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,results/p-l1-image-852c2c8c4-20261012/image.json
+configuration,changed_options,0,results/p-l1-image-852c2c8c4-20261012/configuration-delta.json
+link,private_fixture_symbols,0,results/p-l1-image-852c2c8c4-20261012/private-fixture-symbols.txt
+descriptor,fault_call,28067,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,cli_save,28061,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,irq_restore_if,28093,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,user_access_open,28239,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,user_access_close,28238,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,rdmsr_unchecked,28218,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,wrmsr_unchecked,28243,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_add8,28137,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_add16,28134,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_sub8,28169,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_sub16,28166,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_inc8,28149,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_inc16,28146,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_dec8,28145,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+descriptor,percpu_area_dec16,28142,results/p-l1-image-852c2c8c4-20261012/descriptor-ids.json
+load_only,initialized_joined_read,accepted;errno=0;processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,nested_annotations,accepted;errno=0;processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,nonmain_annotation,accepted;errno=0;processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,fault_skips_stack_initialization,rejected;errno=13;R0 invalid mem access 'scalar',results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,entry_bypasses_annotation_to_may,rejected;errno=22;branch bypasses direct-CALL exception annotation at insn 4,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,entry_bypasses_annotation_to_call,rejected;errno=22;branch bypasses direct-CALL exception annotation at insn 4,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,cross_function_recovery,rejected;errno=22;func#0 @0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,backward_recovery,rejected;errno=22;func#0 @0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,wrong_exception_data,rejected;errno=22;func#0 @0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,missing_branch,rejected;errno=22;func#0 @0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,missing_real_call,rejected;errno=2;func#0 @0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,ordinary_descriptor_kfunc,rejected;errno=13;KOperation btf_id 28067 cannot be called as a kernel function,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,real_callee_bad_argument,rejected;errno=13;R1 invalid mem access 'scalar',results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,ordinary_forward_may_cycle,accepted;errno=0;processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 2 mark_read 0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,annotated_forward_may_cycle,rejected;errno=22;direct-CALL exception branch at insn 4 participates in a CFG cycle,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,irq_cleanup_on_both_paths,accepted;errno=0;processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+load_only,fault_skips_callee_irq_cleanup,rejected;errno=22;BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region,results/p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz
+source_delta,arch/x86/net/bpf_jit_comp.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,include/linux/bpf.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,include/linux/bpf_verifier.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/bpf/btf.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/bpf/fixups.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/bpf/verifier.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/Makefile,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/fault_call.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/irq_restore_if.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/koperation_fault_rep.generated.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/koperation_irq_restore_if.generated.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/koperation_rdmsr_unchecked.generated.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/koperation_user_window.generated.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/koperation_wrmsr_unchecked.generated.h,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/percpu_arithmetic.c,restored committed U update,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/rdmsr.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/user_access_window.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+source_delta,kernel/ebpfos/wrmsr.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json

@@ -27,6 +27,17 @@ image production. No KVM or whole-image verdict is claimed by this recovery.
 
 ## Root cause
 
+The 2026-10-12 [WK image refresh/CSV](../../experiments/p-asm-files/l1-image-852c2c8c4-20261012.md)
+found the reusable P export missing U's committed narrow arithmetic delta.
+Its default system pahole also left `CONFIG_PAHOLE_VERSION=125`, while the
+canonical configuration requires 131. Restoring that one source path and
+building with the existing upstream pahole 1.31 yields an empty configuration
+delta and 17 passing load-only controls. Raw:
+`results/p-l1-image-852c2c8c4-20261012/{source-delta.json,configuration-delta.json,call-controls}/`.
+The generated output is moved to a stable WK path; prior image hashes remain
+recorded and no canonical input is copied. A private family pass alone did
+not establish that every other lane's committed descriptor was in its image.
+
 The 2026-10-12 [protected-CALL check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
 retains an incomplete launch whose background process produced only make's
 directory-entry lines before the tool session ended. A foreground build in
