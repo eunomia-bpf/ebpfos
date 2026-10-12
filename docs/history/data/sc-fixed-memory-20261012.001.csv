@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+sc-fixed-memory-20261012,0,scope,inspection,inspection stopped: EOFError('Compressed file ended before the end-of-stream marker was reached')

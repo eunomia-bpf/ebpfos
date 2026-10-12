@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,revision,791f6f402f4a2bc9c8be947dac59c16b6634b837
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,remote,0670b8e45defa2048edb11f9fb514407c2b53ed9
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,analysis_and_csv.length,2
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,analysis_and_csv[0],experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,analysis_and_csv[1],experiments/sc-static-calls/apic-writer-authority-20261012.csv
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,archive_sha256,be17ae4f77ac64b3801e1fd58cc5c0022f09c6df3f9cc7b17e9cc0733a6d5809
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json,0,json,raw_retired_after_push,true
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json:artifact-counts,0,json,regular_files,1
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json:artifact-counts,0,json,member_bytes,406
+sc-apic-authority-20261012T113508Z.tar.gz.publication.json:artifact-counts,0,json,extensions..json,1
