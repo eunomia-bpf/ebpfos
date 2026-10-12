@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Export selected, internally optimized functions through the source C ABI.
+// The implementation and its existing calls retain their calling convention.
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/raw_ostream.h"
+#include <vector>
+using namespace llvm;
+int main(int argc,char **argv)
+{
+ if(argc!=3){errs()<<"usage: export-abi INPUT.bc OUTPUT.bc\n";return 2;}
+ LLVMContext context;SMDiagnostic diagnostic;
+ auto module=parseIRFile(argv[1],diagnostic,context);
+ if(!module){diagnostic.print(argv[0],errs());return 1;}
+ std::vector<Function *> exports;
+ for(auto &function:*module)if(!function.isDeclaration() && !function.hasLocalLinkage() &&
+                               function.getCallingConv()!=CallingConv::C)exports.push_back(&function);
+ // No approximation of a target-specific convention. The Fast convention
+ // comes from LLVM's optimization of a fixed C source signature.
+ for(auto *function:exports)
+  if(function->getCallingConv()!=CallingConv::Fast || function->isVarArg() || !function->getSubprogram()){
+   errs()<<"unsupported public calling convention: "<<function->getName()<<'\n';return 1;
+  }
+ DIBuilder debug(*module,true);
+ for(auto *body:exports){
+  std::string name=body->getName().str();auto linkage=body->getLinkage();auto visibility=body->getVisibility();
+  body->setName(name+".implementation");body->setLinkage(GlobalValue::InternalLinkage);
+  body->setVisibility(GlobalValue::DefaultVisibility);
+  auto *entry=Function::Create(body->getFunctionType(),linkage,body->getAddressSpace(),name,module.get());
+  entry->setVisibility(visibility);entry->setCallingConv(CallingConv::C);
+  entry->setAttributes(body->getAttributes());entry->setSection(body->getSection());
+  auto *source=body->getSubprogram();
+  auto *scope=debug.createFunction(source->getScope(),name,name,source->getFile(),source->getLine(),
+    source->getType(),source->getScopeLine(),source->getFlags(),source->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
+  scope->replaceUnit(source->getUnit());entry->setSubprogram(scope);
+  if(auto *signature=body->getMetadata("ebpfos.source.value-abi"))entry->setMetadata("ebpfos.source.value-abi",signature);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",entry));
+  builder.SetCurrentDebugLocation(DILocation::get(context,source->getLine(),0,scope));
+  SmallVector<Value *,8> arguments;
+  SmallVector<Metadata *,8> parameters;auto signature=source->getType()->getTypeArray();
+  for(auto &argument:entry->args()){
+   arguments.push_back(&argument);unsigned index=argument.getArgNo()+1;
+   if(index>=signature.size())continue;
+   auto *type=dyn_cast_or_null<DIType>(signature[index]);if(!type)continue;
+   // The later memory-contract pass reads formal descriptions as well as
+   // the prototype. Preserve source argument annotations, without adding
+   // nonnull/trusted or optimizer assumptions to the wrapper.
+   DILocalVariable *original=nullptr;
+   for(auto *node:source->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+    if(variable->getScope()==source && variable->getArg()==index)original=variable;
+   auto *variable=DILocalVariable::get(context,scope,"ebpfos_export_arg"+std::to_string(index),
+     source->getFile(),source->getLine(),type,index,DINode::FlagArtificial,
+     original?original->getAlignInBits():0,original?original->getAnnotations():DINodeArray());
+   parameters.push_back(variable);
+   debug.insertDbgValueIntrinsic(&argument,variable,debug.createExpression(),
+     DILocation::get(context,source->getLine(),0,scope),builder.GetInsertBlock());
+  }
+  scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
+  auto *call=builder.CreateCall(body,arguments);call->setCallingConv(body->getCallingConv());
+  call->setAttributes(body->getAttributes());
+  if(body->getReturnType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(call);
+ }
+ debug.finalize();
+ if(verifyModule(*module,&errs()))return 1;
+ std::error_code error;raw_fd_ostream output(argv[2],error,sys::fs::OF_None);
+ if(error){errs()<<error.message()<<'\n';return 1;}
+ WriteBitcodeToFile(*module,output);return 0;
+}

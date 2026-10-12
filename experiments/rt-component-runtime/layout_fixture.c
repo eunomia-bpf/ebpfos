@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "layout_fixture.h"
-#include "layout_types.h"
+#ifndef RT_LAYOUT_TYPES_HEADER
+#define RT_LAYOUT_TYPES_HEADER "layout_types.h"
+#endif
+#include RT_LAYOUT_TYPES_HEADER
 #define SEC(s) __attribute__((section(s),used))
 struct rt_layout_control_data rt_layout_control_data;
 struct layout_boundary { unsigned int slot; ebpfos_u64 incarnation; int result; };

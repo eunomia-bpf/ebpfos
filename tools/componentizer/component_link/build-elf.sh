@@ -19,3 +19,7 @@ llvm_config=${LLVM_CONFIG:-llvm-config-18}
   $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader bitwriter) \
   -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter \
   -o "$output/compiled-imports"
+"$cxx" "$root/tools/componentizer/component_link/export_abi.cpp" \
+  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader bitwriter) \
+  -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter \
+  -o "$output/export-abi"

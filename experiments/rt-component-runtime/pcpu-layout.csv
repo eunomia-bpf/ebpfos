@@ -1,0 +1,10 @@
+field,old_offset,new_offset,bytes,conversion
+reserved,,0,8,default zero; inverse requires current zero
+scan_hint,0,8,4,same signed integer
+scan_hint_start,4,12,4,same signed integer
+contig_hint,8,16,4,same signed integer
+contig_hint_start,12,20,4,same signed integer
+left_free,16,24,4,same signed integer
+right_free,20,28,4,same signed integer
+first_free,24,32,4,same signed integer
+nr_bits,28,36,4,same signed integer

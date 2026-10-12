@@ -11,7 +11,10 @@
 #include <vector>
 #include <sched.h>
 #include "layout_fixture.h"
-#include "layout_types.h"
+#ifndef RT_LAYOUT_TYPES_HEADER
+#define RT_LAYOUT_TYPES_HEADER "layout_types.h"
+#endif
+#include RT_LAYOUT_TYPES_HEADER
 #include "../../tools/componentizer/component_link/loaded_exports.h"
 extern "C" int native_layout_worker(const rt_layout_request *);
 extern "C" int native_layout_manager(const rt_layout_request *);
@@ -40,8 +43,13 @@ static ebpfos_u64 identity(const ebpfos_entry_binding &binding) {
  (void)binding;return 0;
 #endif
 }
+#ifdef RT_LAYOUT_PCPU
+static bool retained_equal(const pcpu_block_md &before,const pcpu_block_md_v2 &after)
+{ return !memcmp(&before,&after.scan_hint,sizeof(before)); }
+#else
 static bool retained_equal(const minmax &before,const minmax_v2 &after)
 { for(unsigned int i=0;i<3;++i)if(before.s[i].t!=after.s[i].t || before.s[i].v!=after.s[i].v)return false;return true; }
+#endif
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
@@ -56,6 +64,10 @@ int main(int argc,char **argv)
  bpf_object *object=nullptr;int worker=-1,manager=-1,map=-1;
  unsigned key=0,failures=0,observations=0,source_calls=0,publications=0,aborts=0,inverse_refusals=0,denials=0;
  ebpfos_u64 versions[2]={41,42},targets[2][2]={{41,51},{42,52}};
+#ifdef RT_LAYOUT_PCPU
+ // Two entry roles call the same allocator member, with different free ranges.
+ targets[0][1]=targets[0][0];targets[1][1]=targets[1][0];
+#endif
  unsigned offsets[3]={},map_size=0;
  struct rt_layout_control_data data={};rt_layout_old_storage old={};rt_layout_new_storage next={};
  if(compiled){
@@ -79,7 +91,12 @@ int main(int argc,char **argv)
    for(unsigned n=0;n<3;++n)if(!strcmp(name,names[n])){if(variable.size!=sizes[n] || variable.offset+variable.size>map_size)return 6;offsets[n]=variable.offset;found|=1U<<n;}}
   if(found!=7)return 6;
   std::ofstream exports("/output/export.csv");exports<<"version,member,program_id,btf_id,function_btf_id,function_index,instructions,jit_bytes,jit_functions\n";
-  for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m){component_link::LoadedExport source;auto name="v"+std::to_string(v+1)+"_minmax_running_"+(m?"max":"min");
+  for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m){component_link::LoadedExport source;
+#ifdef RT_LAYOUT_PCPU
+   auto name="v"+std::to_string(v+1)+"_pcpu_block_update";
+#else
+   auto name="v"+std::to_string(v+1)+"_minmax_running_"+(m?"max":"min");
+#endif
    if(component_link::loadedExport(object,entry,name.c_str(),source))return 6;
    targets[v][m]=source.handle();if(!m)versions[v]=source.handle();
    exports<<v+1<<','<<(m?"max":"min")<<','<<source.program_id<<','<<source.btf_id<<','<<source.function_btf_id<<','<<source.function_index<<','<<source.instructions<<','<<source.jit_bytes<<','<<source.jit_functions<<'\n';}
@@ -99,7 +116,11 @@ int main(int argc,char **argv)
  for(unsigned v=0;v<2;++v){std::ifstream file("/contract-v"+std::to_string(v+1)+"-min.bin",std::ios::binary);file.read((char *)&data.providers[v].contract,sizeof(ebpfos_link_contract));if(!file || file.peek()!=std::ifstream::traits_type::eof())return 6;
   data.providers[v].version=versions[v];for(unsigned m=0;m<2;++m)data.providers[v].targets[m]=targets[v][m];}
  data.binding.code_version=versions[0];data.binding.closed=1;
+#ifdef RT_LAYOUT_PCPU
+ for(auto &block:old.objects){block.nr_bits=128;block.first_free=128;}
+#else
  for(unsigned slot=0;slot<3;++slot)for(auto &sample:old.objects[slot].s){sample.t=0xfffffff0U+slot;sample.v=100+slot;}
+#endif
  if(compiled){memcpy(memory.data()+offsets[0],&data,sizeof(data));memcpy(memory.data()+offsets[1],&old,sizeof(old));memcpy(memory.data()+offsets[2],&next,sizeof(next));if(bpf_map_update_elem(map,&key,memory.data(),BPF_ANY))return 7;}
  else {native_layout_control_data=data;native_layout_old=old;native_layout_new=next;}
  auto version=[&](ebpfos_u64 value){return value==versions[0]?1ULL:value==versions[1]?2ULL:0ULL;};
@@ -107,14 +128,26 @@ int main(int argc,char **argv)
   for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if((value^1)==targets[v][m])return 101ULL+v*2+m;++failures;return 999ULL;};
  std::ofstream transactions("/output/transactions.csv");transactions<<"trial,stage,selected,journal_owner,journal_count,journal_applied,journal_state,prepared_count,unrelated_applied,unrelated_state,cell0_owner,cell1_owner,cell0_target,cell1_target\n";
  std::ofstream states("/output/storage.csv");states<<"trial,stage,result,normalized_storage_hex\n";
- printf("trial,stage,result,binding,closed,generation,phase,completed,migration_error,slot,incarnation,holders,record_version,first,second,returned,calls,old_t0,old_v0,old_t1,old_v1,old_t2,old_v2,new_t0,new_v0,new_t1,new_v1,new_t2,new_v2,reserved\n");
+ printf("trial,stage,result,binding,closed,generation,phase,completed,migration_error,slot,incarnation,holders,record_version,first,second,returned,calls,"
+#ifdef RT_LAYOUT_PCPU
+  "old_scan,old_scan_start,old_contig,old_contig_start,old_left,old_right,old_first,old_bits,new_scan,new_scan_start,new_contig,new_contig_start,new_left,new_right,new_first,new_bits,"
+#else
+  "old_t0,old_v0,old_t1,old_v1,old_t2,old_v2,new_t0,new_v0,new_t1,new_v1,new_t2,new_v2,"
+#endif
+  "reserved\n");
  auto observe=[&](unsigned trial,const char *stage,int result,unsigned binding,unsigned closed,bool coherent=true){
   if(!read())return false;
   failures+=version(data.binding.code_version)!=binding || data.binding.closed!=closed;
   if(coherent)for(unsigned m=0;m<2;++m)failures+=data.domain.exports.cells[m].owner!=versions[binding-1] || data.domain.exports.cells[m].target!=targets[binding-1][m];
   for(unsigned slot=0;slot<3;++slot){auto &record=data.slots[slot];
    printf("%u,%s,%d,%u,%llu,%llu,%u,%llu,%d,%u,%llu,%u,%llu,%u,%u,%u,%u",trial,stage,result,binding,data.binding.closed,data.inventory.generation,data.domain.cursor.phase,data.domain.cursor.completed,data.domain.cursor.error,slot,record.incarnation,record.record.holders,version(record.record.code_version),data.first[slot],data.second[slot],data.returned[slot],data.calls[slot]);
-   for(auto &sample:old.objects[slot].s)printf(",%u,%u",sample.t,sample.v);for(auto &sample:next.objects[slot].s)printf(",%u,%u",sample.t,sample.v);printf(",%llu\n",next.objects[slot].reserved);}
+#ifdef RT_LAYOUT_PCPU
+   auto fields=[](const auto &block){printf(",%d,%d,%d,%d,%d,%d,%d,%d",block.scan_hint,block.scan_hint_start,block.contig_hint,block.contig_hint_start,block.left_free,block.right_free,block.first_free,block.nr_bits);};
+   fields(old.objects[slot]);fields(next.objects[slot]);
+#else
+   for(auto &sample:old.objects[slot].s)printf(",%u,%u",sample.t,sample.v);for(auto &sample:next.objects[slot].s)printf(",%u,%u",sample.t,sample.v);
+#endif
+   printf(",%llu\n",next.objects[slot].reserved);}
   auto normalized=data;normalized.binding.code_version=version(normalized.binding.code_version);normalized.scan.retiring_version=version(normalized.scan.retiring_version);normalized.selection.selected=version(normalized.selection.selected);normalized.domain.cursor.retiring_version=version(normalized.domain.cursor.retiring_version);normalized.domain.cursor.selected_version=version(normalized.domain.cursor.selected_version);normalized.preparation.selection.selected=version(normalized.preparation.selection.selected);
   for(auto &record:normalized.slots)record.record.code_version=version(record.record.code_version);
   for(auto &provider:normalized.providers){provider.version=version(provider.version);for(auto &entry:provider.targets)entry=target(entry);}
@@ -397,6 +430,9 @@ int main(int argc,char **argv)
   if(object)bpf_object__close(object);return failures?10:0;
  }
  std::ofstream timings("/output/timings.csv");timings<<"trial,close_ns,release_join_ns,publication_ns,request_to_publication_ns\n";
+#ifdef RT_LAYOUT_PCPU
+ std::ofstream ordinary_times("/output/ordinary-times.csv");ordinary_times<<"iteration,version,entry_ns\n";
+#endif
  for(unsigned trial=0;trial<8;++trial){
   unsigned previous=trial%2,candidate=1-previous;
   if(!read())return 7;
@@ -472,6 +508,20 @@ int main(int argc,char **argv)
   // source objects or a previous inventory back into the live map.
   failures+=invoke(false,25)!=0;
   timings<<trial<<','<<close_ns<<','<<join_ns<<','<<publish_ns<<','<<switch_ns<<'\n';
+#ifdef RT_LAYOUT_PCPU
+  // BusyBox is a concurrent producer through a FIFO; arguments refer only to
+  // the private owned records. Actual kernel allocations remain separate.
+  for(unsigned request=0;request<16;++request){unsigned iteration,seed;
+   if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+request+1)return 12;
+   unsigned slot=request%3;auto called=std::chrono::steady_clock::now();int error=invoke(true,11,slot,seed,slot==1);
+   auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-called).count();
+   ordinary_times<<iteration<<','<<candidate+1<<','<<elapsed<<'\n';
+   failures+=error!=0;source_calls+=2;
+   if(!report("busybox_allocation_ranges",error,candidate,0))return 7;
+   std::ofstream("/ack")<<iteration;
+  }
+  failures+=invoke(false,25)!=0;
+#endif
  }
  std::ofstream("/output/verdict.csv")<<"trials,publications,observations,source_calls,copy_and_publication_aborts,inverse_refusals,denials,failures\n8,"<<publications<<','<<observations<<','<<source_calls<<','<<aborts<<','<<inverse_refusals<<','<<denials<<','<<failures<<'\n';
  if(object)bpf_object__close(object);return failures?10:0;

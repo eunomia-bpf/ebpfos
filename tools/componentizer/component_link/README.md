@@ -6,6 +6,17 @@ versions are refused. Dependency cycles form publication groups; there is
 no native fallback, native entry or route binding.
 
 Build: `build.sh OUTPUT_LINKER [OUTPUT_SUBPROGRAM_PLUGIN]`.
+`export-abi INPUT.bc OUTPUT.bc` gives selected externally visible LLVM `fastcc`
+definitions a C export that directly calls the unchanged internal implementation
+with its original calling convention. Ordinary C definitions remain unchanged;
+other public conventions refuse. Run it before ordinary lowering. It preserves
+source formal types and annotations in the new export's argument descriptions,
+so the existing memory-contract pass can check its complete forwarding graph.
+It introduces no nonnull/trusted annotation or optimizer assumption. The
+compiled-import check still requires matching LLVM ABI and logical source types.
+[Allocator KVM evidence](../../../experiments/rt-component-runtime/pcpu-analysis.md)
+includes the missing-argument-description rejection and its repair.
+
 `runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
 symbol, canonical callable prototype and interface type-version dictionary
 as three SHA256 fingerprints for `runtime/compiled/link.c`. Its CLI is

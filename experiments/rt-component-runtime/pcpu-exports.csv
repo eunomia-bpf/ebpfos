@@ -1,0 +1,5 @@
+run,version,member,program_id,btf_id,function_btf_id,function_index,instructions,jit_bytes,jit_functions
+rt-busybox-pcpu-20261012-05,1,min,5,13,7,4,1583,6802,14
+rt-busybox-pcpu-20261012-05,1,max,5,13,7,4,1583,6802,14
+rt-busybox-pcpu-20261012-05,2,min,5,13,15,9,1583,6802,14
+rt-busybox-pcpu-20261012-05,2,max,5,13,15,9,1583,6802,14

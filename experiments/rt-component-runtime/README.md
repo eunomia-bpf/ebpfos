@@ -452,3 +452,17 @@ the BPF object or verifier budget. Kernel routing remains outside this test.
 ```sh
 python3 experiments/rt-component-runtime/run_vm.py --dispatch fixed --out results/rt-busybox-dispatch-NEW
 ```
+
+The next BusyBox member is Linux's per-CPU allocator hint updater,
+`pcpu_block_update`. [Analysis and CSVs](pcpu-analysis.md) record typed component
+linking, a 32-to-40-byte owned record change, concurrent old users, generated
+migration, copy/publication rollback and checked migration back. Separate
+native/eBPF KVM matches 368 source calls and eight publications under 128
+acknowledged BusyBox mount/file workloads. Actual kernel calls are traced
+separately; the compiled component owns three private records. Live BusyBox
+replacement remains zero. No new KOperations or whole-image run.
+
+```sh
+python3 experiments/rt-component-runtime/run_pcpu.py --out results/rt-busybox-pcpu-NEW
+python3 experiments/rt-component-runtime/rerun_pcpu.py --from-run results/rt-busybox-pcpu-NEW --out results/rt-busybox-pcpu-REPEAT
+```
