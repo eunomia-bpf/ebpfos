@@ -77,3 +77,21 @@ hide the missing metadata. [Control evidence](../../experiments/sc-static-calls/
 [Read-only metadata lookup](binding-lookup-interned-metadata-kind.md),
 [component call contracts](component-call-contract-loss.md),
 [static-call bindings](static-call-bindings.md).
+
+## Call-merge recurrence, 2026-10-12
+
+[Fixed-width buffer windows/CSV](../../experiments/v-verifier/BUFFER-MOV-20261012.md)
+records a second LLVM mutation that removes binding metadata: O2 merges
+three identical normal/fault store calls in the real nofault body and drops
+their custom metadata. WK’s `121823070440Z` scope consequently loses that
+compilation, although the representative without duplicate stores passes.
+The selected before-repair IR and missing-call list are retained under
+`results/v-buffer-mov-20261012/metadata-loss.*`.
+
+Equal call attributes retain the operation ID and exact payload across
+the merge; consumers require agreement when metadata is also present.
+This keeps the existing instruction/prototype checks without interpreting
+assembly spelling or changing verifier budgets. A merged-store counterexample
+and 8,192 fresh separate-native pairs pass; WK’s repair retry remains pending.
+LLVM 18 CallBase accepts a constructed string Attribute rather than Function’s
+two-string addFnAttr overload; the failed and repaired host builds are retained.

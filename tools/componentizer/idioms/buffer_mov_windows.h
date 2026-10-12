@@ -132,12 +132,11 @@ inline unsigned lowerBufferMovWindows(llvm::Module &module) {
         cursor=write->getPointerOperand();store=true;
       } else if ((call=dyn_cast<CallInst>(&instruction))) {
         auto found=oldLoads.find(koperationFunction(instruction));
-        auto *record=existingKoperationMetadata(instruction,"ebpfos.koperation.payload");
-        auto *payload=record && record->getNumOperands()==1?mdconst::dyn_extract<ConstantInt>(record->getOperand(0)):nullptr;
+        auto payload=koperationPayload(*call);
         // EX_TYPE_ZEROPAD has different recovery effects. Never infer an
         // exception kind from the descriptor name or assembly spelling.
-        if (found==oldLoads.end() || !payload || !payload->getType()->isIntegerTy(64) ||
-            (payload->getZExtValue()&255)!=3 || call->arg_size()!=3 ||
+        if (found==oldLoads.end() || !payload ||
+            (*payload&255)!=3 || call->arg_size()!=3 ||
             call->hasOperandBundles())continue;
         auto *dummy=dyn_cast<ConstantInt>(call->getArgOperand(0));
         if (!dummy || !dummy->isZero())continue;

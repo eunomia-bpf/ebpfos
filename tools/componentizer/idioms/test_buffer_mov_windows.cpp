@@ -3,9 +3,10 @@
 #include "buffer_mov_windows.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Passes/PassBuilder.h"
 int main() {
  using namespace llvm;
- for (StringRef mode:{"fresh","raw-user","stale","overwrite","zeropad","short"}) {
+ for (StringRef mode:{"fresh","raw-user","stale","overwrite","zeropad","short","merged-store"}) {
   LLVMContext context;Module module("counterexamples",context);
   module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-unknown-linux-gnu");
   auto *i64=Type::getInt64Ty(context),*i32=Type::getInt32Ty(context);
@@ -26,7 +27,8 @@ int main() {
   scope->replaceRetainedNodes(MDTuple::get(context,{argument}));debug.finalize();
   auto *bindings=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
   for (auto [name,id]:std::initializer_list<std::pair<StringRef,unsigned>>{
-      {"fault_mov64",101},{"buffer_fault_load64",201},{"buffer_fault_load64_address_seed",202}})
+      {"fault_mov64",101},{"buffer_fault_load64",201},{"buffer_fault_load64_address_seed",202},
+      {"buffer_store64",203}})
    bindings->addOperand(MDTuple::get(context,{MDString::get(context,name),
        ConstantAsMetadata::get(ConstantInt::get(i32,id))}));
   IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
@@ -42,17 +44,34 @@ int main() {
   if (!condition)condition=builder.CreateICmpNE(builder.CreateLoad(i32,status),builder.getInt32(0));
   Value *result=builder.CreateSelect(condition,builder.CreatePtrToInt(function->getArg(0),i64),raw);
   if (mode=="raw-user")result=builder.CreateAdd(result,raw);
-  builder.CreateRet(result);
+  if (mode=="merged-store") {
+   auto *yes=BasicBlock::Create(context,"yes",function),*no=BasicBlock::Create(context,"no",function);
+   builder.CreateCondBr(condition,yes,no);
+   for (BasicBlock *block:{yes,no}) {
+    builder.SetInsertPoint(block);builder.CreateStore(result,function->getArg(0));builder.CreateRet(builder.getInt64(0));
+   }
+  } else builder.CreateRet(result);
   if (verifyModule(module,&errs()))return 2;
   ebpfos::lowerBufferMovWindows(module);
-  unsigned seeded=0,plain=0,original=0;
+  if (mode=="merged-store") {
+   LoopAnalysisManager loops;FunctionAnalysisManager functions;
+   CGSCCAnalysisManager graph;ModuleAnalysisManager modules;PassBuilder pipeline;
+   pipeline.registerModuleAnalyses(modules);pipeline.registerCGSCCAnalyses(graph);
+   pipeline.registerFunctionAnalyses(functions);pipeline.registerLoopAnalyses(loops);
+   pipeline.crossRegisterProxies(loops,functions,graph,modules);
+   auto passes=pipeline.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
+   passes.run(module,modules);
+  }
+  unsigned seeded=0,plain=0,original=0,stores=0;
   for (Instruction &instruction:instructions(*function)) {
    if (!isa<CallInst>(instruction))continue;
    unsigned id=ebpfos::koperationFunction(instruction);
    seeded+=id==202;plain+=id==201;original+=id==101;
+   stores+=id==203;
   }
   bool excluded=mode=="raw-user" || mode=="zeropad" || mode=="short";
-  bool passed=seeded==(mode=="fresh") && plain==(mode=="stale" || mode=="overwrite") && original==excluded;
+  bool passed=seeded==(mode=="fresh" || mode=="merged-store") && plain==(mode=="stale" || mode=="overwrite") && original==excluded;
+  if (mode=="merged-store")passed&=stores==1;
   outs()<<mode<<","<<seeded<<","<<plain<<","<<original<<","<<passed<<"\n";
   if (!passed || verifyModule(module,&errs()))return 1;
  }

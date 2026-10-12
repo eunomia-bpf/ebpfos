@@ -72,3 +72,15 @@ real_nofault,source_replacements,11,4_loads_7_ordinary_stores,results/v-buffer-m
 WK_082200Z,named_admission_gains,0,completed_context_not_this_rule,docs/history/wk-runs/wk-20261012T082200Z-completed-name-delta.csv
 WK_082200Z,named_admission_losses,0,no_V_regressions,docs/history/wk-runs/wk-20261012T082200Z-completed-name-delta.csv
 fixed_width_buffer_mov,original_admission_gain,pending,WK_scoped_and_containing_full_run_pending,
+WK_first_scope,compiled_hub_delta,-1,nofault_regression,docs/history/wk-runs/wk-hubs-20261012T121823070440Z.csv
+WK_first_scope,original_admission_gain,0,both_hubs_unadmitted,results/v-buffer-mov-20261012/wk-scoped-first.json.gz
+instruction_identity,merged_calls_missing_metadata,3,observed_before_repair,results/v-buffer-mov-20261012/metadata-loss.json
+instruction_identity,fresh,"1,0,0,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,raw-user,"0,0,1,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,stale,"0,1,0,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,overwrite,"0,1,0,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,zeropad,"0,0,1,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,short,"0,0,1,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,merged-store,"1,0,0,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
+instruction_identity,separate_native_pairs,8192,matched,results/v-buffer-mov-20261012/differential-repair/comparison.json.gz
+instruction_identity,WK_retry,pending,no_admission_claim,

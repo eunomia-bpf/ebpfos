@@ -64,6 +64,7 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   ebpfos::describeKoperation(*call, btfId);
   call->setMetadata("ebpfos.koperation.payload", MDNode::get(builder.getContext(),
       ConstantAsMetadata::get(builder.getInt64(payload))));
+  call->addFnAttr(Attribute::get(call->getContext(),"ebpfos.koperation.payload",std::to_string(payload)));
   if (memoryBytes) ebpfos::describeKoperationMemory(*call, 0, memoryBytes, memoryWrite);
   // This is a source-machine fact supplied by the decoded instruction's
   // lowering. BPF proof bytes cannot establish an x86 flag transfer.

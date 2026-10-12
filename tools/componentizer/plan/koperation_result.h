@@ -6,6 +6,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Metadata.h"
 #include <optional>
+#include <string>
 
 namespace ebpfos {
 // Discovery must not register an absent metadata kind in LLVMContext.
@@ -28,6 +29,9 @@ inline void describeKoperation(llvm::CallInst &call, unsigned function) {
   call.setMetadata("ebpfos.koperation.func", llvm::MDNode::get(
       call.getContext(), llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(
           llvm::Type::getInt32Ty(call.getContext()), function))));
+  // SimplifyCFG can merge identical calls and discard unknown metadata.
+  // Equal call attributes survive that merge without changing the bytecode.
+  call.addFnAttr(llvm::Attribute::get(call.getContext(),"ebpfos.koperation.func",std::to_string(function)));
 }
 
 inline unsigned koperationFunction(llvm::Instruction &value) {
@@ -42,7 +46,27 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   auto *operand = record && record->getNumOperands() == 1 ?
       llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(0)) : nullptr;
   auto *id = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
-  return id && id->getType()->isIntegerTy(32) ? id->getZExtValue() : 0;
+  unsigned durable=0;
+  auto attribute=call->getFnAttr("ebpfos.koperation.func");
+  if (attribute.isStringAttribute() &&
+      attribute.getValueAsString().getAsInteger(10,durable))return 0;
+  if (record && (!id || !id->getType()->isIntegerTy(32)))return 0;
+  if (id && attribute.isStringAttribute() && id->getZExtValue()!=durable)return 0;
+  return id ? id->getZExtValue():durable;
+}
+
+inline std::optional<uint64_t> koperationPayload(llvm::CallInst &call) {
+  auto *record=existingKoperationMetadata(call,"ebpfos.koperation.payload");
+  auto *value=record && record->getNumOperands()==1?
+      llvm::mdconst::dyn_extract<llvm::ConstantInt>(record->getOperand(0)):nullptr;
+  auto attribute=call.getFnAttr("ebpfos.koperation.payload");
+  uint64_t durable=0;
+  if (attribute.isStringAttribute() && attribute.getValueAsString().getAsInteger(10,durable))return {};
+  if (record && (!value || !value->getType()->isIntegerTy(64)))return {};
+  if (value && attribute.isStringAttribute() && value->getZExtValue()!=durable)return {};
+  if (value)return value->getZExtValue();
+  if (attribute.isStringAttribute())return durable;
+  return {};
 }
 
 // Compiler-emitted direct CALLs keep their actual compiled target as an
