@@ -1,0 +1,395 @@
+member,line_in_preview,record,key,value
+rt-link-20261012-03/build-contract-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tools/componentizer/component_link/runtime_contract.cpp"", ""/workspaces/repository/tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/runtime-contract""], ""rc"": 0}"
+rt-link-20261012-03/build-contract-tool.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/build-contract-tool.log.gz,1,field,std,"c++17"","
+rt-link-20261012-03/build-contract-tool.log.gz,1,field,std,"c++17"","
+rt-link-20261012-03/btf-same.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/layout_contract_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/same.o""], ""rc"": 0}"
+rt-link-20261012-03/btf-same.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/btf-reordered.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-DREORDERED"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/layout_contract_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/reordered.o""], ""rc"": 0}"
+rt-link-20261012-03/btf-reordered.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-link-20261012-03/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/idioms.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-idioms.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/sections.so"","
+rt-link-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/clamp.so"","
+rt-link-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/fences.so"","
+rt-link-20261012-03/lower-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-link-20261012-03/final-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-link-20261012-03/work/assembly-requirements.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-link-20261012-03/final-ir.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/final-ir.log.gz,378,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+rt-link-20261012-03/final-ir.log.gz,410,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !27, file: !17, line: 17, baseType: !35, size: 32, offset: 896)"
+rt-link-20261012-03/final-ir.log.gz,413,observation,text,"!37 = distinct !DICompileUnit(language: DW_LANG_C11, file: !38, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+rt-link-20261012-03/final-ir.log.gz,417,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-link-20261012-03/final-ir.log.gz,625,observation,text,"!249 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !235, file: !236, line: 17, baseType: !35, size: 32, offset: 896)"
+rt-link-20261012-03/runtime.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fshort-wchar"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/runtime.bc""], ""rc"": 0}"
+rt-link-20261012-03/runtime.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-link-20261012-03/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/optimize.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-optimize.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/memory.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/bounds.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/cttz.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/returns.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/offsets.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/loop-counts.so"","
+rt-link-20261012-03/lower-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv.length,16
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[2],-cpu
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[3],host
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[4],-smp
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[5],4
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[6],-m
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[7],1024
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[8],-kernel
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[10],-initrd
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-link-20261012-03/work/compiled-guest/initramfs.gz
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[12],-append
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[14],-nographic
+rt-link-20261012-03/compiled-command.json.gz,0,json,argv[15],-no-reboot
+rt-link-20261012-03/compiled-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-link-20261012-03/summary.json.gz,0,json,cases,102
+rt-link-20261012-03/summary.json.gz,0,json,snapshots,312
+rt-link-20261012-03/summary.json.gz,0,json,differences,0
+rt-link-20261012-03/summary.json.gz,0,json,expected_counterexample,false
+rt-link-20261012-03/lower-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-link-20261012-03/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"","
+rt-link-20261012-03/lower-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-link-20261012-03/lower-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-link-20261012-03/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/memory-lowering.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"","
+rt-link-20261012-03/lower-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-link-20261012-03/context.json.gz,0,json,compiler_run,/workspaces/repository/results/wk-20261011T235356Z
+rt-link-20261012-03/context.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-link-20261012-03/context.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-link-20261012-03/context.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-link-20261012-03/context.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-link-20261012-03/context.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-link-20261012-03/context.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-link-20261012-03/context.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-link-20261012-03/context.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-link-20261012-03/context.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-link-20261012-03/context.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-link-20261012-03/context.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-link-20261012-03/context.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-link-20261012-03/context.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-link-20261012-03/context.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-link-20261012-03/context.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-link-20261012-03/context.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-link-20261012-03/context.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-link-20261012-03/context.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-link-20261012-03/context.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-link-20261012-03/context.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-link-20261012-03/context.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-link-20261012-03/context.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-link-20261012-03/context.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-link-20261012-03/context.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-link-20261012-03/context.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-link-20261012-03/context.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-link-20261012-03/context.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-link-20261012-03/context.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-link-20261012-03/context.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-link-20261012-03/context.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-link-20261012-03/context.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-link-20261012-03/context.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-link-20261012-03/context.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-link-20261012-03/context.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-link-20261012-03/context.json.gz,0,json,stages.length,7
+rt-link-20261012-03/context.json.gz,0,json,stages[0].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[0][0],idioms
+rt-link-20261012-03/context.json.gz,0,json,stages[0][1].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[0][1][0],sections
+rt-link-20261012-03/context.json.gz,0,json,stages[0][1][1],clamp
+rt-link-20261012-03/context.json.gz,0,json,stages[0][1][2],fences
+rt-link-20261012-03/context.json.gz,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-link-20261012-03/context.json.gz,0,json,stages[1].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[1][0],assembly
+rt-link-20261012-03/context.json.gz,0,json,stages[1][1].length,2
+rt-link-20261012-03/context.json.gz,0,json,stages[1][1][0],kop-bindings
+rt-link-20261012-03/context.json.gz,0,json,stages[1][1][1],assembly
+rt-link-20261012-03/context.json.gz,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-link-20261012-03/context.json.gz,0,json,stages[2].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[2][0],optimize
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1].length,6
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][0],memory
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][1],bounds
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][2],cttz
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][3],returns
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][4],offsets
+rt-link-20261012-03/context.json.gz,0,json,stages[2][1][5],loop-counts
+rt-link-20261012-03/context.json.gz,0,json,stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-link-20261012-03/context.json.gz,0,json,stages[3].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[3][0],memory-lowering
+rt-link-20261012-03/context.json.gz,0,json,stages[3][1].length,1
+rt-link-20261012-03/context.json.gz,0,json,stages[3][1][0],assembly
+rt-link-20261012-03/context.json.gz,0,json,stages[3][2],p-x86-memory-lower
+rt-link-20261012-03/context.json.gz,0,json,stages[4].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[4][0],refine
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1].length,8
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][0],induction
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][1],loop-counts
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][2],scaled
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][3],rounded
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][4],identities
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][5],roundtrips
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][6],tables
+rt-link-20261012-03/context.json.gz,0,json,stages[4][1][7],scalar-switches
+rt-link-20261012-03/context.json.gz,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-link-20261012-03/context.json.gz,0,json,stages[5].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[5][0],types
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1].length,6
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][0],types
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][1],abi
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][2],arg-packets
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][3],subprograms
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][4],fences
+rt-link-20261012-03/context.json.gz,0,json,stages[5][1][5],wide-integers
+rt-link-20261012-03/context.json.gz,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-link-20261012-03/context.json.gz,0,json,stages[6].length,3
+rt-link-20261012-03/context.json.gz,0,json,stages[6][0],assembly-requirements
+rt-link-20261012-03/context.json.gz,0,json,stages[6][1].length,1
+rt-link-20261012-03/context.json.gz,0,json,stages[6][1][0],assembly
+rt-link-20261012-03/context.json.gz,0,json,stages[6][2],"p-x86-require-lowered,verify"
+rt-link-20261012-03/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-link-20261012-03/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-link-20261012-03/context.json.gz,0,json,source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+rt-link-20261012-03/context.json.gz,0,json,source_btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-link-20261012-03/original.json.gz,0,json,canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct minmax)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+rt-link-20261012-03/original.json.gz,0,json,layouts_hash,ca8f5613a182e55b8aacd22dd3011af9e467e368ffd2b925ac53bfa4d8b3e668
+rt-link-20261012-03/original.json.gz,0,json,prototype_hash,54a977e342f257aa3154c4c1aea996849c84f2867b93e825c40f2abf18820c6a
+rt-link-20261012-03/original.json.gz,0,json,symbol,minmax_running_min
+rt-link-20261012-03/original.json.gz,0,json,symbol_hash,4701cdde3790a9c0ca2b38a0412a39f0d5b9dd14792a224d641281f368f4d4b3
+rt-link-20261012-03/original.json.gz,0,json,type_versions,"{""minmax"":""4b335286132c2691342b12b58448db87a1a2abe07fc392d608eb06654f5a0a4d""}"
+rt-link-20261012-03/lower-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-link-20261012-03/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/types.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-types.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/types.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/abi.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/arg-packets.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/subprograms.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/fences.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/wide-integers.so"","
+rt-link-20261012-03/lower-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-link-20261012-03/lower-types.log.gz,3,observation,text,"{""call_parameters"":6,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":27,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,call_parameters,6
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,container_relations,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,field_accesses,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,forward_enums,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,import_prototypes,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,pointer_values,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,prototypes,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,read_chain_loads,27
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-link-20261012-03/lower-types.log.gz,3,json_log_field,user_address_copies,0
+rt-link-20261012-03/lower-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-link-20261012-03/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/assembly.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-assembly.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/kop-bindings.so"","
+rt-link-20261012-03/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/assembly.so"","
+rt-link-20261012-03/lower-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-link-20261012-03/native-command.json.gz,0,json,argv.length,16
+rt-link-20261012-03/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-link-20261012-03/native-command.json.gz,0,json,argv[1],-enable-kvm
+rt-link-20261012-03/native-command.json.gz,0,json,argv[2],-cpu
+rt-link-20261012-03/native-command.json.gz,0,json,argv[3],host
+rt-link-20261012-03/native-command.json.gz,0,json,argv[4],-smp
+rt-link-20261012-03/native-command.json.gz,0,json,argv[5],4
+rt-link-20261012-03/native-command.json.gz,0,json,argv[6],-m
+rt-link-20261012-03/native-command.json.gz,0,json,argv[7],1024
+rt-link-20261012-03/native-command.json.gz,0,json,argv[8],-kernel
+rt-link-20261012-03/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-link-20261012-03/native-command.json.gz,0,json,argv[10],-initrd
+rt-link-20261012-03/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-link-20261012-03/work/native-guest/initramfs.gz
+rt-link-20261012-03/native-command.json.gz,0,json,argv[12],-append
+rt-link-20261012-03/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-link-20261012-03/native-command.json.gz,0,json,argv[14],-nographic
+rt-link-20261012-03/native-command.json.gz,0,json,argv[15],-no-reboot
+rt-link-20261012-03/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-link-20261012-03/lower-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-link-20261012-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-link-20261012-03/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/refine.bc""], ""rc"": 0}"
+rt-link-20261012-03/lower-refine.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/induction.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/loop-counts.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/scaled.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/rounded.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/identities.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/roundtrips.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/tables.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-link-20261012-03/work/compiler/scalar-switches.so"","
+rt-link-20261012-03/lower-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-link-20261012-03/control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/link_control.cpp"", ""/workspaces/repository/results/rt-link-20261012-03/work/native-runtime.o"", ""/workspaces/repository/results/rt-link-20261012-03/work/native-fixture.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/control""], ""rc"": 0}"
+rt-link-20261012-03/control.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-link-20261012-03/native-serial.log.gz,119,observation,text,PROTO_RESULTS_END
+rt-link-20261012-03/contract-same.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-link-20261012-03/work/runtime-contract"", ""/workspaces/repository/results/rt-link-20261012-03/work/same.o"", ""minmax_running_min"", ""/workspaces/repository/results/rt-link-20261012-03/work/same.bin"", ""/workspaces/repository/results/rt-link-20261012-03/work/same.json""], ""rc"": 0}"
+rt-link-20261012-03/contract-same.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-link-20261012-03/compiled-serial.log.gz,250,observation,text,PROTO_RESULTS_END
+rt-link-20261012-03/reordered.json.gz,0,json,canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct minmax)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+rt-link-20261012-03/reordered.json.gz,0,json,layouts_hash,c091fa7b009cdb07c4f9b0c6a4fccbef27ed10a4ac71daa4a3da3a9f43eebdcd
+rt-link-20261012-03/reordered.json.gz,0,json,prototype_hash,54a977e342f257aa3154c4c1aea996849c84f2867b93e825c40f2abf18820c6a
+rt-link-20261012-03/reordered.json.gz,0,json,symbol,minmax_running_min
+rt-link-20261012-03/reordered.json.gz,0,json,symbol_hash,4701cdde3790a9c0ca2b38a0412a39f0d5b9dd14792a224d641281f368f4d4b3
+rt-link-20261012-03/reordered.json.gz,0,json,type_versions,"{""minmax"":""11e4fe5158d1cf56f288b946def8849c327799a615c6420307ffb601f43aa1f1""}"
+rt-link-20261012-03/contract-original.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-link-20261012-03/work/runtime-contract"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""minmax_running_min"", ""/workspaces/repository/results/rt-link-20261012-03/work/original.bin"", ""/workspaces/repository/results/rt-link-20261012-03/work/original.json""], ""rc"": 0}"
+rt-link-20261012-03/contract-original.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/native-runtime.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fshort-wchar"", ""-c"", ""/workspaces/repository/runtime/compiled/link.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/native-runtime.o""], ""rc"": 0}"
+rt-link-20261012-03/native-runtime.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fshort-wchar"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/link_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/fixture.bc""], ""rc"": 0}"
+rt-link-20261012-03/fixture.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/link-runtime.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-link-20261012-03/work/runtime.bc"", ""/workspaces/repository/results/rt-link-20261012-03/work/fixture.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/linked.bc""], ""rc"": 0}"
+rt-link-20261012-03/link-runtime.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/same.json.gz,0,json,canonical_prototype,"[""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(struct minmax)"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+rt-link-20261012-03/same.json.gz,0,json,layouts_hash,ca8f5613a182e55b8aacd22dd3011af9e467e368ffd2b925ac53bfa4d8b3e668
+rt-link-20261012-03/same.json.gz,0,json,prototype_hash,54a977e342f257aa3154c4c1aea996849c84f2867b93e825c40f2abf18820c6a
+rt-link-20261012-03/same.json.gz,0,json,symbol,minmax_running_min
+rt-link-20261012-03/same.json.gz,0,json,symbol_hash,4701cdde3790a9c0ca2b38a0412a39f0d5b9dd14792a224d641281f368f4d4b3
+rt-link-20261012-03/same.json.gz,0,json,type_versions,"{""minmax"":""4b335286132c2691342b12b58448db87a1a2abe07fc392d608eb06654f5a0a4d""}"
+rt-link-20261012-03/emit-runtime.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-link-20261012-03/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/runtime.o""], ""rc"": 0}"
+rt-link-20261012-03/emit-runtime.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/emit-runtime.log.gz,1,field,mtriple,"bpf"","
+rt-link-20261012-03/emit-runtime.log.gz,1,field,mcpu,"v3"","
+rt-link-20261012-03/emit-runtime.log.gz,1,field,filetype,"obj"","
+rt-link-20261012-03/native-fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fshort-wchar"", ""-Drt_link_entry=native_link_entry"", ""-Drt_link_data=native_link_data"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/link_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-link-20261012-03/work/native-fixture.o""], ""rc"": 0}"
+rt-link-20261012-03/native-fixture.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/native-fixture.log.gz,1,field,Drt_link_entry,"native_link_entry"","
+rt-link-20261012-03/native-fixture.log.gz,1,field,Drt_link_data,"native_link_data"","
+rt-link-20261012-03/contract-reordered.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-link-20261012-03/work/runtime-contract"", ""/workspaces/repository/results/rt-link-20261012-03/work/reordered.o"", ""minmax_running_min"", ""/workspaces/repository/results/rt-link-20261012-03/work/reordered.bin"", ""/workspaces/repository/results/rt-link-20261012-03/work/reordered.json""], ""rc"": 0}"
+rt-link-20261012-03/contract-reordered.log.gz,1,json_log_field,rc,0
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,rows,312
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns.length,7
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[0],case
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[1],stage
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[2],result
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[3],selected
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[4],matches
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[5],finished
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,columns[6],error
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,header_recognized,true
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,schema_known,true
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,schema_source,named header
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.begin,102
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.consider,102
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.finish,102
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.duplicate,3
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.after_finish,1
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.finish_again,1
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.stage.premature_finish,1
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.0,142
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.-2,32
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.-71,130
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.-17,6
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.-16,1
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,counts.result.-11,1
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,outcomes.length,312
+rt-link-20261012-03/compiled/cases.csv.gz,0,json,small_rows.length,312
+rt-link-20261012-03/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-link-20261012-03/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-link-20261012-03/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,rows,2
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,columns.length,1
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,columns[0],column_1
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,header_recognized,false
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,schema_known,false
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,schema_source,unknown
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,outcomes.length,0
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,small_rows.length,2
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0].length,1
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][0],error
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1].length,1
+rt-link-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,rows,2
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,columns.length,1
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,columns[0],column_1
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,header_recognized,false
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,schema_known,false
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,schema_source,unknown
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,outcomes.length,0
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,small_rows.length,2
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,small_rows[0].length,1
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,small_rows[0][0],failures
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,small_rows[1].length,1
+rt-link-20261012-03/compiled/verdict.csv.gz,0,json,small_rows[1][0],0
+rt-link-20261012-03/compiled/verifier.log.gz,1228,observation,text,processed 288 insns (limit 1000000) max_states_per_insn 0 total_states 20 peak_states 20 mark_read 0
+rt-link-20261012-03/compiled/program.csv.gz,0,json,rows,2
+rt-link-20261012-03/compiled/program.csv.gz,0,json,columns.length,3
+rt-link-20261012-03/compiled/program.csv.gz,0,json,columns[0],column_1
+rt-link-20261012-03/compiled/program.csv.gz,0,json,columns[1],column_2
+rt-link-20261012-03/compiled/program.csv.gz,0,json,columns[2],column_3
+rt-link-20261012-03/compiled/program.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/compiled/program.csv.gz,0,json,header_recognized,false
+rt-link-20261012-03/compiled/program.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/compiled/program.csv.gz,0,json,schema_known,false
+rt-link-20261012-03/compiled/program.csv.gz,0,json,schema_source,unknown
+rt-link-20261012-03/compiled/program.csv.gz,0,json,outcomes.length,0
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows.length,2
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[0].length,3
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[0][0],instructions
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[0][1],jit_bytes
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[0][2],functions
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[1].length,3
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[1][0],269
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[1][1],1254
+rt-link-20261012-03/compiled/program.csv.gz,0,json,small_rows[1][2],4
+rt-link-20261012-03/native/cases.csv.gz,0,json,rows,312
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns.length,7
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[0],case
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[1],stage
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[2],result
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[3],selected
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[4],matches
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[5],finished
+rt-link-20261012-03/native/cases.csv.gz,0,json,columns[6],error
+rt-link-20261012-03/native/cases.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/native/cases.csv.gz,0,json,header_recognized,true
+rt-link-20261012-03/native/cases.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/native/cases.csv.gz,0,json,schema_known,true
+rt-link-20261012-03/native/cases.csv.gz,0,json,schema_source,named header
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.begin,102
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.consider,102
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.finish,102
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.duplicate,3
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.after_finish,1
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.finish_again,1
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.stage.premature_finish,1
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.0,142
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.-2,32
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.-71,130
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.-17,6
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.-16,1
+rt-link-20261012-03/native/cases.csv.gz,0,json,counts.result.-11,1
+rt-link-20261012-03/native/cases.csv.gz,0,json,outcomes.length,312
+rt-link-20261012-03/native/cases.csv.gz,0,json,small_rows.length,312
+rt-link-20261012-03/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-link-20261012-03/native/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-link-20261012-03/native/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-link-20261012-03/native/verdict.csv.gz,0,json,rows,2
+rt-link-20261012-03/native/verdict.csv.gz,0,json,columns.length,1
+rt-link-20261012-03/native/verdict.csv.gz,0,json,columns[0],column_1
+rt-link-20261012-03/native/verdict.csv.gz,0,json,malformed_rows,0
+rt-link-20261012-03/native/verdict.csv.gz,0,json,header_recognized,false
+rt-link-20261012-03/native/verdict.csv.gz,0,json,preface.length,0
+rt-link-20261012-03/native/verdict.csv.gz,0,json,schema_known,false
+rt-link-20261012-03/native/verdict.csv.gz,0,json,schema_source,unknown
+rt-link-20261012-03/native/verdict.csv.gz,0,json,outcomes.length,0
+rt-link-20261012-03/native/verdict.csv.gz,0,json,small_rows.length,2
+rt-link-20261012-03/native/verdict.csv.gz,0,json,small_rows[0].length,1
+rt-link-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][0],failures
+rt-link-20261012-03/native/verdict.csv.gz,0,json,small_rows[1].length,1
+rt-link-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][0],0
+rt-link-20261012-03:artifact-counts,0,json,regular_files,65
+rt-link-20261012-03:artifact-counts,0,json,member_bytes,106698
+rt-link-20261012-03:artifact-counts,0,json,extensions..gz,65

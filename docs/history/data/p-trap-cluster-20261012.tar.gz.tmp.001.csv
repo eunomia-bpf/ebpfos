@@ -1,0 +1,4 @@
+member,line_in_preview,record,key,value
+p-trap-cluster-20261012.tar.gz.tmp:artifact-counts,0,json,regular_files,1
+p-trap-cluster-20261012.tar.gz.tmp:artifact-counts,0,json,member_bytes,114318847
+p-trap-cluster-20261012.tar.gz.tmp:artifact-counts,0,json,extensions..tmp,1

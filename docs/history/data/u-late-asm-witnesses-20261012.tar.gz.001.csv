@@ -1,0 +1,283 @@
+member,line_in_preview,record,key,value
+u-late-asm-witnesses-20261012/rule-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule-late-after.bc"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule.o""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-native-object.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-late-asm-witnesses-20261012/rule-native-object.log.gz,1,field,filetype,"obj"","
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,.length,2
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[0].id,3953
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[0].stage,assembly-requirements
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in srcu_notifier_call_chain at line 2154798529
+"
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[1].id,5785
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[1].stage,compiled
+u-late-asm-witnesses-20261012/cpu-next.json.gz,0,json,[1].diagnostic,
+u-late-asm-witnesses-20261012/before-recipe-completion-native-builder.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline-builder""], ""rc"": 1}"
+u-late-asm-witnesses-20261012/before-recipe-completion-native-builder.log.gz,1,json_log_field,rc,1
+u-late-asm-witnesses-20261012/before-recipe-completion-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-recipe-completion-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-recipe-completion-native-builder.log.gz,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+u-late-asm-witnesses-20261012/srcu-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/source.bc"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/program.o""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/srcu-codegen.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/srcu-codegen.log.gz,1,field,mtriple,"bpf"","
+u-late-asm-witnesses-20261012/srcu-codegen.log.gz,1,field,mcpu,"v3"","
+u-late-asm-witnesses-20261012/srcu-codegen.log.gz,1,field,filetype,"obj"","
+u-late-asm-witnesses-20261012/rule-native-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule-builder"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-native-source.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/srcu-own-body-initramfs.gz
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/srcu-own-body-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-late-asm-witnesses-20261012/baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/fields"", ""--report"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline/facts""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/baseline-fields.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-host-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule-host""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-host-build.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/rule-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline-late-after.bc"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline.o""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-object.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-object.log.gz,1,field,filetype,"obj"","
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-object.log.gz,2,observation,text,warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/u-late-asm-witnesses/native/baseline-late-after.bc
+u-late-asm-witnesses-20261012/srcu-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/cpu-next-5785/types.bc"", ""--entry"", ""__srcu_read_lock"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/source.bc""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/srcu-driver.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,current.closure_complete,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,current.compiled,2
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,current.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,delta.closure_complete,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,delta.compiled,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,delta.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,previous.closure_complete,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,previous.compiled,2
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,previous.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-bounded-writers.json.gz,0,json,previous_raw,results/wk-hubs-20261012T030809365904Z
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/rule-late-after.bc"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/rule.o""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-object.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-object.log.gz,1,field,filetype,"obj"","
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-object.log.gz,2,observation,text,warning: ignoring debug info with an invalid version (0) in /workspaces/repository/.build/u-late-asm-witnesses/native/rule-late-after.bc
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-static"", ""-O2"", ""/workspaces/repository/tests/typed-kernel-memory/initializer_witness_execute.cpp"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline.o"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline-executor""], ""rc"": 1}"
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,1,json_log_field,rc,1
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,2,observation,text,/usr/bin/ld: /tmp/initializer_witness_execute-7841b9.o: in function `main':
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,3,observation,text,initializer_witness_execute.cpp:(.text+0x4): undefined reference to `object'
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,4,observation,text,/usr/bin/ld: /workspaces/repository/.build/u-late-asm-witnesses/native/baseline.o: in function `witness_read':
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,5,observation,text,initializer witnesses:(.text+0x3): undefined reference to `object'
+u-late-asm-witnesses-20261012/before-debug-version-baseline-native-link.log.gz,6,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+u-late-asm-witnesses-20261012/rule-native-builder.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule-builder""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-native-builder.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/rule-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-builder.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline-builder""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-builder.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-fix-rule-host.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/rule-host""], ""rc"": -6}"
+u-late-asm-witnesses-20261012/before-fix-rule-host.log.gz,1,json_log_field,rc,-6
+u-late-asm-witnesses-20261012/before-fix-rule-host.log.gz,2,observation,text,INITIALIZER_WITNESS_FAILED check=145
+u-late-asm-witnesses-20261012/before-fix-rule-host.log.gz,2,field,check,145
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,records,1024
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,cpus,4
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,differences,0
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,packet_guards,5
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,unchanged_object,true
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,original_nofault_executed,false
+u-late-asm-witnesses-20261012/differential.json.gz,0,json,annotations_added,0
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/late-asm-diff-native-initramfs.gz
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/late-asm-diff-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/late-asm-native-final-initramfs.gz
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/late-asm-native-final-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,current.closure_complete,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,current.compiled,2
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,current.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,delta.closure_complete,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,delta.compiled,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,delta.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,diagnostic_changes.copy_from_kernel_nofault.current,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,diagnostic_changes.copy_from_kernel_nofault.previous,libbpf: failed to find BTF for extern 'init_top_pgt' [304] section: -2
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,previous.closure_complete,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,previous.compiled,2
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,previous.own_body_admitted,0
+u-late-asm-witnesses-20261012/WK-initializer-repair.json.gz,0,json,previous_raw,results/wk-hubs-20261012T030321118769Z
+u-late-asm-witnesses-20261012/before-fix-rule-host-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/tools/componentizer/idioms"", ""/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule-host""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-fix-rule-host-build.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/before-fix-rule-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/before-fix-rule-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/baseline-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline-late-after.bc"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline.o""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/baseline-native-object.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/baseline-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-late-asm-witnesses-20261012/baseline-native-object.log.gz,1,field,filetype,"obj"","
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-static"", ""-O2"", ""/workspaces/repository/tests/typed-kernel-memory/initializer_witness_execute.cpp"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/rule.o"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/rule-executor""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-debug-version-rule-native-link.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/srcu-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/fields"", ""--report"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-late-asm-witnesses/srcu-load/facts""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/srcu-fields.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-native-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-static"", ""-O2"", ""/workspaces/repository/tests/typed-kernel-memory/initializer_witness_execute.cpp"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule.o"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/rule-executor""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-native-link.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline-builder"", ""/workspaces/repository/.build/u-late-asm-witnesses/native/baseline""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/before-isolation-baseline-native-source.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/fields"", ""--report"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-late-asm-witnesses/rule/facts""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-fields.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/rule-host.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/rule-host""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/rule-host.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/baseline-host-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline-snapshot/tools/componentizer/idioms"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline-snapshot/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline-host""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/baseline-host-build.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/baseline-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/baseline-host-build.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/types.so""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/field-tool""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/differential-object-identity.json.gz,0,json,sha256,ed2686ae97ddd6e0fac38cdd8d050501d79ef9bc0dce82e63aba731b8156b7f3
+u-late-asm-witnesses-20261012/differential-object-identity.json.gz,0,json,byte_identical,true
+u-late-asm-witnesses-20261012/baseline-native-builder.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline-snapshot/tools/componentizer/idioms"", ""/workspaces/repository/.build/u-late-asm-witnesses/baseline-snapshot/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline-builder""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/baseline-native-builder.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/baseline-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/baseline-native-builder.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/late-asm-nofault-pair-initramfs.gz
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/late-asm-nofault-pair-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,rc,-22
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,errno,22
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,stage,load
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,load_instructions,125
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,global_functions,0
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,verifier_log_capacity,8388608
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,verifier_log_bytes,16044
+u-late-asm-witnesses-20261012/load/baseline.json.gz,0,json,verifier_log_full,false
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,rc,-22
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,errno,22
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,stage,load
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,load_instructions,125
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,global_functions,0
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,verifier_log_capacity,8388608
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,verifier_log_bytes,16044
+u-late-asm-witnesses-20261012/load/rule.json.gz,0,json,verifier_log_full,false
+u-late-asm-witnesses-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/assembly.so""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/baseline-host.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/baseline-host""], ""rc"": -6}"
+u-late-asm-witnesses-20261012/baseline-host.log.gz,1,json_log_field,rc,-6
+u-late-asm-witnesses-20261012/baseline-host.log.gz,2,observation,text,INITIALIZER_WITNESS_FAILED check=145
+u-late-asm-witnesses-20261012/baseline-host.log.gz,2,field,check,145
+u-late-asm-witnesses-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-late-asm-witnesses/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/products/kop-bindings.so""], ""rc"": 0}"
+u-late-asm-witnesses-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-late-asm-witnesses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-late-asm-witnesses-20261012/baseline-native-link.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-static"", ""-O2"", ""/workspaces/repository/tests/typed-kernel-memory/initializer_witness_execute.cpp"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline.o"", ""-o"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline-executor""], ""rc"": 1}"
+u-late-asm-witnesses-20261012/baseline-native-link.log.gz,1,json_log_field,rc,1
+u-late-asm-witnesses-20261012/baseline-native-link.log.gz,6,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/late-asm-native-link-initramfs.gz
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/late-asm-native-link-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv.length,16
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[3],host
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[5],4
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[6],-m
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[7],1024
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-late-asm-witnesses/late-asm-diff-bpf-initramfs.gz
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[12],-append
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-late-asm-witnesses-20261012/late-asm-diff-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,rc,-13
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,errno,13
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,stage,load
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,load_instructions,19
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,global_functions,0
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,verifier_log_capacity,8388608
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,verifier_log_bytes,3962
+u-late-asm-witnesses-20261012/srcu-load/srcu.json.gz,0,json,verifier_log_full,false
+u-late-asm-witnesses-20261012/baseline-native-source.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline-builder"", ""/workspaces/repository/.build/u-late-asm-witnesses/native-with-debug/baseline""], ""rc"": -6}"
+u-late-asm-witnesses-20261012/baseline-native-source.log.gz,1,json_log_field,rc,-6
+u-late-asm-witnesses-20261012/baseline-native-source.log.gz,2,observation,text,INITIALIZER_WITNESS_FAILED check=147
+u-late-asm-witnesses-20261012/baseline-native-source.log.gz,2,field,check,147
+u-late-asm-witnesses-20261012.tar.gz:artifact-counts,0,json,regular_files,120
+u-late-asm-witnesses-20261012.tar.gz:artifact-counts,0,json,member_bytes,26363237
+u-late-asm-witnesses-20261012.tar.gz:artifact-counts,0,json,extensions..gz,120
