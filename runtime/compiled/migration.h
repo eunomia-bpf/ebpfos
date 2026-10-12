@@ -27,10 +27,13 @@ struct ebpfos_migration_domain {
 long long ebpfos_migration_begin(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  const struct ebpfos_drain_scan *, const struct ebpfos_link_scan *);
 int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token, ebpfos_u64 index);
-/* Abort preserves active post-drain objects and bindings, discards permission
- * to publish incomplete inactive storage, and keeps admission closed. */
+/* The owner supplies the same ledger used for this transaction. Abort first
+ * reverses its applied export changes, then discards permission to publish
+ * inactive storage and releases the writer with admission still closed.
+ * An unavailable inverse leaves the cursor and writer reserved for repair and
+ * retry; returning an error never grants permission to reopen a partial graph. */
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- struct ebpfos_migration_cursor *, int error);
+ struct ebpfos_effect_ledger *, struct ebpfos_migration_domain *, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
  const struct ebpfos_link_scan *, struct ebpfos_effect_ledger *, struct ebpfos_migration_domain *);
 #endif

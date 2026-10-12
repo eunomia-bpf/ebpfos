@@ -81,6 +81,14 @@ compiled driver for successful and failing publication. The owner supplies
 complete objects/users, disjoint inactive storage and admitted migrators.
 General alias rebasing, all-context integration and reclamation remain open.
 
+Cancellation supplies the transaction's ledger and migration domain. It reverses
+applied export changes before releasing the writer; an unavailable inverse keeps
+both exclusion and admission closed for repair/retry. The compiled driver also
+cancels its candidate after publication validation failure. The
+[cancellation differential](../experiments/rt-component-runtime/cancellation-analysis.md)
+records the previous unsafe reopening, eight repaired cancellations, eight
+inverse refusals and eight subsequent publications in separate KVM guests.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

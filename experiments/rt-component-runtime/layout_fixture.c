@@ -74,6 +74,16 @@ static int begin_migration(void)
   rt_layout_control_data.domain.cursor.expected=3;rt_layout_control_data.domain.cursor.completed=0;
   rt_layout_control_data.domain.cursor.phase=EBPFOS_MIGRATION_COPYING;rt_layout_control_data.domain.cursor.error=0;return 0;
 }
+static int abort_migration(int error)
+{
+ /* Copy failures and driver validation failures cancel the prepared candidate,
+  * even when a request supplied the wrong publication ledger. */
+ for(unsigned int i=0;i<2;++i)
+  if(rt_layout_control_data.selection.selected==rt_layout_control_data.providers[i].version)
+   return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+    &rt_layout_control_data.ledgers[i],&rt_layout_control_data.domain,error);
+ return -116;
+}
 static int copy_object(unsigned int slot,unsigned int seed)
 {
   if(slot>=3 || seed>2)return -22;
@@ -88,7 +98,7 @@ static int copy_object(unsigned int slot,unsigned int seed)
   else if(cursor->retiring_version==rt_layout_control_data.providers[1].version)
    error=rt_migrate_reverse(&rt_layout_new.objects[slot],seed==1?0:&rt_layout_old.objects[slot]);
   else error=-95;
-  if(error)return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,cursor,error);
+  if(error)return abort_migration(error);
   return ebpfos_migration_advance(cursor,cursor->token,slot);
 }
 SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
@@ -126,11 +136,26 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
   if(slot>1)return -22;
   int error=begin_migration();if(error)return error;
   for(unsigned int i=0;i<3;++i){error=copy_object(i,0);if(error)return error;}
-  return ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+  error=ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
    &rt_layout_control_data.selection,&rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain);
+  if(error && rt_layout_control_data.domain.cursor.phase==EBPFOS_MIGRATION_COPYING)return abort_migration(error);
+  return error;
  }
- if(operation==23)return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-  &rt_layout_control_data.domain.cursor,-125);
+ /* Test-only interruption after an actual first export write. The normal
+  * combined publication path already rolls this failure back immediately. */
+ if(operation==27){if(slot>1)return -22;
+  if(rt_layout_control_data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING ||
+     __sync_val_compare_and_swap(&rt_layout_control_data.inventory.generation,0,0)!=rt_layout_control_data.domain.cursor.token)return -116;
+  return ebpfos_effect_apply(&rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain.exports);
+ }
+ if(operation==28){if(slot>1)return -22;
+  if(rt_layout_control_data.domain.cursor.phase!=EBPFOS_MIGRATION_COPYING ||
+     __sync_val_compare_and_swap(&rt_layout_control_data.inventory.generation,0,0)!=rt_layout_control_data.domain.cursor.token)return -116;
+  rt_layout_control_data.ledgers[slot].records[0].after.target^=1; /* Fault injection and its exact repair. */
+  return 0;
+ }
+ if(operation==23){if(slot>1)return -22;return ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
+  &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain,-125);}
  if(operation==24)return ebpfos_migration_advance(&rt_layout_control_data.domain.cursor,
   rt_layout_control_data.domain.cursor.token+2,slot);
  if(operation==25){

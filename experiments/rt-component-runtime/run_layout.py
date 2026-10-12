@@ -20,6 +20,7 @@ from run_minmax import command, packed, restore_compiler, ROOT, HERE, CANONICAL
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--recovery',choices=('counterexample','fixed'))
     parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-01')
     parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-export-effects-20261012-03')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
@@ -117,13 +118,13 @@ def main():
         command(out,['clang-18','--version'],'compiler-version');image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
-            scope='Three private min/max objects, two resident typed graphs, BTF tail addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
+            recovery=args.recovery, scope='Three private min/max objects, two resident typed graphs, BTF tail addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):
             files={'control':work/'control',**{f'contract-v{v}-min.bin':work/f'contract-v{v}-min.bin' for v in (1,2)}}
             if mode=='compiled':files['layout.o']=work/'layout.o'
-            transport.guest(out,work,image,files,'/control '+mode+' > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)
+            transport.guest(out,work,image,files,'/control '+mode+(' '+args.recovery if args.recovery else '')+' > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)
             if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
             print(mode+' KVM complete',flush=True)
         for name in ('cases.csv','storage.csv','verdict.csv'):

@@ -39,11 +39,18 @@ static int owned(struct ebpfos_execution_inventory *inventory, struct ebpfos_ent
  return 0;
 }
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *inventory, struct ebpfos_entry_binding *binding,
- struct ebpfos_migration_cursor *cursor, int error)
+ struct ebpfos_effect_ledger *ledger, struct ebpfos_migration_domain *domain, int error)
 {
- if (!inventory || !binding || !cursor) return -EINVAL;
+ if (!inventory || !binding || !ledger || !domain) return -EINVAL;
+ struct ebpfos_migration_cursor *cursor=&domain->cursor;
  int status=owned(inventory,binding,cursor);
  if (status) return status;
+ /* Never release exclusion with a partially changed export table. A previous
+  * publication failure may already have reversed this exact ledger. */
+ if (ledger->state!=EBPFOS_EFFECT_ROLLED_BACK || ledger->applied) {
+  status=ebpfos_effect_rollback(ledger,&domain->exports);
+  if (status) return status;
+ }
  cursor->phase=EBPFOS_MIGRATION_ABORTED;cursor->error=error;
  release(inventory,cursor->token-1);
  return error;
@@ -63,11 +70,7 @@ int ebpfos_migration_publish(struct ebpfos_execution_inventory *inventory, struc
  if (error) return error; /* Owner may finish missing copies, or abort. */
  error=ebpfos_effect_apply(ledger,registry);
  if (!error) error=ebpfos_effect_commit(ledger);
- if (error) {
-  int rollback=ebpfos_effect_rollback(ledger,registry);
-  if (rollback) return rollback; /* Preserve exclusion on unrepresentable undo. */
-  return ebpfos_migration_abort(inventory,binding,cursor,error);
- }
+ if (error) return ebpfos_migration_abort(inventory,binding,ledger,domain,error);
  binding->code_version=selection->selected;
  cursor->phase=EBPFOS_MIGRATION_PUBLISHED;cursor->error=0;
  __sync_val_compare_and_swap(&binding->closed,1,0);

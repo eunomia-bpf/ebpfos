@@ -177,3 +177,27 @@ general object/reference discovery and retirement remain open.
 python3 experiments/rt-component-runtime/run_layout.py --out results/rt-layout-NEW
 python3 experiments/rt-component-runtime/extract_layout.py --run results/rt-layout-NEW
 ```
+
+
+The [cancellation measurement](cancellation-analysis.md), with
+[key data](cancellation.csv), [object state](cancellation-cases.csv),
+[complete storage](cancellation-storage.csv) and [timings](cancellation-timings.csv),
+fixes abort after a returned partial export change. The previous runtime reopened
+an old graph with one candidate export in both KVM guests. Cancellation now
+reverses the ledger before releasing the writer. An unavailable inverse retains
+exclusion until repair/retry. Eight cancellations, eight publication validation
+aborts, eight later publications and 112 original Linux calls match native;
+the preceding full layout differential also passes. The owner supplies the
+transaction's exact ledger; general owner-death recovery remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --recovery fixed --out results/rt-cancellation-NEW
+python3 experiments/rt-component-runtime/run_layout.py --out results/rt-cancellation-regression-NEW
+python3 experiments/rt-component-runtime/extract_cancellation.py \
+  --counterexample results/rt-migration-cancellation-20261012-01 \
+  --run results/rt-cancellation-NEW --regression results/rt-cancellation-regression-NEW
+```
+
+The counterexample used the previous runtime and is retained with its actual
+inputs in the first run. `--recovery counterexample` describes that historical
+expectation; it should fail against the repaired runtime.

@@ -57,3 +57,23 @@ layout; later preparation must overwrite every object before publication.
 This private three-object domain has no escaped pointers or source callback
 registrations. General reference rebasing, owner-death recovery and code/storage
 retirement remain open; no new rule or ordinary-call accounting is introduced.
+
+
+## Cancellation must reverse its applied effects, October 12
+
+[RT's cancellation differential](../../experiments/rt-component-runtime/cancellation-analysis.md)
+observes a separate public abort after a real first-export write and second-export
+refusal. The previous migration abort released its writer while leaving that
+first change applied. Both KVM guests reopened the old graph: its min entry
+refused the mismatched export while its max entry executed. The combined
+publication path had already reversed this error, which did not cover callers
+canceling a separately returned ledger failure.
+
+Cancellation now receives the exact transaction ledger and reverses applied
+changes before releasing exclusion. Eight unavailable-inverse tests retain the
+writer and closed admission; repairing only the injected journal word permits
+eight cancellations. Eight publication validation failures after complete copies
+also cancel through compiled code. Current source objects remain unchanged across
+abort, and later old calls and fresh migrations preserve completed work. This
+bounded private-domain result does not cover owner death or general external
+registrations. The existing design/switching obligations remain the rule location.
