@@ -30,6 +30,13 @@ class HubChecks(unittest.TestCase):
         checks.append(dict(function='real_helper',verdict='admitted'))
         self.assertEqual(hub_checks.missing_global_checks({'root','real_helper'},checks),[])
 
+    def test_snapshot_dependency_repair_restarts_failed_scopes(self):
+        paths='experiments/wk-whole-kernel/hub_sources.py\ntools/kvm_guest.py\nexperiments/wk-whole-kernel/hub_checks.py\ndocs/lessons/frozen-compiler-header-layout.md'
+        with patch.object(hub_checks,'git',return_value=paths):
+            self.assertEqual(hub_checks.rule_change('before','after'),[
+                'experiments/wk-whole-kernel/hub_sources.py','tools/kvm_guest.py',
+                'experiments/wk-whole-kernel/hub_checks.py'])
+
     def test_hub_delta_ignores_growth_in_real_callee_population(self):
         rows=[dict(function=name,compiled=False,own_body_verdict='not compiled',reason='missing body') for name in hub_checks.HUBS]
         previous=dict(rows=rows,closed_names=[],compiled=10,admitted=4,closure_complete=4)

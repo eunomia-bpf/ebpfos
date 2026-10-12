@@ -1,0 +1,11 @@
+kind,name,value
+before_filter,experiments/wk-whole-kernel/hub_sources.py,False
+after_filter,experiments/wk-whole-kernel/hub_sources.py,True
+before_filter,tools/kvm_guest.py,False
+after_filter,tools/kvm_guest.py,True
+pending_scope,042e730b04deb85edb0e4c508cb1980b4d8e8f69,snapshot import failed; no KVM verdict
+pending_scope,e9978c3d13dcd4d5435dc354980427fc3c556559,snapshot import failed; no KVM verdict
+pending_scope,cb32a35c16fd8dec4d910d94eadf2d5b6544a7e4,snapshot import failed; no KVM verdict
+control,host_tests,18
+control,compiler_calls,0
+control,kvm_calls,0

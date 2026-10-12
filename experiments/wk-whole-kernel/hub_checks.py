@@ -33,7 +33,9 @@ def rule_change(before, after):
     return [p for p in paths if
             (p.startswith(('tools/componentizer/', 'tools/ownership/')) and
              Path(p).suffix in {'.c', '.cpp', '.h', '.inc', '.def'}) or
-            p in {'experiments/wk-whole-kernel/run.py', 'experiments/wk-whole-kernel/pipeline.py'}]
+            p in {'experiments/wk-whole-kernel/run.py', 'experiments/wk-whole-kernel/pipeline.py',
+                  'experiments/wk-whole-kernel/hub_sources.py',
+                  'experiments/wk-whole-kernel/hub_checks.py', 'tools/kvm_guest.py'}]
 
 
 def pushed_events(cursor):
