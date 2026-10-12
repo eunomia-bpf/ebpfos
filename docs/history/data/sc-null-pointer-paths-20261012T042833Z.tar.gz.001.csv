@@ -1,0 +1,1508 @@
+member,line_in_preview,record,key,value
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,.length,21
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[0],clang++-18
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[1],-O1
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[3],-ivfsoverlay
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[4],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-vfs.json
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[5],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/query.cpp
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[6],-o
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[7],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-query
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[9],-std=c++17
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[10],-fno-exceptions
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[11],-funwind-tables
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[12],-D_GNU_SOURCE
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[17],-lLLVM-18
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[18],-l:libbpf.so.1
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[19],-lelf
+sc-null-pointer-paths-20261012T042833Z/after-build-command.json,0,json,[20],-lz
+sc-null-pointer-paths-20261012T042833Z/after-build-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv.length,14
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[0],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-stdin-query
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[1],-
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[3],desc_read
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[4],data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[5],desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[6],prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[7],prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[8],prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[9],_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[10],add_to_rb
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[11],data_alloc
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[12],prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,argv[13],vprintk_store
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,stdin_blob.path,/var/tmp/ebpfos-wk-cache/blobs/b4/b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118.gz
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,stdin_blob.content_sha256,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,stdin_blob.receipt,be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,stdin_blob.scope,read decompressed bytes into query stdin; no IR file copy
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,environment.EBPFOS_SOURCE_ELF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+sc-null-pointer-paths-20261012T042833Z/after-cached-command.json,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux
+sc-null-pointer-paths-20261012T042833Z/after-cached-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/after-cached-verdict.json,0,json,input_bytes,144507552
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions.length,11
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[0].callers,6
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[0].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[0].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[1].callers,3
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[1].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[1].function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[2].callers,3
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[2].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[2].function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[3].callers,1
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[3].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[3].function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[4].callers,3
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[4].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[4].function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[5].callers,1
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[5].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[5].function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[6].callers,0
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[6].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[6].function,_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[7].callers,0
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[7].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[7].function,add_to_rb
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[8].callers,2
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[8].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[8].function,data_alloc
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[9].callers,1
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[9].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[9].function,prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[10].callers,0
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[10].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,functions[10].function,vprintk_store
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,missing.length,0
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows.length,3
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].address,desc_read:argument:3
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].data,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].instruction,56
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[0].line,500
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].address,desc_read:argument:4
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].data,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].instruction,62
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[1].line,502
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].address,desc_read:argument:2
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].data,true
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].file,kernel-src/arch/x86/include/asm/atomic64_64.h
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].instruction,95
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,rows[2].line,20
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,scope,selected descriptor and caller bodies; other bodies unread
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,unindexed_assembly_callers,true
+sc-null-pointer-paths-20261012T042833Z/after-cached.json,0,json,verified,11
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv.length,14
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[0],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-query
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[1],/workspaces/repository/.build/wk-hub-checks/20261012T011453314549Z/assembly.bc
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[3],desc_read
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[4],data_push_tail
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[5],desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[6],prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[7],prb_reserve
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[8],prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[9],_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[10],add_to_rb
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[11],data_alloc
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[12],prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,argv[13],vprintk_store
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,scope,eleven selected descriptor/caller bodies; all other bodies unread
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,environment.EBPFOS_SOURCE_ELF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+sc-null-pointer-paths-20261012T042833Z/after-command.json,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,.length,21
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[0],clang++-18
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[1],-O1
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[3],-ivfsoverlay
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[4],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-vfs.json
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[5],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/caller-controls.cpp
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[6],-o
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[7],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-controls
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[9],-std=c++17
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[10],-fno-exceptions
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[11],-funwind-tables
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[12],-D_GNU_SOURCE
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[17],-lLLVM-18
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[18],-l:libbpf.so.1
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[19],-lelf
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-command.json,0,json,[20],-lz
+sc-null-pointer-paths-20261012T042833Z/after-controls-build-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/after-controls-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/after-controls.log,1,observation,text,"Private caller paths retain scalar/CFG and exact NULL-edge correlations; unknown, public, escaped, frozen, feasible NULL paths and callback inputs refuse: pass"
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,.length,21
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[0],clang++-18
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[1],-O1
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[3],-ivfsoverlay
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[4],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-vfs.json
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[5],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/query-stdin.cpp
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[6],-o
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[7],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/after-stdin-query
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[9],-std=c++17
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[10],-fno-exceptions
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[11],-funwind-tables
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[12],-D_GNU_SOURCE
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[17],-lLLVM-18
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[18],-l:libbpf.so.1
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[19],-lelf
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-command.json,0,json,[20],-lz
+sc-null-pointer-paths-20261012T042833Z/after-stdin-build-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/after-verdict.json,0,json,returncode,2
+sc-null-pointer-paths-20261012T042833Z/after-vfs.json,0,json,version,0
+sc-null-pointer-paths-20261012T042833Z/after-vfs.json,0,json,use-external-names,false
+sc-null-pointer-paths-20261012T042833Z/after-vfs.json,0,json,roots.length,327
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,.length,21
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[0],clang++-18
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[1],-O1
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[3],-ivfsoverlay
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[4],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-vfs.json
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[5],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/query.cpp
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[6],-o
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[7],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-query
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[9],-std=c++17
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[10],-fno-exceptions
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[11],-funwind-tables
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[12],-D_GNU_SOURCE
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[17],-lLLVM-18
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[18],-l:libbpf.so.1
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[19],-lelf
+sc-null-pointer-paths-20261012T042833Z/before-build-command.json,0,json,[20],-lz
+sc-null-pointer-paths-20261012T042833Z/before-build-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv.length,14
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[0],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-stdin-query
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[1],-
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[3],desc_read
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[4],data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[5],desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[6],prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[7],prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[8],prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[9],_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[10],add_to_rb
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[11],data_alloc
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[12],prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,argv[13],vprintk_store
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,stdin_blob.path,/var/tmp/ebpfos-wk-cache/blobs/b4/b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118.gz
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,stdin_blob.content_sha256,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,stdin_blob.receipt,be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,stdin_blob.scope,read decompressed bytes into query stdin; no IR file copy
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,environment.EBPFOS_SOURCE_ELF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+sc-null-pointer-paths-20261012T042833Z/before-cached-command.json,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux
+sc-null-pointer-paths-20261012T042833Z/before-cached-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/before-cached-verdict.json,0,json,input_bytes,144507552
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions.length,11
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[0].callers,6
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[0].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[0].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[1].callers,3
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[1].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[1].function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[2].callers,3
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[2].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[2].function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[3].callers,1
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[3].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[3].function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[4].callers,3
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[4].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[4].function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[5].callers,1
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[5].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[5].function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[6].callers,0
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[6].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[6].function,_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[7].callers,0
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[7].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[7].function,add_to_rb
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[8].callers,2
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[8].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[8].function,data_alloc
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[9].callers,1
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[9].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[9].function,prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[10].callers,0
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[10].closed_inputs,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,functions[10].function,vprintk_store
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,missing.length,0
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows.length,3
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].address,desc_read:argument:3
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].data,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].instruction,56
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[0].line,500
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].address,desc_read:argument:4
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].data,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].instruction,62
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[1].line,502
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].address,desc_read:argument:2
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers.length,6
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].caller,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].instruction.function,prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].instruction.instruction,45
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[0].instruction.line,1349
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].caller,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].instruction.function,data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].instruction.instruction,70
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[1].instruction.line,610
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].caller,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].instruction.function,desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].instruction.instruction,14
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[2].instruction.line,1934
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].caller,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].instruction.function,prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].instruction.instruction,22
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[3].instruction.line,2017
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].instruction.instruction,82
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[4].instruction.line,792
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].caller,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].impossible,false
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].instruction.directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].instruction.file,kernel-src/kernel/printk/printk_ringbuffer.c
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].instruction.function,prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].instruction.instruction,129
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].callers[5].instruction.line,842
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].data,true
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].file,kernel-src/arch/x86/include/asm/atomic64_64.h
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].instruction,95
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,rows[2].line,20
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,scope,selected descriptor and caller bodies; other bodies unread
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,unindexed_assembly_callers,true
+sc-null-pointer-paths-20261012T042833Z/before-cached.json,0,json,verified,11
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv.length,14
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[0],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-query
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[1],/workspaces/repository/.build/wk-hub-checks/20261012T011453314549Z/assembly.bc
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[3],desc_read
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[4],data_push_tail
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[5],desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[6],prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[7],prb_reserve
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[8],prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[9],_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[10],add_to_rb
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[11],data_alloc
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[12],prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,argv[13],vprintk_store
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,scope,eleven selected descriptor/caller bodies; all other bodies unread
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,environment.EBPFOS_SOURCE_ELF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+sc-null-pointer-paths-20261012T042833Z/before-command.json,0,json,environment.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,.length,21
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[0],clang++-18
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[1],-O1
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[2],-I/workspaces/repository/kernel/tools/lib
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[3],-ivfsoverlay
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[4],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-vfs.json
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[5],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/query-stdin.cpp
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[6],-o
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[7],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/before-stdin-query
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[8],-I/usr/lib/llvm-18/include
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[9],-std=c++17
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[10],-fno-exceptions
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[11],-funwind-tables
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[12],-D_GNU_SOURCE
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[13],-D__STDC_CONSTANT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[14],-D__STDC_FORMAT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[15],-D__STDC_LIMIT_MACROS
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[16],-L/usr/lib/llvm-18/lib
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[17],-lLLVM-18
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[18],-l:libbpf.so.1
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[19],-lelf
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-command.json,0,json,[20],-lz
+sc-null-pointer-paths-20261012T042833Z/before-stdin-build-verdict.json,0,json,returncode,0
+sc-null-pointer-paths-20261012T042833Z/before-verdict.json,0,json,returncode,2
+sc-null-pointer-paths-20261012T042833Z/before-vfs.json,0,json,version,0
+sc-null-pointer-paths-20261012T042833Z/before-vfs.json,0,json,use-external-names,false
+sc-null-pointer-paths-20261012T042833Z/before-vfs.json,0,json,roots.length,327
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,.length,1
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].identity,be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.origin,/workspaces/repository/results/wk-hubs-20261012T005948538885Z
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.output_modes.field-bindings,420
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.output_modes.static-bindings,420
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.output_modes.unit,420
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.outputs.field-bindings,1ee0d336471eed9becaead0d34e52e539059fc92b58aacb41699e2243def7632
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.outputs.static-bindings,f16aea5e1ba926d0aebd7558119266f5e5f55d3853c4144b197edbdda6f67744
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.outputs.unit,f22ecedd73e3d03dab7321a2d9da11331fa61a3bc9dcbce687a23413f4991a59
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.rc,0
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv.length,6
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[0],opt-18
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[1],-load-pass-plugin=bindings.so
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[2],"-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify"
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[3],$INPUT:unit
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[4],-o
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.argv[5],$OUTPUT:unit
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries.length,2
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[0].length,2
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[0][0],opt-18
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[0][1],67ebe8635087b5ebe22d8f085d5e5857e431f86be9ed76576e59b86b9743c0fb
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[1].length,2
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[1][0],bindings.so
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.binaries[1][1],45714eed4a697d5ca0ae6cef5caf245d6c39b9261c9c504610c29b4e0f49468a
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.image,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.libbpf,bd1b278d27565f990873cd5c819d992f60d41cec43df3f3b8a587128d29a8bba
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_ASM_FILES_FEATURES,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_FIELD_BINDINGS_OUT,$OUTPUT:field-bindings
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_SOURCE_ELF,$INPUT:source_elf
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_STATIC_BINDINGS_OUT,$OUTPUT:static-bindings
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_STATIC_CALL_BTF,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.EBPFOS_TYPE_BTF,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.environment.P_X86_TABLE,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.inputs.source_elf,ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.inputs.unit,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.kind,image/bindings
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].record.recipe.stdin,null
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt-corrected.json,0,json,[0].path,results/wk-cache/records/be/be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516.zip
+sc-null-pointer-paths-20261012T042833Z/binding-input-receipt.json,0,json,.length,0
+sc-null-pointer-paths-20261012T042833Z/control-extraction.json,0,json,source,tools/componentizer/static_calls/test_object_types.cpp
+sc-null-pointer-paths-20261012T042833Z/control-extraction.json,0,json,begin_marker,A private caller's scalar input can make one destination path infeasible.
+sc-null-pointer-paths-20261012T042833Z/control-extraction.json,0,json,end_marker,An available private helper can return an exact projection
+sc-null-pointer-paths-20261012T042833Z/control-extraction.json,0,json,scope,existing generic private-caller path family only; no closure fixture
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,.length,2
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0].length,10
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][0],clang-18
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][1],-O1
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][2],-g
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][3],-mllvm
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][4],-funcspec-max-iters=0
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][5],-emit-llvm
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][6],-c
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][7],tools/componentizer/indirect_calls/fixture.c
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][8],-o
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[0][9],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/fixture.bc
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1].length,11
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][0],clang-18
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][1],-target
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][2],bpf
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][3],-O1
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][4],-g
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][5],-mllvm
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][6],-funcspec-max-iters=0
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][7],-c
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][8],tools/componentizer/indirect_calls/fixture.c
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][9],-o
+sc-null-pointer-paths-20261012T042833Z/fixture-commands.json,0,json,[1][10],/workspaces/repository/results/sc-null-pointer-paths-20261012T042833Z/fixture.o
+sc-null-pointer-paths-20261012T042833Z/input-blob.json,0,json,path,/var/tmp/ebpfos-wk-cache/blobs/b4/b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118.gz
+sc-null-pointer-paths-20261012T042833Z/input-blob.json,0,json,content_sha256,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/input-blob.json,0,json,receipt,be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516
+sc-null-pointer-paths-20261012T042833Z/input-blob.json,0,json,scope,read decompressed bytes into query stdin; no IR file copy
+sc-null-pointer-paths-20261012T042833Z/published-NULL-POINTER-PATHS-20261012.md,3,observation,text,| Rule | Functions newly admitted | Differential test |
+sc-null-pointer-paths-20261012T042833Z/published-NULL-POINTER-PATHS-20261012.md,5,observation,text,| Exact NULL actual cannot enter a private helper's non-NULL output path (candidate withdrawn) | None measured; both unknown `desc_read` stores remain unchanged | Paired host analysis verifies eleven named bodies and returns identical classifications; generic caller controls pass; no KVM |
+sc-null-pointer-paths-20261012T042833Z/published-NULL-POINTER-PATHS-20261012.md,6,observation,text,| Refresh saved WK call/writer ranking | 0; reporting only | Four forward graph checks and nine independent reverse writer checks pass |
+sc-null-pointer-paths-20261012T042833Z/published-PRIORITY.md,48,observation,text,compilation losses have zero prior admitted bodies or complete closures;
+sc-null-pointer-paths-20261012T042833Z/published-PRIORITY.md,52,observation,text,| Rule | Functions newly admitted | Differential test |
+sc-null-pointer-paths-20261012T042833Z/published-PRIORITY.md,54,observation,text,| Refresh saved call/writer ranking with M2's existing tool | 0; reporter only | Four forward checks and nine independent reverse-writer checks pass; no new guest |
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,9,observation,text,"The October 4 e35a684a conditional fault-load report had completed all 999 compilation rows but only 200 of the 261 object loads: 68 admitted in those two four-vCPU KVM batches. Its exact matching image and linked IR were deleted from `/tmp/p-atomicxor8-20261003/` before the final 61 loads; available images had different hashes, so the full verifier total remained unknown. The later 0679b774 report records recovery of the exact image and completion of the remaining batch, leaving both sides at 261 compiled/94 admitted. One split console PASS was retried alone and admitted with `LOAD_RESULT 0`. Raw: `results/u-sections-20261003/canonical-conditional/`, including `guests/4/guest.log`. This review did not repeat those loads. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md)."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,11,observation,text,"At 05:27 UTC on October 4, [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md) records another consumer interruption: V started its corrected full run with the committed machine pass, but shared /tmp/p-atomicxor8-20261003/ IR and image disappeared before the splitter could read the IR. results/v-native-initializer-999-20261003/inventory.log records failed setup, with no guest result. The six standard dead-entry retry admissions were not rerun for that rule. The last completed combined count stayed 260 BPF objects/101 stock admissions and four previously measured composed functions; those counts did not measure this interrupted attempt."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,13,observation,text,The 2026-10-10 assembly handoff exposed the same lifetime error in a census:
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,17,observation,text,62 explicit requirements; five of eight restored bodies pass scoped stock
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,21,observation,text,"`scoped/summary.json` and 1,024 separately executed CFG-family comparisons."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,28,observation,text,any new admission result (`batch-failure.json.gz`). The source objects now
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,35,observation,text,"The incomplete report directly identifies deletion of the exact image and IR before the consumer finished; it does not establish who deleted them or why. A different available image could not supply the outstanding same-image result. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md)."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,41,observation,text,"Temporary files are cheap and appropriate for disposable derived IR. Copying all canonical assets into every result would resist one deletion but fills shared disk. One durable canonical pin with compact manifests and compressed outputs minimizes space while allowing exact stock and native comparison. Rebuilding is useful for a new baseline, not a retroactive old result. This infrastructure supports P4/P9 without runtime cost."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,45,observation,text,Continuing with another image or rebuilding different IR could provide a new diagnostic but would lose the old comparison. A durable canonical pin reused in place protects fidelity and unchanged-stock comparability at storage-management effort; per-run copies would waste the shared disk. Retaining the failed setup and the last completed metric costs little and prevents promotion of an unexecuted rule. Neither this interruption nor its reporting establishes Linux execution or runtime performance. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md); [current input policy](../implementation.md).
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,69,observation,text,The October 12 [NUL-terminated case-comparison prototype](../../experiments/proto/strcasecmp-verified-steps/analysis.md)
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,78,observation,text,`results/proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz`
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,79,observation,text,"retains the failed read, and the next attempt records its actual input."
+sc-null-pointer-paths-20261012T042833Z/published-canonical-inputs-tmp.md,96,observation,text,copying IR. It verifies only eleven named bodies. The failed file reads are
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,12,observation,text,"Linux source into verified eBPF components, boots and runs BusyBox with no"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,18,observation,text,`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,20,observation,text,"functions (every member of the call closure admitted, no external native"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,27,observation,text,"59 to 98 of 21,462, and nothing compiled and verified the whole image. From"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,31,observation,text,function and verified on its own by the stock verifier against its
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,35,observation,text,rule. A rule is accepted by the increase in admitted functions in the next
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,41,observation,text,4. **Deferred until the core is admitted**: extending the switching formal
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,44,observation,text,5. **Detour check at every review**: is WK running and did the admitted
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,54,observation,text,"Reports are short: a table of rule, functions newly admitted, differential"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,63,observation,text,"| U | assistant B (model-6.1-sol) | Generic effects and original-layout per-CPU/memory rules; regressions first, core first. WK alone measures the whole image. | [Completed WK readback/CSV](../experiments/u-imports/wk-175901-readback-20261011.md): four halving searches, two GS writers and preemption writer newly admit and close in changed context. [Bitmap repair](../experiments/u-imports/bitmap-scan-regression-20261011.md) is followed by `llc_count_cores` admission and closure in WK `235356Z`, across changed compiler/image context. [Cursor-mask regression pair/CSV](../experiments/u-imports/bitmap-cpu-regressions-20261012.md) newly admits ten originals; [Complete-log retry/CSV](../experiments/u-imports/verifier-log-capacity-20261012.md) recovers `lcm` with the identical object; 4,466 separate-native records match. DMA sentinel-array complexity remains open. [CPU preparation repair/CSV](../experiments/u-imports/cpu-link-preparation-20261012.md) clears the ring GS binding stop; real KVM still rejects its nullable descriptor at 32 instructions, and 1,024 separate-native read records match. WK containing scoped check `177bec5bb` confirms both CPU stops removed, with zero admission gains. Priority cores: zone dynamic index/live CPU producer and ring nullable descriptor/construction state, then the remaining CPU cluster. [Narrow arithmetic image/CSV](../experiments/u-imports/cpu-image-35c68d729-20261011.md) is fixture-free, KVM checked and adopted by WK `235356Z`; zero new core admission. [Shared field facts/CSV](../experiments/u-imports/pointer-field-identity-20261011.md) combine enclosing/embedded/array writers without promoting reads. [Retained CPU initializers/CSV](../experiments/u-imports/cpu-initializers-20261012.md) join the same field facts; 51 host controls pass, all fields remain nullable. [Initializer evidence repair/CSV](../experiments/u-imports/cpu-initializer-witnesses-20261012.md) removes copied witness data and preserves every fact; nofault-copy now opens, but its unsized first argument stops verification before the body. Four-CPU GS differential matches 1,024 records; no admission gain. [WK completed readback/CSV](../experiments/u-imports/wk-235356-readback-20261012.md) confirms no new losses and the core-count recovery; other previously admitted U bodies remain closed. [Bounded pointer writer facts/CSV](../experiments/u-imports/bounded-pointer-writers-20261012.md) add omitted array NULL/poison writes without changing loading permissions; 34 host cases and 2,048 separate-native KVM records pass, zero admission gains. WK containing scoped checks `c4f59809a` / `bc323ee90` confirm the storage stop disappears and bounded-writer accounting ke"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,67,observation,text,"All 4,728 separate-native/JIT comparisons retain the Boolean result,"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,69,observation,text,sixteen-call group verify independently at 287/406 processed instructions;
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,70,observation,text,"unsplit rejects for an infinite loop. Typed memory, RCU lifetime and compiled"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,72,observation,text,The [last-match string returning steps](../experiments/proto/strrchr-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,73,observation,text,"retain the actual `strrchr` pointer result and all 394,962 ordered byte reads"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,75,observation,text,retains earlier candidates; the result cell stays untouched across all
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,77,observation,text,at 111/174 processed instructions; unsplit rejects for an infinite loop.
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,78,observation,text,"Typed string lifetime, typed result transport and compiled re-entry remain open."
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,81,observation,text,The [coarse-clock returning steps](../experiments/proto/coarse-clock-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,84,observation,text,"timestamp result, zero errors; 588 original Linux stable-snapshot controls"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,88,observation,text,Primitive and sixteen-call group verify independently at 436/501 processed
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,89,observation,text,"instructions, limits unchanged; unsplit rejects for an infinite loop."
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,92,observation,text,The [allocator-hint returning steps](../experiments/proto/percpu-hint-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,99,observation,text,"processed instructions, limits unchanged; unsplit rejects for an infinite"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,103,observation,text,The [NUL-terminated case-comparison steps](../experiments/proto/strcasecmp-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,104,observation,text,retain `strcasecmp`'s full integer result and unconditional classification
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,107,observation,text,"keeps its result cell untouched through 112,755 pending returns. Primitive"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,108,observation,text,"and sixteen-call group verify independently at 268/331 processed instructions,"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,109,observation,text,limits unchanged; unsplit rejects for an infinite loop. The prepared WK module
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,110,observation,text,was absent; the retained failed read and durable canonical-original recipe
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,113,observation,text,The [mount lookup steps](../experiments/proto/mount-lookup-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,118,observation,text,"result untouched through 23,098 pending returns. Step and sixteen-call group"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,119,observation,text,"verify independently at 268/400 processed instructions, limits unchanged;"
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,120,observation,text,unsplit rejects for an infinite loop. One missing-header controller build is
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,123,observation,text,The [PM-timer retry steps](../experiments/proto/acpi-pm-verified-steps/README.md)
+sc-null-pointer-paths-20261012T042833Z/published-implementation.md,128,observation,text,"global/sample events, zero errors. An 88-byte record keeps its result untouched"
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,rows,47
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns.length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns[0],kind
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns[1],name
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns[2],before
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns[3],after
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,columns[4],scope
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,malformed_rows,0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,header_recognized,true
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,preface.length,0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,schema_known,true
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,schema_source,named header
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.input_closure,11
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.store_data,3
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.caller_path,18
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.command_exit,11
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.assembly_caller_set,1
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.input,1
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.source_revision,1
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,counts.kind.admission,1
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,outcomes.length,0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows.length,47
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0][1],desc_read
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[0][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1][1],data_push_tail
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[1][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2][1],desc_read_finalized_seq
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[2][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3][1],prb_first_seq
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[3][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4][1],prb_reserve
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[4][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5][1],prb_reserve_in_last
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[5][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6][1],_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[6][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7][1],add_to_rb
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[7][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8][1],data_alloc
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[8][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9][1],prb_next_reserve_seq
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[9][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10][0],input_closure
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10][1],vprintk_store
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[10][4],11 LLVM-verified named bodies; host analysis only
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11][0],store_data
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11][1],56
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[11][4],desc_read; existing data-span classification
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12][1],56:prb_reserve_in_last:45
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[12][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13][1],56:data_push_tail:70
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[13][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14][1],56:desc_read_finalized_seq:14
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[14][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15][1],56:prb_first_seq:22
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[15][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16][1],56:prb_reserve:82
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[16][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17][1],56:prb_reserve:129
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[17][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18][0],store_data
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18][1],62
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[18][4],desc_read; existing data-span classification
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19][1],62:prb_reserve_in_last:45
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[19][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20][1],62:data_push_tail:70
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[20][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21][1],62:desc_read_finalized_seq:14
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[21][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22][1],62:prb_first_seq:22
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[22][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23][1],62:prb_reserve:82
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[23][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24][1],62:prb_reserve:129
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[24][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25][0],store_data
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25][1],95
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25][2],true
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25][3],true
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[25][4],desc_read; existing data-span classification
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26][1],95:prb_reserve_in_last:45
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[26][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27][1],95:data_push_tail:70
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[27][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28][1],95:desc_read_finalized_seq:14
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[28][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29][1],95:prb_first_seq:22
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[29][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30][1],95:prb_reserve:82
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[30][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31][0],caller_path
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31][1],95:prb_reserve:129
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31][2],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31][3],false
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[31][4],desc_read; path impossible proof
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32][1],after-build-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[32][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33][1],after-cached-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[33][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34][1],after-controls-build-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[34][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35][1],after-controls-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[35][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36][1],after-stdin-build-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[36][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37][1],after-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37][2],2
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37][3],2
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[37][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38][1],before-build-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[38][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39][1],before-cached-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[39][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40][1],before-stdin-build-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[40][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41][1],before-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41][2],2
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41][3],2
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[41][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42][0],command_exit
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42][1],ranking-verdict.json
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42][2],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42][3],0
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[42][4],initial absent-file returns are setup failures; no guest
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43][0],assembly_caller_set
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43][1],unindexed
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43][2],True
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43][3],True
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[43][4],module/native callers remain obligations
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44][0],input
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44][1],prepared_content_sha256
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44][2],b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44][3],b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[44][4],existing WK cache blob leased and read into stdin; no IR file copy
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45][0],source_revision
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45][1],frozen
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45][2],8c18e5c406246badc952d88e73118785439f2395
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45][3],8c18e5c406246badc952d88e73118785439f2395
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[45][4],relative headers and kernel/libbpf dependencies frozen before candidate
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46].length,5
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46][0],admission
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46][1],newly_admitted
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46][2],unmeasured
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46][3],unmeasured
+sc-null-pointer-paths-20261012T042833Z/published-null-pointer-paths-20261012.csv,0,json,small_rows[46][4],no KVM; candidate withdrawn
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,rows,2205
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns.length,7
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[0],kind
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[1],binding
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[2],core_roots
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[3],image_roots
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[4],sites
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[5],owners
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,columns[6],unknown
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,malformed_rows,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,header_recognized,true
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,preface.length,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,schema_known,true
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,schema_source,named header
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,counts.kind.field,997
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,counts.kind.static,374
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,counts.kind.value,834
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,outcomes.length,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-20261012.csv,0,json,small_rows.length,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,rows,9
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns.length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns[0],function
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns[1],core_reach
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns[2],image_reach
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns[3],result
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,columns[4],scope
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,malformed_rows,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,header_recognized,true
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,preface.length,0
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,schema_known,true
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,schema_source,named header
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,counts.result.pass,9
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes.length,9
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[0].function,widen_string
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[0].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[1].function,string_nocheck
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[1].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[2].function,number
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[2].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[3].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[3].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[4].function,__mod_zone_page_state
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[4].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[5].function,mtree_range_walk
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[5].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[6].function,mas_ascend
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[6].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[7].function,mod_node_page_state
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[7].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[8].function,ip4_string
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,outcomes[8].result,pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows.length,9
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0][0],widen_string
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0][1],1615
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0][2],14923
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[0][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1][0],string_nocheck
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1][1],1614
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1][2],14922
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[1][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2][0],number
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2][1],1609
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2][2],14917
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[2][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3][0],desc_read
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3][1],1597
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3][2],14915
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[3][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4][0],__mod_zone_page_state
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4][1],1595
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4][2],14905
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[4][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5][0],mtree_range_walk
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5][1],1594
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5][2],14914
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[5][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6][0],mas_ascend
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6][1],1593
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6][2],14914
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[6][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7][0],mod_node_page_state
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7][1],1593
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7][2],14903
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[7][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8].length,5
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8][0],ip4_string
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8][1],1593
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8][2],14901
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8][3],pass
+sc-null-pointer-paths-20261012T042833Z/published-priority-235356-checks-20261012.csv,0,json,small_rows[8][4],independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,rows,8013
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns.length,6
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[0],function
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[1],reason
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[2],writes
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[3],core_member
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[4],core_reach
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,columns[5],image_reach
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,malformed_rows,0
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,header_recognized,true
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,preface.length,0
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,schema_known,true
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,schema_source,named header
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,counts.reason.memory_intrinsic,981
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,counts.reason.unmapped_code_residence,3881
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,counts.reason.opaque_call_memory_effect,1839
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,counts.reason.opaque_indirect_memory_effect,1312
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,outcomes.length,8013
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,outcomes.counts.reason.memory_intrinsic,981
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,outcomes.counts.reason.unmapped_code_residence,3881
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,outcomes.counts.reason.opaque_call_memory_effect,1839
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,outcomes.counts.reason.opaque_indirect_memory_effect,1312
+sc-null-pointer-paths-20261012T042833Z/published-writer-priority-235356-20261012.csv,0,json,small_rows.length,0
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,8,observation,text,"identifier's byte loop reveals its unbounded parent walk, and bounding the"
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,15,observation,text,"that proof, and no rejected program was executed."
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,46,observation,text,"`number` diagnostic, whose partial log is retained without a result claim in"
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,69,observation,text,mistook failed secondary write-span classification for a callback barrier.
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,72,observation,text,both stores already pass that earlier data test; all 36 data classifications
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,78,observation,text,"withdrawn patch, failed baseline and passing candidate; no KVM or gain."
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,83,observation,text,but all three profiles fail after BTF recovery tags the destination untrusted.
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,98,observation,text,from an argument-count error to its callee's unresolved target/prototype/write
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,109,observation,text,measure; neither the earlier two failed callers nor these four compilation
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,113,observation,text,The [core atomic-result screen](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,114,observation,text,checks twelve highly reached CORE bodies before implementing pointer-result
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,116,observation,text,"slot nor direct pointer result transport is established. Eight-byte counters,"
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,167,observation,text,improvement as whole-image progress. No new KVM or admission result follows.
+sc-null-pointer-paths-20261012T042833Z/published-zero-gain-probes.md,177,observation,text,"The October 12 [nofault checkpoint/CSV](../../experiments/v-verifier/NOFAULT-HUB-20261011.md) keeps U's source-storage preparation repair separate from the remaining argument ABI: the real link opens, then rejects its unsized void destination after five processed instructions, before checking the body. Existing 1/2/4/8-byte MOV footprints cannot establish the runtime copy range. A removed preparation stop supplies no admission gain; the next containing WK verdict remains pending. No V load or new memory contract was added."
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,.length,14
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[0],python3
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[1],results/sc-null-pointer-paths-20261012T042833Z/reporter.py
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[2],--wk-run
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[3],results/wk-20261011T235356Z
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[4],--m2-ranking
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[5],results/m2-core-20261007.tar.gz
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[6],--core-csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[7],experiments/m2-busybox-set/CORE-132432.csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[8],--csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[9],experiments/sc-static-calls/priority-235356-20261012.csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[10],--effects-csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[11],experiments/sc-static-calls/writer-priority-235356-20261012.csv
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[12],--raw
+sc-null-pointer-paths-20261012T042833Z/ranking-command.json,0,json,[13],results/sc-null-pointer-paths-20261012T042833Z
+sc-null-pointer-paths-20261012T042833Z/ranking-verdict.json,0,json,exit_code,0
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,.length,9
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[0].function,widen_string
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[0].core_reach,1615
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[0].image_reach,14923
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[0].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[0].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[1].function,string_nocheck
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[1].core_reach,1614
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[1].image_reach,14922
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[1].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[1].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[2].function,number
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[2].core_reach,1609
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[2].image_reach,14917
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[2].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[2].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[3].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[3].core_reach,1597
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[3].image_reach,14915
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[3].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[3].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[4].function,__mod_zone_page_state
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[4].core_reach,1595
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[4].image_reach,14905
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[4].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[4].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[5].function,mtree_range_walk
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[5].core_reach,1594
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[5].image_reach,14914
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[5].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[5].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[6].function,mas_ascend
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[6].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[6].image_reach,14914
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[6].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[6].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[7].function,mod_node_page_state
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[7].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[7].image_reach,14903
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[7].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[7].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[8].function,ip4_string
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[8].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[8].image_reach,14901
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[8].result,pass
+sc-null-pointer-paths-20261012T042833Z/reverse-checks.json,0,json,[8].scope,independent reverse BFS; saved reports only
+sc-null-pointer-paths-20261012T042833Z/saved-input-hashes.json,0,json,results/wk-20261011T235356Z/functions.tsv.gz,ca2092db23a810b95d15e430358d6fcdc52033cc3feb20b62ee9035108044c0f
+sc-null-pointer-paths-20261012T042833Z/saved-input-hashes.json,0,json,results/wk-20261011T235356Z/field-bindings.json.gz,3d582f0936c9b7215622d30972d3b0bc897d036662cc8ea45e843893307a347b
+sc-null-pointer-paths-20261012T042833Z/saved-input-hashes.json,0,json,results/wk-20261011T235356Z/static-bindings.json.gz,01cd030b4ab5c367bd15fbd272df264ac520ca5cf312d1ba59e8517193d1c1e7
+sc-null-pointer-paths-20261012T042833Z/saved-input-hashes.json,0,json,experiments/m2-busybox-set/CORE-132432.csv,863a7a0a81003c7205d0783b5450721a21db9cece58c809630aea2d1468651e2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,wk_run,results/wk-20261011T235356Z
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,m2_ranking,results/m2-core-20261007.tar.gz
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,core_csv,experiments/m2-busybox-set/CORE-132432.csv
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,source_graph,functions.tsv.gz
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,graph_records,21525
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,image_roots,21462
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,core_roots,1928
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,open_groups,2205
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,unresolved_sites,3529
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,incomplete_static_bindings,374
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,unknown_writer_groups,8013
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers.length,15
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].function,widen_string
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].reason,memory_intrinsic
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].writes,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].core_reach,1615
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[0].image_reach,14923
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].function,widen_string
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].core_reach,1615
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[1].image_reach,14923
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].function,string_nocheck
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].core_reach,1614
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[2].image_reach,14922
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].function,number
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].writes,9
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].core_reach,1609
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[3].image_reach,14917
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].function,desc_read
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].writes,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].core_reach,1597
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[4].image_reach,14915
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].function,__mod_zone_page_state
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].reason,opaque_call_memory_effect
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].core_reach,1595
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[5].image_reach,14905
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].function,mtree_range_walk
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].writes,8
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].core_reach,1594
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[6].image_reach,14914
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].function,mas_ascend
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].writes,7
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[7].image_reach,14914
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].function,mod_node_page_state
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].reason,opaque_call_memory_effect
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[8].image_reach,14903
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].function,ip4_string
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].writes,5
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].core_reach,1593
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[9].image_reach,14901
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].function,sized_strscpy
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].reason,opaque_call_memory_effect
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].core_reach,1592
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[10].image_reach,14929
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].function,sized_strscpy
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].writes,5
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].core_reach,1592
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[11].image_reach,14929
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].function,strncpy_from_user
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].reason,opaque_call_memory_effect
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].writes,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].core_reach,1592
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[12].image_reach,14905
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].function,strncpy_from_user
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].reason,unmapped_code_residence
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].writes,3
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].core_reach,1592
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[13].image_reach,14905
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].function,_prb_read_valid
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].reason,memory_intrinsic
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].writes,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].core_member,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].core_reach,1591
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_unknown_writers[14].image_reach,14909
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,traversal_check_roots.length,4
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,traversal_check_roots[0],_raw_spin_lock
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,traversal_check_roots[1],schedule
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,traversal_check_roots[2],_printk
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,traversal_check_roots[3],__kmalloc_noprof
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups.length,15
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].binding,struct clocksource.read
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].core_roots,1592
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].image_roots,14927
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].sites,28
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].owners,24
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[0].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].binding,struct fwnode_operations.get_parent
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].core_roots,1591
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].image_roots,14914
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].sites,13
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].owners,13
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[1].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].binding,struct fwnode_operations.put
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].core_roots,1591
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].image_roots,14907
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].sites,16
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].owners,13
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[2].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].binding,struct pmu.pmu_enable
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].core_roots,1590
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].image_roots,14902
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].sites,16
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].owners,15
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[3].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].binding,struct pmu.pmu_disable
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].core_roots,1590
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].image_roots,14901
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].sites,14
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].owners,13
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[4].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].binding,struct regex.match
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].core_roots,1590
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].image_roots,14898
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].sites,6
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].owners,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[5].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].binding,struct fwnode_operations.get
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].core_roots,1589
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].image_roots,14899
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].sites,7
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].owners,7
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[6].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].binding,struct event_command.count_func
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].core_roots,1589
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].sites,3
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].owners,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[7].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].binding,struct event_command.trigger
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].core_roots,1589
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].sites,3
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].owners,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[8].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].binding,struct pmu.del
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].core_roots,1589
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].sites,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].owners,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[9].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].binding,struct fwnode_operations.get_name
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].core_roots,1588
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].image_roots,14899
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].sites,4
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].owners,4
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[10].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].binding,struct fwnode_operations.get_name_prefix
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].core_roots,1588
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].sites,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].owners,2
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[11].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].binding,struct wait_queue_entry.func
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].core_roots,1587
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].image_roots,14898
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].sites,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].owners,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[12].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].binding,struct address_space_operations.dirty_folio
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].core_roots,1587
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].sites,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].owners,1
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[13].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].kind,field
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].binding,struct pmu.start
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].core_roots,1587
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].image_roots,14897
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].sites,5
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].owners,5
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,top_groups[14].unknown,unattributed_memory_writes
+sc-null-pointer-paths-20261012T042833Z/summary.json,0,json,scope,"Overlapping source dependencies, not new admissions or exclusive failure attribution."
+sc-null-pointer-paths-20261012T042833Z/withdrawal.json,0,json,candidate_withdrawn,true
+sc-null-pointer-paths-20261012T042833Z/withdrawal.json,0,json,owned_product_diff_empty,true
+sc-null-pointer-paths-20261012T042833Z/withdrawal.json,0,json,source_delta,0
+sc-null-pointer-paths-20261012T042833Z/withdrawal.json,0,json,KVM_run,false
+sc-null-pointer-paths-20261012T042833Z/withdrawal.json,0,json,full_compiler_round,false
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,path,results/wk-cache/records/be/be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516.zip
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,identity,be1f173d140b8743038f9fcc1a5b37564376c25d32176282f980a1dd7bea6516
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.origin,/workspaces/repository/results/wk-hubs-20261012T005948538885Z
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.output_modes.field-bindings,420
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.output_modes.static-bindings,420
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.output_modes.unit,420
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.outputs.field-bindings,1ee0d336471eed9becaead0d34e52e539059fc92b58aacb41699e2243def7632
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.outputs.static-bindings,f16aea5e1ba926d0aebd7558119266f5e5f55d3853c4144b197edbdda6f67744
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.outputs.unit,f22ecedd73e3d03dab7321a2d9da11331fa61a3bc9dcbce687a23413f4991a59
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.rc,0
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv.length,6
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[0],opt-18
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[1],-load-pass-plugin=bindings.so
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[2],"-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify"
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[3],$INPUT:unit
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[4],-o
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.argv[5],$OUTPUT:unit
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries.length,2
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[0].length,2
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[0][0],opt-18
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[0][1],67ebe8635087b5ebe22d8f085d5e5857e431f86be9ed76576e59b86b9743c0fb
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[1].length,2
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[1][0],bindings.so
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.binaries[1][1],45714eed4a697d5ca0ae6cef5caf245d6c39b9261c9c504610c29b4e0f49468a
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.image,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.libbpf,bd1b278d27565f990873cd5c819d992f60d41cec43df3f3b8a587128d29a8bba
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_ASM_FILES_FEATURES,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_FIELD_BINDINGS_OUT,$OUTPUT:field-bindings
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_SOURCE_ELF,$INPUT:source_elf
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_STATIC_BINDINGS_OUT,$OUTPUT:static-bindings
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_STATIC_CALL_BTF,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.EBPFOS_TYPE_BTF,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.environment.P_X86_TABLE,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.inputs.source_elf,ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.inputs.unit,b428473ea1bac015547af6efdaba6a29fccaf57e5e1d3bedae12132638e19118
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.kind,image/bindings
+sc-null-pointer-paths-20261012T042833Z/wk-hubs-20261012T011453314549Z-input.json,0,json,record.recipe.stdin,null
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,regular_files,405
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,member_bytes,13038529
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..pyc,2
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..json,37
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..log,12
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..cpp,138
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..h,194
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..py,3
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..bc,1
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..o,1
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..diff,2
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..md,5
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,extensions..csv,4
+sc-null-pointer-paths-20261012T042833Z.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,pushed_commit,cd77c70d42bb7ba7a210ab2b47d146e46b1e3d67
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,remote_verified,cd77c70d42bb7ba7a210ab2b47d146e46b1e3d67
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified.length,5
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified[0],experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified[1],experiments/sc-static-calls/null-pointer-paths-20261012.csv
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified[2],experiments/sc-static-calls/priority-235356-20261012.csv
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified[3],experiments/sc-static-calls/writer-priority-235356-20261012.csv
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,analysis_and_csvs_verified[4],experiments/sc-static-calls/priority-235356-checks-20261012.csv
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,compressed_archive_sha256,8455e89a1e258fde46b9dfb16db04ed7f6faeacdeb95502103461a57bfa00fc4
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json,0,json,expanded_raw_removed_after_push,true
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json:artifact-counts,0,json,regular_files,1
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json:artifact-counts,0,json,member_bytes,650
+sc-null-pointer-paths-20261012T042833Z.tar.gz.publication.json:artifact-counts,0,json,extensions..json,1
