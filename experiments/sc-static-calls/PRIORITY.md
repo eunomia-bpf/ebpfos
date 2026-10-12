@@ -23,6 +23,14 @@ slots retain their targets/readers/writers but become open and unencoded;
 restoring encoding requires the missing assembly effects, not suppressing them.
 [Readback and named CSV](WK-032234-READBACK-20261012.md).
 
+The [scoped control repair/CSV](PROTECTED-CONTROL-SCHEMA-20261012.md) retains a
+zero-gain coverage candidate rather than publishing it. WK `082200` already
+lifts the INT3 selftest writer; its caller remains unavailable at INT3.
+P’s missing producer is the resumed pointer-argument relation through the
+saved exception frame. Binding discovery must retain module assembly until
+that source effect is indexed; extraction’s later deletion is not a proof.
+
+
 Then APIC read/write under the coordinator's assignment, followed by clock
 read. WK's **compiled** blocker counts are APIC read **12,807**,
 `__const_udelay` **12,803**, APIC write **12,788**, and

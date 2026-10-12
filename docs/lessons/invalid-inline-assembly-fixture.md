@@ -40,6 +40,16 @@ reached the intended missing-writer failure. Both failures remain in
 `results/sc-callback-assembly-20261012.tar.gz`; the setup assertion is not
 evidence about source target closure.
 
+The [protected CALL control repair/CSV](../../experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md)
+finds another incomplete synthetic input on October 12: the controller creates
+an LLVM static key but supplies no corresponding BTF VAR in the standard
+indirect-call image. A different fixture’s BTF had hidden this dependency.
+The frozen standard control aborts at the missing binding; creating the
+control’s own native schema and checking presence makes it pass with compiler
+rules unchanged. A preceding LLVM JSON accessor build error and all failed
+attempts remain in `results/sc-protected-coverage-20261012T094459Z.tar.gz`.
+These are host test repairs, not delay admission recovery or KVM execution.
+
 Verify hand-written LLVM input before interpreting a pass failure. Include mixed direct-register and indirect-memory outputs with the actual argument mapping, and retain failed setup diagnostics alongside the corrected test. [Assembly write detection](assembly-write-destination-census.md) records the separate census omission. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [committed fixture](https://github.com/eunomia-bpf/ebpfos/blob/8a6a710a/tools/componentizer/idioms/fixture.ll).
 
 For a return-attribute negative, locate the first failure and compare with a real Clang declaration before claiming the ABI checker refused it. A parser's `expected type` is an input-construction diagnosis; the corrected import must actually reach the comparison. [October 5 retained failure](../history/data/lk-cpp-import-abi-20261005.tar.gz.001.csv).

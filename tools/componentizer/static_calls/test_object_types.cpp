@@ -3692,8 +3692,21 @@ int main(int argc,char **argv) {
   int bodyRecord=btf__add_struct(bodySource.btf.data,"assembly_effect_operations",8);
   if(bodyPointer<0 || bodyRecord<0 || btf__add_field(bodySource.btf.data,"run",bodyPointer,0,0)<0)return 2;
   bodySource.sourceStorage[bodySlot]={unsigned(bodyRecord),0};
+  // This module creates its own static key; the indirect-call test image
+  // supplies no VAR for it. Keep its native schema with the control rather
+  // than relying on an unrelated static-call fixture's BTF.
+  int keyWord=btf__add_int(bodySource.btf.data,"assembly_key_word",8,0);
+  int keyRecord=btf__add_struct(bodySource.btf.data,"static_call_key",16);
+  if(keyWord<0 || keyRecord<0 ||
+     btf__add_field(bodySource.btf.data,"func",bodyPointer,0,0)<0 ||
+     btf__add_field(bodySource.btf.data,"type",keyWord,64,0)<0)return 2;
+  int keyVariable=btf__add_var(bodySource.btf.data,protectedKey->getName().str().c_str(),
+    BTF_VAR_GLOBAL_ALLOCATED,keyRecord);
+  if(keyVariable<0)return 2;
+  bodySource.btf.index[{BTF_KIND_VAR,protectedKey->getName().str()}]={unsigned(keyVariable)};
   bodySource.discover();
   if(bodySource.updateSites!=std::vector<CallBase *>{protectedUpdateCall} ||
+     !bodySource.bindings.count(protectedKey) ||
      bodySource.bindings.at(protectedKey).updates!=std::vector<CallBase *>{protectedUpdateCall} ||
      !bodySource.bindings.at(protectedKey).targets.count(protectedValue) ||
      bodySource.registrationEffects.size()!=1 ||
