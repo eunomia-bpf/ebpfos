@@ -56,3 +56,8 @@ WK scoped,copy_from_kernel_nofault,new_own_body_admissions,0,,root call refuses 
 host,sized load entry,positive_callers,2,2,variable count 0..1; 1 excluded; legacy image unchanged; body instructions unchanged
 WK scoped,driver retry,exact_old_verdict_reuses,5,5,083320080745Z; image environment missing; unchanged caller outputs
 host,driver environment and cache,tests_passed,20,20,workflow forwards environment; actual BTF dependency invalidates cached direct caller
+WK final scoped,_copy_from_user,own_body_verdict,rejected,admitted,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first; wk-hubs-20261012T084209029686Z"
+WK final scoped,copy_from_kernel_nofault,own_body_verdict,rejected,admitted,field_authority: pointer store: field authority missing for func## type=# off=# size=#; wk-hubs-20261012T084209029686Z
+WK final scoped,selected two hubs,new_admissions,0,increase required,five compiled; two existing dependency admissions; no entries execute
+WK final scoped,actual load triplets,count,5,5,3 fresh KVM loads; 2 exact verdict reuses; audit matches
+WK completed full,032234,lost_admissions,4,,read_current_timer/use_mwaitx_delay/use_tpause_delay/use_tsc_delay; delay externs; different image; no rule attribution
