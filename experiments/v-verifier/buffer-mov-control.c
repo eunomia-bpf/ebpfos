@@ -14,6 +14,20 @@ typedef unsigned char byte;
 #ifndef BUFFER_COMPARE_READERS
 #define BUFFER_COMPARE_READERS 0
 #endif
+#ifndef BUFFER_OFFSET_COPY
+#define BUFFER_OFFSET_COPY 0
+#endif
+#if BUFFER_OFFSET_COPY
+__attribute__((noinline)) word offset_copy(void *destination, const void *source,
+                                        word size, unsigned offset)
+{
+ if (size > 8) return ~0UL;
+ byte *to = (byte *)destination + (offset & 3);
+ const byte *from = source;
+ while (size) { *to++ = *from++; --size; }
+ return size;
+}
+#endif
 #if BUFFER_COMPARE_READERS
 __attribute__((noinline)) int compare_bytes(const void *a, const void *b, word n)
 {
@@ -83,6 +97,9 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  comparison ^= (word)compare_bytes(source, source, size);
  comparison ^= (word)compare_bytes((void *)0, (const void *)0, 0);
  empty ^= comparison;
+#endif
+#if BUFFER_OFFSET_COPY
+ empty ^= offset_copy(destination, source, size % 9, (unsigned)r->argument[4]);
 #endif
  word complete = 0;
 #pragma clang loop unroll(disable)

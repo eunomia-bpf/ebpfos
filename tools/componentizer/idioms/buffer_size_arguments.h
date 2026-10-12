@@ -134,6 +134,37 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
       }
     }
     if(!count || ambiguous || buffers.size()<2)continue;
+    // A sole unsigned-word parameter need not be the extent of every input.
+    // Other scalar arguments can delimit a different source/output range
+    // (or an interior offset). Such interfaces need separate span relations;
+    // do not attach the unrelated word count to all their byte pointers.
+    for(Argument &argument:function.args()) {
+      if(&argument==count || !argument.getType()->isIntegerTy())continue;
+      auto *source=scalarArgumentSource(argument);
+      while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+        if(!derived->getAnnotations().empty() || derived->getTag()!=dwarf::DW_TAG_typedef) {
+          source=nullptr;break;
+        }
+        source=derived->getBaseType();
+      }
+      if(!isa_and_nonnull<DIBasicType>(source))continue;
+      for(Instruction &instruction:instructions(function)) {
+        auto *address=dyn_cast<GetElementPtrInst>(&instruction);
+        bool buffer=false,index=false;
+        if(address) {
+          for(auto [input,readonly,user]:buffers)
+            buffer|=bufferArgumentDependency(address->getPointerOperand(),*input);
+          for(Value *offset:address->indices())index|=bufferArgumentDependency(offset,argument);
+        } else if(auto *pointer=dyn_cast<IntToPtrInst>(&instruction)) {
+          for(auto [input,readonly,user]:buffers)
+            buffer|=bufferArgumentDependency(pointer->getOperand(0),*input);
+          index=bufferArgumentDependency(pointer->getOperand(0),argument);
+        }
+        if(buffer && index){ambiguous=true;break;}
+      }
+      if(ambiguous)break;
+    }
+    if(ambiguous)continue;
     bool sizedMemory=false,countCondition=false,pointerLoop=false,bufferWrite=false;
     for(Instruction &instruction:instructions(function)) {
       if(auto *store=dyn_cast<StoreInst>(&instruction))

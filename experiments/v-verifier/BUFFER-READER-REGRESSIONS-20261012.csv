@@ -62,3 +62,29 @@ compiler identity,types.so,sha256,932300f802261a4c545a32abfd084acc0d331f7c3a3ad8
 compiler identity,memory.so,sha256,81f065c427279f96846fde6a311fc7a0186f7f0dbb9cf3b562a294b24a8aa669,Complete committed include tree with owned header patch,identity.json.gz
 compiler identity,assembly.so,sha256,d763b2676f91956678d0911ec0e67c4b4cc65ba34de4d127ad3524009f048697,Complete committed include tree with owned header patch,identity.json.gz
 compiler identity,previous-types.so,sha256,e3f1eeb2a03c5852b53d20aa6412a62ab9cfe1f445e398de9457227a55101ee9,Complete committed include tree with owned header patch,identity.json.gz
+buffer pairing,LZ4_decompress_safe_usingDict,WK prior own body,rejected,arg#0 byte buffer cannot erase untrusted provenance; original recovery pending WK,results/v-buffer-pairing-20261012/identity.json.gz
+buffer pairing,LZ4_decompress_safe_withSmallPrefix,size tags before,2,Prefix/dictionary count applied to independent input/output ranges,results/v-buffer-pairing-20261012/lz4-previous.log.gz
+buffer pairing,LZ4_decompress_safe_withSmallPrefix,size tags after,0,Other source scalars delimit pointer ranges,results/v-buffer-pairing-20261012/lz4-final.log.gz
+buffer pairing,LZ4_decompress_safe_forceExtDict,size tags before,3,Prefix/dictionary count applied to independent input/output ranges,results/v-buffer-pairing-20261012/lz4-previous.log.gz
+buffer pairing,LZ4_decompress_safe_forceExtDict,size tags after,0,Other source scalars delimit pointer ranges,results/v-buffer-pairing-20261012/lz4-final.log.gz
+buffer pairing,actual helper sources,instruction differences,0,llvm-diff succeeds; no verifier weakening,results/v-buffer-pairing-20261012/lz4-final-instructions.log.gz
+buffer pairing,generic description,positive_functions,3,Final coherent compiler; unused scalar payload remains supported,results/v-buffer-pairing-20261012/host-final/summary.json.gz
+buffer pairing,generic description,excluded_functions,10,Final coherent compiler; unused scalar payload remains supported,results/v-buffer-pairing-20261012/host-final/summary.json.gz
+buffer pairing,generic description,instructions_identical,True,Final coherent compiler; unused scalar payload remains supported,results/v-buffer-pairing-20261012/host-final/summary.json.gz
+buffer pairing,generic description,idempotent,True,Final coherent compiler; unused scalar payload remains supported,results/v-buffer-pairing-20261012/host-final/summary.json.gz
+buffer pairing,generic description,user_address_nondereferenceable_contract,True,Final coherent compiler; unused scalar payload remains supported,results/v-buffer-pairing-20261012/host-final/summary.json.gz
+buffer pairing,offset_copy,paired_cases,2048,Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,differences,0,Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,first_argument_range,"[0, 64]",Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,Mapped source/output objects; source limit eight bytes and offset mask three,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,distinct complete observations,1897,Returned words and complete copy effects,results/v-buffer-pairing-20261012/differential/comparison.json.gz
+buffer pairing,offset_copy,independent KVM body,admitted,Control only; original recovery pending WK,results/v-buffer-pairing-20261012/differential/stock-verifier.log.gz
+buffer pairing,copy_fixed_width,independent KVM body,admitted,Control only; original recovery pending WK,results/v-buffer-pairing-20261012/differential/stock-verifier.log.gz
+buffer pairing,__ebpfos_read_8_a1,independent KVM body,admitted,Control only; original recovery pending WK,results/v-buffer-pairing-20261012/differential/stock-verifier.log.gz
+buffer pairing,complete KVM load,processed instructions,1738,Unchanged 1000000 instruction limit,results/v-buffer-pairing-20261012/differential/stock-verifier.log.gz
+buffer pairing,types.so,sha256,e213e4b647b9ac1d6433caeec9ce522604068e96ed5b4939a4a4b9c4cbdf68b5,Frozen complete compiler include tree,results/v-buffer-pairing-20261012/identity.json.gz
+buffer pairing,assembly.so,sha256,46a8533ce0c294a068500a4fa0754071c4236810083b4fdeeea0d2125e5092a1,Frozen complete compiler include tree,results/v-buffer-pairing-20261012/identity.json.gz
+buffer pairing,memory.so,sha256,ce02b4472f124673bdece16c7e44b7e6d53b3380b0241cbbcb4f297a88ff9b2a,Frozen complete compiler include tree,results/v-buffer-pairing-20261012/identity.json.gz
+buffer pairing,stage,new KOperations,0,Existing operations retained; copy-hub REP work dropped,results/v-buffer-pairing-20261012/identity.json.gz
