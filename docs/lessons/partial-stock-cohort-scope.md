@@ -254,6 +254,8 @@ The checkpoint remains explicitly diagnostic and selected; WK owns the complete 
 
 ## Notice it early
 
+The [guest-94 recovery observer/CSV](../history/wk-runs/wk-20261011T235356Z-guest94-recovery.md) hits a reporting-phase race: its expected pending STATUS phrase disappears when the automatic full-run publisher completes. The assertion stops before changing the page. The corrected observer derives completion from the actual audit and leaves the completed report intact; original source and failure log remain compressed beside the successful readback. A valid partial observation does not authorize restoring an obsolete pending label over a completed result.
+
 The [final matching-L1 regression/CSV](../history/wk-runs/wk-20261011T175901Z-regression-inat-tail.md)
 retains another selection-recipe failure: renaming the diagnostic output cohort
 also changed its preceding input path. Reading the nonexistent selection file

@@ -22,6 +22,8 @@ occurred; this is host report memory, not kernel runtime cost.
 
 ## Root cause
 
+The [October 12 full-run guest recovery/CSV](../history/wk-runs/wk-20261011T235356Z-guest94-recovery.md) distinguishes another scope: batch 94’s four-CPU/4-GiB Linux guest kills a loader with signal 9, then panics with `System is deadlocked on memory`. Neither the sole controller nor the Workspace is lost. The serial cannot identify the exhausting allocation. The existing missing-record retry recovers all 128 triplets in individual guests with the same kernel, CPUs, RAM and verifier limits; the full 17,869-record audit passes. This is resource/transport recovery, not 128 verifier rejections. The saved-output observer starts no compiler or guest.
+
 The reported group policy, rather than just a single process’s allocation, explains the broad kill scope. Inference: duplicate full batches increased the chance of triggering it.
 
 ## Options and trade-offs
