@@ -1,0 +1,102 @@
+function,compiled_before,compiled_after,admitted_before,admitted_after,closure_before,closure_after,own_body_verdict,load_state,current_reason
+__bpf_local_storage_insert_cache,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [64] section: -2
+__bpf_ringbuf_reserve,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [67] section: -2
+__console_rewind_all,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '_prb_read_valid' [28] section: -2
+__htab_lru_percpu_map_update_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [76] section: -2
+__htab_map_lookup_and_delete_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [77] section: -2
+__mod_node_page_state,0,1,0,0,0,0,rejected,verifier_failure,R4 invalid mem access 'mem_or_null'
+__mod_zone_page_state,0,1,0,0,0,0,rejected,verifier_failure,R1 invalid mem access 'mem_or_null'
+__nbcon_atomic_flush_pending,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__nbcon_atomic_flush_pending_con' [105] section: -2
+__pcpu_freelist_pop,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [27] section: -2
+__pcpu_freelist_push,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [29] section: -2
+__pr_flush,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'prb_next_reserve_seq' [15] section: -2
+__queue_map_get,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [89] section: -2
+__srcu_read_unlock,0,1,0,0,0,0,rejected,verifier_failure,"R1 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+__stack_map_get,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [89] section: -2
+__x64_sys_getcpu,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_4' [9] section: -2
+__x64_sys_getgroups,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_4' [9] section: -2
+__x64_sys_getresgid,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_4' [9] section: -2
+__x64_sys_getresuid,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_4' [9] section: -2
+__x64_sys_mincore,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [10] section: -2
+__x64_sys_newuname,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'down_read' [33] section: -2
+__x64_sys_olduname,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'down_read' [33] section: -2
+__x64_sys_perf_event_open,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'perf_copy_attr' [25] section: -2
+__x64_sys_prctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'cap_task_prctl' [9] section: -2
+__x64_sys_sched_getattr,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'find_task_by_vpid' [11] section: -2
+__x64_sys_splice,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'fdget': -2
+__x64_sys_statmount,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'copy_mnt_id_req' [18] section: -2
+__x64_sys_uname,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'down_read' [33] section: -2
+_copy_from_iter,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+_copy_to_iter,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+account_system_index_time,0,1,0,0,0,0,rejected,verifier_failure,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+arena_alloc_pages,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'kmalloc_nolock_noprof' [96] section: -2
+arena_free_pages,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [105] section: -2
+arena_vm_fault,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [47] section: -2
+bpf_arena_reserve_pages,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [25] section: -2
+bpf_local_irq_restore,0,1,0,0,0,0,rejected,verifier_failure,
+bpf_local_irq_save,0,1,0,0,0,0,rejected,verifier_failure,
+bpf_lru_push_free,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [59] section: -2
+bpf_mprog_query,0,1,0,0,0,0,not_checked,not_checked,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+bpf_obj_get_next_id,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'memchr_inv' [99] section: -2
+bpf_perf_link_fill_link_info,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__ebpfos_null_args_bpf_perf_link_fill_common_3_4_5' [225] section: -2
+bpf_prog_stream_read,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+bpf_res_spin_lock,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [27] section: -2
+bpf_selem_link_map,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [101] section: -2
+bpf_selem_unlink,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [42] section: -2
+bpf_selem_unlink_nofail,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [53] section: -2
+bpf_token_get_info_by_fd,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+bpf_verifier_vlog,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'vsnprintf' [37] section: -2
+bpf_vlog_reset,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_1' [21] section: -2
+bpf_vlog_reverse_ubuf,0,1,0,0,0,0,not_checked,not_checked,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+con_get_unimap,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__kvmalloc_node_noprof' [23] section: -2
+console_lock_spinning_disable_and_check,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '_raw_spin_lock': -2
+console_srcu_read_unlock,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'delayed_work_timer_fn': -2
+copy_folio_from_iter_atomic,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+core_sys_select,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'preempt_schedule_thunk': -2
+device_links_read_unlock,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'delayed_work_timer_fn': -2
+device_pm_move_to_tail,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'device_reorder_to_tail' [196] section: -2
+environ_read,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [85] section: -2
+eventfs_remount_unlock,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__mutex_unlock_slowpath' [30] section: -2
+get_tsc_mode,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__put_user_4' [9] section: -2
+hprobe_expire,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'try_get_uprobe' [74] section: -2
+hprobe_finalize,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'put_uprobe' [67] section: -2
+htab_lru_map_delete_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [76] section: -2
+htab_lru_map_delete_node,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [39] section: -2
+htab_lru_map_update_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [76] section: -2
+htab_map_delete_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [76] section: -2
+htab_map_update_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'htab_map_hash' [75] section: -2
+inherit_event,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__ebpfos_constant_args_perf_event_alloc_5_6_7_28' [553] section: -2
+iov_iter_zero,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'rep_stos_alternative': -2
+kernel_wait4,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'find_get_pid' [16] section: -2
+kfifo_copy_to_user,0,1,0,0,0,0,not_checked,not_checked,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+lapic_online,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'irq_matrix_online' [12] section: -2
+mem_rw,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [85] section: -2
+nbcon_device_release,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__nbcon_context_update_unsafe' [86] section: -2
+nbcon_kthread_func,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__do_trace_sched_set_state_tp' [304] section: -2
+nbcon_kthreads_wake,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'irq_work_queue' [23] section: -2
+pagemap_read,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'cap_capable' [186] section: -2
+perf_event_alloc,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'kmem_cache_alloc_node_noprof' [360] section: -2
+perf_event_create_kernel_counter,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__ebpfos_constant_args_perf_event_alloc_3_4_7_31' [550] section: -2
+perf_event_query_prog_array,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'cap_capable' [118] section: -2
+pidfd_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '_copy_from_user' [77] section: -2
+pipe_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+ptrace_readdata,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'ptrace_access_vm' [613] section: -2
+pty_bsd_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'pty_set_lock' [141] section: -2
+pty_unix98_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'pty_set_lock' [141] section: -2
+queue_stack_map_push_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [89] section: -2
+read_zero,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'init_top_pgt' [306] section: -2
+receive_fd,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'alloc_fd' [74] section: -2
+ri_timer,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'hprobe_expire' [24] section: -2
+schedule_tail,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'finish_task_switch': -2
+srcu_barrier,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'check_init_srcu_struct' [23] section: -2
+srcu_gp_start_if_needed,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'check_init_srcu_struct' [31] section: -2
+srcu_notifier_call_chain,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'notifier_call_chain' [90] section: -2
+syslog_print,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__kmalloc_cache_noprof' [50] section: -2
+syslog_print_all,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '__kmalloc_cache_noprof' [52] section: -2
+trie_delete_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'resilient_queued_spin_lock_slowpath' [89] section: -2
+trie_update_elem,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'unit_alloc' [109] section: -2
+uprobe_copy_process,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'alloc_utask' [237] section: -2
+vcs_read,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [85] section: -2
+vt_do_kbkeycode_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '_copy_from_user' [15] section: -2
+vt_do_kdsk_ioctl,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern '_copy_from_user' [17] section: -2
+vt_do_kdskled,0,1,0,0,0,0,not_checked,libbpf_failure,libbpf: failed to find BTF for extern 'setledstate' [10] section: -2

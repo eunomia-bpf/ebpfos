@@ -14,11 +14,11 @@ Pushed rules `b63c364385ed`; verifier image `2038aa1b6991`; [scoped evidence/CSV
 
 Last completed run: compiled **17932/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled +101 (101 gained/0 lost); own-body admitted +0 (0 gained/0 lost); closure-complete +0 (0 gained/0 lost). No per-rule attribution.
+Delta from previous full run on the same IR/BTF/guest image: compiled +101 (101 gained/0 lost); own-body admitted +0 (0 gained/0 lost); closure-complete +0 (0 gained/0 lost). All 101 compile gains remain unadmitted/unclosed; [named delta/CSV](../../docs/history/wk-runs/wk-20261012T082200Z-completed-name-delta.md). No per-rule attribution.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2038aa1b6991` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 12241.0s before reporting/audit; 16228 reused load operations, 2209 executed load operations (including retries/recovery). Cached raw logs undergo the same named-body/closure audit.
+Audit passes: 18,437 unique complete loads, 16,228 exact cached / 2,209 fresh KVM; 303 failed loads retain named global successes. Pre-report clock 12,241.0s; no isolated-rule timing claim.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -37,4 +37,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/wk-20261012T082200Z.tar.gz`; actual compiler/KVM payloads remain in compressed P9 records. After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/p-l1-image-852c2c8c4/image`.
+Next sole wave `wk-20261012T115821Z` runs on verified L1 image `5685a9928bbe` (pin `e538a77cc`), same configuration and limits; four host workers/six preparation workers, each guest four CPUs/4096 MiB. Canonical assets stay in place; compressed P9 caches remain enabled. New compiler/image-context results are pending. Unused published payloads are retired; exactly two WK image build trees remain.

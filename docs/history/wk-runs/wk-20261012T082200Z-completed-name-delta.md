@@ -1,0 +1,11 @@
+# Completed whole-image named delta
+
+Raw: `results/wk-20261012T082200Z/completed-name-delta/`; full audited run: `results/wk-20261012T082200Z/`. [Named CSV](wk-20261012T082200Z-completed-name-delta.csv). [Full analysis/CSV](wk-20261012T082200Z.md).
+
+The completed independent audit verifies **17,932 compiled / 3,176 own-body admitted / 2,866 closure-complete originals**, out of 20,965. Against `wk-20261012T032234Z`, exactly 101 originals gain compilation and none lose it. There are zero named admission gains/losses and zero closure gains/losses. Every compilation gain remains unadmitted and unclosed. The retained reader independently compares all named flags against the compact baseline and verifies agreement with the report and audit; its CSV includes every changed name and its current own-body/load stop.
+
+Canonical IR/source BTF and the L1 guest match the baseline: image `2038aa1b6991`, four CPUs/4096 MiB, unchanged limits. Multiple compiler changes prevent per-rule attribution. The audit accounts for 18,437 unique complete loads across 19 archives: 16,228 exact cached records and 2,209 fresh KVM loads. It verifies named rejection evidence, failure partition/rank, blocker ranks, and six closure fixed-point rounds; 303 failed loads retain named global successes. Entries are never executed. All-eBPF boot/BusyBox remains untested.
+
+The leading cause is dependency not compiled (12,901 originals). Overlapping top blockers are APIC read (12,896), `__const_udelay` (12,892), APIC write (12,877), `fwnode_property_read_int_array` and `ktime_get_with_offset` (12,867 each). Inline TRAP assembly remains a separate 305-function cause; unimplemented opcode is zero. Idioms remain breakdowns rather than ranking keys.
+
+The controller pushed its full analysis/CSV before retiring unused raw objects, units, load objects and logs; consumed compressed cache/replay data and compact comparisons remain. It then switched the same sole controller to the verified matching-configuration `e538a77cc` L1 image for `results/wk-20261012T115821Z/`, retaining four host workers, six preparation workers and the guest limits. That newer compiler/image-context wave is pending; its provisional analysis/CSV is published separately. This readback starts no additional compiler or guest.
