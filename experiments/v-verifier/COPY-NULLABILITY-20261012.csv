@@ -138,3 +138,32 @@ nonnull_order,private_buffer_spans,controls,3,results/v-copy-nonnull-order-20261
 nonnull_order,frozen_recipe,host_tests,11,results/v-copy-nonnull-order-20261012/frozen-recipes.log.gz
 nonnull_order,frozen_recipe,actual_revisions,2,results/v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz
 nonnull_order,frozen_recipe,historical_failed_scope,wk-hubs-20261012T164945399117Z,docs/history/wk-runs/wk-hubs-20261012T164945399117Z.csv
+nonnull_order_WK,copy_hubs,revision,43d7c7600244eaef09f87e2d80cd5e061d1069d8,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,required_real_units,13,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,compiled,13,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,admitted,4,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,closure_complete,4,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,entries_executed,False,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_hubs,fresh_loads,13,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,selected_hubs,delta_closure_complete,0,results/v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz
+nonnull_order_WK,selected_hubs,delta_compiled,0,results/v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz
+nonnull_order_WK,selected_hubs,delta_own_body_admitted,0,results/v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz
+nonnull_order_WK,_copy_from_user,compiled,True,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,own_body_verdict,rejected,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,reason,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,instructions,38,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,rc,-13,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,verifier_log_bytes,28702,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,verifier_log_full,False,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,_copy_from_user,verdict_cache_key,8d68b932e00ce2233e651635dfb1e08eb9c83134298cb8568e63d948237f13d6,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,compiled,True,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,own_body_verdict,rejected,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,reason,pointer_provenance: Possibly NULL pointer passed to trusted arg0,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,instructions,91,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,rc,-13,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,verifier_log_bytes,20094,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,verifier_log_full,False,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,copy_from_kernel_nofault,verdict_cache_key,65df40633454fa9870bc7d22d1a34b87620f7b3b8d3415758bc4264386df8c7b,results/v-copy-nonnull-order-20261012/wk-result.json.gz
+nonnull_order_WK,source_facts,arguments,813,results/v-copy-nonnull-order-20261012/wk-source-facts-excerpt.log.gz
+nonnull_order_WK,runtime_capture,other_lane_commit,7db0b9240,results/v-copy-nonnull-order-20261012/capture-change-readback.log.gz
