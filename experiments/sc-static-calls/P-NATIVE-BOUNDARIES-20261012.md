@@ -1,5 +1,12 @@
 # P to SC/WK: native assembly boundaries
 
+[FPU candidates and checked signatures](../p-asm-files/native-fpu-boundaries-20261012.md)
+cover the leading BusyBox save/begin/restore blockers. Prefer the original
+out-of-line bodies; preserve dynamic xstate extent, fixups, XFD and source
+FPU ownership. `xsaves/xrstors` handle independent supervisor components,
+not ordinary task state. Six signatures agree in canonical and L1 BTF;
+registration and admission remain unmeasured.
+
 [BusyBox priority and typed CSV](../p-asm-files/native-priority-20261012.md)
 maps all ten ranked P entries to exact prototypes and smaller original leaves.
 Prioritize pathname/exec user strings. The CSV records closed access/fault

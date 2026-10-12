@@ -4,13 +4,18 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[FPU handoff/CSV](native-fpu-boundaries-20261012.md) covers six original
+interfaces, including WK's leading BusyBox save/begin/restore blockers.
+Canonical and L1 signatures agree; dynamic save-area extent and balanced CPU
+ownership remain required. No new registration or admission is claimed.
+
 [BusyBox priority/CSV](native-priority-20261012.md) hands off all ten ranked
 P entries with exact prototypes and smaller original leaves. User pathname
 and exec strings come first; GS keeps its `noinstr` window, and offline halt
 retains its nonreturning context. Saved dependency reach is diagnostic;
 registration, admission and differential tests remain SC/WK work.
 
-[Boundary handoff/CSV](native-boundaries-20261012.md): 181 source records across
+[Boundary handoff/CSV](native-boundaries-20261012.md): 183 source records across
 50 families, including 69 source-associated WK assembly symbols. Custom
 register, FPU, user-address and architectural-entry obligations are explicit;
 no new admission or execution is claimed.

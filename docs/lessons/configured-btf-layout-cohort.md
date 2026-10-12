@@ -20,6 +20,14 @@ Reuse saves build effort and disk but is valid only for compatible source/layout
 
 ## Notice it early
 
+The [October 12 FPU interface readback/CSV](../../experiments/p-asm-files/native-fpu-boundaries-20261012.md)
+records default pahole 1.25 exiting zero while printing 376 `Unknown kind 17`
+warnings on canonical BTF. Its layout text is not a complete annotation
+readback. The scoped C++/libbpf reader instead retains the six requested
+signature graphs and three record descriptions, agreeing across canonical and
+L1. Both pahole streams and the reader outputs remain compressed under
+`results/p-native-fpu-boundaries-20261012/`; no BTF was regenerated.
+
 The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
 caught an unintended default pahole 1.25 invocation before BTF generation and
 rebuilt with the configured 1.31 global-VAR tool. The first build was terminated,

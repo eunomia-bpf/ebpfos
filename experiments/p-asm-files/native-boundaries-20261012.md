@@ -1,7 +1,7 @@
 # Native assembly boundary handoff
 
 [Current stage](../../docs/native-set.md): no new lifting or KOperations.
-[Candidate CSV](native-boundaries-20261012.csv): **181 source records** across
+[Candidate CSV](native-boundaries-20261012.csv): **183 source records** across
 **50 families**, including all **69** source-associated symbols in WK's
 `163930Z` assembly catalog. These are boundary proposals, not registered
 entries or admission gains. Alias, dispatch and unsourced rows are not counted
@@ -21,7 +21,7 @@ as additional assembly bodies.
 | Copies / page / string stores | Original memcpy/memmove/memset leaves and width stores; original page call-site sequence when its register ABI differs |
 | Checksums / SIMD crypto | `csum_partial_copy_generic`, `csum_fold`; original SHA/BLAKE source FPU envelope |
 | Arithmetic / atomics / bits / CPU storage | Original scalar, atomic and per-CPU helper/width specialization |
-| FPU state / CPU wait | Original save/restore/xstate and monitor/wait helpers |
+| FPU state / CPU wait | Original save/restore/xstate and paired kernel FPU begin/end; monitor/wait helpers |
 | Instruction patching / static dispatch | `text_poke`, original runtime-constant specialization and selected `__SCT__` entry |
 | Context / tracing / boot entries | Original entry boundary; special stack/register/frame ABI remains SC selection work |
 
@@ -30,3 +30,6 @@ for special register ABIs; WK selects/registers entries and updates
 `docs/native-set.md`. The CSV records source locations and argument, span,
 CPU/context, FPU, lifetime and recovery obligations. It claims no registrations,
 new compilation, verifier admission or KVM execution. Existing KOperations stay.
+
+[FPU prototype and extent readback](native-fpu-boundaries-20261012.md) refines
+the six FPU candidates against canonical and retained L1 BTF.
