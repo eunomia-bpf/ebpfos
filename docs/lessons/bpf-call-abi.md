@@ -211,6 +211,14 @@ do not register separated SWAPGS calls or add a reachable return after offline
 halt. Source review only; neither interface was newly registered or
 executed.
 
+The [172-name native readback/CSV](../../experiments/p-asm-files/native-symbols-20261012.md)
+distinguishes 19 executable bodies lacking BTF prototypes from 91 names with
+neither in each retained image. A missing BTF function is not a missing body.
+Three memory alias pairs have matching extents and original declarations;
+local `memcpy_orig/memset_orig` instead belong behind the public CPU-alternative
+dispatchers. Keep the original prototype and destination-return identity;
+equal addresses alone do not prove either. No registration or KVM result.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate

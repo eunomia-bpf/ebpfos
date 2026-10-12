@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Selected-symbol readback/CSV](native-symbols-20261012.md) checks all 172
+declared names: each retained image has 62 bodies/prototypes, 19 prototype
+gaps and 91 source-emission gaps. Memory aliases and local fallback boundaries
+are corrected in the inventory. Native-set registration remains SC/WK work.
+
 [FPU handoff/CSV](native-fpu-boundaries-20261012.md) covers six original
 interfaces, including WK's leading BusyBox save/begin/restore blockers.
 Canonical and L1 signatures agree; dynamic save-area extent and balanced CPU

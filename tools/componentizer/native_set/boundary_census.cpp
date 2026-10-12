@@ -2,7 +2,9 @@
 // Scoped native interface diagnostics. No contracts or source are generated.
 // BTF sizes describe static types, not dynamic allocation or pointer authority.
 #include "../btf_image.h"
+#include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/Format.h"
 #include "llvm/Support/raw_ostream.h"
 
 using namespace llvm;
@@ -41,7 +43,7 @@ static json::Object describe(const ebpfos::BTF &image, unsigned id) {
 
 int main(int argc, char **argv) {
   if (argc < 3) {
-    errs() << "usage: boundary-census BTF FUNCTION_OR_RECORD...\n";
+    errs() << "usage: boundary-census BTF [--elf ELF] FUNCTION_OR_RECORD...\n";
     return 2;
   }
   ebpfos::BTF image(argv[1]);
@@ -49,9 +51,61 @@ int main(int argc, char **argv) {
     errs() << image.error << '\n';
     return 1;
   }
+  int first = 2;
+  std::map<std::string, std::vector<json::Object>> symbols;
+  unsigned symbolErrors = 0;
+  bool inspectSymbols = StringRef(argv[2]) == "--elf";
+  if (inspectSymbols) {
+    if (argc < 5) {
+      errs() << "--elf requires an ELF file and at least one name\n";
+      return 2;
+    }
+    first = 4;
+    std::set<std::string> requested;
+    for (int i = first; i < argc; ++i) requested.insert(argv[i]);
+    auto binary = object::ObjectFile::createObjectFile(argv[3]);
+    if (!binary) {
+      errs() << toString(binary.takeError()) << '\n';
+      return 1;
+    }
+    const auto &file = *binary->getBinary();
+    if (!isa<object::ELFObjectFileBase>(&file)) {
+      errs() << "native symbol inspection requires ELF\n";
+      return 1;
+    }
+    for (const auto &symbol : file.symbols()) {
+      auto name = symbol.getName();
+      if (!name) {
+        consumeError(name.takeError());
+        ++symbolErrors;
+        continue;
+      }
+      if (!requested.count(name->str())) continue;
+      auto address = symbol.getAddress();
+      auto section = symbol.getSection();
+      if (!address || !section) {
+        if (!address) consumeError(address.takeError());
+        if (!section) consumeError(section.takeError());
+        ++symbolErrors;
+        continue;
+      }
+      object::ELFSymbolRef native(symbol);
+      uint64_t size = native.getSize();
+      bool text = *section != file.section_end() && (*section)->isText();
+      bool extent = text && size && *address >= (*section)->getAddress() &&
+          *address - (*section)->getAddress() <= (*section)->getSize() &&
+          size <= (*section)->getSize() - (*address - (*section)->getAddress());
+      // Preserve aliases and zero-size symbols as observations. Neither their
+      // presence nor a matching BTF name establishes the original call ABI.
+      symbols[name->str()].push_back(json::Object{
+          {"address", formatv("{0:x}", *address).str()}, {"size_bytes", size},
+          {"elf_type", native.getELFType()}, {"binding", native.getBinding()},
+          {"executable_extent", extent}});
+    }
+  }
   json::Array entries;
   const unsigned kinds[] = {BTF_KIND_FUNC, BTF_KIND_STRUCT, BTF_KIND_UNION};
-  for (int argument = 2; argument < argc; ++argument) {
+  for (int argument = first; argument < argc; ++argument) {
     json::Array matches;
     for (unsigned kind : kinds) {
       for (unsigned id : image.find(kind, argv[argument])) {
@@ -87,8 +141,14 @@ int main(int argc, char **argv) {
         matches.push_back(std::move(row));
       }
     }
-    entries.push_back(json::Object{{"name", argv[argument]},
-                                   {"matches", std::move(matches)}});
+    json::Object entry{{"name", argv[argument]}, {"matches", std::move(matches)}};
+    if (inspectSymbols) {
+      json::Array found;
+      for (auto symbol : symbols[argv[argument]]) found.push_back(std::move(symbol));
+      entry["elf_symbols"] = std::move(found);
+      entry["elf_symbol_read_errors"] = symbolErrors;
+    }
+    entries.push_back(std::move(entry));
   }
   outs() << formatv("{0:2}\n", json::Value(std::move(entries)));
 }

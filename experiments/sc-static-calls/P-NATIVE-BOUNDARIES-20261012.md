@@ -1,5 +1,13 @@
 # P to SC/WK: native assembly boundaries
 
+[All 172 selected names: ELF/BTF and source declarations](../p-asm-files/native-symbols-20261012.md)
+separate 19 existing bodies needing prototypes from 91 source-emission gaps
+in both retained images. The CSV cites every body-only source interface.
+Bind source-proved memory aliases to the public dispatcher; local
+`memcpy_orig/memset_orig` remain its fallbacks. Preserve return-argument
+identity and CPU alternatives. The two eight-argument memblock APIs still
+need V/SC's physical call ABI. This is a handoff, not new registration.
+
 [FPU candidates and checked signatures](../p-asm-files/native-fpu-boundaries-20261012.md)
 cover the leading BusyBox save/begin/restore blockers. Prefer the original
 out-of-line bodies; preserve dynamic xstate extent, fixups, XFD and source
