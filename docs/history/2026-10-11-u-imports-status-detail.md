@@ -277,3 +277,32 @@ image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptan
 pending; construction, linked/deleted phase and caller proofs remain open.
 Containing WK `2c5dca0c4b13` reports six-hub 0/0/0 on its old `5685a9928bbe`
 image, with unchanged zone/ring refusals; candidate-kernel acceptance is pending.
+
+## Archived narrative (before the 2026-10-12 sixth condense)
+
+[Source checks of nullable joins/CSV](null-joins-20261012.md) admits NULL
+alternatives to origin analysis, then requires the exact joined value's
+source check. The field-origin walk now agrees; unchecked alternatives,
+integer/poison and NULL arithmetic refuse. 99 argument / 44 field / 25
+constructor / 56 cell plus9 integrated / 13 emitter controls pass; actual
+NULL-PHI fixture source facts0/1, KVM66 processed /4 states and2048 separate
+native matches. Source candidates1192 to1206, fourteen gained/no losses;
+prep_new_page arg0 appears on463 BusyBox trace events but already admits in
+prior WK. Original gains0, no field promotion, next containing WK check
+pending. Zone/ring allocation, publication and caller closure remain open.
+Annotations+0/total1; new KOperations0. Latest CPU-arithmetic containing
+hub checkc16434c57b6c reports13/5/4 real units and fixed-hub0/0/0 on9534c876d19e;
+its regression's affected original is outside that scoped hub population.
+
+[Conditional source NULL checks/CSV](null-select-20261012.md) follows every
+possible arm of a Boolean selection in the shared caller/store proof. An
+unchecked arm or different reload refuses. 90 argument / 40 field / 25
+constructor / 56 cell plus 9 integrated / 13 emitter controls pass. The
+actual selected-condition fixture changes from zero source argument facts
+to one, admits at99 processed / 9 states and matches2,048 separate-native
+records. Canonical source candidates1,178 to1,192, fourteen gained formals
+and no losses; zero new facts on the recorded BusyBox trace. Fields remain
+nullable, original admission gains0, next containing WK check pending.
+BusyBox loop review rejects a ten-digit name_to_int cap because signed
+length wrapping permits2^31 iterations; retry and mutable metadata limits
+remain open. Product annotations+0/total1, new KOperations0.
