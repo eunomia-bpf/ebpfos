@@ -1,0 +1,11 @@
+# BusyBox-path closure coverage
+
+Raw: `results/wk-busybox-coverage-20261012/`. [CSV extract](wk-busybox-coverage-20261012.csv).
+
+The canonical trace `experiments/m2-busybox-set/canonical-executed.tsv` contains 1,012 distinct functions, all exactly joined to the original-source per-function table of completed, audited `results/wk-20261012T115821Z`. That cohort emits 830 trace functions and admits 58 own bodies; **53 functions (5.24%) admit with closure**. The at-least-80% target is 810 functions, leaving 757 additional closure-qualified functions. These are static admission/closure observations, not executed replacement or all-eBPF BusyBox boot.
+
+Path blocker counts use each nonclosed traced root's recorded complete source/auxiliary reach. Each root contributes once per blocker; counts overlap and are not summed into a projected gain. Original-source uncompiled/rejected/unchecked bodies, unresolved indirect source edges and unavailable external definitions remain barriers. Compiler causes are read from the same cohort's audited ranking. Compact retained history omits some auxiliary verdicts: those names are recorded separately as unavailable readback evidence and are **not promoted to observed rejections**. The headline uses the audited saved closure flags, so it does not recompute historical closure with missing auxiliary verdicts.
+
+The reporter now publishes this line, the top path blockers and the small key CSV on every completed full run. Native imports satisfy edges only through the existing per-caller `native_callees` compiler field; table declarations alone do not satisfy calls. Native bodies are not counted as admitted or replaceable eBPF bodies. This cohort predates native-set lowering and receives no invented native admission gains. The current 18,309-original compilation checkpoint has no completed new coverage yet.
+
+Eighteen host controls pass across trace coverage, cause ordering and evidence extraction. They cover unique denominators, unmatched names, uncompiled traced roots, lowered versus ordinary native calls, native body exclusion, overlapping reaches and missing auxiliary evidence. The readback starts no compiler or KVM guest; it consumes saved real-KVM verdicts. The existing whole-image batch and hub watcher continue separately with unchanged configuration and budgets.

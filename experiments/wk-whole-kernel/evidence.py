@@ -158,6 +158,13 @@ def render(name, data):
             row('kernel configuration difference',name,
                 change['stock']+' -> '+change['l1'],'config','kernel-comparison.json.gz')
     from report import page_clusters
+    busybox = summary.get('busybox')
+    if busybox:
+        for metric in ('denominator','matched','compiled','own_body_admitted','closure_complete','target_minimum','remaining'):
+            row('BusyBox trace coverage', metric, busybox[metric])
+        row('BusyBox trace coverage','percent',busybox['percent'],'percent')
+        for callee in busybox['blocking_callees'][:10]:
+            row('BusyBox path blocker (overlapping sets)',callee['callee'],callee['functions'])
     for cluster in page_clusters(summary.get('clusters',[])):row('normalized cause',cluster['cause'],cluster['functions'])
     for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
@@ -200,6 +207,9 @@ def render(name, data):
         f'{summary.get("closure_complete")} closure-complete out of '
         f'{summary.get("denominator",summary.get("measured"))}. '
         'These are admission counts, not an all-eBPF boot or BusyBox result.\n\n')
+    if busybox:
+        from busybox_coverage import line as busybox_line
+        text += busybox_line(busybox)+'\n\n'
     if identity:
         llvm = identity.get('llvm','not recorded').splitlines()[0]
         image = identity.get('input',{}).get('image.bzImage','not recorded')

@@ -602,6 +602,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    from busybox_coverage import measure as measure_busybox, trace_names, line as busybox_line
+    trace = ROOT/'experiments/m2-busybox-set/canonical-executed.tsv'
+    if trace.exists():
+        summary['busybox'] = measure_busybox([*rows, *auxiliary], graph, trace_names(trace))
+        summary['busybox']['trace'] = str(trace.relative_to(ROOT))
     summary['native_dependencies'] = dict(
         entries=sorted({r['native_entry'] for r in inventory if r.get('native_entry')}),
         caller_edges=sum(len(set(filter(None, r.get('native_callees', '').split(','))))
@@ -673,6 +678,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if summary['native_dependencies']['caller_edges']:
         header += ('Declared native kfunc calls satisfy dependencies in these totals. '
                    'Native bodies retain `native_entry` status and contribute no eBPF own-body admissions.\n\n')
+    if 'busybox' in summary:
+        header += busybox_line(summary['busybox'])+'\n\n'
     if 'delta' in summary:
         labels = dict(compiled='compiled', admitted='own-body admitted', closure_complete='closure-complete')
         header += 'Delta from previous full run on the same IR/BTF/guest image: '+ '; '.join(
