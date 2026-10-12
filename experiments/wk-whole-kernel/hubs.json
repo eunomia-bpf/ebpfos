@@ -150,6 +150,6 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "raw": "results/wk-hubs-20261012T011302723327Z",
-  "note": "Pushed rules `7acce505deb0`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T011302723327Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T013105171150Z",
+  "note": "Pushed rules `1cbbc141c605`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T013105171150Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
