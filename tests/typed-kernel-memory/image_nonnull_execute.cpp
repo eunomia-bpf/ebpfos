@@ -40,7 +40,11 @@ int main(int argc, char **argv) {
         LIBBPF_OPTS(bpf_test_run_opts, run, .ctx_in=data, .ctx_size_in=sizeof(data));
         if (bpf_prog_test_run_opts(bpf_program__fd(program), &run) || run.retval) return 7;
 #endif
-        uint64_t expected = (value << 17) ^ (value >> 11) ^ (value * 33);
+        uint64_t selected = value;
+#ifdef SELECTED_POINTER
+        if (value & 1) selected ^= 0xd5b61fe2019a7c43ULL;
+#endif
+        uint64_t expected = (selected << 17) ^ (selected >> 11) ^ (selected * 33);
 #ifdef RETURN_ONLY
         if (data[0] != value || data[1] != 0) return 8;
         std::printf("CHECK,%u,%llu,return=0,guard=%llu\n", cases,

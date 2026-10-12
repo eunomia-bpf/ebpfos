@@ -1,0 +1,38 @@
+scope,item,value,detail
+source,before_nonnull_arguments,1206,29820 pointer formals;12 grounded rounds; source analysis only
+source,after_nonnull_arguments,1213,29820 pointer formals;12 grounded rounds; source analysis only
+source,new_arguments,7,all seven not checked in WK115821 due unresolved real callees
+source,lost_arguments,0,same canonical source and complete-call analysis
+BusyBox,new_traced_arguments,0,canonical-executed.tsv exact names
+fields,before_nonnull_store_candidates,502,psmouse.protocol +1; no publication or pointee permission follows
+fields,after_nonnull_store_candidates,503,psmouse.protocol +1; no publication or pointee permission follows
+fields,effective_nullable,1643,every field before and after; unknown writer sites99336 unchanged
+fields,read_promotions,0,zone and ring facts exact unchanged
+host,argument_controls,110,all pass; source instructions unchanged
+host,field_controls,51,all pass; source instructions unchanged
+host,return_controls,25,all pass; source instructions unchanged
+host,construction_compatibility,8,all pass; source instructions unchanged
+host,global_cell_controls,56,all pass; source instructions unchanged
+host,cell_integrated_controls,9,all pass; source instructions unchanged
+host,contract_emitter_controls,13,all pass; source instructions unchanged
+KVM,contract_controls,33,11 admit/22 reject;load only; two new selected-pointer cases
+KVM,before_primitive_load_processed,94,admitted; untrusted probe reads already safe; no new admission
+KVM,after_primitive_load_processed,94,admitted; actual arg:nonnull checked at every call;7 states
+fixture,inferred_nonnull_before,0,actual pointer select retained; no Boolean-select substitute
+fixture,inferred_nonnull_after,1,checked reader obligation; fixture arg:untrusted role retained
+differential,records,2048,separate candidate/native KVM; independently checked stored results and input word
+differential,nonnull_source_choice,1046,original pointer chosen
+differential,null_fallback_choice,1002,actual source NULL path; different initialized fallback word
+WK,original_admission_gain,0,pending next containing measurement; no projected admissions
+annotations,added,0,manual product total1; fixture roles are test contracts
+operations,new_KOperation_descriptors,0,source proof only; no kernel change
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256; canonical IR/BTF/images reused in place
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256; canonical IR/BTF/images reused in place
+identity,fixture,c76d62504e432c9efa4b0dafb7310b2bd00e4ef23c1ce736cb13501a913e81e8,SHA-256; canonical IR/BTF/images reused in place
+identity,before_reader,2a4acc81af60b94c94276ac574488c6f7c3271cc9dda6f2ae1b9e3601f6389a4,SHA-256; canonical IR/BTF/images reused in place
+identity,after_reader,0f34320664e6b893bdb3128d42cd1b7e5f87e2025edc7ff25a2ecb97dc5d2b2c,SHA-256; canonical IR/BTF/images reused in place
+identity,before_field_tool,4bbd73fae71fc7e451ea8149405c5075897e9025e6e97acc16f8cab5f16641aa,SHA-256; canonical IR/BTF/images reused in place
+identity,after_field_tool,4c0921a6d8f494e9a3376c5517bfbe02e4b3b2d366125b77239becbb4e3cd79d,SHA-256; canonical IR/BTF/images reused in place
+identity,before_object,433e43e21894410395975433dfe6d687440d48b3b222be8e1f4a714adbf36486,SHA-256; canonical IR/BTF/images reused in place
+identity,after_object,c76d62504e432c9efa4b0dafb7310b2bd00e4ef23c1ce736cb13501a913e81e8,SHA-256; canonical IR/BTF/images reused in place
+identity,source_ir,08456e5034ed6dc4e45759cbb4febece28b9823110981bd69977549b282cb661,SHA-256; canonical IR/BTF/images reused in place

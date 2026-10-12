@@ -54,6 +54,46 @@ cohorts = {
 # The BTF fixture describes the same node and function signature, not a
 # verifier contract or a Linux closure. None of these functions is executed.
 ssa = {
+    'selected-source-fallback': '''%fallback = alloca {ptr, i32}
+ %ok = icmp ne ptr %v, null
+ %p = select i1 %ok, ptr %v, ptr %fallback
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-null-edge': '''%fallback = alloca {ptr, i32}
+ %isnull = icmp eq ptr %v, null
+ %p = select i1 %isnull, ptr %fallback, ptr %v
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-conjunction': '''%fallback = alloca {ptr, i32}
+ %take = icmp ne i32 %c, 0
+ %ok = icmp ne ptr %v, null
+ %both = and i1 %take, %ok
+ %p = select i1 %both, ptr %v, ptr %fallback
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-opposite-edge': '''%fallback = alloca {ptr, i32}
+ %ok = icmp ne ptr %v, null
+ %p = select i1 %ok, ptr %fallback, ptr %v
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-null-fallback': '''%ok = icmp ne ptr %v, null
+ %p = select i1 %ok, ptr %v, ptr null
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-unchecked-arm': '''%fallback = alloca {ptr, i32}
+ %take = icmp ne i32 %c, 0
+ %ok = icmp ne ptr %v, null
+ %either = or i1 %take, %ok
+ %p = select i1 %either, ptr %v, ptr %fallback
+ store ptr %p, ptr %n
+ ret void''',
+    'selected-source-stale-load': '''%fallback = alloca {ptr, i32}
+ %first = load ptr, ptr %v
+ %ok = icmp ne ptr %first, null
+ %again = load ptr, ptr %v
+ %p = select i1 %ok, ptr %again, ptr %fallback
+ store ptr %p, ptr %n
+ ret void''',
     'guarded-null-join': '''%take = icmp ne i32 %c, 0
  %p = select i1 %take, ptr %v, ptr null
  %ok = icmp ne ptr %p, null
@@ -204,7 +244,9 @@ for name, source in cohorts.items():
     assert f['effective_nullable'] == '1', (name, f)
     guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select',
                              'guarded-boolean-select', 'guarded-boolean-select-false',
-                             'guarded-null-join', 'guarded-null-phi')
+                             'guarded-null-join', 'guarded-null-phi',
+                             'selected-source-fallback', 'selected-source-null-edge',
+                             'selected-source-conjunction')
     assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty') or guarded_source)), (name, f)
     if name == 'optimizer-only':
         assert f['nonnull_candidates'] == '0' and f['maybe'] == '1', f

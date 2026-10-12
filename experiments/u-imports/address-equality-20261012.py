@@ -28,7 +28,8 @@ def command(name, arguments):
 
 
 def main(source_name='image_address_equality_source.c', label='address-equality', optimize=False,
-         expected_arguments=1, return_only=False, source_passes='mem2reg', source_flags=()):
+         expected_arguments=1, return_only=False, source_passes='mem2reg', source_flags=(),
+         execute_flags=()):
     BUILD.mkdir(parents=True, exist_ok=True)
     RAW.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'tests/typed-kernel-memory'
@@ -59,9 +60,9 @@ def main(source_name='image_address_equality_source.c', label='address-equality'
     command('native-source-build', ['clang-18', '-O2', '-c', source, '-o', BUILD / 'native.o'])
     result_mode = ['-DRETURN_ONLY'] if optimize or return_only else []
     command('native-build', ['clang++-18', '-std=c++17', '-O2', '-static', '-DNATIVE',
-        *result_mode, fixture / 'image_nonnull_execute.cpp', BUILD / 'native.o', '-o', BUILD / 'native'])
+        *result_mode, *execute_flags, fixture / 'image_nonnull_execute.cpp', BUILD / 'native.o', '-o', BUILD / 'native'])
     command('execute-build', ['clang++-18', '-std=c++17', '-O2', '-static', *includes,
-        *result_mode, fixture / 'image_nonnull_execute.cpp', *libs, '-o', BUILD / 'execute'])
+        *result_mode, *execute_flags, fixture / 'image_nonnull_execute.cpp', *libs, '-o', BUILD / 'execute'])
     values = [0, 1, 2, 0x7fffffffffffffff, 0x8000000000000000, 0xffffffffffffffff]
     generator = random.Random(20261012)
     values += [generator.getrandbits(64) for _ in range(2048 - len(values))]

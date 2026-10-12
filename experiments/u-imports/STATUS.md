@@ -8,6 +8,16 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Selected source pointers/CSV](selected-pointer-20261012.md) uses the source
+selector's NULL implication for its exact value arm; every alternative still
+needs proof. Caller candidates1206 to1213, no losses; one additional store
+address candidate, all1643 fields remain nullable and zone/ring facts unchanged.
+110 argument/51 field controls and compatibility checks pass;33 actual KVM
+contracts pass and2048 stored results match separate native Linux. Primitive
+fixture before/after both admit at94 processed; no original admission gain or
+new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
+pending, real callees and publication/lifetime remain open.
+
 [Verbose-load recovery/CSV](log-quiet-20261012.md) makes the measurement
 loader retain all saturated8/16/32/64MiB level2 attempts, then retry the same
 object/authority at level1 and record that level. Actual KVM with default

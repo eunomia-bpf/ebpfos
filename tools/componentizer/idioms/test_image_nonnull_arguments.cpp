@@ -139,6 +139,39 @@ done: ret void
 define internal void @sink(ptr %p) {ret void}
 define void @root(i1 %b) {%p = select i1 %b, ptr @g, ptr null call void @sink(ptr %p) ret void}
 )",{});
+  auto sourceSelectedPointer = [&](StringRef name, StringRef expression, bool expected) {
+    test(name,"@g=global i64 0\ndefine internal void @sink(ptr %p) {ret void}\n"
+        "define void @root(ptr %p,ptr %q,i1 %choice) null_pointer_is_valid {\n"+
+        expression.str()+"\ncall void @sink(ptr %selected) ret void}\n",
+        expected ? std::set<std::string>{"sink:0"} : std::set<std::string>{});
+  };
+  sourceSelectedPointer("source nonnull selection fallback",
+      "%ok=icmp ne ptr %p,null\n%selected=select i1 %ok,ptr %p,ptr @g",true);
+  sourceSelectedPointer("source null selection fallback",
+      "%isnull=icmp eq ptr %p,null\n%selected=select i1 %isnull,ptr @g,ptr %p",true);
+  sourceSelectedPointer("selected pointer conjunction",
+      "%ok=icmp ne ptr %p,null\n%take=and i1 %ok,%choice\n"
+      "%selected=select i1 %take,ptr %p,ptr @g",true);
+  sourceSelectedPointer("selected pointer disjunction false edge",
+      "%isnull=icmp eq ptr %p,null\n%take=or i1 %isnull,%choice\n"
+      "%selected=select i1 %take,ptr @g,ptr %p",true);
+  sourceSelectedPointer("selected pointer unchecked disjunction",
+      "%ok=icmp ne ptr %p,null\n%take=or i1 %ok,%choice\n"
+      "%selected=select i1 %take,ptr %p,ptr @g",false);
+  sourceSelectedPointer("selected pointer opposite edge",
+      "%ok=icmp ne ptr %p,null\n%selected=select i1 %ok,ptr @g,ptr %p",false);
+  sourceSelectedPointer("selected pointer wrong value",
+      "%ok=icmp ne ptr %p,null\n%selected=select i1 %ok,ptr %q,ptr @g",false);
+  sourceSelectedPointer("selected pointer nullable fallback",
+      "%ok=icmp ne ptr %p,null\n%selected=select i1 %ok,ptr %p,ptr null",false);
+  sourceSelectedPointer("selected pointer different reload",
+      "%first=load ptr,ptr %p\n%ok=icmp ne ptr %first,null\n"
+      "%again=load ptr,ptr %p\n%selected=select i1 %ok,ptr %again,ptr @g",false);
+  sourceSelectedPointer("selected pointer integer alternative",
+      "%bits=ptrtoint ptr %p to i64\n%address=inttoptr i64 %bits to ptr\n"
+      "%ok=icmp ne ptr %address,null\n%selected=select i1 %ok,ptr %address,ptr @g",false);
+  sourceSelectedPointer("selected pointer constant fallback",
+      "%selected=select i1 false,ptr null,ptr @g",true);
   auto checkedNullableJoin = [&](StringRef name,StringRef expression,StringRef branch,
                                  bool expected) {
     test(name,"define internal void @sink(ptr %p) {ret void}\n"

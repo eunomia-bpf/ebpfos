@@ -21,3 +21,18 @@ The C++ census was corrected. [Design Verification](../design.md) requires real 
 ## Notice it early
 
 For each propagated fact, identify whether the operand supplies a value, selects it, or indexes another base. Include negative conditions/indexes beside positive selected-pointer and allocation-store fixtures.
+
+## Nullability recurrence, 2026-10-12
+
+The [selected-pointer control/CSV](../../experiments/u-imports/selected-pointer-20261012.md)
+uses the selector as conditional NULL evidence for its exact value arm, while
+keeping origin accounting on the value operands. In `p ? p : &fallback`,
+both feasible arms have evidence; testing a different pointer, selecting the
+opposite edge or reloading the pointer does not. The shared caller/store rule
+adds no source instructions or read-side field permission. Seven additional
+image arguments remain blocked by unresolved callees, with zero original
+admission gains and no new BusyBox-path candidate. The primitive-pointer
+fixture admits before and after because probe reads already protect invalid
+addresses; its newly inferred tag adds a checked caller obligation, not an
+admission. All33 KVM contract controls pass, including selected matching and
+wrong-pointee branches, and2048 source results match separate native Linux.

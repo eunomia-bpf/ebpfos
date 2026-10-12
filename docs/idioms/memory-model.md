@@ -303,6 +303,15 @@ an unchecked join or NULL-based arithmetic stays unproved.
 [NULL-join evidence and CSV](../../experiments/u-imports/null-joins-20261012.md)
 record the shared argument/field-origin repair, fourteen further source
 formals, zero field promotions and pending WK admission measurement.
+The source condition choosing a pointer also guards that exact selected arm.
+For `p ? p : &fallback`, the true arm has the source's non-null comparison
+and the false arm has a real object address. Every feasible arm must have its
+own evidence; another pointer, a later reload, NULL or an unchecked Boolean
+alternative cannot inherit it. The original condition, arms, stores and calls
+remain unchanged, and L1 checks the resulting global contract at every call.
+[Selected-pointer evidence/CSV](../../experiments/u-imports/selected-pointer-20261012.md)
+adds seven source argument candidates and zero original admissions. Source
+field candidates remain separate from checked construction/publication facts.
 Forty-seven argument,
 29 assembler and 13 emitter controls, 31 KVM load controls and 2,048
 separate-native source observations pass. Ring construction and zone/copy

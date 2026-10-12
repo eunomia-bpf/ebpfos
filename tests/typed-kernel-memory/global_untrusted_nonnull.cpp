@@ -124,6 +124,13 @@ int main() {
   check(guarded?"typed-field-guarded":"typed-field-nullable",p,read,guarded,
         guarded?nullptr:"untrusted nonnull requires a non-NULL pointer");
  }
+ for(bool wrong_type:{false,true}) {
+  Program p(size,true,true);p.code={helper(BPF_FUNC_get_current_task_btf),copy(6,0),
+   insn(BPF_LDX|BPF_DW|BPF_MEM,1,6,wrong_type?mm:wakee),
+   insn(BPF_JMP|BPF_JNE|BPF_K,1,0,1,0),copy(1,6)};
+  check(wrong_type?"typed-selected-wrong-pointee":"typed-selected-fallback",p,read,!wrong_type,
+        wrong_type?"matching BTF pointee at offset zero":nullptr);
+ }
  {Program p(size,true,true);p.code=task_argument;
   p.code.push_back(insn(BPF_LDX|BPF_DW|BPF_MEM,1,1,mm));
   p.code.push_back(insn(BPF_JMP|BPF_JEQ|BPF_K,1,0,1,0));

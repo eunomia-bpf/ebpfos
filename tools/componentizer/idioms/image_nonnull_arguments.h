@@ -371,8 +371,21 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
     else if (auto *load = dyn_cast<LoadInst>(candidate))
       result = options.nonnullGlobalLoad && options.nonnullGlobalLoad(*load);
     else if (auto *cast = dyn_cast<BitCastOperator>(candidate)) result = prove(cast->getOperand(0));
-    else if (auto *select = dyn_cast<SelectInst>(candidate))
-      result = prove(select->getTrueValue()) && prove(select->getFalseValue());
+    else if (auto *select = dyn_cast<SelectInst>(candidate)) {
+      result = true;
+      for (unsigned arm = 0; arm != 2; ++arm) {
+        bool selected = arm == 0;
+        if (auto *constant = dyn_cast<ConstantInt>(select->getCondition());
+            constant && (!constant->isZero() != selected)) continue;
+        Value *input = selected ? select->getTrueValue() : select->getFalseValue();
+        // The source selector guards this exact arm even when there is no
+        // separate branch at the use. Every feasible arm needs its own proof;
+        // a checked pointer cannot establish another operand or a stale load.
+        SmallPtrSet<Value *,16> condition;
+        result &= prove(input) || image_nonnull_detail::nonnullCondition(
+            input,select->getCondition(),selected,condition);
+      }
+    }
     else if (auto *phi = dyn_cast<PHINode>(candidate)) {
       result = phi->getNumIncomingValues() != 0;
       for (unsigned i = 0; i < phi->getNumIncomingValues(); ++i) {
