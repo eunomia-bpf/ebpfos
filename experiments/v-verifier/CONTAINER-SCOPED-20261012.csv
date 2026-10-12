@@ -1,0 +1,22 @@
+scope,function,metric,value,evidence
+original,__range_it_augment_rotate,compiled,true,recorded-summary.json.gz
+original,__range_it_augment_rotate,instructions,43,recorded-summary.json.gz
+original,__range_it_augment_rotate,interior_tags,,recorded-summary.json.gz
+original,vma_interval_tree_augment_rotate,compiled,true,recorded-summary.json.gz
+original,vma_interval_tree_augment_rotate,instructions,49,recorded-summary.json.gz
+original,vma_interval_tree_augment_rotate,interior_tags,arg:offset:136,recorded-summary.json.gz
+original,__anon_vma_interval_tree_augment_rotate,compiled,true,recorded-summary.json.gz
+original,__anon_vma_interval_tree_augment_rotate,instructions,76,recorded-summary.json.gz
+original,__anon_vma_interval_tree_augment_rotate,interior_tags,arg:offset:32,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_rotate,compiled,true,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_rotate,instructions,45,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_rotate,interior_tags,arg:offset:16,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_propagate,compiled,true,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_propagate,instructions,26,recorded-summary.json.gz
+original,free_vmap_area_rb_augment_cb_propagate,interior_tags,,recorded-summary.json.gz
+context,,recipe,wk-20261012T212637Z,recorded-summary.json.gz
+context,,compiler_base,c84bd360cf65d11060f49ca13b82e9ffb991584f,recorded-summary.json.gz
+context,,types_plugin_sha256,f4d3b176ec74c0346fe57a6ee04982ca366fde45b3737a0e2241d69f4cebf72a,recorded-summary.json.gz
+diagnostic,,initial_failure,unknown pass ebpfos-source-loop-progress,summary.json.gz
+verification,,new_original_admissions,pending WK,
+verification,,new_kvm_execution,false,recorded-summary.json.gz
