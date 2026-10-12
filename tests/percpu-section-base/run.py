@@ -7,9 +7,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 
 
 def main():
@@ -55,7 +58,9 @@ echo BTF_LOGS_BEGIN
 /bin/busybox tar -cf - section.btf.log section-pointer.btf.log | /bin/busybox gzip -c | /bin/busybox base64
 echo BTF_LOGS_END
 echo CONTROL_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''')
     (fs / 'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -72,7 +77,7 @@ while true; do /bin/busybox sleep 60; done
     commands.append(row)
     serial = args.out / 'serial.log'
     with serial.open('w') as log:
-        process = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+        process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
         deadline = time.monotonic() + 180
         try:
             while process.poll() is None and time.monotonic() < deadline:
@@ -80,13 +85,7 @@ while true; do /bin/busybox sleep 60; done
                     break
                 time.sleep(.5)
         finally:
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+            process.shutdown()
     row['returncode'] = process.returncode
     (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
     text = serial.read_text()

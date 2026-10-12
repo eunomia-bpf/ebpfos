@@ -7,11 +7,14 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 import time
 from canonical import selection
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE=Path(__file__).resolve().parent
 
 
@@ -59,7 +62,9 @@ echo VERIFIER_BEGIN
 /bin/busybox gzip -c /verifier.log | /bin/busybox base64
 echo VERIFIER_END
 echo M2_LOAD_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''); init.chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
     cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
@@ -73,17 +78,14 @@ while true; do /bin/busybox sleep 60; done
     (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     (run/'canonical.json').write_text(json.dumps(manifest,indent=2)+'\n')
     with (run/'load-kvm.log').open('w') as log:
-        process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+        process=GuestProcess(argv,timeout=120, stdout=log,stderr=subprocess.STDOUT)
         deadline=time.monotonic()+120
         try:
             while process.poll() is None and time.monotonic()<deadline:
                 if 'M2_LOAD_RC=' in (run/'load-kvm.log').read_text(): break
                 time.sleep(.2)
         finally:
-            if process.poll() is None:
-                process.terminate()
-                try: process.wait(timeout=10)
-                except subprocess.TimeoutExpired: process.kill(); process.wait()
+            process.shutdown()
     text=(run/'load-kvm.log').read_text()
     if 'VERIFIER_BEGIN' in text and 'VERIFIER_END' in text:
         encoded=text.split('VERIFIER_BEGIN',1)[1].split('VERIFIER_END',1)[0]

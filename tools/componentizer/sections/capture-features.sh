@@ -44,7 +44,7 @@ test -e "$run/rootfs/dev/null" || mknod "$run/rootfs/dev/null" c 1 3
 (cd "$run/rootfs" && find . -print | cpio -o -H newc 2> "$run/cpio.log" | gzip -1 > "$run/initramfs.cpio.gz")
 sha256sum "$image" > "$run/kernel-image.sha256"
 set +e
-timeout 600 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
+python3 "$repo/tools/kvm_guest.py" --timeout 600 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
   -device isa-debug-exit,iobase=0xf4,iosize=0x04 -kernel "$image" \
   -initrd "$run/initramfs.cpio.gz" -append 'console=ttyS0 init=/init panic=-1' \
   -nographic -no-reboot > "$run/guest.log" 2>&1

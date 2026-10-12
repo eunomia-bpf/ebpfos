@@ -39,7 +39,7 @@ chmod +x "$STAGE/root/init"
 printf '%s\n' "qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel $KERNEL_OUT/arch/x86/boot/bzImage -initrd initramfs.cpio -append console=ttyS0,115200 panic=-1 rdinit=/init -nographic -no-reboot" > "$RESULT/command.txt"
 sha256sum "$PROBE" "$STAGE/root/bin/probe" "$STAGE/initramfs.cpio" \
 	"$KERNEL_OUT/arch/x86/boot/bzImage" "$KERNEL_OUT/.config" > "$RESULT/identity.txt"
-timeout 150 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
+python3 "$ROOT/tools/kvm_guest.py" --timeout 150 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M \
 	-kernel "$KERNEL_OUT/arch/x86/boot/bzImage" -initrd "$STAGE/initramfs.cpio" \
 	-append 'console=ttyS0,115200 panic=-1 rdinit=/init' -nographic -no-reboot \
 	> "$RESULT/stdout.txt" 2> "$RESULT/stderr.txt"

@@ -12,11 +12,14 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 import time
 from canonical import digest,selection
 from closure_evidence import cases
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 V=ROOT/'experiments/v-verifier'
 
 def compare_runs(native,bpf,counts,state):
@@ -105,7 +108,9 @@ if [ -f /verifier.log ]; then
  echo VERIFIER_END
 fi
 echo M2_SOURCE_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');init.chmod(0o755)
         listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
         cpio=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout
@@ -114,16 +119,13 @@ while true; do /bin/busybox sleep 60; done
         commands.append({'label':mode+'-kvm','argv':argv});(run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         log_path=run/(mode+'-kvm.log')
         with log_path.open('w') as log:
-            process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT);deadline=time.monotonic()+180
+            process=GuestProcess(argv,timeout=180, stdout=log,stderr=subprocess.STDOUT);deadline=time.monotonic()+180
             try:
                 while process.poll() is None and time.monotonic()<deadline:
                     if 'M2_SOURCE_RC=' in log_path.read_text():break
                     time.sleep(.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:process.kill();process.wait()
+                process.shutdown()
         text=log_path.read_text()
         if mode=='bpf' and 'VERIFIER_BEGIN' in text and 'VERIFIER_END' in text:
             encoded=text.split('VERIFIER_BEGIN',1)[1].split('VERIFIER_END',1)[0]

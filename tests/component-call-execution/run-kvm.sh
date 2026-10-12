@@ -94,7 +94,7 @@ fi
 # exit_device is either the fixed isa-debug-exit tuple or empty for the
 # fail-closed real-KVM negative test.
 # shellcheck disable=SC2086
-timeout "$qemu_timeout" qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+python3 "$root/tools/kvm_guest.py" --timeout "$qemu_timeout" qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	$exit_device \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
 	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \

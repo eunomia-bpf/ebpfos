@@ -1,0 +1,322 @@
+kind,path,launch_arguments,helper_before,helper_after,raw_popen_lines,timeout_seconds,metric,value,status
+source audit,tests/component-closure-entrypoints/run-dispatch-kvm.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/component-multimap-lease/run-kvm.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/typed-kernel-memory/run.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,tests/typed-kernel-memory/run_current_task.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-asm-files/run-weights.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,tests/percpu-section-base/run.py,1,0,1,,,,,repaired active consumer
+source audit,tests/component-runtime/run-kvm.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/may-goto-loop-bound/run.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/arena-pointer-storage/run.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/typed-pointer-stores/run.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,tests/component-runtime-replace/run-kvm.sh,1,0,1,,,,,repaired active consumer
+source audit,tests/component-call-execution/run-kvm.sh,1,0,1,,,,,repaired active consumer
+source audit,tools/componentizer/native_set/run_kvm.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,tools/componentizer/native_set/user_window_run.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,tools/componentizer/sections/capture-features.sh,1,0,1,,,,,repaired active consumer
+source audit,experiments/p-planner/kop-opcodes/run-reload-cr3-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-rdseed-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-rdtsc-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/test_pushf_component.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-intrinsic-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-pushf-binding-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-read-cr-binding-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-opcodes/run-invlpg-binding-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-pointer-tags/task-address/run-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-pointer-tags/run-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/kop-xadd64/run-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/u-imports/test-descriptor-bindings.py,1,0,1,,,,,repaired active consumer
+source audit,experiments/u-imports/atomic-retry-20261011.py,1,0,1,,,,,repaired active consumer
+source audit,experiments/u-imports/run-write-closures.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/m2-busybox-set/run-migration-closure.py,1,0,1,,,,,repaired active consumer
+source audit,experiments/proto/repe-cmps-fault-flags/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/percpu-gs-origin/run.py,1,0,0,45,,,,remaining raw prototype launch: source only
+source audit,experiments/m2-busybox-set/trace-slice.sh,1,0,1,,,,,repaired active consumer
+source audit,experiments/proto/xsaveopt-header-edits/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/strcasecmp-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/cross-cpu-nmi-frames/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/m2-busybox-set/run.sh,1,0,1,,,,,repaired active consumer
+source audit,experiments/v-verifier/run-scalar-differential.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/v-verifier/run-list-closures.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/v-verifier/closure_fixture_kvm.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/v-verifier/run-assembly-calls.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/sc-static-calls/run-ops.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/sc-static-calls/run-closure.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/m2-busybox-set/load-closure.py,1,0,1,,,,,repaired active consumer
+source audit,tools/test_kvm_guest_kvm.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-inline-asm/terminal_trap_run.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/m2-busybox-set/run-source-closure.py,1,0,1,,,,,repaired active consumer
+source audit,experiments/p-inline-asm/run-user-window-controls.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-inline-asm/run-fault-rep.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-inline-asm/run-family.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-inline-asm/run-fault-loads.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/p-planner/signed-div/run-kvm.sh,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/proto/migration-access-group-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-bounded-handoffs/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/zone-order-call-boundary/run.py,1,0,0,45,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xas-load-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/movbe-fault-conversion/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xrstor-fault-address/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-undo-ownership/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-byte-observations/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rep-movs-fault-side/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/wk-whole-kernel/run.py,1,1,1,,,,,owned helper reference: not dynamic proof
+source audit,experiments/proto/percpu-fit-source-bound/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsaveopt-address-copies/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/wrmsr-width-vendor/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/vma-interval-next-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rcu-parent-reload/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/native-sibling-calls/run.py,1,0,0,93,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/non-temporal-completion/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-publication-cancel/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/wk-whole-kernel/test_field_authority_protocol.py,1,0,0,,,,,mock command reference: not a launch
+source audit,experiments/proto/migration-access-publication-claim-failure/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/gcd-source-bound/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/cache-hint-fault-contract/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-global-handoff-bounds/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/coarse-clock-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsaveopt-page-replacement/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/device-irq-ack-bitfields/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/lahf-sahf-overflow-roundtrip/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-failure-rollback/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/double-shift-count-domain/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xrstor-header-selection/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/native-loop-placement/run.py,1,0,0,93,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-running-replacement/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/active-helper-close/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/mount-lookup-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bit-index-page-boundary/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xsavec-initial-bytes/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-child-initialization/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bextr-start-length-domain/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/compiled-entry-drain/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/tsc-aux-cpu-labels/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/interrupt-fpu-bh-masking/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/syscall-task-registers/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/entry-object-reference/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/native-scratch-placement/run.py,1,0,0,88,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-caller-local-output/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-binding-failure/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rotate-full-turn-flags/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/bitmap-word-loop/run.py,1,0,0,45,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/anon-vma-interval-next-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/word-byte-swap-carry/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xsaveopt-save-history/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/folio-pte-source-bound/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/typed-memory-gap/run.py,1,0,0,41,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-claim-ready/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/device-irq-completion-identity/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/bitmap-search-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/interrupt-smap-access-flag/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xgetbv-control-state/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-scalar-storage/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xadd-register-write-order/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-nested-access/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-exclusive-child-record/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/percpu-context-exclusion/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-restoration-recovery/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-signed-result/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/inode-version-retry-steps/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-nested-local-output/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsaveopt-restore-format/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-runtime-ceiling/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/private-stack-subprogram-nmi/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rcu-function-switch/run.py,1,0,0,89,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/nmi-faulting-read/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/device-inflight-reprogram/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-handoff/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/cmpxchg-readonly-mismatch/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/interval-tree-search-steps/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-cancel-check-window/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/strcspn-compiled-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/adx-independent-carry-flags/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/sched-clock-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/ftrace-lookup-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/active-helper-rebind/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-store-ownership/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/percpu-region-source-bound/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xadd-memory-ticket-races/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-copy-coalescing/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-map-storage-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-restoration-failure/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/division-recurrence-collapse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/interrupt-direction-flag/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/native-record-loop-reentry/run.py,1,0,0,69,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/entry-state-order/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/percpu-hint-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/native-call-history/run.py,1,0,0,83,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-publication-collision/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/fs-selector-fault-recovery/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/cmpxchg-register-aliases/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-enrollment-compare/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/native-direct-history/run.py,1,0,0,87,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/strpbrk-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/interrupt-fpu-ownership/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-prefix-reentry/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/device-doorbell-completion/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xarray-marked-steps/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/exported-object-write/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/entry-object-fields/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsave-fault-memory/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/shift-masked-zero/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/undo-check-reentry/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-local-output-relocation/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/printk-sequence-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/nmi-interrupted-lock/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rep-stos-fault-progress/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/device-dma-source-lifetime/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/bootstrap-before-scheduler/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-undo-validity/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rb-node-reuse-phases/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/cmov-predicate-effects/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/hash-contains-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/async-call-record-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/vma-interval-search-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bit-update-shared-word/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/multi-cpu-completion-order/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xrstor-compacted-header/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-reservation-retry/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/private-stack-nmi/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/gcd-compiled-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/jit-helper-retirement/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/strncasecmp-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/native-history-recovery/run.py,1,0,0,85,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-retry/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-collision-cleanup/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/nmi-context-contract/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/softirq-entry-deferral/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/user-store-interrupt-context/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-slot-sharing/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/core-mask-unfold/run.py,1,0,0,46,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/radix-lookup-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/strrchr-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-count/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-child-status/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/two-helper-publication/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-overlapping-submissions/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/device-busmaster-completion/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-zero-enrollment/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/pte-access-dirty-rearm/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-copy-replay/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-compiled-handoff/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-publish-failure/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/rotate-carry-count/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-live-spills/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-publication-handoff/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsaveopt-partial-restore/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-caller-callee/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/invlpg-completion-order/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-read-release/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-recovery-retry/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/syscall-user-stores/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/perf-group-next-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bzhi-index-domain/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-global-handoff/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/divide-error-results/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/bitmap-zero-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-partial-group/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xchg-memory-implicit-lock/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xrstor-selected-footprint/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/hrtimer-compiled-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/pointer-loop-jit/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bit-count-cpuid-mask/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/zone-compiled-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-active-access/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/parallel-bit-roundtrips/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/device-bar-decoding-dma/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-abort-active-owner/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-changing-ceiling/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-journal-sampling/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/mulx-overlapping-registers/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-journal-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/fs-selector-base-restore/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/strcmp-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-descendant/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/anon-vma-interval-search-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/list-tree-writer-phases/run.py,1,0,0,58,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/sti-interrupt-delay/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/xsetbv-feature-dependencies/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-publication-success/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/page-table-typed-update/run.py,1,0,0,36,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-object/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/syscall-user-strings/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/shared-state-layout/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/koperation-instructions/run.py,1,0,0,36,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/option-match-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-input-output-alias/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-compiled-copy/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/trace-array-find-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bitmap-loop-step/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/layout-user-publication/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-interleaved-local-output/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-cancel/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-progress-window/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-preparation-claim/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-capacity/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/entry-close-race/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/cmpxchg16b-alignment-faults/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-payload-rollback/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/negation-complement-carry/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-claim-reservation-failure/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-byte-storage/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-payload-slots/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/device-irq-dma-quiescence/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/latch-tree-nmi-reader/run.py,1,0,0,65,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/inc-dec-carry-consumer/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/rcu-unlinked-node-phases/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/atomic-or-retry-collapse/run.py,1,0,0,46,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-reservation-refusal-cleanup/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/perf-group-first-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xarray-compiled-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/percpu-populated-fit-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/task-switch-handover/run.py,1,0,0,36,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/hrtimer-retry-steps/run.py,1,0,0,44,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-access-siblings/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-key-reuse/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/carry-folded-operand/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/multiply-full-product-sign/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/pte-preserve-jit/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/fsbase-width-faults/run.py,1,0,0,53,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/migration-undo-attempt/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/migration-access-ready/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/integer-parser-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/bitmap-popcount-boundary/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/acpi-pm-verified-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/continuation-output-store/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/percpu-layout-population/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/pgdat-inlined-steps/run.py,0,0,0,,,,,QEMU reference only
+source audit,experiments/proto/xsaveopt-virtual-aliases/run.py,1,0,0,52,,,,remaining raw prototype launch: source only
+source audit,experiments/proto/continuation-record-relocation/run.py,0,0,0,,,,,QEMU reference only
+consumer check,tests/percpu-section-base/run.py,,,,,180,python syntax/launch,1,poweroff
+consumer check,experiments/m2-busybox-set/load-closure.py,,,,,120,python syntax/launch,1,poweroff
+consumer check,experiments/m2-busybox-set/run-source-closure.py,,,,,180,python syntax/launch,1,poweroff
+consumer check,experiments/m2-busybox-set/run-migration-closure.py,,,,,180,python syntax/launch,1,poweroff
+consumer check,experiments/u-imports/test-descriptor-bindings.py,,,,,180,python syntax/launch,1,poweroff
+consumer check,experiments/u-imports/atomic-retry-20261011.py,,,,,300,python syntax/launch,1,poweroff
+consumer check,tests/component-runtime-replace/run-kvm.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/component-runtime/run-kvm.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/component-multimap-lease/run-kvm.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/component-closure-entrypoints/run-dispatch-kvm.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/component-call-execution/run-kvm.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/may-goto-loop-bound/run.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tests/arena-pointer-storage/run.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,tools/componentizer/sections/capture-features.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,experiments/m2-busybox-set/run.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+consumer check,experiments/m2-busybox-set/trace-slice.sh,,,,,existing shell limit,shell syntax/launch,1,existing debug-exit/reboot/poweroff
+host control,,,,,,,test_cleanup_signals_guest_group,1,pass; not KVM
+host control,,,,,,,test_controller_sigkill,1,pass; not KVM
+host control,,,,,,,test_dead_parent_startup,1,pass; not KVM
+host control,,,,,,,test_independent_timeout,1,pass; not KVM
+host control,,,,,,,test_normal_exit,1,pass; not KVM
+host control,,,,,,,test_shell_controller_sigkill,1,pass; not KVM
+host control,,,,,,,test_shell_launcher_timeout,1,pass; not KVM
+host control,,,,,,,test_timeout_kills_term_ignoring_guest,1,pass; not KVM
+host control,,,,,,,completed serial after early exit,4,four actual consumer tails pass; not KVM
+metric,,,,,,,QEMU reference source files,289,scoped source scan; no image batch
+metric,,,,,,,before unowned source candidates,108,text candidates
+metric,,,,,,,active launchers repaired,16,"six Python, ten shell"
+metric,,,,,,,remaining raw prototype launch sites,91,source audit; not executed
+metric,,,,,,,mock command reference excluded,1,WK protocol test has no Popen
+metric,,,,,,,new KVM guests,0,shared helper already has prior KVM transport evidence
+metric,,,,,,,functions newly admitted,0,no compiler/verifier change

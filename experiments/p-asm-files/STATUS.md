@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Legacy guest review/CSV](../p-inline-asm/guest-legacy-20261012.md) repairs six
+M2/U/test Python controllers and ten shell launchers with the existing owned
+helper. Eight host lifecycle/four collection controls pass; no new KVM workload.
+The coordinator handoff names 91 remaining prototype raw-launch sites in the
+289-file source scan; those findings remain separate from observed orphans.
+
 [Remaining source emission/CSV](native-private-20261012.md) covers three fence
 macros and private TLB/SHA functions in one configured build. All five bodies
 and prototypes emit; 46 scoped host checks pass. Together with the prior 86,
@@ -27,7 +33,7 @@ remain SC/WK work; no new original admission or KVM execution is claimed.
 the named U/V/SC and typed-memory/store lifecycle gaps in ten launchers.
 Independent timeout, parent-death ownership, guest power-off and group cleanup
 are shared. Seven host and three transport KVM controls pass; no compiler
-workload or new original admission. Broader legacy launcher review remains.
+workload or new original admission. Remaining prototype gaps are listed above.
 
 [Memory selection correction/CSV](native-memory-selection-20261012.md) applies
 the source-proved aliases and local fallback finding to the live list:

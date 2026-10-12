@@ -62,7 +62,7 @@ chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) \
 	| gzip -9 >"$work/initramfs.gz"
 set +e
-timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+python3 "$root/tools/kvm_guest.py" --timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
 	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \

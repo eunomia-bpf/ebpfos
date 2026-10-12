@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Trace kernel function entries from init's tracefs mount through BusyBox exit.
 set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 image=${1:?trace-enabled bzImage required}
 run=${2:?raw result directory required}
 busybox=${BUSYBOX:-/usr/bin/busybox}
@@ -51,7 +52,7 @@ test -e "$run/rootfs/dev/null" || mknod "$run/rootfs/dev/null" c 1 3
 (cd "$run/rootfs" && find . -print | cpio -o -H newc 2> "$run/cpio.log" | gzip -1 > "$run/initramfs.cpio.gz")
 sha256sum "$image" > "$run/image.sha256"
 set +e
-timeout 900 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m "${UNIFIED_GUEST_MEMORY:-3G}" \
+python3 "$root/tools/kvm_guest.py" --timeout 900 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m "${UNIFIED_GUEST_MEMORY:-3G}" \
     -nographic -no-reboot -kernel "$image" -initrd "$run/initramfs.cpio.gz" \
     -append "console=ttyS0 panic=-1 quiet nokaslr trace_options=sym-addr trace_buf_size=$buffer" \
     > "$run/console.log" 2>&1

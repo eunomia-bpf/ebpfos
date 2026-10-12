@@ -57,3 +57,13 @@ status/CPU/output checks, and distinguish observed completion from actual host
 reclamation. All four corrected tails pass. The initial extraction omitted
 the pre-launch local flags; both that diagnostic error and the corrected
 before/after results are retained in the same raw directory.
+
+The [legacy-consumer review/CSV](../../experiments/p-inline-asm/guest-legacy-20261012.md)
+extends adoption to six M2/U/test Python controllers and ten shell consumers.
+A shell `timeout` still lacks controller-death ownership; the new shell-SIGKILL
+host control observes both descendants exit through the shared exec chain.
+Eight host lifecycle and four collection controls pass; compiler workloads were
+not rerun. The 289-file source scan also names 91 remaining prototype raw-launch
+sites and excludes WK's command-reference mock. A source reference to the
+helper is not dynamic ownership evidence, and this review claims no new orphan
+incident or KVM admission. Raw is `results/p-guest-legacy-20261012/`.

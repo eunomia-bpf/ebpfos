@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import signal
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -74,6 +75,27 @@ class GuestLifecycle(unittest.TestCase):
                 guest_pid = int(pidfile.read_text())
                 # timeout is the direct parent of the guest.
                 timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
+                controller.kill(); controller.wait(timeout=5)
+                until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+            finally:
+                if controller.poll() is None:
+                    controller.kill(); controller.wait()
+
+    def test_shell_controller_sigkill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / 'pid'
+            code = ('import os,time; from pathlib import Path; '
+                    f'Path({str(pidfile)!r}).write_text(str(os.getpid())); '
+                    'time.sleep(60)')
+            argv = [sys.executable, str(Path(__file__).with_name('kvm_guest.py')),
+                    '--timeout', '60', sys.executable, '-c', code]
+            # The trailing command keeps the shell as the real controller.
+            controller = subprocess.Popen(['sh', '-c', shlex.join(argv) + '; :'])
+            try:
+                until(pidfile.exists)
+                guest_pid = int(pidfile.read_text())
+                timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text()
+                                  .split('PPid:')[1].split()[0])
                 controller.kill(); controller.wait(timeout=5)
                 until(lambda: not alive(guest_pid) and not alive(timeout_pid))
             finally:

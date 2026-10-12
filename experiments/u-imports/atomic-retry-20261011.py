@@ -17,6 +17,8 @@ import tarfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 RAW = ROOT/'results/u-atomic-retry-20261011'
 BUILD = ROOT/'.build/u-atomic-retry/replay'
@@ -57,7 +59,7 @@ def guest(label, image, commands, files):
                          'echo RESULTS_BEGIN\n'
                          '/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64\n'
                          'echo RESULTS_END\necho CONTROL_COMPLETE\n'
-                         'while :; do /bin/busybox sleep 1; done\n')
+                         '/bin/busybox sync\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n')
     (fs/'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
     archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
@@ -70,7 +72,7 @@ def guest(label, image, commands, files):
                          '-nographic', '-no-reboot']))
     serial = BUILD/(label+'-serial.log')
     with serial.open('wb') as output:
-        process = subprocess.Popen(argv, stdout=output, stderr=subprocess.STDOUT)
+        process = GuestProcess(argv, timeout=300, stdout=output, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic()+300
             while process.poll() is None and time.monotonic() < deadline:
@@ -78,11 +80,7 @@ def guest(label, image, commands, files):
                     break
                 time.sleep(.5)
         finally:
-            process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill(); process.wait()
+            process.shutdown()
     raw = serial.read_bytes()
     packed(RAW/(label+'-serial.log.gz'), raw)
     packed(RAW/(label+'-command.json.gz'), json.dumps(dict(argv=argv,

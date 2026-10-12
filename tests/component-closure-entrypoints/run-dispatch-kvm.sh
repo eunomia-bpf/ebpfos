@@ -80,7 +80,7 @@ chmod +x "$work/root/init"
 # the runner emits its success token only after checking the negative calls
 # and refused replacement. Kernel console output may split earlier prints.
 console=$work/console.log
-timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+python3 "$root/tools/kvm_guest.py" --timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
 	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
 	>"$console" 2>&1
