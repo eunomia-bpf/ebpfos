@@ -1,0 +1,17 @@
+mode,trial,cancellation_ns,publication_ns
+native,0,100,210
+native,1,70,160
+native,2,70,140
+native,3,90,150
+native,4,120,190
+native,5,80,180
+native,6,80,160
+native,7,80,160
+compiled,0,380,480
+compiled,1,340,470
+compiled,2,350,450
+compiled,3,330,460
+compiled,4,340,430
+compiled,5,340,440
+compiled,6,370,590
+compiled,7,320,460

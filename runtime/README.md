@@ -89,6 +89,14 @@ cancels its candidate after publication validation failure. The
 records the previous unsafe reopening, eight repaired cancellations, eight
 inverse refusals and eight subsequent publications in separate KVM guests.
 
+The [prefix-layout differential](../experiments/rt-component-runtime/prefix-analysis.md)
+uses the same compiled protocol when all retained sample addresses move eight
+bytes. C++ BTF/source relayout maps the original functions' 37 accesses, callers
+rebuild their array layout, and typed migration transfers current fields before
+joint publication. A separate native reference runs the unmodified Linux
+algorithm. Both migration/reversal and cancellation match; reference rebasing
+and arbitrary layout-user discovery remain outside this private domain.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

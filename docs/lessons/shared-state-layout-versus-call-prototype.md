@@ -81,3 +81,24 @@ migration is explicit fixture C and every call finishes before manager work.
 This measures the existing joint-type-user obligation, not generated migration,
 concurrent entry exclusion or general accessor discovery. The rule remains in
 Design Components and Safety; no product or verifier check is added.
+
+
+## Original Linux accessors with moved fields, October 12
+
+[RT's prefix-layout measurement](../../experiments/rt-component-runtime/prefix-analysis.md)
+moves the min/max sample array by eight bytes while adding an unsigned field.
+C++ compilation maps all 37 original loads/stores from old to new BTF fields;
+its two direct private-helper calls keep the complete record base. Shifting
+that base at each function entry would apply the move twice on nested calls.
+The first preparation instead failed because generated debug members kept the
+old declaration order. Typed linking correctly refused the rebuilt caller;
+emitting both the new member order and offsets fixed the actual contract.
+
+Eight whole-graph publications and 112 source calls match a separate native
+reference that runs the unmodified Linux algorithm on its original record.
+The generated migration, inverse and cancellation execute as admitted eBPF;
+partial copies/bindings and unavailable inverses preserve current active state.
+The earlier tail layout also passes. This adds supported constant-offset source
+relayout to the known private object domain, not arbitrary user discovery,
+escaped-reference rebasing or a complete switching proof. The existing design
+and switching obligations remain the rule location.

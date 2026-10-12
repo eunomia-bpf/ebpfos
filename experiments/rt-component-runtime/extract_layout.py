@@ -14,6 +14,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',type=Path,required=True)
     parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parent)
+    parser.add_argument('--stem',default='layout')
     args=parser.parse_args();run=args.run;out=args.out
     def read(root,name):return gzip.decompress((root/name).read_bytes()).decode()
     for name in ('cases.csv','storage.csv','verdict.csv'):
@@ -86,12 +87,12 @@ def main():
                     add(prior,'attempt',metric,mode,value,'count',mode+'/verdict.csv.gz')
     context=json.loads(read(run,'context.json.gz'));add(run,'context','image_sha256','l1',context['image_sha256'],'sha256','context.json.gz')
     out.mkdir(exist_ok=True)
-    with (out/'layout.csv').open('w',newline='') as file:
+    with (out/(args.stem+'.csv')).open('w',newline='') as file:
         writer=csv.DictWriter(file,fieldnames=('run','phase','metric','subject','value','unit','raw'),lineterminator='\n');writer.writeheader();writer.writerows(rows)
-    with (out/'layout-timings.csv').open('w',newline='') as file:
+    with (out/(args.stem+'-timings.csv')).open('w',newline='') as file:
         writer=csv.DictWriter(file,fieldnames=('mode','trial','close_ns','release_join_ns','publication_ns','request_to_publication_ns'),lineterminator='\n');writer.writeheader();writer.writerows(timings)
-    for name in ('cases','storage'):(out/('layout-'+name+'.csv')).write_text(read(run,'compiled/'+name+'.csv.gz'))
-    for path in out.glob('layout*.csv'):assert path.stat().st_size<=1000000
+    for name in ('cases','storage'):(out/(args.stem+'-'+name+'.csv')).write_text(read(run,'compiled/'+name+'.csv.gz'))
+    for path in out.glob(args.stem+'*.csv'):assert path.stat().st_size<=1000000
     print('97 complete storage observations, 291 per-object rows,',len(rows),'key rows')
 
 

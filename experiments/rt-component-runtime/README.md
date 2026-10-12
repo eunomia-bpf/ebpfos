@@ -201,3 +201,22 @@ python3 experiments/rt-component-runtime/extract_cancellation.py \
 The counterexample used the previous runtime and is retained with its actual
 inputs in the first run. `--recovery counterexample` describes that historical
 expectation; it should fail against the repaired runtime.
+
+
+The [moved-field layout measurement](prefix-analysis.md) adds a BTF-derived
+prefix layout: the live sample array moves eight bytes and every one of its
+37 original Linux loads/stores is recompiled. Actual callers, array storage,
+migration and both exports publish in one epoch. A separate native oracle calls
+the unmodified Linux algorithm on its original record. Eight publications and
+112 calls match with copy/export/inverse failures; eight cancellation trials
+also match, and the tail-layout regression passes. [Key data](prefix.csv) and
+[address mappings](prefix-addresses.csv) record the physical change. General
+reference rebasing, object discovery and retirement remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --prefix-layout --out results/rt-prefix-NEW
+python3 experiments/rt-component-runtime/run_layout.py --prefix-layout --recovery fixed --out results/rt-prefix-recovery-NEW
+python3 experiments/rt-component-runtime/run_layout.py --out results/rt-prefix-regression-NEW
+python3 experiments/rt-component-runtime/extract_relayout.py --run results/rt-prefix-NEW \
+  --recovery results/rt-prefix-recovery-NEW --regression results/rt-prefix-regression-NEW
+```

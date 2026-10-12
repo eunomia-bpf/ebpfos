@@ -21,6 +21,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--recovery',choices=('counterexample','fixed'))
+    parser.add_argument('--prefix-layout',action='store_true')
     parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-01')
     parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-export-effects-20261012-03')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
@@ -29,7 +30,7 @@ def main():
     units=('execution','drain','link','effects','execution_effects','migration')
     try:
         inputs=[Path(__file__),HERE/'run_minmax.py',*[HERE/name for name in ('layout_types.h','layout_fixture.h','layout_schema.c',
-          'layout_segment.c','layout_storage.c','layout_fixture.c','layout_control.cpp','minmax_fixture.h')],
+          'layout_segment.c','layout_storage.c','layout_fixture.c','layout_control.cpp','layout_native_prefix.c','layout_relayout_refusals.c','minmax_fixture.h')],
           *[ROOT/f'runtime/compiled/{name}.{suffix}' for name in units if name!='execution_effects' for suffix in ('c','h')],
           ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
           *[link/name for name in ('version_object.cpp','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')],
@@ -40,20 +41,33 @@ def main():
         source=work/'source.bc';source.write_bytes(gzip.decompress((args.source_run/'source.bc.gz').read_bytes()));packed(out/'source.bc.gz',source.read_bytes())
         flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils'],text=True))
         includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];library=args.kernel_build.parent/'source/tools/lib/bpf/libbpf.a'
-        common=['clang-18','-O2','-g','-fshort-wchar','-fno-vectorize','-fno-slp-vectorize','-I',HERE]
+        layout_flags=['-DRT_LAYOUT_PREFIX'] if args.prefix_layout else []
+        common=['clang-18','-O2','-g','-fshort-wchar','-fno-vectorize','-fno-slp-vectorize','-I',HERE,*layout_flags]
         command(out,['clang++-18',*flags,'-std=c++17','-O2',link/'version_object.cpp','-o',work/'version-object'],'build-version-tool')
         command(out,['clang++-18',*flags,'-std=c++17','-O2','-fPIC','-shared',link/'elf_prepare.cpp','-o',work/'prepare.so'],'build-prepare-tool')
         for name,path in [('elf-link',link/'elf_link.cpp'),('runtime-contract',link/'runtime_contract.cpp'),
                           ('append-layout',migrate/'append_layout.cpp'),('typed-migration',migrate/'typed_migration.cpp')]:
             command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,path,ROOT/'tools/ownership/btf_model.cpp',library,
                          '-lelf','-lz','-lzstd','-o',work/name],'build-'+name)
-        command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,'-c',HERE/'layout_schema.c','-o',work/'schema.o'],'compile-layout-descriptor')
+        command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,*layout_flags,'-c',HERE/'layout_schema.c','-o',work/'schema.o'],'compile-layout-descriptor')
         packed(out/'schema.o.gz',(work/'schema.o').read_bytes())
         command(out,[work/'append-layout',source,work/'schema.o','minmax',work/'schema.o','minmax_v2',work/'new-source.bc',work/'append.json'],'evolve-source-layout')
         packed(out/'append.json.gz',(work/'append.json').read_bytes())
         command(out,[work/'typed-migration',work/'schema.o','minmax',work/'schema.o','minmax_v2','layout_types.h','reserved=0',
                      work/'generated.c',work/'migration.json'],'generate-typed-migration')
         packed(out/'generated.c.gz',(work/'generated.c').read_bytes());packed(out/'migration.json.gz',(work/'migration.json').read_bytes())
+        if args.prefix_layout:
+            for case,message in (('ESCAPE','pointer escape requires reference migration'),
+                                 ('DYNAMIC','dynamic or mixed pointer requires another relayout policy'),
+                                 ('UNCLOSED','unclosed object call requires another relayout policy')):
+                name='refusal-'+case.lower()
+                command(out,[*common,'-DRT_LAYOUT_'+case,'-emit-llvm','-c',HERE/'layout_relayout_refusals.c','-o',work/(name+'.bc')],name+'-source')
+                try:
+                    command(out,[work/'append-layout',work/(name+'.bc'),work/'schema.o','minmax',work/'schema.o','minmax_v2',
+                                 work/(name+'-changed.bc'),work/(name+'.json')],name)
+                except RuntimeError:
+                    if message not in gzip.decompress((out/(name+'.log.gz')).read_bytes()).decode():raise
+                else:raise RuntimeError('unsupported source relayout accepted: '+case)
         env=dict(os.environ,EBPFOS_TYPE_BTF=str(work/'schema.o'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                  EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
         def lower(name,current):
@@ -68,7 +82,9 @@ def main():
             packed(out/(name+'.o.gz'),(work/(name+'.o')).read_bytes());command(out,['llvm-objdump-18','-dr',work/(name+'.o')],name+'-disassembly')
         for version,current in ((1,source),(2,work/'new-source.bc')):
             name='v'+str(version)
-            command(out,[work/'version-object',current,work/(name+'-native.bc'),name+'_'],name+'-native-names')
+            native_source=source if args.prefix_layout and version==2 else current
+            native_prefix='oracle_' if args.prefix_layout and version==2 else name+'_'
+            command(out,[work/'version-object',native_source,work/(name+'-native.bc'),native_prefix],name+'-native-names')
             command(out,['clang-18','-O2','-c',work/(name+'-native.bc'),'-o',work/(name+'-native.o')],name+'-native')
             lowered=lower(name,current);command(out,[work/'version-object',lowered,work/(name+'-named.bc'),name+'_'],name+'-names');emit(name,work/(name+'-named.bc'))
         bitcode=[];native=[]
@@ -77,6 +93,9 @@ def main():
             command(out,[*common,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
         native_flags=['-DRT_LAYOUT_NATIVE','-Drt_layout_control_data=native_layout_control_data','-Drt_layout_old=native_layout_old',
                       '-Drt_layout_new=native_layout_new','-Drt_layout_worker=native_layout_worker','-Drt_layout_manager=native_layout_manager','-Drt_layout_hold=native_layout_hold']
+        if args.prefix_layout:
+            command(out,[*common,'-c',HERE/'layout_native_prefix.c','-o',work/'native-prefix.o'],'build-native-prefix-oracle')
+            native.append(work/'native-prefix.o')
         for name,path in [('fixture',HERE/'layout_fixture.c'),('storage',HERE/'layout_storage.c'),('generated',work/'generated.c')]:
             command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))
             command(out,[*common,*native_flags,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
@@ -113,12 +132,12 @@ def main():
             for suffix in ('.bin','.json'):packed(out/(name+suffix+'.gz'),(work/(name+suffix)).read_bytes())
             if (work/(name+'.bin')).read_bytes()!=(work/(f'contract-v1-{method}.bin')).read_bytes():raise RuntimeError('original source contract differs')
             if (work/(f'contract-v1-{method}.bin')).read_bytes()==(work/(f'contract-v2-{method}.bin')).read_bytes():raise RuntimeError('new layout contract did not change')
-        command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*includes,HERE/'layout_control.cpp',
+        command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*includes,*layout_flags,HERE/'layout_control.cpp',
             link/'loaded_exports.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
         command(out,['clang-18','--version'],'compiler-version');image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
-            recovery=args.recovery, scope='Three private min/max objects, two resident typed graphs, BTF tail addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
+            recovery=args.recovery, prefix_layout=args.prefix_layout, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):

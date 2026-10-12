@@ -1,9 +1,15 @@
 # BTF migration compiler
 
-`append_layout.cpp` handles an argument-owned record with one unsigned tail
-addition. It checks old/new BTF and source debug members, preserves retained
-offsets/types and LLVM memory operations, and evolves the source's complete
-record type. Allocated/by-value/embedded users requiring relayout refuse.
+`append_layout.cpp` handles an argument-owned record with one unsigned prefix
+or tail addition. It checks both BTF layouts and source debug members. Tail
+addition preserves memory operations; a prefix relocates constant-offset scalar
+loads/stores to the retained fields' new addresses. Every retained field keeps
+its type and extent and has the same displacement. Closed direct calls retain
+the complete object base so callees relocate their accesses exactly once.
+Prefix relayout refuses escaping/pointer-valued uses, dynamic addresses and
+unclosed calls. Allocated/by-value/embedded users needing another relayout refuse. The input
+must supply the argument-owned typed closure; this is not general origin or
+kernel-wide layout-user discovery. Both member order and offsets follow new BTF.
 `typed_migration.cpp` generates C with actual record parameters and member
 selectors from BTF for pointer-free retained values and one explicitly defaulted
 addition. Its reverse checks the current added field against the declared
@@ -14,9 +20,12 @@ or object/reference discovery.
 [RT's KVM analysis/CSVs](../../../experiments/rt-component-runtime/layout-analysis.md)
 compile both tools' output through the project pipeline and execute live
 min/max migration, checked inverse and rollback in separate native/eBPF guests.
-The source algorithms retain their original LLVM memory operations; actual
-old/new BTF calls and storage strides differ. The existing LLVM emitter below
-is unchanged. Host output alone remains insufficient evidence of execution.
+The tail measurement retains the original LLVM memory operations; actual
+old/new BTF calls and storage strides differ. The [moved-field differential](../../../experiments/rt-component-runtime/prefix-analysis.md)
+additionally places the new field first, moves all 37 original Linux accesses
+eight bytes, and matches a separate native reference that runs the unmodified
+original algorithm. Migration, checked reversal and cancellation are compiled
+eBPF. The existing LLVM emitter below is unchanged. Host output alone remains insufficient evidence of execution.
 
 `version_pass.cpp` reads old/new BTF through libbpf and emits
 `gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
