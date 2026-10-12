@@ -59,18 +59,55 @@ SEC("syscall") int rt_vm_manager(const struct rt_vm_request *request)
  if(request->operation==3)return ebpfos_execution_close(&rt_vm_data.inventory,&rt_vm_data.binding);
  if(request->operation==4)return ebpfos_execution_reopen(&rt_vm_data.inventory,&rt_vm_data.binding,rt_vm_data.binding.code_version);
  if(request->operation==6){
-  if(request->slot>1)return -22;struct rt_vm_provider *provider=&rt_vm_data.providers[request->slot];
+  unsigned int slot=request->slot;
+  if(slot>1)return -22;struct rt_vm_provider *provider=&rt_vm_data.providers[slot];
   ebpfos_link_begin(&rt_vm_data.selection,&rt_vm_data.required,1);
   int error=ebpfos_link_consider(&rt_vm_data.selection,&provider->contract,provider->version);
-  return error?error:ebpfos_link_finish(&rt_vm_data.selection);
+  if(error)return error;
+  error=ebpfos_link_finish(&rt_vm_data.selection);
+#ifdef RT_VM_EFFECTS
+  if(error)return error;
+  struct ebpfos_effect_ledger *ledger=&rt_vm_data.ledgers[slot];
+  error=ebpfos_effect_begin(ledger,provider->version,2);
+  for(unsigned int i=0;i<2 && !error;++i)
+   error=ebpfos_effect_record(ledger,&rt_vm_data.exports,i,provider->version);
+#endif
+  return error;
  }
+#ifdef RT_VM_EFFECTS
+ if(request->operation==7){
+  if(rt_vm_data.selection.selected<41 || rt_vm_data.selection.selected>42)return -22;
+  return ebpfos_execution_publish_effects(&rt_vm_data.inventory,&rt_vm_data.binding,&rt_vm_data.scan,&rt_vm_data.selection,
+   &rt_vm_data.ledgers[rt_vm_data.selection.selected-41],&rt_vm_data.exports);
+ }
+ if(request->operation==9){
+  if(request->slot>1)return -22;
+  /* Fault at the second prepared predecessor: application of the first
+   * registration must be reversed by the compiled publication operation. */
+  rt_vm_data.ledgers[request->slot].records[1].before.target^=1;return 0;
+ }
+ if(request->operation==10){
+  rt_vm_data.exports.cells[1].target^=1;return 0;
+ }
+ if(request->operation==11){
+  if(request->slot>1)return -22;
+  return ebpfos_execution_remove_effects(&rt_vm_data.inventory,&rt_vm_data.binding,&rt_vm_data.scan,
+   &rt_vm_data.ledgers[request->slot],&rt_vm_data.exports);
+ }
+#else
  if(request->operation==7)return ebpfos_execution_publish(&rt_vm_data.inventory,&rt_vm_data.binding,&rt_vm_data.scan,&rt_vm_data.selection);
+#endif
  if(request->operation==8){
   rt_vm_data.waiting=0;for(unsigned int i=0;i<RT_VM_SLOTS;++i)rt_vm_data.released[i]=0;return 0;
  }
  if(request->operation!=1)return -22;
  long long generation=ebpfos_execution_snapshot(&rt_vm_data.inventory);if(generation<0)return generation;
- int error=ebpfos_drain_begin(&rt_vm_data.scan,rt_vm_data.binding.code_version,RT_VM_SLOTS,generation);
+ int error=
+#ifdef RT_VM_EFFECTS
+  rt_vm_data.binding.code_version==0?
+  ebpfos_drain_begin_absent(&rt_vm_data.scan,RT_VM_SLOTS,generation):
+#endif
+  ebpfos_drain_begin(&rt_vm_data.scan,rt_vm_data.binding.code_version,RT_VM_SLOTS,generation);
  for(unsigned int i=0;i<RT_VM_SLOTS && !error;++i){
   generation=ebpfos_execution_snapshot(&rt_vm_data.inventory);if(generation<0)return generation;
   error=ebpfos_drain_consider(&rt_vm_data.scan,&rt_vm_data.slots[i].record,generation);

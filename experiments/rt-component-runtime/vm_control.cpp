@@ -37,7 +37,12 @@ int main(int argc,char **argv)
    if(!strcmp(btf__name_by_offset(btf,variable->name_off),"rt_vm_data")){offset=entries[i].offset;found=entries[i].size==sizeof(rt_vm_data);}}
   if(!found || offset+sizeof(rt_vm_data)>bytes.size())return 6;
  }
- struct rt_vm_data initial={};initial.binding.code_version=41;
+ struct rt_vm_data initial={};
+#ifdef RT_VM_EFFECTS
+ initial.binding.closed=1;
+#else
+ initial.binding.code_version=41;
+#endif
  for(unsigned i=0;i<2;++i){initial.providers[i].version=41+i;
   std::ifstream file("/contract-v"+std::to_string(i+1)+".bin",std::ios::binary);file.read((char *)&initial.providers[i].contract,sizeof(ebpfos_link_contract));if(!file)return 7;}
  if(memcmp(&initial.providers[0].contract,&initial.providers[1].contract,sizeof(ebpfos_link_contract)))return 7;
@@ -52,6 +57,27 @@ int main(int argc,char **argv)
  auto control=[&](unsigned operation,unsigned slot=0){rt_vm_request request={operation,slot,0,0,0,0};return call(true,request);};
  struct rt_vm_data data={};unsigned failures=0,requests=0,switches=0,denied=0;
  auto read=[&](){if(compiled){std::vector<char> snapshot(bytes.size());if(bpf_map_lookup_elem(map,&key,snapshot.data()))return false;memcpy(&data,snapshot.data()+offset,sizeof(data));}else memcpy(&data,&native_vm_data,sizeof(data));return true;};
+#ifdef RT_VM_EFFECTS
+ std::ofstream effects("effects.csv");
+ effects<<"request,stage,result,binding,closed,binding_identity,cell0_owner,cell0_target,cell0_identity,cell1_owner,cell1_target,cell1_identity,ledger0_state,ledger1_state,ledger0_applied,ledger1_applied\n";
+ unsigned rollbacks=0,removals=0,reactivations=0,refused_removals=0;
+ auto effect_observe=[&](const char *stage,int result){
+  if(!read())return false;
+  effects<<requests<<','<<stage<<','<<result<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.binding.incarnation;
+  for(unsigned i=0;i<2;++i){auto &cell=data.exports.cells[i];effects<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation;}
+  effects<<','<<data.ledgers[0].state<<','<<data.ledgers[1].state<<','<<data.ledgers[0].applied<<','<<data.ledgers[1].applied<<'\n';return true;
+ };
+ auto exports_match=[&](unsigned version){
+  for(unsigned i=0;i<2;++i){auto &cell=data.exports.cells[i];
+   if(cell.owner!=version || cell.target!=version || cell.incarnation!=(version?data.binding.incarnation:0))return false;
+  }return true;
+ };
+ // The two registry entries describe the statically bound mapping-add and
+ // mapping-remove call sites. They are never read on the source call path.
+ failures+=control(6,0)!=0;failures+=control(1)!=0;int initial_publication=control(7);
+ failures+=initial_publication!=0;if(!effect_observe("initial_publication",initial_publication))return 8;
+ failures+=!exports_match(41) || data.binding.closed;
+#endif
  puts("request,stage,slot,result,binding,closed,holders,version,first,second,total,exec,stack,data,calls");
  auto observe=[&](const char *stage,unsigned slot,int result){
   if(!read())return false;auto &out=data.observations[slot];auto &record=data.slots[slot].record;
@@ -91,15 +117,53 @@ int main(int argc,char **argv)
   int late=call(false,request);failures+=late!=-11;denied+=late==-11;observe("closed_entry",2,late);
   auto started=std::chrono::steady_clock::now();control(0,0);control(0,1);a.join();b.join();
   failures+=result0 || result1;failures+=control(7)!=-16; // retained busy scan must refuse after completion
-  failures+=control(1)!=0;int publication=control(7);failures+=publication!=0;
+  failures+=control(1)!=0;
+#ifdef RT_VM_EFFECTS
+  auto predecessor=data.exports;
+  failures+=control(9,target)!=0;int aborted=control(7);failures+=aborted!=-116;
+  if(!effect_observe("partial_publication_reversed",aborted))return 8;
+  failures+=memcmp(&predecessor,&data.exports,sizeof(predecessor))!=0 || !data.binding.closed || data.binding.code_version!=old;
+  failures+=data.ledgers[target].state!=EBPFOS_EFFECT_ROLLED_BACK || data.ledgers[target].applied!=0;
+  failures+=data.ledgers[target].records[0].state!=EBPFOS_EFFECT_REVERSED; // first effect really applied and reversed
+  ++rollbacks;
+  int after_abort=call(false,request);failures+=after_abort!=-11;
+  if(!effect_observe("aborted_entry_closed",after_abort))return 8;
+  failures+=control(6,target)!=0;failures+=control(1)!=0;
+#endif
+  int publication=control(7);failures+=publication!=0;
   auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();
   for(unsigned slot=0;slot<2;++slot){observe("published",slot,publication);auto &out=data.observations[slot];
    failures+=out.first!=old-40 || out.second!=old-40 || out.total || out.exec || out.stack || out.data;
    failures+=data.binding.code_version!=41+target || data.binding.closed || data.slots[slot].record.holders;}
   printf("TIMING switch=%u release_to_publication_ns=%lld\n",switches,(long long)elapsed);++switches;
+#ifdef RT_VM_EFFECTS
+  if(!effect_observe("replacement_published",publication))return 8;
+  failures+=!exports_match(41+target) || data.binding.closed;
+  // Removal is serialized with admission, and uses a fresh complete scan.
+  failures+=control(3)!=0;failures+=control(1)!=0;int superseded=control(11,old-41);
+  failures+=superseded!=0;if(!effect_observe("superseded_removed",superseded))return 8;
+  failures+=!exports_match(41+target) || data.binding.code_version!=41+target;++removals;
+  // A matching owner/identity with a wrong target must refuse atomically.
+  failures+=control(10)!=0;if(!read())return 8;auto damaged=data.exports;
+  failures+=control(1)!=0;int invalid_remove=control(11,target);failures+=invalid_remove!=-116;
+  if(!effect_observe("invalid_current_removal_refused",invalid_remove))return 8;
+  failures+=memcmp(&damaged,&data.exports,sizeof(damaged))!=0 || data.ledgers[target].state!=EBPFOS_EFFECT_PUBLISHED;
+  failures+=!data.binding.closed || data.binding.code_version!=41+target;++refused_removals;
+  failures+=control(10)!=0;failures+=control(1)!=0;int removed=control(11,target);failures+=removed!=0;
+  if(!effect_observe("current_removed",removed))return 8;
+  failures+=data.binding.code_version!=0 || data.binding.incarnation!=0 || !data.binding.closed || !exports_match(0);++removals;
+  int absent=call(false,request);failures+=absent!=-11;
+  if(!effect_observe("removed_entry_closed",absent))return 8;
+  failures+=control(6,target)!=0;failures+=control(1)!=0;int reactivated=control(7);failures+=reactivated!=0;
+  if(!effect_observe("current_reactivated",reactivated))return 8;
+  failures+=!exports_match(41+target) || data.binding.closed;++reactivations;
+#endif
  }
  if(!requests || requests%16)return 12;
  printf("RESULT requests=%u source_calls=%llu switches=%u denied=%u failures=%u\n",requests,
   data.observations[0].calls+data.observations[1].calls+data.observations[2].calls,switches,denied,failures);
+#ifdef RT_VM_EFFECTS
+ printf("EFFECTS rollbacks=%u removals=%u reactivations=%u refused_removals=%u failures=%u\n",rollbacks,removals,reactivations,refused_removals,failures);
+#endif
  if(object)bpf_object__close(object);return failures?13:0;
 }

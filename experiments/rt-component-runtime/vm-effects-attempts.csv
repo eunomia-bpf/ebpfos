@@ -1,0 +1,5 @@
+run,side,controller_rc,source_calls,manager_processed_instructions,outcome
+rt-busybox-effects-20261012-01,native,0,288,,complete lifecycle passes
+rt-busybox-effects-20261012-01,compiled,5,0,356,slot reload after call loses bound; no compiled source execution
+rt-busybox-effects-20261012-02,native,0,288,,complete lifecycle passes
+rt-busybox-effects-20261012-02,compiled,0,288,4370,complete lifecycle passes

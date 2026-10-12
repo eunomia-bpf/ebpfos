@@ -9,9 +9,10 @@ def main():
  p.add_argument('--source-run',type=Path,default=ROOT/'results/rt-busybox-vm-20261012-01')
  p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
+ p.add_argument('--effects',action='store_true',help='Exercise compiled export registration publication, rollback and removal')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  for path in [Path(__file__),HERE/'run_minmax.py',*[HERE/n for n in ('vm_fixture.h','vm_fixture.c','vm_storage.c','vm_segment.c','vm_control.cpp','test_vm_imports.py')],
-              *[ROOT/f'runtime/compiled/{n}.{s}' for n in ('execution','drain','link') for s in ('c','h')],ROOT/'runtime/compiled/execution_writer.h',
+              *[ROOT/f'runtime/compiled/{n}.{s}' for n in ('execution','drain','link','effects') for s in ('c','h')],ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
               *[link/n for n in ('elf_prepare.cpp','elf_link.cpp','version_object.cpp','runtime_contract.cpp','compiled_imports.cpp','unit_types.h')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']:
   packed(out/(path.name+'.gz'),path.read_bytes())
  record=restore_compiler(a.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
@@ -28,6 +29,7 @@ def main():
  env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
           EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
  common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE]
+ if a.effects:common+=['-DRT_VM_EFFECTS']
  headers=a.kernel_build.parent/'source';kernel_flags=['-D__KERNEL__','-DMODULE','-DKBUILD_MODNAME="rt_vm"',
   '-include',headers/'include/linux/kconfig.h','-include',headers/'include/linux/compiler_types.h']
  for path in (headers/'arch/x86/include',a.kernel_build/'arch/x86/include/generated',headers/'include',a.kernel_build/'include',
@@ -52,7 +54,8 @@ def main():
   current=lower(name,current);named=work/(name+'-named.bc');command(out,[work/'version-object',current,named,name+'_'],name+'-names');emit(name,named)
  units=[]
  rename=['-DRT_VM_NATIVE','-Drt_vm_data=native_vm_data','-Drt_vm_worker=native_vm_worker','-Drt_vm_manager=native_vm_manager','-Drt_vm_hold=native_vm_hold']
- for name,path in [('execution',ROOT/'runtime/compiled/execution.c'),('drain',ROOT/'runtime/compiled/drain.c'),('link',ROOT/'runtime/compiled/link.c'),('fixture',HERE/'vm_fixture.c')]:
+ runtime=['execution','drain','link']+(['effects','execution_effects'] if a.effects else [])
+ for name,path in [(n,ROOT/f'runtime/compiled/{n}.c') for n in runtime]+[('fixture',HERE/'vm_fixture.c')]:
   target=work/(name+'.bc');command(out,[*common,'-emit-llvm','-c',path,'-o',target],name+'-source');units.append(target)
   command(out,[*common,*rename,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
  for name,path,macros in [('storage',HERE/'vm_storage.c',[])]+[(f'segment-v{i}',HERE/'vm_segment.c',[f'-DRT_VM_SOURCE=v{i}_vm_stat_account',f'-DRT_VM_SEGMENT=rt_vm_segment_v{i}',f'-DRT_VM_VERSION={i}']) for i in (1,2)]:
@@ -69,10 +72,10 @@ def main():
  for i in (1,2):
   command(out,[work/'runtime_contract',work/'vm.o','vm_stat_account',work/f'contract-v{i}.bin',work/f'contract-v{i}.json','--btf-name',f'v{i}_vm_stat_account'],f'contract-v{i}')
   for suffix in ('bin','json'):packed(out/f'contract-v{i}.{suffix}.gz',(work/f'contract-v{i}.{suffix}').read_bytes())
- command(out,['clang++-18','-O2','-static','-pthread',*includes,'-I',HERE,HERE/'vm_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+ command(out,['clang++-18','-O2','-static','-pthread',*(['-DRT_VM_EFFECTS'] if a.effects else []),*includes,'-I',HERE,HERE/'vm_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
  image=a.kernel_build/'arch/x86/boot/bzImage'
  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],
-  stages=record['lowering_stages'],source='vm_stat_account: canonical unmodified selected IR',scope='Private mm_struct objects; BusyBox-generated requests, resident graph publication, no live syscall routing.'),indent=2).encode())
+  stages=record['lowering_stages'],effects=a.effects,source='vm_stat_account: canonical unmodified selected IR',scope='Private mm_struct objects; BusyBox-generated requests, resident graph publication, no live syscall routing.'),indent=2).encode())
  workload='''#!/bin/busybox sh
 set -e
 mkdir /tmp
@@ -112,6 +115,8 @@ cd /output
  def lines(mode):
   text=gzip.decompress((out/mode/'control.log.gz').read_bytes()).decode();return [line for line in text.splitlines() if line[:1].isdigit() and ',' in line]
  assert lines('native')==lines('compiled') and len(lines('native'))==176
+ if a.effects:
+  assert gzip.decompress((out/'native/effects.csv.gz').read_bytes())==gzip.decompress((out/'compiled/effects.csv.gz').read_bytes())
  with tarfile.open(out/'work.tar.gz','w:gz') as t:t.add(work,arcname='work')
  shutil.rmtree(work);print('BusyBox requests: 128; publications: 8; 288 original source calls; complete observations match.',flush=True)
 if __name__=='__main__':main()

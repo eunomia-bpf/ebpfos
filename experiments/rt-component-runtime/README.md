@@ -411,3 +411,16 @@ The C++ compiled-import tool checks the original source prototype before
 adopting its provider's physical BPF declaration. Kernel imports retain their
 kernel prototypes. Source/header, BTF-name, callback-bounds and observation
 failures are retained; the final kernel and verifier budgets stay unchanged.
+
+The accounting component also exercises the compiled export ledger with
+BusyBox-generated requests. [Analysis and CSVs](vm-effects-analysis.md) compare
+source state and both export records across partial publication rollback,
+superseded removal, damaged-current removal refusal, and current removal and
+reactivation. These are runtime descriptors for the two directly bound source
+call sites; the Linux function registers no callbacks or queued work. The
+private-object and live-routing limits above still apply.
+
+```sh
+python3 experiments/rt-component-runtime/run_vm.py --effects --out results/rt-busybox-effects-NEW
+python3 experiments/rt-component-runtime/extract_vm_effects.py --run results/rt-busybox-effects-NEW
+```

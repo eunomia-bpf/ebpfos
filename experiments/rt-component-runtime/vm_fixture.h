@@ -2,6 +2,9 @@
 #ifndef RT_VM_FIXTURE_H
 #define RT_VM_FIXTURE_H
 #include "../../runtime/compiled/execution.h"
+#ifdef RT_VM_EFFECTS
+#include "../../runtime/compiled/effects.h"
+#endif
 #define RT_VM_SLOTS 3
 struct rt_vm_request {
  unsigned int operation,slot,hold,pad;
@@ -22,6 +25,10 @@ struct rt_vm_data {
  struct ebpfos_link_contract required;
  struct ebpfos_link_scan selection;
  struct ebpfos_drain_scan scan;
+#ifdef RT_VM_EFFECTS
+ struct ebpfos_effect_registry exports;
+ struct ebpfos_effect_ledger ledgers[2];
+#endif
  unsigned int waiting,released[RT_VM_SLOTS];
 };
 extern struct rt_vm_data rt_vm_data;

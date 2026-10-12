@@ -1,0 +1,3 @@
+side,requests,source_calls,switches,initial_publications,reactivations,partial_rollbacks,superseded_removals,current_removals,refused_current_removals,source_observations,ledger_observations,failures,release_through_abort_retry_to_publication_median_ns,native_workload_function_events,live_kernel_functions_replaced
+native,128,288,8,1,8,8,8,8,8,176,65,0,62580.0,6538,0
+compiled,128,288,8,1,8,8,8,8,8,176,65,0,79692.0,6538,0

@@ -74,3 +74,12 @@ is unchanged. This establishes the private protocol's context contract, not
 bounds on every Linux caller. Actual BusyBox tracing confirms the selected
 function is reached, while live kernel routing remains native and replacement
 share stays zero.
+
+The next [accounting export-ledger run](../../experiments/rt-component-runtime/vm-effects-analysis.md)
+exposes the same bounds issue across ordinary global calls. In raw
+`results/rt-busybox-effects-20261012-01/`, native completes the lifecycle, but
+the manager reloads the request slot after link preparation and the lowered
+read returns an unconstrained scalar. The verifier refuses the ledger-array
+access. Keeping the validated slot in a local value retains its bound across
+those calls. This repairs the compiled private manager's input handling;
+it changes neither the Linux source nor verifier rules or budgets.
