@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": true,
         "blocking_callees": [],
+        "compilation_cache_key": "5b42616fe8a5f7ff5a86bfafe61c221f879becc6ce0980099b958752dbe8fa9b",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T190312454954Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -34,6 +37,8 @@
           "verdict": "admitted"
         },
         "own_body_verdict": "admitted",
+        "preparation_cache_key": "a51a0a15c562dbc5425a3599068cffc64ec8e8b85ffd1187f528a039df3d9793",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -79,6 +84,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "e018e62e12e84f7b37770fe5829d364e5870d7f9b25e1937b17f82f28e6e6254",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T190312454954Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -102,6 +110,8 @@
         ],
         "normalized_cause": "verifier_limit: The sequence of # jumps is too complex.",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "71a9fe5d9a35c53ca68728252f7290d08031996c74f435497f3eb2a78afb7e6c",
+        "preparation_cached": true,
         "rc": -28,
         "shared_state_external": true,
         "stage": "load",
@@ -618,6 +628,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "254973c4a4b6eaa699f63d573214cf0d877f9c09a19a1519f07ec4fb6eec19fa",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T190312454954Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -648,6 +661,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "042f1f0c8b9967b9417b33d3358c46e502f23534759bc9d28f23d47a81cf0fb0",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -687,6 +702,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "11c64440d5ad722d84e7de97f698cae87277a4394ccd4d3a0edf924b10cfed7e",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T190312454954Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -729,6 +747,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "5640a72a7db9732c2a73c080cb0ad8e6be2aa0a335d1cdb71fcf85eb4a62e1ee",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -763,6 +783,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T190312454954Z",
-  "note": "Pushed rules `5f0dee7fba2d`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T190312454954Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T192108104256Z",
+  "note": "Pushed rules `f6d63290656f`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T192108104256Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
