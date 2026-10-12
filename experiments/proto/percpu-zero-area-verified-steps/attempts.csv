@@ -1,0 +1,8 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+preflight,unrun,unrun,source without -fms-extensions fails 4 header errors; corrected source compiles,results/proto-percpu-zero-area-20261012-preflight/
+01,unrun,unrun,three objects emit; control build fails unused helper under -Werror,results/proto-percpu-zero-area-20261012-01/
+02,0,0,2699 native and 5398 compiled comparisons pass; write-before-later-success coverage missing,results/proto-percpu-zero-area-20261012-02/
+03,unrun,1,exact positive object reaches -ENOSPC at 16777215 log bytes; no source execution,results/proto-percpu-zero-area-20261012-03/
+04,0,0,add success-after-skip inputs; 3035 native and 6070 compiled comparisons pass,results/proto-percpu-zero-area-20261012-04
+05-extract-early,unrun,unrun,host extract rc1: control.rc not yet unpacked; no CSV written; retained completion reused,results/proto-percpu-zero-area-20261012-05
+05,unrun,0,same exact positive objects/image load with complete named 64-MiB logs; no source execution,results/proto-percpu-zero-area-20261012-05

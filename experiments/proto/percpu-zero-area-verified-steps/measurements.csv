@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-7,0,0,0,48,0,3,3,0,68736,1000000,857,857,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,200,results/proto-percpu-zero-area-20261012-04,unrun
+1,0,540,2649,208992,352,38,3,0,3,99692,1000000,10470,178,28,1,0,3035,23398,464,18177,9072,1023,0,,37860925,results/proto-percpu-zero-area-20261012-05,results/proto-percpu-zero-area-20261012-04
+16,0,603,2934,208992,352,38,3,0,3,99755,1000000,10478,186,28,1,1,3035,23398,464,9431,326,63,0,,37872560,results/proto-percpu-zero-area-20261012-05,results/proto-percpu-zero-area-20261012-04

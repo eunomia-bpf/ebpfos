@@ -1,0 +1,8 @@
+category,cases,occurrences,output_writes,changed_outputs,bitmap_word_reads,crosses_bitmap_word,largest_trace,raw
+found_allocation,876,876,70,30,2228,78,70,results/proto-percpu-zero-area-20261012-04
+end_beyond_size,2159,2159,394,122,14631,668,1024,results/proto-percpu-zero-area-20261012-04
+larger,48,48,96,,,,,results/proto-percpu-zero-area-20261012-04
+zero_ties,36,36,72,,,,,results/proto-percpu-zero-area-20261012-04
+better_ties,83,148,296,,,,,results/proto-percpu-zero-area-20261012-04
+kept_ties,193,1889,0,,,,,results/proto-percpu-zero-area-20261012-04
+smaller,183,1881,0,,,,,results/proto-percpu-zero-area-20261012-04

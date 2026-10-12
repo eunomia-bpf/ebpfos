@@ -4,6 +4,16 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [skipped allocator interval prototype/CSVs](../../experiments/proto/percpu-zero-area-verified-steps/analysis.md)
+repeats this with a 16-MiB level-six buffer: the exact admitted step returns
+ENOSPC with 16,777,215 logged bytes in
+`results/proto-percpu-zero-area-20261012-03/`. Its success messages and final
+statistics do not make that load executable. Run `-05/` reloads the final
+execution objects on the same image with 64-MiB diagnostic storage. Complete
+37,860,925/37,872,560-byte logs independently name the step/group and reproduce
+their 99,692/99,755 work counts. This load-only retry changes no bytecode or
+verifier budget; 6,070 separate native/JIT comparisons remain in `-04/`.
+
 The [allocator region source-bound prototype/CSVs](../../experiments/proto/percpu-region-source-bound/analysis.md)
 retains the same named-log limitation in
 `results/proto-percpu-region-source-bound-20261012-03/`: level five (basic

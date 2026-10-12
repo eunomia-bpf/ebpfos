@@ -4,6 +4,15 @@ A saved native Kbuild command contains both the source's compilation environment
 
 ## What happened
 
+The [October 12 skipped-interval prototype/CSVs](../../experiments/proto/percpu-zero-area-verified-steps/analysis.md)
+omitted the kernel's `-fms-extensions` from a focused Clang source compile.
+Four header errors report missing anonymous structure members and a failed
+layout assertion. Restoring the language flag compiles unchanged Linux source;
+the configured preprocessed input is then frozen for the measured extraction.
+Raw `results/proto-percpu-zero-area-20261012-preflight/` retains both compiler
+returns. This is a source parsing requirement, not a native instrumentation
+option, BPF rejection or verifier repair.
+
 On 2026-08-22, [0468b1bf](https://github.com/eunomia-bpf/ebpfos/commit/0468b1bf58d3e2325924ecb3560b402d7d545f80) added `-mrecord-mcount`, `-mfentry` and `-pg` to `parse_saved_command`'s recognized native-code-generation/diagnostic prefixes. The [complete parser version](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tools/component-gen/source_component.py) preserves include paths, preprocessor definitions/undefinitions, language mode and its listed semantic flags, translates `-m64` to an x86 source definition, and separately handles its own output path/mode. The unclassified-option branch raises an error. Source inference: the three newly classified strings previously reached that branch; the commit supplies no original error log or failing guest run.
 
 The new [whole host fixture](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tests/source-component/test_saved_command.py) synthesizes a GCC saved command containing all three flags, checks the retained arguments and their recorded classification, and requires `-munknown-instrumentation` to remain rejected. The [whole check script](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tests/source-component/check.sh) invokes that fixture. No retained output is named by the repair, and this lane did not run it. The pinned [kernel Makefile](https://github.com/eunomia-bpf/ebpfos-linux/blob/94b993bb3b098d4761715ddb5c342c82383947b2/Makefile) places `-pg`, and conditionally the other two flags, in `CC_FLAGS_FTRACE` under function-tracer configuration. Their classification is therefore a real native-build concern, rather than an invented invalid flag.

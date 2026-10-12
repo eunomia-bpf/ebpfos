@@ -1,0 +1,4 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,raw
+1,allocation_retry,pcpu_find_zero_area.bb.1,1,4002,438,results/proto-percpu-zero-area-20261012-04
+2,find_zero_word,_find_next_zero_bit.bb.3.i,2,4920,598,results/proto-percpu-zero-area-20261012-04
+3,find_set_word,_find_next_bit.bb.3.i,2,150,78,results/proto-percpu-zero-area-20261012-04

@@ -790,3 +790,19 @@ with no new KOperation, native registration or product change. Typed live object
 locking and compiled same-CPU re-entry remain open. Completed WK native-set
 ranking is pending at selection. Next distinct candidate: `pcpu_find_zero_area`'s
 largest skipped interval and alignment tie, subject to WK re-ranking.
+
+The [skipped allocator interval prototype/CSVs](../experiments/proto/percpu-zero-area-verified-steps/README.md)
+retains unmodified source for the static root absent from WK's linked IR and
+inlines its two real bitmap helpers. The unchanged cut admits three loops as
+step/group at 99,692/99,755 processed instructions, limits unchanged; unsplit
+reaches 8,193 jumps. All 6,070 separate native/eBPF KVM comparisons preserve
+unsigned returns, both outputs, full source bytes and 46,796 ordered reads/writes,
+zero errors. Larger intervals, zero-offset/better-aligned ties and retained ties
+execute, including writes followed by eventual success or failure. All three
+cuts and 9,398 pending prefixes pass. Records use 352 bytes without encoding
+refinement; complete named loads use more diagnostic storage after retained
+ENOSPC. No product change, native registration or new KOperation. Typed live
+allocator access, locking and compiled re-entry remain open. Completed WK
+native-set ranking is pending at selection. Next distinct candidate:
+`pcpu_alloc_area`'s allocation/boundary bitmap writes and metadata update order,
+subject to WK re-ranking.
