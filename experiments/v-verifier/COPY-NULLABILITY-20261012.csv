@@ -167,3 +167,34 @@ nonnull_order_WK,copy_from_kernel_nofault,verifier_log_full,False,results/v-copy
 nonnull_order_WK,copy_from_kernel_nofault,verdict_cache_key,65df40633454fa9870bc7d22d1a34b87620f7b3b8d3415758bc4264386df8c7b,results/v-copy-nonnull-order-20261012/wk-result.json.gz
 nonnull_order_WK,source_facts,arguments,813,results/v-copy-nonnull-order-20261012/wk-source-facts-excerpt.log.gz
 nonnull_order_WK,runtime_capture,other_lane_commit,7db0b9240,results/v-copy-nonnull-order-20261012/capture-change-readback.log.gz
+WK 171327 readback,selected scope,revision,2b423619f1692982d409a1e3ed489ef3b07604a5,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,btf,e1ae31f3c8a29e7c2d5a8d3d74287d9720c51b549cf024efd16e7caed135885c,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,units,13,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,compiled,13,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,admitted,5,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,closures,4,wk-new-guest-readback.json.gz
+WK 171327 readback,selected scope,new_kvm_calls,0,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,own_body_verdict,admitted,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,instructions,36,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,load_instructions,207,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,failed_subprogram,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,load_verifier_message,R1 type=scalar expected=fp,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,verdict_cache_key,da792d277245f45e3605942975b9767c2d4c17282237537a23de4b14220e25e2,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,verifier_log_bytes,40420,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,verifier_log_capacity,8388608,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,verifier_log_full,False,wk-new-guest-readback.json.gz
+WK 171327 readback,_copy_from_user,rc,-13,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,own_body_verdict,not_checked,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,instructions,115,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,load_instructions,150,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,failed_subprogram,,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,load_verifier_message,The sequence of 8193 jumps is too complex.,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,verdict_cache_key,4319f4c976754f1e7cb2900a0bd341a352e05277da6ac9dfaea44d050d89272b,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,verifier_log_bytes,67108863,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,verifier_log_capacity,67108864,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,verifier_log_full,True,wk-new-guest-readback.json.gz
+WK 171327 readback,copy_from_kernel_nofault,rc,-28,wk-new-guest-readback.json.gz
+WK 171327 readback,changed guest selected hubs,closure_complete,0,wk-new-guest-readback.json.gz
+WK 171327 readback,changed guest selected hubs,compiled,0,wk-new-guest-readback.json.gz
+WK 171327 readback,changed guest selected hubs,own_body_admitted,1,wk-new-guest-readback.json.gz
