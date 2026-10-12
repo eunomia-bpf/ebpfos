@@ -1,0 +1,9 @@
+variant,callee,offset,bytes,caller_poll_phase,caller_complete_phase
+101,strlen,240,80,1,5
+101,strncmp,320,192,3,5
+116,strlen,240,80,1,5
+116,strncmp,320,192,3,5
+201,strlen,240,80,1,5
+201,strncmp,320,192,3,5
+216,strlen,240,80,1,5
+216,strncmp,320,192,3,5

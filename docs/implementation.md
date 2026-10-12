@@ -512,8 +512,18 @@ the inlined control. One/sixteen work is 633/704 with unchanged limits.
 The incomplete controller link and hidden-child caller-context run are retained;
 public visibility repairs the independent checks without changing executable
 sections or results. Native re-entry, typed strings and CPU/context remain open.
-Next compiler question: propagate a failed child resume without committing a
-source result or completion phase in the caller.
+The [child-status prototype](../experiments/proto/continuation-child-status/README.md)
+exercises that generated failure path in the real three-function closure.
+Correct forms preserve caller phase/result through 144 failed resumes, then
+match 48 separate Linux comparisons, 12,640 reads and 136 call tuples after
+restoring only the child phase. Negative forms also verify but produce 48 false
+completions with source result 2. All 288 failure entries leave the affected
+child record and source observations unchanged; zero unexpected errors.
+Stock work is 633/704 correct versus 638/709 negative, with unchanged limits.
+The controller build warning and successful KVM run remain compressed.
+Typed strings, actual source faults and compiled re-entry remain open.
+Next compiler question: reconstruct a signed 32-bit callee result across caller
+suspension, comparing the full value rather than only an equality test.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

@@ -1,0 +1,11 @@
+correct,negative,function,correct_bytes,negative_bytes,body_equal,elf_binding,elf_visibility
+101,201,option_step,1800,1832,0,1,0
+101,201,strlen_step,288,288,1,1,0
+101,201,strncmp_step,704,704,1,1,0
+101,201,probe_read,472,472,1,1,0
+101,201,probe_call,320,320,1,1,0
+116,216,option_step,1800,1832,0,1,0
+116,216,strlen_step,288,288,1,1,0
+116,216,strncmp_step,704,704,1,1,0
+116,216,probe_read,472,472,1,1,0
+116,216,probe_call,320,320,1,1,0

@@ -21,3 +21,29 @@ The historical file adapter corrected its status/output mapping; native file rou
 ## Notice it early
 
 For each source API, compare successful and failing results together with the state they are allowed to update. Include a negative seek and confirm that no live position changes; do not count an unrelated successful device call as coverage of the error path.
+
+## Compiler resume status became a source result
+
+The October 12 [child-status prototype](../../experiments/proto/continuation-child-status/README.md)
+measures the opposite translation error in suspended `parse_option_str` calls.
+Its generic LLVM loop cut turns ordinary returns into source-result and
+completion-phase stores. Applying that translation to a generated child error
+return `2` admits under the stock verifier but produces 48 false completions:
+status `1`, source result `2`, complete phase `5`. Native Linux returns only
+`0` or `1`. These are deliberately retained negative compiler controls, not a
+reported product defect or a Linux source fault.
+
+Restoring the generated error return removes both incorrect stores. Correct
+one/sixteen-step forms return status `2` through 144 repeated failed resumes,
+retain caller phase and result sentinel, and complete all 48 native comparisons
+after only the valid child phase is restored. Complete streams preserve 12,640
+reads and 136 source-call tuples; all affected child records and both arrays
+remain unchanged at failure. All four forms independently verify with unchanged
+limits. Raw `results/proto-continuation-child-status-20261012-02/`; the controller
+warning-as-error build failure is retained in `-01/`, where no guest ran.
+
+Source value returns and compiler-generated statuses require distinct lowering.
+Memory safety does not establish that a return commits the intended source
+state. This finite invalid-record test leaves typed string lifetime, actual
+source faults and compiled re-entry open; it does not restore the retired file
+adapter. The existing design owns source semantics, with no new rule added.

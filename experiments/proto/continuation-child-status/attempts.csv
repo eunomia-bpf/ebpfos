@@ -1,0 +1,3 @@
+attempt,build_rc,native_rc,compiled_rc,trials,errors,diagnostic,raw
+1,1,not_run,not_run,0,not_run,controller loop indentation warning treated as error; no guest ran,results/proto-continuation-child-status-20261012-01
+2,0,0,0,96,0,explicit controller loop braces; all loads and status controls pass,results/proto-continuation-child-status-20261012-02

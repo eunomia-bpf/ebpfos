@@ -1,0 +1,5 @@
+variant,restore_protocol_status,parent_calls_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,strlen_bytes,strncmp_bytes,map_bytes,independent_parent,independent_children,raw
+101,1,1,0,463,2595,633,1000000,41,41,1,240,512,80,192,21576,1,1,results/proto-continuation-child-status-20261012-02
+116,1,16,0,526,2880,704,1000000,49,49,1,240,512,80,192,21576,1,1,results/proto-continuation-child-status-20261012-02
+201,0,1,0,467,2601,638,1000000,43,43,1,240,512,80,192,21576,1,1,results/proto-continuation-child-status-20261012-02
+216,0,16,0,530,2886,709,1000000,51,51,1,240,512,80,192,21576,1,1,results/proto-continuation-child-status-20261012-02
