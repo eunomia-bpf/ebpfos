@@ -145,6 +145,40 @@ class HubChecks(unittest.TestCase):
                 (new/'prepared-image.json.gz').touch()
                 self.assertEqual(hub_checks.latest_prepared_parent(old),new)
 
+    def test_prepared_guest_transition_ignores_run_and_compiler_only_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent=Path(directory)
+            identity=dict(source_key='first',input={'image.bzImage':'old-image','vmlinux.btf':'old-btf'})
+            hub_checks.packed(parent/'identity.json.gz',identity)
+            before=hub_checks.prepared_guest_context(parent)
+            identity['source_key']='next-compiler'
+            hub_checks.packed(parent/'identity.json.gz',identity)
+            self.assertEqual(hub_checks.prepared_guest_context(parent),before)
+            identity['input'].update({'image.bzImage':'new-image','vmlinux.btf':'new-btf'})
+            hub_checks.packed(parent/'identity.json.gz',identity)
+            self.assertEqual(hub_checks.prepared_guest_context(parent),['new-image','new-btf'])
+
+    def test_watch_refreshes_guest_without_a_push_and_keeps_failed_context_pending(self):
+        import subprocess
+        for rc in (0,1):
+            with self.subTest(rc=rc),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);(root/'.build').mkdir()
+                old=root/'results/wk-20261012T000001Z';new=root/'results/wk-20261012T000002Z'
+                for parent,image in [(old,'old'),(new,'new')]:
+                    parent.mkdir(parents=True)
+                    hub_checks.packed(parent/'identity.json.gz',dict(input={'image.bzImage':image,'vmlinux.btf':image+'-btf'}))
+                    (parent/'prepared-image.json.gz').touch()
+                state=root/'.build/wk-hub-checks-state.json'
+                state.write_text(json.dumps(dict(cursor='unchanged-source',last_completed='before',incomplete=[],guest_context=['old','old-btf'])))
+                with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'git',return_value='unchanged-source'),patch.object(hub_checks,'pushed_events',return_value=[]),patch.object(hub_checks,'previous_hub_result',return_value=('new-result',dict(image='new',btf='new-btf'))),patch.object(hub_checks.subprocess,'run',return_value=subprocess.CompletedProcess([],rc)) as invoke,patch.object(hub_checks.time,'sleep',side_effect=StopIteration):
+                    with self.assertRaises(StopIteration):hub_checks.watch(old)
+                self.assertEqual(invoke.call_count,1)
+                self.assertEqual(invoke.call_args.args[0][-1],str(new))
+                saved=json.loads(state.read_text())
+                self.assertEqual(saved['cursor'],'unchanged-source')
+                self.assertEqual(saved['guest_context'],['old','old-btf'] if rc else ['new','new-btf'])
+                self.assertEqual(saved['incomplete'],['unchanged-source'] if rc else [])
+
     def test_candidate_image_label_does_not_relabel_full_totals_or_other_hubs(self):
         import subprocess
         with tempfile.TemporaryDirectory() as directory:

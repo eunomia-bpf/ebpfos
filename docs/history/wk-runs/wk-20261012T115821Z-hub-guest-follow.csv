@@ -1,0 +1,14 @@
+scope,metric,value
+host controls,tests_run,25
+host controls,failures,0
+host controls,errors,0
+host integration control,no_push_guest_transition,scoped check scheduled
+host integration control,failed_check_context,prior context retained
+host integration control,push_cursor,preserved
+watcher transition,stopped_idle_pid,2042442
+watcher transition,children_at_stop,0
+full controller,pid_untouched,1990491
+last completed audit,compiled,17932
+last completed audit,own_body_admitted,3176
+last completed audit,closure_complete,2866
+active wave,admission_closure,pending

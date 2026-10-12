@@ -69,6 +69,11 @@ def latest_prepared_parent(fallback):
     return max(candidates,key=lambda path:path.name)
 
 
+def prepared_guest_context(parent):
+    identity=read(parent/'identity.json.gz')
+    return [identity['input']['image.bzImage'],identity['input']['vmlinux.btf']]
+
+
 def source_closure(graph):
     pending = [name for name in HUBS if name in graph]
     selected = set()
@@ -485,10 +490,18 @@ def watch(parent):
     cursor=saved.get('cursor',git('rev-parse','refs/remotes/origin/main'))
     incomplete=saved.get('incomplete',[])
     completed=saved.get('last_completed')
+    guest_context=saved.get('guest_context')
+    if guest_context is None:
+        _,previous=previous_hub_result()
+        if previous:guest_context=[previous.get('image'),previous.get('btf')]
     retries=0
+    def persist():
+        state.write_text(json.dumps(dict(cursor=cursor,last_completed=completed,
+            incomplete=incomplete,guest_context=guest_context)))
     def attempt(revision):
-        nonlocal completed,retries
-        p=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--revision',revision,'--parent',str(parent)],cwd=ROOT)
+        nonlocal completed,retries,guest_context
+        selected=latest_prepared_parent(parent)
+        p=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--revision',revision,'--parent',str(selected)],cwd=ROOT)
         if p.returncode:
             if revision not in incomplete:incomplete.append(revision)
             retries+=1
@@ -496,7 +509,9 @@ def watch(parent):
         else:
             if revision in incomplete:incomplete.remove(revision)
             completed=revision;retries=0
-        state.write_text(json.dumps(dict(cursor=cursor,last_completed=completed,incomplete=incomplete)))
+            _,result=previous_hub_result()
+            guest_context=[result['image'],result['btf']]
+        persist()
     if not saved:attempt(cursor)
     while True:
         ran=False
@@ -505,7 +520,10 @@ def watch(parent):
             if changed:
                 print('pushed hub rules',revision,changed,flush=True)
                 attempt(revision);ran=True
-            cursor=revision;state.write_text(json.dumps(dict(cursor=cursor,last_completed=completed,incomplete=incomplete)))
+            cursor=revision;persist()
+        if not ran and prepared_guest_context(latest_prepared_parent(parent))!=guest_context and retries<3:
+            print('prepared verifier guest changed; scoped hub refresh',flush=True)
+            attempt(cursor);ran=True
         if not ran and incomplete and retries<3:
             time.sleep(60);attempt(incomplete[-1])
         else:time.sleep(10)
