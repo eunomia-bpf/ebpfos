@@ -198,3 +198,49 @@ omitted assembly effects from creating a non-null candidate. 22 fact controls,
 nine bounded-writer controls, 1,024 native NULL stores and 2,048 separate-native
 compatibility records pass. Core tables are unchanged; zero original admission
 gains, containing WK six-hub delta 0/0/0. Annotations added 0, total 1.
+
+## Archived narrative (before the 2026-10-12 fourth condense)
+
+[Actual constructor calls/CSV](construction-calls-20261012.md) now resolve
+sequential field values using distinct caller stack/static objects. The real
+ring's three fields remain unresolved at offsets 8/16/56. 55 helper / 8 product /
+25 constructor / 31 field controls and 2,048 fresh separate-native records pass;
+default tables stay exact, read promotions 0, annotations +0, original gains 0.
+
+[Original member equality/CSV](address-equality-20261012.md) proves bounded
+constant containing-object addresses from dominating source comparisons. 65
+argument controls and 2,048 fresh separate-native records pass; canonical
+candidates stay 813. Zone variable indices/physical callers and ring field
+phases remain unresolved. Original gains 0; annotations +0. Containing WK `a50c7c3eedf0` reports
+0/0/0 on its older image, with unchanged priority refusals.
+
+[Closed global pointer cells/CSV](global-pointer-cells-20261012.md) feeds
+initializer/every-writer facts into checked caller inference. 56 cell/9 integrated
+controls and 2,048 fresh separate-native checked returns pass. Canonical6,206
+cells yield0 proved loads; `prb` machine writes and zone nullable CPU allocation
+remain open. Two corrected source units extract; ignored preparation selectors
+now refuse before image reads. Containing WK `2f4447144e1d` completes with
+0/0/0 and no diagnostic changes on its older image; original gains0, annotations+0.
+
+Latest completed WK `082200Z`: **17,932 compiled / 3,176 own-body admitted /
+2,866 closure-complete**; +101/+0/+0 versus `032234Z`, with zero named admission or closure losses on the same IR/BTF/guest image. The following selected-body readback retains the earlier `032234Z` context.
+[Named U readback/CSV](wk-032234-readback-20261012.md) retains 23 selected
+bodies: 22 compiled, 19 own-body admitted, 16 closed. All fourteen CPU-scan
+roots admit their own bodies; eleven close. DMA complexity, the remote CPU
+producer in the CPPC callee and the hybrid-capacity callee's scalar access
+still block their three closures. `lcm`, `llc_count_cores`, `gcd`, `int_sqrt`
+and `account_system_time` admit and close. Both historical remote-offset
+roots still reject. Four global admission losses are delay callers unchecked
+at unresolved externs, requiring the call-binding repairs; no new own-body
+rejections are recorded for the named U successes. Zone is uncompiled in the
+older frozen full cohort, but later scoped checks confirm compilation and
+nullable formal rejection; ring remains nullable. New GS compare/store rules
+await containing measurements. [Instruction-result writer repair/CSV](instruction-pointer-writers-20261012.md) clears the actual nofault task-counter store in a same-object KVM pair; its first fault read then rejects a nullable trusted input. Forty-six host controls and 1,024 separate-native counter records pass. WK containing `625f8e628` reports six-hub 0/0/0, with nofault unchecked on its old image; its source table exposes an earlier producer-description gap. [Source-analysis follow-up/CSV](source-instruction-writers-20261012.md) repairs that gap with the shared GS decoder and checked initializer binding: 59 host controls, identical paired compiler output, source-table KVM controls and 1,024 fresh separate-native records pass. Containing WK `102613Z` finishes with selected-hub 0/0/0 and unchanged diagnostics on its old image; nofault remains unchecked at its unsized argument. Zero original admission gains. Annotations added 0, total 1.
+
+[Source narrow atomic bits/CSV](narrow-atomic-bits-20261012.md) clears the selected byte AND unsupported opcode through existing exact-width locked instructions. Its original load remains unchecked at an unsized `void *` argument; no original admission gain. Fifty-four host and 34 assembly compatibility controls pass; the source fixture independently admits at 110 instructions and all 1,024 records match separate native Linux. WK containing acceptance pending. Scoped core/tagged-pointer and loop investigations preserve their remaining barriers; three source field-authority queries recover task-counter/context declarations without non-null promotion. Annotations added 0, total 1.
+
+[Priority source/layout review](priority-memory-obligations-20261012.md) confirms the dynamic ring's actual NULL construction state and unguarded constructor formals. The zone's recursive source declaration also reaches the retired 168-byte file layout versus 160 bytes in current queried images. Reader use-layout checks do not establish trusted writable producers, phases or index bounds; no comparator relaxation or non-null annotation is added.
+
+[Mixed-width subtraction/CSV](mixed-subtraction-20261012.md) preserves every accumulator's original wrapping width and the source zero-divisor loop. The initial 19-instruction global admission is withdrawn because it erased zero behavior. The corrected global rejects its retained infinite loop after 17 processed; a positive static diagnostic admits at 34 and matches 1,026 separate-native records, including actual 32-bit counter wraps. Thirty-seven host forms and 4,096 finite host records pass. Zero original admission gains, annotations +0; affected-body WK acceptance pending. [Containing `f4cc0ca299b0` core check](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md) confirms fixed six-hub 0/0/0 with unchanged zone/ring nullable-pointer refusals; it does not check the arithmetic body.
+
+[Constructor return values/CSV](constructor-postconditions-20261012.md) adds generic field-state analysis for exact formal/global instances, with branch joins, loop fixed points and conservative alias/opaque-write invalidation. Ring constructor fields remain unresolved; the zone boot initializer supplies two nonzero source-address results, while dynamic setup/reset remain unresolved. No read promotion or original gain. Twenty-five host cases, 31 compatibility controls and 2,048 separate-native private constructor observations pass; existing tables stay byte-identical. Annotations +0, total 1; WK containing check pending.
