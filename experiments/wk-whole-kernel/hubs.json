@@ -5,9 +5,6 @@
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "7ce2180de9012c236415b90ee0dbde6bcbca6ade339cae32999a39f298304efe",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T004257742890Z",
-        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
         "compiler_diagnostic": "opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
@@ -32,9 +29,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "c142cdcce938e48d841d3f19d108935d1f83eb1a66b8c58f037d8dd6b491fb7b",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T004257742890Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -110,9 +104,6 @@
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "339404b885fa219a7dd38f85ac05a54a605d68191e6162858002ee756ee31231",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T004257742890Z",
-        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
         "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
@@ -137,9 +128,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "c8bcfcdabd76da66254c69be1f72f2cea12d8aea16051938482d85c1415e7e35",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T004257742890Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -162,5 +150,5 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "note": "Pushed rules `ed03b6290d24`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T004324528629Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "note": "Pushed rules `f24fac1f7dfb`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T005630747204Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
