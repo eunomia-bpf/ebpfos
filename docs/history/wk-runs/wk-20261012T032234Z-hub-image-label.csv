@@ -1,0 +1,8 @@
+scope,metric,value,raw_source
+full,verifier_image_sha256,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f,results/wk-20261012T032234Z
+scoped,verifier_image_sha256,8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f,results/wk-hubs-20261012T083320080745Z
+scoped,measured_hub,_copy_from_user,results/wk-hubs-20261012T083320080745Z
+scoped,measured_hub,copy_from_kernel_nofault,results/wk-hubs-20261012T083320080745Z
+host control,host_tests,21,results/wk-20261012T032234Z/hub-image-label
+host control,compiler_calls,0,results/wk-20261012T032234Z/hub-image-label
+host control,kvm_calls,0,results/wk-20261012T032234Z/hub-image-label

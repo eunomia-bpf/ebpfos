@@ -306,5 +306,5 @@
     }
   ],
   "raw": "results/wk-hubs-20261012T083320080745Z",
-  "note": "Pushed rules `61d20885c84a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T083320080745Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "note": "Pushed rules `61d20885c84a`; verifier image `8d816ff92c1c`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T083320080745Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }

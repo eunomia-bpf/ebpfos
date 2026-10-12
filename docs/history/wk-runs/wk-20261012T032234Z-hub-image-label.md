@@ -1,0 +1,9 @@
+# Scoped verifier image beside full totals
+
+Raw control: `results/wk-20261012T032234Z/hub-image-label/`. [Key CSV](wk-20261012T032234Z-hub-image-label.csv).
+
+The actual full run uses L1 image `2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f`. A later [two-copy-hub candidate check/CSV](wk-hubs-20261012T083320080745Z.md) uses image `8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f`. Its exact five cached triplets pass the saved receipt and named-body audit. Both copy hubs compile but remain unchecked; their diagnostic changes to invalid caller arguments. The scoped fixed-hub compiled/admitted/closed delta is zero. Two admitted/closed helpers in five required units are not two admitted hubs.
+
+The board previously named only the pushed compiler revision while displaying candidate verdicts above full totals from a different image. Scoped publication now includes the actual measured verifier image in the board note and analysis, with measured names drawn from the result rows. Untested hub rows retain their prior measurements and the full verifier identity and totals remain unchanged. The current board is relabeled from its saved result, without rerunning compilation or KVM. This is honest measurement labeling, not an identity gate or verifier change. Candidate behavior does not establish a gain in the full run's guest.
+
+Twenty-one host tests pass. The counterexample uses a subset result on a different image above existing full totals and other hub rows; it preserves those values while identifying the subset's image and names. Its first fixture omitted the publisher's required owner field and stopped with KeyError; original source and log remain compressed. The corrected fixture supplies the actual row schema. Source snapshots, before/after board metadata and extracted image/scope data remain alongside this analysis. No compiler or KVM calls occur; no entry execution or new admission/closure claim follows.

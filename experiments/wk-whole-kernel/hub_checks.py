@@ -393,6 +393,8 @@ def publish(raw, revision, error=None, pending=False):
     if pending:writer.writerow(['incomplete check','','state','running; no completed measurement'])
     extract.write_text(buffer.getvalue());packed(raw/'key-data.csv.gz',extract.read_bytes())
     summary=(f"Checks {result.get('required_real_units')} required real source units: {result.get('compiled')} emit, {result.get('admitted')} own bodies admit, {result.get('closure_complete')} recorded closures complete. " if result else 'The scoped controller has no completed measurement. ')
+    image_note=f"Verifier image SHA256 `{result['image']}`. " if result.get('image') else ''
+    summary+=image_note
     delta_note=''
     if comparison is not None:
         delta='/'.join(f'{comparison["delta"][key]:+d}' for key in ('compiled','own_body_admitted','closure_complete'))
@@ -405,7 +407,7 @@ def publish(raw, revision, error=None, pending=False):
         previous_board=json.loads(previous_path.read_text()) if previous_path.is_file() else {}
         merged={row['function']:row for row in previous_board.get('rows',[])}
         merged.update({row['function']:row for row in result['rows']})
-        board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(HUBS)}; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.")
+        board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; verifier image `{(result.get('image') or 'unavailable')[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(row['function'] for row in result['rows'])}; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.")
         target=HERE/'hubs.json';temporary=target.with_suffix('.json.tmp');temporary.write_text(json.dumps(board,indent=2)+'\n');temporary.replace(target)
         status=HERE/'STATUS.md';status.write_text(merge(status.read_text(),board));paths += [str(target.relative_to(ROOT)),str(status.relative_to(ROOT))]
     for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped selected-hub incremental check','--',*paths],['git','push','origin','main']]):

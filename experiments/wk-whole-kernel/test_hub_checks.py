@@ -93,6 +93,28 @@ class HubChecks(unittest.TestCase):
                 (new/'prepared-image.json.gz').touch()
                 self.assertEqual(hub_checks.latest_prepared_parent(old),new)
 
+    def test_candidate_image_label_does_not_relabel_full_totals_or_other_hubs(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
+            (root/'docs/history/wk-runs').mkdir(parents=True)
+            raw=root/'results/wk-hubs-candidate';raw.mkdir(parents=True)
+            names=list(hub_checks.HUBS)
+            rows=[dict(function=n,compiled=False,own_body_verdict='not compiled',reason='barrier',owner=hub_checks.HUBS[n]) for n in names]
+            (here/'hubs.json').write_text(json.dumps(dict(rows=rows,note='previous image')))
+            (here/'STATUS.md').write_text('# Whole-image batch\n\nFull verifier image `full12345678`; totals 10/3/2.\n')
+            hub_checks.packed(raw/'result.json.gz',dict(rows=rows[:2],image='candidate123'+('0'*52),required_real_units=2,compiled=0,admitted=0,closure_complete=0,closed_names=[]))
+            def published(args,**kwargs):return (root/args[-1].split(':',1)[1]).read_bytes()
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),\
+                 patch.object(hub_checks.subprocess,'run',return_value=subprocess.CompletedProcess([],0,b'OK')),\
+                 patch.object(hub_checks.subprocess,'check_output',side_effect=published):
+                hub_checks.publish(raw,'pushed-revision')
+            text=(here/'STATUS.md').read_text()
+            self.assertIn('verifier image `candidate123`',text)
+            self.assertIn('Full verifier image `full12345678`; totals 10/3/2.',text)
+            self.assertIn('Measured hubs: '+', '.join(names[:2])+';',text)
+            self.assertEqual(json.loads((here/'hubs.json').read_text())['rows'],rows)
+
     def test_scoped_manifests_leave_full_completed_quota_intact(self):
         from cache import Cache
         with tempfile.TemporaryDirectory() as directory:
