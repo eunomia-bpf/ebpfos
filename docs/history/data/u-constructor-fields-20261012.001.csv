@@ -1,0 +1,198 @@
+member,line_in_preview,record,key,value
+u-constructor-fields-20261012/diff-baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-variable-cpu-addresses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-constructor-fields/differential/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-constructor-fields/differential/program.o"", ""--table"", ""/workspaces/repository/.build/u-constructor-fields/differential/baseline.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-constructor-fields/differential/baseline.load"", ""--report"", ""/workspaces/repository/.build/u-constructor-fields/differential/baseline.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-constructor-fields/differential/baseline.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-constructor-fields/differential/baseline.facts""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-baseline-fields.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv.length,16
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[2],-cpu
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[3],host
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[4],-smp
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[5],4
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[6],-m
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[7],1024
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[8],-kernel
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-e538a77cc/image/arch/x86/boot/bzImage
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[10],-initrd
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-constructor-fields/constructor-writer-bpf-initramfs.gz
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[12],-append
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[14],-nographic
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-constructor-fields-20261012/constructor-writer-bpf-command.json.gz,0,json,image_sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+u-constructor-fields-20261012/before-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""/workspaces/repository/.build/u-constructor-fields/snapshot/tools/componentizer/idioms/field_write_table.before.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/field-tool-before""], ""rc"": 0}"
+u-constructor-fields-20261012/before-build.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/before-build.log.gz,1,field,std,"c++17"","
+u-constructor-fields-20261012/before-build.log.gz,1,field,std,"c++17"","
+u-constructor-fields-20261012/verified-12525.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-frozen"", ""--input"", "".build/u-field-identity/core-writers/12525.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/verified-12525/scalar"", ""--load-table"", "".build/u-constructor-fields/verified-12525/load"", ""--report"", "".build/u-constructor-fields/verified-12525/sites"", ""--pointer-table"", "".build/u-constructor-fields/verified-12525/pointers"", ""--nullability"", "".build/u-constructor-fields/verified-12525/facts"", ""--postconditions"", "".build/u-constructor-fields/verified-12525/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/verified-12525.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/core-12514.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool"", ""--input"", "".build/u-field-identity/core-writers/12514.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/core-12514/scalar"", ""--report"", "".build/u-constructor-fields/core-12514/sites"", ""--pointer-table"", "".build/u-constructor-fields/core-12514/pointers"", ""--nullability"", "".build/u-constructor-fields/core-12514/facts"", ""--postconditions"", "".build/u-constructor-fields/core-12514/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/core-12514.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/before-12511.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-before"", ""--input"", "".build/u-field-identity/core-writers/12511.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/before-12511/scalar"", ""--load-table"", "".build/u-constructor-fields/before-12511/load"", ""--report"", "".build/u-constructor-fields/before-12511/sites"", ""--pointer-table"", "".build/u-constructor-fields/before-12511/pointers"", ""--nullability"", "".build/u-constructor-fields/before-12511/facts""], ""rc"": 0}"
+u-constructor-fields-20261012/before-12511.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-DBPF"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/constructor_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/differential/source.bc""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-source.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/before-5310.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-before"", ""--input"", "".build/u-field-identity/core-writers/5310.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/before-5310/scalar"", ""--load-table"", "".build/u-constructor-fields/before-5310/load"", ""--report"", "".build/u-constructor-fields/before-5310/sites"", ""--pointer-table"", "".build/u-constructor-fields/before-5310/pointers"", ""--nullability"", "".build/u-constructor-fields/before-5310/facts""], ""rc"": 0}"
+u-constructor-fields-20261012/before-5310.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/core-12525.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool"", ""--input"", "".build/u-field-identity/core-writers/12525.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/core-12525/scalar"", ""--report"", "".build/u-constructor-fields/core-12525/sites"", ""--pointer-table"", "".build/u-constructor-fields/core-12525/pointers"", ""--nullability"", "".build/u-constructor-fields/core-12525/facts"", ""--postconditions"", "".build/u-constructor-fields/core-12525/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/core-12525.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/before-fixture.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-before"", ""--input"", "".build/u-constructor-fields/differential/source.bc"", ""--btf"", "".build/u-constructor-fields/differential/program.o"", ""--table"", "".build/u-constructor-fields/before-fixture/scalar"", ""--load-table"", "".build/u-constructor-fields/before-fixture/load"", ""--report"", "".build/u-constructor-fields/before-fixture/sites"", ""--pointer-table"", "".build/u-constructor-fields/before-fixture/pointers"", ""--nullability"", "".build/u-constructor-fields/before-fixture/facts""], ""rc"": 0}"
+u-constructor-fields-20261012/before-fixture.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-bpf.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-O1"", ""-g"", ""-DBPF"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/constructor_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/differential/program.o""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-bpf.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-bpf.log.gz,1,field,mcpu,"v3"","
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv.length,16
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[2],-cpu
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[3],host
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[4],-smp
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[5],4
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[6],-m
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[7],1024
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[8],-kernel
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[10],-initrd
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-constructor-fields/constructor-writer-native-initramfs.gz
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[12],-append
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[14],-nographic
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,argv[15],-no-reboot
+u-constructor-fields-20261012/constructor-writer-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,.length,25
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[0].unit,fixture
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[0].table,scalar
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[0].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[1].unit,fixture
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[1].table,load
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[1].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[2].unit,fixture
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[2].table,sites
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[2].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[3].unit,fixture
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[3].table,pointers
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[3].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[4].unit,fixture
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[4].table,facts
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[4].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[5].unit,5310
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[5].table,scalar
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[5].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[6].unit,5310
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[6].table,load
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[6].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[7].unit,5310
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[7].table,sites
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[7].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[8].unit,5310
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[8].table,pointers
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[8].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[9].unit,5310
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[9].table,facts
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[9].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[10].unit,12511
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[10].table,scalar
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[10].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[11].unit,12511
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[11].table,load
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[11].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[12].unit,12511
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[12].table,sites
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[12].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[13].unit,12511
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[13].table,pointers
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[13].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[14].unit,12511
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[14].table,facts
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[14].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[15].unit,12514
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[15].table,scalar
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[15].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[16].unit,12514
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[16].table,load
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[16].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[17].unit,12514
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[17].table,sites
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[17].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[18].unit,12514
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[18].table,pointers
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[18].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[19].unit,12514
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[19].table,facts
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[19].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[20].unit,12525
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[20].table,scalar
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[20].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[21].unit,12525
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[21].table,load
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[21].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[22].unit,12525
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[22].table,sites
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[22].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[23].unit,12525
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[23].table,pointers
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[23].identical,true
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[24].unit,12525
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[24].table,facts
+u-constructor-fields-20261012/unchanged-tables.json.gz,0,json,[24].identical,true
+u-constructor-fields-20261012/core-12511.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool"", ""--input"", "".build/u-field-identity/core-writers/12511.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/core-12511/scalar"", ""--report"", "".build/u-constructor-fields/core-12511/sites"", ""--pointer-table"", "".build/u-constructor-fields/core-12511/pointers"", ""--nullability"", "".build/u-constructor-fields/core-12511/facts"", ""--postconditions"", "".build/u-constructor-fields/core-12511/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/core-12511.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/verified-12511.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-frozen"", ""--input"", "".build/u-field-identity/core-writers/12511.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/verified-12511/scalar"", ""--load-table"", "".build/u-constructor-fields/verified-12511/load"", ""--report"", "".build/u-constructor-fields/verified-12511/sites"", ""--pointer-table"", "".build/u-constructor-fields/verified-12511/pointers"", ""--nullability"", "".build/u-constructor-fields/verified-12511/facts"", ""--postconditions"", "".build/u-constructor-fields/verified-12511/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/verified-12511.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/verified-5310.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-frozen"", ""--input"", "".build/u-field-identity/core-writers/5310.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/verified-5310/scalar"", ""--load-table"", "".build/u-constructor-fields/verified-5310/load"", ""--report"", "".build/u-constructor-fields/verified-5310/sites"", ""--pointer-table"", "".build/u-constructor-fields/verified-5310/pointers"", ""--nullability"", "".build/u-constructor-fields/verified-5310/facts"", ""--postconditions"", "".build/u-constructor-fields/verified-5310/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/verified-5310.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/verified-fixture.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-frozen"", ""--input"", "".build/u-constructor-fields/differential/source.bc"", ""--btf"", "".build/u-constructor-fields/differential/program.o"", ""--table"", "".build/u-constructor-fields/verified-fixture/scalar"", ""--load-table"", "".build/u-constructor-fields/verified-fixture/load"", ""--report"", "".build/u-constructor-fields/verified-fixture/sites"", ""--pointer-table"", "".build/u-constructor-fields/verified-fixture/pointers"", ""--nullability"", "".build/u-constructor-fields/verified-fixture/facts"", ""--postconditions"", "".build/u-constructor-fields/verified-fixture/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/verified-fixture.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/differential.json.gz,0,json,records,2048
+u-constructor-fields-20261012/differential.json.gz,0,json,differences,0
+u-constructor-fields-20261012/differential.json.gz,0,json,input_guards,5
+u-constructor-fields-20261012/differential.json.gz,0,json,neighbor_markers,2
+u-constructor-fields-20261012/differential.json.gz,0,json,private_representation_storage,true
+u-constructor-fields-20261012/differential.json.gz,0,json,pointers_dereferenced,false
+u-constructor-fields-20261012/differential.json.gz,0,json,annotations_added,0
+u-constructor-fields-20261012/verified-12514.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-frozen"", ""--input"", "".build/u-field-identity/core-writers/12514.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/verified-12514/scalar"", ""--load-table"", "".build/u-constructor-fields/verified-12514/load"", ""--report"", "".build/u-constructor-fields/verified-12514/sites"", ""--pointer-table"", "".build/u-constructor-fields/verified-12514/pointers"", ""--nullability"", "".build/u-constructor-fields/verified-12514/facts"", ""--postconditions"", "".build/u-constructor-fields/verified-12514/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/verified-12514.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/build.log.gz,2,observation,text,tools/componentizer/idioms/pointer_field_postconditions.h:59:17: error: use of undeclared identifier 'DbgInfoIntrinsic'
+u-constructor-fields-20261012/build.log.gz,5,observation,text,tools/componentizer/idioms/field_write_table.cpp:625:90: error: no member named 'first' in 'ebpfos::LockedBitsFootprint'
+u-constructor-fields-20261012/compatibility.log.gz,1,observation,text,POINTER_FACT_CONTROLS passed=31 deterministic=1 source_unchanged=1 read_promotions=0
+u-constructor-fields-20261012/compatibility.log.gz,1,field,passed,31
+u-constructor-fields-20261012/compatibility.log.gz,1,field,deterministic,1
+u-constructor-fields-20261012/compatibility.log.gz,1,field,source_unchanged,1
+u-constructor-fields-20261012/compatibility.log.gz,1,field,read_promotions,0
+u-constructor-fields-20261012/diff-rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-constructor-fields/field-tool"", ""--input"", ""/workspaces/repository/.build/u-constructor-fields/differential/source.bc"", ""--btf"", ""/workspaces/repository/.build/u-constructor-fields/differential/program.o"", ""--table"", ""/workspaces/repository/.build/u-constructor-fields/differential/rule.scalar"", ""--load-table"", ""/workspaces/repository/.build/u-constructor-fields/differential/rule.load"", ""--report"", ""/workspaces/repository/.build/u-constructor-fields/differential/rule.sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-constructor-fields/differential/rule.pointers"", ""--nullability"", ""/workspaces/repository/.build/u-constructor-fields/differential/rule.facts"", ""--postconditions"", ""/workspaces/repository/.build/u-constructor-fields/differential/postconditions.tsv""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-rule-fields.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/frozen-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""/workspaces/repository/.build/u-constructor-fields/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/field-tool-frozen""], ""rc"": 0}"
+u-constructor-fields-20261012/frozen-build.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/frozen-build.log.gz,1,field,std,"c++17"","
+u-constructor-fields-20261012/frozen-build.log.gz,1,field,std,"c++17"","
+u-constructor-fields-20261012/core-5310.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool"", ""--input"", "".build/u-field-identity/core-writers/5310.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/core-5310/scalar"", ""--report"", "".build/u-constructor-fields/core-5310/sites"", ""--pointer-table"", "".build/u-constructor-fields/core-5310/pointers"", ""--nullability"", "".build/u-constructor-fields/core-5310/facts"", ""--postconditions"", "".build/u-constructor-fields/core-5310/postconditions""], ""rc"": 0}"
+u-constructor-fields-20261012/core-5310.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/compatibility-verified.log.gz,1,observation,text,POINTER_FACT_CONTROLS passed=31 deterministic=1 source_unchanged=1 read_promotions=0
+u-constructor-fields-20261012/compatibility-verified.log.gz,1,field,passed,31
+u-constructor-fields-20261012/compatibility-verified.log.gz,1,field,deterministic,1
+u-constructor-fields-20261012/compatibility-verified.log.gz,1,field,source_unchanged,1
+u-constructor-fields-20261012/compatibility-verified.log.gz,1,field,read_promotions,0
+u-constructor-fields-20261012/before-12514.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-before"", ""--input"", "".build/u-field-identity/core-writers/12514.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/before-12514/scalar"", ""--load-table"", "".build/u-constructor-fields/before-12514/load"", ""--report"", "".build/u-constructor-fields/before-12514/sites"", ""--pointer-table"", "".build/u-constructor-fields/before-12514/pointers"", ""--nullability"", "".build/u-constructor-fields/before-12514/facts""], ""rc"": 0}"
+u-constructor-fields-20261012/before-12514.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DCONSTRUCTOR_WRITER"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/differential/bpf-executor""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/field-tool-frozen,64a20b1005d4bb0de5658b48695be0938fcb41b44cd63f9c1c9231e3ae4c9d60
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/field-tool-before,aa9b665aae91b90f8f70027247eba1e78072119f94661401317f709e6afe6578
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/differential/program.o,2aae804517f8f77820f58be52e3a9238009b2277e140e11fed19470a3bc0d597
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/differential/bpf-executor,c355ccf91d419367afb1ec0f965b02bbfeb4e26b36c4765f0a3db63c385146fc
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/differential/native-executor,c9f808d926e07f50f7fdb949d2caabd5eb30350f6360053721c15d8b7024cff7
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/u-constructor-fields/differential/source.bc,42edea14f925aa276d90f7cc62fe1cd6c3ba00058ec2eb4fab4a218399bac6f4
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/wk-typed-store-e538a77cc/image/vmlinux,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+u-constructor-fields-20261012/identities.json.gz,0,json,.build/wk-typed-store-e538a77cc/image/arch/x86/boot/bzImage,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+u-constructor-fields-20261012/identities.json.gz,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-constructor-fields-20261012/identities.json.gz,0,json,llvm_version,18.1.3
+u-constructor-fields-20261012/final-source-fields.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool"", ""--input"", "".build/u-constructor-fields/differential/source.bc"", ""--btf"", "".build/u-constructor-fields/differential/program.o"", ""--table"", "".build/u-constructor-fields/differential/rule.scalar"", ""--load-table"", "".build/u-constructor-fields/differential/rule.load"", ""--report"", "".build/u-constructor-fields/differential/rule.sites"", ""--pointer-table"", "".build/u-constructor-fields/differential/rule.pointers"", ""--nullability"", "".build/u-constructor-fields/differential/rule.facts"", ""--postconditions"", "".build/u-constructor-fields/differential/postconditions.tsv""], ""rc"": 0}"
+u-constructor-fields-20261012/final-source-fields.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/constructor_writer_source.c"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/differential/native.o""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/before-12525.log.gz,1,observation,text,"{""argv"": ["".build/u-constructor-fields/field-tool-before"", ""--input"", "".build/u-field-identity/core-writers/12525.bc"", ""--btf"", "".build/wk-typed-store-e538a77cc/image/vmlinux"", ""--table"", "".build/u-constructor-fields/before-12525/scalar"", ""--load-table"", "".build/u-constructor-fields/before-12525/load"", ""--report"", "".build/u-constructor-fields/before-12525/sites"", ""--pointer-table"", "".build/u-constructor-fields/before-12525/pointers"", ""--nullability"", "".build/u-constructor-fields/before-12525/facts""], ""rc"": 0}"
+u-constructor-fields-20261012/before-12525.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DCONSTRUCTOR_WRITER"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_writer_execute.cpp"", ""/workspaces/repository/.build/u-constructor-fields/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-constructor-fields/differential/native-executor""], ""rc"": 0}"
+u-constructor-fields-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-constructor-fields-20261012:artifact-counts,0,json,regular_files,49
+u-constructor-fields-20261012:artifact-counts,0,json,member_bytes,7168720
+u-constructor-fields-20261012:artifact-counts,0,json,extensions..gz,49
