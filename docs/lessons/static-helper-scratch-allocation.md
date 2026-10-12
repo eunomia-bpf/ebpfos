@@ -142,3 +142,20 @@ increases 1,011→1,019 despite smaller storage and code. This extends the same
 nonoverlapping-lifetime obligation to compiler-private saved child records.
 It supplies no permission to share recursive, escaping or concurrent state.
 Fresh caller records and full child initialization remain the measured setup.
+
+## Definite assignment across saved calls avoids whole-record clearing, 2026-10-12
+
+The [child-initialization prototype](../../experiments/proto/continuation-child-initialization/analysis.md)
+connects pending returns to recorded resume blocks and applies a child's
+completion-write summary only on its successful status edge. Byte-level
+intersection at branch joins identifies incoming argument/phase fields.
+Arguments are supplied by the caller, so only each child's phase needs clearing.
+Original radix/local initialization and spill assignments remain.
+
+Clearing falls 84→2 stores per invocation; loaded code loses 138 BPF
+instructions and 925 JIT bytes. All 496 comparisons match separately executed
+Linux, including 492 calls retaining earlier child fields. All 20,428 entry
+checks and 1,488 completed re-entries pass with unchanged verifier limits and
+zero errors. The first controller build stops before KVM; the braced retry
+passes. This is a fixed private-record analysis with known observer bodies,
+not a general alias/escape summary or permission to remove source stores.

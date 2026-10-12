@@ -599,8 +599,18 @@ and seven JIT bytes. Stock work changes 922/1,011→921/1,019 at unchanged limit
 All 10,214 entry checks, 5,107 full unused-record checks and 744 completed
 re-entries pass with zero errors. First builds, separate native/BPF KVM guests
 and extraction pass. Concurrent/reachable calls and typed lifetime remain open.
-Next compiler question: remove redundant whole-child-record clearing using
-read-before-write analysis while preserving source initialization and repeated use.
+The [child-initialization prototype](../experiments/proto/continuation-child-initialization/README.md)
+uses C++ definite-assignment analysis across pending/resume and child-completion
+edges. All 496 comparisons retain native signed results and source effects,
+including 492 invocations with retained child data. Clearing falls 84→2 stores
+per invocation, with original source initialization retained. Loaded code loses
+138 BPF instructions and 925 JIT bytes; stock work falls 921/1,019→819/917 with
+unchanged limits and 536-byte records. All 20,428 entry checks and 1,488
+completed re-entries pass with zero errors. The stopped controller build and
+successful separate native/BPF KVM attempt remain compressed. General aliases,
+unknown callees, typed lifetime and concurrent entry remain open.
+Next compiler question: pack carried scalar values at their original widths
+while preserving parser results and resumptions.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

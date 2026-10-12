@@ -1,0 +1,5 @@
+variant,minimal_initialization,steps_per_entry,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,outer_own_bytes,inner_own_bytes,child_bytes,total_bytes,child_records,clearing_stores_per_invocation,argument_stores_per_invocation,output_bytes,map_bytes,emitted_inner_call_sites,raw
+101,0,1,745,4067,921,1000000,54,54,1,136,128,272,536,1,84,5,8,7352,2,results/proto-continuation-child-initialization-20261012-02
+116,0,16,824,4407,1019,1000000,66,66,1,136,128,272,536,1,84,5,8,7352,2,results/proto-continuation-child-initialization-20261012-02
+201,1,1,607,3142,819,1000000,56,56,1,136,128,272,536,1,2,5,8,7352,2,results/proto-continuation-child-initialization-20261012-02
+216,1,16,686,3482,917,1000000,68,68,1,136,128,272,536,1,2,5,8,7352,2,results/proto-continuation-child-initialization-20261012-02

@@ -77,6 +77,14 @@ failed source/build log, separately from the 72 passing guest cases in run b.
 The same layout diagnostic applies outside Kbuild; neither occurrence is a
 runtime or verifier failure.
 
+The October 12 [child-initialization prototype](../../experiments/proto/continuation-child-initialization/analysis.md)
+repeats the host C++ diagnostic. Attempt 01 places the object close after two
+unbraced nested loops; Clang 18 rejects the misleading indentation before any
+guest runs. Explicit braces and an explicit return in the inherited unused
+helper-main repair host warnings. Attempt 02 then executes 496 native/BPF
+comparisons and 20,428 entry checks with zero errors. Both raw attempts and
+CSV verdicts remain separate; no warning policy is weakened.
+
 [Double-shift defined counts](double-shift-width-and-defined-count.md) records
 the successful native experiment;
 [analysis failure versus a collected run](analysis-failure-versus-collected-run.md)

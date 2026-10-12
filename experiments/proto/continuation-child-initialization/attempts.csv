@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,comparisons,errors,diagnostic,raw
+1,not-run,not-run,0,host-build,controller nested-loop indentation stopped the host build; inherited unused-main return warning also retained,results/proto-continuation-child-initialization-20261012-01
+2,0,0,496,0,explicit loop braces and unused-function return; separate native/BPF KVM; repeated child state and source effects match,results/proto-continuation-child-initialization-20261012-02
