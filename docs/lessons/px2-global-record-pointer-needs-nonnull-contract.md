@@ -58,6 +58,18 @@ untagged and tagged executable bytes/relocations separate from BTF changes.
 Verify every source call satisfies a proposed contract before transporting it;
 a known nonnull caller does not silently change a global callee's interface.
 
+## Complete-source preparation recurrence, 2026-10-12
+
+The [scoped timer check/CSV](../../experiments/u-imports/cleared-bitmap-source-20261012.md)
+finds both output-address formals non-null from their actual whole-image
+callers. An older isolated unit lacks these facts and rejects nullable output
+memory at96 processed. WK's actual prepared unit carries the checked contracts
+and reaches its real loop rejection at186 instead. Different source inputs
+prevent isolated-rule attribution; both loads reject and neither entry runs.
+Re-preparing an extracted body cannot recover callers already removed from
+that body. Use the complete-source contract boundary when identifying the
+remaining compiler failure; no annotation, source guard or loop cap follows.
+
 ## Related lessons
 
 [Caller work failed first at bound 40](px2-global-record-pointer-caller-exhausts-work.md),

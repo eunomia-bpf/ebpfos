@@ -18,6 +18,13 @@ fixture before/after both admit at94 processed; no original admission gain or
 new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
 pending, real callees and publication/lifetime remain open.
 
+[Timer bitmap source check/CSV](cleared-bitmap-source-20261012.md) uses WK's
+actual prepared core unit with both checked non-null output contracts; real
+KVM reaches the loop rejection at186 processed. An older isolated unit without
+the complete-source facts stops at nullable output memory after96. No bound,
+annotation or admission gain follows; exact selected-bit/word progress and
+array/pointer obligations remain separate.
+
 [Verbose-load recovery/CSV](log-quiet-20261012.md) makes the measurement
 loader retain all saturated8/16/32/64MiB level2 attempts, then retry the same
 object/authority at level1 and record that level. Actual KVM with default

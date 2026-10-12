@@ -1,0 +1,18 @@
+scope,item,value,detail
+isolated,load_rc,-13,real KVM; unchanged limits; original entry never executes
+isolated,processed,96,raw complete verifier trace
+isolated,blocking_reason,nullable output memory,distinct source/preparation inputs; no isolated-rule attribution
+WK_prepared,load_rc,-22,real KVM; unchanged limits; original entry never executes
+WK_prepared,processed,186,raw complete verifier trace
+WK_prepared,blocking_reason,infinite loop at103,distinct source/preparation inputs; no isolated-rule attribution
+source,proved_nonnull_outputs,2,original formals2 and3; actual every-caller inference; physical WK args1 and2
+source,mask_width,32,bit-selection/word-pair proof not implemented; no inserted bound
+original,new_admissions,0,both reject; actual WK preparation needed to reach real loop
+annotations,added,0,manual product total1
+operations,new_KOperation_descriptors,0,existing BSF integer lowering only
+identity,isolated_source,8d45c75a2ea231c0c94c311e2114eae3a87be56e9bf2fde0faa159a5d491d7e8,SHA-256; source/image context exact; canonical assets reused in place
+identity,actual_WK_source,2a8dace8eddbcab373b8f4f283b901b9a1180d22719e088e25abf672011f22fd,SHA-256; source/image context exact; canonical assets reused in place
+identity,isolated_object,7289df23c42ff948748a69a0f82a99b6c0c0a67018c2e60209bc8c1a6db2154e,SHA-256; source/image context exact; canonical assets reused in place
+identity,actual_WK_object,a721d8f729a3d681f1ca3b801dcf8965e4a27ca36698dfeb9ef76a8d2d24a7f5,SHA-256; source/image context exact; canonical assets reused in place
+identity,loader,dbcfb5068bb10025f69c3a027d95b5ae638e8b4b5292c6127634f3c75546cb80,SHA-256; source/image context exact; canonical assets reused in place
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256; source/image context exact; canonical assets reused in place
