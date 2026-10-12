@@ -1,0 +1,220 @@
+member,line_in_preview,record,key,value
+u-bitmap-start-20261012/quiet-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bitmap-start-20261012/quiet-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bitmap-start-20261012/quiet-before.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,rc,-28
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,errno,28
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,stage,load
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,load_instructions,390
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-bitmap-start-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_full,true
+u-bitmap-start-20261012/core-before.json.gz,0,json,rc,-22
+u-bitmap-start-20261012/core-before.json.gz,0,json,errno,22
+u-bitmap-start-20261012/core-before.json.gz,0,json,stage,load
+u-bitmap-start-20261012/core-before.json.gz,0,json,load_instructions,349
+u-bitmap-start-20261012/core-before.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/core-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-start-20261012/core-before.json.gz,0,json,verifier_log_bytes,142807
+u-bitmap-start-20261012/core-before.json.gz,0,json,verifier_log_full,false
+u-bitmap-start-20261012/after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/core-after/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-bitmap-start/core-after/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-bitmap-start/core-after/fields"", ""--report"", ""/workspaces/repository/.build/u-bitmap-start/core-after/sites""], ""rc"": 0}"
+u-bitmap-start-20261012/after-fields.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,rc,-22
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,errno,22
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,stage,load
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,load_instructions,349
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,verifier_log_bytes,20834
+u-bitmap-start-20261012/quiet-before.json.gz,0,json,verifier_log_full,false
+u-bitmap-start-20261012/diff-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-DNARROW_BITMAP_CURSOR"", ""-DBITMAP_INITIAL_CURSOR=2"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_source.c"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/differential/source.bc""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-source.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/diff-source.log.gz,1,field,DBITMAP_INITIAL_CURSOR,"2"","
+u-bitmap-start-20261012/core-after.json.gz,0,json,rc,-28
+u-bitmap-start-20261012/core-after.json.gz,0,json,errno,28
+u-bitmap-start-20261012/core-after.json.gz,0,json,stage,load
+u-bitmap-start-20261012/core-after.json.gz,0,json,load_instructions,390
+u-bitmap-start-20261012/core-after.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/core-after.json.gz,0,json,verifier_log_capacity,67108864
+u-bitmap-start-20261012/core-after.json.gz,0,json,verifier_log_bytes,67108863
+u-bitmap-start-20261012/core-after.json.gz,0,json,verifier_log_full,true
+u-bitmap-start-20261012/before-plugin-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-shared"", ""-fPIC"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-bitmap-start/snapshot/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", "".build/u-bitmap-start/before-cttz.so""], ""rc"": 0}"
+u-bitmap-start-20261012/before-plugin-build.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/before-plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-start-20261012/before-plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-start-20261012/after-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-start/core-after/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/core-after/driver.o""], ""rc"": 0}"
+u-bitmap-start-20261012/after-object.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/after-object.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-start-20261012/after-object.log.gz,1,field,mcpu,"v3"","
+u-bitmap-start-20261012/after-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv.length,16
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[3],host
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[4],-smp
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[5],4
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[6],-m
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[7],1024
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-start/core-guests/bitmap-start-quiet-initramfs.gz
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[12],-append
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-start-20261012/bitmap-start-quiet-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-bitmap-start-20261012/after-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/core-after/types.bc"", ""--entry"", ""xfeature_get_offset"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-start/core-after/driver.bc""], ""rc"": 0}"
+u-bitmap-start-20261012/after-driver.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/core-after.log.gz,3,repeated_observation,occurrences,4
+u-bitmap-start-20261012/core-after.log.gz,3,repeated_observation,last_source_line,18
+u-bitmap-start-20261012/core-after.log.gz,4,repeated_observation,occurrences,4
+u-bitmap-start-20261012/core-after.log.gz,4,repeated_observation,last_source_line,19
+u-bitmap-start-20261012/core-after.log.gz,5,repeated_observation,occurrences,4
+u-bitmap-start-20261012/core-after.log.gz,5,repeated_observation,last_source_line,20
+u-bitmap-start-20261012/core-after.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-bitmap-start-20261012/core-after.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-bitmap-start-20261012/core-after.log.gz,5,observation,text,libbpf: failed to load object '/after.o'
+u-bitmap-start-20261012/before-host.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-bitmap-start/snapshot/tools/componentizer/idioms/test_bitmap_scan_bounds.py"", ""--plugin"", "".build/u-bitmap-start/before-cttz.so"", ""--out"", "".build/u-bitmap-start/before-host""], ""rc"": 1}"
+u-bitmap-start-20261012/before-host.log.gz,1,json_log_field,rc,1
+u-bitmap-start-20261012/before-host.log.gz,9,observation,text,"AssertionError: ('nonzero-initial-cursor', b'CTTZ_LOWERING lowered=1 ctlz=0\n')"
+u-bitmap-start-20261012/before-host.log.gz,9,field,lowered,1
+u-bitmap-start-20261012/before-host.log.gz,9,field,ctlz,0\n')
+u-bitmap-start-20261012/before-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-start/core-before/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/core-before/driver.o""], ""rc"": 0}"
+u-bitmap-start-20261012/before-object.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/before-object.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-start-20261012/before-object.log.gz,1,field,mcpu,"v3"","
+u-bitmap-start-20261012/before-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-start-20261012/host.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-bitmap-start/snapshot/tools/componentizer/idioms/test_bitmap_scan_bounds.py"", ""--plugin"", "".build/u-bitmap-start/cttz.so"", ""--out"", "".build/u-bitmap-start/host""], ""rc"": 0}"
+u-bitmap-start-20261012/host.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,rc,-28
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,errno,28
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,stage,load
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,load_instructions,390
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-bitmap-start-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_full,true
+u-bitmap-start-20261012/core-compile.json.gz,0,json,.length,2
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[0].arm,before
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[0].stage,compiled
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[0].diagnostic,
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[1].arm,after
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[1].stage,compiled
+u-bitmap-start-20261012/core-compile.json.gz,0,json,[1].diagnostic,
+u-bitmap-start-20261012/differential.json.gz,0,json,records,2048
+u-bitmap-start-20261012/differential.json.gz,0,json,differences,0
+u-bitmap-start-20261012/differential.json.gz,0,json,initial_cursor,2
+u-bitmap-start-20261012/differential.json.gz,0,json,ordered_trace_checked,true
+u-bitmap-start-20261012/differential.json.gz,0,json,packet_guards_checked,5
+u-bitmap-start-20261012/differential.json.gz,0,json,annotations_added,0
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv.length,16
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[3],host
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[4],-smp
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[5],4
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[6],-m
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[7],1024
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-start/core-guests/bitmap-start-core-initramfs.gz
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[12],-append
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-start-20261012/bitmap-start-core-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv.length,16
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[3],host
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[4],-smp
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[5],4
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[6],-m
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[7],1024
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-start/differential-guests/bitmap-start-bpf-initramfs.gz
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[12],-append
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-start-20261012/bitmap-start-bpf-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-bitmap-start-20261012/after-plugin-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-shared"", ""-fPIC"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-bitmap-start/snapshot/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", "".build/u-bitmap-start/cttz.so""], ""rc"": 0}"
+u-bitmap-start-20261012/after-plugin-build.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/after-plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-start-20261012/after-plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-start-20261012/diff-bpf-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/differential/source.bc"", ""--entry"", ""bitmap_scan"", ""--out"", ""/workspaces/repository/.build/u-bitmap-start/differential/bpf-source.bc""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-bpf-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,rc,-28
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,errno,28
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,stage,load
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,load_instructions,390
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,global_functions,0
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-bitmap-start-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_full,true
+u-bitmap-start-20261012/quiet-loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", "".build/u-bitmap-start/snapshot/tools/componentizer/whole_kernel/quiet_loader.cpp"", "".build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", "".build/u-system-index-regression/products/field_authority.o"", "".build/u-system-index-regression/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", "".build/u-bitmap-start/quiet-loader""], ""rc"": 0}"
+u-bitmap-start-20261012/quiet-loader-build.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/quiet-loader-build.log.gz,1,field,std,"c++17"","
+u-bitmap-start-20261012/diff-native-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/differential/source.bc"", ""--entry"", ""bitmap_scan"", ""--native"", ""--out"", ""/workspaces/repository/.build/u-bitmap-start/differential/native.bc""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-native-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/differential/bpf""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/before-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-before/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/core-before/types.bc"", ""--entry"", ""xfeature_get_offset"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-start/core-before/driver.bc""], ""rc"": 0}"
+u-bitmap-start-20261012/before-driver.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-before/field-tool"", ""--input"", ""/workspaces/repository/.build/u-bitmap-start/core-before/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-bitmap-start/core-before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-bitmap-start/core-before/fields"", ""--report"", ""/workspaces/repository/.build/u-bitmap-start/core-before/sites""], ""rc"": 0}"
+u-bitmap-start-20261012/before-fields.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/core-before.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-bitmap-start-20261012/core-before.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-bitmap-start-20261012/core-before.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-bitmap-start-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-start/differential/native.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/differential/native.o""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/diff-native-object.log.gz,1,field,relocation-model,"pic"","
+u-bitmap-start-20261012/diff-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-bitmap-start-20261012/diff-native-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv.length,16
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[3],host
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[4],-smp
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[5],4
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[6],-m
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[7],1024
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-start/differential-guests/bitmap-start-native-initramfs.gz
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[12],-append
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-start-20261012/bitmap-start-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-bitmap-start-20261012/core-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/units"", ""--input"", ""/workspaces/repository/.build/u-loop-candidates/units/1391.bc"", ""--out"", ""/workspaces/repository/.build/u-bitmap-start/prepared"", ""--prepare""], ""rc"": 0}"
+u-bitmap-start-20261012/core-prepare.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/core-prepare.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-bitmap-start-20261012/core-prepare.log.gz,2,field,functions,0
+u-bitmap-start-20261012/core-prepare.log.gz,8,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-bitmap-start-20261012/core-prepare.log.gz,8,field,functions,0
+u-bitmap-start-20261012/core-prepare.log.gz,9,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=0
+u-bitmap-start-20261012/core-prepare.log.gz,9,field,functions,0
+u-bitmap-start-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-bitmap-start/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-bitmap-start/differential/native""], ""rc"": 0}"
+u-bitmap-start-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,rc,0
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,errno,22
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,stage,load
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,load_instructions,354
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,global_functions,2
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,verifier_log_bytes,215
+u-bitmap-start-20261012/quiet-after.json.gz,0,json,verifier_log_full,false
+u-bitmap-start-20261012:artifact-counts,0,json,regular_files,75
+u-bitmap-start-20261012:artifact-counts,0,json,member_bytes,14954313
+u-bitmap-start-20261012:artifact-counts,0,json,extensions..gz,75

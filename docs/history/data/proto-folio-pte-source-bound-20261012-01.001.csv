@@ -1,0 +1,381 @@
+member,line_in_preview,record,key,value
+proto-folio-pte-source-bound-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/1.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-folio-pte-source-bound-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-folio-pte-source-bound-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-folio-pte-source-bound-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/0.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/codegen-512.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/512.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/512.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/codegen-512.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/codegen-512.log.gz,1,field,mtriple,"bpf"","
+proto-folio-pte-source-bound-20261012-01/codegen-512.log.gz,1,field,mcpu,"v3"","
+proto-folio-pte-source-bound-20261012-01/codegen-512.log.gz,1,field,filetype,"obj"","
+proto-folio-pte-source-bound-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/sources/folio-pte-source-bound/control.cpp"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/control""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,130,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,318,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,489,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,531,observation,text,"!44 = distinct !DICompileUnit(language: DW_LANG_C11, file: !45, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,534,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,538,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,888,observation,text,"!401 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !402}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1689,observation,text,"!1202 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1203}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1785,observation,text,"!1298 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1299}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1803,observation,text,"!1316 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1317}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,1917,observation,text,"!1430 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,2184,observation,text,"!1697 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,2216,observation,text,"!1729 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,2222,observation,text,"!1735 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-16.log.gz,6116,observation,text,"!5629 = !{i32 0, i32 4133, !""struct rc.error"", !1760}"
+proto-folio-pte-source-bound-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,130,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,318,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,362,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,404,observation,text,"!44 = distinct !DICompileUnit(language: DW_LANG_C11, file: !45, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,407,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,410,observation,text,"!50 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,760,observation,text,"!400 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !401}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1561,observation,text,"!1201 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1202}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1657,observation,text,"!1297 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1298}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1675,observation,text,"!1315 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1316}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,1789,observation,text,"!1429 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,2056,observation,text,"!1696 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,2088,observation,text,"!1728 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,2094,observation,text,"!1734 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-1.log.gz,5988,observation,text,"!5628 = !{i32 0, i32 4133, !""struct rc.error"", !1759}"
+proto-folio-pte-source-bound-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/16.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/compiled-guest/initramfs.gz
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-folio-pte-source-bound-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-folio-pte-source-bound-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/sources/folio-pte-source-bound/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/shape-512.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""512"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/512.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/shape-512.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,99,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7869"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,190,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,196,observation,text,"switch i64 %70, label %invalid.record ["
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,240,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,282,observation,text,"!44 = distinct !DICompileUnit(language: DW_LANG_C11, file: !45, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,285,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,288,observation,text,"!50 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,638,observation,text,"!400 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !401}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1439,observation,text,"!1201 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1202}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1535,observation,text,"!1297 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1298}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1553,observation,text,"!1315 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1316}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1667,observation,text,"!1429 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1934,observation,text,"!1696 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1966,observation,text,"!1728 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,1972,observation,text,"!1734 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-0.log.gz,5866,observation,text,"!5628 = !{i32 0, i32 4133, !""struct rc.error"", !1759}"
+proto-folio-pte-source-bound-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/0.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-folio-pte-source-bound-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-folio-pte-source-bound-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-folio-pte-source-bound-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/native.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-folio-pte-source-bound-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,function,folio_pte_batch
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,native_set_wk_measurement,pending
+proto-folio-pte-source-bound-20261012-01/context.json.gz,0,json,scope,Selected folio extent and PTE page boundary; no native-set registration or full batch
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/native-guest/initramfs.gz
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-folio-pte-source-bound-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-folio-pte-source-bound-20261012-01/stack-512.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/512.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/stack-512.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/source.bc"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,260,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,264,observation,text,"!6 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,267,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,627,observation,text,"!369 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !370}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1428,observation,text,"!1170 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1171}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1524,observation,text,"!1266 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1267}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1542,observation,text,"!1284 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1285}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1656,observation,text,"!1398 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1923,observation,text,"!1665 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1955,observation,text,"!1697 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,1961,observation,text,"!1703 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,5855,observation,text,"!5597 = !{i32 0, i32 4133, !""struct rc.error"", !1728}"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,8388,observation,text,"!8130 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8127, file: !8026, line: 625, baseType: !5, size: 64, offset: 128)"
+proto-folio-pte-source-bound-20261012-01/source-ir.log.gz,12700,observation,text,"!12442 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !7918, file: !7806, line: 100, baseType: !12443, size: 64, offset: 128)"
+proto-folio-pte-source-bound-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/sources/folio-pte-source-bound/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-folio-pte-source-bound-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-folio-pte-source-bound-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/sources/folio-pte-source-bound/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-folio-pte-source-bound-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/16.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-folio-pte-source-bound-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-folio-pte-source-bound-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-folio-pte-source-bound-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-folio-pte-source-bound-20261012-01/native-serial.log.gz,13085,observation,text,PROTO_RESULTS_END
+proto-folio-pte-source-bound-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-folio-pte-source-bound-20261012-01/compiled-serial.log.gz,354,observation,text,PROTO_RESULTS_END
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/512.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,99,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7869"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,196,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,202,observation,text,"switch i64 %76, label %invalid.record ["
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,246,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,288,observation,text,"!44 = distinct !DICompileUnit(language: DW_LANG_C11, file: !45, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,291,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,294,observation,text,"!50 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,644,observation,text,"!400 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !401}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1445,observation,text,"!1201 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1202}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1541,observation,text,"!1297 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1298}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1559,observation,text,"!1315 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1316}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1673,observation,text,"!1429 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1940,observation,text,"!1696 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1972,observation,text,"!1728 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,1978,observation,text,"!1734 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-folio-pte-source-bound-20261012-01/ir-512.log.gz,5872,observation,text,"!5628 = !{i32 0, i32 4133, !""struct rc.error"", !1759}"
+proto-folio-pte-source-bound-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,selected,/tmp/proto-folio-pte-selected.bc
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,original_input,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,function,folio_pte_batch
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,command.length,4
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,command[0],llvm-extract-18
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,command[1],--recursive
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,command[2],--func=folio_pte_batch
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,command[3],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-folio-pte-source-bound-20261012-01/selection.json.gz,0,json,kind,"one derived function, not canonical IR"
+proto-folio-pte-source-bound-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-folio-pte-source-bound-20261012-01/work/1.o""], ""rc"": 0}"
+proto-folio-pte-source-bound-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-folio-pte-source-bound-20261012-01/compiled/1-verifier.log.gz,683,observation,text,Caller passes invalid args into func#2 ('probe_read')
+proto-folio-pte-source-bound-20261012-01/compiled/1-verifier.log.gz,684,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+proto-folio-pte-source-bound-20261012-01/compiled/0-verifier.log.gz,550,observation,text,Caller passes invalid args into func#2 ('probe_read')
+proto-folio-pte-source-bound-20261012-01/compiled/0-verifier.log.gz,551,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,rows,1
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns.length,22
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,1
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0].length,22
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][0],quantum
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][1],id
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][2],order
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][3],offset
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][4],start
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][5],maximum
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][6],pattern
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][7],kind
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][8],pfn
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][9],result
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][10],oracle
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][11],reads
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][12],calls
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][13],pending
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][14],trace_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][15],input_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][16],result_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][17],read_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][18],done_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][19],invalid_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][20],test_run_errors
+proto-folio-pte-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows[0][21],pending_result_errors
+proto-folio-pte-source-bound-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-folio-pte-source-bound-20261012-01/compiled/kernel.log.gz,350,observation,text,"[    1.415721] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-folio-pte-source-bound-20261012-01/compiled/kernel.log.gz,357,observation,text,[    1.432033] busybox (69) used greatest stack depth: 13848 bytes left
+proto-folio-pte-source-bound-20261012-01/compiled/kernel.log.gz,358,observation,text,[    1.436876] busybox (70) used greatest stack depth: 13808 bytes left
+proto-folio-pte-source-bound-20261012-01/compiled/kernel.log.gz,361,observation,text,[    3.664873] control (74) used greatest stack depth: 12904 bytes left
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],512
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],-22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],1
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],-22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],22
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],0
+proto-folio-pte-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],0
+proto-folio-pte-source-bound-20261012-01/compiled/512-verifier.log.gz,568,observation,text,Caller passes invalid args into func#2 ('probe_read')
+proto-folio-pte-source-bound-20261012-01/compiled/512-verifier.log.gz,569,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,63,repeated_observation,occurrences,3
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,63,repeated_observation,last_source_line,193
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,64,repeated_observation,occurrences,3
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,64,repeated_observation,last_source_line,194
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,54,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,63,observation,text,libbpf: prog 'lookup_entry': BPF program load failed: -EINVAL
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,64,observation,text,libbpf: prog 'lookup_entry': failed to load: -EINVAL
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,65,observation,text,libbpf: failed to load object '/0.o'
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,119,observation,text,"libbpf: object '512': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,130,observation,text,libbpf: failed to load object '/512.o'
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,184,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-folio-pte-source-bound-20261012-01/compiled/control.log.gz,195,observation,text,libbpf: failed to load object '/1.o'
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,rows,5616
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns.length,14
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[1],order
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[2],offset
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[3],start
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[4],maximum
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[5],pattern
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[6],kind
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[7],pfn
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[8],result
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[9],traced_result
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[10],expected
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[11],reads
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[12],input_errors
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[13],errors
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.kind.0,1872
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.kind.1,1872
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.kind.2,1872
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.1,3996
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.2,324
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.16,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.8,216
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.4,144
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.17,144
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.9,288
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.512,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.256,180
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.511,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.257,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.129,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.result.128,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1,3996
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2,324
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.16,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.8,216
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4,144
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.17,144
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9,288
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.512,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.256,180
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.511,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.257,36
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.129,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.128,72
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,outcomes.length,5616
+proto-folio-pte-source-bound-20261012-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-folio-pte-source-bound-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-folio-pte-source-bound-20261012-01/native/kernel.log.gz,350,observation,text,"[    1.470718] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-folio-pte-source-bound-20261012-01/native/kernel.log.gz,357,observation,text,[    1.486903] busybox (69) used greatest stack depth: 13848 bytes left
+proto-folio-pte-source-bound-20261012-01/native/kernel.log.gz,358,observation,text,[    1.503589] busybox (72) used greatest stack depth: 13000 bytes left
+proto-folio-pte-source-bound-20261012-01:artifact-counts,0,json,regular_files,77
+proto-folio-pte-source-bound-20261012-01:artifact-counts,0,json,member_bytes,5969217
+proto-folio-pte-source-bound-20261012-01:artifact-counts,0,json,extensions..gz,77
