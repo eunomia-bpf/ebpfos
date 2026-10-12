@@ -275,3 +275,5 @@ U commit `49171034c` then included SC's row too; the attempted withdrawal
 stopped when that row was already committed. SC preserved it and excluded the
 plan from its own commit. Raw `ownership-failure.txt.gz` and the concurrent
 commit diff retain the refusal and attribution; no foreign edit was overwritten.
+
+The [October 12 copy-count scope/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) finds another lane’s staged paths in the shared index. V incorrectly asserted that the whole index contained only its four report paths; the shell then continued after that assertion failed. The explicit-path commit `6b2eb2eff` nevertheless contains exactly those four paths and only V’s plan row. The committed-scope audit is retained in `results/v-unsigned-result-20261012/shared-index-check.json.gz`. Check the selected path set rather than clearing foreign staging, and keep a failed check and its dependent mutation in fail-fast execution.
