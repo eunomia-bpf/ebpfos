@@ -46,6 +46,16 @@ and whole-comparison invocations alongside later controls, as the
 
 ## Related lessons
 
+The 2026-10-12 [protected-CALL check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+repeats this host trap: compiling `asm_file_batch.cpp` as a shared library
+without `EBPFOS_ASM_BATCH_PLUGIN` exports the executable interface, and opt
+reports `Plugin entry point not found`. Building the same frozen source with
+the plugin macro repairs registration. Raw: `results/p-protected-call-20261012/copy-bind.log`
+and `asm-files-plugin-build.log`. The saved WK `build/*.so.gz` files are build
+command logs, not compressed ELF plugins; treating one as a binary produces
+`invalid ELF header` in `copy-optimize-first.log`. The corrected scoped recipe
+loads the existing ELF products in place. Neither failed preparation ran BPF.
+
 [PIC static-library linkage](pic-libbpf-shared-llvm-plugin.md),
 [compiler snapshot layout](frozen-compiler-header-layout.md), and
 [product generator boundary](product-generators.md).

@@ -4,6 +4,7 @@
 #include "asm_object_assembler.h"
 #include "asm_register_results.h"
 #include "asm_caller_registers.h"
+#include "asm_protected_call.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Analysis/TargetLibraryInfo.h"
 #include "llvm/IR/InstIterator.h"
@@ -65,10 +66,11 @@ inline std::set<std::string> memoryLibcallPrototypes(Module &module,
 // Parse each distinct template once. Symbolic operands are inspected while
 // the MCContext still owns them; no assembly spelling selects a translation.
 struct AssemblyCallIndex {
-  struct Template {std::set<std::string> targets,abiTargets;bool singleCall=false;};
+  struct Template {std::set<std::string> targets,abiTargets;bool singleCall=false,protectedCall=false;};
   StringMap<Template> templates;
   std::map<std::string,std::vector<CallInst *>> calls;
   std::set<CallInst *> singleCalls;
+  std::set<CallInst *> protectedCalls;
   std::map<CallInst *,std::set<std::string>> abiCalls;
   explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection,
                              const MachineFeatures &features) {
@@ -136,6 +138,9 @@ struct AssemblyCallIndex {
               }
               if (pure && !target.empty()) {
                 if (configured) configuredTarget=target;
+                if (configured && llvm::count_if(*records,[](const auto &record) {
+                      return record.kind=="__ex_table";
+                    })==1) item.protectedCall=true;
                 item.abiTargets.insert(std::move(target));
               }
             };
@@ -163,6 +168,7 @@ struct AssemblyCallIndex {
       for (auto &name:item.targets) calls[name].push_back(call);
       if (!item.abiTargets.empty()) abiCalls[call]=item.abiTargets;
       if (item.singleCall) singleCalls.insert(call);
+      if (item.protectedCall) protectedCalls.insert(call);
     }
   }
 };
@@ -354,7 +360,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
       if (!binding.created) binding.abi.directionFlagClear&=observed.directionFlagClear;
       if (observed.directionFlagClear) binding.clearCallers.insert(call);
-      if (index.singleCalls.count(call)) {
+      if (index.singleCalls.count(call) || (index.protectedCalls.count(call) &&
+          koperation_data::descriptorId(module,"fault_call"))) {
         binding.calls.push_back(call);
       }
       else ++binding.unresolved;
@@ -712,8 +719,22 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     outcome["abi_failure"]=binding.failure;
     if (memoryPrototypes.count(name)) outcome["abi_source"]="LLVM memory intrinsic runtime C ABI";
     std::string failure=decodeFailure.empty()?binding.failure:decodeFailure;
-    bool success=false;
+    bool success=false;unsigned reboundCalls=0;
     if (failure.empty()) {
+      // Protected native CALLs use the normal compiled-function ABI. Prove
+      // its DF=0 entry/return contract at each eligible source call, rather
+      // than exporting an unknown or set architectural DF across that CALL.
+      if (binding.created && llvm::any_of(binding.calls,[&](CallInst *call) {
+            return index.protectedCalls.count(call);
+          })) {
+        binding.abi.directionFlagClear=true;
+        binding.function->addFnAttr("ebpfos.asm.requires-clear-df");
+        llvm::erase_if(binding.calls,[&](CallInst *call) {
+          if (binding.clearCallers.count(call)) return false;
+          ++binding.unresolved;return true;
+        });
+        outcome["direction_flag_clear_on_entry"]=true;
+      }
       auto *declarationDebug=binding.function->getSubprogram();binding.function->setSubprogram(nullptr);
       FunctionEmitter emitter(*binding.function,decoder,*object);
       success=emitter.emit(instructions,binding.abi,failure,&refusal);
@@ -738,6 +759,15 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
       if (!success) binding.function->setSubprogram(declarationDebug);
       else {
+        if (llvm::none_of(instructions,[&](const auto &item) {
+              StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+              return decoder.opcodes->get(item.inst.getOpcode()).isCall() ||
+                  opcode.starts_with("POPF") || opcode.starts_with("IRET") ||
+                  opcode=="STAC" || opcode=="CLAC";
+            })) binding.function->addFnAttr("ebpfos.asm.preserves-ac");
+        if (binding.created && llvm::any_of(binding.calls,[&](CallInst *call) {
+              return index.protectedCalls.count(call);
+            })) discardUnobservedRegisterResults(*binding.function,binding.calls);
         auto projection=binding.prototype?RegisterResultProjection{}:
             projectRegisterResults(binding.function,binding.abi);
         // The MC body and every return proved the stack-register identity.
@@ -750,7 +780,17 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         debugInfo(*binding.function,*object,symbol,binding.prototype);
         result.definitions.push_back(binding.function);
         changedBindings=true;
+        unsigned protectedBindings=0;
         for (auto *call:binding.calls) {
+          if (index.protectedCalls.count(call)) {
+            std::string owner=call->getFunction()->getName().str();
+            if (rebindProtectedCall(*call,*binding.function,projection,
+                    koperation_data::descriptorId(module,"fault_call"),&features)) {
+              ++protectedBindings;++reboundCalls;
+              reboundOwners.insert(std::move(owner));
+            } else ++binding.unresolved;
+            continue;
+          }
           reboundOwners.insert(call->getFunction()->getName().str());
           auto stack=projectedStackIdentity(*call,projection);
           IRBuilder<> builder(call);
@@ -760,8 +800,11 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           auto *direct=builder.CreateCall(binding.function,arguments);
           direct->setDebugLoc(call->getDebugLoc());
           call->replaceAllUsesWith(projection.reconstruct(builder,*call,direct));call->eraseFromParent();
+          ++reboundCalls;
           if (stack.first) {stack.second->eraseFromParent();if (stack.first->use_empty()) stack.first->eraseFromParent();}
         }
+        if (protectedBindings) outcome["rebound_protected_call_sites"]=protectedBindings;
+        outcome["unresolved_inline_call_sites"]=binding.unresolved;
         if (!projection.inputs.empty()) {
           json::Array identity;
           for (int input:projection.inputs) identity.push_back(input);
@@ -820,7 +863,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           {"prefixes",int64_t(refusal.flags)}};
     outcome["status"]=success?"lifted":"unavailable";
     outcome["direction_flag_clear_on_entry"]=binding.abi.directionFlagClear;
-    outcome["rebound_single_call_sites"]=int64_t(success?binding.calls.size():0);
+    outcome["rebound_single_call_sites"]=int64_t(reboundCalls);
     if (!binding.function && binding.failure=="no observed caller ABI") deferred.push_back(row);
     record(name,std::move(outcome));
   }
@@ -830,7 +873,10 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   } while (changedBindings && !rows.empty());
   for (auto &[name,binding]:bindings)
     if (binding.created && binding.function->isDeclaration() && binding.function->use_empty()) binding.function->eraseFromParent();
-  for (auto &name:reboundOwners) result.reboundCallers.push_back(name);
+  for (auto &name:reboundOwners) {
+    if (auto *function=module.getFunction(name)) closeMergedStackIdentities(*function);
+    result.reboundCallers.push_back(name);
+  }
   if (!result.definitions.empty() && !module.getModuleFlag("Debug Info Version"))
     module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
   SmallPtrSet<Function *,16> seen;

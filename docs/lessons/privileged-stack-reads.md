@@ -23,6 +23,15 @@ initialization. Raw: `results/u-locked-bits-20261011/{stack-policy,r3-state}/`.
 
 ## Root cause
 
+The 2026-10-12 [protected-CALL controls/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+repeats the privileged-load expectation error: recovery skipping a scalar
+stack initialization admits at 14 processed instructions. The repaired
+negative skips a map-value pointer spill and rejects its scalar dereference;
+its positive initializes the spill before either outcome. An intermediate
+caller-stack pointer spill fails a different stock lifetime check,
+`cannot spill pointers to stack into stack frame of the caller`. All these
+controls are load-only. Raw: `results/p-protected-call-20261012/load-controls{,-fixed,-final}/`.
+
 Inference: admission was at risk of being treated as a stronger initialization guarantee than the privileged stock path supplied. Native comparison cannot make undefined source inputs a general proof.
 
 ## Options and trade-offs

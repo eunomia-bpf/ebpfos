@@ -27,6 +27,13 @@ image production. No KVM or whole-image verdict is claimed by this recovery.
 
 ## Root cause
 
+The 2026-10-12 [protected-CALL check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+retains an incomplete launch whose background process produced only make's
+directory-entry lines before the tool session ended. A foreground build in
+the reusable owned output, awaited to exit zero, supplies the test image;
+the launch log alone supplies no build or guest result. Raw:
+`results/p-protected-call-20261012/kernel-build{,-awaited}.log`.
+
 The June report identifies an incomplete intermediate and missing source dependencies. The October records identify restored timestamps and environment-only pass inputs that hid variant changes from Kbuild. Inference: an existing output was treated as evidence of a completed build of the intended inputs.
 
 ## Options and trade-offs

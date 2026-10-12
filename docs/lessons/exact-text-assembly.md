@@ -10,6 +10,15 @@ The [September 8 pointer-storage review](https://github.com/eunomia-bpf/ebpfos/b
 
 ## Root cause
 
+The 2026-10-12 [protected-CALL compiler check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+records an LLVM 18 BPF encoding trap. Splitting a label-relative branch into
+`.byte`, `.short` and `.long` emits an incorrect offset/immediate, while one
+packed `.8byte` expression emits the intended ordinary branch and leaves the
+real CALL relocation intact. LLVM also merges identical recovery blocks,
+placing one behind its CALL. A forward MAY_GOTO to an ordinary local JA stub
+preserves both verifier-visible successors independent of that block layout.
+Raw: `results/p-protected-call-20261012/encoding/` and `family-merged/`.
+
 Inference: matching syntax treated the source spelling as the contract. The machine instruction and its constraints, memory effects, condition codes and kernel section conventions are the contract.
 
 The [October 10 encoded-refusal report/CSV](../../experiments/p-asm-files/encoded-refusals-20261010.csv), raw `results/p-encoded-refusals-20261010.tar.gz` (expanded `results/p-encoded-refusals-20261010/`), records a distinct diagnostic trap. Linux writes TPAUSE and XSHA256 as byte directives. The LLVM 18 recording streamer sees data, while the assembled-object disassembler identifies both opcodes and the lifting attempt records their unsupported effects. Re-parsing the template for a residual diagnostic lost that result and reported a generic parse failure. The diagnostic now keeps the failed decoder/lifter result when the second parser reports no instructions; it matches no assembly text and grants no lowering. Seven host methods cover encoded instructions, truncated bytes, entry-state failures and existing prefix/refusal behavior. Scoped checks of both original bodies leave intermediate IR byte-identical and both uncompiled. No new KVM execution or admission follows; the instruction effects remain unresolved.

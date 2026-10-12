@@ -8,6 +8,15 @@ The [June 14 report integration record](https://github.com/eunomia-bpf/ebpfos/bl
 
 ## Root cause
 
+The 2026-10-12 [protected-CALL differential/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+repeats this integration trap: the runner completed native/BPF comparison and
+load-only admission, then raised `KeyError: protected-calls` while writing the
+instruction list. Adding the family to that list repairs future reporting.
+The corrected original summary statement was executed against the retained
+1,024 equal pairs, with return invariants rechecked, without another guest.
+The failed runner exit remains in `results/p-protected-call-20261012/family-final-run.log`;
+`family-final/summary-recovery.json` records that separate recovery.
+
 The execution dependency graph and report’s selected artifact set evolved separately. The report directly identifies the omitted executed files.
 
 ## Options and trade-offs

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/Function.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Metadata.h"
@@ -42,6 +43,26 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
       llvm::dyn_cast<llvm::ConstantAsMetadata>(record->getOperand(0)) : nullptr;
   auto *id = operand ? llvm::dyn_cast<llvm::ConstantInt>(operand->getValue()) : nullptr;
   return id && id->getType()->isIntegerTy(32) ? id->getZExtValue() : 0;
+}
+
+// Compiler-emitted direct CALLs keep their actual compiled target as an
+// operand, including through extraction. The result belongs to that callee,
+// not to the exception annotation descriptor.
+inline llvm::Function *protectedCallTarget(llvm::CallBase &call) {
+  auto *branch=llvm::dyn_cast<llvm::CallBrInst>(&call);
+  auto *assembly=llvm::dyn_cast<llvm::InlineAsm>(call.getCalledOperand());
+  auto *record=existingKoperationMetadata(call,"ebpfos.asm.protected-call");
+  if (!branch || !assembly || !assembly->hasSideEffects() || !record ||
+      record->getNumOperands()!=2 || call.arg_empty()) return nullptr;
+  auto *target=llvm::dyn_cast<llvm::ValueAsMetadata>(record->getOperand(0));
+  auto *id=llvm::mdconst::dyn_extract<llvm::ConstantInt>(record->getOperand(1));
+  auto *function=target?llvm::dyn_cast<llvm::Function>(target->getValue()):nullptr;
+  if (!function || !id || !id->getType()->isIntegerTy(32) || !id->getZExtValue() ||
+      call.getArgOperand(0)!=function || call.arg_size()!=function->arg_size()+1 ||
+      call.getType()!=function->getReturnType()) return nullptr;
+  for (unsigned i=0;i<function->arg_size();++i)
+    if (call.getArgOperand(i+1)->getType()!=function->getArg(i)->getType()) return nullptr;
+  return function;
 }
 // Retain a complete source fact for an argument-free instruction snapshot.
 // Its memory clobber still orders the invocation; this marker only excludes

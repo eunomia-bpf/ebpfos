@@ -74,6 +74,15 @@ List all read/written registers, flags and bytes, plus atomic/context requiremen
 
 ## Related lessons
 
+The 2026-10-12 [protected-CALL controls/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
+expose a runtime effect beyond registers: ordinary MAY_GOTO carries a timed
+escape when it participates in a loop. A zero-byte exception annotation must
+not borrow that termination guarantee. A forward fault edge can still cycle
+through a backward recovery JA. The annotation now rejects nonzero SCCs from
+the stock CFG analysis; ordinary MAY_GOTO keeps its timed machinery. Raw:
+`results/p-protected-call-20261012/load-controls-scc/`. Both cycle controls
+are load-only; no fault or infinite native loop is executed.
+
 [llvm fence](llvm-fence.md), [execution context](execution-context.md), [assembly stack and vectors](assembly-stack-and-vectors.md).
 
 

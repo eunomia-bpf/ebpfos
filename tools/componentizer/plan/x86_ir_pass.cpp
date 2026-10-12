@@ -81,7 +81,8 @@ struct LowerMemory : PassInfoMixin<LowerMemory> {
       for (Instruction &instruction : instructions(function))
         if (auto *call = dyn_cast<CallBase>(&instruction))
           if (isa<InlineAsm>(call->getCalledOperand()) &&
-              !ebpfos::koperationFunction(*call)) sites.push_back(call);
+              !ebpfos::koperationFunction(*call) &&
+              !ebpfos::protectedCallTarget(*call)) sites.push_back(call);
     unsigned changed = 0;
     SmallPtrSet<const Instruction *, 32> privateBitAccesses;
     for (CallBase *call : sites) {
@@ -1312,7 +1313,7 @@ struct Lower : PassInfoMixin<Lower> {
           if (!assembly) continue;
           // Compiler-emitted BPF proof calls already have an instruction ABI.
           // Do not feed the new helper's calls back to the x86 source lifter.
-          if (ebpfos::koperationFunction(*call)) continue;
+          if (ebpfos::koperationFunction(*call) || ebpfos::protectedCallTarget(*call)) continue;
           if (x86Source && liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
             ++changed; continue;
           }

@@ -4,7 +4,9 @@
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/IR/CFG.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "asm_register_progress.h"
+#include "koperation_result.h"
 
 namespace asm_lifter {
 inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {
@@ -45,6 +47,55 @@ struct RegisterResultProjection {
   }
 };
 
+// A register entry without a source C prototype acquires its result ABI from
+// its observed callers. Discard only fields that every compatible caller
+// leaves unobserved; an escaping aggregate retains the complete ABI. The body
+// and all its effects remain present. Unbound callers keep their assembly.
+inline void discardUnobservedRegisterResults(Function &function,
+    ArrayRef<CallInst *> callers) {
+  auto *structure=dyn_cast<StructType>(function.getReturnType());
+  if (!structure || !function.use_empty() || callers.empty() ||
+      !function.hasFnAttribute("ebpfos.asm.register-abi")) return;
+  std::set<unsigned> observed;
+  for (auto *call:callers) {
+    if (call->getType()!=structure) return;
+    // Clang merges alternative source calls before extracting their results.
+    // Follow aggregate transport, retaining every field if it escapes instead
+    // of treating an unexamined PHI/select as an unobserved result.
+    SmallVector<Value *> pending{call};SmallPtrSet<Value *,16> visited;
+    while (!pending.empty()) {
+      Value *value=pending.pop_back_val();if (!visited.insert(value).second) continue;
+      for (User *user:value->users()) {
+        if (isa<DbgInfoIntrinsic>(user)) continue;
+        if (auto *phi=dyn_cast<PHINode>(user)) {
+          if (phi->getType()!=structure) return;
+          pending.push_back(phi);continue;
+        }
+        if (auto *select=dyn_cast<SelectInst>(user)) {
+          if (select->getCondition()==value || select->getType()!=structure) return;
+          pending.push_back(select);continue;
+        }
+        auto *extract=dyn_cast<ExtractValueInst>(user);
+        if (!extract || extract->getNumIndices()!=1) return;
+        if (!extract->use_empty()) observed.insert(extract->getIndices()[0]);
+      }
+    }
+  }
+  SmallVector<Metadata *> discarded;
+  for (unsigned i=0;i<structure->getNumElements();++i) {
+    if (observed.count(i)) continue;
+    discarded.push_back(ConstantAsMetadata::get(ConstantInt::get(
+        Type::getInt32Ty(function.getContext()),i)));
+    for (auto &block:function) if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+      IRBuilder<> builder(ret);
+      ret->setOperand(0,builder.CreateInsertValue(ret->getReturnValue(),
+          PoisonValue::get(structure->getElementType(i)),i));
+    }
+  }
+  if (!discarded.empty()) function.setMetadata("ebpfos.asm.unobserved-results",
+      MDNode::get(function.getContext(),discarded));
+}
+
 // Register constraints can include outputs that merely forward an input,
 // such as the balanced stack register in ASM_CALL_CONSTRAINT. Prove identity
 // from the lifted SSA at every return. No register name selects this rule.
@@ -69,6 +120,11 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
   // Constant operands that encoded the CALL target have no register state
   // in the decoded callee. Drop them even when every result is retained.
   bool changed=!abi.encodingInputs.empty();
+  std::set<unsigned> discarded;
+  if (auto *record=function->getMetadata("ebpfos.asm.unobserved-results"))
+    for (const auto &operand:record->operands())
+      if (auto *index=mdconst::dyn_extract<ConstantInt>(operand))
+        discarded.insert(index->getZExtValue());
   for (unsigned i=0;i<count;++i) {
     Argument *identity=nullptr;bool same=true;
     for (auto *ret:returns) {
@@ -79,8 +135,10 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
     Constant *constant=nullptr;bool fixed=true;
     for (auto *ret:returns) {
       Value *value=element(ret,i);
-      Constant *observed=value?values.getConstant(value,ret):nullptr;
-      if ((!isa_and_nonnull<ConstantInt>(observed) && !isa_and_nonnull<ConstantPointerNull>(observed)) ||
+      Constant *observed=discarded.count(i) && isa_and_nonnull<PoisonValue>(value)?
+          cast<Constant>(value):value?values.getConstant(value,ret):nullptr;
+      if ((!isa_and_nonnull<ConstantInt>(observed) && !isa_and_nonnull<ConstantPointerNull>(observed) &&
+           !(discarded.count(i) && isa_and_nonnull<PoisonValue>(observed))) ||
           (constant && constant!=observed)) {fixed=false;break;}
       constant=observed;
     }
@@ -324,6 +382,11 @@ inline unsigned closeMergedStackIdentities(Function &function) {
                 (assembly->getConstraintString().empty() || assembly->getConstraintString()=="~{memory}")) continue;
             auto *target=call->getCalledFunction();
             if (target && target->hasFnAttribute("ebpfos.asm.stack-identity") && target->hasFnAttribute(Attribute::AlwaysInline)) continue;
+            return finish(false);
+          }
+          if (auto *branch=dyn_cast<CallBrInst>(&instruction)) {
+            auto *target=ebpfos::protectedCallTarget(*branch);
+            if (target && target->hasFnAttribute("ebpfos.asm.stack-identity")) continue;
             return finish(false);
           }
           if (isa<CallBase>(instruction) || isa<AllocaInst>(instruction) || instruction.mayHaveSideEffects()) return finish(false);

@@ -133,7 +133,8 @@ struct RequireLoweredInlineAssembly : PassInfoMixin<RequireLoweredInlineAssembly
     for (Function &function:module) for (Instruction &instruction:instructions(function)) {
       auto *call=dyn_cast<CallBase>(&instruction); if (!call) continue;
       auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
-      if (!assembly || assembly->getAsmString().empty() || ebpfos::koperationFunction(*call)) continue;
+      if (!assembly || assembly->getAsmString().empty() || ebpfos::koperationFunction(*call) ||
+          ebpfos::protectedCallTarget(*call)) continue;
       // This is a compiler diagnostic, not a replacement for the instruction
       // or its fault path. Existing KOperation proof bytes remain untouched.
       if (!first) first=call;

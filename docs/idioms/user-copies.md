@@ -68,6 +68,15 @@ remaining qwords to bytes and retries bytes. The configured CPU selects the
 actual alternative (currently neither FSRM nor ERMS), including the real
 `rep_movs_alternative` call and its exception edge.
 
+Protected direct CALLs keep an ordinary relocated BPF call to the compiled
+callee. The `fault_call` annotation exposes both outcomes through stock
+MAY_GOTO; native emission attaches exact type 3 to the CALL. Ordinary BPF
+jumps carry the recovery continuation, including shared recovery blocks.
+The annotation supplies no memory authority. Its branch must be outside
+cycles in the stock SCC result: zero-byte native emission cannot replace
+MAY_GOTO's timed-loop escape. Private-stack, tail-call-reachable and call-thunk
+modes remain refused. [CALL family and controls](../../experiments/p-asm-files/protected-call-20261012.md).
+
 STAC/CLAC's empty acquired reference means only “CLAC is owed”; it supplies
 no address authority, saved flags, nesting guarantee or ambient AC proof.
 Kernel-nofault and user-copy operands retain distinct memory contracts.
