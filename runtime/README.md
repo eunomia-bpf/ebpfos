@@ -59,6 +59,17 @@ and complete inventory membership. This supplies entry-graph publication,
 with independent instruction patches, after-handoff loading, full-context
 integration and old-text retirement still open.
 
+`compiled/effects.c` journals stable export-registration cells with ordered
+abort inverses and per-version ownership. `execution_effects.c` applies,
+reverses, publishes and unregisters them under the entry inventory writer
+after a fresh closed drain. Abort preserves completed source work; removal
+does not resurrect a predecessor or clear a successor's registrations.
+[KVM analysis/CSVs](../experiments/rt-component-runtime/effects-analysis.md)
+exercise both real min/max exports, partial reversal and current/superseded
+removal. This covers runtime export publication; source callback/timer/work
+register/unregister idioms and code reclamation remain open. Targets require
+owner-supplied admitted executable references and complete typed target sets.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

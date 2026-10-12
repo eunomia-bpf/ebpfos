@@ -62,6 +62,25 @@ costs compiler/runtime work under [Design Safety](../design.md#safety).
 The measured finite two-invocation setup retires no code and proves no
 unbounded producer termination; approved store checks do not discharge it.
 
+## Compiled export-registration removal, October 12
+
+[RT's journal measurement](../../experiments/rt-component-runtime/effects-analysis.md)
+records the runtime's two min/max export bindings in product C compiled to
+admitted eBPF. Separate KVM guests match eight publications, 16 aborts,
+eight partial reversals, eight superseded removals and one current removal,
+with 552 source/entry and 2,992 journal observations. Superseded removal
+preserves the successor's cells; current removal unregisters both and keeps
+admission closed. The abort inverse is the validated post-drain predecessor;
+the published unregister inverse does not resurrect that predecessor.
+
+This target has no source callback/timer/work/ops registration, so the result
+does not establish paired-idiom discovery, deadlines, callback multiplicity,
+producer shutdown or general reference retirement. Both code graphs remain
+resident. A registration journal and a zero execution inventory still leave
+executable/address/future-producer references to account for. The result adds
+no rule or ordinary-call counter; its analysis retains the actual admission
+failures and fixes separately from this registration-lifetime scope.
+
 ## Decision and rule location
 
 [Design Safety effect ledger and quiescence](../design.md) owns retirement; [switching obligations](../idioms/component-switching.md) states contexts and liveness requirements.

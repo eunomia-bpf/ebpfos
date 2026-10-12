@@ -144,3 +144,20 @@ code patching/loading, full scheduling integration and retirement remain open.
 python3 experiments/rt-component-runtime/run_switch.py --out results/rt-switch-NEW
 python3 experiments/rt-component-runtime/extract_switch.py --run results/rt-switch-NEW
 ```
+
+The [export-journal measurement](effects-analysis.md), with [key CSV](effects.csv),
+[source/entry observations](effects-cases.csv) and [all journal records](effects-journals.csv),
+adds compiled recording, rebinding, partial abort and removal of the runtime's
+two min/max export registrations. Separate KVM guests match 552 observations,
+2,992 journal observations, 16 aborts (eight partial reversals), eight
+superseded removals and one current removal, preserving completed source work.
+The existing publication differential passes again. Min/max has no source
+callback/timer/work/ops registrations; their paired-idiom ledger coverage and
+layout migration remain open. Registration removal does not retire code.
+
+```sh
+python3 experiments/rt-component-runtime/run_switch.py --effects --out results/rt-effects-NEW
+python3 experiments/rt-component-runtime/run_switch.py --out results/rt-effects-regression-NEW
+python3 experiments/rt-component-runtime/extract_switch.py --effects --run results/rt-effects-NEW \
+  --regression results/rt-effects-regression-NEW
+```

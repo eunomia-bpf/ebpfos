@@ -29,7 +29,7 @@ def main():
     control=HERE/('admission_control.cpp' if args.admission else 'boundary_control.cpp')
     try:
         for path in [Path(__file__), HERE/'run_minmax.py',HERE/'boundary_fixture.h',HERE/'boundary_fixture.c',control,
-                     HERE/'minmax_fixture.h',ROOT/'runtime/compiled/execution.c',ROOT/'runtime/compiled/execution.h',
+                     HERE/'minmax_fixture.h',ROOT/'runtime/compiled/execution.c',ROOT/'runtime/compiled/execution.h',ROOT/'runtime/compiled/execution_writer.h',
                      ROOT/'runtime/compiled/drain.c',ROOT/'runtime/compiled/drain.h',ROOT/'runtime/compiled/link.h',
                      tools/'elf_prepare.cpp',tools/'elf_link.cpp',tools/'loaded_exports.h',tools/'loaded_exports.cpp']:
             packed(out/(path.name+'.gz'),path.read_bytes())

@@ -19,6 +19,7 @@ from run_minmax import command, packed, restore_compiler, CANONICAL, ROOT, HERE
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--effects',action='store_true',help='journal both actual export bindings, abort partial rebinds and unregister versions')
     parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-01')
     parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-boundary-records-20261012-06')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
@@ -28,6 +29,8 @@ def main():
         for path in [Path(__file__),HERE/'run_minmax.py',HERE/'switch_fixture.h',HERE/'switch_fixture.c',
                      HERE/'switch_segment.c',HERE/'switch_bench.c',HERE/'switch_control.cpp',HERE/'minmax_fixture.h',
                      *[ROOT/f'runtime/compiled/{unit}.{suffix}' for unit in ('execution','drain','link') for suffix in ('c','h')],
+                     ROOT/'runtime/compiled/execution_writer.h',
+                     *([ROOT/'runtime/compiled/effects.h',ROOT/'runtime/compiled/effects.c',ROOT/'runtime/compiled/execution_effects.c'] if args.effects else []),
                      *[tools/name for name in ('elf_prepare.cpp','elf_link.cpp','version_object.cpp','runtime_contract.cpp','loaded_exports.cpp','loaded_exports.h')]]:
             packed(out/(path.name+'.gz'),path.read_bytes())
         record=restore_compiler(args.compiler_run,work/'compiler')
@@ -35,6 +38,8 @@ def main():
         source=work/'source.bc';source.write_bytes(gzip.decompress((args.source_run/'source.bc.gz').read_bytes()))
         packed(out/'source.bc.gz',source.read_bytes())
         common=['clang-18','-O2','-g','-fshort-wchar','-fno-vectorize','-fno-slp-vectorize']
+        effect_flags=['-DRT_SWITCH_EFFECTS'] if args.effects else []
+        common+=effect_flags
         flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter'],text=True))
         includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
         library=args.kernel_build.parent/'source/tools/lib/bpf/libbpf.a'
@@ -75,7 +80,7 @@ def main():
             command(out,[work/'version-object',current,work/(unit+'-names.bc'),unit+'_'],unit+'-names')
             emit(unit,work/(unit+'-names.bc'))
         units=[];native=[]
-        for name in ('execution','drain','link'):
+        for name in ('execution','drain','link')+ (('effects','execution_effects') if args.effects else ()):
             path=ROOT/f'runtime/compiled/{name}.c'
             command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
             command(out,[*common,'-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
@@ -115,13 +120,13 @@ def main():
             for suffix in ('.bin','.json'):packed(out/(stem+suffix+'.gz'),(work/(stem+suffix)).read_bytes())
             if (work/(stem+'.bin')).read_bytes()!=(work/(f'contract-v1-{method}.bin')).read_bytes():
                 raise RuntimeError('Linux source contract mismatch: '+method)
-        command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*includes,HERE/'switch_control.cpp',
+        command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*effect_flags,*includes,HERE/'switch_control.cpp',
                      tools/'loaded_exports.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'control')
         command(out,['clang-18','--version'],'compiler-version')
         image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(compiler_run=str(args.compiler_run),compiler=record['compiler'],stages=record['lowering_stages'],
             source_run=str(args.source_run),image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
-            scope='Two resident typed caller graphs, compiled close/drain/publication, unchanged shared layout; no text retirement.'),indent=2).encode())
+            effects=args.effects,scope='Two resident typed caller graphs, compiled close/drain/publication'+ (' with export-registration journals, partial rollback and removal' if args.effects else '')+', unchanged shared layout; no text retirement.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('rt_switch_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):

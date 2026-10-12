@@ -78,11 +78,24 @@ SEC("syscall") int rt_switch_worker(const struct rt_switch_request *request)
   * source call sites; no ordinary call queries this binding. */
  ebpfos_u64 selected = rt_switch_data.slots[slot].record.code_version;
  int result;
+#ifdef RT_SWITCH_EFFECTS
+ unsigned int method=request->pad;
+ if (method>1) result=-22;
+ else if (rt_switch_data.exports.cells[method].owner!=selected) result=-116;
+ else if (selected==rt_switch_data.providers[0].version &&
+          rt_switch_data.exports.cells[method].target==rt_switch_data.export_targets[0][method])
+  result=method ? rt_segment_v1_max(request) : rt_segment_v1(request);
+ else if (selected==rt_switch_data.providers[1].version &&
+          rt_switch_data.exports.cells[method].target==rt_switch_data.export_targets[1][method])
+  result=method ? rt_segment_v2_max(request) : rt_segment_v2(request);
+ else result=-95;
+#else
  if (selected == rt_switch_data.providers[0].version)
   result = request->pad ? rt_segment_v1_max(request) : rt_segment_v1(request);
  else if (selected == rt_switch_data.providers[1].version)
   result = request->pad ? rt_segment_v2_max(request) : rt_segment_v2(request);
  else result = -95;
+#endif
  /* Both version-specific source and caller frames have returned before the
   * independent handover clears their record. */
  ctx.result = -11;
@@ -110,9 +123,36 @@ SEC("syscall") int rt_switch_control(const struct rt_switch_request *request)
   int error = ebpfos_link_consider(&rt_switch_data.selection, &provider->contract, provider->version);
   return error ? error : ebpfos_link_finish(&rt_switch_data.selection);
  }
- if (request->operation == 7)
+ if (request->operation == 7) {
+#ifdef RT_SWITCH_EFFECTS
+  if (request->slot>1) return -22;
+  return ebpfos_execution_publish_effects(&rt_switch_data.inventory,&rt_switch_data.binding,
+   &rt_switch_data.scan,&rt_switch_data.selection,&rt_switch_data.ledgers[request->slot],&rt_switch_data.exports);
+#else
   return ebpfos_execution_publish(&rt_switch_data.inventory, &rt_switch_data.binding,
                                    &rt_switch_data.scan, &rt_switch_data.selection);
+#endif
+ }
+#ifdef RT_SWITCH_EFFECTS
+ if (request->operation==8) {
+  unsigned int version=request->slot, fault=request->pad;
+  if (version>1 || fault>2) return -22;
+  struct ebpfos_effect_ledger *ledger=&rt_switch_data.ledgers[version];
+  int error=ebpfos_effect_begin(ledger,rt_switch_data.providers[version].version,2);
+  if (!error) error=ebpfos_effect_record(ledger,&rt_switch_data.exports,0,rt_switch_data.export_targets[version][0]);
+  if (!error) error=ebpfos_effect_record(ledger,&rt_switch_data.exports,1,rt_switch_data.export_targets[version][1]);
+  /* Test-owned corrupt preparation. No failure-injection operation exists in
+   * the product ledger or publisher. The stale inverse at 0/1 exercises a
+   * refusal before any write / after one real binding write respectively. */
+  if (!error && fault) ledger->records[fault-1].before.target^=1;
+  return error;
+ }
+ if (request->operation==9) {
+  if (request->slot>1) return -22;
+  return ebpfos_execution_remove_effects(&rt_switch_data.inventory,&rt_switch_data.binding,
+   &rt_switch_data.scan,&rt_switch_data.ledgers[request->slot],&rt_switch_data.exports);
+ }
+#endif
  long long snapshot = ebpfos_execution_snapshot(&rt_switch_data.inventory);
  if (snapshot < 0) return (int)snapshot;
  ebpfos_u64 generation = snapshot;
