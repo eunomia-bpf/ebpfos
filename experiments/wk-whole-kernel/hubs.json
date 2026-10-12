@@ -5,8 +5,8 @@
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "978a55b226760c17c079271c9350ecdd5f9e069fcd2fcb32d406e0d56626eee4",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T011302723327Z",
+        "compilation_cache_key": "f8aa1f94913ac861133f874f524012364d4a91a2fdc42b751a93a621fbfae2d0",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T005630747204Z",
         "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
@@ -32,8 +32,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "81ed625749569a6f711296abd60c2b322eeb5d45fcc8c60ee8fa0ebb1a74e592",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T011302723327Z",
+        "compilation_cache_key": "40e8ecc07740cb3282935f33ec537835e0e965fb92db88c14e9ce6f33d602589",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T005630747204Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -44,7 +44,7 @@
         "instructions": 91,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "2612e8150c4fad4042500c55b92d1e03d7b0e2fc22a658daf9a6a0d64f17297e",
+        "preparation_cache_key": "daed2b420baa893a351ae4c3993705242da7708ba21719adcbad8e6189f7f691",
         "preparation_cached": true,
         "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
@@ -112,8 +112,8 @@
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
-        "compilation_cache_key": "de0a664331f0c7d45c0ec7ec09d575ba0f26d3c31d1495a94e3c85dada9d94ce",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T011302723327Z",
+        "compilation_cache_key": "345d45a7881ed498a52737d9b64f78bd178c88eb809e253a8c741c4b99a1aa52",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T005630747204Z",
         "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
@@ -139,8 +139,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "e7e81bc3aa4f4eb96aa0965230ddec449c2d780ce4e2c9650469f1c193ad061e",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T011302723327Z",
+        "compilation_cache_key": "edef503bd26e8f579e41aa45196de4d09894bb1eb05a9b74f07862f4aea0360f",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T005630747204Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -151,7 +151,7 @@
         "instructions": 205,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "2693247f61d80f4b704b5eb80cb2d68a3072828d710fd1eaf9ebb6784cc03e73",
+        "preparation_cache_key": "661d039b2a60a5e97d0e718e17bce8296dfe0e22ab829c4f5fa6d6359915adaa",
         "preparation_cached": true,
         "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
@@ -166,6 +166,6 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "raw": "results/wk-hubs-20261012T013818152555Z",
-  "note": "Pushed rules `0123209afe4a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T013818152555Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T013939797303Z",
+  "note": "Pushed rules `784b4f6f15f2`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T013939797303Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
