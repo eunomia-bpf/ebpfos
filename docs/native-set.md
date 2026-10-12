@@ -189,6 +189,7 @@ as a satisfied dependency.
 | `ktime_get_real_ts64` | 13,201 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `fwnode_get_next_child_node` | 13,200 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `ktime_get` | 13,200 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
+| `ktime_get_ts64` | 12,866 compiled original roots blocked in joined `wk-20261012T212637Z`: types: LLVM ERROR: unresolved indirect call target set before BPF code generation; original low-level monotonic timespec reader | SC |
 | `strnlen_user` | 13,200 compiled roots blocked: assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
 | `__next_mem_range` | 13,199 compiled roots blocked: codegen: unsupported argument ABI | V |
 | `__ns_ref_active_get` | 13,199 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
@@ -227,6 +228,8 @@ as a satisfied dependency.
 | `trace_init_iter` | 13,197 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
+
+The joined native wave adds only `ktime_get_ts64`, giving **170 functions currently declared**. The adjacent clock getters were already selected; all three remain uncompiled in this wave. [Current ranks, named compiler delta and CSV](history/wk-runs/wk-20261012T212637Z-compiled-name-delta.md). This declaration is not a registration or an admission gain.
 
 The ranked extension contains 44 additional original-source functions: **50 functions in the initial ranked extension**, including the first six. Counts are overlapping compiled roots blocked in completed `wk-20261012T115821Z`; every added entry has no admitted eBPF form in that cohort. [Ranking/CSV and accounting evidence](history/wk-runs/wk-native-set-accounting-20261012.md). Native registration and admission gains remain pending; these counts are not projected gains.
 
@@ -295,7 +298,7 @@ admission and closure-complete counts remain pending.
 
 The [memory boundary correction/CSV](../experiments/p-asm-files/native-memory-selection-20261012.md)
 consolidates five entries under the original public `memcpy`, `memmove` and
-`memset` boundaries, giving **169 functions currently declared**. Their
+`memset` boundaries, giving **169 functions after that correction**. Their
 `__memcpy`, `__memmove` and `__memset` source aliases map to those same native
 entries; they are not additional bodies. Local `memcpy_orig`/`memset_orig`
 stay inside the original CPU-alternative dispatchers and are not imported

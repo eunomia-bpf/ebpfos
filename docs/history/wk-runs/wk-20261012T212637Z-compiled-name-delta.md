@@ -1,0 +1,15 @@
+# Joined native-wave compilation and named context delta
+
+Raw: `results/wk-20261012T212637Z/`, specifically `compiled-context-delta-readback.py.gz`, `compiled-context-delta-readback.json.gz` and `compiler-checkpoint.json.gz`. [CSV extract](wk-20261012T212637Z-compiled-name-delta.csv).
+
+All 21,598 prepared terminal rows and all 20,965 original names are present. Independent name-set projection agrees with the joined controller checkpoint: **18,314 originals compile**, plus 535 auxiliary bodies (18,849 total). Nine original entries and two auxiliary APIC entries remain original native kfunc bodies, outside eBPF compile/admission counts. Only actual compiler-recorded imports satisfy caller dependencies; other declared names remain blockers.
+
+Versus completed `wk-20261012T163930Z`, the original compilation projection changes **+5: twelve gained, seven moved to the native set, zero other losses**. Canonical IR and source BTF match. Compiler, prepared call boundaries and guest descriptor context changed, so this is a cohort/context comparison, with no isolated-rule attribution. The strict same-image/BTF compiler comparator has no matching completed baseline. The CSV names every change; no gain is credited as verifier admission.
+
+BusyBox compilation changes from 830 to **828/1,012**, with all trace names matched. This is a host compilation projection. New own-body admissions, closure-complete totals and native-aware BusyBox admission remain pending; the last completed closure result is 53/1,012. No entry execution is claimed.
+
+Compiler causes are ranked without crossing idiom sets: unresolved indirect targets lead with 2,204 original functions; CLI assembly has 86, stack limits 44, STI assembly 42, and unimplemented-opcode refusals zero. 12,998 compiled original roots have an uncompiled source body in their recorded closure. Source dependency counts use the actual joined source/emitted-call graph and compiler-recorded native edges, and overlap. They are not verifier outcomes or predicted gains. The full compiler checkpoint and its adjacent run analysis/CSV retain the complete ranks.
+
+The highest low-level timekeeping blockers are `ktime_get_real_ts64` (12,867 compiled original roots), `ktime_get` and `ktime_get_ts64` (12,866 each), all refusing unresolved indirect targets before BPF generation. The first two are already declared. Add only `ktime_get_ts64`, the existing out-of-line monotonic timespec reader, owned by SC. Its original `void(struct timespec64 *)` boundary preserves the seqcount-consistent snapshot and requires the real writable, nonnull timespec extent when registered. This brings the declared set from 169 to **170**, within the target. It is unregistered in the active/queued frozen lists and changes no current admission or dependency count. No new KOperation or kernel code is added.
+
+Raw readback files retire only after this analysis and CSV are pushed; compressed controller/compiler data continues into real-callee load preparation and the KVM audit.

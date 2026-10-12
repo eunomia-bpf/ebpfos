@@ -1,0 +1,87 @@
+scope,function_or_metric,before,current,state_or_cause,owner,raw_source
+joined compiler projection,compiled_originals,18309,18314,KVM and closure pending,,compiled-context-delta-readback.json.gz
+joined compiler projection,compiled_total,,18849,KVM and closure pending,,compiled-context-delta-readback.json.gz
+joined compiler projection,compiled_auxiliary,,535,KVM and closure pending,,compiled-context-delta-readback.json.gz
+joined compiler projection,original_denominator,,20965,KVM and closure pending,,compiled-context-delta-readback.json.gz
+joined compiler projection,native_originals,,9,KVM and closure pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,__mod_zone_page_state,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,_copy_from_user,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,_prb_read_valid,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,account_system_index_time,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,check_zeroed_user,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,copy_from_kernel_nofault,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,get_seg_base_limit,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,idt_invalidate,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,idt_setup_apic_and_irq_gates,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,idt_setup_early_handler,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,idt_setup_early_traps,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,insn_get_code_seg_params,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,insn_get_seg_base,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,load_current_idt,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,load_direct_gdt,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,load_fixmap_gdt,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+named compiler-context change,strncpy_from_user,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,strnlen_user,True,False,native transition,,compiled-context-delta-readback.json.gz
+named compiler-context change,switch_gdt_and_percpu_base,False,True,compiled; admission pending,,compiled-context-delta-readback.json.gz
+overlapping compiled-root blockers,ktime_get_real_ts64,,12867,LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,ktime_get,,12866,LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,ktime_get_ts64,,12866,LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,compiler-checkpoint.json.gz
+BusyBox compile projection,compiled,830,828,admission and closure pending,,compiled-context-delta-readback.json.gz
+source dependency only,dependency not compiled,,12998,compiled original roots with a missing source body; KVM pending,callee owners,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,fwnode_property_read_int_array,,12871,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,ktime_get_real_ts64,,12867,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,do_swap,,12866,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,fwnode_get_next_child_node,,12866,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,ktime_get,,12866,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,ktime_get_ts64,,12866,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,__next_mem_range,,12865,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+overlapping compiled-root blockers,__ns_ref_active_get,,12865,not compiled,SC or affected compiler lane,compiler-checkpoint.json.gz
+normalized compiler cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2204,compiler refusal,SC,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,86,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: BPF stack limit exceeded,,44,compiler refusal,U,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STI; effect instruction requires its lowering: STI,,42,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported argument ABI,,41,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: only small returns supported,,35,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: typed CPU/context storage binding required,,27,compiler refusal,U,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,22,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,17,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,14,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,13,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,11,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,7,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,7,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,5,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64cr; control-register transfer lacks its reviewed full-width operation,,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,4,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: aggregate returns are not supported,,4,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,codegen: unsupported LLVM opcode,,4,compiler refusal,U,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,3,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,,2,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=INT3; memory instruction requires its lowering: INT3,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,1,compiler refusal,V,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",,1,compiler refusal,P,compiler-checkpoint.json.gz
+normalized compiler cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,1,compiler refusal,P,compiler-checkpoint.json.gz
+compiler explicit total,unimplemented opcode,,0,compiler refusal,U,compiler-checkpoint.json.gz
