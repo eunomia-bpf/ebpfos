@@ -15,3 +15,7 @@ host reuse outcome,released_bytes,2117443584
 host reuse outcome,decoded_link_readbacks,13176
 host reuse outcome,after_used_percent,81.56372253512994
 host reuse outcome,inventory_commit,c9853ad96
+round 2 inventory,selected_rows,5036
+round 2 inventory,candidate_files,10072
+round 2 inventory,candidate_allocated_bytes,2330144768
+round 2 inventory,linking,pending updated inventory publication
