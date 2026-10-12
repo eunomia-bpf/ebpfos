@@ -1,0 +1,42 @@
+scope,function,metric,value
+candidate,,revision,39d6757b14072b87a175fc5298732d83ec530fad
+candidate,,image,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+candidate,,btf,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+candidate,,compiler_calls,0
+candidate,,kvm_calls,0
+current,,closure_complete,0
+current,,compiled,2
+current,,own_body_admitted,1
+delta,,closure_complete,0
+delta,,compiled,0
+delta,,own_body_admitted,1
+readback,_copy_from_user,function,"""_copy_from_user"""
+readback,_copy_from_user,compiled,true
+readback,_copy_from_user,own_body_verdict,"""admitted"""
+readback,_copy_from_user,reason,"""later loaded-body barrier: other"""
+readback,_copy_from_user,named_checks,"[{""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""admitted""}, {""function"": ""__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_"", ""instruction"": 55, ""message"": ""R1 type=scalar expected=fp"", ""raw_function"": ""__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f"", ""subprogram"": 2, ""verdict"": ""rejected""}]"
+readback,_copy_from_user,load_class,"""other"""
+readback,_copy_from_user,load_message,"""R1 type=scalar expected=fp"""
+readback,_copy_from_user,load_instruction,55
+readback,_copy_from_user,rc,-13
+readback,_copy_from_user,log_bytes,40674
+readback,_copy_from_user,log_full,false
+readback,_copy_from_user,measurement_limit,null
+readback,_copy_from_user,cache_origin,"{""archive"": ""0.tar.gz"", ""load_id"": 15345, ""run"": ""/workspaces/repository/results/wk-hubs-20261012T142911316018Z""}"
+readback,_copy_from_user,verdict_key,"""5f9fa026691724874a28b067cf41f18ebf4bf86e7a0924a25c244cad7cdb24ac"""
+readback,_copy_from_user,crc_valid,true
+readback,copy_from_kernel_nofault,function,"""copy_from_kernel_nofault"""
+readback,copy_from_kernel_nofault,compiled,true
+readback,copy_from_kernel_nofault,own_body_verdict,"""not checked"""
+readback,copy_from_kernel_nofault,reason,"""verifier_limit: The sequence of # jumps is too complex."""
+readback,copy_from_kernel_nofault,named_checks,[]
+readback,copy_from_kernel_nofault,load_class,"""verifier_limit"""
+readback,copy_from_kernel_nofault,load_message,"""The sequence of 8193 jumps is too complex."""
+readback,copy_from_kernel_nofault,load_instruction,47
+readback,copy_from_kernel_nofault,rc,-28
+readback,copy_from_kernel_nofault,log_bytes,67108863
+readback,copy_from_kernel_nofault,log_full,true
+readback,copy_from_kernel_nofault,measurement_limit,"""verifier log capacity (ENOSPC)"""
+readback,copy_from_kernel_nofault,cache_origin,"{""archive"": ""0.tar.gz"", ""load_id"": 11038, ""run"": ""/workspaces/repository/results/wk-hubs-20261012T125228317280Z""}"
+readback,copy_from_kernel_nofault,verdict_key,"""01bf3fc85f3019fc4afba4a0fc2105e3006677d0d9aec5ceec3fc4cc36ff6813"""
+readback,copy_from_kernel_nofault,crc_valid,true
