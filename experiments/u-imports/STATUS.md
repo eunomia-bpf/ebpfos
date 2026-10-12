@@ -8,6 +8,16 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Verbose-load recovery/CSV](log-quiet-20261012.md) makes the measurement
+loader retain all saturated8/16/32/64MiB level2 attempts, then retry the same
+object/authority at level1 and record that level. Actual KVM with default
+limits preserves the before infinite-loop refusal and loads the identical
+after-xstate object at848,652 processed,rc0/errno0. Named markers remain
+required; function-info membership grants no body verdict. Four parser and
+one resume controls pass. This adds no second compiler gain beyond642267a97;
+its2048 separate-native trace/guard matches remain the differential. Next WK
+acceptance pending, annotations+0/total1, no new KOperations.
+
 [Nonzero bitmap starts/CSV](bitmap-start-20261012.md) extends the existing
 source-progress proof to constant C>0, with the redundant bound B-C.
 Original xfeature_get_offset starts at2: same-image quiet KVM pair rejects

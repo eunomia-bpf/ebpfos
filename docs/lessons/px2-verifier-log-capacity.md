@@ -272,6 +272,16 @@ Changing only logging recovers benchmark admission without changing bytecode
 or any proof budget. Compact statistics do not restore named checks or earlier
 instruction traces. The CSV retains both errno outcomes and object equality.
 
+[U's generic loader follow-up/CSV](../../experiments/u-imports/log-quiet-20261012.md)
+retains the same distinction for the xstate scan: all8/16/32/64MiB verbose
+attempts fail ENOSPC, then the identical object loads at level1 with its
+actual named success and unchanged848,652 processed count. The measurement
+loader now preserves every saturated attempt and records final verbosity.
+Level1 can erase earlier named successes; program function-info membership
+does not repair that missing evidence, since uncalled globals are skipped.
+The four parser controls keep missing body markers unmeasured. Successful
+load also reports errno0 rather than an unrelated stale libbpf errno.
+
 ## Retained accounting operations exceed the small trace buffer, October 12
 
 [RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)

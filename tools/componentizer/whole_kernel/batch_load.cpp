@@ -26,14 +26,15 @@ static int prepare_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) 
 // that attempt and reopen the same ELF/authority with a larger log buffer.
 static constexpr size_t InitialLogBytes = 8 * 1024 * 1024;
 static constexpr size_t MaxLogBytes = 64 * 1024 * 1024;
-static int load_once(int argc, char **argv, size_t log_bytes, bool &retry) {
+static int load_once(int argc, char **argv, size_t log_bytes, bool &retry,
+                     unsigned log_level = 2) {
   if (argc != 3 && argc != 4) return 2;
   std::vector<char> buffer(log_bytes);
   LIBBPF_OPTS(bpf_object_open_opts, opts,
       // Stock level 1 resets earlier successful subprogram diagnostics.
       // Level 2 retains each named check for per-function attribution.
       // This changes diagnostics only; the verifier and its limits are intact.
-      .kernel_log_buf = buffer.data(), .kernel_log_size = buffer.size(), .kernel_log_level = 2);
+      .kernel_log_buf = buffer.data(), .kernel_log_size = buffer.size(), .kernel_log_level = log_level);
   FieldLoad fields;
   int handler = -1;
   int rc = argc == 4 ? ebpfos_field_authority_open(argv[3], &fields.authority) : 0;
@@ -70,21 +71,21 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry) {
     if (rc) { stage = "maps"; saved = -rc; }
   }
   if (!rc && object) {
-    stage = "load"; rc = bpf_object__load(object); saved = errno;
+    stage = "load"; rc = bpf_object__load(object); saved = rc ? errno : 0;
     bpf_program *program;
     bpf_object__for_each_program(program, object) count += bpf_program__insn_cnt(program);
     if (!rc) {
       bpf_object__for_each_program(program, object) {
         bpf_prog_info info = {}; unsigned size = sizeof(info);
         int fd = bpf_program__fd(program);
-        if (bpf_obj_get_info_by_fd(fd, &info, &size)) { rc = -errno; stage = "info"; break; }
+        if (bpf_obj_get_info_by_fd(fd, &info, &size)) { rc = -errno; saved = -rc; stage = "info"; break; }
         count = info.xlated_prog_len / 8;
         unsigned nfunctions = info.nr_func_info;
         std::vector<bpf_func_info> functions(nfunctions);
         info = {}; info.nr_func_info = nfunctions;
         info.func_info = reinterpret_cast<uintptr_t>(functions.data());
         info.func_info_rec_size = sizeof(bpf_func_info);
-        if (bpf_obj_get_info_by_fd(fd, &info, &size)) { rc = -errno; stage = "info"; break; }
+        if (bpf_obj_get_info_by_fd(fd, &info, &size)) { rc = -errno; saved = -rc; stage = "info"; break; }
         for (auto &f : functions) {
           auto *type = btf__type_by_id(bpf_object__btf(object), f.type_id);
           if (type && btf_is_func(type) && btf_vlen(type) == BTF_FUNC_GLOBAL) ++globals;
@@ -96,7 +97,7 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry) {
   bool full = used >= buffer.size() - 1;
   retry = rc == -ENOSPC && !strcmp(stage, "load") && full;
   std::string prefix = argv[2];
-  if (retry && log_bytes < MaxLogBytes)
+  if (retry && log_level == 2)
     prefix += ".log-" + std::to_string(log_bytes);
   char path[512]; snprintf(path, sizeof(path), "%s.verifier", prefix.c_str());
   FILE *log = fopen(path, "w");
@@ -105,8 +106,9 @@ static int load_once(int argc, char **argv, size_t log_bytes, bool &retry) {
   FILE *row = fopen(path, "w");
   if (!row) return 3;
   fprintf(row, "{\"rc\":%d,\"errno\":%d,\"stage\":\"%s\",\"load_instructions\":%u,\"global_functions\":%u,"
-      "\"verifier_log_capacity\":%zu,\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s}\n",
-      rc, saved, stage, count, globals, buffer.size(), used, full ? "true" : "false");
+      "\"verifier_log_capacity\":%zu,\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s,"
+      "\"verifier_log_level\":%u}\n",
+      rc, saved, stage, count, globals, buffer.size(), used, full ? "true" : "false", log_level);
   fclose(row);
   if (object && !libbpf_get_error(object)) bpf_object__close(object);
   if (handler >= 0) libbpf_unregister_prog_handler(handler);
@@ -117,6 +119,12 @@ int main(int argc, char **argv) {
   for (size_t bytes = InitialLogBytes;; bytes *= 2) {
     bool retry = false;
     int result = load_once(argc, argv, bytes, retry);
-    if (result || !retry || bytes >= MaxLogBytes) return result;
+    if (result || !retry) return result;
+    if (bytes >= MaxLogBytes) {
+      // All verbose attempts remain saved. Level 1 can discard earlier
+      // named successes, so consumers still require actual retained markers;
+      // function-info membership alone is no independent body-verdict proof.
+      return load_once(argc, argv, InitialLogBytes, retry, 1);
+    }
   }
 }

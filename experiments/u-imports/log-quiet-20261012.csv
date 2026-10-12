@@ -1,0 +1,64 @@
+scope,item,value,detail
+actual_KVM,after.rc,0,same object authority and image; no original execution
+actual_KVM,after.errno,0,same object authority and image; no original execution
+actual_KVM,after.stage,load,same object authority and image; no original execution
+actual_KVM,after.load_instructions,354,same object authority and image; no original execution
+actual_KVM,after.global_functions,2,same object authority and image; no original execution
+actual_KVM,after.verifier_log_capacity,8388608,same object authority and image; no original execution
+actual_KVM,after.verifier_log_bytes,215,same object authority and image; no original execution
+actual_KVM,after.verifier_log_full,False,same object authority and image; no original execution
+actual_KVM,after.verifier_log_level,1,same object authority and image; no original execution
+actual_KVM,after.log-16777216.rc,-28,same object authority and image; no original execution
+actual_KVM,after.log-16777216.errno,28,same object authority and image; no original execution
+actual_KVM,after.log-16777216.stage,load,same object authority and image; no original execution
+actual_KVM,after.log-16777216.load_instructions,390,same object authority and image; no original execution
+actual_KVM,after.log-16777216.global_functions,0,same object authority and image; no original execution
+actual_KVM,after.log-16777216.verifier_log_capacity,16777216,same object authority and image; no original execution
+actual_KVM,after.log-16777216.verifier_log_bytes,16777215,same object authority and image; no original execution
+actual_KVM,after.log-16777216.verifier_log_full,True,same object authority and image; no original execution
+actual_KVM,after.log-16777216.verifier_log_level,2,same object authority and image; no original execution
+actual_KVM,after.log-33554432.rc,-28,same object authority and image; no original execution
+actual_KVM,after.log-33554432.errno,28,same object authority and image; no original execution
+actual_KVM,after.log-33554432.stage,load,same object authority and image; no original execution
+actual_KVM,after.log-33554432.load_instructions,390,same object authority and image; no original execution
+actual_KVM,after.log-33554432.global_functions,0,same object authority and image; no original execution
+actual_KVM,after.log-33554432.verifier_log_capacity,33554432,same object authority and image; no original execution
+actual_KVM,after.log-33554432.verifier_log_bytes,33554431,same object authority and image; no original execution
+actual_KVM,after.log-33554432.verifier_log_full,True,same object authority and image; no original execution
+actual_KVM,after.log-33554432.verifier_log_level,2,same object authority and image; no original execution
+actual_KVM,after.log-67108864.rc,-28,same object authority and image; no original execution
+actual_KVM,after.log-67108864.errno,28,same object authority and image; no original execution
+actual_KVM,after.log-67108864.stage,load,same object authority and image; no original execution
+actual_KVM,after.log-67108864.load_instructions,390,same object authority and image; no original execution
+actual_KVM,after.log-67108864.global_functions,0,same object authority and image; no original execution
+actual_KVM,after.log-67108864.verifier_log_capacity,67108864,same object authority and image; no original execution
+actual_KVM,after.log-67108864.verifier_log_bytes,67108863,same object authority and image; no original execution
+actual_KVM,after.log-67108864.verifier_log_full,True,same object authority and image; no original execution
+actual_KVM,after.log-67108864.verifier_log_level,2,same object authority and image; no original execution
+actual_KVM,after.log-8388608.rc,-28,same object authority and image; no original execution
+actual_KVM,after.log-8388608.errno,28,same object authority and image; no original execution
+actual_KVM,after.log-8388608.stage,load,same object authority and image; no original execution
+actual_KVM,after.log-8388608.load_instructions,390,same object authority and image; no original execution
+actual_KVM,after.log-8388608.global_functions,0,same object authority and image; no original execution
+actual_KVM,after.log-8388608.verifier_log_capacity,8388608,same object authority and image; no original execution
+actual_KVM,after.log-8388608.verifier_log_bytes,8388607,same object authority and image; no original execution
+actual_KVM,after.log-8388608.verifier_log_full,True,same object authority and image; no original execution
+actual_KVM,after.log-8388608.verifier_log_level,2,same object authority and image; no original execution
+actual_KVM,before.rc,-22,same object authority and image; no original execution
+actual_KVM,before.errno,22,same object authority and image; no original execution
+actual_KVM,before.stage,load,same object authority and image; no original execution
+actual_KVM,before.load_instructions,349,same object authority and image; no original execution
+actual_KVM,before.global_functions,0,same object authority and image; no original execution
+actual_KVM,before.verifier_log_capacity,8388608,same object authority and image; no original execution
+actual_KVM,before.verifier_log_bytes,142807,same object authority and image; no original execution
+actual_KVM,before.verifier_log_full,False,same object authority and image; no original execution
+actual_KVM,before.verifier_log_level,2,same object authority and image; no original execution
+identity,loader,dbcfb5068bb10025f69c3a027d95b5ae638e8b4b5292c6127634f3c75546cb80,SHA-256
+identity,before_object,6e50154dc20b157a2815cf1280b53ed4be5e9e423d51193b0a19a10ede93bd17,SHA-256
+identity,after_object,e9db0df7b4423dd931fbe4a2b7444f094c187805505d4bb61ad24ad83759fbdb,SHA-256
+host,quiet_record_controls,4,named markers required; membership alone not accepted
+host,resume_controls,1,intermediate capacity names do not replace final result
+differential,records,2048,same accepted object context and separately booted native scalar family in bitmap-start report
+verifier,instruction_limit,1000000,unchanged
+annotations,added,0,U manual total1
+operations,new_KOperation_descriptors,0,no kernel change
