@@ -38,35 +38,10 @@ def selection(run):
                 selected_paths=len(records), captured_allocated_bytes=sum(p['allocated_bytes'] for p in records))
 
 
-def publish(raw, selected, outcome=None):
-    history = ROOT/'docs/history/wk-runs'
-    history.mkdir(parents=True, exist_ok=True)
-    output = io.StringIO(); writer = csv.writer(output, lineterminator='\n')
-    writer.writerow(['scope', 'metric', 'value', 'raw_source'])
-    for name in ['run', 'terminal_rows', 'selected_paths', 'captured_allocated_bytes']:
-        writer.writerow(['immutable selection', name, selected[name], 'selection.json.gz'])
-    for name, value in (outcome or {}).items():
-        writer.writerow(['sharing outcome', name, value, 'outcome.json.gz'])
-    text = (f'# Terminal input sharing for {Path(selected["run"]).name}\n\n'
-            f'Raw: `results/{raw.name}/`. [CSV extract]({raw.name}.csv).\n\n'
-            f'{selected["terminal_rows"]} completed emitted rows provide {selected["selected_paths"]} '
-            f'closed inputs, with {selected["captured_allocated_bytes"]} captured allocated bytes. '
-            'The terminal-row publication boundary precedes selection; unfinished inputs remain separate. '
-            'Only the selected inputs may share equal existing compressed P9 blobs after this inventory is pushed. '
-            'Canonical IR/BTF/images remain in place; the full controller and its live cache lease continue.\n\n')
-    if outcome:
-        text += ('Sharing outcome: '+json.dumps(outcome, sort_keys=True)+'. '
-                 'Every linked input passes decoded content-address readback. The saved helper allocation counter '
-                 'and captured-minus-retained snapshot are separate observations; shared-volume change is not '
-                 'attributed solely to this operation.\n\n')
-    else:
-        text += 'Sharing is pending; retain all raw until the outcome is published.\n\n'
-    text += ('This storage operation adds no compiler, KVM or verifier call and claims no admission or closure gain. '
-             'After the outcome analysis and CSV are pushed, unused retention readbacks retire; consumed input paths remain.\n')
-    paths = []
-    for suffix, body in [('md', text), ('csv', output.getvalue())]:
-        path = history/(raw.name+'.'+suffix); path.write_text(body)
-        paths.append(str(path.relative_to(ROOT)))
+PUBLICATION_INTERVAL = 15 * 60
+
+
+def commit_publication(paths):
     def git(*args):
         for attempt in range(3):
             while (ROOT/'.git/index.lock').exists():
@@ -80,19 +55,123 @@ def publish(raw, selected, outcome=None):
         raise RuntimeError('retention publication failed: '+result.stdout+result.stderr)
     git('add', '--', *paths)
     git('diff', '--cached', '--check', '--', *paths)
-    git('commit', '--only', '-m', 'WK: publish terminal input retention evidence', '--', *paths)
+    changed = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *paths], cwd=ROOT)
+    if changed.returncode == 1:
+        git('commit', '--only', '-m', 'WK: publish terminal input retention evidence', '--', *paths)
+    elif changed.returncode != 0:
+        raise RuntimeError('retention staged comparison failed')
+    # A failed push can leave this exact phase committed locally. Retry that
+    # push without manufacturing a second commit or discarding phase raw.
     git('push', 'origin', 'HEAD:main')
     for path in paths:
         assert subprocess.check_output(['git', 'show', 'origin/main:'+path], cwd=ROOT) == (ROOT/path).read_bytes()
 
 
-def share(run, raw):
-    selected = selection(run)
+def publish_phase(raw):
+    """One analysis/extract and one commit cover every readback in the phase."""
+    records = []
+    for step in sorted((raw/'steps').iterdir()):
+        selected = json.loads(gzip.decompress((step/'selection.json.gz').read_bytes()))
+        outcome_path = step/'outcome.json.gz'
+        if not outcome_path.exists():
+            raise RuntimeError('unfinished retention readback: '+str(step))
+        outcome = json.loads(gzip.decompress(outcome_path.read_bytes()))
+        records.append((step, selected, outcome))
+    unique = {p['path'] for _, selected, _ in records for p in selected['paths']}
+    totals = {key: sum(outcome[key] for _, _, outcome in records)
+              for key in ['linked', 'already_linked', 'missing_blob', 'invalid_blob',
+                          'released_bytes', 'decoded_readbacks', 'kvm_calls']}
+    totals.update(steps=len(records), unique_inputs=len(unique))
+    output = io.StringIO(); writer = csv.writer(output, lineterminator='\n')
+    writer.writerow(['phase', 'metric', 'value', 'raw_source'])
+    for key, value in totals.items(): writer.writerow(['total', key, value, 'steps/'])
+    for step, selected, outcome in records:
+        for key in ['terminal_rows', 'selected_paths', 'captured_allocated_bytes']:
+            writer.writerow([step.name, key, selected[key], f'steps/{step.name}/selection.json.gz'])
+        for key, value in outcome.items():
+            writer.writerow([step.name, key, value, f'steps/{step.name}/outcome.json.gz'])
+    csv_body = output.getvalue()
+    if len(csv_body.encode()) > 1_000_000:
+        raise RuntimeError('retention phase CSV exceeds 1 MB')
+    meta = json.loads(gzip.decompress((raw/'phase.json.gz').read_bytes()))
+    text = (f'# Batched terminal input retention for {Path(meta["run"]).name}\n\n'
+            f'Raw: `results/{raw.name}/`. [CSV extract]({raw.name}.csv).\n\n'
+            f'{len(records)} readbacks cover {len(unique)} distinct input paths. '
+            f'Operation totals: {json.dumps(totals, sort_keys=True)}. '
+            'Each step retains its selection, actual helper counter and decoded readback. '
+            'Repeated attempts at unavailable blobs are included in operation totals. '
+            'Captured-minus-retained allocation and shared-volume usage are separate snapshots; '
+            'volume changes are not attributed solely to these operations.\n\n'
+            'Closed compiler outputs share equal, validated compressed P9 blobs; their consumed '
+            'paths and decoded bytes remain available throughout the phase under the live cache lease. '
+            'The phase accumulates readbacks while the full batch continues, then publishes one commit, '
+            'with retention publications at least 15 minutes apart. Unused phase raw is deleted only '
+            'after its analysis and CSV are pushed and read back. Canonical IR/BTF/images remain in '
+            'place. No compiler, KVM, verifier, admission or closure result is added by retention.\n')
+    history = ROOT/'docs/history/wk-runs'; history.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for suffix, body in [('md', text), ('csv', csv_body)]:
+        path = history/(raw.name+'.'+suffix); path.write_text(body)
+        paths.append(str(path.relative_to(ROOT)))
+    commit_publication(paths)
+
+
+def last_publication():
+    """Persist cooldown across restarts, including the former publisher's commits."""
+    result = subprocess.run(['git', 'log', '-1', '--format=%ct', '--',
+                             'docs/history/wk-runs/wk-input-retention-*'],
+                            cwd=ROOT, capture_output=True, text=True, check=True)
+    marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
+    completed = json.loads(marker.read_text())['completed_at'] if marker.exists() else 0
+    return max(float(result.stdout.strip() or 0), completed)
+
+
+class PhasePublisher:
+    def __init__(self, run):
+        self.run = run
+        self.last = last_publication()
+        pending = sorted((ROOT/'results').glob('wk-input-retention-phase-*'))
+        self.pending = [p for p in pending if p.is_dir() and (p/'phase.json.gz').exists()]
+        self.active = None
+        for raw in self.pending:
+            meta = json.loads(gzip.decompress((raw/'phase.json.gz').read_bytes()))
+            if meta['run'] == str(run): self.active = raw
+
+    def collect(self):
+        selected = selection(self.run)
+        if not selected['selected_paths']: return None
+        if self.active is None:
+            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            self.active = ROOT/'results'/('wk-input-retention-phase-'+stamp)
+            self.active.mkdir(parents=True); (self.active/'steps').mkdir()
+            packed(self.active/'phase.json.gz', dict(run=str(self.run)))
+            self.pending.append(self.active)
+        step = self.active/'steps'/f'{len(list((self.active/"steps").iterdir())):06d}'
+        return share(self.run, step, selected)
+
+    def flush(self, now=None):
+        supplied_time = now is not None
+        now = time.time() if now is None else now
+        if not self.pending or now-self.last < PUBLICATION_INTERVAL: return False
+        raw = self.pending[0]
+        publish_phase(raw)  # Failure keeps all phase raw and prevents retirement.
+        self.last = now if supplied_time else time.time()
+        marker = ROOT/'.build/wk-whole-kernel/retention-publication-time.json'
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        temporary = marker.with_suffix('.tmp')
+        temporary.write_text(json.dumps(dict(completed_at=self.last)))
+        temporary.replace(marker)
+        shutil.rmtree(raw)
+        self.pending.pop(0)
+        if self.active == raw: self.active = None
+        return True
+
+def share(run, raw, selected=None):
+    selected = selection(run) if selected is None else selected
     if not selected['selected_paths']:
         return None
     raw.mkdir()
     packed(raw/'selection.json.gz', selected)
-    publish(raw, selected)
     current = {row['id'] for row in terminal_rows(run)}
     assert set(selected['ids']) <= current
     for record in selected['paths']:
@@ -116,8 +195,6 @@ def share(run, raw):
                    selected['captured_allocated_bytes']-sum(Path(p['path']).lstat().st_blocks*512 for p in selected['paths']),
                    disk_percent=100*(disk.f_blocks-disk.f_bfree)/disk.f_blocks, kvm_calls=0)
     packed(raw/'outcome.json.gz', outcome)
-    publish(raw, selected, outcome)
-    shutil.rmtree(raw)
     return outcome
 
 
@@ -126,14 +203,18 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--controller-pid', type=int, required=True)
     args = parser.parse_args(); run = args.run.resolve()
-    while Path('/proc', str(args.controller_pid)).exists() and not (run/'whole-run-audit.json.gz').exists():
-        disk = os.statvfs(ROOT)
-        if 100*(disk.f_blocks-disk.f_bfree)/disk.f_blocks >= 84:
-            stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-            outcome = share(run, ROOT/'results'/('wk-input-retention-'+stamp))
-            if outcome:
-                print(json.dumps(outcome, sort_keys=True), flush=True)
+    publisher = PhasePublisher(run)
+    while True:
+        active = Path('/proc', str(args.controller_pid)).exists() and not (run/'whole-run-audit.json.gz').exists()
+        if active:
+            disk = os.statvfs(ROOT)
+            if 100*(disk.f_blocks-disk.f_bfree)/disk.f_blocks >= 84:
+                outcome = publisher.collect()
+                if outcome: print(json.dumps(outcome, sort_keys=True), flush=True)
+        publisher.flush()
+        if not active and not publisher.pending: break
         time.sleep(30)
+
 
 
 if __name__ == '__main__':

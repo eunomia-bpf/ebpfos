@@ -195,3 +195,13 @@ do not keep disk below target throughout a long frozen run. Five host controls
 preserve publication-before-sharing, raw-after-outcome publication and concurrent
 checkpoint sharing. The watcher processes only terminal outputs and stops at
 the current completed audit; future producers use their validated P9 links.
+
+The [batched retention publisher controls/CSV](../history/wk-runs/wk-retention-publication-batching-20261012.md)
+record a recurrence in the active-wave watcher: publishing inventory and outcome
+for every 30-second collection flooded shared git history and contended for the
+index. Collect compressed readbacks in one phase while validated CAS sharing
+continues; publish one phase analysis/CSV and commit, with completed retention
+publications at least fifteen minutes apart. Persist the cooldown across restart,
+retain all unpublished phase raw, and retry an already committed phase's failed
+push without creating another commit. Eight host controls exercise these paths;
+consumed input bytes remain available throughout collection.

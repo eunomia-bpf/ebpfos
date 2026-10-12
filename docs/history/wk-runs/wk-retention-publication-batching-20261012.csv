@@ -1,0 +1,13 @@
+scope,metric,value,raw_source
+publisher controls,host_controls_passed,8,controls.txt.gz
+publisher controls,collections_in_batch_control,2,controls.txt.gz
+publisher controls,distinct_inputs_in_batch_control,4,controls.txt.gz
+publisher controls,commits_in_batch_control,1,controls.txt.gz
+publisher controls,publication_interval_seconds,900,controls.txt.gz
+publisher controls,kvm_calls,0,controls.txt.gz
+live handoff,old_publisher_pid,3341207,witness.json.gz
+live handoff,old_publisher_paused,True,witness.json.gz
+live handoff,full_controller_pid,1990491,witness.json.gz
+live handoff,full_controller_alive,True,witness.json.gz
+live handoff,retention_publication_interval_seconds,900,witness.json.gz
+live handoff,kvm_calls,0,witness.json.gz
