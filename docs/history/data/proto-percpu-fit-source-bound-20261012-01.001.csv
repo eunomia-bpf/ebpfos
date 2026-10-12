@@ -1,0 +1,1059 @@
+member,line_in_preview,record,key,value
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,rows,3
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns.length,7
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[0],column_1
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[1],column_2
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[2],column_3
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[3],column_4
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[4],column_5
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[5],column_6
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,columns[6],column_7
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,header_recognized,false
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,schema_known,false
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,schema_source,unknown
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows.length,3
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0].length,7
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][1],control_build_rc
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][2],native_rc
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][3],compiled_rc
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][4],early_report_read_rc
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][5],diagnostic
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[0][6],raw
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1].length,7
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][0],1
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][1],0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][3],0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][4],unrun
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][5],compact logs preserve all eight work summaries; seven admitted forms execute separate native comparisons
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[1][6],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2].length,7
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][0],2
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][1],0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][2],unrun
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][3],0
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][4],1
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][5],"full logs name scan and observers; exact seven admitted objects, no source execution; final extraction passes"
+proto-percpu-fit-source-bound-20261012-01/attempts.csv.gz,0,json,small_rows[2][6],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/0.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,rows,7
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns.length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[0],column_1
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[1],column_2
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[2],column_3
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[3],column_4
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[4],column_5
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[5],column_6
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[6],column_7
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[7],column_8
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[8],column_9
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[9],column_10
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,columns[10],column_11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,header_recognized,false
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,schema_known,false
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,schema_source,unknown
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows.length,7
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][0],model_exit
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][1],cases
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][2],events
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][3],writes
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][4],discarded_candidate
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][5],remaining_bits_on_failure
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][6],unaligned_search_start
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][7],wider_than_request
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][8],largest_result
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][9],largest_trace
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[0][10],raw
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][0],no_fit
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][1],1363
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][2],648024
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][3],244553
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][4],108
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][5],95
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][6],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][7],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][8],4096
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][9],6405
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[1][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][0],interior_first_free
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][1],486
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][2],87877
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][3],34684
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][4],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][5],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][6],80
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][7],172
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][8],1024
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][9],5122
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[2][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][0],interior_scan_end
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][1],119
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][2],1879
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][3],638
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][4],22
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][5],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][6],58
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][7],119
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][8],517
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][9],26
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[3][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][0],suffix
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][1],266
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][2],3724
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][3],1330
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][4],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][5],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][6],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][7],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][8],1024
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][9],14
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[4][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][0],aggregate_fit
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][1],202
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][2],5012
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][3],1644
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][4],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][5],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][6],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][7],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][8],8192
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][9],52
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[5][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6].length,11
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][0],zero_iteration
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][1],192
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][2],768
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][3],384
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][4],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][5],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][6],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][7],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][8],0
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][9],4
+proto-percpu-fit-source-bound-20261012-01/coverage.csv.gz,0,json,small_rows[6][10],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/shape-2512.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""2512"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/2512.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-2512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,rows,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns.length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[0],variant
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[1],form
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[2],capacity
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[3],index_bound
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[4],request_bound
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[5],alignment_bound
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[6],load_rc
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[7],instructions
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[8],jit_bytes
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[9],map_bytes
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[10],record_bytes
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[11],spills
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[12],source_loops
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[13],remaining_loops
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[14],cuts
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[15],processed
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[16],limit
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[17],total_states
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[18],peak_states
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[19],max_states_per_insn
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[20],independently_verified_scan
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[21],cases
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[22],events
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[23],reads
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[24],writes
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[25],pending
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[26],calls
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[27],errors
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[28],rejection
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[29],log_bytes
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[30],raw
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,columns[31],execution_raw
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.jit_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.jit_bytes.max,2511.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.jit_bytes.sum,12475.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.map_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.map_bytes.max,216096.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.map_bytes.sum,1512672.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.record_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.record_bytes.min,48.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.record_bytes.max,440.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.record_bytes.sum,1168.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.calls.count,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.calls.min,0.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.calls.max,75239.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.calls.sum,119951.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.log_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.log_bytes.min,204.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.log_bytes.max,55090004.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,numeric.log_bytes.sum,156458451.0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows.length,8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][0],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][1],unrestricted
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][2],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][3],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][4],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][5],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][6],-7
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][7],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][8],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][9],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][15],153034
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][17],1592
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][18],1592
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][19],4
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][20],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][21],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][22],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][23],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][24],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][26],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][28],The sequence of 8193 jumps is too complex.
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][29],204
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][30],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[0][31],unrun
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][0],512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][1],bounded_loop
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][2],512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][3],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][4],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][5],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][7],315
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][8],1518
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][15],195480
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][17],5661
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][18],696
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][19],18
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][21],2628
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][22],747284
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][23],464051
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][24],283233
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][26],7884
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][29],55090004
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[1][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][0],2512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][1],bounded_loop
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][2],512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][3],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][4],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][5],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][7],317
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][8],1531
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][15],160624
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][17],5189
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][18],704
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][19],21
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][21],2628
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][22],747284
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][23],464051
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][24],283233
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][26],7884
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][29],50554383
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[2][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][0],1512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][1],bounded_loop
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][2],512
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][3],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][4],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][5],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][7],325
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][8],1567
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][15],160760
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][17],5202
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][18],708
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][19],21
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][21],2628
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][22],747284
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][23],464051
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][24],283233
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][26],7884
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][29],45936325
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[3][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][0],1032
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][1],bounded_loop
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][2],32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][3],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][4],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][5],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][7],325
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][8],1561
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][15],12440
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][17],306
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][18],158
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][19],21
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][21],1796
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][22],86302
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][23],54341
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][24],31961
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][26],5388
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][29],3810957
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[4][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][0],1008
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][1],bounded_loop
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][2],8
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][3],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][4],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][5],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][7],325
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][8],1561
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][10],48
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][11],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][13],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][14],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][15],2930
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][17],110
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][18],104
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][19],4
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][21],1380
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][22],48707
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][23],30926
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][24],17781
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][25],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][26],4140
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][29],846543
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[5][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][0],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][1],returning_step
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][2],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][3],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][4],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][5],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][7],423
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][8],2226
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][10],440
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][11],49
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][13],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][14],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][15],592
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][17],40
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][18],40
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][19],2
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][21],2628
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][22],747284
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][23],464051
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][24],283233
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][25],67355
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][26],75239
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][29],102756
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[6][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7].length,32
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][0],16
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][1],returning_group
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][2],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][3],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][4],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][5],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][6],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][7],486
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][8],2511
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][9],216096
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][10],440
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][11],49
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][12],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][13],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][14],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][15],660
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][16],1000000
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][17],47
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][18],47
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][19],2
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][20],1
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][21],2628
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][22],747284
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][23],464051
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][24],283233
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][25],3648
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][26],11532
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][27],0
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][28],
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][29],117279
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][30],results/proto-percpu-fit-source-bound-20261012-02
+proto-percpu-fit-source-bound-20261012-01/measurements.csv.gz,0,json,small_rows[7][31],results/proto-percpu-fit-source-bound-20261012-01
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1512.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,155,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,362,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,368,observation,text,"switch i64 %154, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,406,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,439,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,442,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,445,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,795,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1596,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1692,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1710,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,1824,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,2091,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,2123,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,2129,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1512.log.gz,6023,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/codegen-512.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/512.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-512.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-512.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-512.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/sources/percpu-fit-source-bound/control.cpp"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/control""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-percpu-fit-source-bound-20261012-01/shape-1008.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""1008"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1008.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-1008.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,rows,16316
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns.length,16
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[0],variant
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[1],id
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[2],offset
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[3],bits
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[4],events
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[5],writes
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[6],calls
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[7],pending
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[8],trace_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[9],input_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[10],result_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[11],access_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[12],done_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[13],invalid_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[14],test_run_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,columns[15],pending_result_errors
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,counts.result_errors.0,16316
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,counts.pending_result_errors.0,16316
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,numeric.calls.count,16316
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,numeric.calls.max,514.0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,numeric.calls.sum,119951.0
+proto-percpu-fit-source-bound-20261012-01/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,212,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,687,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,849,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,882,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,885,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,889,observation,text,"!42 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,1239,observation,text,"!392 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !393}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2040,observation,text,"!1193 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1194}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2136,observation,text,"!1289 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1290}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2154,observation,text,"!1307 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1308}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2268,observation,text,"!1421 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2535,observation,text,"!1688 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2567,observation,text,"!1720 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,2573,observation,text,"!1726 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-16.log.gz,6467,observation,text,"!5620 = !{i32 0, i32 4133, !""struct rc.error"", !1751}"
+proto-percpu-fit-source-bound-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,212,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,687,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,722,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,755,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,758,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,761,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,1111,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,1912,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2008,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2026,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2140,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2407,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2439,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,2445,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1.log.gz,6339,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/codegen-1008.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1008.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1008.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-1008.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-1008.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1008.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1008.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/16.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/compiled-guest/initramfs.gz
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-percpu-fit-source-bound-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-fit-source-bound-20261012-01/stack-1032.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1032.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-1032.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1008.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,155,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,362,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,368,observation,text,"switch i64 %154, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,406,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,439,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,442,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,445,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,795,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1596,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1692,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1710,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,1824,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,2091,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,2123,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,2129,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1008.log.gz,6023,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,rows,2628
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns.length,19
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[0],id
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[1],blocks
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[2],start
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[3],within
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[4],pattern
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[5],request
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[6],alignment
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[7],offset
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[8],bits
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[9],traced_offset
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[10],traced_bits
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[11],expected_offset
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[12],expected_bits
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[13],exit_kind
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[14],discarded
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[15],events
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[16],writes
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[17],input_errors
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,columns[18],errors
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.0,1363
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.1,486
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.2,119
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.3,266
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.5,192
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,counts.exit_kind.4,202
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/native.csv.gz,0,json,small_rows.length,0
+proto-percpu-fit-source-bound-20261012-01/codegen-1032.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1032.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1032.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-1032.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-1032.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1032.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1032.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,16,observation,text,"**Result.** Unrestricted code stops at 8,193 jumps after 153,034 processed"
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,19,observation,text,| Form | Processed instructions / states | BPF slots / JIT bytes |
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,32,observation,text,"zero errors. All 71,003 pending prefixes and result markers match; completed"
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,33,observation,text,re-entry and invalid control positions leave memory unchanged. The generic
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,42,observation,text,Another 95 failed searches retain a nonzero insufficient size while setting
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,56,observation,text,two loads only the exact seven admitted objects with full logs; it executes
+proto-percpu-fit-source-bound-20261012-01/README.md.gz,79,observation,text,and pass `--selected <derived-unit-path>`. Expanded work is removed after
+proto-percpu-fit-source-bound-20261012-01/codegen-1512.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1512.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-1512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-1512.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1512.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-1512.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/sources/percpu-fit-source-bound/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/shape-512.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""512"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/512.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,152,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,346,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,352,observation,text,"switch i64 %141, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,387,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,420,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,423,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,426,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,776,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1577,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1673,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1691,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,1805,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,2072,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,2104,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,2110,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-0.log.gz,6004,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/shape-1032.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""1032"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1032.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-1032.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/0.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/codegen-2512.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/2512.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/2512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-2512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-2512.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-2512.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-2512.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/native.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-percpu-fit-source-bound-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,function,pcpu_next_fit_region
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,native_set_wk_measurement,pending
+proto-percpu-fit-source-bound-20261012-01/context.json.gz,0,json,scope,Selected request/alignment ranges and cross-block fit fallback; no native-set registration or full batch
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/native-guest/initramfs.gz
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-percpu-fit-source-bound-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-fit-source-bound-20261012-01/stack-512.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/shape-1512.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""1512"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1512.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-1512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/stack-2512.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/2512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-2512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/source.bc"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,204,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,207,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,567,observation,text,"!363 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !364}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1368,observation,text,"!1164 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1165}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1464,observation,text,"!1260 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1261}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1482,observation,text,"!1278 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1279}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1596,observation,text,"!1392 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1863,observation,text,"!1659 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1895,observation,text,"!1691 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,1901,observation,text,"!1697 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/source-ir.log.gz,5795,observation,text,"!5591 = !{i32 0, i32 4133, !""struct rc.error"", !1722}"
+proto-percpu-fit-source-bound-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/sources/percpu-fit-source-bound/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-fit-source-bound-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-fit-source-bound-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/sources/percpu-fit-source-bound/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-percpu-fit-source-bound-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/16.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-fit-source-bound-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-percpu-fit-source-bound-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-percpu-fit-source-bound-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-percpu-fit-source-bound-20261012-01/native-serial.log.gz,13032,observation,text,PROTO_RESULTS_END
+proto-percpu-fit-source-bound-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-percpu-fit-source-bound-20261012-01/compiled-serial.log.gz,1314,observation,text,PROTO_RESULTS_END
+proto-percpu-fit-source-bound-20261012-01/stack-1008.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1008.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-1008.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1032.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,155,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,362,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,368,observation,text,"switch i64 %154, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,406,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,439,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,442,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,445,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,795,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1596,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1692,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1710,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,1824,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,2091,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,2123,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,2129,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-1032.log.gz,6023,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/512.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,155,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,358,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,364,observation,text,"switch i64 %150, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,399,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,432,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,435,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,438,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,788,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1589,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1685,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1703,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,1817,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,2084,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,2116,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,2122,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-512.log.gz,6016,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/stack-1512.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1512.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-1512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/2512.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,155,observation,text,"br i1 %0, label %invalid.record, label %dispatch, !dbg !7898"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,360,observation,text,"invalid.record:                                   ; preds = %dispatch, %record.guard"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,366,observation,text,"switch i64 %152, label %invalid.record ["
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,404,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,437,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,440,observation,text,"!38 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,443,observation,text,"!41 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,793,observation,text,"!391 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !392}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1594,observation,text,"!1192 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1193}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1690,observation,text,"!1288 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1289}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1708,observation,text,"!1306 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1307}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,1822,observation,text,"!1420 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,2089,observation,text,"!1687 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,2121,observation,text,"!1719 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,2127,observation,text,"!1725 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-fit-source-bound-20261012-01/ir-2512.log.gz,6021,observation,text,"!5619 = !{i32 0, i32 4133, !""struct rc.error"", !1750}"
+proto-percpu-fit-source-bound-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,selected,/tmp/proto-pcpu-fit-selected.bc
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,original_input,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,function,pcpu_next_fit_region
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,command.length,4
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,command[0],llvm-extract-18
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,command[1],--recursive
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,command[2],--func=pcpu_next_fit_region
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,command[3],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-fit-source-bound-20261012-01/selection.json.gz,0,json,kind,"one derived function, not canonical IR"
+proto-percpu-fit-source-bound-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-fit-source-bound-20261012-01/work/1.o""], ""rc"": 0}"
+proto-percpu-fit-source-bound-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,20,observation,text,"The unrestricted diagnostic hits 8,193 jumps at 153,034 processed instructions,"
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,38,observation,text,global Linux maximum. Invalid inputs and output aliasing remain outside scope.
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,47,observation,text,function returns void. Done/invalid-state tests preserve the complete map.
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,57,observation,text,"All 16,316 admitted compiled comparisons match those outputs and complete"
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,63,observation,text,"fail. There are 138 unaligned interior starts, 291 windows wider than the"
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,64,observation,text,"request, and 95 failed searches retaining nonzero size. Trace replay checks"
+proto-percpu-fit-source-bound-20261012-01/analysis.md.gz,74,observation,text,An early extraction read preceded run two's completed output and failed on
+proto-percpu-fit-source-bound-20261012-01/compiled/1-verifier.log.gz,2,observation,text,stack depth 0+0+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/1-verifier.log.gz,3,observation,text,processed 592 insns (limit 1000000) max_states_per_insn 2 total_states 40 peak_states 40 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/1008-verifier.log.gz,2,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/1008-verifier.log.gz,3,observation,text,processed 2930 insns (limit 1000000) max_states_per_insn 4 total_states 110 peak_states 104 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/0-verifier.log.gz,4,observation,text,processed 153034 insns (limit 1000000) max_states_per_insn 4 total_states 1592 peak_states 1592 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,rows,16316
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns.length,16
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[0],variant
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[1],id
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[2],offset
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[3],bits
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[4],events
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[5],writes
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[6],calls
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[7],pending
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[8],trace_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[9],input_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[10],result_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[11],access_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[12],done_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[13],invalid_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[14],test_run_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,columns[15],pending_result_errors
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,counts.result_errors.0,16316
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,counts.pending_result_errors.0,16316
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.count,16316
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.max,514.0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,numeric.calls.sum,119951.0
+proto-percpu-fit-source-bound-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,349,observation,text,"[    0.495128] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,356,observation,text,[    0.497740] busybox (71) used greatest stack depth: 13848 bytes left
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,357,observation,text,[    0.501057] busybox (73) used greatest stack depth: 13840 bytes left
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,358,observation,text,[    0.502261] busybox (74) used greatest stack depth: 13808 bytes left
+proto-percpu-fit-source-bound-20261012-01/compiled/kernel.log.gz,361,observation,text,[   11.005755] control (76) used greatest stack depth: 12976 bytes left
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,rows,8
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[0],variant
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[1],rc
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[2],errno
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[3],instructions
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[4],jit_bytes
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,columns[5],map_bytes
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.max,2511.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.sum,12475.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.count,8
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.max,216096.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.sum,1512672.0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,8
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],-7
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],7
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],512
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],315
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],1518
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],2512
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],317
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1531
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],1512
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],325
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1567
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][0],1032
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][3],325
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][4],1561
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[4][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][0],1008
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][3],325
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][4],1561
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[5][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][0],1
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][3],423
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][4],2226
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[6][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7].length,6
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][0],16
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][1],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][3],486
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][4],2511
+proto-percpu-fit-source-bound-20261012-01/compiled/admission.csv.gz,0,json,small_rows[7][5],216096
+proto-percpu-fit-source-bound-20261012-01/compiled/1032-verifier.log.gz,2,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/1032-verifier.log.gz,3,observation,text,processed 12440 insns (limit 1000000) max_states_per_insn 21 total_states 306 peak_states 158 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],16316
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],7
+proto-percpu-fit-source-bound-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-fit-source-bound-20261012-01/compiled/512-verifier.log.gz,2,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/512-verifier.log.gz,3,observation,text,processed 195480 insns (limit 1000000) max_states_per_insn 18 total_states 5661 peak_states 696 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/1512-verifier.log.gz,2,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/1512-verifier.log.gz,3,observation,text,processed 160760 insns (limit 1000000) max_states_per_insn 21 total_states 5202 peak_states 708 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,73,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,105,observation,text,libbpf: prog 'region_entry': BPF program load failed: -E2BIG
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,106,observation,text,libbpf: prog 'region_entry': failed to load: -E2BIG
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,107,observation,text,libbpf: failed to load object '/0.o'
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,180,observation,text,"libbpf: object '512': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,284,observation,text,"libbpf: object '2512': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,388,observation,text,"libbpf: object '1512': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,492,observation,text,"libbpf: object '1032': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,596,observation,text,"libbpf: object '1008': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,700,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/control.log.gz,821,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-fit-source-bound-20261012-01/compiled/16-verifier.log.gz,2,observation,text,stack depth 0+0+0+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/16-verifier.log.gz,3,observation,text,processed 660 insns (limit 1000000) max_states_per_insn 2 total_states 47 peak_states 47 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/compiled/2512-verifier.log.gz,2,observation,text,stack depth 0+72+0+0+0
+proto-percpu-fit-source-bound-20261012-01/compiled/2512-verifier.log.gz,3,observation,text,processed 160624 insns (limit 1000000) max_states_per_insn 21 total_states 5189 peak_states 704 mark_read 0
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,rows,2628
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns.length,19
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[1],blocks
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[2],start
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[3],within
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[4],pattern
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[5],request
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[6],alignment
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[7],offset
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[8],bits
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[9],traced_offset
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[10],traced_bits
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[11],expected_offset
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[12],expected_bits
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[13],exit_kind
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[14],discarded
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[15],events
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[16],writes
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[17],input_errors
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,columns[18],errors
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.0,1363
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.1,486
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.2,119
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.3,266
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.5,192
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,counts.exit_kind.4,202
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,outcomes.length,0
+proto-percpu-fit-source-bound-20261012-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-fit-source-bound-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-percpu-fit-source-bound-20261012-01/native/kernel.log.gz,349,observation,text,"[    1.998443] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-percpu-fit-source-bound-20261012-01/native/kernel.log.gz,356,observation,text,[    2.013742] busybox (68) used greatest stack depth: 13848 bytes left
+proto-percpu-fit-source-bound-20261012-01/native/kernel.log.gz,358,observation,text,[    2.903654] control (73) used greatest stack depth: 13624 bytes left
+proto-percpu-fit-source-bound-20261012-01:artifact-counts,0,json,regular_files,119
+proto-percpu-fit-source-bound-20261012-01:artifact-counts,0,json,member_bytes,6965802
+proto-percpu-fit-source-bound-20261012-01:artifact-counts,0,json,extensions..gz,119

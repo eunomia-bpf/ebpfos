@@ -1,0 +1,1385 @@
+member,line_in_preview,record,key,value
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,entry,read_tsc
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,input,/workspaces/repository/.build/sc-native-clock/callers/1227.bc
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,input_sha256,7b72adcc138c41a6d2a41098799162d8628ebd36f01f4f354c9da3458210b871
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,canonical_input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,inline_source,rdtsc_ordered
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,debug_frame_header_md5,6966daf44d8dad9ab917fb3fdaba9020
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,current_header_md5,6966daf44d8dad9ab917fb3fdaba9020
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,inline_return_bits,64
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,inline_parameters,0
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,executable_frame_instructions,5
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,blocks,1
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,outputs,1
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,nonconstant_inputs,0
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,rewritten,false
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_rows.length,1
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_rows[0].function,read_tsc
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_rows[0].compiled,true
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_rows[0].admitted,true
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_rows[0].closure_complete,true
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_inventory_header,id	function	callees	indirect	assembly
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_inventory.length,1
+sc-native-clock-20261012/read-tsc-feasibility.json.gz,0,json,baseline_inventory[0],1229	read_tsc		0	1
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,rows,3
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns.length,9
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[0],function
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[1],original_id
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[2],enum_actual
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[3],baseline_compiled
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[4],baseline_admitted
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[5],baseline_closure_complete
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[6],host_compiled
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[7],source_body_preserved
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,columns[8],object_sha256
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,malformed_rows,0
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,header_recognized,true
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,preface.length,0
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,schema_known,true
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,schema_source,named header
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,counts.baseline_admitted.False,3
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,outcomes.length,0
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows.length,3
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0].length,9
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][0],ktime_get_real
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][1],6555
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][2],0
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][3],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][4],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][5],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][6],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][7],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[0][8],5a4b4c40c89d77321e1538da7319dc7f17d198a1b719965abb25e032baf05b14
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1].length,9
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][0],ktime_get_boottime
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][1],6556
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][2],1
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][3],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][4],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][5],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][6],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][7],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[1][8],0b505b8bcdd3199a743e01023931cdaae4964e72c5e90c9e08a6191f1c7c7ca1
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2].length,9
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][0],ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][1],10636
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][2],2
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][3],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][4],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][5],False
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][6],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][7],True
+sc-native-clock-20261012/ktime-host-facts.csv.gz,0,json,small_rows[2][8],dd752bab9ddbd6ca4cfe061756e7ae16d09adf4e54642e648b7c75a6c88a971d
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,.length,3
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[0].name,ktime_get_real
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[0].expected,accept
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[0].diagnostic,
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[0].mode,component
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[1].name,ktime_get_boottime
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[1].expected,accept
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[1].diagnostic,
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[1].mode,component
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[2].name,ktime_get_clocktai_ns
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[2].expected,accept
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[2].diagnostic,
+sc-native-clock-20261012/source-candidate-manifest.json.gz,0,json,[2].mode,component
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,image.path,.build/sc-native-set/image/arch/x86/boot/bzImage
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,image.sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,vmlinux.path,.build/sc-native-set/image/vmlinux
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,vmlinux.sha256,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,config.path,.build/sc-native-set/image/.config
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,config.sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,native_list.path,kernel/include/linux/ebpfos_native_set.def
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,native_list.sha256,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,libbpf.path,.build/sc-native-set/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,libbpf.sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+sc-native-clock-20261012/built-image-identity.json.gz,0,json,registered,11
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv.length,9
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[0],make
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[1],-C
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[2],/workspaces/repository/.build/sc-native-set/source
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[3],O=/workspaces/repository/.build/sc-native-set/image
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[4],LLVM=-18
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[5],LD=ld.lld-18 --threads=1
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[6],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[7],-j8
+sc-native-clock-20261012/image-build-command.json.gz,0,json,argv[8],bzImage
+sc-native-clock-20261012/source-candidate.serial.log.gz,13,observation,text,/ktime_get_real.o PASS rc=0 stage=load executed=false
+sc-native-clock-20261012/source-candidate.serial.log.gz,13,field,rc,0
+sc-native-clock-20261012/source-candidate.serial.log.gz,13,field,stage,load
+sc-native-clock-20261012/source-candidate.serial.log.gz,13,field,executed,false
+sc-native-clock-20261012/source-candidate.serial.log.gz,16,observation,text,/ktime_get_boottime.o PASS rc=0 stage=load executed=false
+sc-native-clock-20261012/source-candidate.serial.log.gz,16,field,rc,0
+sc-native-clock-20261012/source-candidate.serial.log.gz,16,field,stage,load
+sc-native-clock-20261012/source-candidate.serial.log.gz,16,field,executed,false
+sc-native-clock-20261012/source-candidate.serial.log.gz,19,observation,text,/ktime_get_clocktai_ns.o PASS rc=0 stage=load executed=false
+sc-native-clock-20261012/source-candidate.serial.log.gz,19,field,rc,0
+sc-native-clock-20261012/source-candidate.serial.log.gz,19,field,stage,load
+sc-native-clock-20261012/source-candidate.serial.log.gz,19,field,executed,false
+sc-native-clock-20261012/source-candidate.serial.log.gz,20,observation,text,NATIVE_CONTROL_FAILURES=0
+sc-native-clock-20261012/source-candidate.serial.log.gz,20,field,NATIVE_CONTROL_FAILURES,0
+sc-native-clock-20261012/source-candidate.serial.log.gz,43,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3205720 (timeout)
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv.length,14
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[0],gcc
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[1],-O2
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[2],-Wall
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[3],-Wextra
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[4],-static
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[5],-I/workspaces/repository/.build/sc-native-set/image/tools/bpf/resolve_btfids/libbpf/include
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[6],-I/workspaces/repository/kernel/tools/include/uapi
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[7],/workspaces/repository/tools/componentizer/native_set/protocol_load.c
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[8],/workspaces/repository/.build/sc-native-set/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[9],-lelf
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[10],-lz
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[11],-lzstd
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[12],-o
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,argv[13],/workspaces/repository/.build/sc-native-clock/protocol_load
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,rc,0
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,stdout,
+sc-native-clock-20261012/source-loader-build.json.gz,0,json,stderr,
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected.length,4
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].name,ktime_get_real
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].id,6555
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/6555.bc
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].input_sha256,daa550988d524b1d10033de7c11b6b532cfee444e797bc70d7fe76aa7ccceeec
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].inventory,6555	ktime_get_real	ktime_get_with_offset	0	0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].baseline.function,ktime_get_real
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].baseline.compiled,true
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].baseline.admitted,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[0].baseline.closure_complete,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].name,ktime_get_boottime
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].id,6556
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/6556.bc
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].input_sha256,d4aa70effb311560e7859bcbf70029cdee62c05179467a5a2bdb99bf1d5cee4e
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].inventory,6556	ktime_get_boottime	ktime_get_with_offset	0	0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].baseline.function,ktime_get_boottime
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].baseline.compiled,true
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].baseline.admitted,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[1].baseline.closure_complete,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].name,__x64_sys_clock_gettime
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].id,6561
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/6561.bc
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].input_sha256,ad0a63c8c5766dec9ef4a231bec2fb4e726e118bd2872b006f575bf37232f47a
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].inventory,"6561	__x64_sys_clock_gettime	ktime_get_real_ts64,ktime_get_ts64,ktime_get_with_offset,put_timespec64	0	0"
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].baseline.function,__x64_sys_clock_gettime
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].baseline.compiled,true
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].baseline.admitted,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[2].baseline.closure_complete,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].name,ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].id,10636
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/10636.bc
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].input_sha256,4585373cab7b7baf16b4f5453699badd9926b403279e6f8b29dc84102cbb0687
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].inventory,10636	ktime_get_clocktai_ns	ktime_get_with_offset	0	0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].baseline.function,ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].baseline.compiled,true
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].baseline.admitted,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,selected[3].baseline.closure_complete,false
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_sha256,fe443d34f19f84fd3dd0d65ca4b0f4622cc7d7d9a23f59922ea139541fb8a33e
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes.length,1
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].id,37934
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].func,ktime_get_with_offset
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].proto,18281
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain.length,4
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[0].id,37937
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[0].name,ktime_t
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[0].kind,8
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[0].count,0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[0].target,43438
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[1].id,43438
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[1].name,s64
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[1].kind,8
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[1].count,0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[1].target,23878
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[2].id,23878
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[2].name,__s64
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[2].kind,8
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[2].count,0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[2].target,38246
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[3].id,38246
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[3].name,long long
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[3].kind,1
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[3].count,0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].return_chain[3].target,8
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments.length,1
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].id,45791
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].name,tk_offsets
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].kind,6
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].count,4
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].target,4
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values.length,4
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[0].string_offset,161782
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[0].value,0
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[1].string_offset,161795
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[1].value,1
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[2].string_offset,161808
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[2].value,2
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[3].string_offset,161820
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].arguments[0].values[3].value,3
+sc-native-clock-20261012/ktime-selected-baseline-prototype.json.gz,0,json,image_prototypes[0].decl_tags.length,0
+sc-native-clock-20261012/baseline-image-path.json.gz,0,json,path,/var/tmp/sc-native-clock-baseline.bzImage
+sc-native-clock-20261012/baseline-image-path.json.gz,0,json,sha256,2a7586863abb417d15cba317c9414485e8b0906690e24b24d441414e9b82c802
+sc-native-clock-20261012/baseline-image-path.json.gz,0,json,source,own ten-entry image compressed before new build; no canonical copy
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,.length,3
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[0].name,ktime_get_real
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[0].expected,reject
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[0].diagnostic,calling kernel function
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[0].mode,component
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[1].name,ktime_get_boottime
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[1].expected,reject
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[1].diagnostic,calling kernel function
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[1].mode,component
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[2].name,ktime_get_clocktai_ns
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[2].expected,reject
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[2].diagnostic,calling kernel function
+sc-native-clock-20261012/source-baseline-manifest.json.gz,0,json,[2].mode,component
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime-callers/6556.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-import.bc""], ""rc"": 0, ""seconds"": 0.05748636927455664, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,json_log_field,seconds,0.05748636927455664
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,2,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/driver"", ""--input=/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-import.bc"", ""--entry=ktime_get_boottime"", ""--btf=/workspaces/repository/.build/sc-native-set/image/vmlinux"", ""--out=/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-driver.bc""], ""rc"": 0, ""seconds"": 0.07115192990750074, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,json_log_field,seconds,0.07115192990750074
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,field,input,"/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-import.bc"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,field,entry,"ktime_get_boottime"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,field,btf,"/workspaces/repository/.build/sc-native-set/image/vmlinux"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,3,field,out,"/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-driver.bc""],"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-idioms.bc""], ""rc"": 0, ""seconds"": 0.026606924831867218, ""stdout"": """", ""stderr"": ""user_pointer_clamps lowered=0\nhardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,json_log_field,seconds,0.026606924831867218
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,json_log_field,stderr,"user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,lowered,0\nhardware_full_fences
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,lowered,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,decoded_templates,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,4,field,functions_scanned,"2\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-idioms.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-assembly.bc""], ""rc"": 0, ""seconds"": 0.0797293521463871, ""stdout"": """", ""stderr"": ""KOperation bindings: 212 matching image descriptors\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU typed selections: 0\nU_GS_LOCAL_ARITHMETIC sites=0\nU_NARROW_ATOMIC_BITS sites=0\nU_LOCAL_BITS sites=0\nU_FRAME_ADDRESSES sites=0\nP_X86_LOWER changed=0 unmapped=0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,json_log_field,seconds,0.0797293521463871
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,json_log_field,stderr,"KOperation bindings: 212 matching image descriptors
+Per-CPU original symbols: 0 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_NARROW_ATOMIC_BITS sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,sites,0\nU_NARROW_ATOMIC_BITS
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,sites,0\nU_LOCAL_BITS
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,sites,0\nU_FRAME_ADDRESSES
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,sites,0\nP_X86_LOWER
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,changed,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,5,field,unmapped,"0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-assembly.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-optimize.bc""], ""rc"": 0, ""seconds"": 0.031313144601881504, ""stdout"": """", ""stderr"": ""MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\nMEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,json_log_field,seconds,0.031313144601881504
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,json_log_field,stderr,"MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/tmp/native-set-compiler/memory.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,ctlz,0\nMEMORY_LOOPS
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,6,field,ctlz,"0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-optimize.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-memory-lowering.bc""], ""rc"": 0, ""seconds"": 0.02786594070494175, ""stdout"": """", ""stderr"": ""P_X86_MEMORY_LOWER changed=0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,json_log_field,seconds,0.02786594070494175
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,json_log_field,stderr,"P_X86_MEMORY_LOWER changed=0
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,field,passes,"p-x86-memory-lower"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,7,field,changed,"0\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-refine.bc""], ""rc"": 0, ""seconds"": 0.03049209713935852, ""stdout"": ""{\""finite_global_reads\"":0,\""functions\"":0,\""integer_table_loads\"":0,\""pointer_table_loads\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,json_log_field,seconds,0.03049209713935852
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,json_log_field,stdout,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,8,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-refine.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-types.bc""], ""rc"": 0, ""seconds"": 0.06182990223169327, ""stdout"": ""{\""functions\"":0,\""wide_products\"":0,\""wide_shifts\"":0}\n{\""call_parameters\"":1,\""container_relations\"":0,\""field_accesses\"":0,\""fixed_memory_equalities\"":0,\""forward_enums\"":0,\""global_storage_roots\"":0,\""import_prototypes\"":0,\""integer_pointer_values\"":0,\""koperation_pointer_results\"":0,\""loop_pointer_values\"":0,\""pointer_exchanges\"":0,\""pointer_values\"":0,\""prototypes\"":0,\""read_chain_loads\"":0,\""same_object_pointer_differences\"":0,\""typed_object_parameters\"":0,\""unused_pointer_operands\"":0,\""user_address_copies\"":0}\n"", ""stderr"": ""bpf_full_fences lowered=0 functions=0 scratch_bytes=0\nADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0\nSCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,json_log_field,seconds,0.06182990223169327
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,json_log_field,stdout,"{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,json_log_field,stderr,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,lowered,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,scratch_bytes,0\nADDRESS_VALUE_ARGUMENTS
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,arguments,1
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,unused,1
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,read,0\nSCALAR_ARG_PACKETS
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,calls,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,parameter_projections,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,9,field,address_values,"1\n""}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-types.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-assembly-requirements.bc""], ""rc"": 0, ""seconds"": 0.02820769790560007, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,json_log_field,seconds,0.02820769790560007
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,10,field,passes,"p-x86-require-lowered,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-native.bc""], ""rc"": 0, ""seconds"": 0.057568950578570366, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,json_log_field,seconds,0.057568950578570366
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,11,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-native.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o""], ""rc"": 0, ""seconds"": 0.03191695734858513, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,json_log_field,seconds,0.03191695734858513
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,field,mtriple,"bpf"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,field,mcpu,"v3"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,12,field,filetype,"obj"","
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,13,observation,text,"{""argv"": [""llvm-readelf-18"", ""-r"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o""], ""rc"": 0, ""stdout"": ""\nRelocation section '.rel.text' at offset 0xcc0 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset\n\nRelocation section '.relsyscall' at offset 0xcd0 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_boottime\n\nRelocation section '.rel.debug_info' at offset 0xce0 contains 8 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n0000000000000098  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n00000000000000a1  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n00000000000000a5  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n00000000000000af  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n\nRelocation section '.rel.debug_str_offsets' at offset 0xd60 contains 25 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.debug_addr' at offset 0xef0 contains 3 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_names' at offset 0xf20 contains 4 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.BTF' at offset 0xf60 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000144  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset\n\nRelocation section '.rel.BTF.ext' at offset 0xf70 contains 5 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n\nRelocation section '.rel.eh_frame' at offset 0xfc0 contains 2 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_line' at offset 0xfe0 contains 11 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n00000000000000d8  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000e2  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000ed  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,13,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,13,json_log_field,stdout,"
+Relocation section '.rel.text' at offset 0xcc0 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset
+
+Relocation section '.relsyscall' at offset 0xcd0 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_boottime
+
+Relocation section '.rel.debug_info' at offset 0xce0 contains 8 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+0000000000000098  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+00000000000000a1  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+00000000000000a5  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+00000000000000af  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+
+Relocation section '.rel.debug_str_offsets' at offset 0xd60 contains 25 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.debug_addr' at offset 0xef0 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_names' at offset 0xf20 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.BTF' at offset 0xf60 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000144  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset
+
+Relocation section '.rel.BTF.ext' at offset 0xf70 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+
+Relocation section '.rel.eh_frame' at offset 0xfc0 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_line' at offset 0xfe0 contains 11 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+00000000000000d8  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000e2  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000ed  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,13,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,14,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o""], ""rc"": 0, ""stdout"": ""                 U ktime_get_with_offset\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,14,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,14,json_log_field,stdout,"                 U ktime_get_with_offset
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,14,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,15,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o""], ""rc"": 0, ""stdout"": ""\n/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o:\tfile format elf64-bpf\n\nDisassembly of section .text:\n\n0000000000000000 <ktime_get_boottime>:\n       0:\tb4 01 00 00 01 00 00 00\tw1 = 0x1\n       1:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000008:  R_BPF_64_32\tktime_get_with_offset\n       2:\t95 00 00 00 00 00 00 00\texit\n\nDisassembly of section syscall:\n\n0000000000000000 <__wk_load_test>:\n       0:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000000:  R_BPF_64_32\tktime_get_boottime\n       1:\t95 00 00 00 00 00 00 00\texit\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,15,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,15,json_log_field,stdout,"
+/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <ktime_get_boottime>:
+       0:	b4 01 00 00 01 00 00 00	w1 = 0x1
+       1:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000008:  R_BPF_64_32	ktime_get_with_offset
+       2:	95 00 00 00 00 00 00 00	exit
+
+Disassembly of section syscall:
+
+0000000000000000 <__wk_load_test>:
+       0:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000000:  R_BPF_64_32	ktime_get_boottime
+       1:	95 00 00 00 00 00 00 00	exit
+"
+sc-native-clock-20261012/ktime_get_boottime-pipeline-final.log.gz,15,json_log_field,stderr,
+sc-native-clock-20261012/image-build.log.gz,4728,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#5)
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime-callers/10636.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-import.bc""], ""rc"": 0, ""seconds"": 0.055313173681497574, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,json_log_field,seconds,0.055313173681497574
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,2,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/driver"", ""--input=/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-import.bc"", ""--entry=ktime_get_clocktai_ns"", ""--btf=/workspaces/repository/.build/sc-native-set/image/vmlinux"", ""--out=/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-driver.bc""], ""rc"": 0, ""seconds"": 0.05686642695218325, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,json_log_field,seconds,0.05686642695218325
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,field,input,"/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-import.bc"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,field,entry,"ktime_get_clocktai_ns"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,field,btf,"/workspaces/repository/.build/sc-native-set/image/vmlinux"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,3,field,out,"/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-driver.bc""],"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-idioms.bc""], ""rc"": 0, ""seconds"": 0.020585217513144016, ""stdout"": """", ""stderr"": ""user_pointer_clamps lowered=0\nhardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,json_log_field,seconds,0.020585217513144016
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,json_log_field,stderr,"user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,lowered,0\nhardware_full_fences
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,lowered,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,decoded_templates,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,4,field,functions_scanned,"2\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-idioms.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-assembly.bc""], ""rc"": 0, ""seconds"": 0.07581065874546766, ""stdout"": """", ""stderr"": ""KOperation bindings: 212 matching image descriptors\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU typed selections: 0\nU_GS_LOCAL_ARITHMETIC sites=0\nU_NARROW_ATOMIC_BITS sites=0\nU_LOCAL_BITS sites=0\nU_FRAME_ADDRESSES sites=0\nP_X86_LOWER changed=0 unmapped=0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,json_log_field,seconds,0.07581065874546766
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,json_log_field,stderr,"KOperation bindings: 212 matching image descriptors
+Per-CPU original symbols: 0 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_NARROW_ATOMIC_BITS sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,sites,0\nU_NARROW_ATOMIC_BITS
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,sites,0\nU_LOCAL_BITS
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,sites,0\nU_FRAME_ADDRESSES
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,sites,0\nP_X86_LOWER
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,changed,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,5,field,unmapped,"0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-assembly.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-optimize.bc""], ""rc"": 0, ""seconds"": 0.027339929714798927, ""stdout"": """", ""stderr"": ""MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\nMEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,json_log_field,seconds,0.027339929714798927
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,json_log_field,stderr,"MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/tmp/native-set-compiler/memory.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,ctlz,0\nMEMORY_LOOPS
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,6,field,ctlz,"0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-optimize.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-memory-lowering.bc""], ""rc"": 0, ""seconds"": 0.026695377193391323, ""stdout"": """", ""stderr"": ""P_X86_MEMORY_LOWER changed=0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,json_log_field,seconds,0.026695377193391323
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,json_log_field,stderr,"P_X86_MEMORY_LOWER changed=0
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,field,passes,"p-x86-memory-lower"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,7,field,changed,"0\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-refine.bc""], ""rc"": 0, ""seconds"": 0.027584374882280827, ""stdout"": ""{\""finite_global_reads\"":0,\""functions\"":0,\""integer_table_loads\"":0,\""pointer_table_loads\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,json_log_field,seconds,0.027584374882280827
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,json_log_field,stdout,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,8,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-refine.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-types.bc""], ""rc"": 0, ""seconds"": 0.05675197392702103, ""stdout"": ""{\""functions\"":0,\""wide_products\"":0,\""wide_shifts\"":0}\n{\""call_parameters\"":1,\""container_relations\"":0,\""field_accesses\"":0,\""fixed_memory_equalities\"":0,\""forward_enums\"":0,\""global_storage_roots\"":0,\""import_prototypes\"":0,\""integer_pointer_values\"":0,\""koperation_pointer_results\"":0,\""loop_pointer_values\"":0,\""pointer_exchanges\"":0,\""pointer_values\"":0,\""prototypes\"":0,\""read_chain_loads\"":0,\""same_object_pointer_differences\"":0,\""typed_object_parameters\"":0,\""unused_pointer_operands\"":0,\""user_address_copies\"":0}\n"", ""stderr"": ""bpf_full_fences lowered=0 functions=0 scratch_bytes=0\nADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0\nSCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,json_log_field,seconds,0.05675197392702103
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,json_log_field,stdout,"{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,json_log_field,stderr,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,lowered,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,scratch_bytes,0\nADDRESS_VALUE_ARGUMENTS
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,arguments,1
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,unused,1
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,read,0\nSCALAR_ARG_PACKETS
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,calls,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,parameter_projections,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,9,field,address_values,"1\n""}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-types.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-assembly-requirements.bc""], ""rc"": 0, ""seconds"": 0.024125242605805397, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,json_log_field,seconds,0.024125242605805397
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,10,field,passes,"p-x86-require-lowered,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-native.bc""], ""rc"": 0, ""seconds"": 0.05166856665164232, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,json_log_field,seconds,0.05166856665164232
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,11,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-native.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o""], ""rc"": 0, ""seconds"": 0.02347387745976448, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,json_log_field,seconds,0.02347387745976448
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,field,mtriple,"bpf"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,field,mcpu,"v3"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,12,field,filetype,"obj"","
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,13,observation,text,"{""argv"": [""llvm-readelf-18"", ""-r"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o""], ""rc"": 0, ""stdout"": ""\nRelocation section '.rel.text' at offset 0xd70 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset\n\nRelocation section '.relsyscall' at offset 0xd80 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_clocktai_ns\n\nRelocation section '.rel.debug_info' at offset 0xd90 contains 8 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n00000000000000c1  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n00000000000000ca  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n00000000000000ce  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n00000000000000d8  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n\nRelocation section '.rel.debug_str_offsets' at offset 0xe10 contains 29 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000006c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000070  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000074  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000078  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.debug_addr' at offset 0xfe0 contains 3 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_names' at offset 0x1010 contains 4 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.BTF' at offset 0x1050 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000148  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset\n\nRelocation section '.rel.BTF.ext' at offset 0x1060 contains 5 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n\nRelocation section '.rel.eh_frame' at offset 0x10b0 contains 2 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_line' at offset 0x10d0 contains 11 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n00000000000000da  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000e4  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000ef  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,13,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,13,json_log_field,stdout,"
+Relocation section '.rel.text' at offset 0xd70 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset
+
+Relocation section '.relsyscall' at offset 0xd80 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_clocktai_ns
+
+Relocation section '.rel.debug_info' at offset 0xd90 contains 8 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+00000000000000c1  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+00000000000000ca  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+00000000000000ce  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+00000000000000d8  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+
+Relocation section '.rel.debug_str_offsets' at offset 0xe10 contains 29 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000006c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000070  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000074  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000078  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.debug_addr' at offset 0xfe0 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_names' at offset 0x1010 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.BTF' at offset 0x1050 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000148  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset
+
+Relocation section '.rel.BTF.ext' at offset 0x1060 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+
+Relocation section '.rel.eh_frame' at offset 0x10b0 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_line' at offset 0x10d0 contains 11 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+00000000000000da  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000e4  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000ef  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,13,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,14,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o""], ""rc"": 0, ""stdout"": ""                 U ktime_get_with_offset\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,14,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,14,json_log_field,stdout,"                 U ktime_get_with_offset
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,14,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,15,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o""], ""rc"": 0, ""stdout"": ""\n/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o:\tfile format elf64-bpf\n\nDisassembly of section .text:\n\n0000000000000000 <ktime_get_clocktai_ns>:\n       0:\tb4 01 00 00 02 00 00 00\tw1 = 0x2\n       1:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000008:  R_BPF_64_32\tktime_get_with_offset\n       2:\t95 00 00 00 00 00 00 00\texit\n\nDisassembly of section syscall:\n\n0000000000000000 <__wk_load_test>:\n       0:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000000:  R_BPF_64_32\tktime_get_clocktai_ns\n       1:\t95 00 00 00 00 00 00 00\texit\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,15,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,15,json_log_field,stdout,"
+/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <ktime_get_clocktai_ns>:
+       0:	b4 01 00 00 02 00 00 00	w1 = 0x2
+       1:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000008:  R_BPF_64_32	ktime_get_with_offset
+       2:	95 00 00 00 00 00 00 00	exit
+
+Disassembly of section syscall:
+
+0000000000000000 <__wk_load_test>:
+       0:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000000:  R_BPF_64_32	ktime_get_clocktai_ns
+       1:	95 00 00 00 00 00 00 00	exit
+"
+sc-native-clock-20261012/ktime_get_clocktai_ns-pipeline-final.log.gz,15,json_log_field,stderr,
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,function,ktime_get_with_offset
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,prototype,ktime_t(enum tk_offsets)
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,valid_offsets.length,3
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,valid_offsets[0],0
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,valid_offsets[1],1
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,valid_offsets[2],2
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,sentinel,3
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,source_path,kernel/kernel/time/timekeeping.c
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,original_reader,seqcount retry around monotonic base + selected offset + timekeeping_get_ns
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_ns,ktime_get_mono_fast_ns; monotonic domain and fast-reader semantics differ
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_boot_ns,ktime_get_boot_fast_ns; fast-reader semantics differ
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_tai_ns,ktime_get_tai_fast_ns; fast-reader semantics differ
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_coarse_ns,ktime_get_coarse_ns; coarse monotonic domain differs
+sc-native-clock-20261012/stock-interface-audit.json.gz,0,json,choice,register original existing out-of-line declared function; enum bound derived from actual BTF
+sc-native-clock-20261012/image-build-result.json.gz,0,json,rc,0
+sc-native-clock-20261012/image-build-result.json.gz,0,json,elapsed_seconds,153.58937807008624
+sc-native-clock-20261012/source-baseline.serial.log.gz,13,repeated_observation,occurrences,3
+sc-native-clock-20261012/source-baseline.serial.log.gz,13,repeated_observation,last_source_line,25
+sc-native-clock-20261012/source-baseline.serial.log.gz,14,repeated_observation,occurrences,3
+sc-native-clock-20261012/source-baseline.serial.log.gz,14,repeated_observation,last_source_line,26
+sc-native-clock-20261012/source-baseline.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-native-clock-20261012/source-baseline.serial.log.gz,14,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-native-clock-20261012/source-baseline.serial.log.gz,15,observation,text,libbpf: failed to load object '/ktime_get_real.o'
+sc-native-clock-20261012/source-baseline.serial.log.gz,16,observation,text,/ktime_get_real.o PASS rc=-13 stage=load executed=false
+sc-native-clock-20261012/source-baseline.serial.log.gz,16,field,rc,-13
+sc-native-clock-20261012/source-baseline.serial.log.gz,16,field,stage,load
+sc-native-clock-20261012/source-baseline.serial.log.gz,16,field,executed,false
+sc-native-clock-20261012/source-baseline.serial.log.gz,21,observation,text,libbpf: failed to load object '/ktime_get_boottime.o'
+sc-native-clock-20261012/source-baseline.serial.log.gz,22,observation,text,/ktime_get_boottime.o PASS rc=-13 stage=load executed=false
+sc-native-clock-20261012/source-baseline.serial.log.gz,22,field,rc,-13
+sc-native-clock-20261012/source-baseline.serial.log.gz,22,field,stage,load
+sc-native-clock-20261012/source-baseline.serial.log.gz,22,field,executed,false
+sc-native-clock-20261012/source-baseline.serial.log.gz,27,observation,text,libbpf: failed to load object '/ktime_get_clocktai_ns.o'
+sc-native-clock-20261012/source-baseline.serial.log.gz,28,observation,text,/ktime_get_clocktai_ns.o PASS rc=-13 stage=load executed=false
+sc-native-clock-20261012/source-baseline.serial.log.gz,28,field,rc,-13
+sc-native-clock-20261012/source-baseline.serial.log.gz,28,field,stage,load
+sc-native-clock-20261012/source-baseline.serial.log.gz,28,field,executed,false
+sc-native-clock-20261012/source-baseline.serial.log.gz,29,observation,text,NATIVE_CONTROL_FAILURES=0
+sc-native-clock-20261012/source-baseline.serial.log.gz,29,field,NATIVE_CONTROL_FAILURES,0
+sc-native-clock-20261012/source-baseline.serial.log.gz,51,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3205698 (timeout)
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,.length,3
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].name,ktime_get_real
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].object,/workspaces/repository/.build/sc-native-clock/ktime_get_real.o
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].object_sha256,5a4b4c40c89d77321e1538da7319dc7f17d198a1b719965abb25e032baf05b14
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].candidate_expected,accept
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].baseline_expected,reject
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].baseline_diagnostic,calling kernel function
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].native_dependency,ktime_get_with_offset
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].mode,load-only
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[0].compiled,true
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].name,ktime_get_boottime
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].object,/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].object_sha256,0b505b8bcdd3199a743e01023931cdaae4964e72c5e90c9e08a6191f1c7c7ca1
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].candidate_expected,accept
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].baseline_expected,reject
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].baseline_diagnostic,calling kernel function
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].native_dependency,ktime_get_with_offset
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].mode,load-only
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[1].compiled,true
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].name,ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].object,/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].object_sha256,dd752bab9ddbd6ca4cfe061756e7ae16d09adf4e54642e648b7c75a6c88a971d
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].candidate_expected,accept
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].baseline_expected,reject
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].baseline_diagnostic,calling kernel function
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].native_dependency,ktime_get_with_offset
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].mode,load-only
+sc-native-clock-20261012/ktime-source-load-manifest.json.gz,0,json,[2].compiled,true
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime-callers/6555.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-import.bc""], ""rc"": 0, ""seconds"": 0.06153757590800524, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,json_log_field,seconds,0.06153757590800524
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,2,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/driver"", ""--input=/workspaces/repository/.build/sc-native-clock/ktime_get_real-import.bc"", ""--entry=ktime_get_real"", ""--btf=/workspaces/repository/.build/sc-native-set/image/vmlinux"", ""--out=/workspaces/repository/.build/sc-native-clock/ktime_get_real-driver.bc""], ""rc"": 0, ""seconds"": 0.07022445928305387, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,json_log_field,seconds,0.07022445928305387
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,field,input,"/workspaces/repository/.build/sc-native-clock/ktime_get_real-import.bc"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,field,entry,"ktime_get_real"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,field,btf,"/workspaces/repository/.build/sc-native-set/image/vmlinux"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,3,field,out,"/workspaces/repository/.build/sc-native-clock/ktime_get_real-driver.bc""],"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-idioms.bc""], ""rc"": 0, ""seconds"": 0.026072103530168533, ""stdout"": """", ""stderr"": ""user_pointer_clamps lowered=0\nhardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,json_log_field,seconds,0.026072103530168533
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,json_log_field,stderr,"user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/sections.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/clamp.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,lowered,0\nhardware_full_fences
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,lowered,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,decoded_templates,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,4,field,functions_scanned,"2\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-idioms.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-assembly.bc""], ""rc"": 0, ""seconds"": 0.07896489650011063, ""stdout"": """", ""stderr"": ""KOperation bindings: 212 matching image descriptors\nPer-CPU original symbols: 0 matching storage layouts\nPer-CPU typed selections: 0\nU_GS_LOCAL_ARITHMETIC sites=0\nU_NARROW_ATOMIC_BITS sites=0\nU_LOCAL_BITS sites=0\nU_FRAME_ADDRESSES sites=0\nP_X86_LOWER changed=0 unmapped=0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,json_log_field,seconds,0.07896489650011063
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,json_log_field,stderr,"KOperation bindings: 212 matching image descriptors
+Per-CPU original symbols: 0 matching storage layouts
+Per-CPU typed selections: 0
+U_GS_LOCAL_ARITHMETIC sites=0
+U_NARROW_ATOMIC_BITS sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/kop-bindings.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,sites,0\nU_NARROW_ATOMIC_BITS
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,sites,0\nU_LOCAL_BITS
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,sites,0\nU_FRAME_ADDRESSES
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,sites,0\nP_X86_LOWER
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,changed,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,5,field,unmapped,"0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-assembly.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-optimize.bc""], ""rc"": 0, ""seconds"": 0.028223099187016487, ""stdout"": """", ""stderr"": ""MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\nMEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0\nCTTZ_LOWERING lowered=0 ctlz=0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,json_log_field,seconds,0.028223099187016487
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,json_log_field,stderr,"MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/tmp/native-set-compiler/memory.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/bounds.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/cttz.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/returns.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/offsets.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,ctlz,0\nMEMORY_LOOPS
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memcpy,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memset,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,dynamic_memmove,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,constant_memcpy,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,constant_memset,0\nCTTZ_LOWERING
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,lowered,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,6,field,ctlz,"0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-optimize.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-memory-lowering.bc""], ""rc"": 0, ""seconds"": 0.02679641731083393, ""stdout"": """", ""stderr"": ""P_X86_MEMORY_LOWER changed=0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,json_log_field,seconds,0.02679641731083393
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,json_log_field,stderr,"P_X86_MEMORY_LOWER changed=0
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,field,passes,"p-x86-memory-lower"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,7,field,changed,"0\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-memory-lowering.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-refine.bc""], ""rc"": 0, ""seconds"": 0.028258859179913998, ""stdout"": ""{\""finite_global_reads\"":0,\""functions\"":0,\""integer_table_loads\"":0,\""pointer_table_loads\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,json_log_field,seconds,0.028258859179913998
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,json_log_field,stdout,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/induction.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/loop-counts.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scaled.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/rounded.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/identities.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/roundtrips.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/tables.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/scalar-switches.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,8,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-refine.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-types.bc""], ""rc"": 0, ""seconds"": 0.062201300635933876, ""stdout"": ""{\""functions\"":0,\""wide_products\"":0,\""wide_shifts\"":0}\n{\""call_parameters\"":1,\""container_relations\"":0,\""field_accesses\"":0,\""fixed_memory_equalities\"":0,\""forward_enums\"":0,\""global_storage_roots\"":0,\""import_prototypes\"":0,\""integer_pointer_values\"":0,\""koperation_pointer_results\"":0,\""loop_pointer_values\"":0,\""pointer_exchanges\"":0,\""pointer_values\"":0,\""prototypes\"":0,\""read_chain_loads\"":0,\""same_object_pointer_differences\"":0,\""typed_object_parameters\"":0,\""unused_pointer_operands\"":0,\""user_address_copies\"":0}\n"", ""stderr"": ""bpf_full_fences lowered=0 functions=0 scratch_bytes=0\nADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0\nSCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,json_log_field,seconds,0.062201300635933876
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,json_log_field,stdout,"{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,json_log_field,stderr,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/abi.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/arg-packets.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/subprograms.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/fences.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/wide-integers.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,lowered,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,scratch_bytes,0\nADDRESS_VALUE_ARGUMENTS
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,arguments,1
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,unused,1
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,read,0\nSCALAR_ARG_PACKETS
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,functions,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,calls,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,parameter_projections,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,9,field,address_values,"1\n""}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-types.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-assembly-requirements.bc""], ""rc"": 0, ""seconds"": 0.026647726073861122, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,json_log_field,seconds,0.026647726073861122
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,field,load-pass-plugin,"/tmp/native-set-compiler/assembly.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,10,field,passes,"p-x86-require-lowered,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/tmp/native-set-compiler/btf-types.so"", ""-passes=ebpfos-native-set,verify"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-native.bc""], ""rc"": 0, ""seconds"": 0.05688772816210985, ""stdout"": ""{\""native_entries\"":1,\""native_bodies\"":0,\""native_calls\"":1,\""forwarded_user_addresses\"":0}\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,json_log_field,seconds,0.05688772816210985
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,json_log_field,stdout,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0}
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,field,load-pass-plugin,"/tmp/native-set-compiler/btf-types.so"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,11,field,passes,"ebpfos-native-set,verify"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real-native.bc"", ""-o"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real.o""], ""rc"": 0, ""seconds"": 0.028125506825745106, ""stdout"": """", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,json_log_field,seconds,0.028125506825745106
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,json_log_field,stdout,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,field,mtriple,"bpf"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,field,mcpu,"v3"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,12,field,filetype,"obj"","
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,13,observation,text,"{""argv"": [""llvm-readelf-18"", ""-r"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real.o""], ""rc"": 0, ""stdout"": ""\nRelocation section '.rel.text' at offset 0xcb0 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset\n\nRelocation section '.relsyscall' at offset 0xcc0 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_real\n\nRelocation section '.rel.debug_info' at offset 0xcd0 contains 8 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n0000000000000098  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev\n00000000000000a1  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets\n00000000000000a5  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line\n00000000000000af  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr\n\nRelocation section '.rel.debug_str_offsets' at offset 0xd50 contains 25 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.debug_addr' at offset 0xee0 contains 3 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_names' at offset 0xf10 contains 4 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info\n0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str\n\nRelocation section '.rel.BTF' at offset 0xf50 contains 1 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000144  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset\n\nRelocation section '.rel.BTF.ext' at offset 0xf60 contains 5 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text\n0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall\n\nRelocation section '.rel.eh_frame' at offset 0xfb0 contains 2 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n\nRelocation section '.rel.debug_line' at offset 0xfd0 contains 11 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name\n0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text\n00000000000000d8  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000e2  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str\n00000000000000ed  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,13,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,13,json_log_field,stdout,"
+Relocation section '.rel.text' at offset 0xcb0 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000c0000000a R_BPF_64_32            0000000000000000 ktime_get_with_offset
+
+Relocation section '.relsyscall' at offset 0xcc0 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000000  0000000b0000000a R_BPF_64_32            0000000000000000 ktime_get_real
+
+Relocation section '.rel.debug_info' at offset 0xcd0 contains 8 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+0000000000000011  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+0000000000000015  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+000000000000001f  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+0000000000000098  0000000400000003 R_BPF_64_ABS32         0000000000000000 .debug_abbrev
+00000000000000a1  0000000600000003 R_BPF_64_ABS32         0000000000000000 .debug_str_offsets
+00000000000000a5  0000000900000003 R_BPF_64_ABS32         0000000000000000 .debug_line
+00000000000000af  0000000800000003 R_BPF_64_ABS32         0000000000000000 .debug_addr
+
+Relocation section '.rel.debug_str_offsets' at offset 0xd50 contains 25 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000000c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000010  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000014  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000018  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000001c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000020  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000024  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000028  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000002c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000030  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000034  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000038  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000003c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000040  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000044  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000054  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000058  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000005c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000060  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000064  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000068  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.debug_addr' at offset 0xee0 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000008  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000010  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000018  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_names' at offset 0xf10 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000500000003 R_BPF_64_ABS32         0000000000000000 .debug_info
+0000000000000048  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+000000000000004c  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+0000000000000050  0000000700000003 R_BPF_64_ABS32         0000000000000000 .debug_str
+
+Relocation section '.rel.BTF' at offset 0xf50 contains 1 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000144  0000000c00000003 R_BPF_64_ABS32         0000000000000000 ktime_get_with_offset
+
+Relocation section '.rel.BTF.ext' at offset 0xf60 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000002c  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+000000000000003c  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+0000000000000050  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000060  0000000200000004 R_BPF_64_NODYLD32      0000000000000000 .text
+0000000000000078  0000000300000004 R_BPF_64_NODYLD32      0000000000000000 syscall
+
+Relocation section '.rel.eh_frame' at offset 0xfb0 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+000000000000001c  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+0000000000000038  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+
+Relocation section '.rel.debug_line' at offset 0xfd0 contains 11 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name
+0000000000000022  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000026  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000032  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000047  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+000000000000005c  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000071  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+0000000000000086  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000a1  0000000200000002 R_BPF_64_ABS64         0000000000000000 .text
+00000000000000d8  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000e2  0000000a00000003 R_BPF_64_ABS32         0000000000000000 .debug_line_str
+00000000000000ed  0000000300000002 R_BPF_64_ABS64         0000000000000000 syscall
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,13,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,14,observation,text,"{""argv"": [""llvm-nm-18"", ""--undefined-only"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real.o""], ""rc"": 0, ""stdout"": ""                 U ktime_get_with_offset\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,14,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,14,json_log_field,stdout,"                 U ktime_get_with_offset
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,14,json_log_field,stderr,
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,15,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/sc-native-clock/ktime_get_real.o""], ""rc"": 0, ""stdout"": ""\n/workspaces/repository/.build/sc-native-clock/ktime_get_real.o:\tfile format elf64-bpf\n\nDisassembly of section .text:\n\n0000000000000000 <ktime_get_real>:\n       0:\tb4 01 00 00 00 00 00 00\tw1 = 0x0\n       1:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000008:  R_BPF_64_32\tktime_get_with_offset\n       2:\t95 00 00 00 00 00 00 00\texit\n\nDisassembly of section syscall:\n\n0000000000000000 <__wk_load_test>:\n       0:\t85 10 00 00 ff ff ff ff\tcall -0x1\n\t\t0000000000000000:  R_BPF_64_32\tktime_get_real\n       1:\t95 00 00 00 00 00 00 00\texit\n"", ""stderr"": """"}"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,15,json_log_field,rc,0
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,15,json_log_field,stdout,"
+/workspaces/repository/.build/sc-native-clock/ktime_get_real.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <ktime_get_real>:
+       0:	b4 01 00 00 00 00 00 00	w1 = 0x0
+       1:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000008:  R_BPF_64_32	ktime_get_with_offset
+       2:	95 00 00 00 00 00 00 00	exit
+
+Disassembly of section syscall:
+
+0000000000000000 <__wk_load_test>:
+       0:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000000:  R_BPF_64_32	ktime_get_real
+       1:	95 00 00 00 00 00 00 00	exit
+"
+sc-native-clock-20261012/ktime_get_real-pipeline-final.log.gz,15,json_log_field,stderr,
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv.length,16
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[2],-cpu
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[3],host
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[4],-smp
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[5],4
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[6],-m
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[7],1024
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[8],-kernel
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-clock-baseline.bzImage
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[10],-initrd
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-native-clock/source-baseline/source-baseline.initramfs.gz
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[12],-append
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[14],-nographic
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,argv[15],-no-reboot
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,image_sha256,2a7586863abb417d15cba317c9414485e8b0906690e24b24d441414e9b82c802
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,loader_sha256,c2bddc8a1cdd3d9dad5bc173b812b0cb43e194892a6e68f483ca2ed669a388bc
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,objects.ktime_get_real,5a4b4c40c89d77321e1538da7319dc7f17d198a1b719965abb25e032baf05b14
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,objects.ktime_get_boottime,0b505b8bcdd3199a743e01023931cdaae4964e72c5e90c9e08a6191f1c7c7ca1
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,objects.ktime_get_clocktai_ns,dd752bab9ddbd6ca4cfe061756e7ae16d09adf4e54642e648b7c75a6c88a971d
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,elapsed_seconds,7.572651312686503
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,complete,true
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,guest_rc,0
+sc-native-clock-20261012/source-baseline.identity.json.gz,0,json,executed,false
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./workspaces/repository/.build/sc-native-set/image/vmlinux,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./workspaces/repository/.build/sc-native-set/image/arch/x86/boot/bzImage,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./workspaces/repository/kernel/include/linux/ebpfos_native_set.def,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./tmp/native-set-compiler/btf-types.so,8567ef8b2cbd61d9488a84566ce859f7d004fc8b69007937e3770973e16db8d9
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./tmp/native-set-compiler/assembly.so,f69644a4a062bc142ac3fd32051f3116c65acc240aacbd77c1374a6bffe9d202
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,identity./tmp/native-set-compiler/memory.so,97cafcf6f60c43c01b0e23503fe0956518d89fb08e0a72e05373baf9697728b1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows.length,3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].name,ktime_get_real
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].index,6555
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/6555.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].input_sha256,daa550988d524b1d10033de7c11b6b532cfee444e797bc70d7fe76aa7ccceeec
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].compiled,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage.length,7
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[0],llc-18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[1],-mtriple=bpf
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[2],-mcpu=v3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[3],-filetype=obj
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[4],/workspaces/repository/.build/sc-native-clock/ktime_get_real-native.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[5],-o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].last_stage[6],/workspaces/repository/.build/sc-native-clock/ktime_get_real.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].rc,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].object,/workspaces/repository/.build/sc-native-clock/ktime_get_real.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].object_sha256,5a4b4c40c89d77321e1538da7319dc7f17d198a1b719965abb25e032baf05b14
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions.length,3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[0].id,6
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[0].name,__wk_btf_6b74696d655f6765745f7265616c
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[0].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[0].proto,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[0].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].id,12
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].name,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].linkage,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].proto,7
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags.length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[0].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[0][0],arg:max:2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[0][1],0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[1].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[1][0],bpf_kfunc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[1].tags[1][1],-1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[2].id,18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[2].name,__wk_btf_5f5f776b5f6c6f61645f74657374
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[2].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[2].proto,16
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].btf_functions[2].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].original_body_preserved_by_native_import,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].sole_undefined_symbol,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[0].enum_actual,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].name,ktime_get_boottime
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].index,6556
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/6556.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].input_sha256,d4aa70effb311560e7859bcbf70029cdee62c05179467a5a2bdb99bf1d5cee4e
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].compiled,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage.length,7
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[0],llc-18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[1],-mtriple=bpf
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[2],-mcpu=v3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[3],-filetype=obj
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[4],/workspaces/repository/.build/sc-native-clock/ktime_get_boottime-native.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[5],-o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].last_stage[6],/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].rc,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].object,/workspaces/repository/.build/sc-native-clock/ktime_get_boottime.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].object_sha256,0b505b8bcdd3199a743e01023931cdaae4964e72c5e90c9e08a6191f1c7c7ca1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions.length,3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[0].id,6
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[0].name,__wk_btf_6b74696d655f6765745f626f6f7474696d65
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[0].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[0].proto,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[0].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].id,12
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].name,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].linkage,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].proto,7
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags.length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[0].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[0][0],arg:max:2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[0][1],0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[1].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[1][0],bpf_kfunc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[1].tags[1][1],-1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[2].id,18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[2].name,__wk_btf_5f5f776b5f6c6f61645f74657374
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[2].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[2].proto,16
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].btf_functions[2].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].original_body_preserved_by_native_import,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].sole_undefined_symbol,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[1].enum_actual,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].name,ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].index,10636
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].input,/workspaces/repository/.build/sc-native-clock/ktime-callers/10636.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].input_sha256,4585373cab7b7baf16b4f5453699badd9926b403279e6f8b29dc84102cbb0687
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].compiled,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage.length,7
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[0],llc-18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[1],-mtriple=bpf
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[2],-mcpu=v3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[3],-filetype=obj
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[4],/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns-native.bc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[5],-o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].last_stage[6],/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].rc,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].object,/workspaces/repository/.build/sc-native-clock/ktime_get_clocktai_ns.o
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].object_sha256,dd752bab9ddbd6ca4cfe061756e7ae16d09adf4e54642e648b7c75a6c88a971d
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions.length,3
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[0].id,5
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[0].name,__wk_btf_6b74696d655f6765745f636c6f636b7461695f6e73
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[0].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[0].proto,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[0].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].id,12
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].name,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].linkage,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].proto,6
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags.length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[0].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[0][0],arg:max:2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[0][1],0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[1].length,2
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[1][0],bpf_kfunc
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[1].tags[1][1],-1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[2].id,18
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[2].name,__wk_btf_5f5f776b5f6c6f61645f74657374
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[2].linkage,1
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[2].proto,16
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].btf_functions[2].tags.length,0
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].original_body_preserved_by_native_import,true
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].sole_undefined_symbol,ktime_get_with_offset
+sc-native-clock-20261012/ktime-pipeline-summary.json.gz,0,json,rows[2].enum_actual,2
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv.length,16
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[2],-cpu
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[3],host
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[4],-smp
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[5],4
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[6],-m
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[7],1024
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[8],-kernel
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-set-20261012/image/arch/x86/boot/bzImage
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[10],-initrd
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-native-clock/source-candidate/source-candidate.initramfs.gz
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[12],-append
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[14],-nographic
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,argv[15],-no-reboot
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,image_sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,loader_sha256,c2bddc8a1cdd3d9dad5bc173b812b0cb43e194892a6e68f483ca2ed669a388bc
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,objects.ktime_get_real,5a4b4c40c89d77321e1538da7319dc7f17d198a1b719965abb25e032baf05b14
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,objects.ktime_get_boottime,0b505b8bcdd3199a743e01023931cdaae4964e72c5e90c9e08a6191f1c7c7ca1
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,objects.ktime_get_clocktai_ns,dd752bab9ddbd6ca4cfe061756e7ae16d09adf4e54642e648b7c75a6c88a971d
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,elapsed_seconds,8.073987677693367
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,complete,true
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,guest_rc,0
+sc-native-clock-20261012/source-candidate.identity.json.gz,0,json,executed,false
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv.length,26
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[0],python3
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[1],tools/componentizer/native_set/run_protocol_controls.py
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[2],--work
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[3],.build/sc-native-clock/contracts
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[4],--vmlinux
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[5],.build/sc-native-set/image/vmlinux
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[6],--plugin
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[7],/tmp/native-set-compiler/btf-types.so
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[8],--libbpf-build
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[9],.build/sc-native-set/image/tools/bpf/resolve_btfids/libbpf
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[10],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[11],ktime_offset_real
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[12],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[13],ktime_offset_boot
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[14],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[15],ktime_offset_tai
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[16],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[17],ktime_offset_negative
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[18],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[19],ktime_offset_sentinel
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[20],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[21],ktime_offset_unknown
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[22],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[23],ktime_offset_bounded
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[24],--case
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,argv[25],ktime_offset_ordinary_import_filtered
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,cwd,/workspaces/repository
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,guest,false
+sc-native-clock-20261012/contracts-build-command.json.gz,0,json,kernel_build,false
+sc-native-clock-20261012/kernel-identity-before.json.gz,0,json,parent_head,2d1589209d9bfc5cd3fdcb6471d62bc368faeebe
+sc-native-clock-20261012/kernel-identity-before.json.gz,0,json,kernel_head,db8367eb5241bea3b0840c8917576dd9cebbc988
+sc-native-clock-20261012/kernel-identity-before.json.gz,0,json,new_changes.length,1
+sc-native-clock-20261012/kernel-identity-before.json.gz,0,json,new_changes[0],include/linux/ebpfos_native_set.def
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,prototype,ktime_t ktime_get_with_offset(enum tk_offsets offs)
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,enum.TK_OFFS_REAL,0
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,enum.TK_OFFS_BOOT,1
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,enum.TK_OFFS_TAI,2
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,enum.TK_OFFS_MAX,3
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,valid_enum_contract,"NATIVE_ENUM_MAX(ktime_get_with_offset, 0, tk_offsets, TK_OFFS_MAX)"
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,native_semantics,offsets[offs] indexed before retry; WARN_ON timekeeping_suspended; seqcount-consistent tkr_mono.base + selected offset + fresh clocksource nanosecond delta; retry on update
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_ns,"ktime_get_mono_fast_ns: latch-protected fast timekeeper, documented backwards timestamps across updates"
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_boot_ns,ktime_get_boot_fast_ns: fast monotonic + data_race boot offset; snapshot is not atomic with fast monotonic
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_tai_ns,ktime_get_tai_fast_ns: fast monotonic + data_race TAI offset; documented possible wrong readouts
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,stock_helpers.bpf_ktime_get_coarse_ns,"coarse monotonic, no offset enum and no fresh clocksource read"
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,exact_replacement_helper,false
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,source_hashes.kernel/include/linux/timekeeping.h,4b5ee837f71627db11e1deb8a945359bcfb82595442e4e1b1539d8921dc178e9
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,source_hashes.kernel/kernel/time/timekeeping.c,7ad602297df80c3ca6d887eb1c4771681688dabdb818ecfbc529dacb9138a592
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,source_hashes.kernel/kernel/bpf/helpers.c,a30af777923d2857539b6520c127c87386e89e92034fae9ce20374d233558f7b
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,source_hashes.kernel/kernel/time/posix-stubs.c,f30e41bd9343c7fe55070b88acf3da20cbe1761533f22c5c45375be42cb85fc0
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,compile_selection.length,3
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,compile_selection[0],ktime_get_real
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,compile_selection[1],ktime_get_boottime
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,compile_selection[2],ktime_get_clocktai_ns
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,diagnostic_only_selection.length,1
+sc-native-clock-20261012/ktime-stock-semantics-audit.json.gz,0,json,diagnostic_only_selection[0],__x64_sys_clock_gettime
+sc-native-clock-20261012:artifact-counts,0,json,regular_files,48
+sc-native-clock-20261012:artifact-counts,0,json,member_bytes,3032942
+sc-native-clock-20261012:artifact-counts,0,json,extensions..gz,48

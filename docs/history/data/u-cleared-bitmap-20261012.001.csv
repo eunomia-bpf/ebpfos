@@ -1,0 +1,90 @@
+member,line_in_preview,record,key,value
+u-cleared-bitmap-20261012/actual-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/types.bc"", ""--entry"", ""hrtimer_bases_first"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/driver.bc""], ""rc"": 0}"
+u-cleared-bitmap-20261012/actual-driver.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/actual-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/driver.o""], ""rc"": 0}"
+u-cleared-bitmap-20261012/actual-object.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/actual-object.log.gz,1,field,mtriple,"bpf"","
+u-cleared-bitmap-20261012/actual-object.log.gz,1,field,mcpu,"v3"","
+u-cleared-bitmap-20261012/actual-object.log.gz,1,field,filetype,"obj"","
+u-cleared-bitmap-20261012/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/fields"", ""--report"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/sites""], ""rc"": 0}"
+u-cleared-bitmap-20261012/fields.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv.length,16
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[2],-cpu
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[3],host
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[4],-smp
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[5],4
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[6],-m
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[7],1024
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[8],-kernel
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[10],-initrd
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cleared-bitmap/baseline-guests/cleared-bitmap-before-initramfs.gz
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[12],-append
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[14],-nographic
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,argv[15],-no-reboot
+u-cleared-bitmap-20261012/cleared-bitmap-before-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,rc,-13
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,errno,13
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,stage,load
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,load_instructions,153
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,global_functions,0
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,verifier_log_capacity,8388608
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,verifier_log_bytes,37560
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,verifier_log_full,false
+u-cleared-bitmap-20261012/baseline-before.json.gz,0,json,verifier_log_level,2
+u-cleared-bitmap-20261012/baseline-load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-cleared-bitmap-20261012/baseline-load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-cleared-bitmap-20261012/baseline-load.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv.length,16
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[2],-cpu
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[3],host
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[4],-smp
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[5],4
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[6],-m
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[7],1024
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[8],-kernel
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[10],-initrd
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cleared-bitmap/actual-guests/cleared-bitmap-actual-before-initramfs.gz
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[12],-append
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[14],-nographic
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,argv[15],-no-reboot
+u-cleared-bitmap-20261012/cleared-bitmap-actual-before-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-cleared-bitmap-20261012/actual-load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-cleared-bitmap-20261012/actual-load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-cleared-bitmap-20261012/actual-load.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-cleared-bitmap-20261012/prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/units"", ""--input"", ""/workspaces/repository/.build/u-loop-candidates/units/6348.bc"", ""--out"", ""/workspaces/repository/.build/u-cleared-bitmap/prepared"", ""--prepare""], ""rc"": 0}"
+u-cleared-bitmap-20261012/prepare.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/prepare.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-cleared-bitmap-20261012/prepare.log.gz,2,field,functions,0
+u-cleared-bitmap-20261012/prepare.log.gz,8,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-cleared-bitmap-20261012/prepare.log.gz,8,field,functions,0
+u-cleared-bitmap-20261012/prepare.log.gz,9,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=0
+u-cleared-bitmap-20261012/prepare.log.gz,9,field,functions,0
+u-cleared-bitmap-20261012/actual-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/fields"", ""--report"", ""/workspaces/repository/.build/u-cleared-bitmap/actual-before/sites""], ""rc"": 0}"
+u-cleared-bitmap-20261012/actual-fields.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/driver.o""], ""rc"": 0}"
+u-cleared-bitmap-20261012/object.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012/object.log.gz,1,field,mtriple,"bpf"","
+u-cleared-bitmap-20261012/object.log.gz,1,field,mcpu,"v3"","
+u-cleared-bitmap-20261012/object.log.gz,1,field,filetype,"obj"","
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,rc,-22
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,errno,22
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,stage,load
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,load_instructions,160
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,global_functions,0
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,verifier_log_capacity,8388608
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,verifier_log_bytes,69767
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,verifier_log_full,false
+u-cleared-bitmap-20261012/actual-before.json.gz,0,json,verifier_log_level,2
+u-cleared-bitmap-20261012/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-start/products-after/driver"", ""--input"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/types.bc"", ""--entry"", ""hrtimer_bases_first"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cleared-bitmap/core-before/driver.bc""], ""rc"": 0}"
+u-cleared-bitmap-20261012/driver.log.gz,1,json_log_field,rc,0
+u-cleared-bitmap-20261012:artifact-counts,0,json,regular_files,36
+u-cleared-bitmap-20261012:artifact-counts,0,json,member_bytes,58636
+u-cleared-bitmap-20261012:artifact-counts,0,json,extensions..gz,36
