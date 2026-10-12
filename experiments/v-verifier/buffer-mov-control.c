@@ -11,6 +11,22 @@ typedef unsigned char byte;
 #ifndef BUFFER_NONNULL_CALLERS
 #define BUFFER_NONNULL_CALLERS 0
 #endif
+#ifndef BUFFER_COMPARE_READERS
+#define BUFFER_COMPARE_READERS 0
+#endif
+#if BUFFER_COMPARE_READERS
+__attribute__((noinline)) int compare_bytes(const void *a, const void *b, word n)
+{
+ if (n > 64) return 256;
+ const byte *left = a, *right = b;
+ while (n) {
+  byte x = *left++, y = *right++;
+  if (x != y) return (int)x - y;
+  --n;
+ }
+ return 0;
+}
+#endif
 #if BUFFER_INTEGER_CURSOR
 typedef word cursor;
 #define CURSOR(value) ((word)(value))
@@ -60,6 +76,14 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  // NULL operands; the non-null set uses the same private object addresses.
  word empty = BUFFER_NONNULL_CALLERS ? copy_fixed_width(destination, source, 0) :
      copy_fixed_width((void *)0, (const void *)0, 0);
+#if BUFFER_COMPARE_READERS
+ // Counted readers retain probe-only contracts, independently of copy spans.
+ // Exercise equal, unequal and zero-length NULL inputs in the same control.
+ word comparison = (word)compare_bytes(destination, source, size);
+ comparison ^= (word)compare_bytes(source, source, size);
+ comparison ^= (word)compare_bytes((void *)0, (const void *)0, 0);
+ empty ^= comparison;
+#endif
  word complete = 0;
 #pragma clang loop unroll(disable)
  for (unsigned i = 0; i < 80; ++i) complete = (complete * 131) ^ destination[i];

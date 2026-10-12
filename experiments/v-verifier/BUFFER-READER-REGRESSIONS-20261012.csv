@@ -1,0 +1,64 @@
+scope,function,metric,value,detail,evidence
+WK 115821 loss,LZ4_decompress_fast_usingDict,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,LZ4_decompress_safe_usingDict,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,__control_devkmsg,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,acpi_get_subtable_type,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,acpi_tb_get_rsdp_length,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,acpi_tb_validate_rsdp,own body,rejected,other: # type=scalar expected=fp; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bcmp,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=memcmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strcasecmp,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strncasecmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strcasestr,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strnstr,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strcmp,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strncasecmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strncasecmp,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strncasecmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strncasestr,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strnstr,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strncmp,own body,rejected,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'; reader callees=strncmp",docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strnstr,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strnstr,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,bpf_strstr,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=__bpf_strnstr,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,check_attach_modify_return,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,cpufreq_parse_policy,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncasecmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,eprobe_dyn_event_match,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,pnpacpi_setup,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,probe_sched_switch,own body,not_checked,other: [#] TYPE_TAG rcu type_id=#; reader callees=,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,regex_match_front,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,regex_match_full,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,serial_base_match,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,special_hex_number,own body,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'); reader callees=,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,tracing_record_tgid,own body,not_checked,other: [#] TYPE_TAG rcu type_id=#; reader callees=,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821 loss,trackpoint_is_dt_capable,own body,rejected,btf_prototype: arg## byte buffer cannot erase untrusted provenance; reader callees=strncmp,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+WK 115821,originals,admission losses,26,24 rejected; 2 not checked,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+source graph,reader callers,affected prior losses,21,"Overlapping source reachability, not admission gain",loss-readback.json.gz
+actual source,memcmp,inferred size tags before,2,Archived WK compiler; same input/BTF,six-readers-previous.log.gz
+actual source,memcmp,inferred size tags after,0,Preserve untrusted reader contract,six-readers-candidate.log.gz
+actual source,strncmp,inferred size tags before,2,Archived WK compiler; same input/BTF,six-readers-previous.log.gz
+actual source,strncmp,inferred size tags after,0,Preserve untrusted reader contract,six-readers-candidate.log.gz
+actual source,strncasecmp,inferred size tags before,2,Archived WK compiler; same input/BTF,six-readers-previous.log.gz
+actual source,strncasecmp,inferred size tags after,0,Preserve untrusted reader contract,six-readers-candidate.log.gz
+actual source,__bpf_strncasecmp,inferred size tags before,2,Archived WK compiler; same input/BTF,six-readers-previous.log.gz
+actual source,__bpf_strncasecmp,inferred size tags after,0,Preserve untrusted reader contract,six-readers-candidate.log.gz
+actual source,__bpf_strnstr,inferred size tags before,2,Archived WK compiler; same input/BTF,six-readers-previous.log.gz
+actual source,__bpf_strnstr,inferred size tags after,0,Preserve untrusted reader contract,six-readers-candidate.log.gz
+actual source,six extracted bodies,instruction differences,0,llvm-diff-18 succeeds,six-readers-instructions.log.gz
+host,generic description,positive_functions,2,Copy/user-address positives; counted-reader exclusion,host/summary.json.gz
+host,generic description,excluded_functions,7,Copy/user-address positives; counted-reader exclusion,host/summary.json.gz
+host,generic description,instructions_identical,True,Copy/user-address positives; counted-reader exclusion,host/summary.json.gz
+host,generic description,idempotent,True,Copy/user-address positives; counted-reader exclusion,host/summary.json.gz
+host,generic description,user_address_nondereferenceable_contract,True,Copy/user-address positives; counted-reader exclusion,host/summary.json.gz
+KVM attempt,compare_bytes,differential,rejected,Old assembly plugin reintroduced reader size tags; rdonly_mem_or_null access,differential/stock-verifier.log.gz
+KVM attempt,compare_bytes,differential-corrected,rejected,Coherent plugins preserve probe-only inputs; unbounded reader reaches 8193-jump limit,differential-corrected/stock-verifier.log.gz
+separate native differential,compare_bytes,paired_cases,2048,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,differences,0,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,vcpus,4,Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,first_argument_range,"[0, 64]",Explicit source limit 64 in the generic control; no original-body execution claim,differential-bounded/comparison.json.gz
+separate native differential,compare_bytes,distinct complete observations,883,Reader result plus copy effects,differential-bounded/comparison.json.gz
+KVM admission,copy_fixed_width,independent body,admitted,"Generic control, not original Linux hub",differential-bounded/stock-verifier.log.gz
+KVM admission,compare_bytes,independent body,admitted,"Generic control, not original Linux hub",differential-bounded/stock-verifier.log.gz
+KVM admission,__ebpfos_read_8_a1,independent body,admitted,"Generic control, not original Linux hub",differential-bounded/stock-verifier.log.gz
+KVM admission,complete load,processed instructions,3206,Unchanged 1000000 instruction limit,differential-bounded/stock-verifier.log.gz
+preparation,initial binding,result,failed,Missing EBPFOS_TYPE_BTF; corrected environment used sequential checked commands,control-bind.log.gz
+compiler identity,types.so,sha256,932300f802261a4c545a32abfd084acc0d331f7c3a3ad8ef6a5c96493407e106,Complete committed include tree with owned header patch,identity.json.gz
+compiler identity,memory.so,sha256,81f065c427279f96846fde6a311fc7a0186f7f0dbb9cf3b562a294b24a8aa669,Complete committed include tree with owned header patch,identity.json.gz
+compiler identity,assembly.so,sha256,d763b2676f91956678d0911ec0e67c4b4cc65ba34de4d127ad3524009f048697,Complete committed include tree with owned header patch,identity.json.gz
+compiler identity,previous-types.so,sha256,e3f1eeb2a03c5852b53d20aa6412a62ab9cfe1f445e398de9457227a55101ee9,Complete committed include tree with owned header patch,identity.json.gz

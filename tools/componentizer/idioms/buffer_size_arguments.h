@@ -134,8 +134,11 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
       }
     }
     if(!count || ambiguous || buffers.size()<2)continue;
-    bool sizedMemory=false,countCondition=false,pointerLoop=false;
+    bool sizedMemory=false,countCondition=false,pointerLoop=false,bufferWrite=false;
     for(Instruction &instruction:instructions(function)) {
+      if(auto *store=dyn_cast<StoreInst>(&instruction))
+        for(auto [argument,readonly,user]:buffers)
+          bufferWrite|=!user && bufferArgumentDependency(store->getPointerOperand(),*argument);
       if(auto *compare=dyn_cast<ICmpInst>(&instruction))
         countCondition|=bufferArgumentDependency(compare->getOperand(0),*count) ||
             bufferArgumentDependency(compare->getOperand(1),*count);
@@ -176,7 +179,11 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
             pointerLoop|=bufferArgumentDependency(phi,*argument);
         }
     }
-    if(!sizedMemory && !(countCondition && pointerLoop))continue;
+    // A count-controlled reader is not a copying ABI. Its callers may hold
+    // probe-only pointers; replacing that contract with a trusted byte span
+    // would discard provenance and is correctly refused by the verifier.
+    // Preserve reader contracts unless the source actually copies memory.
+    if(!sizedMemory && !(countCondition && pointerLoop && bufferWrite))continue;
     DenseMap<unsigned,SmallVector<Metadata *,2>> descriptions;
     auto &context=module.getContext();
     for(auto [argument,readonly,user]:buffers) {

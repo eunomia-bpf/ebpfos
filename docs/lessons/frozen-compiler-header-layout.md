@@ -23,6 +23,8 @@ Keep source files and their quoted includes in the same frozen include graph;
 an `-I` option cannot override that first search location. The raw directory
 also retains a native build begun before its setup finished; complete snapshot
 mutations before starting dependent compiler commands.
+
+The [counted-reader control/CSV](../../experiments/v-verifier/BUFFER-READER-REGRESSIONS-20261012.md) also requires rebuilding every plugin that consumes a changed shared header: reusing an older lifting plugin reinserted the removed size tags and produced a real nullable-buffer rejection. A coherent frozen lifting/memory/type trio preserves probe-only reader inputs; the retained unbounded attempt then reaches the unchanged jump limit, while the explicitly bounded generic control verifies and matches separate native execution.
 The original records below retain missing-header, layout and mixed-tree
 failures; an unexplained retry remains unexplained.
 

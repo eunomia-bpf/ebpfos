@@ -16,6 +16,7 @@ word record_input(struct record *a,const struct record *b,word n){if(n)a->value=
 word no_memory(void *a,const void *b,word n){return a==b?n:0;}
 word unused_count(void *a,const void *b,word n){*(char *)a=*(const char *)b;return 0;}
 word fixed_extent(void *a,const void *b,word n){if(n)*(word *)a=*(const word *)b;return n;}
+int compare_bytes(const void *a,const void *b,word n){while(n){unsigned char x=*(const unsigned char *)a,y=*(const unsigned char *)b;if(x!=y)return (int)x-y;a=(const char *)a+1;b=(const char *)b+1;--n;}return 0;}
 '''
  (a.out/'source.c').write_text(source);commands=[]
  def run(label,argv,env=None):
@@ -26,7 +27,7 @@ word fixed_extent(void *a,const void *b,word n){if(n)*(word *)a=*(const word *)b
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'described.bc'])
  log=(a.out/'describe.log').read_text()
  assert 'BUFFER_SIZE_ARGUMENTS ordinary arguments=2' in log and 'BUFFER_SIZE_ARGUMENTS address arguments=2' in log,log
- for name in ['signed_count','ambiguous','record_input','no_memory','unused_count','fixed_extent']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' ' not in log,log
+ for name in ['signed_count','ambiguous','record_input','no_memory','unused_count','fixed_extent','compare_bytes']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' ' not in log,log
  run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-call-types,verify',a.out/'described.bc','-o',a.out/'twice.bc'],env)
  text=run('described-ir',['llvm-dis-18',a.out/'described.bc','-o','-']);twice=run('twice-ir',['llvm-dis-18',a.out/'twice.bc','-o','-'])
  assert text.splitlines()[1:]==twice.splitlines()[1:]
@@ -35,6 +36,6 @@ word fixed_extent(void *a,const void *b,word n){if(n)*(word *)a=*(const word *)b
  assert 'BUFFER_SIZE_ARGUMENTS ' not in (a.out/'legacy-image.log').read_text()
  legacy=run('legacy-ir',['llvm-dis-18',a.out/'legacy.bc','-o','-'])
  assert 'arg:sz:' not in legacy and 'arg:address' not in legacy
- result={'positive_functions':2,'excluded_functions':6,'instructions_identical':True,'idempotent':True,'user_address_nondereferenceable_contract':True}
+ result={'positive_functions':2,'excluded_functions':7,'instructions_identical':True,'idempotent':True,'user_address_nondereferenceable_contract':True}
  (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 if __name__=='__main__':main()
