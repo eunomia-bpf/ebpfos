@@ -840,3 +840,17 @@ KOperation. Live typed names, caller length facts and compiled re-entry remain
 open; matching-image native-set ranking is pending. Next distinct BusyBox
 candidate: `set_dumpable`'s retry and surrounding flag preservation, subject
 to WK re-ranking and existing measurements.
+
+The [dumpable-flags compiler-boundary prototype/CSVs](../experiments/proto/dumpable-flags-verified-steps/README.md)
+uses WK `163930Z`'s loop rejection on 846 BusyBox paths. Landed atomic lowering
+and ordinary `instcombine` leave `{i8,i64}` / `{i64,i1}` retry PHIs; the unchanged
+cut refuses both as unsupported carried values before emitting a module.
+No record encoding is refined. The uncut KVM control rejects an infinite loop
+at 49 processed instructions, limits unchanged; all 60 original-native stable
+flag/source-image controls pass. Zero compiled executions, differential
+comparisons or contention claims. The README records the precise source edge,
+both dependent CAS results and the absent resumption form for U. Failed setup
+attempts remain retained. No product change, native registration or new
+KOperation. Matching-image native-set ranking remains pending. Next distinct
+BusyBox candidate: `sane_fdtable_size`'s size rounding and configured limits, subject to
+WK re-ranking and existing measurements.
