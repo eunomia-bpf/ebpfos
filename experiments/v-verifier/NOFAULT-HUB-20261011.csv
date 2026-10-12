@@ -47,3 +47,15 @@ WK 210138 regression readback,regsafe,own_body_admitted,True,results/wk-20261011
 WK 210138 regression readback,regs_exact,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
 WK 210138 regression readback,init_scattered_cpuid_features,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
 WK 210138 regression readback,inat_get_avx_attribute,own_body_admitted,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+source ABI,_copy_from_user,physical_signature,"i64(ptr,ptr,i64)",results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#source-types.txt
+source ABI,copy_from_kernel_nofault,physical_signature,"i64(ptr,ptr,i64)",results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#source-types.txt
+proposal,_copy_from_user,destination_length_arguments,0:2,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#canonical-hubs.ll
+proposal,_copy_from_user,source_domain,annotated user address; preserve non-dereferenceable value ABI,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#source-types.txt
+proposal,copy_from_kernel_nofault,destination_length_arguments,0:2,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#canonical-hubs.ll
+proposal,copy_from_kernel_nofault,source_length_arguments,1:2,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#canonical-hubs.ll
+current global checker,,size_mode,fixed mem_size resolved from pointee BTF,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#kernel/kernel/bpf/btf.c:8183
+current kfunc checker,,size_mode,__sz; read and write span checks,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#kernel/kernel/bpf/verifier.c:8032
+scope decision,,verifier_extension,pending authorization; existing approval only typed pointer stores,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#AGENTS.md
+execution,,new_guests,0,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#source-only diagnostics
+execution,,new_original_loads,0,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#source-only diagnostics
+implementation,,product_edits,0,results/v-nofault-hub-20261011/buffer-contract-20261012.tar.gz#git status scoped paths
