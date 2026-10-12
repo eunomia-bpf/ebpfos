@@ -1,0 +1,5 @@
+metric,value,scope
+migrated_records_enumerated,1325141,migrated hash shards
+recent_records_crc_checked,9358,mtime from first migration start minus 5 seconds
+bad_records,0,recent checked records
+complete,True,this bounded host audit
