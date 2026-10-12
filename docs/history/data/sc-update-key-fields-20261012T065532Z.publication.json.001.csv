@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,commit,f025381816587cbf14cfde6128099e69546d7cb1
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths.length,5
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths[0],tools/componentizer/static_calls/pass.cpp
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths[1],docs/lessons/field-binding-write-site-publication.md
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths[2],experiments/sc-static-calls/PRIORITY.md
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths[3],experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,paths[4],experiments/sc-static-calls/update-key-fields-20261012.csv
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,pushed,true
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,remote_verified,f025381816587cbf14cfde6128099e69546d7cb1
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,archive_sha256,562c9772b45a52efdc6a030dbb321d082842641751b5184ba693aaf2eb1fbc16
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,verified_files,894
+sc-update-key-fields-20261012T065532Z.publication.json,0,json,expanded_raw_removed_after_push,true
+sc-update-key-fields-20261012T065532Z.publication.json:artifact-counts,0,json,regular_files,1
+sc-update-key-fields-20261012T065532Z.publication.json:artifact-counts,0,json,member_bytes,602
+sc-update-key-fields-20261012T065532Z.publication.json:artifact-counts,0,json,extensions..json,1

@@ -1,0 +1,370 @@
+member,line_in_preview,record,key,value
+u-gs-compare-20261012/source-narrow.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DGS_COMPARE_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/differential/narrow.bc""], ""rc"": 0}"
+u-gs-compare-20261012/source-narrow.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-field_authority.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o""], ""rc"": 0}"
+u-gs-compare-20261012/build-field_authority.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/load-matrix.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_compare.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/matrix""], ""rc"": 0}"
+u-gs-compare-20261012/load-matrix.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/native-raw-values.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_compare_values.cpp"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/raw-native""], ""rc"": 0}"
+u-gs-compare-20261012/native-raw-values.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/bpf-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DGS_COMPARE_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/narrow-bpf""], ""rc"": 0}"
+u-gs-compare-20261012/bpf-executor-narrow.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/pointer-store-compatibility.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-gs-compare/pointer-stores""], ""rc"": 0}"
+u-gs-compare-20261012/pointer-store-compatibility.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/private-kernel-build.log.gz,950769,repeated_observation,occurrences,31
+u-gs-compare-20261012/private-kernel-build.log.gz,950769,repeated_observation,last_source_line,952864
+u-gs-compare-20261012/private-kernel-build.log.gz,953646,repeated_observation,occurrences,10
+u-gs-compare-20261012/private-kernel-build.log.gz,953646,repeated_observation,last_source_line,954174
+u-gs-compare-20261012/private-kernel-build.log.gz,964320,repeated_observation,occurrences,2
+u-gs-compare-20261012/private-kernel-build.log.gz,964320,repeated_observation,last_source_line,964329
+u-gs-compare-20261012/private-kernel-build.log.gz,124349,observation,text,500 | sta  t270i | cD E__FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsw_s#e#m__nwarmei##_t class_##_name##_constructor(_type *l) \
+u-gs-compare-20261012/private-kernel-build.log.gz,465837,observation,text,"500 | sta  ti561c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsa_w#_#s_pnianmleo#c#k__tb hc,l arsasw__#s#p_innalmoec#k#__tc,o"
+u-gs-compare-20261012/private-kernel-build.log.gz,466131,observation,text,214 |  | cl#as s_dloecfail_nloeck _i_r_qc_tcxo_nbsttfr_uacctqour
+u-gs-compare-20261012/private-kernel-build.log.gz,499066,observation,text,"294 | st  a561t | i_c_ D_E_FaIlNEw_aUNyLOsCK__GiUnAlRiDn(e_n amcel,a s_tsy_pe#,# __nuanlmoec#k#,_ _t_V Ac_lAaRsGsS___#)#               _\"
+u-gs-compare-20261012/private-kernel-build.log.gz,565066,observation,text,"500 | sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeATE(a, b) __CONCAT(a, b)"
+u-gs-compare-20261012/private-kernel-build.log.gz,600869,observation,text,294 |   st168a | ti#c  d_e_failnwea y_s__aicnqluiinrees_ ctcxl_alsos_c#k#(_n.a.m.e#)#_ t_ cl_acsst_#x#__bnatmfe_#a#ceqxuti##r_ecso(n__sVtAr_uAcRtGoSr_(__)i
+u-gs-compare-20261012/private-kernel-build.log.gz,760152,observation,text,294 | st  at585i | c# d_e_failnweay sD_EiFnIlNiEn_eL OcClKa_sGsU_A##R_nDam_e#1#__t CclOaNssD_(##X_.n.a.)m eC#O#NeCxAtT#E#N_AcToEn(sDtErFuIctNoEr_(L_OiCnKi_tGU_ARaDr_g1_sC)O \N
+u-gs-compare-20261012/private-kernel-build.log.gz,881751,observation,text,294 | st  at301i | c# d_e_failnwea y_s__aicqnuliirens(.e. .c)l a        ss__#_#a_cnqaumiere#s#__ctt xc_llaossc_k##_(n_a_mVe#A#_eAxRtG#S#___c)o
+u-gs-compare-20261012/private-kernel-build.log.gz,946782,observation,text,CC      kernel/panic.o
+u-gs-compare-20261012/private-kernel-build.log.gz,950769,observation,text,In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/kernel/panic.c:14:
+u-gs-compare-20261012/private-kernel-build.log.gz,952118,observation,text,In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/kernel/panic.c:14In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/kernel/ebpfos/percpu_cmpxchg.c:6:
+u-gs-compare-20261012/private-kernel-build.log.gz,953646,observation,text,In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/kernel/panic.c:15:
+u-gs-compare-20261012/private-kernel-build.log.gz,954724,observation,text,14 | # define __ctx_btf_acquires(...) __aIn file included from ttri/workspaces/repository/.build/u-gs-compare/kernel-source/kernel/panic.cb:ut15e_:
+u-gs-compare-20261012/private-kernel-build.log.gz,964286,observation,text,/workspaces/repository/.build/u-gs-compare/kernel-source/include/linux/compiler-context-analysis.h:129:15: error: invalid operands to binary expression ('bool' (aka '_Bool') and 'void *')
+u-gs-compare-20261012/private-kernel-build.log.gz,964298,observation,text,597:1: note: /workspaces/repository/.build/u-gs-compare/kernel-source/kernel/ebpfos/percpu_cmpxchg.c:129:15: error: invalid operands to binary expression ('bool' (aka '_Bool') and 'void *')
+u-gs-compare-20261012/private-kernel-build.log.gz,964320,observation,text,/workspaces/repository/.build/u-gs-compare/kernel-source/kernel/ebpfos/percpu_cmpxchg.c:129:15: error: invalid operands to binary expression ('bool' (aka '_Bool') and 'void *')
+u-gs-compare-20261012/private-kernel-build.log.gz,964819,observation,text,In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/include/linux/timer.h:make[5]: *** [/workspaces/repository/.build/u-gs-compare/kernel-source/scripts/Makefile.build:289: kernel/ebpfos/percpu_cmpxchg.o] Error 1
+u-gs-compare-20261012/private-kernel-build.log.gz,978696,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VA_ARGS__make[4]: *** [/workspaces/repository/.build/u-gs-compare/kernel-source/scripts/Makefile.build:548: kernel/ebpfos] Error 2"
+u-gs-compare-20261012/private-kernel-build.log.gz,1039667,observation,text,500 |   st168a | t#ic  d_e_failnwaeys _i_n_laicneq culiarsess__#c#t_xn_almeo#c#_kt( .c.l.a)ss _#_#__ncatmxe_#b#t_fc_oancsqturiurcetosr((__t_yVpAe_ A*lR)G S\_
+u-gs-compare-20261012/private-kernel-build.log.gz,1089882,observation,text,"500 | sta  t272i | c D_E_FaIlNwEa_yLsO_CiKn_lGiUnAReD_ 1c_lCaOsNDs(_r#w#s_enma_mwer#i#t_et,  c_lkaislsl_,# #d_ownna_wmrei#t#e__ckoinsltlraubclteo(r_(T_-t>ylpoec k*)l,)  _\R"
+u-gs-compare-20261012/private-kernel-build.log.gz,1183422,observation,text,500   | 168st | at#ic  d_e_failwnaeys __i_nalciqnuei rcelass_sc_#t#x__nlaomcek#(#_t. .c.l)a s_s__#c#t_xn_abmtef##__caocnqsutirruecstor((___tVyAp_eA *lR)G S\_
+u-gs-compare-20261012/private-kernel-build.log.gz,1224789,observation,text,make[3]: *** [/workspaces/repository/.build/u-gs-compare/kernel-source/scripts/Makefile.build:548: kernel] Error 2
+u-gs-compare-20261012/private-kernel-build.log.gz,1300448,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__inalciqnuei rcelsa(s.s._.#)# _        n_a_maec#q#u_itr ecsl_acstsx__#l#o_ncakm(e__#VA#_A_RGcS_o_n)
+u-gs-compare-20261012/private-kernel-build.log.gz,1345208,observation,text,make[2]: *** [/workspaces/repository/.build/u-gs-compare/kernel-source/Makefile:2165: .] Error 2
+u-gs-compare-20261012/private-kernel-build.log.gz,1345209,observation,text,make[1]: *** [/workspaces/repository/.build/u-gs-compare/kernel-source/Makefile:248: __sub-make] Error 2
+u-gs-compare-20261012/private-kernel-build.log.gz,1345211,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+u-gs-compare-20261012/private-kernel-build.log.gz,1345213,observation,text,"{""rc"": 2}"
+u-gs-compare-20261012/private-kernel-build.log.gz,1345213,json_log_field,rc,2
+u-gs-compare-20261012/initial-compare-rule.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_compare.py"", ""--bindings"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-gs-compare/host-rule""], ""rc"": 1}"
+u-gs-compare-20261012/initial-compare-rule.log.gz,1,json_log_field,rc,1
+u-gs-compare-20261012/initial-compare-rule.log.gz,6,observation,text,"AssertionError: ('gs8_flag', 'ptr noundef %0, i8 noundef zeroext %1, i8 noundef zeroext %2, ptr nocapture noundef writeonly %3) local_unnamed_addr #0 !dbg !48 {\n  tail call void @llvm.dbg.value(metadata ptr %0, metadata !50, metadata !DIExpression()), !dbg !55\n  tail call void @llvm.dbg.value(metadata i8 %1, metadata !51, metadata !DIExpression()), !dbg !55\n  tail call void @llvm.dbg.value(metadata i8 %2, metadata !52, metadata !DIExpression()), !dbg !55\n  tail call void @llvm.dbg.value(metadata ptr %3, metadata !53, metadata !DIExpression()), !dbg !55\n  %5 = getelementptr inbounds %struct.sample, ptr %0, i64 0, i32 1, !dbg !56\n  %6 = zext i8 %1 to i64, !dbg !57\n  %7 = zext i8 %2 to i64, !dbg !57\n  %8 = call { i64, ptr, i64, i64 } asm sideeffect "".byte 0xb7,0x38,0x00,0x00,0x00,0x00,0x00,0x00\\0A.byte 0x85,0x40,0x00,0x00,0x04,0x00,0x00,0x00\\0A# $1 $2 $3"", ""={r0},={r1},={r2},={r3},1,2,3,~{r4},~{r5},~{r6},~{r7},~{memory}""(ptr %0, i64 %6, i64 %7), !dbg !57, !ebpfos.koperation.func !44, !ebpfos.asm.preserves-df !45, !ebpfos.koperation.percpu-cmpxchg !46\n  %9 = extractvalue { i64, ptr, i64, i64 } %8, 0, !dbg !57\n  %10 = trunc i64 %9 to i8, !dbg !57\n  %11 = icmp eq i8 %10, %2, !dbg !57\n  %12 = zext i1 %11 to i8, !dbg !57\n  %13 = insertvalue { i8, i8 } poison, i8 %12, 0, !dbg !57\n  %14 = insertvalue { i8, i8 } %13, i8 %10, 1, !dbg !57\n  %15 = extractvalue { i8, i8 } %14, 0, !dbg !57\n  %16 = extractvalue { i8, i8 } %14, 1, !dbg !57\n  %17 = icmp ult i8 %15, 2, !dbg !57\n  tail call void @llvm.assume(i1 %17), !dbg !57\n  tail call void @llvm.dbg.value(metadata i8 %15, metadata !54, metadata !DIExpression()), !dbg !55\n  tail call void @llvm.dbg.value(metadata i8 %16, metadata !52, metadata !DIExpression()), !dbg !55\n  store i8 %15, ptr %3, align 1, !dbg !58, !tbaa !59\n  ret i8 %16, !dbg !62')"
+u-gs-compare-20261012/source-baseline.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/differential/baseline.bc""], ""rc"": 0}"
+u-gs-compare-20261012/source-baseline.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/refresh-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/baseline-bpf""], ""rc"": 0}"
+u-gs-compare-20261012/refresh-executor-baseline.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/native-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-gs-compare/differential/baseline-native.o"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/baseline-native""], ""rc"": 0}"
+u-gs-compare-20261012/native-executor-baseline.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/bpf-raw-values.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_compare_values.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/raw-bpf""], ""rc"": 0}"
+u-gs-compare-20261012/bpf-raw-values.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv.length,16
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[1],-enable-kvm
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[2],-cpu
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[3],host
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[4],-smp
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[5],4
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[6],-m
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[7],1024
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[8],-kernel
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-compare/image/arch/x86/boot/bzImage
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[10],-initrd
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-compare/gs-compare-raw-initramfs.gz
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[12],-append
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[14],-nographic
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,argv[15],-no-reboot
+u-gs-compare-20261012/gs-compare-raw-command.json.gz,0,json,image_sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-gs-compare-20261012/refresh-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DGS_COMPARE_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/narrow-bpf""], ""rc"": 0}"
+u-gs-compare-20261012/refresh-executor-narrow.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/xadd-compatibility.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_narrow_xadd.py"", ""--bindings"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-gs-compare/xadd-compatibility""], ""rc"": 0}"
+u-gs-compare-20261012/xadd-compatibility.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/private-build.json.gz,0,json,elapsed,163.8084890814498
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv.length,16
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[2],-cpu
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[3],host
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[4],-smp
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[5],4
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[6],-m
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[7],1024
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[8],-kernel
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[10],-initrd
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-compare/gs-compare-native-initramfs.gz
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[12],-append
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[14],-nographic
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,argv[15],-no-reboot
+u-gs-compare-20261012/gs-compare-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-gs-compare-20261012/native-object-narrow.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DGS_COMPARE_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/differential/narrow-native.o""], ""rc"": 0}"
+u-gs-compare-20261012/native-object-narrow.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/types.so""], ""rc"": 0}"
+u-gs-compare-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool""], ""rc"": 0}"
+u-gs-compare-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/native-object-baseline.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/differential/baseline-native.o""], ""rc"": 0}"
+u-gs-compare-20261012/native-object-baseline.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/raw-matrix.log.gz,1,observation,text,ARITH_CASE name=cmpxchg8_old_equal admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,1,field,name,cmpxchg8_old_equal
+u-gs-compare-20261012/raw-matrix.log.gz,1,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,1,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,1,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,2,observation,text,ARITH_CASE name=cmpxchg8_old_different admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,2,field,name,cmpxchg8_old_different
+u-gs-compare-20261012/raw-matrix.log.gz,2,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,2,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,2,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,3,observation,text,ARITH_CASE name=cmpxchg8_missing_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,3,field,name,cmpxchg8_missing_authority
+u-gs-compare-20261012/raw-matrix.log.gz,3,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,3,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,3,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,4,observation,text,ARITH_CASE name=cmpxchg8_missing_authority_mismatch admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,4,field,name,cmpxchg8_missing_authority_mismatch
+u-gs-compare-20261012/raw-matrix.log.gz,4,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,4,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,4,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,5,observation,text,ARITH_CASE name=cmpxchg8_another_function_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,5,field,name,cmpxchg8_another_function_authority
+u-gs-compare-20261012/raw-matrix.log.gz,5,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,5,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,5,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,6,observation,text,ARITH_CASE name=cmpxchg8_null_template admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,6,field,name,cmpxchg8_null_template
+u-gs-compare-20261012/raw-matrix.log.gz,6,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,6,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,6,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,7,observation,text,ARITH_CASE name=cmpxchg8_readonly_scalar admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,7,field,name,cmpxchg8_readonly_scalar
+u-gs-compare-20261012/raw-matrix.log.gz,7,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,7,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,7,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,8,observation,text,ARITH_CASE name=cmpxchg8_pointer_slot admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,8,field,name,cmpxchg8_pointer_slot
+u-gs-compare-20261012/raw-matrix.log.gz,8,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,8,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,8,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,9,observation,text,ARITH_CASE name=cmpxchg8_outside_object admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,9,field,name,cmpxchg8_outside_object
+u-gs-compare-20261012/raw-matrix.log.gz,9,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,9,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,9,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,10,observation,text,ARITH_CASE name=cmpxchg8_outside_payload admitted=0 errno=22 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,10,field,name,cmpxchg8_outside_payload
+u-gs-compare-20261012/raw-matrix.log.gz,10,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,10,field,errno,22
+u-gs-compare-20261012/raw-matrix.log.gz,10,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,11,observation,text,ARITH_CASE name=cmpxchg16_old_equal admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,11,field,name,cmpxchg16_old_equal
+u-gs-compare-20261012/raw-matrix.log.gz,11,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,11,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,11,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,12,observation,text,ARITH_CASE name=cmpxchg16_old_different admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,12,field,name,cmpxchg16_old_different
+u-gs-compare-20261012/raw-matrix.log.gz,12,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,12,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,12,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,13,observation,text,ARITH_CASE name=cmpxchg16_missing_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,13,field,name,cmpxchg16_missing_authority
+u-gs-compare-20261012/raw-matrix.log.gz,13,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,13,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,13,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,14,observation,text,ARITH_CASE name=cmpxchg16_missing_authority_mismatch admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,14,field,name,cmpxchg16_missing_authority_mismatch
+u-gs-compare-20261012/raw-matrix.log.gz,14,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,14,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,14,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,15,observation,text,ARITH_CASE name=cmpxchg16_another_function_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,15,field,name,cmpxchg16_another_function_authority
+u-gs-compare-20261012/raw-matrix.log.gz,15,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,15,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,15,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,16,observation,text,ARITH_CASE name=cmpxchg16_null_template admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,16,field,name,cmpxchg16_null_template
+u-gs-compare-20261012/raw-matrix.log.gz,16,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,16,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,16,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,17,observation,text,ARITH_CASE name=cmpxchg16_readonly_scalar admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,17,field,name,cmpxchg16_readonly_scalar
+u-gs-compare-20261012/raw-matrix.log.gz,17,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,17,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,17,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,18,observation,text,ARITH_CASE name=cmpxchg16_pointer_slot admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,18,field,name,cmpxchg16_pointer_slot
+u-gs-compare-20261012/raw-matrix.log.gz,18,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,18,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,18,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,19,observation,text,ARITH_CASE name=cmpxchg16_outside_object admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,19,field,name,cmpxchg16_outside_object
+u-gs-compare-20261012/raw-matrix.log.gz,19,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,19,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,19,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,20,observation,text,ARITH_CASE name=cmpxchg16_outside_payload admitted=0 errno=22 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,20,field,name,cmpxchg16_outside_payload
+u-gs-compare-20261012/raw-matrix.log.gz,20,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,20,field,errno,22
+u-gs-compare-20261012/raw-matrix.log.gz,20,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,21,observation,text,ARITH_CASE name=cmpxchg32_old_equal admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,21,field,name,cmpxchg32_old_equal
+u-gs-compare-20261012/raw-matrix.log.gz,21,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,21,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,21,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,22,observation,text,ARITH_CASE name=cmpxchg32_old_different admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,22,field,name,cmpxchg32_old_different
+u-gs-compare-20261012/raw-matrix.log.gz,22,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,22,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,22,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,23,observation,text,ARITH_CASE name=cmpxchg32_missing_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,23,field,name,cmpxchg32_missing_authority
+u-gs-compare-20261012/raw-matrix.log.gz,23,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,23,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,23,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,24,observation,text,ARITH_CASE name=cmpxchg32_missing_authority_mismatch admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,24,field,name,cmpxchg32_missing_authority_mismatch
+u-gs-compare-20261012/raw-matrix.log.gz,24,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,24,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,24,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,25,observation,text,ARITH_CASE name=cmpxchg32_another_function_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,25,field,name,cmpxchg32_another_function_authority
+u-gs-compare-20261012/raw-matrix.log.gz,25,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,25,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,25,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,26,observation,text,ARITH_CASE name=cmpxchg32_null_template admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,26,field,name,cmpxchg32_null_template
+u-gs-compare-20261012/raw-matrix.log.gz,26,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,26,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,26,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,27,observation,text,ARITH_CASE name=cmpxchg32_readonly_scalar admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,27,field,name,cmpxchg32_readonly_scalar
+u-gs-compare-20261012/raw-matrix.log.gz,27,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,27,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,27,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,28,observation,text,ARITH_CASE name=cmpxchg32_pointer_slot admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,28,field,name,cmpxchg32_pointer_slot
+u-gs-compare-20261012/raw-matrix.log.gz,28,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,28,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,28,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,29,observation,text,ARITH_CASE name=cmpxchg32_outside_object admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,29,field,name,cmpxchg32_outside_object
+u-gs-compare-20261012/raw-matrix.log.gz,29,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,29,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,29,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,30,observation,text,ARITH_CASE name=cmpxchg32_outside_payload admitted=0 errno=22 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,30,field,name,cmpxchg32_outside_payload
+u-gs-compare-20261012/raw-matrix.log.gz,30,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,30,field,errno,22
+u-gs-compare-20261012/raw-matrix.log.gz,30,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,31,observation,text,ARITH_CASE name=cmpxchg64_old_equal admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,31,field,name,cmpxchg64_old_equal
+u-gs-compare-20261012/raw-matrix.log.gz,31,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,31,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,31,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,32,observation,text,ARITH_CASE name=cmpxchg64_old_different admitted=1 errno=0 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,32,field,name,cmpxchg64_old_different
+u-gs-compare-20261012/raw-matrix.log.gz,32,field,admitted,1
+u-gs-compare-20261012/raw-matrix.log.gz,32,field,errno,0
+u-gs-compare-20261012/raw-matrix.log.gz,32,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,33,observation,text,ARITH_CASE name=cmpxchg64_missing_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,33,field,name,cmpxchg64_missing_authority
+u-gs-compare-20261012/raw-matrix.log.gz,33,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,33,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,33,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,34,observation,text,ARITH_CASE name=cmpxchg64_missing_authority_mismatch admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,34,field,name,cmpxchg64_missing_authority_mismatch
+u-gs-compare-20261012/raw-matrix.log.gz,34,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,34,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,34,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,35,observation,text,ARITH_CASE name=cmpxchg64_another_function_authority admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,35,field,name,cmpxchg64_another_function_authority
+u-gs-compare-20261012/raw-matrix.log.gz,35,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,35,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,35,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,36,observation,text,ARITH_CASE name=cmpxchg64_null_template admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,36,field,name,cmpxchg64_null_template
+u-gs-compare-20261012/raw-matrix.log.gz,36,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,36,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,36,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,37,observation,text,ARITH_CASE name=cmpxchg64_readonly_scalar admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,37,field,name,cmpxchg64_readonly_scalar
+u-gs-compare-20261012/raw-matrix.log.gz,37,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,37,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,37,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,38,observation,text,ARITH_CASE name=cmpxchg64_pointer_slot admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,38,field,name,cmpxchg64_pointer_slot
+u-gs-compare-20261012/raw-matrix.log.gz,38,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,38,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,38,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,39,observation,text,ARITH_CASE name=cmpxchg64_outside_object admitted=0 errno=13 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,39,field,name,cmpxchg64_outside_object
+u-gs-compare-20261012/raw-matrix.log.gz,39,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,39,field,errno,13
+u-gs-compare-20261012/raw-matrix.log.gz,39,field,executed,0
+u-gs-compare-20261012/raw-matrix.log.gz,40,observation,text,ARITH_CASE name=cmpxchg64_outside_payload admitted=0 errno=22 executed=0
+u-gs-compare-20261012/raw-matrix.log.gz,40,field,name,cmpxchg64_outside_payload
+u-gs-compare-20261012/raw-matrix.log.gz,40,field,admitted,0
+u-gs-compare-20261012/raw-matrix.log.gz,40,field,errno,22
+u-gs-compare-20261012/raw-matrix.log.gz,40,field,executed,0
+u-gs-compare-20261012/bpf-executor-baseline.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DXADD_CONTROL"", ""-DNARROW_XADD_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/baseline-bpf""], ""rc"": 0}"
+u-gs-compare-20261012/bpf-executor-baseline.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/native-executor-narrow.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DGS_COMPARE_CONTROL"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-gs-compare/differential/narrow-native.o"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/executors/narrow-native""], ""rc"": 0}"
+u-gs-compare-20261012/native-executor-narrow.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so""], ""rc"": 0}"
+u-gs-compare-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/compare-rule.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_compare.py"", ""--bindings"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-gs-compare/host-rule""], ""rc"": 0}"
+u-gs-compare-20261012/compare-rule.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so""], ""rc"": 0}"
+u-gs-compare-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-gs-compare-20261012/snapshot.json.gz,0,json,parent_base,d856fa2f8d8c1e3d66c6232f293cc7ccacfc3e0c
+u-gs-compare-20261012/snapshot.json.gz,0,json,kernel_base,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+u-gs-compare-20261012/snapshot.json.gz,0,json,private_storage,true
+u-gs-compare-20261012/compare-baseline.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_compare.py"", ""--bindings"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-narrow-gs-xadd/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-gs-compare/host-baseline""], ""rc"": 1}"
+u-gs-compare-20261012/compare-baseline.log.gz,1,json_log_field,rc,1
+u-gs-compare-20261012/compare-baseline.log.gz,6,observation,text,"AssertionError: ('gs8_old', 'ptr noundef %0, i8 noundef zeroext %1, i8 noundef zeroext %2, ptr nocapture noundef readnone %3) local_unnamed_addr #0 !dbg !15 {\n  tail call void @llvm.dbg.value(metadata ptr %0, metadata !33, metadata !DIExpression()), !dbg !37\n  tail call void @llvm.dbg.value(metadata i8 %1, metadata !34, metadata !DIExpression()), !dbg !37\n  tail call void @llvm.dbg.value(metadata i8 %2, metadata !35, metadata !DIExpression()), !dbg !37\n  tail call void @llvm.dbg.value(metadata ptr %3, metadata !36, metadata !DIExpression()), !dbg !37\n  %5 = getelementptr inbounds %struct.sample, ptr %0, i64 0, i32 1, !dbg !38\n  %6 = tail call i8 asm sideeffect ""cmpxchgb $2,%gs:$1"", ""={ax},=*m,q,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}""(ptr nonnull elementtype(i8) %5, i8 %1, i8 %2, ptr nonnull elementtype(i8) %5) #3, !dbg !39, !srcloc !40, !ebpfos.asm.mc-refusal !41\n  tail call void @llvm.dbg.value(metadata i8 %6, metadata !35, metadata !DIExpression()), !dbg !37\n  ret i8 %6, !dbg !42')"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72844,repeated_observation,occurrences,19
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72844,repeated_observation,last_source_line,81320
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73285,repeated_observation,occurrences,2
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73285,repeated_observation,last_source_line,73435
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,57526,observation,text,"500 | s   ta26t | i#cd _e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72333,observation,text,CC      arch/x86/boot/compressed/error.o
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72688,observation,text,/workspaces/repository/.build/u-gs-compare/kernel-source/include/linux/compiler-context-analysis.h/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72771,observation,text,500In file included from  | s/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.ct:at7i:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72844,observation,text,In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,72878,observation,text,"26 | #define CONCATENATE(a, b) __CONCAT(In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73160,observation,text,616 | DECLARE_LOCK_GUARD_1_AIn file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73285,observation,text,/workspaces/repository/.build/u-gs-compare/kernel-source/include/linux/args.h/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73500,observation,text,| In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c                                  ^
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73754,observation,text,"647 | DEFINE_LIn file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cOCK_GUARD_1(read_lock_irqsave, rwlock_t,"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73850,observation,text,"663 | DECLARE_LOCK_GUARD_1_ATTRS(write_lock_irq, __acquires(_T), __releases(*(rwlock_t **In file included from /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c:7:"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73925,observation,text,In file included from    /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c14: | #7 :
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,73997,observation,text,561 | __DEFINE_UIn file included from NL/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cO:C7K:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,75963,observation,text,In file included from   253/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c | D:EF7I:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,76088,observation,text,DE/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.ca:7F:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,76210,observation,text,_| /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cG^:U7A
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,76389,observation,text,301 | #define __acquires(...)In file included from  /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c        :_7_:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,76923,observation,text,14 | # define __ctx_btf_acquires(...) __attribute__((btf_decIn file included from l_/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.ct:a7g:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,77114,observation,text,/workspaces/repository/.build/u-gs-compare/kernel-source/include/linux/args.h:In file included from 26:27: /workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cnote: expanded from macro 'CONCATENATE':
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,77181,observation,text,600 | DECLARE_LOCK_GUARD_1_ATTRIn file included from S(s/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cp:in7l:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,77761,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_name, _type, _In file included from u/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cn:l7o:"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,80924,observation,text,"__  561a | l_w_aDEyFs_IiNnEl_iUnNeL OcCKl_aGUsAsR_D#(#__nnaammee,# #_t_ytpe ,c l_aunssl_o#c#k,_ n__aVmAe_#A#R_GIn file included from cSo_ns/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c_t:)r7       u:"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,81030,observation,text,"e, _   e25x | t#,d _e_fGiUnAe R_D_C_ONICIn file included from SA/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c_T:E(R7aR:"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,81120,observation,text,272 |   D272E | FDIENFIEN_EL_LOOCCKK__GUGAURIn file included from AD/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.cR_D:1_7_1:
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,81234,observation,text,)In file included from _/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/misc.hTIn file included from :34/workspaces/repository/.build/u-gs-compare/kernel-source/arch/x86/boot/compressed/error.c)::
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,82776,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,82779,observation,text,"{""rc"": 0}"
+u-gs-compare-20261012/private-kernel-build-retry.log.gz,82779,json_log_field,rc,0
+u-gs-compare-20261012/config.log.gz,23,observation,text,"{""rc"": 0}"
+u-gs-compare-20261012/config.log.gz,23,json_log_field,rc,0
+u-gs-compare-20261012/build-field_authority_load.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-c"", ""/workspaces/repository/.build/u-gs-compare/snapshot/tools/componentizer/idioms/field_authority_load.c"", ""-o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o""], ""rc"": 0}"
+u-gs-compare-20261012/build-field_authority_load.log.gz,1,json_log_field,rc,0
+u-gs-compare-20261012:artifact-counts,0,json,regular_files,97
+u-gs-compare-20261012:artifact-counts,0,json,member_bytes,5812589
+u-gs-compare-20261012:artifact-counts,0,json,extensions..gz,97
