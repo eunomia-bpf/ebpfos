@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_inline_constraints.h"
+#include "asm_user_window_opcode.h"
 #include "asm_object_assembler.h"
 #include "koperation_emitter.h"
 
@@ -38,8 +39,8 @@ inline std::string userWindowOpcode(CallBase &call,const MachineFeatures *featur
       const auto &item=(*decoded)[index];
       StringRef name=decoder.opcodes->getName(item.inst.getOpcode());
       if (name.starts_with("NOOP")) continue;
-      if (!opcode.empty() || item.inst.getFlags() || item.inst.getNumOperands() ||
-          item.recovery || item.hasRelocation || (name!="STAC" && name!="CLAC")) return {};
+      if (!opcode.empty() || !exactUserWindowTransition(item) ||
+          (name!="STAC" && name!="CLAC")) return {};
       opcode=name.str();
     }
     return opcode;

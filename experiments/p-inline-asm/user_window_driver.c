@@ -15,6 +15,10 @@ volatile unsigned long user_window_words[4] SEC(".bss.window_words");
 
 #define READ_FLAGS(value) asm volatile("pushfq; popq %0" : "=r"(value) : : "memory")
 #define AC_BIT (1UL << 18)
+#ifdef FILE_USER_WINDOW_DRIVER
+/* Real file-assembly C ABI; both branches discharge their access window. */
+extern unsigned long file_user_window(unsigned long value,unsigned long choose);
+#endif
 
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
@@ -22,6 +26,9 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  unsigned long a=(seed*0x9e3779b97f4a7c15UL)^0x89abcdef01234567UL;
  unsigned long b=(seed*0xd6e8feb86659fd93UL)^0xfedcba9876543210UL;
  unsigned long c=~a,d=~b,before,opened,closed;
+#ifdef FILE_USER_WINDOW_DRIVER
+ unsigned long choose=request->function&1UL,file_result;
+#endif
  user_window_words[0]=a; user_window_words[1]=b;
  user_window_words[2]=c; user_window_words[3]=d;
  /* Select incoming arithmetic flags before the single source basic block.
@@ -33,9 +40,15 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  asm volatile("stac" : : : "memory");
  READ_FLAGS(opened);
  asm volatile("clac" : : : "memory");
+#ifdef FILE_USER_WINDOW_DRIVER
+ file_result=file_user_window(a,choose);
+#endif
  READ_FLAGS(closed);
  /* CLAC has already run before all reporting and validation. */
  closure_answer.result=0;
+#ifdef FILE_USER_WINDOW_DRIVER
+ closure_answer.result=file_result!=((a^(choose?0x54321UL:0x12345UL))+(choose?11UL:7UL));
+#endif
  closure_answer.untouched=user_window_words[0]!=a || user_window_words[1]!=b ||
   user_window_words[2]!=c || user_window_words[3]!=d;
  /* Keep raw snapshots: calculating masks here can move arithmetic between
@@ -45,6 +58,12 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  closure_answer.values[2]=closed;
  closure_answer.values[3]=user_window_words[0]^(user_window_words[1]*3UL)^
   (user_window_words[2]*5UL)^(user_window_words[3]*7UL);
+#ifdef FILE_USER_WINDOW_DRIVER
+ /* The helper clobbers arithmetic flags by its ordinary C ABI. The variant
+  * compares AC transitions and this scalar/data digest, not non-AC XORs.
+  */
+ closure_answer.values[3]^=file_result;
+#endif
  return 0;
 }
 #ifndef NATIVE_KERNEL_BUILTIN

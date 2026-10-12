@@ -97,3 +97,17 @@ initially treated the last decoded RET as its appended wrapper return.
 Compare the RET offset with the exact appended symbol instead; the retained
 source-return control now refuses. Raw initial/final headers and controls
 are under `results/p-user-window-20261011/`; this is a host compiler trap.
+
+## MC flags can omit ignored instruction prefixes, 2026-10-12
+
+The [file-window step/CSV](../../experiments/p-asm-files/file-user-windows-20261012.md)
+initially admitted `.byte 0x66; stac`: LLVM 18 MC reported STAC with zero
+instruction flags, despite its four-byte extent. Flags alone cannot establish
+an unprefixed transition. The shared rule in
+`tools/componentizer/plan/asm_user_window_opcode.h` now also requires the exact
+three-byte STAC/CLAC extent for file and inline lifting. This conservatively
+limits supported encodings; it does not assert different hardware behavior.
+Raw `results/p-file-user-windows-20261012/host-controls/report.json` retains the
+false positive; `host-controls-shared/controls.json` and
+`inline-controls-shared/controls.json.gz` retain corrected prefix refusals.
+The final producer emitted the same ELF as the one family KVM differential.

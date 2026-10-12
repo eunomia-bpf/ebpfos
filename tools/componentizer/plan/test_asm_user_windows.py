@@ -20,6 +20,8 @@ cases={
     'close_only':(clac+'ret void',0),
     'nested':(stac+stac+clac+clac+'ret void',0),
     'real_call':(stac+'call void @external()\n'+clac+'ret void',0),
+    'prefixed_open':('call void asm sideeffect ".byte 0x66; stac", "~{memory}"()\n'+clac+'ret void',0),
+    'prefixed_close':(stac+'call void asm sideeffect ".byte 0x66; clac", "~{memory}"()\nret void',0),
     'source_ret':('call void asm sideeffect "stac;retq", "~{memory}"()\n'+clac+'ret void',0),
     'separate_blocks':(stac+'br label %next\nnext:\n'+clac+'ret void',0),
 }

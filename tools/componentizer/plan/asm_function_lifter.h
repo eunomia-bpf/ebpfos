@@ -12,6 +12,7 @@
 #include "asm_vector_state.h"
 #include "koperation_binding.h"
 #include "koperation_emitter.h"
+#include "asm_file_user_window.h"
 
 namespace asm_lifter {
 inline unsigned registerPortWidth(StringRef opcode) {
@@ -773,10 +774,25 @@ public:
     current=nullptr;
     for (auto offset:boundaries) if (!indices.count(offset))
       return fail("branch target is not an instruction boundary");
+    bool usesUserWindow=false;unsigned userWindowFailure=0;
+    if (!analyzeFileUserWindows(instructions,decoder,usesUserWindow,userWindowFailure,error)) {
+      current=&instructions[userWindowFailure];return fail(error);
+    }
+    unsigned userOpenId=0,userCloseId=0;
+    if (usesUserWindow) {
+      userOpenId=koperation_data::descriptorId(*function.getParent(),"user_access_open");
+      userCloseId=koperation_data::descriptorId(*function.getParent(),"user_access_close");
+      if (!userOpenId || !userCloseId) return fail("source user-access window requires its image descriptors");
+    }
     if (!frames.analyze(instructions,abi,function,decoder,error)) return fail(error);
     BasicBlock *entry=BasicBlock::Create(function.getContext(),"machine.entry",&function);
     builder.SetInsertPoint(entry);
     frames.allocate(builder);
+    AllocaInst *userWindow=nullptr;
+    if (usesUserWindow) {
+      userWindow=builder.CreateAlloca(builder.getPtrTy(),nullptr,"asm.user.window");
+      builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),userWindow);
+    }
     VectorState vectors(builder,function,decoder);
     for (unsigned index=0;index<registers.size();++index) {
       registers[index]=builder.CreateAlloca(builder.getInt64Ty());
@@ -918,6 +934,17 @@ public:
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore || stringPortWidth(opcode)) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        if (opcode=="STAC") {
+          Value *word=koperation_data::emitKoperation(builder,userOpenId,userOpenId,{},64,true);
+          builder.CreateStore(builder.CreateIntToPtr(word,builder.getPtrTy()),userWindow);
+          continue;
+        }
+        if (opcode=="CLAC") {
+          Value *token=builder.CreateLoad(builder.getPtrTy(),userWindow);
+          koperation_data::emitKoperation(builder,userCloseId,userCloseId,{token},64,true);
+          builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),userWindow);
+          continue;
+        }
         if (item.recovery && opcode=="PREFETCHT0") {
           if (item.exceptionData!=1 || i+1>=instructions.size() ||
               *item.recovery!=instructions[i+1].offset)
@@ -1826,6 +1853,7 @@ public:
     for (auto &parts:aliases) for (auto &slot:parts) promote.push_back(slot);
     for (auto &slot:flags) promote.push_back(slot);
     for (auto &slot:stack) promote.push_back(slot);
+    if (userWindow) promote.push_back(userWindow);
     vectors.allocas(promote);
     PromoteMemToReg(promote,tree);
     bool deleted;

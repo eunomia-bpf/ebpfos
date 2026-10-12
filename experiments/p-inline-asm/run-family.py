@@ -22,6 +22,7 @@ parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
+parser.add_argument('--file-user-windows',action='store_true',help='user-windows: real file body with two cleanup exits; compare AC and scalar/data outputs')
 parser.add_argument('--irq-exports',action='store_true',help='irq-regions: retain real static pointer save/restore calls and check missing cleanup')
 parser.add_argument('--native-image',type=Path,help='kernel with the built-in privileged native instruction-family control')
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
@@ -54,6 +55,8 @@ parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: or
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('protected-calls','irq-regions','wrmsr-unchecked','rdmsr-unchecked','user-windows','unsigned-multiply','selector-read','fsbase-read','cache-control','combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
+if args.file_user_windows and args.family!='user-windows':
+    parser.error('--file-user-windows requires user-windows')
 if args.irq_exports and args.family!='irq-regions':
     parser.error('--irq-exports requires irq-regions')
 if args.narrow_exchanges and (args.family!='memory-exchange' or args.exchange_descriptor):
@@ -236,6 +239,7 @@ try:
     if args.atomic_witness:
         if args.family!='narrow-bits':raise ValueError('--atomic-witness requires narrow-bits')
         defines+=['-DNARROW_ATOMIC_WITNESS_DRIVER']
+    if args.file_user_windows:defines+=['-DFILE_USER_WINDOW_DRIVER']
     if args.irq_exports:defines+=['-DIRQ_EXPORT_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
@@ -250,12 +254,13 @@ try:
     native_objects=[]
     native_built=args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked','wrmsr-unchecked','irq-regions')
     caller_image='none'
-    if args.family in ('protected-calls','fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
+    if args.file_user_windows or args.family in ('protected-calls','fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
         if not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
         fixture='asm_protected_calls.S' if args.family=='protected-calls' else 'asm_c_count_registers.S' if args.family=='c-caller-registers' else 'asm_fault_prefetch.S' if args.family=='fault-prefetch' else 'asm_fault_movzx.S' if args.family=='fault-movzx' else 'asm_constant_calls.S' if args.family=='constant-calls' else 'asm_caller_registers.S' if args.family=='caller-registers' else 'asm_cfg_state.S' if args.family=='configured-cfg' else 'asm_shared_fixup.S' if args.family=='shared-fixups' else 'asm_sha256_state.S' if args.family=='sha256' else 'asm_avx2_state.S' if args.family=='avx2' else 'asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
         names=('protected_call_leaf0','protected_call_leaf1') if args.family=='protected-calls' else ('c_count_leaf1','c_count_leaf2') if args.family=='c-caller-registers' else ('protected_hint','plain_hint') if args.family=='fault-prefetch' else ('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else ('caller_leaf1','caller_leaf2') if args.family=='caller-registers' else ('cfg32','cfg64') if args.family=='configured-cfg' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        if args.file_user_windows:fixture='user_window_body.S';names=('file_user_window',)
         if args.linked_entry_tails:
             fixture='asm_linked_entries.S';names=('cfg32','cfg64','cfg32_impl','cfg64_impl')
         if args.phase_frames:fixture='asm_phase_frames.S';names=('phase_frame_state',)
@@ -263,7 +268,7 @@ try:
         if args.register_progress:fixture='asm_register_progress_tail.S';names=('progress_transfer',)
         if args.register_alignment:fixture='asm_register_alignment.S';names=('alignment_transfer',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
-            ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
+            HERE/fixture if args.file_user_windows else ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         catalog=dict(functions=[dict(function=name,size=1,
             source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
             for name in names])
@@ -441,6 +446,9 @@ try:
                 ac=((before>>18)&1)|(((opened>>18)&1)<<1)|(((closed>>18)&1)<<2)
                 changed_open=(before^opened)&~(1<<18)
                 changed_close=(opened^closed)&~(1<<18)
+                if args.file_user_windows:
+                    if ac!=2 or fields[3:5]!=['0','0']:raise RuntimeError('file user-window AC/data invariant failed')
+                    changed_open=changed_close=0 # Arithmetic flags are clobbered by the ordinary file-helper C call.
                 normalized.append(' '.join(fields[:5]+list(map(str,(ac,changed_open,changed_close)))+fields[8:]))
             return normalized
         native=window_transitions(native);bpf=window_transitions(bpf)
@@ -484,6 +492,7 @@ try:
                 a=((seed*0x9e3779b97f4a7c15)&mask)^0x89abcdef01234567
                 b=((seed*0xd6e8feb86659fd93)&mask)^0xfedcba9876543210
                 expected=a^((b*3)&mask)^(((~a&mask)*5)&mask)^(((~b&mask)*7)&mask)
+                if args.file_user_windows:expected^=((a^(0x54321 if function else 0x12345))+(11 if function else 7))&mask
                 if (function not in (0,1) or not 0<=seed<512 or
                         (function,seed) in seen or
                         (result,untouched,ac,changed_open,changed_close,data)!=(0,0,2,0,0,expected)):
@@ -604,11 +613,14 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='user-windows':
         summary=json.loads((out/'summary.json').read_text())
+        summary['file_user_windows']=args.file_user_windows
         summary['native_oracle']='source family compiled into native Linux, enabled only by p_user_window_native in its separate KVM guest'
         summary['native_image']=str(args.native_image.resolve())
         summary['observables']='AC before/open/close, XOR of all non-AC RFLAGS bits across each operation, four unchanged live data words; two source carry variants, 512 seeds each; initial physical flags can differ between guests; every source window closes before validation or reporting; no user-memory access'
         summary['verifier']='Linux L1' if args.admission_kernel_build else 'canonical Linux'
         summary['stock_load']=not bool(args.admission_kernel_build)
+        if args.file_user_windows:
+            summary['observables']='outer AC before/opened/closed, final AC after both real file cleanup exits, scalar helper result and four-word data digest; arithmetic flags are caller-clobbered; no user-memory access'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='selector-read':
         summary=json.loads((out/'summary.json').read_text())
