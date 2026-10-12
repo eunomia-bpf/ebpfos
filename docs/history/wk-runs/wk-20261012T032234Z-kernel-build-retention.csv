@@ -1,4 +1,6 @@
 build,kernel_pin,role,allocated_bytes,state,evidence
 .build/wk-typed-store-3fde97bea,3fde97bea1f6caa057d169fe10f92594981e3775,retain newest two,2026958848,retained; assets unchanged,kernel-build-retention/inventory.json.gz
 .build/wk-typed-store-5c4c21634,5c4c21634d1ffa08f7a95049ca292a6b5ef2c42d,retain newest two,2005417984,retained; assets unchanged,kernel-build-retention/inventory.json.gz
-.build/wk-typed-store-abcf8e9b6,abcf8e9b6474ac9997fc68ea261256926bba0a27,retire,2005397504,inventory pushed before deletion,kernel-build-retention/inventory.json.gz
+.build/wk-typed-store-abcf8e9b6,abcf8e9b6474ac9997fc68ea261256926bba0a27,retire,2005397504,removed; newer assets unchanged,kernel-build-retention/inventory.json.gz
+docs/implementation.md,7a6866abe,WK publication hunk,0,disk retention policy,kernel-build-retention/publication-implementation.diff.gz
+docs/implementation.md,7a6866abe,PX2 publication hunk,0,shared continuation cells; preserved; not tested by WK,kernel-build-retention/publication-implementation.diff.gz
