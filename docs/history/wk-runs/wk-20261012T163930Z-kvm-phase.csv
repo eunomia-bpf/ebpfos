@@ -1,0 +1,16 @@
+metric,value
+readback_utc,2026-10-12T20:10:56.787182+00:00
+run,results/wk-20261012T163930Z
+phase,KVM verification running
+prepared_loads,18842
+verdict_cache_reused,13
+loads_needing_KVM,18829
+compiled_originals,18309
+original_denominator,20965
+image_sha256,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73
+btf_sha256,e1ae31f3c8a29e7c2d5a8d3d74287d9720c51b549cf024efd16e7caed135885c
+loader_sha256,c7c10891daf57c60c9bc819886343de27953b1555708160cf61c5ec75f99db21
+guest_cpus,4
+guest_memory_mb,4096
+own_body_admitted,pending full audit
+closure_complete,pending full audit
