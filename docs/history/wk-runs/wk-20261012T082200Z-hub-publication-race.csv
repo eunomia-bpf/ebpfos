@@ -1,0 +1,18 @@
+scope,metric,value
+host publication control,tests_run,23
+host publication control,failures,0
+host publication control,errors,0
+host publication control,matching_remote_evidence,accepted
+host publication control,mismatching_remote_evidence,rejected with raw retained
+actual cleanup scope,raw,results/wk-hubs-20261012T111730562687Z
+actual cleanup scope,retained_files,2
+actual cleanup scope,compile_reused,13
+actual cleanup scope,preparation_reused,13
+actual cleanup scope,verdict_reused,13
+actual cleanup scope,new_kvm_loads,0
+actual cleanup scope,hub_compiled_delta,0
+actual cleanup scope,hub_admitted_delta,0
+actual cleanup scope,hub_closure_delta,0
+active full wave,preparation_progress,21500
+active full wave,units,21577
+active full wave,admission_closure,pending

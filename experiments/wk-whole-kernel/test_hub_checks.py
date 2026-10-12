@@ -115,6 +115,26 @@ class HubChecks(unittest.TestCase):
             self.assertEqual(len(pushes),2)
             self.assertTrue((root/'docs/history/wk-runs/wk-hubs-control.csv').is_file())
 
+    def test_rejected_push_accepts_only_exact_published_evidence(self):
+        import subprocess
+        for matching in (True,False):
+            with self.subTest(matching=matching),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
+                raw=root/'results/wk-hubs-control';raw.mkdir(parents=True)
+                (root/'docs/history/wk-runs').mkdir(parents=True)
+                hub_checks.packed(raw/'unpublished-payload.json.gz',{'real':True})
+                def invoke(args,**kwargs):
+                    failed=args[:2]==['git','push']
+                    return subprocess.CompletedProcess(args,int(failed),b'remote rejected main -> main (failed)' if failed else b'OK')
+                def published(args,**kwargs):
+                    return (root/args[-1].split(':',1)[1]).read_bytes() if matching else b'older remote evidence'
+                with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),patch.object(hub_checks.subprocess,'run',side_effect=invoke),patch.object(hub_checks.subprocess,'check_output',side_effect=published):
+                    if matching:hub_checks.publish(raw,'pushed-revision',pending=True)
+                    else:
+                        with self.assertRaisesRegex(RuntimeError,'hub publication failed'):
+                            hub_checks.publish(raw,'pushed-revision',pending=True)
+                self.assertTrue((raw/'unpublished-payload.json.gz').is_file())
+
     def test_guest_follow_waits_for_new_full_preparation_context(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);old=root/'results/wk-20261011T210138Z';new=root/'results/wk-20261011T235356Z'

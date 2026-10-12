@@ -414,12 +414,25 @@ def publish(raw, revision, error=None, pending=False):
     for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped selected-hub incremental check','--',*paths],['git','push','origin','main']]):
         while (ROOT/'.git/index.lock').exists():time.sleep(1)
         attempt=0
+        already_published=False
         while True:
             p=subprocess.run(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);packed(raw/'git'/f'{n}-{attempt}.gz',p.stdout)
             if p.returncode and (b'index.lock' in p.stdout or b'cannot lock ref' in p.stdout) and attempt<3:
                 attempt+=1;time.sleep(1);continue
+            if p.returncode and n==3:
+                # Another shared-checkout push may already have published
+                # our committed evidence while this push was rejected.
+                try:
+                    already_published=all(subprocess.check_output(
+                        ['git','show','origin/main:'+path],cwd=ROOT)==(ROOT/path).read_bytes()
+                        for path in paths[:2])
+                except subprocess.CalledProcessError:
+                    already_published=False
+                if already_published:
+                    print('hub analysis/CSV already published by concurrent push',flush=True)
+                    break
             break
-        if p.returncode:
+        if p.returncode and not already_published:
             if n==2 and all(subprocess.check_output(['git','show','HEAD:'+path],cwd=ROOT)==(ROOT/path).read_bytes() for path in paths):continue
             raise RuntimeError('hub publication failed: '+p.stdout.decode()[-1500:])
     for path in paths[:2]:

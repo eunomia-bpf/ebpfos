@@ -37,4 +37,4 @@ Active P9 wave `wk-20261012T082200Z`: four host workers, six preparation workers
 
 Disk **80.08%** (from 93%): [retirement/CSVs](../../docs/history/wk-runs/wk-20261012T082200Z-disk-retention.md). Unused published raw is retired; compressed CAS uses host scratch, active unit/object paths link to byte-identical cached blobs, and exactly two WK image trees remain. Inputs/limits are preserved; 18,719 recent cache records pass CRC checks.
 
-Full preparation has passed 20,800/21,577 units; admission/closure remain pending. [Hub cleanup repair/CSV](../../docs/history/wk-runs/wk-20261012T082200Z-hub-retention-import.md): published verdicts survive a frozen-module cleanup ImportError; 22 host controls pass, and the next affected pushed scope uses the live retention policy.
+Full preparation has passed 21,500/21,577 units; admission/closure remain pending. [Hub cleanup/publication repair/CSV](../../docs/history/wk-runs/wk-20261012T082200Z-hub-publication-race.md): the completed scope reuses 13 compile/preparation/verdict records, delta 0/0/0, and retains only two consumed files. Exact remote evidence resolves an observed concurrent push refusal; 23 host controls pass.
