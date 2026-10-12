@@ -1,0 +1,4 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,edge_count_source,raw
+1,next_top_level_resource,__region_intersects.bb.2,1,28416,576,native link-read trace,results/proto-region-intersects-20261012-01
+2,next_descendant,__region_intersects.bb.9,2,36303,994,native link-read trace,results/proto-region-intersects-20261012-01
+3,ascend_to_parent,__region_intersects.bb.19,3,30408,668,native link-read trace,results/proto-region-intersects-20261012-01

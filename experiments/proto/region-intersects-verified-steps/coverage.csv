@@ -1,0 +1,11 @@
+category,cases,disjoint,intersects,mixed,events,maximum_events,raw
+disjoint,1072,1072,0,0,234971,2495,results/proto-region-intersects-20261012-01
+intersects,309,0,309,0,20868,1996,results/proto-region-intersects-20261012-01
+mixed,203,0,0,203,44507,2827,results/proto-region-intersects-20261012-01
+empty_parent,24,24,0,0,0,0,results/proto-region-intersects-20261012-01
+flat_siblings,240,145,44,51,83016,2827,results/proto-region-intersects-20261012-01
+descendant_partition,360,245,83,32,11844,55,results/proto-region-intersects-20261012-01
+deep_ancestor_climb,540,410,110,20,173314,1804,results/proto-region-intersects-20261012-01
+nested_forest,384,220,64,100,32028,306,results/proto-region-intersects-20261012-01
+maximum_address_endpoint,36,28,8,0,144,6,results/proto-region-intersects-20261012-01
+descriptor_wildcard,528,298,168,62,89035,2495,results/proto-region-intersects-20261012-01

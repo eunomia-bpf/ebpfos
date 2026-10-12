@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,source_writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-7,0,0,0,48,0,3,3,0,91753,1000000,2292,665,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,201,results/proto-region-intersects-20261012-01,unrun
+1,0,395,2172,430112,432,48,3,0,3,552,1000000,35,35,1,1,0,1584,300346,0,99879,95127,511,0,,88140,results/proto-region-intersects-20261012-02,results/proto-region-intersects-20261012-01
+16,0,458,2457,430112,432,48,3,0,3,615,1000000,43,43,1,1,1,1584,300346,0,10088,5336,31,0,,98954,results/proto-region-intersects-20261012-02,results/proto-region-intersects-20261012-01

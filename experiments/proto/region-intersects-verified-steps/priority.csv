@@ -1,0 +1,2 @@
+kind,function,metric,value,state,cause,owner,evidence
+blocker,__region_intersects,trace_functions_blocked,841,rejected,verifier_limit: The sequence of # jumps is too complex.,U,docs/history/wk-runs/wk-busybox-coverage-20261012.csv

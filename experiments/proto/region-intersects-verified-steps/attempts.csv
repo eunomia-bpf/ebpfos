@@ -1,0 +1,4 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+preflight,unrun,unrun,one recursive canonical extraction; no guest,results/proto-region-intersects-20261012-preflight
+01,0,0,1584 original/clone/interval-union checks and 3168 compiled comparisons; all three native link-derived edge counts match,results/proto-region-intersects-20261012-01
+02,unrun,0,same exact positive objects/image; complete named loads only; no source execution,results/proto-region-intersects-20261012-02

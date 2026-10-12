@@ -885,3 +885,18 @@ retry cap or carried-state refinement; live timekeeper authority, writer
 ordering/context and compiled runtime entry remain open. Native-aware full
 ranking is pending. Next distinct BusyBox candidate: `__region_intersects`,
 subject to WK re-ranking and existing measurements.
+
+The [resource-coverage prototype/CSVs](../experiments/proto/region-intersects-verified-steps/README.md)
+uses `__region_intersects`, at the jump limit on 841 completed-WK BusyBox paths.
+Its unchanged three-edge cut admits at 552/615 processed instructions for one
+or sixteen calls; uncut reaches 8,193 jumps. All 3,168 separate-native/JIT
+comparisons preserve 600,692 ordered reads, zero errors. Original, observation
+clone and independent interval-union answers agree on all 1,584 cases. Native link reads independently recover 28,416 outer,
+36,303 descendant and 30,408 parent backedges; all single-step phase counts
+match. The README gives U exact depths/cut positions, the unchanged 432-byte
+record and phase resumption. Partial descendant coverage, gaps and undefined
+holes retain their source distinctions. No failed compiler/guest attempt,
+product change, encoding refinement, native registration or new KOperation.
+Live resource authority, reader locking and compiled runtime entry remain open;
+native-aware admission/ranking is pending. Next distinct BusyBox candidate:
+`find_uprobe_rcu`, subject to WK re-ranking and existing measurements.
