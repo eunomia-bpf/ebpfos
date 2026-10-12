@@ -5,6 +5,7 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `2
 | Rule / result | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Historical V regression repairs | Four original losses remain admitted; later `is_x86_event` PMU phase failure stays open | Existing rule-specific controls |
+| [Opaque scalar-record parameter views](OPAQUE-RECORD-ARGUMENTS-20261011.md) | **1: `acpi_get_resource_memory`**, also newly closure-complete in WK `235356`; whole-context gain | 8,192 pairs, zero differences |
 | [Literal index-table arguments](CONSTANT-INDEX-ARGUMENTS-20261011.md) | 0 across four callers in containing WK `210138` | 8,192 pairs, zero differences |
 | [Numeric scalar-reader indices](NUMERIC-INDEX-READERS-20261011.md) | Pending containing full run | 8,192 pairs, zero differences |
 | [Native inputs / kfunc return ABI](DEFINITION-PARAMETERS-20261012.md) | Pending containing full run | 8,192 pairs, zero differences |

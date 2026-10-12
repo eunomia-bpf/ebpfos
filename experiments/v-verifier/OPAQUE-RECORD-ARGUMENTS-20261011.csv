@@ -39,3 +39,34 @@ final reader,,executed_control_byte_match,True,diagnostics/control-final-cmp-rc.
 final reader,,scoped_prepared_byte_match,True,diagnostics/source-final-cmp-rc.log
 scoped BPF,acpi_get_resource_memory,executable_bytes_unchanged,True,"diagnostics/{before,after}/acpi_get_resource_memory/program.o"
 host incomplete attempt,,reason,LLVM SymbolTableList has no reverse; use same-list splice for caller-order control,diagnostics/host-order-attempt/build.log
+WK20261011T210138Z,acpi_get_resource_memory,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,instructions,11,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,own_body_admitted,False,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,closure_complete,False,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,input_ir_hash,05b145a0c9386e71c80d48fd3b80a7dd61a6e3097d3cea601ba8a5e29a41800c,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,global_root_verified,False,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,global_functions,0,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T210138Z,acpi_get_resource_memory,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,compiled,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,instructions,11,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,own_body_admitted,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,own_body_verdict,admitted,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,closure_complete,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,input_ir_hash,737a2643d34068843ab01d540bcddc71971206176713416bc454ccbf335be1b9,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,global_root_verified,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,global_functions,6,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T235356Z,acpi_get_resource_memory,verifier_message,,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK20261011T210138Z,context,linked-ir.bc_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,results/wk-20261011T210138Z/identity.json.gz
+WK20261011T210138Z,context,source_btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,results/wk-20261011T210138Z/identity.json.gz
+WK20261011T210138Z,context,vmlinux.btf_sha256,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,results/wk-20261011T210138Z/identity.json.gz
+WK20261011T210138Z,context,image.bzImage_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,results/wk-20261011T210138Z/identity.json.gz
+WK20261011T210138Z,context,types_plugin_sha256,71f8d8548fd6844321eb85650ab62f6574fe4b8bd08faa52decf5551c2dc010c,results/wk-20261011T210138Z/identity.json.gz
+WK20261011T235356Z,context,linked-ir.bc_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,results/wk-20261011T235356Z/identity.json.gz
+WK20261011T235356Z,context,source_btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,results/wk-20261011T235356Z/identity.json.gz
+WK20261011T235356Z,context,vmlinux.btf_sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc,results/wk-20261011T235356Z/identity.json.gz
+WK20261011T235356Z,context,image.bzImage_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,results/wk-20261011T235356Z/identity.json.gz
+WK20261011T235356Z,context,types_plugin_sha256,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e,results/wk-20261011T235356Z/identity.json.gz
+WK235356,acpi_get_resource_memory,newly_admitted,1,docs/history/wk-runs/wk-20261011T235356Z-named-context-delta.csv
+WK235356,acpi_get_resource_memory,newly_closed,1,docs/history/wk-runs/wk-20261011T235356Z-named-context-delta.csv
+WK235356,context,isolated_rule_attribution,False,results/v-opaque-record-arguments-20261011/wk-readback-20261012.json.gz
