@@ -42,6 +42,11 @@ def main():
                     add('policy_input',metric,name+'_step_'+row['step'],row[metric],'',Path('compiled/cases.csv.gz'))
     context = json.loads(read(Path('context.json.gz')))
     add('context','image_sha256','l1',context['image_sha256'],'sha256',Path('context.json.gz'))
+    publication = Path('publication-plan-commit.diff.gz')
+    if (run/publication).exists():
+        commit = re.search(r'^commit ([0-9a-f]+)$',read(publication),re.MULTILINE)
+        assert commit
+        add('publication','plan_row_commit','RT_shared_plan',commit[1][:9],'commit',publication)
     out.mkdir(exist_ok=True)
     with (out/'drain.csv').open('w',newline='') as f:
         writer = csv.DictWriter(f,fieldnames=('run','phase','metric','subject','value','unit','raw'),lineterminator='\n')

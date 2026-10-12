@@ -204,6 +204,16 @@ ref checks; this correction changes no measured compiler or guest result.
 
 ## Already captured staged paths, 2026-10-11
 
+RT's October 12 [drain scan](../../experiments/rt-component-runtime/drain-analysis.md)
+publishes its thirteen code/evidence paths separately in `3231c4e19`. Its
+shared plan-row patch attempt stages nothing; V's concurrent `cb32a35c1`
+captures the RT row before the retry. Exact committed-row readback confirms
+the 69 cases / 352 snapshots / 138 source calls and their open integration
+scope. The empty retry is not a missing runtime commit or a reason to rewrite
+the shared plan. RT attributes that row without claiming V's buffer evidence.
+Raw `results/rt-drain-scan-20261012-01/publication-plan-commit.diff.gz` and
+`publication-plan.log.gz` retain the captured diff and empty retry.
+
 V staged nine explicit paths for the [saved-address ABI step](../../experiments/v-verifier/STORED-ADDRESS-ABI-20261011.md).
 Concurrent U commit `e92b14b6a` captured them alongside its three fixture paths;
 V's subsequent `commit --only` returned 1 with no remaining changes. Exact

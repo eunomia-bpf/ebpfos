@@ -77,3 +77,11 @@ This is the next admitted runtime part toward step 3, rather than completion
 of step 3. The historical native executor gate and freplace mechanisms are
 not used. The frozen obligations still require an actual compiled closure
 that closes admission and enumerates all live execution/reference holders.
+
+Product/evidence commit `3231c4e19` contains the thirteen RT paths. The shared
+plan-row patch attempt stages nothing; V's concurrent `cb32a35c1` then
+captures that RT row before the retry. Committed readback confirms the row
+and its open integration scope. Raw `publication-plan-commit.diff.gz` and
+`publication-plan.log.gz` retain the actual capture and empty retry; the
+[existing shared-checkout lesson](../../docs/lessons/shared-checkout-commits.md)
+records the recurrence. RT validates its row, not V's buffer measurements.

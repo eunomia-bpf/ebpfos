@@ -64,3 +64,4 @@ rt-drain-scan-20261012-01,policy_input,blocked_kinds,large_inventory_step_3,0,,r
 rt-drain-scan-20261012-01,policy_input,finished,large_inventory_step_3,0,,results/rt-drain-scan-20261012-01/compiled/cases.csv.gz
 rt-drain-scan-20261012-01,policy_input,error,large_inventory_step_3,0,,results/rt-drain-scan-20261012-01/compiled/cases.csv.gz
 rt-drain-scan-20261012-01,context,image_sha256,l1,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,sha256,results/rt-drain-scan-20261012-01/context.json.gz
+rt-drain-scan-20261012-01,publication,plan_row_commit,RT_shared_plan,cb32a35c1,commit,results/rt-drain-scan-20261012-01/publication-plan-commit.diff.gz
