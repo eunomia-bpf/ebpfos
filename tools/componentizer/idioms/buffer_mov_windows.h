@@ -16,8 +16,10 @@ inline llvm::Value *bufferAddressSeed(llvm::Value *value,unsigned bits) {
     value=truncate->getOperand(0);
   }
   auto *cast=dyn_cast<PtrToIntInst>(value);
-  if (!cast || !cast->getType()->isIntegerTy(64))return nullptr;
-  return cast->getPointerOperand();
+  if (cast && cast->getType()->isIntegerTy(64))return cast->getPointerOperand();
+  // An MC cursor may already be a full-width register word. Its identity
+  // with this load's address is checked below, not inferred from its type.
+  return value->getType()->isIntegerTy(64)?value:nullptr;
 }
 inline bool bufferFaultPredicate(llvm::Value *condition,llvm::Value *status,
                                  llvm::CallInst *call,bool faultWhenTrue=true) {
@@ -183,7 +185,10 @@ inline unsigned lowerBufferMovWindows(llvm::Module &module) {
           // The existing lifter can use a zero-displacement byte GEP.
           Value *address=cursor;
           if (auto *gep=dyn_cast<GetElementPtrInst>(address);gep && gep->hasAllZeroIndices())address=gep->getPointerOperand();
-          if (seed!=cursor && seed!=address)continue;
+          if (!seed || (BufferCursorWindowProof::representation(seed)!=
+              BufferCursorWindowProof::representation(cursor) &&
+              BufferCursorWindowProof::representation(seed)!=
+              BufferCursorWindowProof::representation(address)))continue;
           if (action.seed) {supported=false;break;}
           action.seed=select;
         }

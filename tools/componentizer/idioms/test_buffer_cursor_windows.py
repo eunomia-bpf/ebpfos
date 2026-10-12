@@ -55,6 +55,36 @@ def main():
         "too_wide_access": (loop(width=128), False),
         "negative_step": (loop(step=-8, decrement=8), False),
     }
+    integral = loop().replace("%cursor = phi ptr", "%cursor.word = phi i64")
+    integral = integral.replace("[ %base, %entry ]", "[ %base.word, %entry ]")
+    integral = integral.replace("  %enough =", "  %base.word = ptrtoint ptr %base to i64\n  %enough =")
+    integral = integral.replace("  %value =", "  %cursor = inttoptr i64 %cursor.word to ptr\n  %value =")
+    integral = integral.replace("%advanced = getelementptr i8, ptr %cursor, i64 8", "%advanced = add i64 %cursor.word, 8")
+    cases["integer_register_cursor"] = integral, True
+    cases["integer_wrong_step"] = integral.replace("%cursor.word, 8", "%cursor.word, 9"), False
+    cases["integer_narrow_cursor"] = integral.replace("i64 %cursor.word to ptr", "i32 0 to ptr"), False
+    variable = """define i64 @case(ptr %base, i64 %n) {
+entry:
+  %enough = icmp uge i64 %n, 8
+  br i1 %enough, label %access, label %exit
+access:
+  %word = ptrtoint ptr %base to i64
+  %rounded = add i64 %word, 8
+  %aligned = and i64 %rounded, -8
+  %delta = sub i64 %aligned, %word
+  %left = sub i64 %n, %delta
+  %cursor = inttoptr i64 %aligned to ptr
+  %value = load i8, ptr %cursor, align 1
+  br label %exit
+exit:
+  ret i64 0
+}
+"""
+    # n>=8 permits a zero remaining count at delta=8, so width=1 needs
+    # the actual stronger entry guard; identity alone is not an extent.
+    cases["integer_alignment_empty"] = variable, False
+    cases["integer_alignment_step"] = variable.replace("%n, 8", "%n, 9"), True
+    cases["integer_alignment_wrong_base"] = variable.replace("%aligned, %word", "%aligned, 0"), False
     # A prior upper bound changes LVI's cyclic range. The actual unsigned
     # branch edge must still supply the lower bound; the cap supplies none.
     for name, body, expected in [

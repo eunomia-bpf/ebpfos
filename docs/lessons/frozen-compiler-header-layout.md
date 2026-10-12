@@ -402,3 +402,13 @@ family bytes independently. `generator-registration.log` retains both failed
 host attempts. The private native oracle also needed `linux/sched.h` for
 `migrate_disable`/`migrate_enable`; `linux/preempt.h` alone produced undeclared
 function errors in `image-build.log`, repaired in `image-build-retry.log`.
+
+The [copy register control/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md)
+repeats snapshot mixing through ELF symbol interposition. Loading an older
+assembly plugin beside the new memory plugin selects the older exported inline
+`lowerBufferMovWindows`; `LD_DEBUG=bindings` records the new plugin binding to
+the old object. No new windows are selected in that mixed diagnostic. The new
+memory plugin alone selects eight, as do both plugins rebuilt from the same
+headers; 8,192 separate-native KVM pairs match. Retain the binding trace in
+`results/v-copy-roles-20261012/integer-cursors.tar.gz`; plugin load success does
+not establish that its newly built helper executed.

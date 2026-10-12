@@ -156,6 +156,21 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
           for(auto [argument,readonly,user]:buffers)
             pointerLoop|=bufferArgumentDependency(phi,*argument);
         }
+      // MC and source register cursors retain the integral pointer word in
+      // a PHI, advancing it by a constant byte step. This discovers the same
+      // caller-checked byte ABI; it grants no callee access or numeric bound.
+      if(auto *phi=dyn_cast<PHINode>(&instruction);phi && phi->getType()->isIntegerTy(64) &&
+          !module.getDataLayout().isNonIntegralAddressSpace(0))
+        for(Value *incoming:phi->incoming_values()) {
+          auto *step=dyn_cast<BinaryOperator>(incoming);
+          if(!step || step->getOpcode()!=Instruction::Add)continue;
+          bool increment=false;
+          for(unsigned i=0;i<2;++i)
+            if(auto *amount=dyn_cast<ConstantInt>(step->getOperand(i));amount &&
+                !amount->isZero() && step->getOperand(1-i)==phi)increment=true;
+          if(increment)for(auto [argument,readonly,user]:buffers)
+            pointerLoop|=bufferArgumentDependency(phi,*argument);
+        }
     }
     if(!sizedMemory && !(countCondition && pointerLoop))continue;
     DenseMap<unsigned,SmallVector<Metadata *,2>> descriptions;

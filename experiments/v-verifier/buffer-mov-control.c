@@ -5,19 +5,29 @@ typedef unsigned char byte;
 #ifndef BUFFER_ADDRESS_SEED
 #define BUFFER_ADDRESS_SEED 0
 #endif
+#ifndef BUFFER_INTEGER_CURSOR
+#define BUFFER_INTEGER_CURSOR 0
+#endif
+#if BUFFER_INTEGER_CURSOR
+typedef word cursor;
+#define CURSOR(value) ((word)(value))
+#else
+typedef byte *cursor;
+#define CURSOR(value) ((byte *)(value))
+#endif
 #define READ(bits, suffix, type, bytes) do { \
  type value = BUFFER_ADDRESS_SEED ? (type)(word)from : 0; \
  asm goto volatile("1: mov" suffix " %1,%0\n" \
    ".pushsection __ex_table,\"aM\",@progbits,12\n.balign 4\n" \
    ".long 1b - .\n.long %l[fault] - .\n.long 3\n.popsection\n" \
    : "+r"(value) : "m"(*(const type *)from) : "memory" : fault); \
- __builtin_memcpy(to, &value, bytes); \
+ __builtin_memcpy((void *)to, &value, bytes); \
  to += bytes; from += bytes; left -= bytes; \
 } while (0)
 __attribute__((noinline)) word copy_fixed_width(void *destination, const void *source, word size)
 {
  if (size > 64) return ~0UL;
- byte *to = destination; const byte *from = source; word left = size;
+ cursor to = CURSOR(destination), from = CURSOR(source); word left = size;
  while (left >= 8) READ(64, "q", word, 8);
  if (left >= 4) READ(32, "l", unsigned, 4);
  if (left >= 2) READ(16, "w", unsigned short, 2);

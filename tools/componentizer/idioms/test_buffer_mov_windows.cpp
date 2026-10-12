@@ -6,7 +6,7 @@
 #include "llvm/Passes/PassBuilder.h"
 int main() {
  using namespace llvm;
- for (StringRef mode:{"fresh","raw-user","stale","overwrite","zeropad","short","merged-store"}) {
+ for (StringRef mode:{"fresh","integer-fresh","integer-wrong-seed","raw-user","stale","overwrite","zeropad","short","merged-store"}) {
   LLVMContext context;Module module("counterexamples",context);
   module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-unknown-linux-gnu");
   auto *i64=Type::getInt64Ty(context),*i32=Type::getInt32Ty(context);
@@ -38,11 +38,14 @@ int main() {
   builder.SetInsertPoint(access);
   Value *status=function->getArg(2),*condition=nullptr;
   if (mode=="stale")condition=builder.CreateICmpNE(builder.CreateLoad(i32,status),builder.getInt32(0));
+  Value *seed=builder.CreatePtrToInt(function->getArg(0),i64),*cursor=function->getArg(0);
+  if (mode.starts_with("integer-"))cursor=builder.CreateIntToPtr(seed,pointer);
+  if (mode=="integer-wrong-seed")seed=builder.CreateAdd(seed,builder.getInt64(1));
   Value *raw=koperation_data::emitKoperation(builder,101,(uint64_t(101)<<8)|(mode=="zeropad"?20:3),
-      {builder.getInt64(0),function->getArg(0),status},64,true);
+      {builder.getInt64(0),cursor,status},64,true);
   if (mode=="overwrite")builder.CreateStore(builder.getInt32(1),status);
   if (!condition)condition=builder.CreateICmpNE(builder.CreateLoad(i32,status),builder.getInt32(0));
-  Value *result=builder.CreateSelect(condition,builder.CreatePtrToInt(function->getArg(0),i64),raw);
+  Value *result=builder.CreateSelect(condition,seed,raw);
   if (mode=="raw-user")result=builder.CreateAdd(result,raw);
   if (mode=="merged-store") {
    auto *yes=BasicBlock::Create(context,"yes",function),*no=BasicBlock::Create(context,"no",function);
@@ -70,7 +73,8 @@ int main() {
    stores+=id==203;
   }
   bool excluded=mode=="raw-user" || mode=="zeropad" || mode=="short";
-  bool passed=seeded==(mode=="fresh" || mode=="merged-store") && plain==(mode=="stale" || mode=="overwrite") && original==excluded;
+  bool passed=seeded==(mode=="fresh" || mode=="integer-fresh" || mode=="merged-store") &&
+      plain==(mode=="stale" || mode=="overwrite" || mode=="integer-wrong-seed") && original==excluded;
   if (mode=="merged-store")passed&=stores==1;
   outs()<<mode<<","<<seeded<<","<<plain<<","<<original<<","<<passed<<"\n";
   if (!passed || verifyModule(module,&errs()))return 1;

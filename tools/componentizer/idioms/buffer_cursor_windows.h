@@ -29,11 +29,28 @@ class BufferCursorWindowProof {
     if (refusal.empty()) refusal=why.str();
     return false;
   }
+public:
+  // The MC register lifter keeps cursors as integral words between memory
+  // instructions. Peel only full-width, address-space-zero representation
+  // casts; this proves equality, never that an integer has pointer authority.
+  static llvm::Value *representation(llvm::Value *value) {
+    using namespace llvm;
+    while (auto *cast=dyn_cast<CastInst>(value)) {
+      if ((isa<PtrToIntInst>(cast) && cast->getType()->isIntegerTy(64) &&
+           cast->getOperand(0)->getType()->getPointerAddressSpace()==0) ||
+          (isa<IntToPtrInst>(cast) && cast->getOperand(0)->getType()->isIntegerTy(64) &&
+           cast->getType()->getPointerAddressSpace()==0)) value=cast->getOperand(0);
+      else break;
+    }
+    return value;
+  }
+private:
   // Conservation is checked in the pointer index word. Numeric unsigned
   // bounds are proved independently below, so wrap cannot authorize a window.
   bool conserved(llvm::Value *pointer, llvm::Value *count, llvm::APInt bias) {
     using namespace llvm;
     if (++work>8192) return fail("cursor analysis work exhausted");
+    pointer=representation(pointer);
     if (pointer==&base && count==&size)
       return bias.isZero() || fail("cursor/count displacement differs");
     Pair pair{pointer,count};
@@ -41,6 +58,33 @@ class BufferCursorWindowProof {
       return found->second==bias || fail("cursor cycle changes displacement");
     active.emplace(pair,bias);
     bool proved=[&]() {
+      auto *sub=dyn_cast<BinaryOperator>(count);
+      if (sub && sub->getOpcode()==Instruction::Sub &&
+          sub->getType()->isIntegerTy(64)) {
+        Value *delta=sub->getOperand(1);
+        // cursor=(base+delta), remaining=(size-delta). A variable
+        // displacement still needs the separate unsigned window proof.
+        if (auto *add=dyn_cast<BinaryOperator>(pointer);add &&
+            add->getOpcode()==Instruction::Add && add->getType()->isIntegerTy(64))
+          for (unsigned i=0;i<2;++i) if (add->getOperand(i)==delta)
+            return conserved(add->getOperand(1-i),sub->getOperand(0),bias);
+        // Alignment is represented as selected-base, then size-difference.
+        // Require those exact SSA values; no mask or address is trusted.
+        if (auto *difference=dyn_cast<BinaryOperator>(delta);difference &&
+            difference->getOpcode()==Instruction::Sub &&
+            difference->getType()->isIntegerTy(64) &&
+            representation(difference->getOperand(0))==pointer)
+          return conserved(difference->getOperand(1),sub->getOperand(0),bias);
+      }
+      if (auto *step=dyn_cast<BinaryOperator>(pointer);step &&
+          step->getType()->isIntegerTy(64)) {
+        if (step->getOpcode()==Instruction::Add)
+          for (unsigned i=0;i<2;++i) if (auto *c=dyn_cast<ConstantInt>(step->getOperand(i)))
+            return conserved(step->getOperand(1-i),count,bias-c->getValue());
+        if (step->getOpcode()==Instruction::Sub)
+          if (auto *c=dyn_cast<ConstantInt>(step->getOperand(1)))
+            return conserved(step->getOperand(0),count,bias+c->getValue());
+      }
       if (auto *gep=dyn_cast<GetElementPtrInst>(pointer)) {
         APInt delta(64,0);
         if (gep->getPointerAddressSpace()!=0 || !gep->accumulateConstantOffset(layout,delta))
@@ -97,6 +141,7 @@ public:
         cast<PointerType>(base.getType())->getAddressSpace()!=0 ||
         cast<PointerType>(cursor->getType())->getAddressSpace()!=0 ||
         layout.getIndexSizeInBits(0)!=64 || layout.getPointerSizeInBits(0)!=64 ||
+        layout.isNonIntegralAddressSpace(0) ||
         !dominators.isReachableFromEntry(access->getParent())) {
       fail("unsupported buffer window types or point");return std::nullopt;
     }
