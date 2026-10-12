@@ -279,9 +279,15 @@ retain the actual `strncasecmp` length counter, full integer result and all
 906,332 string/table reads across 4,638 separate-native/JIT comparisons,
 zero errors. Unsplit exceeds the 8,193-jump limit; primitive and sixteen-call
 group verify independently at 365/428 processed instructions with a 200-byte
-record. Typed string lifetime and compiled re-entry remain open. Next ranked
-question: returning steps for `hash_contains_ip` (12,267 overlapping compiled
-callers in the priority table).
+record. Typed string lifetime and compiled re-entry remain open.
+The [combined hash-membership returning steps](../experiments/proto/hash-contains-verified-steps/README.md)
+cut both actual `hash_contains_ip` bucket walks into one 144-byte record.
+All 4,728 separate-native/JIT comparisons retain the Boolean result,
+short-circuit exits and 227,100 ordered reads, zero errors. Primitive and
+sixteen-call group verify independently at 287/406 processed instructions;
+unsplit rejects for an infinite loop. Typed memory, RCU lifetime and compiled
+re-entry remain open. Next ranked question: returning steps for `strrchr`
+(12,266 overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

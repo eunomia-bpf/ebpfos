@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,phase1_pending,phase2_pending,reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,48,0,2,2,0,181,1000000,16,16,1,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 134,results/proto-hash-contains-verified-steps-20261012-01
+1,0,231,1133,139488,144,12,2,0,2,287,1000000,26,26,0,1,0,2364,46929,54021,26592,20337,113550,8201,0,,results/proto-hash-contains-verified-steps-20261012-01
+16,0,294,1418,139488,144,12,2,0,2,406,1000000,33,33,0,1,1,2364,2687,9779,1502,1185,113550,8201,0,,results/proto-hash-contains-verified-steps-20261012-01

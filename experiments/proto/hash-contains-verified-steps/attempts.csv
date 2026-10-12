@@ -1,0 +1,2 @@
+attempt,host_shape_rc,native_rc,compiled_rc,diagnostic,raw
+1,0,0,0,first build and both KVM guests pass; expected unsplit refusal retained,results/proto-hash-contains-verified-steps-20261012-01
