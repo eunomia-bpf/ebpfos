@@ -1,0 +1,17 @@
+metric,value
+compiler_commit,7bbb14ecd
+kernel_pin,4de928bd548e37a3f39e7240e53c028b940b8f86
+paths,"{""config"": ""/var/tmp/sc-native-inline-cr4-20261012/image/.config"", ""image"": ""/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bzImage"", ""inline"": ""/var/tmp/sc-native-inline-cr4-20261012/image/kernel/ebpfos/native_inline.o"", ""library"": ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""vmlinux"": ""/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux""}"
+hashes,"{""config"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906"", ""image"": ""191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2"", ""inline"": ""4811cf2c121414b7540481aa48f9d18f93f6df292377ff9eff648eb4b87c7ecf"", ""library"": ""7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8"", ""list"": ""a7acb8af9aaa54176313f052dadcea0042c65e2aef61caeaca2d6776c04958de"", ""vmlinux"": ""39c1de67d65c10bf456bf5238732da7f94e58cbcba0ac37693d43e11463960fe""}"
+request,"{""btf_sha256"": ""39c1de67d65c10bf456bf5238732da7f94e58cbcba0ac37693d43e11463960fe"", ""image_sha256"": ""191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2"", ""kernel_build"": ""/var/tmp/sc-native-inline-cr4-20261012/image"", ""libbpf_archive"": ""/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""native_set"": ""/workspaces/repository/.build/wk-whole-kernel/native-set-4de928bd5.def""}"
+configuration_delta,{}
+registered_entries,13
+current_run,results/wk-20261012T212637Z/
+adoption,after current completed audit
+cpus,4
+memory_mib,4096
+compiler_jobs,4
+load_jobs,6
+batch_size,128
+new_kvm_runs,0
+whole_image_gain,pending
