@@ -410,7 +410,7 @@ def history_archives(results):
 
 
 def previous_reports(results, before, inputs=None):
-    """Retained summary metadata survives the two-raw-run retention policy."""
+    """Retained summary metadata survives published raw retirement."""
     results = Path(results); reports = {}
     for name, archive in history_archives(results):
         if name >= before: continue
@@ -721,7 +721,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
         f'per-function table and subprogram verdicts alongside compressed KVM logs. '
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
-        'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
+        'then retire published payloads; compressed cache/replay inputs and compact named comparison tables remain.\n\n'
         f'Rerun: `{rerun_command(identity)}`.')
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'

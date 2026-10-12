@@ -773,7 +773,8 @@ processed 12 insns (limit 1000000)
         with tempfile.TemporaryDirectory() as tmp:
             results = Path(tmp); folder = results/'wk-20261008T000001Z'
             (folder/'kvm').mkdir(parents=True)
-            serial = gzip.compress(b'{"argv":["qemu","-smp","4","-m","4096"]}\n')
+            command = b'{"argv":["qemu","-smp","4","-m","4096"]}\n'
+            serial = gzip.compress(command + b'redundant published boot log\n')
             (folder/'kvm/0.serial.gz').write_bytes(serial)
             (folder/'kvm/0.tar.gz').write_bytes(b'published redundant triplets')
             (folder/'summary.json.gz').write_bytes(gzip.compress(b'{"diagnostic":false}'))
@@ -785,12 +786,33 @@ processed 12 insns (limit 1000000)
             before = previous_gradients(folder)
             prune(results,publisher=lambda *args:None)
             self.assertEqual(previous_gradients(folder),before)
-            self.assertEqual((folder/'kvm/0.serial.gz').read_bytes(),serial)
+            self.assertEqual(gzip.decompress((folder/'kvm/0.serial.gz').read_bytes()),command)
             self.assertFalse((folder/'kvm/0.tar.gz').exists())
             self.assertFalse((folder/'per-function.jsonl.gz').exists())
             with tarfile.open(results/'wk-history'/f'{folder.name}.tar.gz') as archive:
                 data = gzip.decompress(archive.extractfile('per-function.jsonl.gz').read())
             self.assertNotIn(b'dependency_closure',data)
+
+    def test_current_boundary_retains_replay_and_pair_inputs_only(self):
+        import sys
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as tmp:
+            results = Path(tmp); folder = results/'wk-20261008T000001Z';folder.mkdir()
+            (folder/'compiler').mkdir();(folder/'compiler/real.so.gz').write_bytes(b'compiler snapshot')
+            (folder/'compile').mkdir();(folder/'compile/unneeded.gz').write_bytes(b'published log')
+            (folder/'summary.json.gz').write_bytes(gzip.compress(b'{"diagnostic":false}'))
+            (folder/'whole-run-audit.json.gz').write_bytes(gzip.compress(b'{"complete":true}'))
+            row=dict(function='root',compiled=True,admitted=False,closure_complete=False,
+                     own_body_verdict='rejected',verifier_message='nullable argument',dependency_closure=['dep']*1000)
+            (folder/'per-function.jsonl.gz').write_bytes(gzip.compress((json.dumps(row)+'\n').encode()))
+            with patch.object(sys.modules['__main__'],'CACHE',SimpleNamespace(run=folder),create=True):
+                prune(results,publisher=lambda *args:None)
+            self.assertTrue((folder/'compiler/real.so.gz').exists())
+            self.assertTrue((folder/'whole-run-audit.json.gz').exists())
+            self.assertFalse((folder/'compile').exists())
+            retained = json.loads(gzip.decompress((folder/'per-function.jsonl.gz').read_bytes()))
+            self.assertEqual(retained['verifier_message'],row['verifier_message'])
+            self.assertNotIn('dependency_closure',retained)
 
     def test_retention_counts_external_raw_archives_and_recovers_their_tables(self):
         with tempfile.TemporaryDirectory() as tmp:

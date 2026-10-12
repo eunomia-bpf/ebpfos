@@ -22,15 +22,14 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 
-def comparison_table(data):
+def comparison_table(data, fields=('function', 'compiled', 'admitted', 'closure_complete')):
     """Historical delta readers consume names and three verdict flags only."""
     output = io.BytesIO()
     with gzip.GzipFile(fileobj=output, mode='wb', mtime=0) as packed:
         with gzip.open(io.BytesIO(data), 'rt') as source:
             for line in source:
                 row = json.loads(line)
-                kept = {name:row[name] for name in
-                        ('function', 'compiled', 'admitted', 'closure_complete') if name in row}
+                kept = {name:row[name] for name in fields if name in row}
                 packed.write((json.dumps(kept, separators=(',', ':'))+'\n').encode())
     return output.getvalue()
 
@@ -229,14 +228,31 @@ def _prune_locked(results, publisher):
     controller = sys.modules.get('__main__')
     current = getattr(getattr(controller, 'CACHE', None), 'run', None)
     for directory in completed:
-        if current is not None and directory.resolve() == Path(current).resolve():
-            continue
+        boundary = current is not None and directory.resolve() == Path(current).resolve()
+        boundary_inputs = set(METADATA) | {'compiler', 'STATUS.md.gz', 'cache-metrics.json.gz',
+            'assembly-inputs.json.gz', 'assembly-report.json.gz',
+            'static-bindings.json.gz', 'field-bindings.json.gz'}
+        if boundary:
+            # Queued stock/L1 comparisons additionally consume own-body and
+            # stopping diagnostics, but never the large dependency arrays.
+            from kernel_comparison import VERDICT_FIELDS
+            table = directory/'per-function.jsonl.gz'
+            table.write_bytes(comparison_table(table.read_bytes(), ('function', *VERDICT_FIELDS)))
         # Only legacy verdict-key migration reads an origin raw file: the
         # compressed QEMU serial command containing the actual CPU/RAM limits.
         for path in list(directory.iterdir()):
+            if boundary and path.name in boundary_inputs and path.name != 'auxiliary-functions.jsonl.gz':
+                continue
             if path.name == 'kvm' and path.is_dir():
                 for member in list(path.iterdir()):
-                    if member.name.endswith('.serial.gz'): continue
+                    if member.name.endswith('.serial.gz'):
+                        # Migration consumes only the actual QEMU argv line.
+                        # The published verifier triplets live in CAS records.
+                        with gzip.open(member, 'rb') as stream: command = stream.readline()
+                        temporary = member.with_suffix('.tmp')
+                        temporary.write_bytes(gzip.compress(command, mtime=0))
+                        temporary.replace(member)
+                        continue
                     if member.is_dir(): shutil.rmtree(member)
                     else: member.unlink()
                     removed.append(str(member))
