@@ -1,0 +1,129 @@
+function,compiled,own_body_verdict,normalized_cause,previous_admitted,current_admitted
+__probestub_mm_vmscan_node_reclaim_end,True,admitted,admitted,True,True
+pcpu_populate_chunk,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+vmalloc_array_noprof,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+shmem_destroy_inode,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_percpu_create_chunk,True,admitted,admitted,True,True
+__probestub_percpu_free_percpu,True,admitted,admitted,True,True
+perf_trace_percpu_destroy_chunk,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_raw_output_percpu_alloc_percpu,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+shmem_charge,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_raw_output_percpu_free_percpu,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+pgdat_init_internals,True,admitted,admitted,True,True
+shmem_mkdir,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+init_unavailable_range,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+free_area_init_node,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+page_alloc_init_late,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+shmem_file_splice_read,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_mm_vmscan_direct_reclaim_end_template,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__absent_pages_in_range,True,rejected,verifier_limit: The sequence of # jumps is too complex.,False,False
+mm_compute_batch_init,True,admitted,admitted,True,True
+perf_trace_mm_vmscan_node_reclaim_begin,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+shmem_error_remove_folio,True,admitted,admitted,True,True
+early_init_on_free,True,admitted,admitted,True,True
+shmem_truncate_range,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+bdi_dev_name,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (map_value),False,False
+trace_raw_output_mm_vmscan_kswapd_wake,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+max_ratio_store,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__do_trace_mm_vmscan_direct_reclaim_begin,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+stable_pages_required_show,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+folio_isolate_lru,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+clear_shadow_entries,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+vmstat_shepherd,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+kswapd_clear_hopeless,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+move_folios_to_lru,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+pagetypeinfo_showfree_print,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+lru_cache_disable,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+frag_start,True,rejected,return_abi: At subprogram exit the register # is not a scalar value (map_value),False,False
+kswapd_init,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+vmstat_flush_workqueue,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bpf_trace_mm_shrink_slab_start,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+lru_add_drain_cpu,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+cpu_vm_stats_fold,True,rejected,pointer_provenance: # invalid mem access 'scalar',False,False
+__bpf_trace_mm_vmscan_throttled,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bpf_trace_mm_lru_activate,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+bpf_get_kmem_cache,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+page_cache_async_ra,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+pcpu_next_fit_region,True,rejected,verifier_limit: The sequence of # jumps is too complex.,False,False
+pcpu_init_md_blocks,True,rejected,other: pointer store: destination is not writable,False,False
+pcpu_block_update,True,admitted,admitted,True,True
+pcpu_chunk_populated,True,rejected,btf_prototype: Caller passes invalid args into func## ('<symbol>'),False,False
+percpu_alloc_setup,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_event_raw_event_percpu_create_chunk,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_event_raw_event_percpu_free_percpu,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+zone_spanned_pages_in_node,True,admitted,admitted,True,True
+first_valid_pfn.12496,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+mem_init_print_info,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_event_raw_event_mm_vmscan_throttled,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+node_map_pfn_alignment,True,rejected,verifier_limit: The sequence of # jumps is too complex.,False,False
+mm_compute_batch,True,admitted,admitted,True,True
+cmdline_parse_kernelcore,True,admitted,admitted,True,True
+trace_raw_output_mm_vmscan_direct_reclaim_end_template,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+bdi_alloc,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+read_ahead_kb_show,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__do_trace_writeback_bdi_register,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+filemap_fdatawait_range,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+folio_end_read,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+filemap_end_dropbehind,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+generic_file_readonly_mmap,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+filemap_range_has_page,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+page_cache_prev_miss,True,rejected,pointer_provenance: # invalid mem access 'scalar',False,False
+__do_trace_mm_filemap_add_to_page_cache,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bpf_trace_file_check_and_advance_wb_err,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bpf_trace_mm_filemap_op_page_cache_range,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__do_trace_mark_victim,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_event_raw_event_file_check_and_advance_wb_err,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_raw_output_mm_filemap_fault,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+shmem_get_folio_gfp,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+devm_memremap_release,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_oom_score_adj_update,True,admitted,admitted,True,True
+ct_idle_enter,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_reclaim_retry_zone,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+user_proactive_reclaim,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+uprobe_deny_signal,True,rejected,other: pointer store: destination is not writable,False,False
+lruvec_lru_size,True,rejected,verifier_limit: The sequence of # jumps is too complex.,False,False
+arch_uprobe_copy_ixol,True,rejected,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",False,False
+mempool_alloc_slab,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__do_trace_mm_vmscan_kswapd_reclaim_fail,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__folio_lock,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bpf_trace_mm_vmscan_kswapd_wake,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+filemap_invalidate_inode,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_mm_vmscan_direct_reclaim_end,True,admitted,admitted,True,True
+generic_file_mmap,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_mm_vmscan_node_reclaim_begin,True,admitted,admitted,True,True
+generic_file_mmap_prepare,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+wb_domain_init,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__bdi_set_max_ratio,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_mm_vmscan_direct_reclaim_begin_template,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_mm_vmscan_kswapd_clear_hopeless,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+tag_pages_for_writeback,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_mm_vmscan_reclaim_pages,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+wake_oom_reaper,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+trace_raw_output_mm_vmscan_lru_shrink_active,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__initstub__kmod_oom_kill__563_734_oom_init4,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_reclaim_retry_zone,True,admitted,admitted,True,True
+uprobe_copy_process,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__lru_add_drain_all,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_skip_task_reaping,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__folio_batch_release,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_mm_lru_activate,True,admitted,admitted,True,True
+mempool_alloc_pages,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__do_trace_page_cache_ra_unbounded,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_page_cache_ra_unbounded,True,admitted,admitted,True,True
+mark_page_accessed,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_event_disable_local,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+filemap_get_folios_tag,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_unpin_context,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__probestub_filemap_set_wb_err,True,admitted,admitted,True,True
+_perf_event_refresh,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_trace_mm_filemap_fault,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_event_mux_interval_ms_show,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_pmu_register,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+memunmap,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+xol_free_insn_slot,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+__x64_sys_perf_event_open,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+perf_event__id_header_size,True,admitted,admitted,True,True
+hprobe_expire,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+hprobe_finalize,True,not_checked,unresolved_symbol: unresolved extern or call binding,False,False
+ref_ctr_offset_show,True,admitted,admitted,True,True
