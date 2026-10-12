@@ -82,3 +82,4 @@ rt-direct-link-20261012-07,kvm_execution,failures,native,0,cases,pass,results/rt
 rt-direct-link-20261012-07,kvm_execution,calls,compiled,16384,calls,pass,results/rt-direct-link-20261012-07/compiled/cases.csv.gz
 rt-direct-link-20261012-07,kvm_execution,failures,compiled,0,cases,pass,results/rt-direct-link-20261012-07/compiled/verdict.csv.gz
 rt-direct-link-20261012-07,context,image_sha256,l1,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,sha256,observed,results/rt-direct-link-20261012-07/context.json.gz
+rt-direct-link-20261012-07,publication,foreign_hunk,PX2_shared_plan_paragraph,1,hunks,preserved_scope_error,results/rt-direct-link-20261012-07/publication-commit.diff.gz
