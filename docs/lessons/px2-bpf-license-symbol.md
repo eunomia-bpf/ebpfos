@@ -74,3 +74,9 @@ Renaming only the fixture globals to `component_license` and
 129 programs and executes the separate native/JIT comparison; its
 `attempts.csv` retains the initial zero-execution preparation failure.
 This is the existing namespace trap, with no verifier or product change.
+
+The [October 12 record/byte forwarding control](../../experiments/v-verifier/RECORD-BYTE-FORWARDING-20261012.md)
+repeats the `license` section/global collision before either guest. Renaming
+only the variable to `control_license` preserves GPL metadata. The failed
+`differential/bpf-object.log` remains in
+`results/v-record-byte-forward-20261012/raw.tar.gz`; it is not an admission failure.

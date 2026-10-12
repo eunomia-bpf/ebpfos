@@ -77,7 +77,10 @@ inline bool numericByteAddressDifference(llvm::BinaryOperator &difference) {
 // A C pointer to one scalar or integer record can name an array. Bounded integer accesses
 // establish the minimum complete writable byte range required by that ABI;
 // they do not establish an LLVM nonnull fact or extend an incoming object.
-inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source) {
+// completeView also checks already-sized byte arrays during caller forwarding;
+// the default only selects interfaces that need a larger physical byte extent.
+inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source,
+                                   bool completeView=false) {
   using namespace llvm;
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -99,7 +102,8 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
   if(pointer->getBaseType() && !element) {
     SmallPtrSet<DIType *,16> active;
     auto *record=dyn_cast_or_null<DICompositeType>(strip(pointer->getBaseType()));
-    if(!record || record->getTag()!=dwarf::DW_TAG_structure_type ||
+    if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
+        !(completeView && record->getTag()==dwarf::DW_TAG_array_type)) ||
         !record->getSizeInBits() || record->getSizeInBits()%8 ||
         !numericSequenceStorage(record,active))return 0;
     element=record->getSizeInBits()/8;
@@ -181,6 +185,6 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
       extent=std::max(extent,uint64_t(offset.high)+width);written|=write;
     }
   }
-  return written && extent && (!element || extent>element) ? extent : 0;
+  return written && extent && (completeView || !element || extent>element) ? extent : 0;
 }
 } // namespace ebpfos

@@ -42,6 +42,49 @@ word readonly_child(struct outer *p) { return reader(&p->child); }
 word configuration=3;
 __attribute__((noinline)) void config_writer(struct child *p,word n) { configuration=n; p->value=n; }
 word callee_global_write(struct outer *p,word n) { word old=configuration;config_writer(&p->child,n);return old; }
+struct bytes16 { unsigned char data[16]; };
+struct bytes_outer { void *unused; struct bytes16 bytes; word tail; };
+struct const_bytes { const struct bytes16 bytes; };
+struct tagged_bytes { struct bytes16 bytes __attribute__((btf_decl_tag("owner"))); };
+union byte_pointer { struct bytes16 bytes; void *pointer; };
+struct union_bytes { union byte_pointer bytes; };
+void *saved_bytes;
+extern void unknown_bytes(void *,word);
+__attribute__((noinline)) void byte_writer(unsigned char *p,word n) {
+ p[0]=(unsigned char)n;p[15]=(unsigned char)(n>>8);
+}
+__attribute__((noinline)) void void_writer(void *p,word n) {
+ ((unsigned char *)p)[0]=(unsigned char)n;((unsigned char *)p)[15]=(unsigned char)(n>>8);
+}
+__attribute__((noinline)) void array_writer(unsigned char (*p)[16],word n) {
+ (*p)[0]=(unsigned char)n;(*p)[15]=(unsigned char)(n>>8);
+}
+__attribute__((noinline)) void larger_array_writer(unsigned char (*p)[32],word n) { (*p)[0]=(unsigned char)n; }
+__attribute__((noinline)) void qualified_byte_writer(unsigned char *p __attribute__((btf_decl_tag("arg:nonnull"))),word n) {
+ p[0]=(unsigned char)n;p[15]=(unsigned char)(n>>8);
+}
+__attribute__((noinline)) void optional_byte_writer(unsigned char *p,word n) { if(p)byte_writer(p,n); }
+__attribute__((noinline)) void escaped_byte_writer(unsigned char *p,word n) { saved_bytes=p;p[15]=(unsigned char)n; }
+__attribute__((noinline)) void pointer_byte_writer(void *p,word n) { *(void **)p=(void *)n; }
+__attribute__((noinline)) void const_byte_writer(const void *p,word n) { ((unsigned char *)p)[15]=(unsigned char)n; }
+void forward_bytes(struct bytes16 *p,word n) { byte_writer(p->data,n); }
+void forward_void(struct bytes16 *p,word n) { void_writer(p,n); }
+void forward_array(struct bytes16 *p,word n) { array_writer(&p->data,n); }
+void forward_qualified_bytes(struct bytes16 *p,word n) { qualified_byte_writer(p->data,n); }
+void member_bytes(struct bytes_outer *p,word n) { byte_writer(p->bytes.data,n); }
+void member_void(struct bytes_outer *p,word n) { void_writer(&p->bytes,n); }
+void const_bytes(struct const_bytes *p,word n) { byte_writer((unsigned char *)p->bytes.data,n); }
+void tagged_bytes(struct tagged_bytes *p,word n) { byte_writer(p->bytes.data,n); }
+void union_bytes(struct union_bytes *p,word n) { byte_writer(p->bytes.bytes.data,n); }
+void oversized_bytes(struct child *p,word n) { void_writer(p,n); }
+void interior_bytes(struct bytes16 *p,word n) { byte_writer(p->data+1,n); }
+void larger_array_bytes(struct bytes16 *p,word n) { larger_array_writer((unsigned char (*)[32])p,n); }
+void optional_bytes(struct bytes16 *p,word n) { if(p)byte_writer(p->data,n); }
+void nullable_bytes(struct bytes16 *p,word n) { optional_byte_writer(p->data,n); }
+void escaped_bytes(struct bytes16 *p,word n) { escaped_byte_writer(p->data,n); }
+void pointer_bytes(struct bytes16 *p,word n) { pointer_byte_writer(p,n); }
+void const_callee_bytes(struct bytes16 *p,word n) { const_byte_writer(p,n); }
+void unknown_byte_body(struct bytes16 *p,word n) { unknown_bytes(p,n); }
 '''
 
 def main():
@@ -63,16 +106,21 @@ def main():
     env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'image.o').resolve()))
     for before,after in [('source','typed'),('typed','twice')]:
         run(after,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
-            '-passes=ebpfos-btf-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
+            '-passes=ebpfos-btf-call-types,verify',a.out/(before+'.bc'),'-o',a.out/(after+'.bc')],env)
     run('unchanged-instructions',['llvm-diff-18',a.out/'source.bc',a.out/'typed.bc'])
     for name in ('source','typed','twice'):
         run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
             a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('nested','array_child','deep_child','own_and_child')
+    accepted=('nested','array_child','deep_child','own_and_child',
+              'forward_bytes','forward_void','forward_array','forward_qualified_bytes',
+              'member_bytes','member_void')
     excluded=('tagged_child','const_child','pointer_child','union_child','different_layout',
-              'interior','one_past','nullable_child','escaping_child','unknown_child','readonly_child')
+              'interior','one_past','nullable_child','escaping_child','unknown_child','readonly_child',
+              'const_bytes','tagged_bytes','union_bytes','oversized_bytes','interior_bytes',
+              'larger_array_bytes','optional_bytes','nullable_bytes','escaped_bytes','pointer_bytes',
+              'const_callee_bytes','unknown_byte_body')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
     before=sections((a.out/'source.o').read_bytes())[1]

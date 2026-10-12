@@ -1,0 +1,81 @@
+kind,function,parameter,baseline,candidate,value,source,notes
+scope,,,,,scoped originals plus one generic differential,,No original-body load or full-image round
+caller_output_qualifier,uuid_parse,1,false,true,,uuid-isolated/candidate/program.o,Complete 16-byte original source record; no LLVM nonnull added
+caller_instruction_slots,uuid_parse,,7,7,,uuid-isolated/candidate/program.o,
+executable_sections_equal,uuid_parse,,,,true,uuid-isolated/candidate/program.o,
+caller_output_qualifier,guid_parse,1,false,true,,guid-isolated/candidate/program.o,Complete 16-byte original source record; no LLVM nonnull added
+caller_instruction_slots,guid_parse,,7,7,,guid-isolated/candidate/program.o,
+executable_sections_equal,guid_parse,,,,true,guid-isolated/candidate/program.o,
+completed_WK,is_x86_event,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 invalid mem access 'untrusted_ptr_or_null_'
+completed_WK,init_scattered_cpuid_features,,admitted,,,results/wk-20261011T210138Z/per-function.jsonl.gz,
+completed_WK,regsafe,,admitted,,,results/wk-20261011T210138Z/per-function.jsonl.gz,
+completed_WK,regs_exact,,admitted,,,results/wk-20261011T210138Z/per-function.jsonl.gz,
+completed_WK,copy_from_kernel_nofault,,not_checked,,,results/wk-20261011T210138Z/per-function.jsonl.gz,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault at line 2149175997
+completed_WK,uuid_parse,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31')
+completed_WK,guid_parse,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30')
+completed_WK,inat_get_avx_attribute,,admitted,,,results/wk-20261011T210138Z/per-function.jsonl.gz,
+host_ABI_control,nested,0,true,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,array_child,0,true,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,deep_child,0,true,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,own_and_child,0,true,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,forward_bytes,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,forward_void,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,forward_array,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,forward_qualified_bytes,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,member_bytes,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,member_void,0,false,true,,forward-controls-final/typed.o,accepted
+host_ABI_control,tagged_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,const_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,pointer_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,union_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,different_layout,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,interior,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,one_past,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,nullable_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,escaping_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,unknown_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,readonly_child,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,const_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,tagged_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,union_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,oversized_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,interior_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,larger_array_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,optional_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,nullable_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,escaped_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,pointer_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,const_callee_bytes,0,false,false,,forward-controls-final/typed.o,excluded
+host_ABI_control,unknown_byte_body,0,false,false,,forward-controls-final/typed.o,excluded
+host_summary,contracts,,,,10,forward-controls-final/summary.json,
+host_summary,exclusions,,,,23,forward-controls-final/summary.json,
+host_summary,instructions_and_executable_bytes_unchanged,,,,True,forward-controls-final/summary.json,
+host_summary,idempotent,,,,True,forward-controls-final/summary.json,
+host_summary,direct_callee_bodies_checked,,,,False,forward-controls-final/summary.json,
+host_summary,stock_admission_claim,,,,False,forward-controls-final/summary.json,
+host_summary,kvm_execution_claim,,,,False,forward-controls-final/summary.json,
+differential_summary,paired_cases,,,,8192,differential-encoded/comparison.json,
+differential_summary,differences,,,,0,differential-encoded/comparison.json,
+differential_summary,vcpus,,,,4,differential-encoded/comparison.json,
+differential_summary,image_sha256,,,,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,differential-encoded/comparison.json,
+differential_summary,native_image_sha256,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-encoded/comparison.json,
+differential_summary,plugin_sha256,,,,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,differential-encoded/comparison.json,
+differential_summary,verifier_entry,,,,__wk_btf_6f6273657276655f6279746573,differential-encoded/comparison.json,
+differential_summary,distinct_results,,,,4288,differential-encoded/comparison.json,
+generic_named_admission,observe_bytes,,,admitted,,differential-encoded/stock-verifier.log,
+generic_named_admission,forward_bytes,,,admitted,,differential-encoded/stock-verifier.log,
+generic_named_admission,store_bytes,,,admitted,,differential-encoded/stock-verifier.log,
+generic_verifier,processed_instructions,,,,319,differential-encoded/stock-verifier.log,
+generic_verifier,unchanged_instruction_budget,,,,1000000,differential-encoded/stock-verifier.log,
+guest_completion,native,,,,0,differential-encoded/native-kvm.log,
+guest_completion,bpf,,,,0,differential-encoded/bpf-kvm.log,
+generic_load,,,,,4 functions; 4 globals; 80 emitted instructions,differential-encoded/bpf-kvm.log,Three named helper checks; entry is not an independent global-helper success
+retained_attempt,initial-nested,,,,,existing-nested/unchanged-instructions.log;baseline-nested/unchanged-instructions.log,Full type pass outlines reader; unchanged-instruction assertion fails in both arms
+retained_attempt,initial-differential,,,,,differential/bpf-object.log,license section/global symbol collision: no execution
+retained_attempt,no-driver-differential,,,,,differential-final/native-runner.log,Missing __v_scalar_driver: no execution
+retained_attempt,plain-name-differential,,,,,differential-driver/bpf-kvm.log,Object admits; unencoded name fails harness before eBPF execution
+acceptance,"uuid_parse,guid_parse",,,pending next containing WK full run,,,No new original admission claimed
+raw_archive,archive_bytes,,,,26837314,results/v-record-byte-forward-20261012/archive.json,
+raw_archive,files,,,,1914,results/v-record-byte-forward-20261012/archive.json,
+raw_archive,expanded_bytes,,,,57579413,results/v-record-byte-forward-20261012/archive.json,
+raw_archive,sha256,,,,dfeb5b29dcec1bf2bad840500d9577748b28af7d6b824aee1e5e87f6cabe69d7,results/v-record-byte-forward-20261012/archive.json,

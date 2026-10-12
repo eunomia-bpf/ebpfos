@@ -2,6 +2,13 @@
 
 A BPF load may contain many global functions, check some successfully and then reject another. Neither the load return code nor an aggregate success count identifies the named root’s verdict.
 
+The [October 12 byte forwarding control/CSV](../../experiments/v-verifier/RECORD-BYTE-FORWARDING-20261012.md)
+loads four functions but stops before eBPF execution when the harness requests
+the unencoded source name. Its raw `differential-driver/stock-verifier.log`
+already contains three encoded named successes. Selecting the actual encoded
+observer completes 8,192 separate-native pairs with zero differences; both
+attempts remain in `results/v-record-byte-forward-20261012/raw.tar.gz`.
+
 The [printk retry prototype](../../experiments/proto/printk-sequence-verified-steps/analysis.md)
 retains an LLVM-cloning recurrence: attempt `-05` loads and executes both
 forms, but the cloned primitive inherits the kernel's hidden visibility and

@@ -118,3 +118,11 @@ helper independently admit, and 4,446 real KVM executions match a separate
 original-Linux guest. Both failed attempts remain compressed under
 `results/u-radix-shifts-20261011/`. IR validity alone does not establish valid
 program BTF or an independently tested global argument contract.
+
+The [October 12 writer ABI controls/CSV](../../experiments/v-verifier/RECORD-BYTE-FORWARDING-20261012.md)
+initially apply the full BTF pass while asserting unchanged instructions.
+Both baseline and candidate outline `reader` into `__ebpfos_read_64_a8`, so
+that assertion tests the wrong pass boundary. The metadata-only ABI control
+uses `ebpfos-btf-call-types`; the two actual Linux checks retain WK's complete
+production stages. Both initial logs remain in
+`results/v-record-byte-forward-20261012/raw.tar.gz`.

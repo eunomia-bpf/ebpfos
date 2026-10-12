@@ -4,6 +4,7 @@
 #include "writable_scalar_arguments.h"
 #include "source_pointer_storage.h"
 #include "numeric_union_storage.h"
+#include "writable_byte_arguments.h"
 #include "../component_link/unit_types.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -291,7 +292,7 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
           return child && mutableRecordSubobject(record,uint64_t(offset),child) ? formal : nullptr;
         }
         auto *source=callee->isDeclaration() ? requiredWriterDeclarationSource(call,use) :
-            scalarArgumentSource(*formal);
+            scalarArgumentSource(*formal,false,true);
         if(auto *child=writableSourceRecordType(*formal,source); child &&
             mutableRecordSubobject(record,uint64_t(offset),child)) {
           if(!callee->isDeclaration())return formal;
@@ -308,8 +309,26 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
         // not grant this view to pointer slots, bitfields, optional outputs,
         // escapes, unresolved calls or accesses outside that scalar object.
         uint64_t extent=writableScalarExtent(*formal,source);
-        return extent && scalarSourceSpan(record,uint64_t(offset),extent) &&
-            writableScalarArgument(*formal,source) ? formal : nullptr;
+        if(extent && scalarSourceSpan(record,uint64_t(offset),extent) &&
+            writableScalarArgument(*formal,source))return formal;
+        // A defined byte/void writer can consume numeric bytes of this source
+        // record without pretending to be its nominal record type. Check the
+        // actual callee graph and every access again against the caller's
+        // mutable scalar storage. Preserve complete typed-array requirements
+        // after byte-output ABI lowering; unknown declarations grant nothing.
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
+        if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+            pointer->getDWARFAddressSpace() || !pointer->getAnnotations().empty())return nullptr;
+        auto *view=mutableStorageType(pointer->getBaseType());
+        if(auto *array=dyn_cast_or_null<DICompositeType>(view);
+            array && array->getTag()==dwarf::DW_TAG_array_type)
+          view=mutableStorageType(array->getBaseType());
+        auto *byte=dyn_cast_or_null<DIBasicType>(view);
+        if(pointer->getBaseType() && (!byte || byte->getSizeInBits()!=8 ||
+            (byte->getEncoding()!=dwarf::DW_ATE_unsigned_char &&
+             byte->getEncoding()!=dwarf::DW_ATE_signed_char)))return nullptr;
+        extent=writableByteExtent(*formal,source,true);
+        return extent && scalarSourceSpan(record,uint64_t(offset),extent) ? formal : nullptr;
       },
       [&](uint64_t offset,uint64_t bytes) {
         return !scalarStorageOnly && pointerSourceSpan(record,offset,bytes,
