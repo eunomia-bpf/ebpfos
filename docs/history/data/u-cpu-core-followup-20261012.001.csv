@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+u-cpu-core-followup-20261012/extract.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-instruction-writers/products/units"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--out"", ""/workspaces/repository/.build/u-cpu-core-followup/source"", ""--select-function=__bpf_ringbuf_reserve"", ""--select-function=__bpf_tramp_enter"", ""--linker-map"", ""/workspaces/canonical/20261006-2d3e88d9f/linker.map""], ""rc"": 0}"
+u-cpu-core-followup-20261012/extract.log.gz,1,json_log_field,rc,0
+u-cpu-core-followup-20261012/extract.log.gz,1,field,select-function,"__bpf_ringbuf_reserve"","
+u-cpu-core-followup-20261012/extract.log.gz,1,field,select-function,"__bpf_tramp_enter"","
+u-cpu-core-followup-20261012:artifact-counts,0,json,regular_files,15
+u-cpu-core-followup-20261012:artifact-counts,0,json,member_bytes,5575
+u-cpu-core-followup-20261012:artifact-counts,0,json,extensions..gz,15

@@ -1,0 +1,75 @@
+member,line_in_preview,record,key,value
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commit,0b69c8711542e3ffa350460c93f6b66a1d8a9086
+sc-native-addresses-20261012T103432Z.publication.json,0,json,paths.docs/lessons/assembly-write-destination-census.md,4d519c0e7836d41a9472d63a03f12092fe5b031fc9a36b56c4653086ec62125a
+sc-native-addresses-20261012T103432Z.publication.json,0,json,paths.experiments/sc-static-calls/PRIORITY.md,ec359ea2e3cf5d94a8273153f38050442c3c33d357c54754bbba2f0428dd425c
+sc-native-addresses-20261012T103432Z.publication.json,0,json,paths.experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md,9ca11dc8a5393bae07bc7b29a8c0206b22a0433b4edc2336262d6966a06d18d1
+sc-native-addresses-20261012T103432Z.publication.json,0,json,paths.experiments/sc-static-calls/native-address-exposure-20261012.csv,ffeb1654a33b9f5b98e66c8b9b23a9234887f2214dfdd8cd1dac5ddb11583daa
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands.length,5
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv.length,8
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[0],git
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[1],diff
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[2],--check
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[3],--
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[4],docs/lessons/assembly-write-destination-census.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[5],experiments/sc-static-calls/PRIORITY.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[6],experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].argv[7],experiments/sc-static-calls/native-address-exposure-20261012.csv
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].rc,0
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[0].output,
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv.length,7
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[0],git
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[1],add
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[2],--
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[3],docs/lessons/assembly-write-destination-census.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[4],experiments/sc-static-calls/PRIORITY.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[5],experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].argv[6],experiments/sc-static-calls/native-address-exposure-20261012.csv
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].rc,0
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[1].output,
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv.length,9
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[0],git
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[1],diff
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[2],--cached
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[3],--check
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[4],--
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[5],docs/lessons/assembly-write-destination-census.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[6],experiments/sc-static-calls/PRIORITY.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[7],experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].argv[8],experiments/sc-static-calls/native-address-exposure-20261012.csv
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].rc,0
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[2].output,
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv.length,10
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[0],git
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[1],commit
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[2],--only
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[3],-m
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[4],SC: retain generated native address exposure in core closure proof
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[5],--
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[6],docs/lessons/assembly-write-destination-census.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[7],experiments/sc-static-calls/PRIORITY.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[8],experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].argv[9],experiments/sc-static-calls/native-address-exposure-20261012.csv
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].rc,0
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[3].output,"[main 0b69c8711] SC: retain generated native address exposure in core closure proof
+ 4 files changed, 51 insertions(+), 4 deletions(-)
+ create mode 100644 experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md
+ create mode 100644 experiments/sc-static-calls/native-address-exposure-20261012.csv
+"
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].argv.length,4
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].argv[0],git
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].argv[1],push
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].argv[2],origin
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].argv[3],main
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].rc,0
+sc-native-addresses-20261012T103432Z.publication.json,0,json,commands[4].output,"To https://github.com/eunomia-bpf/ebpfos.git
+   8e94c2342..0b69c8711  main -> main
+"
+sc-native-addresses-20261012T103432Z.publication.json,0,json,remote_main,67f0d94c8370174c6beae53f97a75a46692c4157
+sc-native-addresses-20261012T103432Z.publication.json,0,json,remote_contains_commit,true
+sc-native-addresses-20261012T103432Z.publication.json,0,json,archive_sha256,9628fe05e2473deee1ce39ef217bdeb384ebc72e74c25969c12bc8fec9700400
+sc-native-addresses-20261012T103432Z.publication.json,0,json,archive_bytes,34415
+sc-native-addresses-20261012T103432Z.publication.json,0,json,archive_files,20
+sc-native-addresses-20261012T103432Z.publication.json,0,json,raw_retired_after_pushed_analysis_and_csv,true
+sc-native-addresses-20261012T103432Z.publication.json:artifact-counts,0,json,regular_files,1
+sc-native-addresses-20261012T103432Z.publication.json:artifact-counts,0,json,member_bytes,3114
+sc-native-addresses-20261012T103432Z.publication.json:artifact-counts,0,json,extensions..json,1
