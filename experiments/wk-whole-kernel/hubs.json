@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "6d82df0158f14eaeeccbcbd27a2d8046361a9f60c90837b1f5abeb636dbf2667",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -28,6 +31,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "73359aaed611565034fd906a6ed5f9a177fbcdef698622ea54feb3c8c431947b",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -58,6 +63,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "aa92a660dcea2dd1f3e75867919e89300bac29da41e26a7a8bcae4d4f7457856",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -81,6 +89,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "b6ff5b0d9597554a63da0b302922b605704bdbba672d8714dc6da3aee5fe74f2",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -160,6 +170,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "a1a8b1281ec2243228eed99284b129e55497d3442abf4a6e43f5af6c80aaa468",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -190,6 +203,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "892d21711958365832429933d89a6a1c64dfa8b360b95d903e7354bd1910db2e",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -205,6 +220,12 @@
           }
         ],
         "verdict_cache_key": "34158b6730f8e6cfcb877b11b9fccebddf4a848a2e4c973bf9216c8c10027be3",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11514,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -223,6 +244,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "401dc541fc275884e3e64adc7443e72fcd4c58cdc0def9ccf202278374a79f07",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -265,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "b6aa7ae494926dde1546210d1f47e99fcafff2fffb5e7ec79560740d1c612eb2",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -299,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T052253071530Z",
-  "note": "Pushed rules `d9c3b9318125`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T052253071530Z.md). Fixed six-hub compiled/own-body/closure delta +1/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T060139233292Z",
+  "note": "Pushed rules `55087ba38b55`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
