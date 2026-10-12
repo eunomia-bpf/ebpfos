@@ -571,8 +571,18 @@ address/retired-record checks pass with zero unexpected errors. Stock work is
 128+272 bytes. Build, observer-bound and mixed-pointer-arithmetic failures,
 and the corrected byte-comparison report remain compressed with the final
 separate native/BPF KVM run. Lifetime and concurrent execution stay open.
-Next compiler question: interleave two suspended parser calls while each
-callee retains its own caller-local output object.
+The [interleaved local-output prototype](../experiments/proto/continuation-interleaved-local-output/README.md)
+keeps two original parser calls in separate records. All 128 correct comparisons
+preserve outputs and source effects. A shared child destination also verifies
+but produces 64 wrong outputs: 40 in the second call and 24 in the first after
+a store-to-load interval overwrite. Pointer equality identifies 64 wrong
+destinations, including six value-preserving writes; 58 change the other call.
+All 25,000 entry/address/other-call checks and 768 completed entries pass with
+zero unexpected errors. Stock work is 737/773 correct versus 722/820 negative
+at unchanged limits; each call still uses 128+272 bytes. First builds, separate
+native/BPF KVM guests and extraction pass. SMP/context and lifetime remain open.
+Next compiler question: preserve two caller-local output objects through
+nested real parser calls, including the outer caller's width/range check.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

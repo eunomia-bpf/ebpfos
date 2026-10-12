@@ -55,6 +55,23 @@ limits remain unchanged. Four raw attempts and adjacent CSVs preserve setup,
 observer rejections and actual execution. Copying field values and redirecting
 a still-live destination remain separate obligations under the existing design.
 
+## Object instance identity without relocation, 2026-10-12
+
+The [two-call parser experiment](../../experiments/proto/continuation-interleaved-local-output/analysis.md)
+uses fixed record addresses and still exposes wrong object identity. A shared
+child destination causes 64 wrong outputs and 64 writes to the other caller's
+local object. Six write an already-present value, so unchanged bytes cannot
+establish the correct destination. The privileged diagnostic compares the
+actual pointer with the selected call's expected object; all forms admit under
+unchanged verifier limits. Correct forms preserve all 128 original comparisons.
+
+Twenty-four wrong writes land while the other caller awaits its post-return
+load, producing 24 additional first-call output failures. Sequential/reverse
+schedules hide those failures. Two allocated records, source return equality
+and memory bounds alone do not establish the call-to-object binding. All
+25,000 entry checks and full source streams are retained in compressed raw;
+this adds no pointer permission, alias registry or concurrency proof.
+
 ## Related lessons
 
 [stale pointee layouts](stale-pointee-layouts.md), [source census authority](source-census-authority.md).

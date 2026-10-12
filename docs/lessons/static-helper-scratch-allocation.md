@@ -89,3 +89,21 @@ attempts and adjacent CSVs separate setup/build failures from the successful
 KVM run. Fixed size, entry placement and lifetime across a suspended call
 are distinct compiler obligations; this supplies no task-switch or concurrency
 proof.
+
+## Two suspended calls shared one local destination, 2026-10-12
+
+The [interleaved parser prototype](../../experiments/proto/continuation-interleaved-local-output/analysis.md)
+keeps each source call's scalar locals and loop state in a separate 400-byte
+record. All 128 correct call comparisons match separate native Linux. A child
+destination fixed to the first caller's local word still admits, but produces
+64 wrong outputs under four controlled schedules. Twenty-four failures affect
+the first call: its child had already stored the correct value, then the other
+child overwrote that word before the first caller's original load. Reversing
+which call starts hides those first-call failures.
+
+All 25,000 whole-other-call and address checks pass with the negative control's
+exact expected changes. Pointer equality observes 64 wrong destinations, while
+only 58 change the stored bytes. Reuse requires nonoverlapping lifetimes, not
+merely separate loop PHIs or safe bounds. These are sequential kernel test-run
+entries with both records allocated, not SMP, recursion or IRQ-context proof.
+First builds and both KVM guests pass; raw and CSVs retain the measured scope.

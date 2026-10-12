@@ -1,0 +1,17 @@
+variant,schedule,calls,numeric_result_matches,wrong_outputs,wrong_first_call_outputs,wrong_second_call_outputs,destination_mismatches,cross_writes,other_mutations,reads,stores,source_calls,local_loads,source_entries,pending,maximum_pending,returned_handoffs,address_checks,inactive_checks,completed_entries,errors,raw
+101,0,16,16,0,0,0,0,0,0,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+101,1,16,16,0,0,0,0,0,0,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+101,2,16,16,0,0,0,0,0,0,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+101,3,16,16,0,0,0,0,0,0,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+116,0,16,16,0,0,0,0,0,0,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+116,1,16,16,0,0,0,0,0,0,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+116,2,16,16,0,0,0,0,0,0,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+116,3,16,16,0,0,0,0,0,0,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+201,0,16,16,5,0,5,8,8,8,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+201,1,16,16,11,6,5,8,8,7,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+201,2,16,16,5,0,5,8,8,7,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+201,3,16,16,11,6,5,8,8,7,2856,45,16,13,2837,2821,256,16,2885,2885,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+216,0,16,16,5,0,5,8,8,8,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+216,1,16,16,11,6,5,8,8,7,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+216,2,16,16,5,0,5,8,8,7,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01
+216,3,16,16,11,6,5,8,8,7,2856,45,16,13,192,176,16,14,240,240,48,0,results/proto-continuation-interleaved-local-output-20261012-01

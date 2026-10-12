@@ -1,0 +1,5 @@
+variant,separate_local_destinations,steps_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,child_bytes,output_bytes,map_bytes,independent_parent,independent_child,raw
+101,1,1,0,537,2877,737,1000000,47,47,1,128,400,272,8,8816,1,1,results/proto-continuation-interleaved-local-output-20261012-01
+116,1,16,0,616,3217,773,1000000,52,52,1,128,400,272,8,8816,1,1,results/proto-continuation-interleaved-local-output-20261012-01
+201,0,1,0,537,2884,722,1000000,44,44,1,128,400,272,8,8816,1,1,results/proto-continuation-interleaved-local-output-20261012-01
+216,0,16,0,616,3224,820,1000000,56,56,1,128,400,272,8,8816,1,1,results/proto-continuation-interleaved-local-output-20261012-01

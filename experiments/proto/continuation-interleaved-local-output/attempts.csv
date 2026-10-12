@@ -1,0 +1,2 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,0,0,256,0,first build; separate native and BPF KVM; pointer-equality observations and whole-other-call checks pass,results/proto-continuation-interleaved-local-output-20261012-01
