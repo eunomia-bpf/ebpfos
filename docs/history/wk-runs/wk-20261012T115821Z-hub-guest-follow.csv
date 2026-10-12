@@ -13,3 +13,10 @@ last completed audit,compiled,17932
 last completed audit,own_body_admitted,3176
 last completed audit,closure_complete,2866
 active wave,admission_closure,pending
+actual guest transition,prepared_image_present,true
+actual guest transition,image_sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+actual guest transition,btf_sha256,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+actual guest transition,scoped_pid,2360596
+actual guest transition,scoped_verdict,pending
+active compilation,attempted_lower_bound,500
+active compilation,units,21577
