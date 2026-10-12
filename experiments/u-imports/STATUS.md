@@ -8,6 +8,15 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
+initial/backedge word/index pair and exposes32/64 finite visits. Original
+hrtimer_bases_first now admits on the same L1 image: before rejects at186,
+after named body and real read helpers pass at81269 processed; one focused
+original gain, next WK acceptance pending.22 word controls,21 cursor controls
+and2048 separate-native ordered results/five packet guards pass. Source
+arithmetic and authority stay unchanged; no pointer, array or phase permission
+follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
+
 [Selected source pointers/CSV](selected-pointer-20261012.md) uses the source
 selector's NULL implication for its exact value arm; every alternative still
 needs proof. Caller candidates1206 to1213, no losses; one additional store
@@ -17,33 +26,6 @@ contracts pass and2048 stored results match separate native Linux. Primitive
 fixture before/after both admit at94 processed; no original admission gain or
 new BusyBox-path fact. Annotations+0/total1, new KOperations0; next WK acceptance
 pending, real callees and publication/lifetime remain open.
-
-[Timer bitmap source check/CSV](cleared-bitmap-source-20261012.md) uses WK's
-actual prepared core unit with both checked non-null output contracts; real
-KVM reaches the loop rejection at186 processed. An older isolated unit without
-the complete-source facts stops at nullable output memory after96. No bound,
-annotation or admission gain follows; exact selected-bit/word progress and
-array/pointer obligations remain separate.
-
-[Verbose-load recovery/CSV](log-quiet-20261012.md) makes the measurement
-loader retain all saturated8/16/32/64MiB level2 attempts, then retry the same
-object/authority at level1 and record that level. Actual KVM with default
-limits preserves the before infinite-loop refusal and loads the identical
-after-xstate object at848,652 processed,rc0/errno0. Named markers remain
-required; function-info membership grants no body verdict. Four parser and
-one resume controls pass. This adds no second compiler gain beyond642267a97;
-its2048 separate-native trace/guard matches remain the differential. Next WK
-acceptance pending, annotations+0/total1, no new KOperations.
-
-[Nonzero bitmap starts/CSV](bitmap-start-20261012.md) extends the existing
-source-progress proof to constant C>0, with the redundant bound B-C.
-Original xfeature_get_offset starts at2: same-image quiet KVM pair rejects
-before at187 processed and admits after at848,652; one focused original gain,
-next WK acceptance pending.21 host controls and2048 separate-native ordered
-traces/five packet guards pass. Verbose8/16/32/64MiB loads fail ENOSPC and
-remain failed; identical-object level1 replay succeeds with actual kernel
-program information. No new KOperation, annotation or field promotion;
-U annotation total1. Timer/retry/array and zone/ring obligations remain open.
 
 The latest completed WK115821 cohort has190 loop bounds and179 verifier
 complexity failures; the post-native-set ranking is unmeasured. Original-source producers,
