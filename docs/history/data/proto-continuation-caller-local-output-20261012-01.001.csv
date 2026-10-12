@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+proto-continuation-caller-local-output-20261012-01/failure.log.gz,1,observation,text,Setup failed before build or KVM: control.cpp had not yet been written; run.py freezing sources raised FileNotFoundError. Only two source files were frozen. Scoped source.bc had been extracted during source inspection.
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,regular_files,6
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,member_bytes,9235984
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,extensions..gz,3
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,extensions..bc,1
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,extensions..cpp,1
+proto-continuation-caller-local-output-20261012-01:artifact-counts,0,json,extensions..py,1
