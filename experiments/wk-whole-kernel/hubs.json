@@ -6,50 +6,63 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "9671ee912ce1782e2dc8fde30bda1bb8a1fd6c31e4e2c0e027eeac946e8f95c5",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 22,
-        "failed_subprogram": null,
+        "errno": 13,
+        "failed_subprogram": "_copy_from_user",
         "function": "_copy_from_user",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "7fb3d894964360fb0054eb0aa925a5c527d95999fc3526b34db042deea2dd9bc",
+        "input_ir_hash": "0e4e7444b92d3dce0065dc733296944aa9d325e39dbf06c8f9faead106fb0b25",
         "instructions": 37,
-        "load_instructions": 206,
+        "load_instructions": 208,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "btf_prototype",
-        "load_verifier_instruction": 7,
-        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+        "load_verifier_class": "pointer_provenance",
+        "load_verifier_instruction": 33,
+        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
         "loaded_global_bodies_not_admitted": [
           "_copy_from_user",
           "rep_movs_alternative"
         ],
-        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
-        "own_body_verdict": "not_checked",
-        "preparation_cache_key": "bef5f47543cc41c72907163c25da59a1e93b5f02daf2ae6ae94a69765ed059e7",
-        "preparation_cached": true,
-        "rc": -22,
+        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
+        "own_body_evidence": {
+          "function": "_copy_from_user",
+          "instruction": 33,
+          "load_id": 15345,
+          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+          "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [],
-        "verdict_cache_key": "43ca56d4d07af1fc28271cbf69c48ab760d83325057551a3870d138351abced0",
-        "verification": "not_checked",
-        "verifier_class": "load_entry",
-        "verifier_instruction": null,
-        "verifier_log_bytes": 21465,
+        "subprogram_verdicts": [
+          {
+            "function": "_copy_from_user",
+            "instruction": 33,
+            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+            "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "806b5b472a4bc63f1bb7e2fefeced31be0cae3aa91526c683dc6bdb23fecaf2e",
+        "verification": "verifier_failure",
+        "verifier_class": "pointer_provenance",
+        "verifier_instruction": 33,
+        "verifier_log_bytes": 28692,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
+        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
       },
-      "own_body_verdict": "not checked",
+      "own_body_verdict": "rejected",
       "owner": "P",
-      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
+      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
     },
     {
       "compiled": true,
@@ -57,51 +70,68 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "987ea0ab1522a07b55731eb90605fc694df0822ef36a3d10a3b056a7c59aa701",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 22,
-        "failed_subprogram": null,
+        "errno": 13,
+        "failed_subprogram": "copy_from_kernel_nofault",
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "25aed0f46811a1c8942cf865bcfd820ca7a4643fccdd11abcef5d57813783bf8",
+        "input_ir_hash": "48b0d6268dc4aa0b9992a4f806c8b58048d5ff54fbe1bfcf9194989beef25d39",
         "instructions": 91,
-        "load_instructions": 125,
+        "load_instructions": 126,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "btf_prototype",
-        "load_verifier_instruction": 7,
-        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
+        "load_verifier_class": "no_diagnostic",
+        "load_verifier_instruction": 36,
+        "load_verifier_message": "",
+        "load_verifier_note": "no terminating verifier diagnostic (last instruction: instruction)",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
-        "own_body_verdict": "not_checked",
-        "preparation_cache_key": "0b557124e7282f671d42b29962fcbfd6b4eccfe488287c0674a613f4e7639526",
-        "preparation_cached": true,
-        "rc": -22,
+        "normalized_cause": "no_diagnostic",
+        "own_body_evidence": {
+          "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
+          "function": "copy_from_kernel_nofault",
+          "instruction": 36,
+          "load_id": 11038,
+          "message": "",
+          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+          "subprogram": 1,
+          "verdict": "rejected"
+        },
+        "own_body_verdict": "rejected",
+        "rc": -13,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [],
-        "verdict_cache_key": "256741d75844054751cbcaee5fbe034b8225f53d96aa59d16cc7f1eea5f3dab5",
-        "verification": "not_checked",
-        "verifier_class": "load_entry",
-        "verifier_instruction": null,
-        "verifier_log_bytes": 16044,
+        "subprogram_verdicts": [
+          {
+            "diagnostic_note": "no terminating verifier diagnostic (last instruction: instruction)",
+            "function": "copy_from_kernel_nofault",
+            "instruction": 36,
+            "message": "",
+            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
+            "subprogram": 1,
+            "verdict": "rejected"
+          }
+        ],
+        "verdict_cache_key": "11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17",
+        "verification": "verifier_failure",
+        "verifier_class": "no_diagnostic",
+        "verifier_instruction": 36,
+        "verifier_log_bytes": 20094,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
+        "verifier_message": "",
+        "verifier_note": "no terminating verifier diagnostic (last instruction: instruction)"
       },
-      "own_body_verdict": "not checked",
+      "own_body_verdict": "rejected",
       "owner": "V (U storage)",
-      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
+      "reason": "no_diagnostic"
     },
     {
       "binding": {
@@ -158,9 +188,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "bf046cf31c92f0f40a6b1c733a4e1a2e8752bc882f523fcd38cd73d109c89e51",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -191,8 +218,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "8e5ff2f1c04b59dbd43e28fa6f178d6b80a141098a252074ee24dafb32761cd6",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -207,7 +232,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "23d086046dc704a112d2553bff031f5553055feec60d24e1a401dcb940ccc179",
+        "verdict_cache_key": "40ccccca623ee02d5aa75ac94567bd1a3fb9ed10e05b8c1976ac8e302575514d",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
@@ -226,9 +251,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "043bd9a1d35259d3b5dd9a78fd53b47fcfdd49546de005d0b7a8916f69435093",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -238,7 +260,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 5300,
-        "input_ir_hash": "30db4cd256d83e13db7e3e2bfd45167aefa7df04b0887083c53fd69bc3469dec",
+        "input_ir_hash": "9d7bff0a33bedc63f07b55ae3c9705f59fae0262b1161a429113dac88fd7e668",
         "instructions": 205,
         "load_instructions": 799,
         "load_verification": "verifier_failure",
@@ -271,8 +293,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "85b9fa0a3d2812336dc4ac080ffddb0a0120e5d4b70f5f48368172312ecdb7b4",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -287,7 +307,7 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "852931a7b39da6a173f46089bb30d87db61978e1f42485a7232673a0ef50868f",
+        "verdict_cache_key": "cd6ae8ade98eccbda59a89e60745d5c08017dbd3b3bf064d00cbfb02be8ecb9b",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -301,6 +321,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T121044591031Z",
-  "note": "Pushed rules `791f6f402f4a`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T121044591031Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T121333212466Z",
+  "note": "Pushed rules `57b1c315b43d`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T121333212466Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
