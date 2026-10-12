@@ -1,5 +1,11 @@
 # SC: whole-image call target sets
 
+[Private-helper incoming repair/CSV](ASSEMBLY-CALLER-EFFECTS-20261012.md)
+retains native assembly callers and code-address exposure outside LLVM uses,
+including aliases; exact data operands and compiled KOperations retain their
+existing effects. APIC read/write stay open; WK acceptance and differential
+remain pending.
+
 [Callback-storage assembly repair/CSV](CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
 retains symbolic writers without losing private array producers or permitting
 identity encoding. MC-proved non-writing streams still close. The two saved

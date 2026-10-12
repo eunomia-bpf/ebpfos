@@ -10,6 +10,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/Object/ELFObjectFile.h"
 #include "../indirect_calls/asm_memory_effects.h"
+#include "../plan/koperation_result.h"
 #include <map>
 #include <optional>
 #include <set>
@@ -27,14 +28,66 @@ struct RegisteredObjectTables {
   std::map<llvm::GlobalVariable *,unsigned> starts;
   llvm::Module &module;
   bool assemblyWrites=false;
+  bool unindexedAssemblyCallers=false;
+  bool noAssemblyEntries(llvm::StringRef source,
+                        const std::map<std::string,llvm::GlobalVariable *> &operands={}) {
+    using namespace llvm;
+    SmallVector<MCInst,16> instructions;
+    std::unique_ptr<MCRegisterInfo> registers;
+    std::unique_ptr<MCInstrInfo> opcodes;
+    bool complete=true;
+    // Inspect expressions while the parser's MCContext is alive. Returned
+    // MC operands cannot retain references to that temporary context.
+    std::function<bool(const MCExpr *,unsigned)> dataReference=[&](const MCExpr *value,unsigned depth) {
+      if(depth>24)return false;
+      if(auto *symbol=dyn_cast<MCSymbolRefExpr>(value)) {
+        if(symbol->getSymbol().isVariable())
+          return dataReference(symbol->getSymbol().getVariableValue(),depth+1);
+        auto *global=module.getNamedValue(symbol->getSymbol().getName());
+        if(global)return !isa<Function>(global->stripPointerCastsAndAliases());
+        return operands.count(symbol->getSymbol().getName().str())!=0;
+      }
+      if(auto *binary=dyn_cast<MCBinaryExpr>(value))
+        return dataReference(binary->getLHS(),depth+1) && dataReference(binary->getRHS(),depth+1);
+      if(auto *unary=dyn_cast<MCUnaryExpr>(value))return dataReference(unary->getSubExpr(),depth+1);
+      return isa<MCConstantExpr>(value);
+    };
+    bool parsed=asm_lifter::parse(source,instructions,registers,opcodes,
+      [&](const MCInst &instruction,const MCInstrInfo &info,const MCRegisterInfo &regs,
+          MCContext &,const MCSubtargetInfo &,const Target &) {
+        auto &description=info.get(instruction.getOpcode());
+        if(description.isCall() || description.isBranch() || description.isReturn() ||
+           description.isTrap() || description.hasUnmodeledSideEffects())complete=false;
+        auto stack=[&](unsigned number) {
+          auto reg=asm_lifter::machineRegister(regs.getName(number));
+          return reg && reg->index==4;
+        };
+        for(auto &operand:instruction) {
+          if(operand.isExpr() && !dataReference(operand.getExpr(),0))complete=false;
+          if(operand.isReg() && operand.getReg() && stack(operand.getReg()))complete=false;
+        }
+        for(auto number:description.implicit_defs())if(stack(number))complete=false;
+      },false,true);
+    // Unsupported memory widths are not themselves caller edges. This
+    // proof accepts only a complete instruction stream with no transfer,
+    // code reference, stack access or unmodeled machine effect.
+    return parsed && complete;
+  }
   explicit RegisteredObjectTables(llvm::Module &m,const char *path):module(m) {
     using namespace llvm;
     // Symbolic assembly writes are outside global-use graphs, regardless
     // of whether this query also has a native registration-section image.
     assemblyWrites=!m.getModuleInlineAsm().empty();
+    // Module assembly has no LLVM function users. Until its incoming edges
+    // are indexed, it can call a private helper or expose its code address.
+    unindexedAssemblyCallers=!m.getModuleInlineAsm().empty();
     std::map<std::pair<std::string,unsigned>,std::optional<AssemblyMemoryEffects>> memoryEffects;
     for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
       if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
+        // A compiler-recorded single-instruction KOperation is a BPF call,
+        // not an unindexed native caller of an IR helper. Its descriptor's
+        // memory and pointer obligations are still checked by source effects.
+        bool recordedOperation=ebpfos::koperationFunction(instruction);
         // An empty compiler barrier emits no source instruction. Ordinary
         // stores of its outputs still have their own LLVM destination uses.
         auto *assembly=cast<InlineAsm>(call->getCalledOperand());
@@ -44,9 +97,26 @@ struct RegisteredObjectTables {
           auto key=std::make_pair(*source,labels);auto found=memoryEffects.find(key);
           if(found==memoryEffects.end())found=memoryEffects.emplace(key,
             assemblyMemoryEffectsFromSource(*source,labels)).first;
+          // The complete memory decoder refuses CALL/RET and unproved
+          // control transfers. Such a stream cannot certify an IR-only
+          // incoming set, even if no callback storage operand names it.
+          if(!found->second && !recordedOperation) {
+            // Expanded immediate symbols belong to this call's bound values,
+            // not to every call sharing its assembly spelling. Recognize only
+            // exact bindings to source data globals; code and unknown values
+            // remain uncertain. Never infer data from a symbol-name prefix.
+            std::map<std::string,GlobalVariable *> operands;
+            asm_lifter::InlineBindings inputs;
+            if(inputs.bind(*call,*assembly))for(auto &input:inputs.operands)
+              if(input.value && input.reg.empty() && StringRef(input.text).starts_with("$"))
+                if(auto *data=dyn_cast<GlobalVariable>(input.value->stripPointerCastsAndAliases()))
+                  operands[StringRef(input.text).drop_front().str()]=data;
+            if(!noAssemblyEntries(*source,operands))unindexedAssemblyCallers=true;
+          }
           if(found->second && !found->second->writes && !found->second->unknownWrites &&
              !found->second->requiresNoRedZone)continue;
         }
+        else if(!recordedOperation)unindexedAssemblyCallers=true;
         assemblyWrites=true;
       }
     if(!path || m.getDataLayout().getPointerSizeInBits()!=64)return;

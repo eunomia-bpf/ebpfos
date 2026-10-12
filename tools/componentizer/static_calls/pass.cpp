@@ -1474,7 +1474,8 @@ struct Analysis {
     return nullptr;
   }
   bool closedInputs(Function *f) {
-    return f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !effectCallers[f].empty();
+    return !registeredObjects.unindexedAssemblyCallers &&
+      f->hasLocalLinkage() && !f->hasAddressTaken(nullptr,false,false,false,false,false) && !effectCallers[f].empty();
   }
   struct ObjectAddresses {
     std::set<std::pair<GlobalVariable *,int64_t>> objects;

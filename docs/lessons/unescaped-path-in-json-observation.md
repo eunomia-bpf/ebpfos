@@ -21,3 +21,7 @@ Proper JSON encoding preserves valid pathnames at modest reporting effort. Restr
 ## Notice it early
 
 Round-trip paths containing quotes, backslashes and control characters through the actual observation writer. Keep raw operation failure distinct from a report parse failure.
+
+## Recurrence: an escaped newline became JSON content (2026-10-12)
+
+The [SC analysis and CSV](../../experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md) cite `results/sc-assembly-callers-20261012T020615Z/metadata-parse-failures.json`. Two orchestration verdict files ended with literal `\n` bytes (`5c6e`), outside the JSON object; strict parsing reported `Extra data: line 1 column 18 (char 17)`. Original files are preserved. The extract records narrowly normalized siblings; later writers serialize the object and append an actual newline. This was a report parse failure, separate from the saved compiler control exit codes, with no guest execution claim.

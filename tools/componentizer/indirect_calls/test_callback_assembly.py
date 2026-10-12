@@ -27,10 +27,24 @@ for symbol in ('callback_slot', 'mutable_callback_table'):
 triple = next(line for line in text.splitlines() if line.startswith('target triple'))
 writes = ('movq $$unrelated_target, callback_slot(%rip); '
           'movq $$unrelated_target, mutable_callback_table+8(%rip)')
-for kind in ('plain', 'register', 'module', 'inline', 'unclobbered'):
+for kind in ('plain', 'register', 'module', 'inline', 'unclobbered', 'module-call', 'inline-call', 'inline-alias'):
     source = text
     if kind == 'module':
         source = source.replace(triple, triple+'\nmodule asm "'+writes.replace('$$', '$')+'"')
+    elif kind == 'module-call':
+        # This private helper has no LLVM address user for the caller below.
+        # Its native entry receives a third callable producer through RDI.
+        source = source.replace(triple, triple+'\nmodule asm "'+
+            '.text; hidden_caller:; leaq unrelated_target(%rip), %rdi; '
+            'movq $3, %rsi; callq callback_invoke; retq"')
+    elif kind == 'inline-alias':
+        source += '\ndefine ptr @hidden_address() {\n  %p = call ptr asm sideeffect "'+\
+            '.set hidden_alias, callback_invoke; leaq hidden_alias(%rip), $0'+\
+            '", "=r"()\n  ret ptr %p\n}\n'
+    elif kind == 'inline-call':
+        source += '\ndefine void @hidden_caller() {\n  call void asm sideeffect "'+\
+            'leaq unrelated_target(%rip), %rdi; movq $$3, %rsi; callq callback_invoke'+\
+            '", "~{rax},~{rcx},~{rdx},~{rdi},~{rsi},~{r8},~{r9},~{r10},~{r11},~{cc},~{memory}"()\n  ret void\n}\n'
     elif kind in ('inline', 'unclobbered', 'register'):
         assembly = 'testq %rax, %rax' if kind == 'register' else writes
         constraints = '~{cc},~{memory}' if kind == 'register' else '' if kind == 'unclobbered' else '~{memory}'
@@ -47,6 +61,11 @@ for kind in ('plain', 'register', 'module', 'inline', 'unclobbered'):
     run(['opt-18', '-load-pass-plugin='+str(a.plugin.resolve()),
          '-passes=ebpfos-indirect-discovery,verify', path, '-disable-output'], env=env)
     calls = {r['function']: r for r in json.loads((out/(kind+'-effects.json')).read_text())['calls']}
+    helper = calls['callback_invoke']
+    assert {r['function'] for r in helper['targets']} == {'target_add', 'target_xor'}
+    assert helper['closed'] == (kind in ('plain', 'register')), (kind, helper)
+    if kind not in ('plain', 'register'):
+        assert 'parameter_flow' in helper['unknown']
     run(['opt-18', '-load-pass-plugin='+str(a.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', path, '-o', out/(kind+'-lowered.bc')], env=env)
     globals = {r['object']: r for r in json.loads((out/(kind+'-bindings.json')).read_text())['globals']}
@@ -64,4 +83,4 @@ for kind in ('plain', 'register', 'module', 'inline', 'unclobbered'):
     assert [line for line in source.splitlines() if line.startswith('module asm')] == [
         line for line in lowered.splitlines() if line.startswith('module asm')]
     assert globals['callback_table']['closed'] and globals['callback_table']['encoded']
-print('Private scalar/array callbacks retain symbolic writers and known targets; empty compiler barrier and immutable table still close: pass')
+print('Private callback storage and helper inputs retain unindexed assembly producers; empty barriers and decoded register streams still close: pass')

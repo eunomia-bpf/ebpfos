@@ -79,6 +79,13 @@ storage. Module assembly, unread bodies, unknown footprints and callable
 overlaps keep the obligation. This refines effects without changing pointers
 or granting write authority.
 
+Private helper inputs also require a complete incoming caller set. Module
+assembly and undecoded inline assembly keep that set open even when LLVM
+records no address user. A separate MC proof preserves data-only streams;
+assembler aliases are resolved while the parser context is alive, and unknown
+symbols remain uncertain. The existing compiler-owned KOperation marker
+identifies a compiled call edge; memory and pointer effects remain required.
+
 Discovery follows typed field loads to source global initializers and pointer
 stores, retaining the writer's location and value flow as well as candidates.
 The field identity is the BTF source record and constant byte offset, rather
