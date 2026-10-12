@@ -564,6 +564,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     # The early compiler checkpoint may already have imported this publisher.
     # Refresh only its stateless reporting code at the joined-worker boundary.
     import importlib
+    importlib.reload(importlib.import_module('retention'))
     importlib.reload(importlib.import_module('evidence'))
     run = run.resolve()
     prior_report = None
