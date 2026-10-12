@@ -49,3 +49,4 @@ prior attempt,global root name,outcome,retained,,first differential had native c
 prior attempt,interrupted build5,outcome,retained,,no completion marker; unused for final evidence
 prior attempt,initial checksum,outcome,retained,,unrolled checksum BPF stack overflow; loop retained
 host,WK scoped selector,comparison_hubs,2,2,two prior rows/six current compare intersection; no guest
+host,WK snapshot repair,tests_passed,7,7,committed tools/kvm_guest.py included; no verifier result

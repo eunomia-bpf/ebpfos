@@ -15,3 +15,5 @@ Candidate image SHA256 `8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad3536
 Earlier attempts are retained: removed affine candidate, missing `off` build, linker exit 137, incomplete build5, Python import shadowing, executable-mode boot panic, missing-tag ERR_PTR guest oops, unavailable/invalid freplace prerequisites, checksum stack overflow and wrong global root name. Their partial results are not added to the final counts.
 
 Source audit finds that nofault wide-load failures store retained outputs before cleanup, and its 8/4/2/1-byte copy order differs from byte REP under overlap and faults. Those effects remain required. A fresh kfunc memory-pointer return would lose stack provenance; no such return or native tail algorithm is introduced. Actual scoped hub rows determine the next barrier.
+
+WK’s [first selected-hub attempt/CSV](../../docs/history/wk-runs/wk-hubs-20261012T075907743236Z.md) stops before compilation because source capture omitted `tools/kvm_guest.py`. Capturing that committed dependency fixes the import; seven snapshot/cache host tests pass (raw `hub-snapshot-repair.log.gz`). No KVM verdict comes from this attempt.
