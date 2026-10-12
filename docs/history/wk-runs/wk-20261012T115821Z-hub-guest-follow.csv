@@ -7,6 +7,7 @@ host integration control,failed_check_context,prior context retained
 host integration control,push_cursor,preserved
 watcher transition,stopped_idle_pid,2042442
 watcher transition,children_at_stop,0
+watcher transition,replacement_pid,2353127
 full controller,pid_untouched,1990491
 last completed audit,compiled,17932
 last completed audit,own_body_admitted,3176
