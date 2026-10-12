@@ -1,0 +1,33 @@
+scope,function,metric,value
+full phase handoff,,phase,load preparation complete; full KVM verification running
+full phase handoff,,compiled_originals,18287
+full phase handoff,,compiled_auxiliary,520
+full phase handoff,,compiled_total,18807
+full phase handoff,,prepared_load_objects,18804
+full phase handoff,,cached_verdicts,13
+full phase handoff,,scheduled_fresh_kvm_loads,18791
+full phase handoff,,image_sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+full phase handoff,,btf_sha256,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+full phase handoff,,loader_sha256,f9eb519dcee5c2214b01db1eb2533463e86f5f54a2a5908637de8bc596b5d839
+full phase handoff,,protocol,"{'verifier_log_level': 2, 'section_layout': 'ordinary BPF sections', 'guest_sysfs': 'mounted before loading', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'field_authority_sha256': 'f47c575c404b5f97fec1a838fcd9734c782ddc7440f5bd01f4d6047496ea8cf9'}"
+full phase handoff,,full_admission_complete,False
+full phase handoff,,closure_complete_pending,True
+full phase handoff,,disk_used_percent,84.82063330566704
+linked preparation refusal,is_bad_inode,id,13551
+linked preparation refusal,is_bad_inode,unit_emitted,True
+linked preparation refusal,is_bad_inode,preparation_stage,codegen
+linked preparation refusal,is_bad_inode,rc,1
+linked preparation refusal,is_bad_inode,diagnostic,"error: <unknown>:0:0: in function bad_inode_rename2 i32 (ptr, ptr, ptr, ptr, ptr, i32): stack arguments are not supported"
+linked preparation refusal,is_bad_inode,own_body,not checked
+linked preparation refusal,xattr_supports_user_prefix,id,13804
+linked preparation refusal,xattr_supports_user_prefix,unit_emitted,True
+linked preparation refusal,xattr_supports_user_prefix,preparation_stage,codegen
+linked preparation refusal,xattr_supports_user_prefix,rc,1
+linked preparation refusal,xattr_supports_user_prefix,diagnostic,"error: <unknown>:0:0: in function bad_inode_rename2 i32 (ptr, ptr, ptr, ptr, ptr, i32): stack arguments are not supported"
+linked preparation refusal,xattr_supports_user_prefix,own_body,not checked
+linked preparation refusal,xattr_resolve_name,id,13811
+linked preparation refusal,xattr_resolve_name,unit_emitted,True
+linked preparation refusal,xattr_resolve_name,preparation_stage,codegen
+linked preparation refusal,xattr_resolve_name,rc,1
+linked preparation refusal,xattr_resolve_name,diagnostic,"error: <unknown>:0:0: in function bad_inode_rename2 i32 (ptr, ptr, ptr, ptr, ptr, i32): stack arguments are not supported"
+linked preparation refusal,xattr_resolve_name,own_body,not checked
