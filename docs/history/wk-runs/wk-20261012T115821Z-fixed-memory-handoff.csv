@@ -1,0 +1,12 @@
+scope,metric,value
+host handoff readback,queued_pin,7939ca97abd7be6d7b3b7d781c57eaf11b928883
+host handoff readback,queued_build,/workspaces/repository/.build/sc-fixed-memory/image
+host handoff readback,image_sha256,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73
+host handoff readback,descriptor_sha256,e1ae31f3c8a29e7c2d5a8d3d74287d9720c51b549cf024efd16e7caed135885c
+host handoff readback,libbpf_sha256,d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952
+host handoff readback,libbpf_path,/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a
+host handoff readback,configuration_delta,{}
+host handoff readback,active_image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+host handoff readback,compiler_KVM_calls,0
+host handoff readback,switch,existing post-baseline refresh boundary
+initial observer,failure,FileNotFoundError at assumed image library path
