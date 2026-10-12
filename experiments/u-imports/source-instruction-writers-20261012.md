@@ -15,8 +15,14 @@ before its body at an unsized argument, so that run does not accept the
 candidate's nofault store path. Its source-write diagnostics, inspected before
 published raw retirement, showed `unproved_instruction_pointer` at both
 counter stores. The selected original-source before/after tables in this
-experiment reproduce the omission and its repair. The next WK containing
-check of this follow-up remains pending; **zero original admission gains**.
+experiment reproduce the omission and its repair. The [containing check/CSV](../../docs/history/wk-runs/wk-hubs-20261012T102613202936Z.md)
+for `c9848152db5e` has finished: thirteen real source units emit, four own
+bodies admit and four recorded closures complete, with selected-hub delta
+**0 compiled / 0 admitted / 0 closed** and no diagnostic changes on the
+same old image. Nofault remains unchecked at its unsized argument there.
+The source repair therefore has **zero original admission gains**; the
+matching-image controls below establish the repaired store path. Both
+containing result/comparison records are retained with this experiment.
 
 The C++ analysis reuses the existing instruction decoder: one 64-bit GS MOV,
 exact output/input constraints, no extra instruction, displacement, index or

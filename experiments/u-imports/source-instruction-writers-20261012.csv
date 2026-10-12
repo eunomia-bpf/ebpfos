@@ -22,3 +22,5 @@ KVM differential,source GS producer and scalar stores,1024,match,,BPF actual tas
 compiler pair,shared read decoder,1,identical ELF,,matched snapshots differing only in decoder refactor; executed code sections match
 host source tables,zone,1,unchanged,,scalar load pointer and nullability tables unchanged
 host source tables,ring,1,unchanged,,scalar load pointer and nullability tables unchanged
+WK containing,c9848152db5e selected hubs,13,compiled,,4 own admitted and 4 recorded closed; image 2038aa1b6991; entries not executed
+WK containing,selected hub delta,6,0/0/0,,same board hubs; no diagnostic changes; no isolated attribution
