@@ -1,0 +1,227 @@
+member,line_in_preview,record,key,value
+u-remote-regressions-20261011/fields.tsv.gz,0,json,rows,106842
+u-remote-regressions-20261011/fields.tsv.gz,0,json,columns.length,4
+u-remote-regressions-20261011/fields.tsv.gz,0,json,columns[0],function
+u-remote-regressions-20261011/fields.tsv.gz,0,json,columns[1],btf_id
+u-remote-regressions-20261011/fields.tsv.gz,0,json,columns[2],offset
+u-remote-regressions-20261011/fields.tsv.gz,0,json,columns[3],size
+u-remote-regressions-20261011/fields.tsv.gz,0,json,malformed_rows,0
+u-remote-regressions-20261011/fields.tsv.gz,0,json,header_recognized,true
+u-remote-regressions-20261011/fields.tsv.gz,0,json,preface.length,0
+u-remote-regressions-20261011/fields.tsv.gz,0,json,schema_known,true
+u-remote-regressions-20261011/fields.tsv.gz,0,json,schema_source,named header
+u-remote-regressions-20261011/fields.tsv.gz,0,json,outcomes.length,0
+u-remote-regressions-20261011/fields.tsv.gz,0,json,small_rows.length,0
+u-remote-regressions-20261011/init_cea_offsets.json.gz,0,json,rc,-22
+u-remote-regressions-20261011/init_cea_offsets.json.gz,0,json,errno,22
+u-remote-regressions-20261011/init_cea_offsets.json.gz,0,json,stage,load
+u-remote-regressions-20261011/init_cea_offsets.json.gz,0,json,load_instructions,146
+u-remote-regressions-20261011/init_cea_offsets.json.gz,0,json,global_functions,0
+u-remote-regressions-20261011/nr_processes.json.gz,0,json,rc,-22
+u-remote-regressions-20261011/nr_processes.json.gz,0,json,errno,22
+u-remote-regressions-20261011/nr_processes.json.gz,0,json,stage,load
+u-remote-regressions-20261011/nr_processes.json.gz,0,json,load_instructions,155
+u-remote-regressions-20261011/nr_processes.json.gz,0,json,global_functions,0
+u-remote-regressions-20261011/init_cea_offsets.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-remote-regressions-20261011/init_cea_offsets.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-remote-regressions-20261011/init_cea_offsets.log.gz,5,observation,text,libbpf: failed to load object '/init_cea_offsets.o'
+u-remote-regressions-20261011/summary.json.gz,0,json,WK,wk-20261011T175901Z
+u-remote-regressions-20261011/summary.json.gz,0,json,source_key,dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30
+u-remote-regressions-20261011/summary.json.gz,0,json,annotations_added,0
+u-remote-regressions-20261011/summary.json.gz,0,json,annotations_total,1
+u-remote-regressions-20261011/summary.json.gz,0,json,source_executed,false
+u-remote-regressions-20261011/summary.json.gz,0,json,functions.length,2
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].function,init_cea_offsets
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].id,2542
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].result.rc,-22
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].result.errno,22
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].result.stage,load
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].result.load_instructions,146
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].result.global_functions,0
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].source_sha256,18983b7777476d35d14572cebe8d05249b6f7665b470c0ee65c995eb414bb241
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[0].object_sha256,2d671df9ca18c6343818ad89898575ff2d5d388f5db9e9006d1c64e4f66d0779
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].function,nr_processes
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].id,2725
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].result.rc,-22
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].result.errno,22
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].result.stage,load
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].result.load_instructions,155
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].result.global_functions,0
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].source_sha256,2e8384a6968e2b829b11c3d91b947ba2ce2c069a47b488d1de1ab298f2682e34
+u-remote-regressions-20261011/summary.json.gz,0,json,functions[1].object_sha256,655c43a6b8caec08b7c940c942fed64df1ee43c2d73b2e5202d6fea836cb7729
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,source_key,dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.vmlinux.btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.image.bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.types.so,71f8d8548fd6844321eb85650ab62f6574fe4b8bd08faa52decf5551c2dc010c
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.kop-bindings.so,c93edf2ba98dac4e098673933dfd3d03e2d0d7bc1df6e1f5485b9822354af443
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.linker,fead01f48d54a8de2e7ec37fb30258ccb603e0a6ff474e45f461cf47760584ce
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.loop-counts.so,4b3f56f1209d7ab93dde09e48b35d285e0dd787455d29f3d7347609e8b699e22
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.bindings.so,63c9436e8259855c7cf277b92e5cf3f1a7952b542371cc77bf9f9322bfc3f1df
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.subprograms.so,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.units,990745765aeda4ea50ca04d49922ce75d254747dcf5bae607d82b7dc2ab93b02
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.driver,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.field-tool,98b7b2208aaee012cc90fd424f2e3aa76260d792c28901eb401ac81d868fb9ce
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-3fde97bea/image
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,git,f8da74f50a1715aa37422986fa012f94b5dc6014
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,compiler_snapshot,null
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,stock_baseline,null
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages.length,7
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][0],idioms
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][1].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1][0],assembly
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1][1].length,2
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][0],optimize
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1].length,5
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1][0],memory
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1][3],returns
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][1][4],offsets
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[3].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[3][0],memory-lowering
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[3][1].length,1
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[3][1][0],assembly
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][0],refine
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1].length,8
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][0],induction
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][2],scaled
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][3],rounded
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][4],identities
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][6],tables
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][0],types
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1].length,6
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][0],types
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][1],abi
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][3],subprograms
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][4],fences
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[6].length,3
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[6][1].length,1
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[6][1][0],assembly
+u-remote-regressions-20261011/WK-identity.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv.length,16
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[1],-enable-kvm
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[2],-cpu
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[3],host
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[4],-smp
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[5],4
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[6],-m
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[7],1024
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[8],-kernel
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[10],-initrd
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-remote-regression-replay/matching-L1-initramfs.gz
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[12],-append
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[14],-nographic
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,argv[15],-no-reboot
+u-remote-regressions-20261011/matching-L1-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-remote-regressions-20261011/nr_processes.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-remote-regressions-20261011/nr_processes.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-remote-regressions-20261011/nr_processes.log.gz,5,observation,text,libbpf: failed to load object '/nr_processes.o'
+u-remote-regressions-20261011.tar.gz:artifact-counts,0,json,regular_files,25
+u-remote-regressions-20261011.tar.gz:artifact-counts,0,json,member_bytes,411770
+u-remote-regressions-20261011.tar.gz:artifact-counts,0,json,extensions..gz,25

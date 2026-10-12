@@ -1,0 +1,370 @@
+member,line_in_preview,record,key,value
+proto-integer-parser-verified-steps-20261011-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/qemu.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-shape-4.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/4.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-shape-4.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,113,observation,text,"br i1 %4, label %read.error, label %done"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,115,observation,text,read.error:                                       ; preds = %read
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,119,observation,text,"done:                                             ; preds = %read.error, %read"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,147,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,150,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,152,observation,text,"!5 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,466,observation,text,"!319 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !320}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1266,observation,text,"!1119 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1120}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1362,observation,text,"!1215 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1216}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1380,observation,text,"!1233 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1234}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1494,observation,text,"!1347 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1761,observation,text,"!1614 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1793,observation,text,"!1646 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,1799,observation,text,"!1652 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-0.log.gz,5677,observation,text,"!5530 = !{i32 0, i32 4133, !""struct rc.error"", !1677}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=_parse_integer_limit"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-extraction.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/selected-source-extraction.log.gz,1,field,func,"_parse_integer_limit"","
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,54,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,279,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,295,observation,text,"br i1 %4, label %read.error, label %done"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,297,observation,text,read.error:                                       ; preds = %read
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,301,observation,text,"done:                                             ; preds = %read.error, %read"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,330,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,333,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,335,observation,text,"!5 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,649,observation,text,"!319 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !320}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1449,observation,text,"!1119 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1120}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1545,observation,text,"!1215 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1216}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1563,observation,text,"!1233 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1234}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1677,observation,text,"!1347 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1944,observation,text,"!1614 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1976,observation,text,"!1646 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,1982,observation,text,"!1652 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-1.log.gz,5860,observation,text,"!5530 = !{i32 0, i32 4133, !""struct rc.error"", !1677}"
+proto-integer-parser-verified-steps-20261011-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/integer-parser-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/control""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/control-build.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/control-build.log.gz,1,field,std,"c++17"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/1.o""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-codegen-1.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-1.log.gz,1,field,filetype,"obj"","
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,54,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,279,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,295,observation,text,"br i1 %4, label %read.error, label %done"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,297,observation,text,read.error:                                       ; preds = %read
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,301,observation,text,"done:                                             ; preds = %read.error, %read"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,457,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,460,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,463,observation,text,"!6 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,777,observation,text,"!320 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !321}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1577,observation,text,"!1120 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1121}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1673,observation,text,"!1216 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1217}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1691,observation,text,"!1234 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1235}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,1805,observation,text,"!1348 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,2072,observation,text,"!1615 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,2104,observation,text,"!1647 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,2110,observation,text,"!1653 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-16.log.gz,5988,observation,text,"!5531 = !{i32 0, i32 4133, !""struct rc.error"", !1678}"
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,.length,4
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[0].quantum,0
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[0].output,"slots,bytes,source_loops,step_loops,cuts,spill_values
+6,48,1,1,0,0
+"
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[1].quantum,1
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[1].output,"slots,bytes,source_loops,step_loops,cuts,spill_values
+33,264,1,0,1,27
+phase,1,
+"
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[2].quantum,4
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[2].output,"slots,bytes,source_loops,step_loops,cuts,spill_values
+33,264,1,0,1,27
+phase,1,
+"
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[3].quantum,16
+proto-integer-parser-verified-steps-20261011-02/shapes.json.gz,0,json,[3].output,"slots,bytes,source_loops,step_loops,cuts,spill_values
+33,264,1,0,1,27
+phase,1,
+"
+proto-integer-parser-verified-steps-20261011-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/compiler.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv.length,16
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[3],host
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[5],4
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/compiled-guest/initramfs.gz
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-integer-parser-verified-steps-20261011-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,132,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,135,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,449,observation,text,"!317 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !318}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1249,observation,text,"!1117 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1118}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1345,observation,text,"!1213 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1214}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1363,observation,text,"!1231 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1232}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1477,observation,text,"!1345 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1744,observation,text,"!1612 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1776,observation,text,"!1644 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,1782,observation,text,"!1650 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-integer-parser-verified-steps-20261011-02/selected-source-ir.log.gz,5660,observation,text,"!5528 = !{i32 0, i32 4133, !""struct rc.error"", !1675}"
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,rows,4
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,columns.length,3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,columns[0],column_1
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,columns[1],column_2
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,columns[2],column_3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,malformed_rows,0
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,header_recognized,false
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,preface.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,schema_known,false
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,schema_source,unknown
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,outcomes.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows.length,4
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[0].length,3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[0][0],quantum
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[0][1],record_bytes
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[0][2],members
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[1].length,3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[1][0],1
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[1][1],264
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[1][2],33
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[2].length,3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[2][0],4
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[2][1],264
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[2][2],33
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[3].length,3
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[3][0],16
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[3][1],264
+proto-integer-parser-verified-steps-20261011-02/compiled/layouts.csv.gz,0,json,small_rows[3][2],33
+proto-integer-parser-verified-steps-20261011-02/compiled/1-verifier.log.gz,816,observation,text,processed 217 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
+proto-integer-parser-verified-steps-20261011-02/compiled/0-verifier.log.gz,103703,observation,text,processed 70500 insns (limit 1000000) max_states_per_insn 5 total_states 834 peak_states 834 mark_read 0
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,rows,1633
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns.length,17
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-integer-parser-verified-steps-20261011-02/compiled/kernel.log.gz,349,observation,text,"[    1.894420] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-integer-parser-verified-steps-20261011-02/compiled/kernel.log.gz,356,observation,text,[    1.909376] busybox (69) used greatest stack depth: 13848 bytes left
+proto-integer-parser-verified-steps-20261011-02/compiled/kernel.log.gz,357,observation,text,[    1.913349] busybox (70) used greatest stack depth: 13840 bytes left
+proto-integer-parser-verified-steps-20261011-02/compiled/kernel.log.gz,359,observation,text,[    4.438422] control (74) used greatest stack depth: 13032 bytes left
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,rows,5
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns.length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows.length,5
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[1][6],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][2],22
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][3],174
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][4],969
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][5],4368
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[2][6],33
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][0],4
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][2],22
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][3],189
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1050
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][5],4368
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[3][6],33
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4].length,7
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][0],16
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][1],0
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][2],22
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][3],237
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][4],1254
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][5],4368
+proto-integer-parser-verified-steps-20261011-02/compiled/admission.csv.gz,0,json,small_rows[4][6],33
+proto-integer-parser-verified-steps-20261011-02/compiled/4-verifier.log.gz,2042,observation,text,processed 959 insns (limit 1000000) max_states_per_insn 3 total_states 48 peak_states 48 mark_read 0
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],1632
+proto-integer-parser-verified-steps-20261011-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,32,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,40,observation,text,libbpf: prog 'parser_entry': BPF program load failed: -E2BIG
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,41,observation,text,libbpf: prog 'parser_entry': failed to load: -E2BIG
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,42,observation,text,libbpf: failed to load object '/0.o'
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,74,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,118,observation,text,"libbpf: object '4': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-integer-parser-verified-steps-20261011-02/compiled/control.log.gz,179,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-integer-parser-verified-steps-20261011-02/compiled/16-verifier.log.gz,6626,observation,text,processed 3815 insns (limit 1000000) max_states_per_insn 3 total_states 180 peak_states 180 mark_read 0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/16.o""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-codegen-16.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-16.log.gz,1,field,filetype,"obj"","
+proto-integer-parser-verified-steps-20261011-02/final-shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/integer-parser-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-shape-build.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-shape-build.log.gz,1,field,std,"c++17"","
+proto-integer-parser-verified-steps-20261011-02/final-shape-build.log.gz,1,field,std,"c++17"","
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv.length,16
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[3],host
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[4],-smp
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[5],4
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[6],-m
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[7],1024
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/native-guest/initramfs.gz
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[12],-append
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-integer-parser-verified-steps-20261011-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,54,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,279,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,295,observation,text,"br i1 %4, label %read.error, label %done"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,297,observation,text,read.error:                                       ; preds = %read
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,301,observation,text,"done:                                             ; preds = %read.error, %read"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,361,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,364,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,367,observation,text,"!6 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,681,observation,text,"!320 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !321}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1481,observation,text,"!1120 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1121}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1577,observation,text,"!1216 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1217}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1595,observation,text,"!1234 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1235}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1709,observation,text,"!1348 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,1976,observation,text,"!1615 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,2008,observation,text,"!1647 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,2014,observation,text,"!1653 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-integer-parser-verified-steps-20261011-02/final-ir-4.log.gz,5892,observation,text,"!5531 = !{i32 0, i32 4133, !""struct rc.error"", !1678}"
+proto-integer-parser-verified-steps-20261011-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-integer-parser-verified-steps-20261011-02/native-serial.log.gz,254,observation,text,PROTO_RESULTS_END
+proto-integer-parser-verified-steps-20261011-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-integer-parser-verified-steps-20261011-02/compiled-serial.log.gz,5217,observation,text,PROTO_RESULTS_END
+proto-integer-parser-verified-steps-20261011-02/final-shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/16.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-shape-16.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-4.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/4.o""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-codegen-4.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-4.log.gz,1,field,mtriple,"bpf"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-4.log.gz,1,field,mcpu,"v3"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-4.log.gz,1,field,filetype,"obj"","
+proto-integer-parser-verified-steps-20261011-02/final-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/native.o""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-native-codegen.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-integer-parser-verified-steps-20261011-02/final-native-codegen.log.gz,1,field,filetype,"obj"","
+proto-integer-parser-verified-steps-20261011-02/final-shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/0.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-shape-0.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/0.o""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-codegen-0.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/final-codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-integer-parser-verified-steps-20261011-02/final-codegen-0.log.gz,1,field,filetype,"obj"","
+proto-integer-parser-verified-steps-20261011-02/final-shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/1.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-shape-1.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,rows,544
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns.length,9
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[0],id
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[1],base
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[2],max_chars
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[3],input_bytes
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[4],returned
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[5],value
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[6],reference_returned
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[7],reference_value
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,columns[8],errors
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,preface.length,0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,schema_known,true
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,outcomes.length,0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,numeric.input_bytes.count,544
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,numeric.input_bytes.min,0.0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,numeric.input_bytes.max,4095.0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,numeric.input_bytes.sum,93043.0
+proto-integer-parser-verified-steps-20261011-02/native/cases.csv.gz,0,json,small_rows.length,544
+proto-integer-parser-verified-steps-20261011-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-integer-parser-verified-steps-20261011-02/native/kernel.log.gz,342,observation,text,[    1.390690] kwatchdog (68) used greatest stack depth: 15536 bytes left
+proto-integer-parser-verified-steps-20261011-02/native/kernel.log.gz,350,observation,text,"[    1.520176] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-integer-parser-verified-steps-20261011-02/native/kernel.log.gz,357,observation,text,[    1.535709] busybox (70) used greatest stack depth: 13848 bytes left
+proto-integer-parser-verified-steps-20261011-02/native/kernel.log.gz,358,observation,text,[    1.544725] busybox (72) used greatest stack depth: 13352 bytes left
+proto-integer-parser-verified-steps-20261011-02/final-native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/shape"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-integer-parser-verified-steps-20261011-02/work/native.bc""], ""rc"": 0}"
+proto-integer-parser-verified-steps-20261011-02/final-native-shape.log.gz,1,json_log_field,rc,0
+proto-integer-parser-verified-steps-20261011-02.tar.gz:artifact-counts,0,json,regular_files,71
+proto-integer-parser-verified-steps-20261011-02.tar.gz:artifact-counts,0,json,member_bytes,20089105
+proto-integer-parser-verified-steps-20261011-02.tar.gz:artifact-counts,0,json,extensions..gz,71

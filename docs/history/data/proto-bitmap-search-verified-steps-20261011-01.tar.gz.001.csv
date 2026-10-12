@@ -1,0 +1,42 @@
+member,line_in_preview,record,key,value
+proto-bitmap-search-verified-steps-20261011-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-search-verified-steps-20261011-01/qemu.log.gz,1,json_log_field,rc,0
+proto-bitmap-search-verified-steps-20261011-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/shape"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/lowered.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/0.bc""], ""rc"": -6}"
+proto-bitmap-search-verified-steps-20261011-01/shape-0.log.gz,1,json_log_field,rc,-6
+proto-bitmap-search-verified-steps-20261011-01/shape-0.log.gz,2,observation,text,LLVM ERROR: Unexpected remaining word reader use
+proto-bitmap-search-verified-steps-20261011-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-search-verified-steps-20261011-01/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-search-verified-steps-20261011-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-search-verified-steps-20261011-01/input.json.gz,0,json,native_source,/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc
+proto-bitmap-search-verified-steps-20261011-01/input.json.gz,0,json,lowered_source,/workspaces/repository/results/proto-bitmap-word-loop-20261011/input-unit.bc.gz
+proto-bitmap-search-verified-steps-20261011-01/input.json.gz,0,json,function,_find_next_bit
+proto-bitmap-search-verified-steps-20261011-01/input.json.gz,0,json,recorded_compiled_callers,12277
+proto-bitmap-search-verified-steps-20261011-01/input.json.gz,0,json,wk_ranking,wk-20261011T175901Z
+proto-bitmap-search-verified-steps-20261011-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=_find_next_bit"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/source.bc""], ""rc"": 0}"
+proto-bitmap-search-verified-steps-20261011-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-bitmap-search-verified-steps-20261011-01/source-extraction.log.gz,1,field,func,"_find_next_bit"","
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,102,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,105,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,419,observation,text,"!317 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !318}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1219,observation,text,"!1117 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1118}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1315,observation,text,"!1213 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1214}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1333,observation,text,"!1231 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1232}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1447,observation,text,"!1345 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1714,observation,text,"!1612 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1746,observation,text,"!1644 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,1752,observation,text,"!1650 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-search-verified-steps-20261011-01/source-ir.log.gz,5630,observation,text,"!5528 = !{i32 0, i32 4133, !""struct rc.error"", !1675}"
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/sources/bitmap-search-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/shape""], ""rc"": 0}"
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/sources/bitmap-search-verified-steps/shape.cpp:4:
+proto-bitmap-search-verified-steps-20261011-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-search-verified-steps-20261011-01/work/sources/bitmap-search-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-bitmap-search-verified-steps-20261011-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/bitmap-search-verified-steps/run.py"", line 27, in main"
+proto-bitmap-search-verified-steps-20261011-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/bitmap-search-verified-steps/run.py"", line 11, in command"
+proto-bitmap-search-verified-steps-20261011-01/failure.log.gz,7,observation,text,RuntimeError: shape-0: LLVM ERROR: Unexpected remaining word reader use
+proto-bitmap-search-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,regular_files,17
+proto-bitmap-search-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,member_bytes,382816
+proto-bitmap-search-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,extensions..gz,17

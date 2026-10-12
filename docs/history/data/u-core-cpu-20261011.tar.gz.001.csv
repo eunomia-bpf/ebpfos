@@ -1,0 +1,899 @@
+member,line_in_preview,record,key,value
+u-core-cpu-20261011/compiled-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-core-cpu/compiled/linked.bc"", ""--entry"", ""_prb_read_valid"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-core-cpu/compiled/driver.bc""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-driver.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,repeated_observation,occurrences,30
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,repeated_observation,last_source_line,845541
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,repeated_observation,occurrences,10
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,repeated_observation,last_source_line,847222
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,repeated_observation,occurrences,42
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,repeated_observation,last_source_line,1410590
+u-core-cpu-20261011/narrow-kernel.log.gz,68395,observation,text,"tati   14c | #  _de_failnwea y_s__citxn_lbitfn_ea ccqluaisrse_s#(.#._.n)a m_e_#a#t_ttr icbluatse_s__(#(#b_tnfa_mdee#c#l__ctaog(n""csontterxut_cactqouri(r_et:""y p#e_ _*VlA)_ A\R"
+u-core-cpu-20261011/narrow-kernel.log.gz,72249,observation,text,"3 | c  la561s | s___lDoEcFaIlN_El_oUcNkL_OiCrKq__GcUonAsRtDr(u_nacmteo,r"
+u-core-cpu-20261011/narrow-kernel.log.gz,141738,observation,text,"500 |   s561t | at_ic_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(_snsa_m#e#,_ n_atmyep#e#,_ t_ ucnllaoscsk_, #_#__VnAa_mAeR#G#S__c_o)n       s        t\r"
+u-core-cpu-20261011/narrow-kernel.log.gz,239946,observation,text,500 | s  t168a | t#i cd _e_failnwea y_s__aicnqluiinree sc_lctaxs_slo_ck#(.#.._)n a_me##_t class_##__ncatmxe_#b#t_fco_nasctqruuicrteosr((___tVyAp_eA R*GlS)_ _\)
+u-core-cpu-20261011/narrow-kernel.log.gz,321757,observation,text,"500 | sta   t14i | c#  _d_efailnwea y_s__citnxl_ibntef _acclqasusi_r#e#s_(n.a.m.e)## __t_ actltarsisb_u#t#e__n_a(m(bet#f#__dceoncslt_rtuacgt(o""rc(o_nttyepxet _*alc) q\u"
+u-core-cpu-20261011/narrow-kernel.log.gz,345107,observation,text,"500 | s  t107at | iDc E__FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(slso_c#a#l__nlaomcek#_#i_nti tc,l alsosc_a#l#__lnoacmke_#t#,_ cloocnals_ltocrku_citnoirt((__tTy-p>el o*clk)) ,\"
+u-core-cpu-20261011/narrow-kernel.log.gz,456504,observation,text,"294 | s  ta561t | i_c_ D_E_FaIlNwaEy_sU_NiLnOlCiKne_ clGaUssA_R#D#(__nnaamem#e#,_ t _ctylpea,s _su_n#l#o_cnka,me #_#_eVxAt_##_AcRoGnSs_tr_u)c       to        r\("
+u-core-cpu-20261011/narrow-kernel.log.gz,522890,observation,text,"294 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcqausisre_s#(#._.n.a)m e_#_#a_ttt rcilbaustse__#_#(_(nbatmfe_#d#eecxlt_#t#a_gc(o""ncsotnrtuecxtto_ra(c_qiuniitre_:a""r g#s_)_ V\A"
+u-core-cpu-20261011/narrow-kernel.log.gz,731877,observation,text,294 | st  at301i | c# d_e_failnwea y_s__aicnqluiiner eclass(s._.#.#)_ na        m_e_##_atc qculiarsess__#c#t_xn_almoec##ke(x_t_#V#A__cAoRnGsSt_r_u)c
+u-core-cpu-20261011/narrow-kernel.log.gz,822051,observation,text,"75 | cl  a561s | s___lDoEcFaIlN_El_UoNLcOCkK__GUiARnD(i_ntam_e,c _otynpes, t_urnluocckt, o__rV"
+u-core-cpu-20261011/narrow-kernel.log.gz,843256,observation,text,CC      kernel/panic.o
+u-core-cpu-20261011/narrow-kernel.log.gz,844270,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,844313,observation,text,/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,845263,observation,text,/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/cleanup.h/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:14:
+u-core-cpu-20261011/narrow-kernel.log.gz,845750,observation,text,"120 | DEFINE_LOCK_GUARD_1(local_trylock_init, local_tryIn file included from lock_t,/workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c :loc15a:"
+u-core-cpu-20261011/narrow-kernel.log.gz,845791,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/kernel/panic.c:15:
+u-core-cpu-20261011/narrow-kernel.log.gz,1046156,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_# #        __n_aamceq#u#i_rte sc_lcatsxs__l#o#c_kn(a_m_eV#A#_eAxRtG#S#___c)o
+u-core-cpu-20261011/narrow-kernel.log.gz,1094974,observation,text,"500 | st   at26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA cTlaEs(sa_,# #b_)n a_m_eC#O#N_CtA Tc(laa,s sb_)#"
+u-core-cpu-20261011/narrow-kernel.log.gz,1128059,observation,text,"500 | stat  i647c |  D_E_FaIlNwEa_yLsO_CiKn_liGnUAeRD _1c(lraesasd__#l#o_ncamke_##i_tr qcslaavses,_# #rw_lnoackm_et#,#"
+u-core-cpu-20261011/narrow-kernel.log.gz,1136617,observation,text,500 | st  a585t | ic# d_e_failnweay sDE_FIiNnEl_iLnOe CclKa_ss_G##U_nAamRe#D#__t c1la_ssC_##O_naNme#D#_(coXns.tr.uc.to)r( C_ONtCATyEpNATeE (*DlE)FI NE\_
+u-core-cpu-20261011/narrow-kernel.log.gz,1231411,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnlqiunier ecsl(a.s.s._)#         #___ancqauimrees#_c#tx__tl occlka(_s_sV_A#_#A_nRaGmSe_#_#)_
+u-core-cpu-20261011/narrow-kernel.log.gz,1328515,observation,text,"ses(  561* | (__lDoEcFaIlN_El_ocUkN_LtO C_K__GpeUrAcRDp(u _*n*a)_mTe,) )_t"
+u-core-cpu-20261011/narrow-kernel.log.gz,1365498,observation,text,294 | sta  t301i | c# d_e_failnweay s__i_nalciqneu icrlaesss(_.#.#._)n a        m_e_#a#c_qtu icrleass_sc_t#x#__lnoacmke(#_#_eVxAt_#A#R_GcSo_n_s)t
+u-core-cpu-20261011/narrow-kernel.log.gz,1407637,observation,text,CC      arch/x86/boot/compressed/error.o
+u-core-cpu-20261011/narrow-kernel.log.gz,1408342,observation,text,In file included from /workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-core-cpu-20261011/narrow-kernel.log.gz,1418086,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-core-cpu-20261011/narrow-kernel.log.gz,1418089,observation,text,"{""rc"": 0}"
+u-core-cpu-20261011/narrow-kernel.log.gz,1418089,json_log_field,rc,0
+u-core-cpu-20261011/initial-compile.json.gz,0,json,.length,2
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].id,11514
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].stage,assembly-requirements
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].id,5300
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].stage,compiled
+u-core-cpu-20261011/initial-compile.json.gz,0,json,[1].diagnostic,
+u-core-cpu-20261011/orchestration/compile-new.log.gz,1,observation,text,11514 assembly-requirements error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+u-core-cpu-20261011/orchestration/compile-new.log.gz,1,field,opcode,MOV8rm;
+u-core-cpu-20261011/orchestration/prb-compiled-prepare.log.gz,34,observation,text,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+u-core-cpu-20261011/orchestration/prb-compiled-prepare.log.gz,35,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-core-cpu-20261011/orchestration/prb-compiled-prepare.log.gz,39,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-core-cpu-20261011/orchestration/prb-compiled-prepare.log.gz,40,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-core-cpu-20261011/orchestration/prb-compiled-prepare.log.gz,41,observation,text,libbpf: failed to load object '/source.o'
+u-core-cpu-20261011/orchestration/check.log.gz,1,observation,text,11514 assembly-requirements error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+u-core-cpu-20261011/orchestration/check.log.gz,1,field,opcode,MOV8rm;
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,17,observation,text,CONTROL static admitted=1 errno=0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,17,field,admitted,1
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,17,field,errno,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,18,observation,text,CONTROL trusted admitted=1 errno=0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,18,field,admitted,1
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,18,field,errno,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,19,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,19,field,errno,13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,20,observation,text,CONTROL missing admitted=0 errno=13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,20,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,20,field,errno,13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,21,observation,text,CONTROL other admitted=0 errno=13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,21,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,21,field,errno,13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,22,observation,text,CONTROL null admitted=0 errno=13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,22,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,22,field,errno,13
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=22
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,23,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,23,field,errno,22
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,24,observation,text,CONTROL selected admitted=0 errno=22
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,24,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,24,field,errno,22
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,25,field,admitted,0
+u-core-cpu-20261011/orchestration/narrow-control.log.gz,25,field,errno,22
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,base,3fde97bea1f6caa057d169fe10f92594981e3775
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,private_family_storage,true
+u-core-cpu-20261011/narrow-kernel.json.gz,0,json,elapsed,406.0278345355764
+u-core-cpu-20261011/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/field-tool""], ""rc"": 0}"
+u-core-cpu-20261011/build-field-tool.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-field-tool.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-field-tool.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,rc,-13
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,errno,13
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,stage,load
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,load_instructions,829
+u-core-cpu-20261011/prb-load/prb.json.gz,0,json,global_functions,0
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,.length,2
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[0].id,11514
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[0].stage,assembly-requirements
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[1].id,5300
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[1].stage,compiled
+u-core-cpu-20261011/narrow-originals.json.gz,0,json,[1].diagnostic,
+u-core-cpu-20261011/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/assembly.so""], ""rc"": 0}"
+u-core-cpu-20261011/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/prb-initramfs.gz
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/prb-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/prb-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-core-cpu/compiler-source/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so""], ""rc"": 0}"
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow-config.log.gz,23,observation,text,"{""rc"": 0}"
+u-core-cpu-20261011/narrow-config.log.gz,23,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,rows,1
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns.length,5
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns[0],id
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns[1],function
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns[2],callees
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns[3],indirect
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,columns[4],assembly
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,preface.length,0
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,schema_known,true
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows.length,1
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0].length,5
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0][0],5291
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0][1],desc_read
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0][2],
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0][3],0
+u-core-cpu-20261011/artifacts/prb-leaf/functions-0.tsv.gz,0,json,small_rows[0][4],2
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,rows,2
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns.length,5
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[0],id
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[1],function
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[2],callees
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[3],indirect
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[4],assembly
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,preface.length,0
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,schema_known,true
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows.length,2
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0].length,5
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][0],5300
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][1],_prb_read_valid
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][2],"desc_read_finalized_seq,get_data,memchr,prb_first_seq,prb_next_reserve_seq"
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][3],0
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][4],1
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1].length,5
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][0],11514
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][1],__mod_zone_page_state
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][2],
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][3],0
+u-core-cpu-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][4],5
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/source_select.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/source_select.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/source_select.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/source_select-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/source_select.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_unknown.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_unknown.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_unknown.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_unknown-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_unknown.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_sign.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_sign.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_sign.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_sign-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_sign.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/add32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/lock.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/lock.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/lock.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/lock-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/lock.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/sub16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/half_sign.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/half_sign.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/half_sign.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/half_sign-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/half_sign.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/and32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/and8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/inc64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/or32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/sub8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/literal_and16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/add16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/inc8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/xor8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/unchecked_index.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/unchecked_index.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/unchecked_index.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/unchecked_index-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/unchecked_index.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/xor32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/dec16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/add64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/boolean_index.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/boolean_index.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/boolean_index.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/boolean_index-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/boolean_index.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_immediate.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_immediate.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_immediate.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_immediate-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_immediate.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,.length,50
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[0].case,inc8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[0].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[0].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[0].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[0].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[1].case,dec8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[1].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[1].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[1].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[1].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[2].case,add8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[2].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[2].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[2].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[2].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[3].case,sub8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[3].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[3].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[3].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[3].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[4].case,and8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[4].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[4].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[4].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[4].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[5].case,or8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[5].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[5].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[5].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[5].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[6].case,xor8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[6].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[6].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[6].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[6].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[7].case,inc16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[7].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[7].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[7].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[7].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[8].case,dec16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[8].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[8].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[8].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[8].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[9].case,add16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[9].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[9].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[9].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[9].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[10].case,sub16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[10].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[10].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[10].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[10].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[11].case,and16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[11].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[11].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[11].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[11].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[12].case,or16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[12].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[12].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[12].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[12].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[13].case,xor16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[13].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[13].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[13].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[13].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[14].case,inc32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[14].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[14].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[14].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[14].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[15].case,dec32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[15].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[15].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[15].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[15].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[16].case,add32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[16].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[16].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[16].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[16].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[17].case,sub32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[17].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[17].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[17].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[17].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[18].case,and32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[18].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[18].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[18].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[18].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[19].case,or32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[19].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[19].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[19].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[19].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[20].case,xor32
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[20].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[20].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[20].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[20].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[21].case,inc64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[21].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[21].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[21].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[21].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[22].case,dec64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[22].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[22].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[22].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[22].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[23].case,add64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[23].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[23].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[23].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[23].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[24].case,sub64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[24].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[24].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[24].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[24].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[25].case,and64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[25].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[25].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[25].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[25].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[26].case,or64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[26].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[26].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[26].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[26].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[27].case,xor64
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[27].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[27].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[27].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[27].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[28].case,byte_zero
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[28].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[28].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[28].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[28].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[29].case,half_sign
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[29].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[29].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[29].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[29].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[30].case,zero
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[30].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[30].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[30].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[30].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[31].case,sign
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[31].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[31].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[31].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[31].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[32].case,wide_re
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[32].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[32].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[32].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[32].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[33].case,wide_e
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[33].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[33].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[33].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[33].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[34].case,lock
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[34].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[34].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[34].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[34].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[35].case,fs
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[35].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[35].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[35].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[35].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[36].case,two_instructions
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[36].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[36].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[36].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[36].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[37].case,carry
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[37].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[37].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[37].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[37].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[38].case,boolean_index
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[38].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[38].operations,2
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[38].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[38].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[39].case,source_select
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[39].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[39].operations,2
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[39].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[39].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[40].case,nested_select
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[40].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[40].operations,3
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[40].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[40].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[41].case,nested_unknown
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[41].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[41].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[41].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[41].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[42].case,nested_outside
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[42].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[42].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[42].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[42].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[43].case,unchecked_index
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[43].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[43].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[43].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[43].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[44].case,logical_zero
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[44].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[44].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[44].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[44].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[45].case,logical_sign
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[45].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[45].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[45].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[45].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[46].case,logical_immediate
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[46].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[46].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[46].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[46].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[47].case,logical_carry
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[47].source_sites,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[47].operations,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[47].expected,0
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[47].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[48].case,literal_and8
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[48].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[48].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[48].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[48].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[49].case,literal_and16
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[49].source_sites,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[49].operations,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[49].expected,1
+u-core-cpu-20261011/artifacts/host-narrow/summary.json.gz,0,json,[49].llvm_verified,true
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sign.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sign.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sign.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sign-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/sign.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/sub32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/zero.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/zero.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/zero.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/zero-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/zero.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/inc32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/two_instructions.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/two_instructions.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/two_instructions.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/two_instructions-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/two_instructions.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/and64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/dec64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/xor64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/add8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/add8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec32.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec32.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec32.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec32-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/dec32.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/literal_and8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/literal_and8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_outside.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_outside.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_outside.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_outside-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_outside.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_carry.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_carry.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_carry.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_carry-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_carry.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/or8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_e.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_e.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_e.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_e-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/wide_e.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/carry.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/carry.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/carry.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/carry-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/carry.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/fs.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/fs.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/fs.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/fs-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/fs.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/and16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/and16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec8.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec8.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec8.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/dec8-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/dec8.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/byte_zero.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/byte_zero.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/byte_zero.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/byte_zero-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/byte_zero.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_zero.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_zero.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_zero.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/logical_zero-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/logical_zero.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/sub64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/sub64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or64.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or64.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or64.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or64-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/or64.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/or16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/or16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_select.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_select.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_select.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/nested_select-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/nested_select.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/xor16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/xor16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc16.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc16.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc16.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/inc16-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/inc16.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_re.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_re.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-passes=ebpfos-koperation-bindings,verify"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_re.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/host-narrow/wide_re-lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,2,json_log_field,rc,0
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/artifacts/host-narrow/wide_re.log.gz,2,field,passes,"ebpfos-koperation-bindings,verify"","
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,rows,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns.length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns[0],id
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns[1],function
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns[2],callees
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns[3],indirect
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,columns[4],assembly
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,preface.length,0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,schema_known,true
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows.length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0].length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0][0],5293
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0][1],get_data
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0][2],
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0][3],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[0][4],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1].length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1][0],5301
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1][1],desc_read_finalized_seq
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1][2],desc_read
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1][3],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[1][4],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2].length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2][0],5302
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2][1],prb_first_seq
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2][2],desc_read
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2][3],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[2][4],1
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3].length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3][0],5303
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3][1],prb_next_reserve_seq
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3][2],desc_read_finalized_seq
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3][3],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[3][4],1
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4].length,5
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4][0],20752
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4][1],memchr
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4][2],
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4][3],0
+u-core-cpu-20261011/artifacts/prb-callees/functions-0.tsv.gz,0,json,small_rows[4][4],0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,rows,2048
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns.length,6
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[0],cpu
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[1],case
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[2],contract
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[3],return
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[4],errors
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,columns[5],bytes
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,preface.length,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,schema_known,true
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/narrow/bpf/effects.csv.gz,0,json,small_rows.length,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,field,admitted,1
+u-core-cpu-20261011/narrow/bpf/control.log.gz,3,field,errno,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=1 errno=0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,field,admitted,1
+u-core-cpu-20261011/narrow/bpf/control.log.gz,4,field,errno,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,5,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,6,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,7,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,8,field,errno,13
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,9,field,errno,22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,10,field,errno,22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,field,admitted,0
+u-core-cpu-20261011/narrow/bpf/control.log.gz,11,field,errno,22
+u-core-cpu-20261011/narrow/arithmetic-host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-core-cpu/kernel-family/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-core-cpu/host-narrow""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/arithmetic-host.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/narrow-native-initramfs.gz
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/narrow/narrow-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-core-cpu-20261011/narrow/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native.o"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/native-build.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/native-build.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,records,2048
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,differences,0
+u-core-cpu-20261011/narrow/differential.json.gz,0,json,annotations_added,0
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv.length,16
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[2],-cpu
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[3],host
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[4],-smp
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[5],4
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[6],-m
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[7],1024
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[8],-kernel
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-core-cpu/kernel-family/arch/x86/boot/bzImage
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[10],-initrd
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-core-cpu/narrow-bpf-initramfs.gz
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[12],-append
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[14],-nographic
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-core-cpu-20261011/narrow/narrow-bpf-command.json.gz,0,json,image_sha256,4898535a7e661158213594cf428096dab9bbd7000453d4e8336dfae4444300a7
+u-core-cpu-20261011/narrow/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-core-cpu/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/lower.bc""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/lower.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/kop-bindings.so"","
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-core-cpu/products/assembly.so"","
+u-core-cpu-20261011/narrow/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-core-cpu-20261011/narrow/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/native.o""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/native-object.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-core-cpu-20261011/narrow/native-object.log.gz,1,field,filetype,"obj"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.o""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/llc.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,mtriple,"bpf"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,mcpu,"v3"","
+u-core-cpu-20261011/narrow/llc.log.gz,1,field,filetype,"obj"","
+u-core-cpu-20261011/narrow/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/source.bc""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/source.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-DNARROW_ARITHMETIC_CONTROL"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/narrow-control/bpf""], ""rc"": 0}"
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/narrow/bpf-build.log.gz,1,field,std,"c++17"","
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,rows,2048
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns.length,6
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[0],cpu
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[1],case
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[2],contract
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[3],return
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[4],errors
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,columns[5],bytes
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,malformed_rows,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,header_recognized,true
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,preface.length,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,schema_known,true
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,schema_source,named header
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,outcomes.length,0
+u-core-cpu-20261011/narrow/native/effects.csv.gz,0,json,small_rows.length,0
+u-core-cpu-20261011/compiled-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-core-cpu/compiled/5300.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5291.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5293.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5301.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5302.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/5303.bc"", ""/workspaces/repository/.build/u-core-cpu/compiled/20752.bc"", ""-o"", ""/workspaces/repository/.build/u-core-cpu/compiled/linked.bc""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-link.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011/compiled-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/types.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/fields"", ""--report"", ""/workspaces/repository/.build/u-core-cpu/prb-compiled/sites""], ""rc"": 0}"
+u-core-cpu-20261011/compiled-fields.log.gz,1,json_log_field,rc,0
+u-core-cpu-20261011.tar.gz:artifact-counts,0,json,regular_files,405
+u-core-cpu-20261011.tar.gz:artifact-counts,0,json,member_bytes,11103802
+u-core-cpu-20261011.tar.gz:artifact-counts,0,json,extensions..gz,405

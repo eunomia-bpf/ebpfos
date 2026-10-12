@@ -1,0 +1,1672 @@
+member,line_in_preview,record,key,value
+u-percpu-xadd-20261011/matrix-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DXADD_CONTROL"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_arithmetic.cpp"", ""/workspaces/repository/.build/u-gs-xadd/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/matrix""], ""rc"": 0}"
+u-percpu-xadd-20261011/matrix-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/matrix-build.log.gz,1,field,std,"c++17"","
+u-percpu-xadd-20261011/host-final/full.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/full.c"", ""-o"", "".build/u-gs-xadd/host-last/full.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/full.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/full.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/full.bc"", ""-o"", "".build/u-gs-xadd/host-last/full-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/full.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/full.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/full.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/full.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/scalar_address.c"", ""-o"", "".build/u-gs-xadd/host-last/scalar_address.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/scalar_address.bc"", ""-o"", "".build/u-gs-xadd/host-last/scalar_address-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/scalar_address.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/word.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/word.c"", ""-o"", "".build/u-gs-xadd/host-last/word.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/word.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/word.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/word.bc"", ""-o"", "".build/u-gs-xadd/host-last/word-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/word.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/word.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/word.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/word.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/unchecked_index.c"", ""-o"", "".build/u-gs-xadd/host-last/unchecked_index.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/unchecked_index.bc"", ""-o"", "".build/u-gs-xadd/host-last/unchecked_index-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/unchecked_index.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,.length,8
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[0].case,word
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[0].operations,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[0].expected,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[0].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[1].case,full
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[1].operations,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[1].expected,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[1].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[2].case,source_choice
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[2].operations,2
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[2].expected,2
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[2].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[3].case,unchecked_index
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[3].operations,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[3].expected,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[3].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[4].case,fs
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[4].operations,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[4].expected,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[4].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[5].case,locked
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[5].operations,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[5].expected,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[5].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[6].case,loaded
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[6].operations,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[6].expected,1
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[6].llvm_verified,true
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[7].case,scalar_address
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[7].operations,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[7].expected,0
+u-percpu-xadd-20261011/host-final/summary.json.gz,0,json,[7].llvm_verified,true
+u-percpu-xadd-20261011/host-final/loaded.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/loaded.c"", ""-o"", "".build/u-gs-xadd/host-last/loaded.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/loaded.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/loaded.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/loaded.bc"", ""-o"", "".build/u-gs-xadd/host-last/loaded-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/loaded.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/loaded.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/loaded.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/loaded.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/source_choice.c"", ""-o"", "".build/u-gs-xadd/host-last/source_choice.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/source_choice.bc"", ""-o"", "".build/u-gs-xadd/host-last/source_choice-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/source_choice.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/fs.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/fs.c"", ""-o"", "".build/u-gs-xadd/host-last/fs.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/fs.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/fs.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/fs.bc"", ""-o"", "".build/u-gs-xadd/host-last/fs-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/fs.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/fs.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/fs.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/fs.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-final/locked.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-last/locked.c"", ""-o"", "".build/u-gs-xadd/host-last/locked.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/locked.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/locked.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-last/locked.bc"", ""-o"", "".build/u-gs-xadd/host-last/locked-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-final/locked.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-final/locked.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-final/locked.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-final/locked.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/source-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-gs-xadd/source-driver.bc"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-context.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/field_authority-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/field_authority-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/source-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/field-tool"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-gs-xadd/source.scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-gs-xadd/source.fields"", ""--report"", ""/workspaces/repository/.build/u-gs-xadd/source.sites""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-fields.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-DXADD_CONTROL"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-gs-xadd/native-source.o"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/native""], ""rc"": 0}"
+u-percpu-xadd-20261011/native-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/native-build.log.gz,1,field,std,"c++17"","
+u-percpu-xadd-20261011/jit-object.log.gz,1,observation,text,"{""argv"": [""objcopy"", ""-I"", ""binary"", ""-O"", ""elf64-x86-64"", ""-B"", ""i386:x86-64"", ""/workspaces/repository/.build/u-gs-xadd/source.jit"", ""/workspaces/repository/.build/u-gs-xadd/jit.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/jit-object.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9390-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9390.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9390"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/9390-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9390-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/9390-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/source-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/driver"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/compile-source/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/source-driver.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-driver.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9339-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9339.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9339"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/9339-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9339-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/9339-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,rc,0
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,elapsed,338.3561518350616
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv.length,8
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[0],make
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[1],-C
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[2],/workspaces/repository/.build/u-gs-xadd/kernel-source
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[3],O=/workspaces/repository/.build/u-gs-xadd/kernel
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[4],LLVM=-18
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[6],-j4
+u-percpu-xadd-20261011/recipe/kernel-rebuild.json.gz,0,json,argv[7],bzImage
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,675549,repeated_observation,occurrences,29
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,675549,repeated_observation,last_source_line,677842
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,678089,repeated_observation,occurrences,11
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,678089,repeated_observation,last_source_line,678753
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1408576,repeated_observation,occurrences,37
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1408576,repeated_observation,last_source_line,1412818
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,152980,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__ainclqiunier ecs_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,154070,observation,text,"stat  i270c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsw_s#e#m__nwarmiet#e#,_ ts tcrluacsts _r#w#__sneammaep#h#oerxet,# #d_ocwonn_swtrriutcet(o_rT(-_>ilnoictk_)a,r gusp)_ w\r"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,228789,observation,text,"| st   a14t | i#c  d_e_failnwaey s___icntlxi_nbet fcl_aacsqsu_i#r#e_sn(a.m.e.#)# __t_ actltarsisb_u#t#e__n_a(m(eb#t#f__cdoencslt_rtuacgt(o""rc(o_nttypeex t*_la)c q\u"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,425862,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n..a.m)e #_#__att tcrliabssu_t##e___n(a(mbet#f#__cdoencslt_rtuacgt(o""rc(o_nttyepxet _*alc)q u\i"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,454256,observation,text,"st   a25t | i#cd e__failnwea y_s__CiOnNlCiAnTe( acl,as sb_#)#_ naame ###_t# c labss"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,596001,observation,text,"ta  t551i | cD _E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_1l(arsasw__#s#p_innalmoec#k#__ti rcq,l arsasw__#sp#i_nnlaomcek#_t#,e"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,674078,observation,text,CC      kernel/panic.o
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,675549,observation,text,In file included from /workspaces/repository/.build/u-gs-xadd/kernel-source/kernel/panic.c:14:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,676154,observation,text,168 | # define __acquires_ctx_lock(...) __ctx_btf_acquire/workspaces/repository/.build/u-gs-xadd/kernel-source/kernel/panic.c:14:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,676299,observation,text,103 | DEFINE_LOCK_GUARD_1(loIn file included from cal_lo/workspaces/repository/.build/u-gs-xadd/kernel-source/kernel/panic.c:14c:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,676394,observation,text,In file included from       | /workspaces/repository/.build/u-gs-xadd/kernel-source/kernel/panic.c                                                ^:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,678089,observation,text,In file included from /workspaces/repository/.build/u-gs-xadd/kernel-source/kernel/panic.c:15:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,798397,observation,text,"LOCK_GUAR  D561_ | 1_(_lDoEcFaIlN_El_oUckN,L OlCKo_GUcARD(_name, _type, _unlock, __VA_ARGS__)               \"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1025170,observation,text,"500 | st  at561i | c_ __D_EFaIlNwEa_yUsN_LiOCnK_lGUiARnD(e_n amce,l _atyspes, __u#nl#oc_k,n _a_mVAe_A#RG#S___)t                c\l"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1129171,observation,text,500 | s  t168a | t#i c d_e_failnwea y_s__ianclqiuinree s_ctx_clloacks(s._.#.#)_ n_a_mcet#x#__btt fc_laacsqs_u#i#r_ensa(m_e_#V#A__cAoRnGsSt_r_u)c
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1350386,observation,text,a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_nka(m.e.#.#)_ _t_ cctlxa_sbst_f#_#_ancamqeu##i_rceosn(s_t_rVuAc_tAoRrG(S__t_y)p
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1407640,observation,text,CC      arch/x86/boot/compressed/error.o
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1408576,observation,text,In file included from /workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1408719,observation,text,<scratch space>:147:In file included from 1:/workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c :note: 7expanded from here:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1408887,observation,text,14 | # define In file included from __/workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.cc:t7x:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1409282,observation,text,/workspaces/repository/.build/u-gs-xadd/kernel-source/include/linux/compiler-context-analysis.h:168:35In file included from /workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.c:7:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1409400,observation,text,168 | # define __acquireIn file included from s_ct/workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.cx:_7l:
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1409684,observation,text,"1363 | DECLARE_LOCK_GUARD_1_ATTRS(seqlock_init, __acquirIn file included from e/workspaces/repository/.build/u-gs-xadd/kernel-source/arch/x86/boot/compressed/error.cs:(7_:"
+u-percpu-xadd-20261011/recipe/kernel-build.log.gz,1418085,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,.length,2
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0].length,8
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][0],make
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][1],-C
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][2],/workspaces/repository/.build/u-gs-xadd/kernel-source
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][3],O=/workspaces/repository/.build/u-gs-xadd/kernel
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][4],LLVM=-18
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][6],-j4
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[0][7],olddefconfig
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1].length,8
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][0],make
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][1],-C
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][2],/workspaces/repository/.build/u-gs-xadd/kernel-source
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][3],O=/workspaces/repository/.build/u-gs-xadd/kernel
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][4],LLVM=-18
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][6],-j4
+u-percpu-xadd-20261011/recipe/kernel-commands.json.gz,0,json,[1][7],bzImage
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,.length,3
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0].length,26
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][0],clang++-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][1],-O2
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][2],-I/usr/lib/llvm-18/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][3],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][4],-fno-exceptions
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][5],-funwind-tables
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][6],-D_GNU_SOURCE
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][7],-D__STDC_CONSTANT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][8],-D__STDC_FORMAT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][9],-D__STDC_LIMIT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][10],-L/usr/lib/llvm-18/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][11],-lLLVM-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][12],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][13],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][14],/workspaces/repository/kernel/tools/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][15],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][16],/workspaces/repository/kernel/tools/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][17],-fPIC
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][18],-shared
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][19],"-Wl,-z,defs"
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][20],/workspaces/repository/.build/u-gs-xadd/snapshot/tools/componentizer/idioms/koperation_bindings.cpp
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][21],-l:libbpf.so.1
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][22],-lelf
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][23],-lz
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][24],-o
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[0][25],/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1].length,23
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][0],clang++-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][1],-O2
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][2],-I/usr/lib/llvm-18/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][3],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][4],-fno-exceptions
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][5],-funwind-tables
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][6],-D_GNU_SOURCE
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][7],-D__STDC_CONSTANT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][8],-D__STDC_FORMAT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][9],-D__STDC_LIMIT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][10],-L/usr/lib/llvm-18/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][11],-lLLVM-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][12],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][13],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][14],/workspaces/repository/kernel/tools/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][15],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][16],/workspaces/repository/kernel/tools/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][17],-fPIC
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][18],-shared
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][19],"-Wl,-z,defs"
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][20],/workspaces/repository/.build/u-gs-xadd/snapshot/tools/componentizer/plan/x86_ir_pass.cpp
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][21],-o
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[1][22],/workspaces/repository/.build/u-gs-xadd/tools/assembly.so
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2].length,24
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][0],clang++-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][1],-O2
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][2],-I/usr/lib/llvm-18/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][3],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][4],-fno-exceptions
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][5],-funwind-tables
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][6],-D_GNU_SOURCE
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][7],-D__STDC_CONSTANT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][8],-D__STDC_FORMAT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][9],-D__STDC_LIMIT_MACROS
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][10],-L/usr/lib/llvm-18/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][11],-lLLVM-18
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][12],-std=c++17
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][13],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][14],/workspaces/repository/kernel/tools/lib
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][15],-I
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][16],/workspaces/repository/kernel/tools/include
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][17],/workspaces/repository/.build/u-gs-xadd/snapshot/tools/componentizer/idioms/field_write_table.cpp
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][18],-l:libbpf.so.1
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][19],-lelf
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][20],-lz
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][21],-lzstd
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][22],-o
+u-percpu-xadd-20261011/recipe/tools-commands.json.gz,0,json,[2][23],/workspaces/repository/.build/u-gs-xadd/tools/field-tool
+u-percpu-xadd-20261011/recipe/kernel-complete.json.gz,0,json,elapsed,988.3301820177585
+u-percpu-xadd-20261011/recipe/kernel-complete.json.gz,0,json,base,5c4c21634d1ffa08f7a95049ca292a6b5ef2c42d
+u-percpu-xadd-20261011/recipe/kernel-complete.json.gz,0,json,private_storage,true
+u-percpu-xadd-20261011/recipe/kernel-registration-rebuild.log.gz,4722,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+u-percpu-xadd-20261011/field_authority_load-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority_load.c"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/field_authority_load-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/source-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/source.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-source"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/source-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/source-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/source-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-codegen.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/source-codegen.log.gz,1,field,mtriple,"bpf"","
+u-percpu-xadd-20261011/source-codegen.log.gz,1,field,mcpu,"v3"","
+u-percpu-xadd-20261011/source-codegen.log.gz,1,field,filetype,"obj"","
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-final/full.c"", ""-o"", "".build/u-gs-xadd/host-final/full.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-final/full.bc"", ""-o"", "".build/u-gs-xadd/host-final/full-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/full.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-final/word.c"", ""-o"", "".build/u-gs-xadd/host-final/word.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-final/word.bc"", ""-o"", "".build/u-gs-xadd/host-final/word-lower.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,2,json_log_field,rc,0
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/word.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", "".build/u-gs-xadd/host-final/source_choice.c"", ""-o"", "".build/u-gs-xadd/host-final/source_choice.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,2,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", "".build/u-gs-xadd/host-final/source_choice.bc"", ""-o"", "".build/u-gs-xadd/host-final/source_choice-lower.bc""], ""rc"": -15}"
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,2,json_log_field,rc,-15
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,2,field,load-pass-plugin,"/workspaces/repository/.build/u-gs-xadd/tools/assembly.so"","
+u-percpu-xadd-20261011/host-before-cfg-fix/source_choice.log.gz,2,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv.length,16
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[3],host
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[4],-smp
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[5],4
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[6],-m
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[7],1024
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-xadd/native-initramfs.gz
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[12],-append
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-xadd-20261011/native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-xadd-20261011/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-xadd-20261011/first/source-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-gs-xadd/source-driver.bc"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-context.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/source-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/field-tool"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-gs-xadd/source.scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-gs-xadd/source.fields"", ""--report"", ""/workspaces/repository/.build/u-gs-xadd/source.sites""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-fields.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,.length,16
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[0],qemu-system-x86_64
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[1],-enable-kvm
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[2],-cpu
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[3],host
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[4],-smp
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[5],4
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[6],-m
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[7],1024
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[8],-kernel
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[9],.build/u-gs-xadd/first-image.bzImage
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[10],-initrd
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[11],.build/u-gs-xadd/candidate-initramfs.gz
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[12],-append
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[13],console=ttyS0 loglevel=8 initcall_debug panic=-1 kunit.enable=0 init=/init
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[14],-nographic
+u-percpu-xadd-20261011/first/initcall-debug-command.json.gz,0,json,[15],-no-reboot
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,216,repeated_observation,occurrences,2
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,216,repeated_observation,last_source_line,218
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct 11 14:36:30 UTC 2026"
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,216,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,374,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-percpu-xadd-20261011/first/initcall-debug.log.gz,376,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-percpu-xadd-20261011/first/9390-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9390.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9390"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/9390-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/9390-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/first/9390-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/first/source-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/driver"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/compile-source/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/source-driver.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-driver.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/9339-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9339.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9339"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/9339-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/9339-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/first/9339-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/first/source-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/source.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-source"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/source-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/first/source-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/first/source-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-codegen.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/source-codegen.log.gz,1,field,mtriple,"bpf"","
+u-percpu-xadd-20261011/first/source-codegen.log.gz,1,field,mcpu,"v3"","
+u-percpu-xadd-20261011/first/source-codegen.log.gz,1,field,filetype,"obj"","
+u-percpu-xadd-20261011/first/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.ll""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source-ir.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/candidate/execution.log.gz,11,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+u-percpu-xadd-20261011/first/candidate/execution.log.gz,12,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOENT
+u-percpu-xadd-20261011/first/candidate/execution.log.gz,13,observation,text,libbpf: failed to load object '/source.o'
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,rows,0
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,columns.length,0
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,header_recognized,false
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,preface.length,0
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,schema_known,true
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,schema_source,empty table
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-xadd-20261011/first/candidate/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,1,observation,text,ARITH_CASE name=and8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,1,field,name,and8_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,1,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,1,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,1,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,2,observation,text,ARITH_CASE name=and8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,2,field,name,and8_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,2,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,2,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,2,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,3,observation,text,ARITH_CASE name=and8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,3,field,name,and8_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,3,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,3,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,3,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,4,observation,text,ARITH_CASE name=or8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,4,field,name,or8_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,4,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,4,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,4,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,5,observation,text,ARITH_CASE name=or8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,5,field,name,or8_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,5,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,5,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,5,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,6,observation,text,ARITH_CASE name=or8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,6,field,name,or8_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,6,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,6,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,6,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,7,observation,text,ARITH_CASE name=xor8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,7,field,name,xor8_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,7,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,7,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,7,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,8,observation,text,ARITH_CASE name=xor8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,8,field,name,xor8_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,8,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,8,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,8,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,9,observation,text,ARITH_CASE name=xor8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,9,field,name,xor8_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,9,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,9,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,9,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,10,observation,text,ARITH_CASE name=and16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,10,field,name,and16_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,10,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,10,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,10,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,11,observation,text,ARITH_CASE name=and16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,11,field,name,and16_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,11,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,11,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,11,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,12,observation,text,ARITH_CASE name=and16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,12,field,name,and16_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,12,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,12,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,12,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,13,observation,text,ARITH_CASE name=or16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,13,field,name,or16_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,13,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,13,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,13,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,14,observation,text,ARITH_CASE name=or16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,14,field,name,or16_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,14,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,14,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,14,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,15,observation,text,ARITH_CASE name=or16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,15,field,name,or16_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,15,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,15,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,15,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,16,observation,text,ARITH_CASE name=xor16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,16,field,name,xor16_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,16,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,16,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,16,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,17,observation,text,ARITH_CASE name=xor16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,17,field,name,xor16_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,17,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,17,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,17,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,18,observation,text,ARITH_CASE name=xor16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,18,field,name,xor16_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,18,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,18,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,18,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,19,observation,text,ARITH_CASE name=add32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,19,field,name,add32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,19,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,19,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,19,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,20,observation,text,ARITH_CASE name=add32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,20,field,name,add32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,20,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,20,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,20,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,21,observation,text,ARITH_CASE name=add32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,21,field,name,add32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,21,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,21,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,21,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,22,observation,text,ARITH_CASE name=sub32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,22,field,name,sub32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,22,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,22,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,22,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,23,observation,text,ARITH_CASE name=sub32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,23,field,name,sub32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,23,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,23,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,23,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,24,observation,text,ARITH_CASE name=sub32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,24,field,name,sub32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,24,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,24,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,24,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,25,observation,text,ARITH_CASE name=inc32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,25,field,name,inc32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,25,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,25,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,25,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,26,observation,text,ARITH_CASE name=inc32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,26,field,name,inc32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,26,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,26,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,26,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,27,observation,text,ARITH_CASE name=inc32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,27,field,name,inc32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,27,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,27,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,27,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,28,observation,text,ARITH_CASE name=dec32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,28,field,name,dec32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,28,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,28,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,28,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,29,observation,text,ARITH_CASE name=dec32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,29,field,name,dec32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,29,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,29,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,29,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,30,observation,text,ARITH_CASE name=dec32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,30,field,name,dec32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,30,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,30,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,30,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,31,observation,text,ARITH_CASE name=and32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,31,field,name,and32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,31,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,31,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,31,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,32,observation,text,ARITH_CASE name=and32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,32,field,name,and32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,32,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,32,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,32,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,33,observation,text,ARITH_CASE name=and32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,33,field,name,and32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,33,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,33,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,33,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,34,observation,text,ARITH_CASE name=or32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,34,field,name,or32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,34,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,34,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,34,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,35,observation,text,ARITH_CASE name=or32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,35,field,name,or32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,35,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,35,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,35,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,36,observation,text,ARITH_CASE name=or32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,36,field,name,or32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,36,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,36,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,36,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,37,observation,text,ARITH_CASE name=xor32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,37,field,name,xor32_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,37,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,37,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,37,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,38,observation,text,ARITH_CASE name=xor32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,38,field,name,xor32_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,38,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,38,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,38,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,39,observation,text,ARITH_CASE name=xor32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,39,field,name,xor32_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,39,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,39,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,39,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,40,observation,text,ARITH_CASE name=add64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,40,field,name,add64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,40,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,40,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,40,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,41,observation,text,ARITH_CASE name=add64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,41,field,name,add64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,41,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,41,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,41,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,42,observation,text,ARITH_CASE name=add64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,42,field,name,add64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,42,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,42,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,42,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,43,observation,text,ARITH_CASE name=sub64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,43,field,name,sub64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,43,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,43,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,43,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,44,observation,text,ARITH_CASE name=sub64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,44,field,name,sub64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,44,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,44,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,44,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,45,observation,text,ARITH_CASE name=sub64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,45,field,name,sub64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,45,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,45,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,45,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,46,observation,text,ARITH_CASE name=inc64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,46,field,name,inc64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,46,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,46,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,46,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,47,observation,text,ARITH_CASE name=inc64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,47,field,name,inc64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,47,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,47,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,47,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,48,observation,text,ARITH_CASE name=inc64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,48,field,name,inc64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,48,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,48,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,48,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,49,observation,text,ARITH_CASE name=dec64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,49,field,name,dec64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,49,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,49,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,49,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,50,observation,text,ARITH_CASE name=dec64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,50,field,name,dec64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,50,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,50,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,50,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,51,observation,text,ARITH_CASE name=dec64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,51,field,name,dec64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,51,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,51,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,51,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,52,observation,text,ARITH_CASE name=and64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,52,field,name,and64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,52,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,52,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,52,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,53,observation,text,ARITH_CASE name=and64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,53,field,name,and64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,53,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,53,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,53,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,54,observation,text,ARITH_CASE name=and64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,54,field,name,and64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,54,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,54,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,54,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,55,observation,text,ARITH_CASE name=or64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,55,field,name,or64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,55,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,55,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,55,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,56,observation,text,ARITH_CASE name=or64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,56,field,name,or64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,56,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,56,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,56,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,57,observation,text,ARITH_CASE name=or64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,57,field,name,or64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,57,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,57,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,57,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,58,observation,text,ARITH_CASE name=xor64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,58,field,name,xor64_flag0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,58,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,58,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,58,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,59,observation,text,ARITH_CASE name=xor64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,59,field,name,xor64_flag1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,59,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,59,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,59,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,60,observation,text,ARITH_CASE name=xor64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,60,field,name,xor64_flag2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,60,field,admitted,1
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,60,field,errno,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,60,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,61,observation,text,ARITH_CASE name=xadd32_old_value admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,61,field,name,xadd32_old_value
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,61,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,61,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,61,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,62,observation,text,ARITH_CASE name=xadd64_old_value admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,62,field,name,xadd64_old_value
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,62,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,62,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,62,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,63,observation,text,ARITH_CASE name=missing_authority admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,63,field,name,missing_authority
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,63,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,63,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,63,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,64,observation,text,ARITH_CASE name=another_function_authority admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,64,field,name,another_function_authority
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,64,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,64,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,64,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,65,observation,text,ARITH_CASE name=scalar_template admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,65,field,name,scalar_template
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,65,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,65,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,65,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,66,observation,text,ARITH_CASE name=shifted_template admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,66,field,name,shifted_template
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,66,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,66,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,66,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,67,observation,text,ARITH_CASE name=readonly_scalar admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,67,field,name,readonly_scalar
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,67,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,67,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,67,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,68,observation,text,ARITH_CASE name=readonly_scalar_or8 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,68,field,name,readonly_scalar_or8
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,68,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,68,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,68,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,69,observation,text,ARITH_CASE name=readonly_scalar_or16 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,69,field,name,readonly_scalar_or16
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,69,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,69,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,69,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,70,observation,text,ARITH_CASE name=readonly_scalar_or32 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,70,field,name,readonly_scalar_or32
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,70,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,70,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,70,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,71,observation,text,ARITH_CASE name=readonly_scalar_or64 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,71,field,name,readonly_scalar_or64
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,71,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,71,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,71,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,72,observation,text,ARITH_CASE name=outside_object admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,72,field,name,outside_object
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,72,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,72,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,72,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,73,observation,text,ARITH_CASE name=pointer_arithmetic_store admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,73,field,name,pointer_arithmetic_store
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,73,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,73,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,73,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,74,observation,text,ARITH_CASE name=pointer_and64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,74,field,name,pointer_and64_store
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,74,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,74,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,74,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,75,observation,text,ARITH_CASE name=pointer_or64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,75,field,name,pointer_or64_store
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,75,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,75,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,75,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,76,observation,text,ARITH_CASE name=pointer_xor64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,76,field,name,pointer_xor64_store
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,76,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,76,field,errno,13
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,76,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,77,observation,text,ARITH_CASE name=partial_pointer_store admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,77,field,name,partial_pointer_store
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,77,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,77,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,77,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,78,observation,text,ARITH_CASE name=negative_offset admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,78,field,name,negative_offset
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,78,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,78,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,78,field,executed,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,79,observation,text,ARITH_CASE name=unsupported_flag admitted=0 errno=2 executed=0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,79,field,name,unsupported_flag
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,79,field,admitted,0
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,79,field,errno,2
+u-percpu-xadd-20261011/first/candidate/matrix.log.gz,79,field,executed,0
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv.length,16
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[3],host
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[5],4
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-xadd/candidate-initramfs.gz
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-xadd-20261011/first/candidate-command.json.gz,0,json,image_sha256,ffa0323771084f15d7a9d9025566ca5c7ef7dd39c2350b90af50763c5cd6034e
+u-percpu-xadd-20261011/first/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DXADD_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/source.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/9342-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9342.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9342"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/first/9342-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/first/9342-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/first/9342-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/jit-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-D"", ""/workspaces/repository/.build/u-gs-xadd/jit.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/jit-disassembly.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-gs-xadd/source-context.bc"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.ll""], ""rc"": 0}"
+u-percpu-xadd-20261011/source-ir.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,rows,1024
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns.length,5
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns[0],cpu
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns[1],case
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns[2],return
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns[3],errors
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,columns[4],object_bytes
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,header_recognized,true
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,preface.length,0
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,schema_known,true
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,schema_source,named header
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-xadd-20261011/candidate/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,1,observation,text,ARITH_CASE name=and8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,1,field,name,and8_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,1,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,1,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,1,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,2,observation,text,ARITH_CASE name=and8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,2,field,name,and8_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,2,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,2,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,2,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,3,observation,text,ARITH_CASE name=and8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,3,field,name,and8_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,3,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,3,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,3,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,4,observation,text,ARITH_CASE name=or8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,4,field,name,or8_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,4,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,4,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,4,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,5,observation,text,ARITH_CASE name=or8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,5,field,name,or8_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,5,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,5,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,5,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,6,observation,text,ARITH_CASE name=or8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,6,field,name,or8_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,6,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,6,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,6,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,7,observation,text,ARITH_CASE name=xor8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,7,field,name,xor8_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,7,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,7,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,7,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,8,observation,text,ARITH_CASE name=xor8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,8,field,name,xor8_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,8,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,8,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,8,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,9,observation,text,ARITH_CASE name=xor8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,9,field,name,xor8_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,9,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,9,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,9,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,10,observation,text,ARITH_CASE name=and16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,10,field,name,and16_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,10,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,10,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,10,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,11,observation,text,ARITH_CASE name=and16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,11,field,name,and16_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,11,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,11,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,11,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,12,observation,text,ARITH_CASE name=and16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,12,field,name,and16_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,12,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,12,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,12,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,13,observation,text,ARITH_CASE name=or16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,13,field,name,or16_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,13,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,13,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,13,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,14,observation,text,ARITH_CASE name=or16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,14,field,name,or16_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,14,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,14,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,14,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,15,observation,text,ARITH_CASE name=or16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,15,field,name,or16_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,15,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,15,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,15,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,16,observation,text,ARITH_CASE name=xor16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,16,field,name,xor16_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,16,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,16,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,16,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,17,observation,text,ARITH_CASE name=xor16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,17,field,name,xor16_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,17,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,17,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,17,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,18,observation,text,ARITH_CASE name=xor16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,18,field,name,xor16_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,18,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,18,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,18,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,19,observation,text,ARITH_CASE name=add32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,19,field,name,add32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,19,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,19,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,19,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,20,observation,text,ARITH_CASE name=add32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,20,field,name,add32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,20,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,20,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,20,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,21,observation,text,ARITH_CASE name=add32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,21,field,name,add32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,21,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,21,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,21,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,22,observation,text,ARITH_CASE name=sub32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,22,field,name,sub32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,22,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,22,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,22,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,23,observation,text,ARITH_CASE name=sub32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,23,field,name,sub32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,23,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,23,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,23,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,24,observation,text,ARITH_CASE name=sub32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,24,field,name,sub32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,24,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,24,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,24,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,25,observation,text,ARITH_CASE name=inc32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,25,field,name,inc32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,25,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,25,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,25,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,26,observation,text,ARITH_CASE name=inc32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,26,field,name,inc32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,26,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,26,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,26,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,27,observation,text,ARITH_CASE name=inc32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,27,field,name,inc32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,27,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,27,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,27,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,28,observation,text,ARITH_CASE name=dec32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,28,field,name,dec32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,28,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,28,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,28,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,29,observation,text,ARITH_CASE name=dec32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,29,field,name,dec32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,29,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,29,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,29,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,30,observation,text,ARITH_CASE name=dec32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,30,field,name,dec32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,30,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,30,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,30,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,31,observation,text,ARITH_CASE name=and32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,31,field,name,and32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,31,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,31,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,31,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,32,observation,text,ARITH_CASE name=and32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,32,field,name,and32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,32,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,32,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,32,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,33,observation,text,ARITH_CASE name=and32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,33,field,name,and32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,33,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,33,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,33,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,34,observation,text,ARITH_CASE name=or32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,34,field,name,or32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,34,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,34,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,34,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,35,observation,text,ARITH_CASE name=or32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,35,field,name,or32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,35,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,35,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,35,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,36,observation,text,ARITH_CASE name=or32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,36,field,name,or32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,36,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,36,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,36,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,37,observation,text,ARITH_CASE name=xor32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,37,field,name,xor32_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,37,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,37,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,37,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,38,observation,text,ARITH_CASE name=xor32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,38,field,name,xor32_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,38,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,38,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,38,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,39,observation,text,ARITH_CASE name=xor32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,39,field,name,xor32_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,39,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,39,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,39,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,40,observation,text,ARITH_CASE name=add64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,40,field,name,add64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,40,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,40,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,40,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,41,observation,text,ARITH_CASE name=add64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,41,field,name,add64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,41,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,41,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,41,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,42,observation,text,ARITH_CASE name=add64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,42,field,name,add64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,42,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,42,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,42,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,43,observation,text,ARITH_CASE name=sub64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,43,field,name,sub64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,43,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,43,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,43,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,44,observation,text,ARITH_CASE name=sub64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,44,field,name,sub64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,44,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,44,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,44,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,45,observation,text,ARITH_CASE name=sub64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,45,field,name,sub64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,45,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,45,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,45,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,46,observation,text,ARITH_CASE name=inc64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,46,field,name,inc64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,46,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,46,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,46,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,47,observation,text,ARITH_CASE name=inc64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,47,field,name,inc64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,47,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,47,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,47,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,48,observation,text,ARITH_CASE name=inc64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,48,field,name,inc64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,48,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,48,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,48,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,49,observation,text,ARITH_CASE name=dec64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,49,field,name,dec64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,49,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,49,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,49,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,50,observation,text,ARITH_CASE name=dec64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,50,field,name,dec64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,50,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,50,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,50,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,51,observation,text,ARITH_CASE name=dec64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,51,field,name,dec64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,51,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,51,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,51,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,52,observation,text,ARITH_CASE name=and64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,52,field,name,and64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,52,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,52,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,52,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,53,observation,text,ARITH_CASE name=and64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,53,field,name,and64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,53,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,53,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,53,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,54,observation,text,ARITH_CASE name=and64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,54,field,name,and64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,54,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,54,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,54,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,55,observation,text,ARITH_CASE name=or64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,55,field,name,or64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,55,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,55,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,55,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,56,observation,text,ARITH_CASE name=or64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,56,field,name,or64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,56,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,56,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,56,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,57,observation,text,ARITH_CASE name=or64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,57,field,name,or64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,57,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,57,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,57,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,58,observation,text,ARITH_CASE name=xor64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,58,field,name,xor64_flag0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,58,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,58,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,58,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,59,observation,text,ARITH_CASE name=xor64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,59,field,name,xor64_flag1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,59,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,59,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,59,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,60,observation,text,ARITH_CASE name=xor64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,60,field,name,xor64_flag2
+u-percpu-xadd-20261011/candidate/matrix.log.gz,60,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,60,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,60,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,61,observation,text,ARITH_CASE name=xadd32_old_value admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,61,field,name,xadd32_old_value
+u-percpu-xadd-20261011/candidate/matrix.log.gz,61,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,61,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,61,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,62,observation,text,ARITH_CASE name=xadd64_old_value admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,62,field,name,xadd64_old_value
+u-percpu-xadd-20261011/candidate/matrix.log.gz,62,field,admitted,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,62,field,errno,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,62,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,63,observation,text,ARITH_CASE name=unmarked_raw_entry admitted=0 errno=1 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,63,field,name,unmarked_raw_entry
+u-percpu-xadd-20261011/candidate/matrix.log.gz,63,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,63,field,errno,1
+u-percpu-xadd-20261011/candidate/matrix.log.gz,63,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,64,observation,text,ARITH_CASE name=missing_authority admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,64,field,name,missing_authority
+u-percpu-xadd-20261011/candidate/matrix.log.gz,64,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,64,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,64,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,65,observation,text,ARITH_CASE name=another_function_authority admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,65,field,name,another_function_authority
+u-percpu-xadd-20261011/candidate/matrix.log.gz,65,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,65,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,65,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,66,observation,text,ARITH_CASE name=scalar_template admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,66,field,name,scalar_template
+u-percpu-xadd-20261011/candidate/matrix.log.gz,66,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,66,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,66,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,67,observation,text,ARITH_CASE name=shifted_template admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,67,field,name,shifted_template
+u-percpu-xadd-20261011/candidate/matrix.log.gz,67,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,67,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,67,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,68,observation,text,ARITH_CASE name=readonly_scalar admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,68,field,name,readonly_scalar
+u-percpu-xadd-20261011/candidate/matrix.log.gz,68,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,68,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,68,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,69,observation,text,ARITH_CASE name=readonly_scalar_or8 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,69,field,name,readonly_scalar_or8
+u-percpu-xadd-20261011/candidate/matrix.log.gz,69,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,69,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,69,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,70,observation,text,ARITH_CASE name=readonly_scalar_or16 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,70,field,name,readonly_scalar_or16
+u-percpu-xadd-20261011/candidate/matrix.log.gz,70,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,70,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,70,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,71,observation,text,ARITH_CASE name=readonly_scalar_or32 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,71,field,name,readonly_scalar_or32
+u-percpu-xadd-20261011/candidate/matrix.log.gz,71,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,71,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,71,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,72,observation,text,ARITH_CASE name=readonly_scalar_or64 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,72,field,name,readonly_scalar_or64
+u-percpu-xadd-20261011/candidate/matrix.log.gz,72,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,72,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,72,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,73,observation,text,ARITH_CASE name=outside_object admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,73,field,name,outside_object
+u-percpu-xadd-20261011/candidate/matrix.log.gz,73,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,73,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,73,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,74,observation,text,ARITH_CASE name=pointer_arithmetic_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,74,field,name,pointer_arithmetic_store
+u-percpu-xadd-20261011/candidate/matrix.log.gz,74,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,74,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,74,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,75,observation,text,ARITH_CASE name=pointer_and64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,75,field,name,pointer_and64_store
+u-percpu-xadd-20261011/candidate/matrix.log.gz,75,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,75,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,75,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,76,observation,text,ARITH_CASE name=pointer_or64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,76,field,name,pointer_or64_store
+u-percpu-xadd-20261011/candidate/matrix.log.gz,76,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,76,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,76,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,77,observation,text,ARITH_CASE name=pointer_xor64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,77,field,name,pointer_xor64_store
+u-percpu-xadd-20261011/candidate/matrix.log.gz,77,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,77,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,77,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,78,observation,text,ARITH_CASE name=partial_pointer_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,78,field,name,partial_pointer_store
+u-percpu-xadd-20261011/candidate/matrix.log.gz,78,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,78,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,78,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,79,observation,text,ARITH_CASE name=negative_offset admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,79,field,name,negative_offset
+u-percpu-xadd-20261011/candidate/matrix.log.gz,79,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,79,field,errno,13
+u-percpu-xadd-20261011/candidate/matrix.log.gz,79,field,executed,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,80,observation,text,ARITH_CASE name=unsupported_flag admitted=0 errno=22 executed=0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,80,field,name,unsupported_flag
+u-percpu-xadd-20261011/candidate/matrix.log.gz,80,field,admitted,0
+u-percpu-xadd-20261011/candidate/matrix.log.gz,80,field,errno,22
+u-percpu-xadd-20261011/candidate/matrix.log.gz,80,field,executed,0
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv.length,16
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[3],host
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[5],4
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-xadd/candidate-initramfs.gz
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-xadd-20261011/candidate-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-percpu-xadd-20261011/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-gs-xadd/source.bc"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/native-source.o""], ""rc"": 0}"
+u-percpu-xadd-20261011/native-object.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-percpu-xadd-20261011/native-object.log.gz,1,field,filetype,"obj"","
+u-percpu-xadd-20261011/library-host-tests.log.gz,3,observation,text,Ran 4 tests in 0.005s
+u-percpu-xadd-20261011/library-host-tests.log.gz,5,observation,text,OK
+u-percpu-xadd-20261011/context-driver-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_driver.cpp"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/context-driver""], ""rc"": 0}"
+u-percpu-xadd-20261011/context-driver-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/context-driver-build.log.gz,1,field,std,"c++17"","
+u-percpu-xadd-20261011/context-driver-build.log.gz,1,field,std,"c++17"","
+u-percpu-xadd-20261011/preload-library/candidate/execution.log.gz,11,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-percpu-xadd-20261011/preload-library/candidate/execution.log.gz,12,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-percpu-xadd-20261011/preload-library/candidate/execution.log.gz,13,observation,text,libbpf: failed to load object '/source.o'
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,rows,0
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,columns.length,0
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,header_recognized,false
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,preface.length,0
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,schema_known,true
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,schema_source,empty table
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-xadd-20261011/preload-library/candidate/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,1,observation,text,ARITH_CASE name=and8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,1,field,name,and8_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,1,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,1,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,1,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,2,observation,text,ARITH_CASE name=and8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,2,field,name,and8_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,2,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,2,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,2,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,3,observation,text,ARITH_CASE name=and8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,3,field,name,and8_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,3,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,3,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,3,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,4,observation,text,ARITH_CASE name=or8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,4,field,name,or8_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,4,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,4,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,4,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,5,observation,text,ARITH_CASE name=or8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,5,field,name,or8_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,5,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,5,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,5,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,6,observation,text,ARITH_CASE name=or8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,6,field,name,or8_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,6,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,6,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,6,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,7,observation,text,ARITH_CASE name=xor8_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,7,field,name,xor8_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,7,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,7,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,7,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,8,observation,text,ARITH_CASE name=xor8_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,8,field,name,xor8_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,8,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,8,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,8,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,9,observation,text,ARITH_CASE name=xor8_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,9,field,name,xor8_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,9,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,9,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,9,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,10,observation,text,ARITH_CASE name=and16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,10,field,name,and16_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,10,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,10,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,10,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,11,observation,text,ARITH_CASE name=and16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,11,field,name,and16_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,11,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,11,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,11,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,12,observation,text,ARITH_CASE name=and16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,12,field,name,and16_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,12,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,12,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,12,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,13,observation,text,ARITH_CASE name=or16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,13,field,name,or16_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,13,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,13,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,13,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,14,observation,text,ARITH_CASE name=or16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,14,field,name,or16_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,14,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,14,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,14,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,15,observation,text,ARITH_CASE name=or16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,15,field,name,or16_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,15,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,15,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,15,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,16,observation,text,ARITH_CASE name=xor16_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,16,field,name,xor16_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,16,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,16,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,16,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,17,observation,text,ARITH_CASE name=xor16_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,17,field,name,xor16_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,17,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,17,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,17,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,18,observation,text,ARITH_CASE name=xor16_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,18,field,name,xor16_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,18,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,18,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,18,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,19,observation,text,ARITH_CASE name=add32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,19,field,name,add32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,19,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,19,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,19,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,20,observation,text,ARITH_CASE name=add32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,20,field,name,add32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,20,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,20,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,20,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,21,observation,text,ARITH_CASE name=add32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,21,field,name,add32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,21,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,21,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,21,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,22,observation,text,ARITH_CASE name=sub32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,22,field,name,sub32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,22,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,22,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,22,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,23,observation,text,ARITH_CASE name=sub32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,23,field,name,sub32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,23,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,23,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,23,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,24,observation,text,ARITH_CASE name=sub32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,24,field,name,sub32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,24,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,24,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,24,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,25,observation,text,ARITH_CASE name=inc32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,25,field,name,inc32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,25,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,25,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,25,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,26,observation,text,ARITH_CASE name=inc32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,26,field,name,inc32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,26,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,26,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,26,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,27,observation,text,ARITH_CASE name=inc32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,27,field,name,inc32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,27,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,27,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,27,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,28,observation,text,ARITH_CASE name=dec32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,28,field,name,dec32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,28,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,28,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,28,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,29,observation,text,ARITH_CASE name=dec32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,29,field,name,dec32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,29,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,29,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,29,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,30,observation,text,ARITH_CASE name=dec32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,30,field,name,dec32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,30,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,30,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,30,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,31,observation,text,ARITH_CASE name=and32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,31,field,name,and32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,31,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,31,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,31,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,32,observation,text,ARITH_CASE name=and32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,32,field,name,and32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,32,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,32,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,32,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,33,observation,text,ARITH_CASE name=and32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,33,field,name,and32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,33,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,33,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,33,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,34,observation,text,ARITH_CASE name=or32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,34,field,name,or32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,34,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,34,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,34,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,35,observation,text,ARITH_CASE name=or32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,35,field,name,or32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,35,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,35,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,35,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,36,observation,text,ARITH_CASE name=or32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,36,field,name,or32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,36,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,36,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,36,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,37,observation,text,ARITH_CASE name=xor32_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,37,field,name,xor32_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,37,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,37,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,37,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,38,observation,text,ARITH_CASE name=xor32_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,38,field,name,xor32_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,38,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,38,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,38,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,39,observation,text,ARITH_CASE name=xor32_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,39,field,name,xor32_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,39,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,39,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,39,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,40,observation,text,ARITH_CASE name=add64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,40,field,name,add64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,40,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,40,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,40,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,41,observation,text,ARITH_CASE name=add64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,41,field,name,add64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,41,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,41,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,41,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,42,observation,text,ARITH_CASE name=add64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,42,field,name,add64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,42,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,42,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,42,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,43,observation,text,ARITH_CASE name=sub64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,43,field,name,sub64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,43,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,43,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,43,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,44,observation,text,ARITH_CASE name=sub64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,44,field,name,sub64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,44,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,44,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,44,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,45,observation,text,ARITH_CASE name=sub64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,45,field,name,sub64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,45,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,45,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,45,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,46,observation,text,ARITH_CASE name=inc64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,46,field,name,inc64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,46,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,46,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,46,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,47,observation,text,ARITH_CASE name=inc64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,47,field,name,inc64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,47,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,47,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,47,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,48,observation,text,ARITH_CASE name=inc64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,48,field,name,inc64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,48,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,48,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,48,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,49,observation,text,ARITH_CASE name=dec64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,49,field,name,dec64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,49,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,49,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,49,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,50,observation,text,ARITH_CASE name=dec64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,50,field,name,dec64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,50,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,50,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,50,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,51,observation,text,ARITH_CASE name=dec64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,51,field,name,dec64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,51,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,51,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,51,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,52,observation,text,ARITH_CASE name=and64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,52,field,name,and64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,52,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,52,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,52,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,53,observation,text,ARITH_CASE name=and64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,53,field,name,and64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,53,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,53,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,53,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,54,observation,text,ARITH_CASE name=and64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,54,field,name,and64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,54,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,54,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,54,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,55,observation,text,ARITH_CASE name=or64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,55,field,name,or64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,55,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,55,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,55,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,56,observation,text,ARITH_CASE name=or64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,56,field,name,or64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,56,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,56,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,56,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,57,observation,text,ARITH_CASE name=or64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,57,field,name,or64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,57,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,57,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,57,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,58,observation,text,ARITH_CASE name=xor64_flag0 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,58,field,name,xor64_flag0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,58,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,58,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,58,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,59,observation,text,ARITH_CASE name=xor64_flag1 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,59,field,name,xor64_flag1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,59,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,59,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,59,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,60,observation,text,ARITH_CASE name=xor64_flag2 admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,60,field,name,xor64_flag2
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,60,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,60,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,60,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,61,observation,text,ARITH_CASE name=xadd32_old_value admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,61,field,name,xadd32_old_value
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,61,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,61,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,61,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,62,observation,text,ARITH_CASE name=xadd64_old_value admitted=1 errno=0 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,62,field,name,xadd64_old_value
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,62,field,admitted,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,62,field,errno,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,62,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,63,observation,text,ARITH_CASE name=unmarked_raw_entry admitted=0 errno=1 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,63,field,name,unmarked_raw_entry
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,63,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,63,field,errno,1
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,63,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,64,observation,text,ARITH_CASE name=missing_authority admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,64,field,name,missing_authority
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,64,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,64,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,64,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,65,observation,text,ARITH_CASE name=another_function_authority admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,65,field,name,another_function_authority
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,65,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,65,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,65,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,66,observation,text,ARITH_CASE name=scalar_template admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,66,field,name,scalar_template
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,66,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,66,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,66,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,67,observation,text,ARITH_CASE name=shifted_template admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,67,field,name,shifted_template
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,67,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,67,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,67,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,68,observation,text,ARITH_CASE name=readonly_scalar admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,68,field,name,readonly_scalar
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,68,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,68,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,68,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,69,observation,text,ARITH_CASE name=readonly_scalar_or8 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,69,field,name,readonly_scalar_or8
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,69,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,69,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,69,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,70,observation,text,ARITH_CASE name=readonly_scalar_or16 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,70,field,name,readonly_scalar_or16
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,70,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,70,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,70,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,71,observation,text,ARITH_CASE name=readonly_scalar_or32 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,71,field,name,readonly_scalar_or32
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,71,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,71,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,71,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,72,observation,text,ARITH_CASE name=readonly_scalar_or64 admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,72,field,name,readonly_scalar_or64
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,72,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,72,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,72,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,73,observation,text,ARITH_CASE name=outside_object admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,73,field,name,outside_object
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,73,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,73,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,73,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,74,observation,text,ARITH_CASE name=pointer_arithmetic_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,74,field,name,pointer_arithmetic_store
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,74,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,74,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,74,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,75,observation,text,ARITH_CASE name=pointer_and64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,75,field,name,pointer_and64_store
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,75,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,75,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,75,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,76,observation,text,ARITH_CASE name=pointer_or64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,76,field,name,pointer_or64_store
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,76,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,76,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,76,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,77,observation,text,ARITH_CASE name=pointer_xor64_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,77,field,name,pointer_xor64_store
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,77,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,77,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,77,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,78,observation,text,ARITH_CASE name=partial_pointer_store admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,78,field,name,partial_pointer_store
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,78,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,78,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,78,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,79,observation,text,ARITH_CASE name=negative_offset admitted=0 errno=13 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,79,field,name,negative_offset
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,79,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,79,field,errno,13
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,79,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,80,observation,text,ARITH_CASE name=unsupported_flag admitted=0 errno=22 executed=0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,80,field,name,unsupported_flag
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,80,field,admitted,0
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,80,field,errno,22
+u-percpu-xadd-20261011/preload-library/candidate/matrix.log.gz,80,field,executed,0
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv.length,16
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[3],host
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[5],4
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-gs-xadd/candidate-initramfs.gz
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-xadd-20261011/preload-library/candidate-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-percpu-xadd-20261011/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DXADD_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/source.bc""], ""rc"": 0}"
+u-percpu-xadd-20261011/source.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9342-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/tools/units"", ""--input"", ""/workspaces/repository/.build/u-gs-xadd/selected/9342.bc"", ""--out"", ""/workspaces/repository/.build/u-gs-xadd/prepared-9342"", ""--prepare""], ""rc"": 0}"
+u-percpu-xadd-20261011/9342-prepare.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/9342-prepare.log.gz,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-percpu-xadd-20261011/9342-prepare.log.gz,6,field,functions,0
+u-percpu-xadd-20261011/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DXADD_CONTROL"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-gs-xadd/field_authority.o"", ""/workspaces/repository/.build/u-gs-xadd/field_authority_load.o"", ""/workspaces/repository/.build/u-gs-xadd/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-gs-xadd/bpf""], ""rc"": 0}"
+u-percpu-xadd-20261011/bpf-build.log.gz,1,json_log_field,rc,0
+u-percpu-xadd-20261011/bpf-build.log.gz,1,field,std,"c++17"","
+u-percpu-xadd-20261011.tar.gz:artifact-counts,0,json,regular_files,616
+u-percpu-xadd-20261011.tar.gz:artifact-counts,0,json,member_bytes,8064410
+u-percpu-xadd-20261011.tar.gz:artifact-counts,0,json,extensions..gz,616

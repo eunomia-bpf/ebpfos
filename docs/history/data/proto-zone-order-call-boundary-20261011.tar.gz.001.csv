@@ -1,0 +1,1032 @@
+member,line_in_preview,record,key,value
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][2],0
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[5].length,3
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/2-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/input.bc"", ""global"", ""order0to10"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,3,observation,text,One KVM run made five stock verifier load attempts: two admitted and three
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,4,observation,text,rejected. No program was attached or executed. This answers whether a caller
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,43,observation,text,| Object | Root verification | Caller order | Inner unroll | Root slots | Result | Processed | Total / peak states |
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,48,observation,text,"| 3 | Static, caller context | 0–10 | No | 156 | Admitted | 2,402 | 54 / 45 |"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,49,observation,text,"| 4 | Static, caller context | 0–10 | Yes | 170 | Admitted | 2,015 | 62 / 55 |"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,52,observation,text,"before the unchanged 1,000,000 processed-instruction budget: these objects"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,53,observation,text,"stop near 323,000 processed instructions. Maximum states per instruction are"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,54,observation,text,four for rejects and six for admissions. The processed/state counts summarize
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,62,observation,text,all 25 function records. No libbpf metadata fallback occurred. The admitted
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,65,observation,text,"`admission.csv` distinguishes rejected-object emitted load counts (178, 179,"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,66,observation,text,"178) from admitted kernel translated counts (176, 190). Those counts are not"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,68,observation,text,"`errno=22`, a stale value after `rc=0`; it is not a load error. The loader's"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,68,field,errno,"22`,"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,68,field,rc,0`;
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,75,observation,text,"Adding it reduces processed work 2,402→2,015 but increases body size 156→170"
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,78,observation,text,The byte-identical global bounded control remains rejected. A caller bound
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,80,observation,text,independently verified functions. A generic compiler transformation needs a
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,103,observation,text,Three host attempts failed before any KVM run and remain in this same raw root:
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,105,observation,text,`retry/shape-build.log.gz` failed (1) assigning directly to a tracking metadata
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,106,observation,text,reference; `final/2-shape.log.gz` failed LLVM verification (8) after cloning a
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,110,observation,text,loads then completed. No failed metadata-free load is counted as a typed one.
+proto-zone-order-call-boundary-20261011/publication-analysis.md.gz,112,observation,text,The first report extractor also failed after the KVM run because an ANSI
+proto-zone-order-call-boundary-20261011/0-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""experiments/proto/zone-order-call-boundary/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""results/proto-zone-order-call-boundary-20261011/final-corrected/work/btf""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,rows,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns.length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[0],object
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[1],linkage
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[2],caller_order
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[3],inner_unroll
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[4],body_slots
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[5],body_bytes_equal_baseline
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[6],stack_bytes
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[7],rc
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[8],errno
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[9],stage
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[10],load_instructions
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[11],global_functions
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[12],instruction_count_kind
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[13],root_independent_check
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[14],processed
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[15],max_states_per_insn
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[16],total_states
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[17],peak_states
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[18],mark_read
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[19],verdict
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[20],diagnostic
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,columns[21],raw
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,header_recognized,true
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,schema_known,true
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,schema_source,named header
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,counts.stage.load,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,counts.instruction_count_kind.emitted,3
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,counts.instruction_count_kind.translated,2
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,counts.verdict.jump_complexity,3
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,counts.verdict.admitted,2
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes.length,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[0].errno,7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[0].stage,load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[0].verdict,jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[1].errno,7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[1].stage,load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[1].verdict,jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[2].errno,7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[2].stage,load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[2].verdict,jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[3].errno,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[3].stage,load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[3].verdict,admitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[4].errno,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[4].stage,load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,outcomes[4].verdict,admitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.count,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.min,0.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.max,1.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.sum,4.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.count,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.min,24.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.max,24.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.sum,120.0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows.length,5
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0].length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][0],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][1],global
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][2],unknown_u32
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][3],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][4],156
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][5],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][6],24
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][7],-7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][8],7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][9],load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][10],178
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][11],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][12],emitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][13],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][14],323447
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][15],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][16],3854
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][17],3854
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][18],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][19],jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][20],The sequence of 8193 jumps is too complex.
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[0][21],results/proto-zone-order-call-boundary-20261011/final-corrected/loads/0.verifier.gz
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1].length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][0],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][1],global
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][2],0..10
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][3],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][4],156
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][5],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][6],24
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][7],-7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][8],7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][9],load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][10],179
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][11],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][12],emitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][13],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][14],323448
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][15],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][16],3854
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][17],3854
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][18],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][19],jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][20],The sequence of 8193 jumps is too complex.
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[1][21],results/proto-zone-order-call-boundary-20261011/final-corrected/loads/1.verifier.gz
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2].length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][0],2
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][1],static
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][2],unknown_u32
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][3],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][4],156
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][5],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][6],24
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][7],-7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][8],7
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][9],load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][10],178
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][11],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][12],emitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][13],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][14],323445
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][15],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][16],3853
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][17],3853
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][18],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][19],jump_complexity
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][20],The sequence of 8193 jumps is too complex.
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[2][21],results/proto-zone-order-call-boundary-20261011/final-corrected/loads/2.verifier.gz
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3].length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][0],3
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][1],static
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][2],0..10
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][3],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][4],156
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][5],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][6],24
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][7],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][8],22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][9],load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][10],176
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][11],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][12],translated
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][13],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][14],2402
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][15],6
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][16],54
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][17],45
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][18],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][19],admitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][20],
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[3][21],results/proto-zone-order-call-boundary-20261011/final-corrected/loads/3.verifier.gz
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4].length,22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][0],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][1],static
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][2],0..10
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][3],1
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][4],170
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][5],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][6],24
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][7],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][8],22
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][9],load
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][10],190
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][11],4
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][12],translated
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][13],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][14],2015
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][15],6
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][16],62
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][17],55
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][18],0
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][19],admitted
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][20],
+proto-zone-order-call-boundary-20261011/publication-admission.csv.gz,0,json,small_rows[4][21],results/proto-zone-order-call-boundary-20261011/final-corrected/loads/4.verifier.gz
+proto-zone-order-call-boundary-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,9,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-zone-order-call-boundary-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,11,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-zone-order-call-boundary-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,13,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-zone-order-call-boundary-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,15,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-zone-order-call-boundary-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,18,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,rows,26
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,columns.length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,columns[3],column_4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows.length,26
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[0].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[0][3],object
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[1].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[1][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[1][3],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[2].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[2][3],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[3].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[3][3],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[4].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[4][3],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[5].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[5][3],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[6].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[6][0],11
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[6][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[6][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[6][3],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[7].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[7][0],14
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[7][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[7][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[7][3],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[8].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[8][0],17
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[8][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[8][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[8][3],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[9].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[9][0],20
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[9][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[9][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[9][3],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[10].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[10][0],23
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[10][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[10][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[10][3],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[11].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[11][0],11
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[11][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[11][2],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[11][3],2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[12].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[12][0],14
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[12][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[12][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[12][3],2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[13].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[13][0],17
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[13][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[13][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[13][3],2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[14].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[14][0],20
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[14][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[14][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[14][3],2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[15].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[15][0],23
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[15][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[15][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[15][3],2
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[16].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[16][0],11
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[16][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[16][2],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[16][3],3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[17].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[17][0],14
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[17][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[17][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[17][3],3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[18].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[18][0],17
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[18][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[18][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[18][3],3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[19].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[19][0],20
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[19][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[19][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[19][3],3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[20].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[20][0],23
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[20][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[20][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[20][3],3
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[21].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[21][0],11
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[21][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[21][2],0
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[21][3],4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[22].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[22][0],14
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[22][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[22][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[22][3],4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[23].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[23][0],17
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[23][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[23][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[23][3],4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[24].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[24][0],20
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[24][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[24][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[24][3],4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[25].length,4
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[25][0],23
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[25][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[25][2],1
+proto-zone-order-call-boundary-20261011/publication-btf.csv.gz,0,json,small_rows[25][3],4
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns.length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns[3],column_4
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,columns[4],column_5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0][2],rc
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0][3],kvm_runs
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1][0],initial
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1][1],2-shape
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1][2],-6
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[1][4],results/proto-zone-order-call-boundary-20261011/2-shape.log.gz
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2][0],retry
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2][1],shape-build
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2][3],0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[2][4],results/proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3][0],final
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3][1],2-shape
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3][2],8
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3][3],0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[3][4],results/proto-zone-order-call-boundary-20261011/final/2-shape.log.gz
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4][0],final-corrected
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4][1],shape-build
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4][2],0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4][3],1
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[4][4],results/proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5].length,5
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5][0],extract-first
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5][1],guest-version-parser
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5][3],0
+proto-zone-order-call-boundary-20261011/publication-attempts.csv.gz,0,json,small_rows[5][4],results/proto-zone-order-call-boundary-20261011/extract-first.py.gz
+proto-zone-order-call-boundary-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-zone-order-call-boundary-20261011/retry/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/retry/compiler.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/retry/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-zone-order-call-boundary-20261011/retry/input.json.gz,0,json,archive,/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/derived-work-last.tar.gz
+proto-zone-order-call-boundary-20261011/retry/input.json.gz,0,json,member,work/__zone_watermark_ok-original/driver.bc
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/retry/work/shape""], ""rc"": 1}"
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,1,json_log_field,rc,1
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/zone-order-call-boundary/shape.cpp:33:38: error: no viable overloaded '='
+proto-zone-order-call-boundary-20261011/retry/shape-build.log.gz,11,observation,text,1 error generated.
+proto-zone-order-call-boundary-20261011/input.json.gz,0,json,archive,/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/derived-work-last.tar.gz
+proto-zone-order-call-boundary-20261011/input.json.gz,0,json,member,work/__zone_watermark_ok-original/driver.bc
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[4].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[5].length,3
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/0-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,7,observation,text,"On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61)."
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,9,observation,text,"The [recovered October 4 Q archive](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md) separates the initial feature-only census from the two repaired loads. All 1,031 rows in each named table agree on stage outcomes except these two roots: compilation recovers 869→871, admissions stay 146. The other 1,029 outcomes are reused, so this is an incremental repaired census. The [guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) identifies the actual later failures: stock denial of `flush_tlb_mm_range` for `tlb_flush_mmu`, and libbpf's bad `__tracepoint_mmap_lock_start_locking` map relocation for `create_init_stack_vma`. Completed cases precede the init-exit panic; neither a repaired host build nor the terminal guest marker establishes source execution."
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,33,observation,text,"On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md)."
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,46,observation,text,The global object remains rejected by the instruction limit. Require actual
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,57,observation,text,global pass. Preserve the real compile-unit graph and emitted BTF rather
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,64,observation,text,"[Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md)."
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,70,observation,text,remained in their original function. LLVM verification rejected foreign debug
+proto-zone-order-call-boundary-20261011/lesson-before-cloned-retained-debug-scopes.md.gz,79,observation,text,"The [October 5 returned-import archive](../history/data/lk-import-returned-20261005.tar.gz.md) adds a parameter-ownership instance. Unoptimized producers already supplied formal variables through debug intrinsics or records without listing them in `retainedNodes`. Synthesizing a second variable for the same parameter left an unattached DWARF DIE; host Clang and BPF llc crashed in `DIE::getUnitDie`/`DwarfDebug::finalizeModuleInfo`. [Failed attempts](../history/data/lk-import-returned-20261005.tar.gz.host-attempts.csv) preserve failures with call-site emission disabled and provider linking omitted, so neither option repaired the metadata defect. [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99) retains the existing named parameter variables from both producer representations before synthesizing absent ones. Final controls preserve BTF prototypes, equal intrinsic/record objects and repeat finalization; successful guest scalar-fixture execution remains separately scoped. Stripping debug in the old host wrong-result oracle was a diagnostic workaround, not a faithful typed product repair."
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,.length,13
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[0],experiments/proto/zone-order-call-boundary/README.md
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[1],experiments/proto/zone-order-call-boundary/admission.csv
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[2],experiments/proto/zone-order-call-boundary/analysis.md
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[3],experiments/proto/zone-order-call-boundary/attempts.csv
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[4],experiments/proto/zone-order-call-boundary/btf.cpp
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[5],experiments/proto/zone-order-call-boundary/btf.csv
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[6],experiments/proto/zone-order-call-boundary/extract.py
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[7],experiments/proto/zone-order-call-boundary/guest.csv
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[8],experiments/proto/zone-order-call-boundary/load.cpp
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[9],experiments/proto/zone-order-call-boundary/run.py
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[10],experiments/proto/zone-order-call-boundary/shape.cpp
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[11],docs/lessons/px2-global-loop-caller-bounds.md
+proto-zone-order-call-boundary-20261011/publication-paths.json.gz,0,json,[12],docs/lessons/cloned-retained-debug-scopes.md
+proto-zone-order-call-boundary-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,commit,f11de1bb8349554fa06ab34a48dac9fee77f3cec
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths.length,13
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[0],experiments/proto/zone-order-call-boundary/README.md
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[1],experiments/proto/zone-order-call-boundary/admission.csv
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[2],experiments/proto/zone-order-call-boundary/analysis.md
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[3],experiments/proto/zone-order-call-boundary/attempts.csv
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[4],experiments/proto/zone-order-call-boundary/btf.cpp
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[5],experiments/proto/zone-order-call-boundary/btf.csv
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[6],experiments/proto/zone-order-call-boundary/extract.py
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[7],experiments/proto/zone-order-call-boundary/guest.csv
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[8],experiments/proto/zone-order-call-boundary/load.cpp
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[9],experiments/proto/zone-order-call-boundary/run.py
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[10],experiments/proto/zone-order-call-boundary/shape.cpp
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[11],docs/lessons/px2-global-loop-caller-bounds.md
+proto-zone-order-call-boundary-20261011/publication-commit.json.gz,0,json,paths[12],docs/lessons/cloned-retained-debug-scopes.md
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,rows,2
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns.length,7
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[3],column_4
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[4],column_5
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[5],column_6
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,columns[6],column_7
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows.length,2
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0].length,7
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][0],image
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][1],version
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][2],vcpus
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][3],kvm
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][4],loads
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][5],executions
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[0][6],raw
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1].length,7
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][0],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][1],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][2],1
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][3],True
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][4],5
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][5],0
+proto-zone-order-call-boundary-20261011/publication-guest.csv.gz,0,json,small_rows[1][6],results/proto-zone-order-call-boundary-20261011/final-corrected/serial.log.gz
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,87,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,89,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,91,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,93,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-zone-order-call-boundary-20261011/publication-px2-global-loop-caller-bounds.md.gz,96,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][2],0
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[4].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[5].length,3
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/3-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,265,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,522,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,1646,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,5169,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,5458,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,6406,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/1-ir.log.gz,9403,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/shape""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-zone-order-call-boundary-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-zone-order-call-boundary-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/input.bc"", ""static"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/2.bc""], ""rc"": -6}"
+proto-zone-order-call-boundary-20261011/2-shape.log.gz,1,json_log_field,rc,-6
+proto-zone-order-call-boundary-20261011/2-shape.log.gz,2,observation,text,"shape: /usr/lib/llvm-18/include/llvm/IR/Metadata.h:1257: void llvm::MDNode::replaceAllUsesWith(Metadata *): Assertion `isReplaceable() && ""Expected temporary/replaceable node""' failed."
+proto-zone-order-call-boundary-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/publication-README.md.gz,13,observation,text,"**Result.** Global/unbounded, global/bounded and static/unbounded reject at"
+proto-zone-order-call-boundary-20261011/publication-README.md.gz,14,observation,text,"8,193 jumps. Static/bounded admits with 2,402 processed instructions and"
+proto-zone-order-call-boundary-20261011/publication-README.md.gz,17,observation,text,"170 slots, 2,015 processed instructions and 62 total states."
+proto-zone-order-call-boundary-20261011/publication-README.md.gz,21,observation,text,verified global. Splitting functions needs contracts that survive the new
+proto-zone-order-call-boundary-20261011/publication-README.md.gz,29,observation,text,loads are in `final-corrected/loads/`. Failed host attempts remain compressed.
+proto-zone-order-call-boundary-20261011/1-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/lesson-append-cloned-retained-debug-scopes.md.gz,8,observation,text,metadata tracking reference then failed compilation. After using the
+proto-zone-order-call-boundary-20261011/lesson-append-cloned-retained-debug-scopes.md.gz,10,observation,text,`llvm.dbg.cu`; module verification rejected it. All three host attempts are
+proto-zone-order-call-boundary-20261011/lesson-append-cloned-retained-debug-scopes.md.gz,22,observation,text,"raw `results/proto-zone-order-call-boundary-20261011/`, including the failed"
+proto-zone-order-call-boundary-20261011/scratch-retired.json.gz,0,json,commit,f11de1bb8349554fa06ab34a48dac9fee77f3cec
+proto-zone-order-call-boundary-20261011/scratch-retired.json.gz,0,json,remote,f11de1bb8349554fa06ab34a48dac9fee77f3cec
+proto-zone-order-call-boundary-20261011/scratch-retired.json.gz,0,json,retired_files,39
+proto-zone-order-call-boundary-20261011/scratch-retired.json.gz,0,json,retired_directories,11
+proto-zone-order-call-boundary-20261011/scratch-retired.json.gz,0,json,compressed_raw_retained,true
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,7,observation,text,"On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61)."
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,9,observation,text,"The [recovered October 4 Q archive](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md) separates the initial feature-only census from the two repaired loads. All 1,031 rows in each named table agree on stage outcomes except these two roots: compilation recovers 869→871, admissions stay 146. The other 1,029 outcomes are reused, so this is an incremental repaired census. The [guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) identifies the actual later failures: stock denial of `flush_tlb_mm_range` for `tlb_flush_mmu`, and libbpf's bad `__tracepoint_mmap_lock_start_locking` map relocation for `create_init_stack_vma`. Completed cases precede the init-exit panic; neither a repaired host build nor the terminal guest marker establishes source execution."
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,33,observation,text,"On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md)."
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,46,observation,text,The global object remains rejected by the instruction limit. Require actual
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,57,observation,text,global pass. Preserve the real compile-unit graph and emitted BTF rather
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,64,observation,text,"[Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md)."
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,70,observation,text,remained in their original function. LLVM verification rejected foreign debug
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,79,observation,text,"The [October 5 returned-import archive](../history/data/lk-import-returned-20261005.tar.gz.md) adds a parameter-ownership instance. Unoptimized producers already supplied formal variables through debug intrinsics or records without listing them in `retainedNodes`. Synthesizing a second variable for the same parameter left an unattached DWARF DIE; host Clang and BPF llc crashed in `DIE::getUnitDie`/`DwarfDebug::finalizeModuleInfo`. [Failed attempts](../history/data/lk-import-returned-20261005.tar.gz.host-attempts.csv) preserve failures with call-site emission disabled and provider linking omitted, so neither option repaired the metadata defect. [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99) retains the existing named parameter variables from both producer representations before synthesizing absent ones. Final controls preserve BTF prototypes, equal intrinsic/record objects and repeat finalization; successful guest scalar-fixture execution remains separately scoped. Stripping debug in the old host wrong-result oracle was a diagnostic workaround, not a faithful typed product repair."
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,87,observation,text,metadata tracking reference then failed compilation. After using the
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,89,observation,text,`llvm.dbg.cu`; module verification rejected it. All three host attempts are
+proto-zone-order-call-boundary-20261011/publication-cloned-retained-debug-scopes.md.gz,101,observation,text,"raw `results/proto-zone-order-call-boundary-20261011/`, including the failed"
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[5].length,3
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/1-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/final-corrected/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final-corrected/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final-corrected/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/final-corrected/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/input.bc"", ""global"", ""order0to10"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/input.bc"", ""static"", ""order0to10"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/input.bc"", ""static"", ""order0to10"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-zone-order-call-boundary-20261011/final-corrected/serial.log.gz,100926,observation,text,PROTO_RESULTS_END
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,265,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,522,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,1646,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,5169,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,5458,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,6406,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/3-ir.log.gz,9403,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,296,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,553,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,1677,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,5200,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,5489,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,6437,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/4-ir.log.gz,9434,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/compiler.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,.length,16
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[2],-cpu
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[3],host
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[4],-smp
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[5],1
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[6],-m
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[7],4096
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[8],-kernel
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[10],-initrd
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/guest/initramfs.gz
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[12],-append
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[14],-nographic
+proto-zone-order-call-boundary-20261011/final-corrected/qemu-command.json.gz,0,json,[15],-no-reboot
+proto-zone-order-call-boundary-20261011/final-corrected/input.json.gz,0,json,archive,/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/derived-work-last.tar.gz
+proto-zone-order-call-boundary-20261011/final-corrected/input.json.gz,0,json,member,work/__zone_watermark_ok-original/driver.bc
+proto-zone-order-call-boundary-20261011/final-corrected/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/final-corrected/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-inner-unroll.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=function(loop-unroll<upperbound;full-unroll-max=16;no-partial;no-runtime;no-peeling>),verify"", ""-unroll-threshold=10000"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/unroll.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-inner-unroll.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-inner-unroll.log.gz,1,field,passes,"function(loop-unroll<upperbound;full-unroll-max=16;no-partial;no-runtime;no-peeling>),verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-inner-unroll.log.gz,1,field,unroll-threshold,"10000"","
+proto-zone-order-call-boundary-20261011/final-corrected/2-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final-corrected/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final-corrected/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/final-corrected/4-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,265,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,522,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,1646,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,5169,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,5458,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,6406,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/1-ir.log.gz,9403,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/final-corrected/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/final-corrected/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/3-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/input.bc"", ""static"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-shape.log.gz,3,observation,text,"static,unbounded,134"
+proto-zone-order-call-boundary-20261011/final-corrected/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/3.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/loads/0.json.gz,0,json,rc,-7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/0.json.gz,0,json,errno,7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/0.json.gz,0,json,stage,load
+proto-zone-order-call-boundary-20261011/final-corrected/loads/0.json.gz,0,json,load_instructions,178
+proto-zone-order-call-boundary-20261011/final-corrected/loads/0.json.gz,0,json,global_functions,0
+proto-zone-order-call-boundary-20261011/final-corrected/loads/1.json.gz,0,json,rc,-7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/1.json.gz,0,json,errno,7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/1.json.gz,0,json,stage,load
+proto-zone-order-call-boundary-20261011/final-corrected/loads/1.json.gz,0,json,load_instructions,179
+proto-zone-order-call-boundary-20261011/final-corrected/loads/1.json.gz,0,json,global_functions,0
+proto-zone-order-call-boundary-20261011/final-corrected/loads/4.json.gz,0,json,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/loads/4.json.gz,0,json,errno,22
+proto-zone-order-call-boundary-20261011/final-corrected/loads/4.json.gz,0,json,stage,load
+proto-zone-order-call-boundary-20261011/final-corrected/loads/4.json.gz,0,json,load_instructions,190
+proto-zone-order-call-boundary-20261011/final-corrected/loads/4.json.gz,0,json,global_functions,4
+proto-zone-order-call-boundary-20261011/final-corrected/loads/3.json.gz,0,json,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/loads/3.json.gz,0,json,errno,22
+proto-zone-order-call-boundary-20261011/final-corrected/loads/3.json.gz,0,json,stage,load
+proto-zone-order-call-boundary-20261011/final-corrected/loads/3.json.gz,0,json,load_instructions,176
+proto-zone-order-call-boundary-20261011/final-corrected/loads/3.json.gz,0,json,global_functions,4
+proto-zone-order-call-boundary-20261011/final-corrected/loads/2.json.gz,0,json,rc,-7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/2.json.gz,0,json,errno,7
+proto-zone-order-call-boundary-20261011/final-corrected/loads/2.json.gz,0,json,stage,load
+proto-zone-order-call-boundary-20261011/final-corrected/loads/2.json.gz,0,json,load_instructions,178
+proto-zone-order-call-boundary-20261011/final-corrected/loads/2.json.gz,0,json,global_functions,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/1-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/4.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/4-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final-corrected/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/input.bc"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-shape.log.gz,3,observation,text,"global,unbounded,134"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,264,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,521,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,1645,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,5168,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,5457,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,6405,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/2-ir.log.gz,9402,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,264,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,521,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,1645,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,5168,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,5457,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,6405,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-ir.log.gz,9402,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final-corrected/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/0-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final-corrected/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final-corrected/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/final-corrected/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/loader""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/loader-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final-corrected/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final-corrected/1-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final-corrected/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final-corrected/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final-corrected/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,rows,6
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows.length,6
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][0],11
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f7a6f6e655f77617465726d61726b5f6f6b
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][2],0
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][0],14
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6131365f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][0],17
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][2],1
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][0],20
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][2],1
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[5].length,3
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[5][0],23
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-zone-order-call-boundary-20261011/4-btf.csv.gz,0,json,small_rows[5][2],1
+proto-zone-order-call-boundary-20261011/final/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/input.bc"", ""global"", ""order0to10"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/compiler.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-zone-order-call-boundary-20261011/final/input.json.gz,0,json,archive,/workspaces/repository/results/proto-core-verifier-loop-cuts-20261010/derived-work-last.tar.gz
+proto-zone-order-call-boundary-20261011/final/input.json.gz,0,json,member,work/__zone_watermark_ok-original/driver.bc
+proto-zone-order-call-boundary-20261011/final/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-stack.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,265,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,522,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,1646,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,5169,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,5458,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,6406,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/1-ir.log.gz,9403,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/shape""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/shape-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/final/shape-build.log.gz,1,field,std,"c++17"","
+proto-zone-order-call-boundary-20261011/final/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/input.bc"", ""static"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/2.bc""], ""rc"": 8}"
+proto-zone-order-call-boundary-20261011/final/2-shape.log.gz,1,json_log_field,rc,8
+proto-zone-order-call-boundary-20261011/final/2-shape.log.gz,3,observation,text,"!9234 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-verify.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-verify.log.gz,1,field,passes,"verify"","
+proto-zone-order-call-boundary-20261011/final/1-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-symbols.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/input.bc"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-shape.log.gz,3,observation,text,"global,unbounded,134"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,264,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,521,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,1645,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,5168,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,5457,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,6405,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/final/0-ir.log.gz,9402,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/final/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/0-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/final/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/loader""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/loader-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/final/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/final/1-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/final/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/final/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/final/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/input.bc"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.bc""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/0-shape.log.gz,3,observation,text,"global,unbounded,134"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,264,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,521,observation,text,"!268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !265, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,1645,observation,text,"!1392 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1154, file: !1097, line: 100, baseType: !1393, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,5168,observation,text,"!4915 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !78, file: !63, line: 1530, baseType: !125, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,5457,observation,text,"!5204 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !5201, file: !161, line: 625, baseType: !50, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,6405,observation,text,"!6152 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !5941, file: !1097, line: 100, baseType: !6153, size: 64, offset: 128)"
+proto-zone-order-call-boundary-20261011/0-ir.log.gz,9402,observation,text,"!9149 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !5043, file: !63, line: 1530, baseType: !5084, size: 32, offset: 31424)"
+proto-zone-order-call-boundary-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011/scratch-verified.json.gz,0,json,files,39
+proto-zone-order-call-boundary-20261011/scratch-verified.json.gz,0,json,links,0
+proto-zone-order-call-boundary-20261011/scratch-verified.json.gz,0,json,directories,11
+proto-zone-order-call-boundary-20261011/scratch-verified.json.gz,0,json,bytes,35474700
+proto-zone-order-call-boundary-20261011/scratch-verified.json.gz,0,json,raw_compressed_bytes,59554891
+proto-zone-order-call-boundary-20261011/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/zone-order-call-boundary/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/loader""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/loader-build.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-zone-order-call-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-zone-order-call-boundary-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-zone-order-call-boundary-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-zone-order-call-boundary-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-zone-order-call-boundary-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-zone-order-call-boundary-20261011.tar.gz:artifact-counts,0,json,regular_files,175
+proto-zone-order-call-boundary-20261011.tar.gz:artifact-counts,0,json,member_bytes,56453743
+proto-zone-order-call-boundary-20261011.tar.gz:artifact-counts,0,json,extensions..gz,175

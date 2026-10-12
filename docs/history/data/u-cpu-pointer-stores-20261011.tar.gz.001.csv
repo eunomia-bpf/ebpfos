@@ -1,0 +1,1696 @@
+member,line_in_preview,record,key,value
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,3,observation,text,CONTROL static admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,3,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,3,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,4,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,4,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,5,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,5,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,6,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,6,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,7,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,7,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,8,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,8,field,errno,13
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,9,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,9,field,errno,22
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,10,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,10,field,errno,22
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,11,field,admitted,0
+u-cpu-pointer-stores-20261011/bpf/control.log.gz,11,field,errno,22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,rows,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns.length,6
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[0],cpu
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[1],case
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[2],contract
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[3],return
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[4],errors
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,columns[5],bytes
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/effects.csv.gz,0,json,small_rows.length,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,3,field,admitted,1
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,3,field,errno,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,4,field,admitted,1
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,4,field,errno,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,5,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,5,field,errno,13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,6,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,6,field,errno,13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,7,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,7,field,errno,13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,8,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,8,field,errno,13
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,9,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,9,field,errno,22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,10,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,10,field,errno,22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,11,field,admitted,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf/control.log.gz,11,field,errno,22
+u-cpu-pointer-stores-20261011/owned-maps/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/native-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/native-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/bpf-initramfs.gz
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/owned-maps/bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-pointer-stores-20261011/owned-maps/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/host""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/host.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/lower.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"","
+u-cpu-pointer-stores-20261011/owned-maps/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"","
+u-cpu-pointer-stores-20261011/owned-maps/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-pointer-stores-20261011/owned-maps/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/native-object.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-pointer-stores-20261011/owned-maps/native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/owned-maps/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/llc.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-pointer-stores-20261011/owned-maps/llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-pointer-stores-20261011/owned-maps/llc.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/owned-maps/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/source.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/bpf""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owned-maps/bpf-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owned-maps/bpf-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/7000-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-cpu-pointer-stores/units/7000.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/3237.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7527.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7533.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7000-linked.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7000-link.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/6986-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-6986/types.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-6986/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-6986/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-6986/sites""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/6986-fields.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/core-initramfs.gz
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/core-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-cpu-pointer-stores-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/bpf-initramfs.gz
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-pointer-stores-20261011/core/6986.json.gz,0,json,rc,-22
+u-cpu-pointer-stores-20261011/core/6986.json.gz,0,json,errno,22
+u-cpu-pointer-stores-20261011/core/6986.json.gz,0,json,stage,load
+u-cpu-pointer-stores-20261011/core/6986.json.gz,0,json,load_instructions,184
+u-cpu-pointer-stores-20261011/core/6986.json.gz,0,json,global_functions,0
+u-cpu-pointer-stores-20261011/core/7758.json.gz,0,json,rc,-22
+u-cpu-pointer-stores-20261011/core/7758.json.gz,0,json,errno,22
+u-cpu-pointer-stores-20261011/core/7758.json.gz,0,json,stage,load
+u-cpu-pointer-stores-20261011/core/7758.json.gz,0,json,load_instructions,189
+u-cpu-pointer-stores-20261011/core/7758.json.gz,0,json,global_functions,0
+u-cpu-pointer-stores-20261011/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/host""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/host.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,17,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,17,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,17,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,18,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,18,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,18,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,19,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,19,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,20,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,20,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,20,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,21,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,21,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,21,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,22,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,22,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,22,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,23,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,23,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,24,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,24,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,24,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,25,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,25,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,31,observation,text,"if out.get('rc',b'').strip()!=b'0':raise RuntimeError(label+' failed')"
+u-cpu-pointer-stores-20261011/orchestration/control-fourth.log.gz,33,observation,text,RuntimeError: native failed
+u-cpu-pointer-stores-20261011/orchestration/check.log.gz,1,observation,text,11528 assembly-requirements error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+u-cpu-pointer-stores-20261011/orchestration/check.log.gz,1,field,opcode,MOV8rm;
+u-cpu-pointer-stores-20261011/orchestration/check.log.gz,4,observation,text,5784 assembly-requirements error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in __srcu_read_unlock at line 2154798529
+u-cpu-pointer-stores-20261011/orchestration/check.log.gz,4,field,opcode,INC64m;
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,17,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,17,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,17,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,18,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,18,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,18,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,19,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,19,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,20,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,20,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,20,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,21,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,21,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,21,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,22,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,22,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,22,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,23,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,23,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,24,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,24,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,24,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,25,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-fifth.log.gz,25,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,11,repeated_observation,occurrences,2
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,11,repeated_observation,last_source_line,19
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,12,repeated_observation,occurrences,2
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,12,repeated_observation,last_source_line,20
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,2,observation,text,ignore_task_cpu assembly-requirements error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ignore_task_cpu at line 2148263335
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,2,field,opcode,MOV64rm;
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,5,observation,text,ignore_task_cpu.8189 assembly-requirements error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ignore_task_cpu.8189 at line 2149497660
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,5,field,opcode,MOV64rm;
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,11,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,12,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,13,observation,text,libbpf: failed to load object '/7758.o'
+u-cpu-pointer-stores-20261011/orchestration/core-load.log.gz,21,observation,text,libbpf: failed to load object '/6986.o'
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,17,observation,text,CONTROL static admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,17,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,17,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,18,observation,text,CONTROL trusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,18,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,18,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,19,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,19,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,20,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,20,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,20,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,21,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,21,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,21,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,22,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,22,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,22,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,23,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,23,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,24,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,24,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,24,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,25,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,25,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,29,observation,text,"if out.get('rc',b'').strip()!=b'0':raise RuntimeError(label+' failed')"
+u-cpu-pointer-stores-20261011/orchestration/control.log.gz,31,observation,text,RuntimeError: bpf failed
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,17,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,17,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,17,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,18,observation,text,CONTROL trusted admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,18,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,18,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,19,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,19,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,20,observation,text,CONTROL missing admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,20,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,20,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,21,observation,text,CONTROL other admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,21,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,21,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,22,observation,text,CONTROL null admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,22,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,22,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,23,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,23,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,24,observation,text,CONTROL selected admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,24,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,24,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,25,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,25,field,errno,16
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,29,observation,text,"if out.get('rc',b'').strip()!=b'0':raise RuntimeError(label+' failed')"
+u-cpu-pointer-stores-20261011/orchestration/control-second.log.gz,31,observation,text,RuntimeError: bpf failed
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,17,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,17,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,17,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,18,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,18,field,admitted,1
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,18,field,errno,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,19,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,19,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,19,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,20,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,20,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,20,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,21,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,21,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,21,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,22,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,22,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,22,field,errno,13
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,23,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,23,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,23,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,24,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,24,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,24,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,25,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,25,field,admitted,0
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,25,field,errno,22
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,29,observation,text,"if out.get('rc',b'').strip()!=b'0':raise RuntimeError(label+' failed')"
+u-cpu-pointer-stores-20261011/orchestration/control-third.log.gz,31,observation,text,RuntimeError: bpf failed
+u-cpu-pointer-stores-20261011/7000-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7000-linked.bc"", ""--entry"", ""ignore_task_cpu"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7000-driver.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7000-driver.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/7767-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7767-linked.bc"", ""--entry"", ""ignore_task_cpu.8189"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7767-driver.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7767-driver.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,.length,6
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[0].id,11528
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[0].stage,assembly-requirements
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[1].id,5784
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[1].stage,assembly-requirements
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in __srcu_read_unlock at line 2154798529
+"
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[2].id,6986
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[2].stage,compiled
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[2].diagnostic,
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[3].id,7000
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[3].stage,compiled
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[3].diagnostic,
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[4].id,7758
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[4].stage,compiled
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[4].diagnostic,
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[5].id,7767
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[5].stage,compiled
+u-cpu-pointer-stores-20261011/lower.json.gz,0,json,[5].diagnostic,
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,rows,2048
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns.length,6
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[0],cpu
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[1],case
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[2],contract
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[3],return
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[4],errors
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,columns[5],bytes
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/effects.csv.gz,0,json,small_rows.length,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,3,field,admitted,1
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,3,field,errno,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,4,field,admitted,1
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,4,field,errno,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,5,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,5,field,errno,13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,6,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,6,field,errno,13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,7,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,7,field,errno,13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,8,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,8,field,errno,13
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,9,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,9,field,errno,22
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,10,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,10,field,errno,22
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,11,field,admitted,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf/control.log.gz,11,field,errno,22
+u-cpu-pointer-stores-20261011/owner-execution/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/native-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/native-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/bpf-initramfs.gz
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/owner-execution/bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-pointer-stores-20261011/owner-execution/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/host""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/host.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/native-initramfs.gz
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/owner-execution/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-pointer-stores-20261011/owner-execution/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/lower.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"","
+u-cpu-pointer-stores-20261011/owner-execution/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"","
+u-cpu-pointer-stores-20261011/owner-execution/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-pointer-stores-20261011/owner-execution/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/native-object.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-pointer-stores-20261011/owner-execution/native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/owner-execution/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/llc.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-pointer-stores-20261011/owner-execution/llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-pointer-stores-20261011/owner-execution/llc.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/owner-execution/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/source.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/bpf""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/owner-execution/bpf-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/owner-execution/bpf-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/lower.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"","
+u-cpu-pointer-stores-20261011/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"","
+u-cpu-pointer-stores-20261011/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,3,field,admitted,1
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,3,field,errno,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,4,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,4,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,5,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,5,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,6,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,6,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,7,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,7,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,8,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,8,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,9,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,9,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,10,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,10,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=16
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,11,field,admitted,0
+u-cpu-pointer-stores-20261011/field-reads/bpf/control.log.gz,11,field,errno,16
+u-cpu-pointer-stores-20261011/field-reads/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/native-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/native-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/bpf-initramfs.gz
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/field-reads/bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-pointer-stores-20261011/field-reads/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/host""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/host.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/lower.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"","
+u-cpu-pointer-stores-20261011/field-reads/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"","
+u-cpu-pointer-stores-20261011/field-reads/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-pointer-stores-20261011/field-reads/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/native-object.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-pointer-stores-20261011/field-reads/native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/field-reads/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/llc.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-pointer-stores-20261011/field-reads/llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-pointer-stores-20261011/field-reads/llc.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/field-reads/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/source.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/bpf""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-reads/bpf-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-reads/bpf-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/6986-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-cpu-pointer-stores/units/6986.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/3237.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7527.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7533.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/6986-linked.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/6986-link.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,.length,4
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[0].function,ftrace_filter_pid_sched_switch_probe
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[0].stage,compiled
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[0].diagnostic,
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[1].function,ignore_task_cpu
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[1].stage,assembly-requirements
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[1].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ignore_task_cpu at line 2148263335
+"
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[2].function,event_filter_pid_sched_switch_probe_pre
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[2].stage,compiled
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[2].diagnostic,
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[3].function,ignore_task_cpu.8189
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[3].stage,assembly-requirements
+u-cpu-pointer-stores-20261011/core-preparation.json.gz,0,json,[3].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ignore_task_cpu.8189 at line 2149497660
+"
+u-cpu-pointer-stores-20261011/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-object.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-pointer-stores-20261011/native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/field-rebuild.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-cpu-pointer-stores/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/field-rebuild.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/field-rebuild.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/field-rebuild.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/7758-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-7758/types.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-7758/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-7758/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-pointer-stores/load-7758/sites""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7758-fields.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/llc.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-pointer-stores-20261011/llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-pointer-stores-20261011/llc.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/6986-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/6986-linked.bc"", ""--entry"", ""ftrace_filter_pid_sched_switch_probe"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/6986-driver.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/6986-driver.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/7758-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-pointer-stores/products/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7758-linked.bc"", ""--entry"", ""event_filter_pid_sched_switch_probe_pre"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7758-driver.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7758-driver.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/source.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/7767-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-cpu-pointer-stores/units/7767.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/3237.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7527.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7533.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7767-linked.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7767-link.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/bpf""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/bpf-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/bpf-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,rows,2048
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns.length,6
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[0],cpu
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[1],case
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[2],contract
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[3],return
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[4],errors
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,columns[5],bytes
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/native-base/bpf/effects.csv.gz,0,json,small_rows.length,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,3,observation,text,CONTROL static admitted=1 errno=0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,3,field,admitted,1
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,3,field,errno,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,4,observation,text,CONTROL trusted admitted=1 errno=0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,4,field,admitted,1
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,4,field,errno,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,5,observation,text,CONTROL untrusted admitted=0 errno=13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,5,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,5,field,errno,13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,6,observation,text,CONTROL missing admitted=0 errno=13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,6,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,6,field,errno,13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,7,observation,text,CONTROL other admitted=0 errno=13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,7,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,7,field,errno,13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,8,observation,text,CONTROL null admitted=0 errno=13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,8,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,8,field,errno,13
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,9,observation,text,CONTROL scalar admitted=0 errno=22
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,9,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,9,field,errno,22
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,10,observation,text,CONTROL selected admitted=0 errno=22
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,10,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,10,field,errno,22
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,11,observation,text,CONTROL pointer_value admitted=0 errno=22
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,11,field,admitted,0
+u-cpu-pointer-stores-20261011/native-base/bpf/control.log.gz,11,field,errno,22
+u-cpu-pointer-stores-20261011/native-base/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/native-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/native-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/bpf-initramfs.gz
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/native-base/bpf-command.json.gz,0,json,image_sha256,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+u-cpu-pointer-stores-20261011/native-base/host.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-pointer-stores/host""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/host.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/differential.json.gz,0,json,records,2048
+u-cpu-pointer-stores-20261011/native-base/differential.json.gz,0,json,differences,0
+u-cpu-pointer-stores-20261011/native-base/differential.json.gz,0,json,annotations_added,0
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv.length,16
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[3],host
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[4],-smp
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[5],4
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[6],-m
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[7],1024
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-pointer-stores/native-initramfs.gz
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[12],-append
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-pointer-stores-20261011/native-base/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-pointer-stores-20261011/native-base/lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/lower.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so"","
+u-cpu-pointer-stores-20261011/native-base/lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so"","
+u-cpu-pointer-stores-20261011/native-base/lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-cpu-pointer-stores-20261011/native-base/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/native.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/native-object.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-cpu-pointer-stores-20261011/native-base/native-object.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/native-base/llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/lower.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.o""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/llc.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/llc.log.gz,1,field,mtriple,"bpf"","
+u-cpu-pointer-stores-20261011/native-base/llc.log.gz,1,field,mcpu,"v3"","
+u-cpu-pointer-stores-20261011/native-base/llc.log.gz,1,field,filetype,"obj"","
+u-cpu-pointer-stores-20261011/native-base/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.c"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/source.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/source.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_pointer_stores.cpp"", ""/workspaces/repository/.build/u-gs-field-updates/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/control/bpf""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/native-base/bpf-build.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011/native-base/bpf-build.log.gz,1,field,std,"c++17"","
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,rows,2048
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns.length,6
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[0],cpu
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[1],case
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[2],contract
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[3],return
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[4],errors
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,columns[5],bytes
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/native-base/native/effects.csv.gz,0,json,small_rows.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,.length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].name,reference
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[0],clang-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[1],-target
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[2],bpf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[3],-O1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[4],-g
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[5],-c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[6],.build/u-cpu-pointer-stores/host-global-compat/reference.c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[7],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].argv[8],.build/u-cpu-pointer-stores/host-global-compat/reference.o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[0].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].name,source
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv.length,10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[0],clang-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[1],-emit-llvm
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[2],-target
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[3],x86_64-linux-gnu
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[4],-O1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[5],-g
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[6],-c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[7],.build/u-cpu-pointer-stores/host-global-compat/source.c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[8],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].argv[9],.build/u-cpu-pointer-stores/host-global-compat/source.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[1].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].name,lower
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv.length,7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[0],opt-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[4],.build/u-cpu-pointer-stores/host-global-compat/source.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[5],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].argv[6],.build/u-cpu-pointer-stores/host-global-compat/lower.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[2].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].name,disassemble
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].argv.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].argv[1],.build/u-cpu-pointer-stores/host-global-compat/lower.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].argv[2],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].argv[3],.build/u-cpu-pointer-stores/host-global-compat/lower.ll
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[3].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].name,authority
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv.length,11
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[0],/workspaces/repository/.build/u-cpu-pointer-stores/products/field-tool
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[1],--input
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[2],.build/u-cpu-pointer-stores/host-global-compat/lower.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[3],--btf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[4],.build/u-cpu-pointer-stores/host-global-compat/reference.o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[5],--table
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[6],.build/u-cpu-pointer-stores/host-global-compat/fields.tsv
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[7],--load-table
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[8],.build/u-cpu-pointer-stores/host-global-compat/load.tsv
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[9],--report
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].argv[10],.build/u-cpu-pointer-stores/host-global-compat/sites.tsv
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[4].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].name,repeat
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv.length,7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[0],opt-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[4],.build/u-cpu-pointer-stores/host-global-compat/lower.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[5],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].argv[6],.build/u-cpu-pointer-stores/host-global-compat/repeat.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[5].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].name,repeat-compare
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].argv.length,3
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].argv[0],llvm-diff-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].argv[1],.build/u-cpu-pointer-stores/host-global-compat/lower.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].argv[2],.build/u-cpu-pointer-stores/host-global-compat/repeat.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[6].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].name,mismatch-btf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[0],clang-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[1],-target
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[2],bpf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[3],-O1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[4],-g
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[5],-c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[6],.build/u-cpu-pointer-stores/host-global-compat/mismatch.c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[7],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].argv[8],.build/u-cpu-pointer-stores/host-global-compat/mismatch.o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[7].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].name,mismatch-lower
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv.length,7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[0],opt-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[4],.build/u-cpu-pointer-stores/host-global-compat/source.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[5],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].argv[6],.build/u-cpu-pointer-stores/host-global-compat/mismatch.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[8].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].name,mismatch-disassemble
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].argv.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].argv[0],llvm-dis-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].argv[1],.build/u-cpu-pointer-stores/host-global-compat/mismatch.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].argv[2],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].argv[3],.build/u-cpu-pointer-stores/host-global-compat/mismatch.ll
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[9].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].name,missing-btf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[0],clang-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[1],-target
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[2],bpf
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[3],-O1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[4],-g
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[5],-c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[6],.build/u-cpu-pointer-stores/host-global-compat/missing.c
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[7],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].argv[8],.build/u-cpu-pointer-stores/host-global-compat/missing.o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[10].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].name,missing-descriptor
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv.length,7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[0],opt-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/kop-bindings.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-cpu-pointer-stores/products/assembly.so
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[4],.build/u-cpu-pointer-stores/host-global-compat/source.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[5],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].argv[6],.build/u-cpu-pointer-stores/host-global-compat/missing.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[11].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].name,missing-disassemble
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].argv.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].argv[0],llvm-dis-18
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].argv[1],.build/u-cpu-pointer-stores/host-global-compat/missing.bc
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].argv[2],-o
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].argv[3],.build/u-cpu-pointer-stores/host-global-compat/missing.ll
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/commands.json.gz,0,json,[12].rc,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,rows,8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,columns.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,columns[0],function
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,columns[1],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,columns[2],offset
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,columns[3],size
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows.length,8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[0].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[0][0],write8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[0][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[0][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[0][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[1].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[1][0],write16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[1][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[1][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[1][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[2].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[2][0],write32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[2][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[2][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[2][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[3].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[3][0],write64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[3][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[3][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[3][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[4].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[4][0],register_store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[4][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[4][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[4][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[5].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[5][0],register_store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[5][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[5][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[5][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[6].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[6][0],register_store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[6][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[6][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[6][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[7].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[7][0],register_store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[7][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[7][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/fields.tsv.gz,0,json,small_rows[7][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,.length,16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[0].case,store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[0].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[1].case,store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[1].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[2].case,store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[2].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[3].case,store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[3].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[4].case,refuse-outside
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[4].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[5].case,refuse-negative
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[5].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[6].case,refuse-dynamic
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[6].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[7].case,register-store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[7].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[8].case,register-store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[8].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[9].case,register-store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[9].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[10].case,register-store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[10].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[11].case,typed-pointer-register-store
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[11].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[12].case,exact-source-fields
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[12].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[13].case,idempotent
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[13].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[14].case,refuse-layout-mismatch
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[14].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[15].case,refuse-missing-descriptor
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/checks.json.gz,0,json,[15].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,rows,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns.length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[0],id
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[1],function
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[2],site
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[3],origin
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[4],argument
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[5],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[6],type
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[7],offset
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[8],size
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[9],volatile
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[10],atomic
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[11],status
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,columns[12],field_or_reason
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.status.field,8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.status.unresolved,1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.field_or_reason.byte,2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.field_or_reason.half,2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.field_or_reason.word,2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.field_or_reason.full,2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,counts.field_or_reason.pointer_field,1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[0].id,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[0].function,write8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[0].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[1].id,1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[1].function,write16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[1].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[2].id,2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[2].function,write32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[2].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[3].id,3
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[3].function,write64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[3].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[4].id,7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[4].function,register_store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[4].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[5].id,8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[5].function,register_store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[5].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[6].id,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[6].function,register_store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[6].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[7].id,10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[7].function,register_store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[7].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[8].id,11
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[8].function,pointer_store
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,outcomes[8].status,unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][0],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][1],write8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][7],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][8],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[0][12],byte
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][0],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][1],write16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][7],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][8],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[1][12],half
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][0],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][1],write32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][7],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][8],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[2][12],word
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][0],3
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][1],write64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][7],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[3][12],full
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][0],7
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][1],register_store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][7],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][8],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[4][12],byte
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][0],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][1],register_store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][7],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][8],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[5][12],half
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][0],9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][1],register_store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][7],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][8],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[6][12],word
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][0],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][1],register_store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][5],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][7],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[7][12],full
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][0],11
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][1],pointer_store
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][3],percpu_object
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][4],-1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][5],25
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][6],pointer_container
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][7],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][11],unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/sites.tsv.gz,0,json,small_rows[8][12],pointer_field
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,rows,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,columns.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,columns[0],function
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,columns[1],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,columns[2],offset
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,columns[3],size
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[0].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[0][0],write8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[0][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[0][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[0][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[1].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[1][0],write16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[1][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[1][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[1][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[2].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[2][0],write32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[2][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[2][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[2][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[3].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[3][0],write64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[3][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[3][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[3][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[4].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[4][0],register_store8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[4][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[4][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[4][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[5].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[5][0],register_store16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[5][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[5][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[5][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[6].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[6][0],register_store32
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[6][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[6][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[6][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[7].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[7][0],register_store64
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[7][1],20
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[7][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[7][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[8].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[8][0],pointer_store
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[8][1],25
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[8][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-global-compat/load.tsv.gz,0,json,small_rows[8][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,rows,11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns.length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[0],id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[1],function
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[2],site
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[3],origin
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[4],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[5],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[6],type
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[7],offset
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[8],size
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[9],volatile
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[10],atomic
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[11],status
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,columns[12],field_or_reason
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.status.field,9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.status.unresolved,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.field_or_reason.byte,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.field_or_reason.half,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.field_or_reason.word,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.field_or_reason.full,3
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,counts.field_or_reason.pointer_field,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes.length,11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[0].id,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[0].function,register8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[0].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[1].id,1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[1].function,immediate8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[1].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[2].id,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[2].function,register16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[2].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[3].id,3
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[3].function,immediate16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[3].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[4].id,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[4].function,register32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[4].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[5].id,5
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[5].function,immediate32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[5].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[6].id,6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[6].function,register64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[6].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[7].id,7
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[7].function,immediate64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[7].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[8].id,8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[8].function,loaded
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[8].status,field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[9].id,9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[9].function,pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[9].status,unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[10].id,10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[10].function,null_pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,outcomes[10].status,unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows.length,11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][0],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][1],register8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][7],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][8],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[0][12],byte
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][0],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][1],immediate8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][7],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][8],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[1][12],byte
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][0],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][1],register16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][7],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][8],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[2][12],half
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][0],3
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][1],immediate16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][7],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][8],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[3][12],half
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][0],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][1],register32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][7],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][8],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[4][12],word
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][0],5
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][1],immediate32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][7],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][8],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[5][12],word
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][0],6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][1],register64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][7],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[6][12],full
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][0],7
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][1],immediate64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][7],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[7][12],full
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][0],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][1],loaded
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][3],argument_indirect
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][5],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][6],sample
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][7],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][11],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[8][12],full
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][0],9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][1],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][5],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][6],holder
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][7],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][11],unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[9][12],pointer_field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10].length,13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][0],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][1],null_pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][3],argument
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][4],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][5],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][6],holder
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][7],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][8],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][9],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][11],unresolved
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/sites.tsv.gz,0,json,small_rows[10][12],pointer_field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,rows,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns.length,6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[0],function
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[1],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[2],offset
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[3],size
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[4],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,columns[5],value_obligation
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows.length,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0].length,6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][0],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][1],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][4],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[0][5],maybe_null
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1].length,6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][0],null_pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][1],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][4],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/pointers.tsv.gz,0,json,small_rows[1][5],null
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,.length,18
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[0].case,immediate8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[0].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[1].case,immediate16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[1].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[2].case,immediate32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[2].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[3].case,immediate64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[3].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[4].case,register8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[4].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[5].case,register16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[5].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[6].case,register32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[6].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[7].case,register64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[7].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[8].case,loaded
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[8].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[9].case,pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[9].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[10].case,null_pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[10].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[11].case,refuse-numeric
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[11].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[12].case,refuse-dynamic
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[12].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[13].case,refuse-negative
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[13].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[14].case,refuse-address_space
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[14].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[15].case,exact-formal-and-loaded-fields
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[15].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[16].case,lowered-pointer-and-NULL-writers-stay-nullable
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[16].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[17].case,idempotent
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/summary.json.gz,0,json,[17].passed,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,rows,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns.length,14
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[0],column_1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[1],column_2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[2],column_3
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[3],column_4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[4],column_5
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[5],column_6
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[6],column_7
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[7],column_8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[8],column_9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[9],column_10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[10],column_11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[11],column_12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[12],column_13
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,columns[13],column_14
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,header_recognized,false
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,schema_known,false
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,schema_source,unknown
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows.length,2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0].length,14
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][0],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][1],type
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][2],field
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][3],offset
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][4],writes
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][5],nulls
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][6],maybe
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][7],nonnull_candidates
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][8],initializers
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][9],unknown_writers
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][10],candidate_nonnull
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][11],effective_nullable
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][12],proof_obligation
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[0][13],integer_addresses
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1].length,14
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][0],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][1],holder
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][2],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][3],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][4],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][5],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][6],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][7],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][8],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][9],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][10],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][11],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][12],verify_all_writers_and_construction_publication
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/nullability.tsv.gz,0,json,small_rows[1][13],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,rows,9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,columns.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,columns[0],function
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,columns[1],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,columns[2],offset
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,columns[3],size
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows.length,9
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[0].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[0][0],register8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[0][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[0][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[0][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[1].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[1][0],immediate8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[1][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[1][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[1][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[2].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[2][0],register16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[2][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[2][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[2][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[3].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[3][0],immediate16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[3][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[3][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[3][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[4].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[4][0],register32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[4][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[4][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[4][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[5].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[5][0],immediate32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[5][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[5][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[5][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[6].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[6][0],register64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[6][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[6][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[6][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[7].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[7][0],immediate64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[7][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[7][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[7][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[8].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[8][0],loaded
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[8][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[8][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/scalar.tsv.gz,0,json,small_rows[8][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,rows,11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,columns.length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,columns[0],function
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,columns[1],btf_id
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,columns[2],offset
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,columns[3],size
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows.length,11
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[0].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[0][0],register8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[0][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[0][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[0][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[1].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[1][0],immediate8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[1][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[1][2],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[1][3],1
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[2].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[2][0],register16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[2][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[2][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[2][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[3].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[3][0],immediate16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[3][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[3][2],10
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[3][3],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[4].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[4][0],register32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[4][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[4][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[4][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[5].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[5][0],immediate32
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[5][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[5][2],12
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[5][3],4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[6].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[6][0],register64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[6][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[6][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[6][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[7].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[7][0],immediate64
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[7][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[7][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[7][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[8].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[8][0],loaded
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[8][1],2
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[8][2],16
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[8][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[9].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[9][0],pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[9][1],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[9][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[9][3],8
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[10].length,4
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[10][0],null_pointer
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[10][1],42
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[10][2],0
+u-cpu-pointer-stores-20261011/artifacts/host-pointer-facts/load.tsv.gz,0,json,small_rows[10][3],8
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,rows,6
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns.length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[0],id
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[1],function
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[2],callees
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[3],indirect
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,columns[4],assembly
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows.length,6
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][0],5784
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][1],__srcu_read_unlock
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][2],
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[0][4],2
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][0],6986
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][1],ftrace_filter_pid_sched_switch_probe
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][2],trace_ignore_this_task
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[1][4],2
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2][0],7000
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2][1],ignore_task_cpu
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2][2],"do_no_restart_syscall,trace_ignore_this_task"
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[2][4],3
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3][0],7758
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3][1],event_filter_pid_sched_switch_probe_pre
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3][2],trace_pid_list_is_set
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[3][4],1
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4][0],7767
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4][1],ignore_task_cpu.8189
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4][2],"do_no_restart_syscall,trace_ignore_this_task"
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[4][4],2
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5].length,5
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5][0],11528
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5][1],__mod_zone_page_state
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5][2],
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5][3],0
+u-cpu-pointer-stores-20261011/artifacts/units/functions-0.tsv.gz,0,json,small_rows[5][4],5
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,rows,3
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns.length,5
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns[0],id
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns[1],function
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns[2],callees
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns[3],indirect
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,columns[4],assembly
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,malformed_rows,0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,header_recognized,true
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,preface.length,0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,schema_known,true
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,schema_source,named header
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,outcomes.length,0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows.length,3
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0].length,5
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0][0],3237
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0][1],do_no_restart_syscall
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0][2],
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0][3],0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[0][4],0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1].length,5
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1][0],7527
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1][1],trace_ignore_this_task
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1][2],trace_pid_list_is_set
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1][3],0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[1][4],0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2].length,5
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2][0],7533
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2][1],trace_pid_list_is_set
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2][2],
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2][3],0
+u-cpu-pointer-stores-20261011/artifacts/dependencies/functions-0.tsv.gz,0,json,small_rows[2][4],5
+u-cpu-pointer-stores-20261011/7758-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-cpu-pointer-stores/units/7758.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/3237.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7527.bc"", ""/workspaces/repository/.build/u-cpu-pointer-stores/dependencies/7533.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-pointer-stores/7758-linked.bc""], ""rc"": 0}"
+u-cpu-pointer-stores-20261011/7758-link.log.gz,1,json_log_field,rc,0
+u-cpu-pointer-stores-20261011.tar.gz:artifact-counts,0,json,regular_files,360
+u-cpu-pointer-stores-20261011.tar.gz:artifact-counts,0,json,member_bytes,5741595
+u-cpu-pointer-stores-20261011.tar.gz:artifact-counts,0,json,extensions..gz,360

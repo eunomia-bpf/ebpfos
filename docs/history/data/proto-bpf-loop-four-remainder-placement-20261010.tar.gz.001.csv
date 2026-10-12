@@ -1,0 +1,1073 @@
+member,line_in_preview,record,key,value
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,.length,6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].bound,34
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].same_form_reference,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].unequal_guard_byte_offsets,76;84
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].compiler_command_reads,49: r1 = *(u8 *)(r7 + 0x1800); 90: r1 = *(u8 *)(r7 + 0x1801); 148: r1 = *(u8 *)(r7 + 0x1802); 213: r1 = *(u8 *)(r7 + 0x0); 252: r1 = *(u8 *)(r7 + 0x1); 291: r1 = *(u8 *)(r7 + 0x2); 329: r1 = *(u8 *)(r7 + 0x3)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].compiler_branches,1: if r1 != 0x27 goto +0x14e; 10: if r1 < -0x22 goto +0xa3; 16: if r8 == 0x0 goto +0x8c; 24: if r3 s> 0x3 goto +0x4; 25: if r3 s> 0x1 goto +0x7; 26: if r3 == 0x0 goto +0xc; 28: goto +0x11; 29: if r3 s> 0x5 goto +0x6; 30: if r3 == 0x4 goto +0xa; 32: goto +0xd; 33: if r3 == 0x2 goto +0x9; 35: goto +0xa; 36: if r3 == 0x6 goto +0x8; 38: goto +0x7; 40: goto +0x5; 42: goto +0x3; 44: goto +0x1; 53: if w1 == 0x0 goto +0x1; 56: if r8 == 0x1 goto +0x64; 66: if r3 s> 0x3 goto +0x4; 67: if r3 s> 0x1 goto +0x7; 68: if r3 == 0x0 goto +0xc; 70: goto +0x11; 71: if r3 s> 0x5 goto +0x6; 72: if r3 == 0x4 goto +0xa; 74: goto +0xd; 75: if r3 == 0x2 goto +0x9; 77: goto +0xa; 78: if r3 == 0x6 goto +0x8; 80: goto +0x7; 82: goto +0x5; 84: goto +0x3; 86: goto +0x1; 94: if w1 == 0x0 goto +0x1; 102: if r8 != 0x3 goto +0x36; 112: if r3 s> 0x3 goto +0x5; 113: if r3 s> 0x1 goto +0x9; 114: if r3 == 0x0 goto +0x10; 117: goto +0x18; 118: if r3 s> 0x5 goto +0x8; 119: if r3 == 0x4 goto +0xe; 122: goto +0x13; 123: if r3 == 0x2 goto +0xd; 126: goto +0xf; 127: if r3 == 0x6 goto +0xc; 130: goto +0xb; 133: goto +0x8; 136: goto +0x5; 139: goto +0x2; 151: if w1 == 0x0 goto +0x2; 157: if r2 < 0x4 goto +0x10; 160: goto +0x11; 173: if r2 != 0x0 goto +0x4; 177: goto +0x9e; 190: if r3 s> 0x3 goto +0x4; 191: if r3 s> 0x1 goto +0x7; 192: if r3 == 0x0 goto +0xc; 194: goto +0x11; 195: if r3 s> 0x5 goto +0x6; 196: if r3 == 0x4 goto +0xa; 198: goto +0xd; 199: if r3 == 0x2 goto +0x9; 201: goto +0xa; 202: if r3 == 0x6 goto +0x8; 204: goto +0x7; 206: goto +0x5; 208: goto +0x3; 210: goto +0x1; 216: if w1 == 0x0 goto +0x1; 229: if r3 s> 0x3 goto +0x4; 230: if r3 s> 0x1 goto +0x7; 231: if r3 == 0x0 goto +0xc; 233: goto +0x11; 234: if r3 s> 0x5 goto +0x6; 235: if r3 == 0x4 goto +0xa; 237: goto +0xd; 238: if r3 == 0x2 goto +0x9; 240: goto +0xa; 241: if r3 == 0x6 goto +0x8; 243: goto +0x7; 245: goto +0x5; 247: goto +0x3; 249: goto +0x1; 255: if w1 == 0x0 goto +0x1; 268: if r3 s> 0x3 goto +0x4; 269: if r3 s> 0x1 goto +0x7; 270: if r3 == 0x0 goto +0xc; 272: goto +0x11; 273: if r3 s> 0x5 goto +0x6; 274: if r3 == 0x4 goto +0xa; 276: goto +0xd; 277: if r3 == 0x2 goto +0x9; 279: goto +0xa; 280: if r3 == 0x6 goto +0x8; 282: goto +0x7; 284: goto +0x5; 286: goto +0x3; 288: goto +0x1; 294: if w1 == 0x0 goto +0x1; 307: if r3 s> 0x3 goto +0x4; 308: if r3 s> 0x1 goto +0x7; 309: if r3 == 0x0 goto +0xc; 311: goto +0x11; 312: if r3 s> 0x5 goto +0x6; 313: if r3 == 0x4 goto +0xa; 315: goto +0xd; 316: if r3 == 0x2 goto +0x9; 318: goto +0xa; 319: if r3 == 0x6 goto +0x8; 321: goto +0x7; 323: goto +0x5; 325: goto +0x3; 327: goto +0x1; 333: if w1 == 0x0 goto -0xad; 335: goto -0xaf
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].compiler_arithmetic,9: r1 += -0x23; 14: r7 += 0x1800; 55: r7 += 0x1801; 58: r1 *= 0x18; 61: r3 += r1; 96: w3 += w9; 97: r0 += r6; 98: r7 += 0x1802; 104: r9 *= 0x18; 107: r3 += r9; 152: w3 += -0x1; 154: r6 += r8; 155: r7 += 0x1803; 158: r2 >>= 0x2; 162: r6 += r1; 164: r6 += r1; 166: r6 += r1; 167: w9 += w8; 168: r6 += r0; 169: r7 += 0x4; 171: r2 += -0x1; 182: r1 *= 0x18; 185: r3 += r1; 218: w8 += w9; 221: r1 *= 0x18; 224: r3 += r1; 257: w9 += w8; 260: r1 *= 0x18; 263: r3 += r1; 296: w8 += w9; 299: r1 *= 0x18; 302: r3 += r1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].compiler_stack_accesses,17: *(u64 *)(r10 - 0x8) = r2; 52: r2 = *(u64 *)(r10 - 0x8); 93: r2 = *(u64 *)(r10 - 0x8); 150: r2 = *(u64 *)(r10 - 0x8); 161: r1 = *(u64 *)(r10 - 0x10); 163: r1 = *(u64 *)(r10 - 0x18); 165: r1 = *(u64 *)(r10 - 0x20); 178: *(u64 *)(r10 - 0x10) = r1; 179: *(u64 *)(r10 - 0x8) = r2; 251: *(u64 *)(r10 - 0x18) = r0; 290: *(u64 *)(r10 - 0x20) = r0; 332: r2 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].stack_loads,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].stack_stores,5
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].inbounds_runtime_constant_operands,11
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].inbounds_debug_constant_operands,6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].prior_entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].equal_prior_unlinked_text,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].equal_prior_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].verifier_log_bytes,72349
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].detailed_trace,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_guard,"10: (a5) if r1 < 0xffffffde goto pc+163       ; R1=scalar(id=2-35,smin=smin32=-34,smax=smax32=-1,umin=0xffffffffffffffde,umin32=0xffffffde,var_off=(0xffffffffffffffc0; 0x3f)) R2=scalar(id=2,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=34,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_count_mask,"7: (57) r2 &= 255                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_remainder,"15: (57) r8 &= 3                      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_loop_guard,"157: (a5) if r2 < 0x4 goto pc+16      ; R2=scalar(id=5,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=34,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_quotient,"158: (77) r2 >>= 2                    ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_loop_decrement,"171: (07) r2 += -1                    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_verifier_loop_continuation,"173: (55) if r2 != 0x0 goto pc+4      ; R1=scalar(id=67994) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R7=map_value(ks=4,vs=6424,imm=6149) R9=251 R10=fp0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[0].verifier_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].bound,35
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].same_form_reference,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].unequal_guard_byte_offsets,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].compiler_command_reads,49: r1 = *(u8 *)(r7 + 0x1800); 90: r1 = *(u8 *)(r7 + 0x1801); 148: r1 = *(u8 *)(r7 + 0x1802); 213: r1 = *(u8 *)(r7 + 0x0); 252: r1 = *(u8 *)(r7 + 0x1); 291: r1 = *(u8 *)(r7 + 0x2); 329: r1 = *(u8 *)(r7 + 0x3)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].compiler_branches,1: if r1 != 0x27 goto +0x14e; 10: if r1 < -0x23 goto +0xa3; 16: if r8 == 0x0 goto +0x8c; 24: if r3 s> 0x3 goto +0x4; 25: if r3 s> 0x1 goto +0x7; 26: if r3 == 0x0 goto +0xc; 28: goto +0x11; 29: if r3 s> 0x5 goto +0x6; 30: if r3 == 0x4 goto +0xa; 32: goto +0xd; 33: if r3 == 0x2 goto +0x9; 35: goto +0xa; 36: if r3 == 0x6 goto +0x8; 38: goto +0x7; 40: goto +0x5; 42: goto +0x3; 44: goto +0x1; 53: if w1 == 0x0 goto +0x1; 56: if r8 == 0x1 goto +0x64; 66: if r3 s> 0x3 goto +0x4; 67: if r3 s> 0x1 goto +0x7; 68: if r3 == 0x0 goto +0xc; 70: goto +0x11; 71: if r3 s> 0x5 goto +0x6; 72: if r3 == 0x4 goto +0xa; 74: goto +0xd; 75: if r3 == 0x2 goto +0x9; 77: goto +0xa; 78: if r3 == 0x6 goto +0x8; 80: goto +0x7; 82: goto +0x5; 84: goto +0x3; 86: goto +0x1; 94: if w1 == 0x0 goto +0x1; 102: if r8 != 0x3 goto +0x36; 112: if r3 s> 0x3 goto +0x5; 113: if r3 s> 0x1 goto +0x9; 114: if r3 == 0x0 goto +0x10; 117: goto +0x18; 118: if r3 s> 0x5 goto +0x8; 119: if r3 == 0x4 goto +0xe; 122: goto +0x13; 123: if r3 == 0x2 goto +0xd; 126: goto +0xf; 127: if r3 == 0x6 goto +0xc; 130: goto +0xb; 133: goto +0x8; 136: goto +0x5; 139: goto +0x2; 151: if w1 == 0x0 goto +0x2; 157: if r2 < 0x4 goto +0x10; 160: goto +0x11; 173: if r2 != 0x0 goto +0x4; 177: goto +0x9e; 190: if r3 s> 0x3 goto +0x4; 191: if r3 s> 0x1 goto +0x7; 192: if r3 == 0x0 goto +0xc; 194: goto +0x11; 195: if r3 s> 0x5 goto +0x6; 196: if r3 == 0x4 goto +0xa; 198: goto +0xd; 199: if r3 == 0x2 goto +0x9; 201: goto +0xa; 202: if r3 == 0x6 goto +0x8; 204: goto +0x7; 206: goto +0x5; 208: goto +0x3; 210: goto +0x1; 216: if w1 == 0x0 goto +0x1; 229: if r3 s> 0x3 goto +0x4; 230: if r3 s> 0x1 goto +0x7; 231: if r3 == 0x0 goto +0xc; 233: goto +0x11; 234: if r3 s> 0x5 goto +0x6; 235: if r3 == 0x4 goto +0xa; 237: goto +0xd; 238: if r3 == 0x2 goto +0x9; 240: goto +0xa; 241: if r3 == 0x6 goto +0x8; 243: goto +0x7; 245: goto +0x5; 247: goto +0x3; 249: goto +0x1; 255: if w1 == 0x0 goto +0x1; 268: if r3 s> 0x3 goto +0x4; 269: if r3 s> 0x1 goto +0x7; 270: if r3 == 0x0 goto +0xc; 272: goto +0x11; 273: if r3 s> 0x5 goto +0x6; 274: if r3 == 0x4 goto +0xa; 276: goto +0xd; 277: if r3 == 0x2 goto +0x9; 279: goto +0xa; 280: if r3 == 0x6 goto +0x8; 282: goto +0x7; 284: goto +0x5; 286: goto +0x3; 288: goto +0x1; 294: if w1 == 0x0 goto +0x1; 307: if r3 s> 0x3 goto +0x4; 308: if r3 s> 0x1 goto +0x7; 309: if r3 == 0x0 goto +0xc; 311: goto +0x11; 312: if r3 s> 0x5 goto +0x6; 313: if r3 == 0x4 goto +0xa; 315: goto +0xd; 316: if r3 == 0x2 goto +0x9; 318: goto +0xa; 319: if r3 == 0x6 goto +0x8; 321: goto +0x7; 323: goto +0x5; 325: goto +0x3; 327: goto +0x1; 333: if w1 == 0x0 goto -0xad; 335: goto -0xaf
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].compiler_arithmetic,9: r1 += -0x24; 14: r7 += 0x1800; 55: r7 += 0x1801; 58: r1 *= 0x18; 61: r3 += r1; 96: w3 += w9; 97: r0 += r6; 98: r7 += 0x1802; 104: r9 *= 0x18; 107: r3 += r9; 152: w3 += -0x1; 154: r6 += r8; 155: r7 += 0x1803; 158: r2 >>= 0x2; 162: r6 += r1; 164: r6 += r1; 166: r6 += r1; 167: w9 += w8; 168: r6 += r0; 169: r7 += 0x4; 171: r2 += -0x1; 182: r1 *= 0x18; 185: r3 += r1; 218: w8 += w9; 221: r1 *= 0x18; 224: r3 += r1; 257: w9 += w8; 260: r1 *= 0x18; 263: r3 += r1; 296: w8 += w9; 299: r1 *= 0x18; 302: r3 += r1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].compiler_stack_accesses,17: *(u64 *)(r10 - 0x8) = r2; 52: r2 = *(u64 *)(r10 - 0x8); 93: r2 = *(u64 *)(r10 - 0x8); 150: r2 = *(u64 *)(r10 - 0x8); 161: r1 = *(u64 *)(r10 - 0x10); 163: r1 = *(u64 *)(r10 - 0x18); 165: r1 = *(u64 *)(r10 - 0x20); 178: *(u64 *)(r10 - 0x10) = r1; 179: *(u64 *)(r10 - 0x8) = r2; 251: *(u64 *)(r10 - 0x18) = r0; 290: *(u64 *)(r10 - 0x20) = r0; 332: r2 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].stack_loads,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].stack_stores,5
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].inbounds_runtime_constant_operands,11
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].inbounds_debug_constant_operands,6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].prior_entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].equal_prior_unlinked_text,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].equal_prior_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].verifier_log_bytes,72349
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].detailed_trace,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_guard,"10: (a5) if r1 < 0xffffffdd goto pc+163       ; R1=scalar(id=2-36,smin=smin32=-35,smax=smax32=-1,umin=0xffffffffffffffdd,umin32=0xffffffdd,var_off=(0xffffffffffffffc0; 0x3f)) R2=scalar(id=2,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_count_mask,"7: (57) r2 &= 255                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_remainder,"15: (57) r8 &= 3                      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_loop_guard,"157: (a5) if r2 < 0x4 goto pc+16      ; R2=scalar(id=5,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_quotient,"158: (77) r2 >>= 2                    ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_loop_decrement,"171: (07) r2 += -1                    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_verifier_loop_continuation,"173: (55) if r2 != 0x0 goto pc+4      ; R1=scalar(id=67994) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R7=map_value(ks=4,vs=6424,imm=6149) R9=251 R10=fp0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[1].verifier_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].bound,36
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].same_form_reference,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].unequal_guard_byte_offsets,76;84
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].compiler_command_reads,49: r1 = *(u8 *)(r7 + 0x1800); 90: r1 = *(u8 *)(r7 + 0x1801); 148: r1 = *(u8 *)(r7 + 0x1802); 213: r1 = *(u8 *)(r7 + 0x0); 252: r1 = *(u8 *)(r7 + 0x1); 291: r1 = *(u8 *)(r7 + 0x2); 329: r1 = *(u8 *)(r7 + 0x3)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].compiler_branches,1: if r1 != 0x27 goto +0x14e; 10: if r1 < -0x24 goto +0xa3; 16: if r8 == 0x0 goto +0x8c; 24: if r3 s> 0x3 goto +0x4; 25: if r3 s> 0x1 goto +0x7; 26: if r3 == 0x0 goto +0xc; 28: goto +0x11; 29: if r3 s> 0x5 goto +0x6; 30: if r3 == 0x4 goto +0xa; 32: goto +0xd; 33: if r3 == 0x2 goto +0x9; 35: goto +0xa; 36: if r3 == 0x6 goto +0x8; 38: goto +0x7; 40: goto +0x5; 42: goto +0x3; 44: goto +0x1; 53: if w1 == 0x0 goto +0x1; 56: if r8 == 0x1 goto +0x64; 66: if r3 s> 0x3 goto +0x4; 67: if r3 s> 0x1 goto +0x7; 68: if r3 == 0x0 goto +0xc; 70: goto +0x11; 71: if r3 s> 0x5 goto +0x6; 72: if r3 == 0x4 goto +0xa; 74: goto +0xd; 75: if r3 == 0x2 goto +0x9; 77: goto +0xa; 78: if r3 == 0x6 goto +0x8; 80: goto +0x7; 82: goto +0x5; 84: goto +0x3; 86: goto +0x1; 94: if w1 == 0x0 goto +0x1; 102: if r8 != 0x3 goto +0x36; 112: if r3 s> 0x3 goto +0x5; 113: if r3 s> 0x1 goto +0x9; 114: if r3 == 0x0 goto +0x10; 117: goto +0x18; 118: if r3 s> 0x5 goto +0x8; 119: if r3 == 0x4 goto +0xe; 122: goto +0x13; 123: if r3 == 0x2 goto +0xd; 126: goto +0xf; 127: if r3 == 0x6 goto +0xc; 130: goto +0xb; 133: goto +0x8; 136: goto +0x5; 139: goto +0x2; 151: if w1 == 0x0 goto +0x2; 157: if r2 < 0x4 goto +0x10; 160: goto +0x11; 173: if r2 != 0x0 goto +0x4; 177: goto +0x9e; 190: if r3 s> 0x3 goto +0x4; 191: if r3 s> 0x1 goto +0x7; 192: if r3 == 0x0 goto +0xc; 194: goto +0x11; 195: if r3 s> 0x5 goto +0x6; 196: if r3 == 0x4 goto +0xa; 198: goto +0xd; 199: if r3 == 0x2 goto +0x9; 201: goto +0xa; 202: if r3 == 0x6 goto +0x8; 204: goto +0x7; 206: goto +0x5; 208: goto +0x3; 210: goto +0x1; 216: if w1 == 0x0 goto +0x1; 229: if r3 s> 0x3 goto +0x4; 230: if r3 s> 0x1 goto +0x7; 231: if r3 == 0x0 goto +0xc; 233: goto +0x11; 234: if r3 s> 0x5 goto +0x6; 235: if r3 == 0x4 goto +0xa; 237: goto +0xd; 238: if r3 == 0x2 goto +0x9; 240: goto +0xa; 241: if r3 == 0x6 goto +0x8; 243: goto +0x7; 245: goto +0x5; 247: goto +0x3; 249: goto +0x1; 255: if w1 == 0x0 goto +0x1; 268: if r3 s> 0x3 goto +0x4; 269: if r3 s> 0x1 goto +0x7; 270: if r3 == 0x0 goto +0xc; 272: goto +0x11; 273: if r3 s> 0x5 goto +0x6; 274: if r3 == 0x4 goto +0xa; 276: goto +0xd; 277: if r3 == 0x2 goto +0x9; 279: goto +0xa; 280: if r3 == 0x6 goto +0x8; 282: goto +0x7; 284: goto +0x5; 286: goto +0x3; 288: goto +0x1; 294: if w1 == 0x0 goto +0x1; 307: if r3 s> 0x3 goto +0x4; 308: if r3 s> 0x1 goto +0x7; 309: if r3 == 0x0 goto +0xc; 311: goto +0x11; 312: if r3 s> 0x5 goto +0x6; 313: if r3 == 0x4 goto +0xa; 315: goto +0xd; 316: if r3 == 0x2 goto +0x9; 318: goto +0xa; 319: if r3 == 0x6 goto +0x8; 321: goto +0x7; 323: goto +0x5; 325: goto +0x3; 327: goto +0x1; 333: if w1 == 0x0 goto -0xad; 335: goto -0xaf
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].compiler_arithmetic,9: r1 += -0x25; 14: r7 += 0x1800; 55: r7 += 0x1801; 58: r1 *= 0x18; 61: r3 += r1; 96: w3 += w9; 97: r0 += r6; 98: r7 += 0x1802; 104: r9 *= 0x18; 107: r3 += r9; 152: w3 += -0x1; 154: r6 += r8; 155: r7 += 0x1803; 158: r2 >>= 0x2; 162: r6 += r1; 164: r6 += r1; 166: r6 += r1; 167: w9 += w8; 168: r6 += r0; 169: r7 += 0x4; 171: r2 += -0x1; 182: r1 *= 0x18; 185: r3 += r1; 218: w8 += w9; 221: r1 *= 0x18; 224: r3 += r1; 257: w9 += w8; 260: r1 *= 0x18; 263: r3 += r1; 296: w8 += w9; 299: r1 *= 0x18; 302: r3 += r1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].compiler_stack_accesses,17: *(u64 *)(r10 - 0x8) = r2; 52: r2 = *(u64 *)(r10 - 0x8); 93: r2 = *(u64 *)(r10 - 0x8); 150: r2 = *(u64 *)(r10 - 0x8); 161: r1 = *(u64 *)(r10 - 0x10); 163: r1 = *(u64 *)(r10 - 0x18); 165: r1 = *(u64 *)(r10 - 0x20); 178: *(u64 *)(r10 - 0x10) = r1; 179: *(u64 *)(r10 - 0x8) = r2; 251: *(u64 *)(r10 - 0x18) = r0; 290: *(u64 *)(r10 - 0x20) = r0; 332: r2 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].stack_loads,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].stack_stores,5
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].inbounds_runtime_constant_operands,11
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].inbounds_debug_constant_operands,6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].prior_entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].equal_prior_unlinked_text,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].equal_prior_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].verifier_log_bytes,88691
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].detailed_trace,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_guard,"10: (a5) if r1 < 0xffffffdc goto pc+163       ; R1=scalar(id=2-37,smin=smin32=-36,smax=smax32=-1,umin=0xffffffffffffffdc,umin32=0xffffffdc,var_off=(0xffffffffffffffc0; 0x3f)) R2=scalar(id=2,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=36,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_count_mask,"7: (57) r2 &= 255                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_remainder,"15: (57) r8 &= 3                      ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_loop_guard,"157: (a5) if r2 < 0x4 goto pc+16      ; R2=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=36,var_off=(0x0; 0x3f))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_quotient,"158: (77) r2 >>= 2                    ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_loop_decrement,"171: (07) r2 += -1                    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_verifier_loop_continuation,"173: (55) if r2 != 0x0 goto pc+4      ; R1=scalar(id=73410) R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf)) R7=map_value(ks=4,vs=6424,imm=6151) R9=1 R10=fp0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[2].verifier_tail,"304: (79) r2 = *(u64 *)(r3 +8)        ; R2=scalar() R3=map_value(ks=4,vs=6424,imm=5760)
+; unsigned long selected = data.inputs[index].selector & (CALLERS - 1); @ entries.c:20
+305: (79) r3 = *(u64 *)(r3 +16)       ; R3=scalar()
+306: (57) r3 &= 7                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:21
+307: (65) if r3 s> 0x3 goto pc+4      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+308: (65) if r3 s> 0x1 goto pc+7      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+309: (15) if r3 == 0x0 goto pc+12     ; R3=1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 53 total_states 29088 peak_states 1208 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].bound,34
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].same_form_reference,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].unequal_guard_byte_offsets,76;84
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].compiler_command_reads,91: r1 = *(u8 *)(r1 + 0x0); 131: r1 = *(u8 *)(r1 + 0x1); 171: r1 = *(u8 *)(r1 + 0x2); 210: r1 = *(u8 *)(r1 + 0x3); 236: r1 = *(u8 *)(r1 + 0x0); 283: r2 = *(u8 *)(r1 + 0x1); 322: r1 = *(u8 *)(r1 + 0x2)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].compiler_branches,1: if r1 != 0x27 goto +0x146; 10: if r1 < -0x22 goto +0x13a; 18: if r7 < 0x4 goto +0x16; 26: goto +0x1e; 40: if r7 != 0x0 goto +0x10; 42: if r1 == 0x0 goto +0x11a; 52: if r3 s> 0x3 goto +0xa4; 53: if r3 s> 0x1 goto +0xa7; 54: if r3 == 0x0 goto +0xac; 56: goto +0xb1; 67: if r3 s> 0x3 goto +0x4; 68: if r3 s> 0x1 goto +0x7; 69: if r3 == 0x0 goto +0xc; 71: goto +0x11; 72: if r3 s> 0x5 goto +0x6; 73: if r3 == 0x4 goto +0xa; 75: goto +0xd; 76: if r3 == 0x2 goto +0x9; 78: goto +0xa; 79: if r3 == 0x6 goto +0x8; 81: goto +0x7; 83: goto +0x5; 85: goto +0x3; 87: goto +0x1; 94: if w1 == 0x0 goto +0x1; 107: if r3 s> 0x3 goto +0x4; 108: if r3 s> 0x1 goto +0x7; 109: if r3 == 0x0 goto +0xc; 111: goto +0x11; 112: if r3 s> 0x5 goto +0x6; 113: if r3 == 0x4 goto +0xa; 115: goto +0xd; 116: if r3 == 0x2 goto +0x9; 118: goto +0xa; 119: if r3 == 0x6 goto +0x8; 121: goto +0x7; 123: goto +0x5; 125: goto +0x3; 127: goto +0x1; 134: if w1 == 0x0 goto +0x1; 147: if r3 s> 0x3 goto +0x4; 148: if r3 s> 0x1 goto +0x7; 149: if r3 == 0x0 goto +0xc; 151: goto +0x11; 152: if r3 s> 0x5 goto +0x6; 153: if r3 == 0x4 goto +0xa; 155: goto +0xd; 156: if r3 == 0x2 goto +0x9; 158: goto +0xa; 159: if r3 == 0x6 goto +0x8; 161: goto +0x7; 163: goto +0x5; 165: goto +0x3; 167: goto +0x1; 174: if w1 == 0x0 goto +0x1; 187: if r3 s> 0x3 goto +0x4; 188: if r3 s> 0x1 goto +0x7; 189: if r3 == 0x0 goto +0xc; 191: goto +0x11; 192: if r3 s> 0x5 goto +0x6; 193: if r3 == 0x4 goto +0xa; 195: goto +0xd; 196: if r3 == 0x2 goto +0x9; 198: goto +0xa; 199: if r3 == 0x6 goto +0x8; 201: goto +0x7; 203: goto +0x5; 205: goto +0x3; 207: goto +0x1; 214: if w1 == 0x0 goto -0xbc; 216: goto -0xbe; 217: if r3 s> 0x5 goto +0x6; 218: if r3 == 0x4 goto +0xa; 220: goto +0xd; 221: if r3 == 0x2 goto +0x9; 223: goto +0xa; 224: if r3 == 0x6 goto +0x8; 226: goto +0x7; 228: goto +0x5; 230: goto +0x3; 232: goto +0x1; 239: if w1 == 0x0 goto +0x1; 244: if r1 == 0x1 goto +0x50; 256: if r3 s> 0x3 goto +0x5; 258: if r3 s> 0x1 goto +0x8; 259: if r3 == 0x0 goto +0xd; 261: goto +0x12; 263: if r3 s> 0x5 goto +0x6; 264: if r3 == 0x4 goto +0xa; 266: goto +0xd; 267: if r3 == 0x2 goto +0x9; 269: goto +0xa; 270: if r3 == 0x6 goto +0x8; 272: goto +0x7; 274: goto +0x5; 276: goto +0x3; 278: goto +0x1; 284: if r8 != 0x3 goto +0x28; 287: if w2 == 0x0 goto +0x1; 299: if r3 s> 0x3 goto +0x4; 300: if r3 s> 0x1 goto +0x7; 301: if r3 == 0x0 goto +0xc; 303: goto +0x11; 304: if r3 s> 0x5 goto +0x6; 305: if r3 == 0x4 goto +0xa; 307: goto +0xd; 308: if r3 == 0x2 goto +0x9; 310: goto +0xa; 311: if r3 == 0x6 goto +0x8; 313: goto +0x7; 315: goto +0x5; 317: goto +0x3; 319: goto +0x1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].compiler_arithmetic,9: r1 += -0x23; 14: r1 += 0x1800; 23: r1 += 0x1800; 25: r7 >>= 0x2; 27: r6 += r2; 29: r6 += r1; 31: r6 += r1; 32: w8 += w9; 33: r6 += r0; 35: r1 += 0x4; 38: r7 += -0x1; 44: r1 *= 0x18; 47: r3 += r1; 59: r1 *= 0x18; 62: r3 += r1; 96: w9 += w8; 99: r1 *= 0x18; 102: r3 += r1; 136: w8 += w9; 139: r1 *= 0x18; 142: r3 += r1; 176: w9 += w8; 179: r1 *= 0x18; 182: r3 += r1; 241: r7 += r6; 245: w9 += w8; 248: r1 *= 0x18; 251: r3 += r1; 281: r6 += r7; 289: w1 += w9; 291: r1 *= 0x18; 294: r3 += r1; 323: r0 += r6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].compiler_stack_accesses,15: *(u64 *)(r10 - 0x8) = r1; 17: *(u64 *)(r10 - 0x28) = r2; 24: *(u64 *)(r10 - 0x8) = r1; 28: r1 = *(u64 *)(r10 - 0x18); 30: r1 = *(u64 *)(r10 - 0x20); 34: r1 = *(u64 *)(r10 - 0x8); 36: *(u64 *)(r10 - 0x8) = r1; 41: r1 = *(u64 *)(r10 - 0x28); 57: *(u64 *)(r10 - 0x10) = r2; 90: r1 = *(u64 *)(r10 - 0x8); 129: *(u64 *)(r10 - 0x18) = r0; 130: r1 = *(u64 *)(r10 - 0x8); 169: *(u64 *)(r10 - 0x20) = r0; 170: r1 = *(u64 *)(r10 - 0x8); 209: r1 = *(u64 *)(r10 - 0x8); 213: r2 = *(u64 *)(r10 - 0x10); 235: r1 = *(u64 *)(r10 - 0x8); 243: r1 = *(u64 *)(r10 - 0x28); 257: r8 = *(u64 *)(r10 - 0x28); 262: r8 = *(u64 *)(r10 - 0x28); 282: r1 = *(u64 *)(r10 - 0x8); 321: r1 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].stack_loads,15
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].stack_stores,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].inbounds_runtime_constant_operands,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].inbounds_debug_constant_operands,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].prior_entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].equal_prior_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].equal_prior_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].verifier_log_bytes,179
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].detailed_trace,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_count_mask,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_remainder,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_loop_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_quotient,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_loop_decrement,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_verifier_loop_continuation,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[3].verifier_tail,"Func#8 ('inline_rec6') is safe for any args that match its prototype
+processed 790365 insns (limit 1000000) max_states_per_insn 42 total_states 28649 peak_states 1473 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].bound,35
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].same_form_reference,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].unequal_guard_byte_offsets,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].compiler_command_reads,91: r1 = *(u8 *)(r1 + 0x0); 131: r1 = *(u8 *)(r1 + 0x1); 171: r1 = *(u8 *)(r1 + 0x2); 210: r1 = *(u8 *)(r1 + 0x3); 236: r1 = *(u8 *)(r1 + 0x0); 283: r2 = *(u8 *)(r1 + 0x1); 322: r1 = *(u8 *)(r1 + 0x2)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].compiler_branches,1: if r1 != 0x27 goto +0x146; 10: if r1 < -0x23 goto +0x13a; 18: if r7 < 0x4 goto +0x16; 26: goto +0x1e; 40: if r7 != 0x0 goto +0x10; 42: if r1 == 0x0 goto +0x11a; 52: if r3 s> 0x3 goto +0xa4; 53: if r3 s> 0x1 goto +0xa7; 54: if r3 == 0x0 goto +0xac; 56: goto +0xb1; 67: if r3 s> 0x3 goto +0x4; 68: if r3 s> 0x1 goto +0x7; 69: if r3 == 0x0 goto +0xc; 71: goto +0x11; 72: if r3 s> 0x5 goto +0x6; 73: if r3 == 0x4 goto +0xa; 75: goto +0xd; 76: if r3 == 0x2 goto +0x9; 78: goto +0xa; 79: if r3 == 0x6 goto +0x8; 81: goto +0x7; 83: goto +0x5; 85: goto +0x3; 87: goto +0x1; 94: if w1 == 0x0 goto +0x1; 107: if r3 s> 0x3 goto +0x4; 108: if r3 s> 0x1 goto +0x7; 109: if r3 == 0x0 goto +0xc; 111: goto +0x11; 112: if r3 s> 0x5 goto +0x6; 113: if r3 == 0x4 goto +0xa; 115: goto +0xd; 116: if r3 == 0x2 goto +0x9; 118: goto +0xa; 119: if r3 == 0x6 goto +0x8; 121: goto +0x7; 123: goto +0x5; 125: goto +0x3; 127: goto +0x1; 134: if w1 == 0x0 goto +0x1; 147: if r3 s> 0x3 goto +0x4; 148: if r3 s> 0x1 goto +0x7; 149: if r3 == 0x0 goto +0xc; 151: goto +0x11; 152: if r3 s> 0x5 goto +0x6; 153: if r3 == 0x4 goto +0xa; 155: goto +0xd; 156: if r3 == 0x2 goto +0x9; 158: goto +0xa; 159: if r3 == 0x6 goto +0x8; 161: goto +0x7; 163: goto +0x5; 165: goto +0x3; 167: goto +0x1; 174: if w1 == 0x0 goto +0x1; 187: if r3 s> 0x3 goto +0x4; 188: if r3 s> 0x1 goto +0x7; 189: if r3 == 0x0 goto +0xc; 191: goto +0x11; 192: if r3 s> 0x5 goto +0x6; 193: if r3 == 0x4 goto +0xa; 195: goto +0xd; 196: if r3 == 0x2 goto +0x9; 198: goto +0xa; 199: if r3 == 0x6 goto +0x8; 201: goto +0x7; 203: goto +0x5; 205: goto +0x3; 207: goto +0x1; 214: if w1 == 0x0 goto -0xbc; 216: goto -0xbe; 217: if r3 s> 0x5 goto +0x6; 218: if r3 == 0x4 goto +0xa; 220: goto +0xd; 221: if r3 == 0x2 goto +0x9; 223: goto +0xa; 224: if r3 == 0x6 goto +0x8; 226: goto +0x7; 228: goto +0x5; 230: goto +0x3; 232: goto +0x1; 239: if w1 == 0x0 goto +0x1; 244: if r1 == 0x1 goto +0x50; 256: if r3 s> 0x3 goto +0x5; 258: if r3 s> 0x1 goto +0x8; 259: if r3 == 0x0 goto +0xd; 261: goto +0x12; 263: if r3 s> 0x5 goto +0x6; 264: if r3 == 0x4 goto +0xa; 266: goto +0xd; 267: if r3 == 0x2 goto +0x9; 269: goto +0xa; 270: if r3 == 0x6 goto +0x8; 272: goto +0x7; 274: goto +0x5; 276: goto +0x3; 278: goto +0x1; 284: if r8 != 0x3 goto +0x28; 287: if w2 == 0x0 goto +0x1; 299: if r3 s> 0x3 goto +0x4; 300: if r3 s> 0x1 goto +0x7; 301: if r3 == 0x0 goto +0xc; 303: goto +0x11; 304: if r3 s> 0x5 goto +0x6; 305: if r3 == 0x4 goto +0xa; 307: goto +0xd; 308: if r3 == 0x2 goto +0x9; 310: goto +0xa; 311: if r3 == 0x6 goto +0x8; 313: goto +0x7; 315: goto +0x5; 317: goto +0x3; 319: goto +0x1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].compiler_arithmetic,9: r1 += -0x24; 14: r1 += 0x1800; 23: r1 += 0x1800; 25: r7 >>= 0x2; 27: r6 += r2; 29: r6 += r1; 31: r6 += r1; 32: w8 += w9; 33: r6 += r0; 35: r1 += 0x4; 38: r7 += -0x1; 44: r1 *= 0x18; 47: r3 += r1; 59: r1 *= 0x18; 62: r3 += r1; 96: w9 += w8; 99: r1 *= 0x18; 102: r3 += r1; 136: w8 += w9; 139: r1 *= 0x18; 142: r3 += r1; 176: w9 += w8; 179: r1 *= 0x18; 182: r3 += r1; 241: r7 += r6; 245: w9 += w8; 248: r1 *= 0x18; 251: r3 += r1; 281: r6 += r7; 289: w1 += w9; 291: r1 *= 0x18; 294: r3 += r1; 323: r0 += r6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].compiler_stack_accesses,15: *(u64 *)(r10 - 0x8) = r1; 17: *(u64 *)(r10 - 0x28) = r2; 24: *(u64 *)(r10 - 0x8) = r1; 28: r1 = *(u64 *)(r10 - 0x18); 30: r1 = *(u64 *)(r10 - 0x20); 34: r1 = *(u64 *)(r10 - 0x8); 36: *(u64 *)(r10 - 0x8) = r1; 41: r1 = *(u64 *)(r10 - 0x28); 57: *(u64 *)(r10 - 0x10) = r2; 90: r1 = *(u64 *)(r10 - 0x8); 129: *(u64 *)(r10 - 0x18) = r0; 130: r1 = *(u64 *)(r10 - 0x8); 169: *(u64 *)(r10 - 0x20) = r0; 170: r1 = *(u64 *)(r10 - 0x8); 209: r1 = *(u64 *)(r10 - 0x8); 213: r2 = *(u64 *)(r10 - 0x10); 235: r1 = *(u64 *)(r10 - 0x8); 243: r1 = *(u64 *)(r10 - 0x28); 257: r8 = *(u64 *)(r10 - 0x28); 262: r8 = *(u64 *)(r10 - 0x28); 282: r1 = *(u64 *)(r10 - 0x8); 321: r1 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].stack_loads,15
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].stack_stores,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].inbounds_runtime_constant_operands,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].inbounds_debug_constant_operands,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].prior_entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].equal_prior_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].equal_prior_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].verifier_log_bytes,179
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].detailed_trace,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_count_mask,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_remainder,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_loop_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_quotient,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_loop_decrement,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_verifier_loop_continuation,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[4].verifier_tail,"Func#8 ('inline_rec6') is safe for any args that match its prototype
+processed 790365 insns (limit 1000000) max_states_per_insn 42 total_states 28649 peak_states 1473 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].bound,36
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].same_form_reference,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].unequal_guard_byte_offsets,76;84
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].equal_reference_relocations,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].compiler_command_reads,91: r1 = *(u8 *)(r1 + 0x0); 131: r1 = *(u8 *)(r1 + 0x1); 171: r1 = *(u8 *)(r1 + 0x2); 210: r1 = *(u8 *)(r1 + 0x3); 236: r1 = *(u8 *)(r1 + 0x0); 283: r2 = *(u8 *)(r1 + 0x1); 322: r1 = *(u8 *)(r1 + 0x2)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].compiler_branches,1: if r1 != 0x27 goto +0x146; 10: if r1 < -0x24 goto +0x13a; 18: if r7 < 0x4 goto +0x16; 26: goto +0x1e; 40: if r7 != 0x0 goto +0x10; 42: if r1 == 0x0 goto +0x11a; 52: if r3 s> 0x3 goto +0xa4; 53: if r3 s> 0x1 goto +0xa7; 54: if r3 == 0x0 goto +0xac; 56: goto +0xb1; 67: if r3 s> 0x3 goto +0x4; 68: if r3 s> 0x1 goto +0x7; 69: if r3 == 0x0 goto +0xc; 71: goto +0x11; 72: if r3 s> 0x5 goto +0x6; 73: if r3 == 0x4 goto +0xa; 75: goto +0xd; 76: if r3 == 0x2 goto +0x9; 78: goto +0xa; 79: if r3 == 0x6 goto +0x8; 81: goto +0x7; 83: goto +0x5; 85: goto +0x3; 87: goto +0x1; 94: if w1 == 0x0 goto +0x1; 107: if r3 s> 0x3 goto +0x4; 108: if r3 s> 0x1 goto +0x7; 109: if r3 == 0x0 goto +0xc; 111: goto +0x11; 112: if r3 s> 0x5 goto +0x6; 113: if r3 == 0x4 goto +0xa; 115: goto +0xd; 116: if r3 == 0x2 goto +0x9; 118: goto +0xa; 119: if r3 == 0x6 goto +0x8; 121: goto +0x7; 123: goto +0x5; 125: goto +0x3; 127: goto +0x1; 134: if w1 == 0x0 goto +0x1; 147: if r3 s> 0x3 goto +0x4; 148: if r3 s> 0x1 goto +0x7; 149: if r3 == 0x0 goto +0xc; 151: goto +0x11; 152: if r3 s> 0x5 goto +0x6; 153: if r3 == 0x4 goto +0xa; 155: goto +0xd; 156: if r3 == 0x2 goto +0x9; 158: goto +0xa; 159: if r3 == 0x6 goto +0x8; 161: goto +0x7; 163: goto +0x5; 165: goto +0x3; 167: goto +0x1; 174: if w1 == 0x0 goto +0x1; 187: if r3 s> 0x3 goto +0x4; 188: if r3 s> 0x1 goto +0x7; 189: if r3 == 0x0 goto +0xc; 191: goto +0x11; 192: if r3 s> 0x5 goto +0x6; 193: if r3 == 0x4 goto +0xa; 195: goto +0xd; 196: if r3 == 0x2 goto +0x9; 198: goto +0xa; 199: if r3 == 0x6 goto +0x8; 201: goto +0x7; 203: goto +0x5; 205: goto +0x3; 207: goto +0x1; 214: if w1 == 0x0 goto -0xbc; 216: goto -0xbe; 217: if r3 s> 0x5 goto +0x6; 218: if r3 == 0x4 goto +0xa; 220: goto +0xd; 221: if r3 == 0x2 goto +0x9; 223: goto +0xa; 224: if r3 == 0x6 goto +0x8; 226: goto +0x7; 228: goto +0x5; 230: goto +0x3; 232: goto +0x1; 239: if w1 == 0x0 goto +0x1; 244: if r1 == 0x1 goto +0x50; 256: if r3 s> 0x3 goto +0x5; 258: if r3 s> 0x1 goto +0x8; 259: if r3 == 0x0 goto +0xd; 261: goto +0x12; 263: if r3 s> 0x5 goto +0x6; 264: if r3 == 0x4 goto +0xa; 266: goto +0xd; 267: if r3 == 0x2 goto +0x9; 269: goto +0xa; 270: if r3 == 0x6 goto +0x8; 272: goto +0x7; 274: goto +0x5; 276: goto +0x3; 278: goto +0x1; 284: if r8 != 0x3 goto +0x28; 287: if w2 == 0x0 goto +0x1; 299: if r3 s> 0x3 goto +0x4; 300: if r3 s> 0x1 goto +0x7; 301: if r3 == 0x0 goto +0xc; 303: goto +0x11; 304: if r3 s> 0x5 goto +0x6; 305: if r3 == 0x4 goto +0xa; 307: goto +0xd; 308: if r3 == 0x2 goto +0x9; 310: goto +0xa; 311: if r3 == 0x6 goto +0x8; 313: goto +0x7; 315: goto +0x5; 317: goto +0x3; 319: goto +0x1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].compiler_arithmetic,9: r1 += -0x25; 14: r1 += 0x1800; 23: r1 += 0x1800; 25: r7 >>= 0x2; 27: r6 += r2; 29: r6 += r1; 31: r6 += r1; 32: w8 += w9; 33: r6 += r0; 35: r1 += 0x4; 38: r7 += -0x1; 44: r1 *= 0x18; 47: r3 += r1; 59: r1 *= 0x18; 62: r3 += r1; 96: w9 += w8; 99: r1 *= 0x18; 102: r3 += r1; 136: w8 += w9; 139: r1 *= 0x18; 142: r3 += r1; 176: w9 += w8; 179: r1 *= 0x18; 182: r3 += r1; 241: r7 += r6; 245: w9 += w8; 248: r1 *= 0x18; 251: r3 += r1; 281: r6 += r7; 289: w1 += w9; 291: r1 *= 0x18; 294: r3 += r1; 323: r0 += r6
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].compiler_stack_accesses,15: *(u64 *)(r10 - 0x8) = r1; 17: *(u64 *)(r10 - 0x28) = r2; 24: *(u64 *)(r10 - 0x8) = r1; 28: r1 = *(u64 *)(r10 - 0x18); 30: r1 = *(u64 *)(r10 - 0x20); 34: r1 = *(u64 *)(r10 - 0x8); 36: *(u64 *)(r10 - 0x8) = r1; 41: r1 = *(u64 *)(r10 - 0x28); 57: *(u64 *)(r10 - 0x10) = r2; 90: r1 = *(u64 *)(r10 - 0x8); 129: *(u64 *)(r10 - 0x18) = r0; 130: r1 = *(u64 *)(r10 - 0x8); 169: *(u64 *)(r10 - 0x20) = r0; 170: r1 = *(u64 *)(r10 - 0x8); 209: r1 = *(u64 *)(r10 - 0x8); 213: r2 = *(u64 *)(r10 - 0x10); 235: r1 = *(u64 *)(r10 - 0x8); 243: r1 = *(u64 *)(r10 - 0x28); 257: r8 = *(u64 *)(r10 - 0x28); 262: r8 = *(u64 *)(r10 - 0x28); 282: r1 = *(u64 *)(r10 - 0x8); 321: r1 = *(u64 *)(r10 - 0x8)
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].stack_loads,15
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].stack_stores,7
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].optimized_unsigned_divisions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].optimized_unsigned_remainders,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].inbounds_gep_instructions,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].inbounds_runtime_constant_operands,4
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].inbounds_debug_constant_operands,1
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].frontend_add_nsw_i32,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].frontend_add_nsw_i64,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].prior_raw,results/proto-bpf-loop-four-visit-groups-20261010
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].prior_entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].equal_prior_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].equal_prior_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].verifier_log_bytes,179
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].detailed_trace,0
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_count_mask,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_remainder,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_loop_guard,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_quotient,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_loop_decrement,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_verifier_loop_continuation,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].first_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].last_negative_group_count,
+proto-bpf-loop-four-remainder-placement-20261010/loop-code.json.gz,0,json,[5].verifier_tail,"Func#8 ('inline_rec6') is safe for any args that match its prototype
+processed 918727 insns (limit 1000000) max_states_per_insn 50 total_states 34150 peak_states 1481 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[0],q34
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[1],q35
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[2],q36
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[3],l34
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[4],l35
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,shapes[5],l36
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,styles.length,1
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,styles[0],inline
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,dispatches.length,1
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,dispatches[0],guard
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,requested_lengths.length,2
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,requested_lengths[0],0
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,requested_lengths[1],36
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,oracle_lengths.length,2
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,oracle_lengths[0],0
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,oracle_lengths[1],255
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,guard,return zero if (records & 255) exceeds bound
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[0],34
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[1],35
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[2],36
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[3],34
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[4],35
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_bounds[5],36
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[0],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[1],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[2],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[3],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[4],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,count_widths[5],64
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[0],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[1],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[2],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[3],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[4],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,visit_group_widths[5],4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[0],first
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[1],first
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[2],first
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[3],last
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[4],last
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,remainder_placements[5],last
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[0],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[1],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[2],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[3],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[4],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_widths[5],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[0],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[1],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[2],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[3],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[4],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_ordinal_signedness[5],null
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[0],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[1],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[2],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[3],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[4],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,entry_overflow_flags[5],-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing.length,6
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[0],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[1],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[2],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[3],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[4],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,command_addressing[5],pointer
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,patterns.length,4
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,patterns[0],forward
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,patterns[1],backward
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,patterns[2],alternating
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,patterns[3],random
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,walk_seed,8241990170709920257
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,counts.length,2
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,counts[0],0
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,counts[1],112
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,distributions.length,2
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,distributions[0],hot0
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,distributions[1],hot7
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,permutation_seed,8241990170709919489
+proto-bpf-loop-four-remainder-placement-20261010/parameters.json.gz,0,json,timing,false
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,7,repeated_observation,occurrences,3
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,7,repeated_observation,last_source_line,21
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,5,observation,text,libbpf: prog 'q34_guard_inline_entry': BPF program load failed: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,6,observation,text,libbpf: prog 'q34_guard_inline_entry': failed to load: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,7,observation,text,libbpf: failed to load object '/objects/0.o'
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,12,observation,text,libbpf: prog 'q35_guard_inline_entry': BPF program load failed: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,13,observation,text,libbpf: prog 'q35_guard_inline_entry': failed to load: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,19,observation,text,libbpf: prog 'q36_guard_inline_entry': BPF program load failed: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/checks.txt.gz,20,observation,text,libbpf: prog 'q36_guard_inline_entry': failed to load: -E2BIG
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,guest.length,1
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,guest[0],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,checked_batches,1728
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads.length,6
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].shape,q34
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].max_visits,34
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].errno,7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].verifier_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].translated_slots,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].entry_jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].max_states_per_insn,61
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].total_states,29177
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].peak_states,1225
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].shape,q35
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].max_visits,35
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].errno,7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].verifier_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].translated_slots,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].entry_jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].max_states_per_insn,61
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].total_states,29177
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].peak_states,1225
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[1].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].shape,q36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].max_visits,36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].remainder_placement,first
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].errno,7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].verifier_tail,"304: (79) r2 = *(u64 *)(r3 +8)        ; R2=scalar() R3=map_value(ks=4,vs=6424,imm=5760)
+; unsigned long selected = data.inputs[index].selector & (CALLERS - 1); @ entries.c:20
+305: (79) r3 = *(u64 *)(r3 +16)       ; R3=scalar()
+306: (57) r3 &= 7                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:21
+307: (65) if r3 s> 0x3 goto pc+4      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+308: (65) if r3 s> 0x1 goto pc+7      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+309: (15) if r3 == 0x0 goto pc+12     ; R3=1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 53 total_states 29088 peak_states 1208 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].translated_slots,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].entry_jit_bytes,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].max_states_per_insn,53
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].total_states,29088
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].peak_states,1208
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[2].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].shape,l34
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].max_visits,34
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].errno,22
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].verifier_tail,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].entry_jit_bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].processed,790365
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].max_states_per_insn,42
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].total_states,28649
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].peak_states,1473
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[3].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].shape,l35
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].max_visits,35
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].errno,22
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].verifier_tail,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].entry_jit_bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].processed,790365
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].max_states_per_insn,42
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].total_states,28649
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].peak_states,1473
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[4].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].shape,l36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].max_visits,36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].count_bits,64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].visit_group_width,4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].remainder_placement,last
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].command_addressing,pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].command_ordinal_bits,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].command_ordinal_signedness,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].entry_overflow_flags,-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].errno,22
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].verifier_tail,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].entry_jit_bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].processed,918727
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].max_states_per_insn,50
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].total_states,34150
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].peak_states,1481
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,loads[5].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas.length,3
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].comparison,l34_minus_q34
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].left_rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].right_rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].translated_slots_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].entry_jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].processed_delta,-209636
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].max_states_per_insn_delta,-19
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].total_states_delta,-528
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[0].peak_states_delta,248
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].comparison,l35_minus_q35
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].left_rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].right_rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].translated_slots_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].entry_jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].processed_delta,-209636
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].max_states_per_insn_delta,-19
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].total_states_delta,-528
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[1].peak_states_delta,248
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].comparison,l36_minus_q36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].left_rc,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].right_rc,-7
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].translated_slots_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].entry_jit_bytes_delta,
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].processed_delta,-81274
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].max_states_per_insn_delta,-3
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].total_states_delta,5062
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,deltas[2].peak_states_delta,273
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution.length,1
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].kvm_runs,1
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].load_attempts,6
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].stock_admissions,3
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].bpf_checked_batches,1728
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].native_checked_batches,3456
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].timed_batches,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].requested_length_min,0
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].requested_length_max,36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].visit_bounds,34;35;36;34;35;36
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].count_widths,64;64;64;64;64;64
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].visit_group_widths,4;4;4;4;4;4
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].remainder_placements,first;first;first;last;last;last
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].command_ordinal_widths,;;;;;
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].command_ordinal_signedness,;;;;;
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].entry_overflow_flags,-fno-strict-overflow;-fno-strict-overflow;-fno-strict-overflow;-fno-strict-overflow;-fno-strict-overflow;-fno-strict-overflow
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].command_addressing,pointer;pointer;pointer;pointer;pointer;pointer
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].patterns,forward;backward;alternating;random
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].oracle_cases,4096
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].input_base_records,256
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].base_permutations,2
+proto-bpf-loop-four-remainder-placement-20261010/audit.json.gz,0,json,execution[0].guest,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,record.rc,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,record.stage,bpf-loop-four-remainder-placement
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,record.admitted,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,record.correct_batches,1728
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,record.native_batches,3456
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions.length,9
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[0].index,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[0].name,l34_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[0].bpf_offset,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[0].address,18446744072098938916
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[0].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[1].index,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[1].name,inline_rec1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[1].bpf_offset,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[1].address,18446744072098940468
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[1].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[2].index,2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[2].name,inline_rec5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[2].bpf_offset,404
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[2].address,18446744072098940956
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[2].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[3].index,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[3].name,inline_rec3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[3].bpf_offset,478
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[3].address,18446744072098941456
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[3].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[4].index,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[4].name,inline_rec7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[4].bpf_offset,552
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[4].address,18446744072098941960
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[4].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[5].index,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[5].name,inline_rec0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[5].bpf_offset,626
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[5].address,18446744072098942476
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[5].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[6].index,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[6].name,inline_rec4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[6].bpf_offset,700
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[6].address,18446744072098943020
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[6].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[7].index,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[7].name,inline_rec2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[7].bpf_offset,774
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[7].address,18446744072098943520
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[7].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[8].index,8
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[8].name,inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[8].bpf_offset,848
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[8].address,18446744072098944048
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l34_guard_inline.functions[8].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions.length,9
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[0].index,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[0].name,l35_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[0].bpf_offset,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[0].address,18446744072098944552
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[0].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[1].index,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[1].name,inline_rec1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[1].bpf_offset,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[1].address,18446744072098946076
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[1].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[2].index,2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[2].name,inline_rec5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[2].bpf_offset,404
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[2].address,18446744072098946608
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[2].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[3].index,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[3].name,inline_rec3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[3].bpf_offset,478
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[3].address,18446744072098947120
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[3].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[4].index,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[4].name,inline_rec7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[4].bpf_offset,552
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[4].address,18446744072098947644
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[4].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[5].index,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[5].name,inline_rec0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[5].bpf_offset,626
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[5].address,18446744072098948144
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[5].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[6].index,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[6].name,inline_rec4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[6].bpf_offset,700
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[6].address,18446744072098948628
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[6].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[7].index,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[7].name,inline_rec2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[7].bpf_offset,774
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[7].address,18446744072098949144
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[7].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[8].index,8
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[8].name,inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[8].bpf_offset,848
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[8].address,18446744072098949644
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l35_guard_inline.functions[8].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.translated_slots,922
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.jit_bytes,5036
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions.length,9
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[0].index,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[0].name,l36_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[0].bpf_offset,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[0].address,18446744072098950164
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[0].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[1].index,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[1].name,inline_rec1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[1].bpf_offset,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[1].address,18446744072098951720
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[1].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[2].index,2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[2].name,inline_rec5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[2].bpf_offset,404
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[2].address,18446744072098952212
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[2].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[3].index,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[3].name,inline_rec3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[3].bpf_offset,478
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[3].address,18446744072098952732
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[3].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[4].index,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[4].name,inline_rec7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[4].bpf_offset,552
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[4].address,18446744072098953232
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[4].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[5].index,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[5].name,inline_rec0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[5].bpf_offset,626
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[5].address,18446744072098953776
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[5].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[6].index,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[6].name,inline_rec4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[6].bpf_offset,700
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[6].address,18446744072098954296
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[6].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[7].index,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[7].name,inline_rec2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[7].bpf_offset,774
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[7].address,18446744072098954788
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[7].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[8].index,8
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[8].name,inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[8].bpf_offset,848
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[8].address,18446744072098955320
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit.l36_guard_inline.functions[8].bytes,443
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].max_states_per_insn,61
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].total_states,29177
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].peak_states,1225
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.safe_globals.length,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q34_guard_inline.rejection_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].max_states_per_insn,61
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].total_states,29177
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].peak_states,1225
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.safe_globals.length,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q35_guard_inline.rejection_tail,"; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+291: (71) r1 = *(u8 *)(r7 +2)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=map_value(ks=4,vs=6424,imm=6169)
+292: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+293: (b4) w8 = 1                      ; R8=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+294: (16) if w1 == 0x0 goto pc+1 296: R6=scalar() R7=map_value(ks=4,vs=6424,imm=6169) R8=1 R9=507 R10=fp0 fp-8=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) fp-16=scalar() fp-24=scalar() fp-32=scalar(id=75139)
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+296: (0c) w8 += w9
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 61 total_states 29177 peak_states 1225 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].processed,1000001
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].max_states_per_insn,53
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].total_states,29088
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].peak_states,1208
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.safe_globals.length,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.q36_guard_inline.rejection_tail,"304: (79) r2 = *(u64 *)(r3 +8)        ; R2=scalar() R3=map_value(ks=4,vs=6424,imm=5760)
+; unsigned long selected = data.inputs[index].selector & (CALLERS - 1); @ entries.c:20
+305: (79) r3 = *(u64 *)(r3 +16)       ; R3=scalar()
+306: (57) r3 &= 7                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:21
+307: (65) if r3 s> 0x3 goto pc+4      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+308: (65) if r3 s> 0x1 goto pc+7      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+309: (15) if r3 == 0x0 goto pc+12     ; R3=1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 53 total_states 29088 peak_states 1208 mark_read 0"
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].processed,790365
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].max_states_per_insn,42
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].total_states,28649
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].peak_states,1473
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.safe_globals.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.safe_globals[0],inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l34_guard_inline.rejection_tail,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].processed,790365
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].max_states_per_insn,42
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].total_states,28649
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].peak_states,1473
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.safe_globals.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.safe_globals[0],inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l35_guard_inline.rejection_tail,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].processed,918727
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].max_states_per_insn,50
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].total_states,34150
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].peak_states,1481
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.safe_globals.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.safe_globals[0],inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,verification.l36_guard_inline.rejection_tail,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir.length,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].shape,q34
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[0].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].shape,q35
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[1].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].shape,q36
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[2].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].shape,l34
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[3].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].shape,l35
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[4].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].shape,l36
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].switches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,ir[5].profile_weights,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend.length,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[0].entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[0].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[0].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[1].entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[1].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[1].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[2].entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[2].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[2].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[3].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[3].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[3].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[4].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[4].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[4].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[5].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[5].expect_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,frontend[5].probability_values,
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code.length,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].comparison,l34_minus_q34
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].left_text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].right_text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].equal_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].left_relocations,67
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].right_relocations,69
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[0].equal_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].comparison,l35_minus_q35
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].left_text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].right_text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].equal_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].left_relocations,67
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].right_relocations,69
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[1].equal_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].style,inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].dispatch,guard
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].comparison,l36_minus_q36
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].left_text_bytes,2640
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].right_text_bytes,2704
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].equal_unlinked_text,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].left_relocations,67
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].right_relocations,69
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,code[2].equal_relocations,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf.length,6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].entry,q34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].instructions,325
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].slots,338
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].conditional_branches,63
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[0].call_order,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].entry,q35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].instructions,325
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].slots,338
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].conditional_branches,63
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[1].call_order,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].entry,q36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].instructions,325
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].slots,338
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].conditional_branches,63
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[2].call_order,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].instructions,319
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].slots,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[3].call_order,inline_rec1;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].instructions,319
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].slots,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[4].call_order,inline_rec1;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].instructions,319
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].slots,330
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,elf[5].call_order,inline_rec1;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries.length,3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].entry,l34_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].pushes,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].pops,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[0].leaves,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].entry,l35_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].pushes,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].pops,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[1].leaves,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].entry,l36_guard_inline
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].bytes,1492
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].conditional_branches,62
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].pushes,5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].pops,4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,jit_entries[2].leaves,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack.length,14
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[0].name,inline_rec0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[0].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[1].name,inline_rec1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[1].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[2].name,inline_rec2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[2].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[3].name,inline_rec3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[3].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[4].name,inline_rec4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[4].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[5].name,inline_rec5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[5].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[6].name,inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[6].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[7].name,inline_rec7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[7].bytes,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[8].name,q34_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[8].bytes,32
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[9].name,q35_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[9].bytes,32
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[10].name,q36_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[10].bytes,32
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[11].name,l34_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[11].bytes,40
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[12].name,l35_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[12].bytes,40
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[13].name,l36_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,stack[13].bytes,40
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions.length,14
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[0].name,inline_rec0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[0].address,4220288
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[0].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[0].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[0].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[1].name,inline_rec1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[1].address,4220720
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[1].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[1].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[1].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[2].name,inline_rec2
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[2].address,4221152
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[2].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[2].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[2].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[3].name,inline_rec3
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[3].address,4221584
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[3].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[3].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[3].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[4].name,inline_rec4
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[4].address,4222016
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[4].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[4].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[4].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[5].name,inline_rec5
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[5].address,4222448
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[5].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[5].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[5].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[6].name,inline_rec6
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[6].address,4222880
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[6].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[6].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[6].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[7].name,inline_rec7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[7].address,4223312
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[7].bytes,425
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[7].direct_calls,0
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[7].conditional_branches,7
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[8].name,l34_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[8].address,4227968
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[8].bytes,1323
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[8].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[8].conditional_branches,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[9].name,l35_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[9].address,4229296
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[9].bytes,1323
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[9].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[9].conditional_branches,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[10].name,l36_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[10].address,4230624
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[10].bytes,1323
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[10].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[10].conditional_branches,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[11].name,q34_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[11].address,4223744
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[11].bytes,1407
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[11].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[11].conditional_branches,59
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[12].name,q35_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[12].address,4225152
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[12].bytes,1407
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[12].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[12].conditional_branches,59
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[13].name,q36_guard_inline_entry
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[13].address,4226560
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[13].bytes,1407
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[13].direct_calls,56
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,native_functions[13].conditional_branches,59
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,guest_identity.length,1
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,guest_identity[0],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-four-remainder-placement-20261010/results.json.gz,0,json,scope,six branch-based circular traversals; 64-bit captured counts; first versus last remainder placement in four-visit pointer countdown loops under no-strict-overflow entry flags at bounds 34/35/36; untimed native/BPF checks; no Linux-function or WK admission credit
+proto-bpf-loop-four-remainder-placement-20261010.tar.gz:artifact-counts,0,json,regular_files,106
+proto-bpf-loop-four-remainder-placement-20261010.tar.gz:artifact-counts,0,json,member_bytes,4405383
+proto-bpf-loop-four-remainder-placement-20261010.tar.gz:artifact-counts,0,json,extensions..gz,106

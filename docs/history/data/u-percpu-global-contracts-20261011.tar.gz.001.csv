@@ -1,0 +1,1406 @@
+member,line_in_preview,record,key,value
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/gcc-literal/gcc-literal-initramfs.gz
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/gcc-literal-command.json.gz,0,json,image_sha256,2cffa37004034ee9a6616682550743ec0af061af34ca0c3ba19150d71773997a
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/gcc-final-candidate-initramfs.gz
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/gcc-final-candidate-command.json.gz,0,json,image_sha256,2cffa37004034ee9a6616682550743ec0af061af34ca0c3ba19150d71773997a
+u-percpu-global-contracts-20261011/gcc-final-native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/native""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-native-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-native-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production-native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/native""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-native-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-native-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-lifetimes-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/global_lifetimes.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/lifetimes""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-lifetimes-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-lifetimes-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/controller-first.log.gz,11,observation,text,matrix ARGUMENT case=struct-trusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,11,field,case,struct-trusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,11,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,11,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,11,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,12,observation,text,ARGUMENT case=struct-trusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,12,field,case,struct-trusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,12,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,12,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,12,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,13,observation,text,ARGUMENT case=struct-trusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,13,field,case,struct-trusted-user-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,13,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,13,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,13,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,14,observation,text,ARGUMENT case=struct-trusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,14,field,case,struct-trusted-user-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,14,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,14,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,14,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,15,observation,text,ARGUMENT case=struct-trusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,15,field,case,struct-trusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,15,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,15,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,15,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,16,observation,text,ARGUMENT case=struct-trusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,16,field,case,struct-trusted-percpu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,16,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,16,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,16,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,17,observation,text,ARGUMENT case=struct-trusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,17,field,case,struct-trusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,17,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,17,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,17,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,18,observation,text,ARGUMENT case=struct-trusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,18,field,case,struct-trusted-rcu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,18,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,18,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,18,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,19,observation,text,ARGUMENT case=struct-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,19,field,case,struct-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,19,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,19,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,19,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,20,observation,text,ARGUMENT case=struct-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,20,field,case,struct-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,20,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,20,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,20,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,21,observation,text,ARGUMENT case=struct-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,21,field,case,struct-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,21,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,21,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,21,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,22,observation,text,ARGUMENT case=struct-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,22,field,case,struct-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,22,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,22,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,22,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,23,observation,text,ARGUMENT case=struct-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,23,field,case,struct-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,23,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,23,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,23,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,24,observation,text,ARGUMENT case=struct-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,24,field,case,struct-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,24,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,24,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,24,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,25,observation,text,ARGUMENT case=struct-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,25,field,case,struct-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,25,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,25,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,25,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,26,observation,text,ARGUMENT case=struct-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,26,field,case,struct-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,26,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,26,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,26,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,27,observation,text,ARGUMENT case=int-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,27,field,case,int-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,27,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,27,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,27,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,28,observation,text,ARGUMENT case=int-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,28,field,case,int-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,28,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,28,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,28,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,29,observation,text,ARGUMENT case=int-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,29,field,case,int-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,29,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,29,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,29,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,30,observation,text,ARGUMENT case=int-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,30,field,case,int-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,30,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,30,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,30,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,31,observation,text,ARGUMENT case=int-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,31,field,case,int-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,31,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,31,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,31,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,32,observation,text,ARGUMENT case=int-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,32,field,case,int-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,32,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,32,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,32,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,33,observation,text,ARGUMENT case=int-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,33,field,case,int-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,33,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,33,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,33,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,34,observation,text,ARGUMENT case=int-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,34,field,case,int-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,34,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,34,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,34,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,35,observation,text,ARGUMENT case=void-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,35,field,case,void-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,35,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,35,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,35,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,36,observation,text,ARGUMENT case=void-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,36,field,case,void-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,36,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,36,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,36,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,37,observation,text,ARGUMENT case=void-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,37,field,case,void-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,37,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,37,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,37,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,38,observation,text,ARGUMENT case=void-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,38,field,case,void-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,38,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,38,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,38,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,39,observation,text,ARGUMENT case=void-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,39,field,case,void-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,39,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,39,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,39,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,40,observation,text,ARGUMENT case=void-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,40,field,case,void-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,40,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,40,field,errno,22
+u-percpu-global-contracts-20261011/controller-first.log.gz,40,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,41,observation,text,ARGUMENT case=void-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,41,field,case,void-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,41,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,41,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,41,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,42,observation,text,ARGUMENT case=void-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,42,field,case,void-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,42,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,42,field,errno,95
+u-percpu-global-contracts-20261011/controller-first.log.gz,42,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,43,observation,text,ARGUMENT case=matching-percpu-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,43,field,case,matching-percpu-unused
+u-percpu-global-contracts-20261011/controller-first.log.gz,43,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,43,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,43,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,44,observation,text,ARGUMENT case=matching-percpu-read admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,44,field,case,matching-percpu-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,44,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,44,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,44,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,observation,text,primitives QUALIFIED case=set_child_tid-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,field,case,set_child_tid-untrusted-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,46,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,observation,text,QUALIFIED case=set_child_tid-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,field,case,set_child_tid-untrusted-write
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,47,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,observation,text,QUALIFIED case=set_child_tid-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,field,case,set_child_tid-untrusted-global
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,48,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,observation,text,QUALIFIED case=set_child_tid-trusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,field,case,set_child_tid-trusted-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,49,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,observation,text,QUALIFIED case=set_child_tid-trusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,field,case,set_child_tid-trusted-write
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,50,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,observation,text,QUALIFIED case=set_child_tid-trusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,field,case,set_child_tid-trusted-global
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,51,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,observation,text,QUALIFIED case=elem_count-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,field,case,elem_count-untrusted-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,52,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,observation,text,QUALIFIED case=elem_count-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,field,case,elem_count-untrusted-write
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,53,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,observation,text,QUALIFIED case=elem_count-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,field,case,elem_count-untrusted-global
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,54,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,observation,text,QUALIFIED case=stack-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,field,case,stack-untrusted-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,55,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,observation,text,QUALIFIED case=stack-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,field,case,stack-untrusted-write
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,56,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,observation,text,QUALIFIED case=stack-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,field,case,stack-untrusted-global
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,57,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,observation,text,QUALIFIED case=stack-trusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,field,case,stack-trusted-read
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,58,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,observation,text,QUALIFIED case=stack-trusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,field,case,stack-trusted-write
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,field,admitted,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,field,errno,13
+u-percpu-global-contracts-20261011/controller-first.log.gz,59,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,observation,text,QUALIFIED case=stack-trusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,field,case,stack-trusted-global
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,field,admitted,1
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,field,errno,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,60,field,executed,0
+u-percpu-global-contracts-20261011/controller-first.log.gz,67,observation,text,"assert len(cases)==count,(group,len(cases));assert result[prefix+'rc'].strip()==b'0',(group,result[prefix+'rc'])"
+u-percpu-global-contracts-20261011/controller-first.log.gz,69,observation,text,"AssertionError: ('primitives', b'1\n')"
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/gcc/gcc-native-initramfs.gz
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/gcc-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-global-contracts-20261011/production-describe.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-global-contracts/production/operands"", ""describe"", ""/workspaces/repository/.build/wk-typed-store-5c4c21634/image/vmlinux""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-describe.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/gcc-final-native-initramfs.gz
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/gcc-final-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-global-contracts-20261011/gcc-final-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/lowered.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/operands.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-llc.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-llc.log.gz,1,field,mtriple,"bpf"","
+u-percpu-global-contracts-20261011/gcc-final-llc.log.gz,1,field,mcpu,"v3"","
+u-percpu-global-contracts-20261011/gcc-final-llc.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/gcc/gcc-candidate-initramfs.gz
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/gcc-candidate-command.json.gz,0,json,image_sha256,2cffa37004034ee9a6616682550743ec0af061af34ca0c3ba19150d71773997a
+u-percpu-global-contracts-20261011/kernel-build.log.gz,48,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#30)
+u-percpu-global-contracts-20261011/controller-production.log.gz,12,observation,text,matrix ARGUMENT case=struct-trusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,12,field,case,struct-trusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,12,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,12,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,12,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,13,observation,text,ARGUMENT case=struct-trusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,13,field,case,struct-trusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,13,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,13,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,13,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,14,observation,text,ARGUMENT case=struct-trusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,14,field,case,struct-trusted-user-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,14,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,14,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,14,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,15,observation,text,ARGUMENT case=struct-trusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,15,field,case,struct-trusted-user-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,15,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,15,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,15,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,16,observation,text,ARGUMENT case=struct-trusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,16,field,case,struct-trusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,16,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,16,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,16,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,17,observation,text,ARGUMENT case=struct-trusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,17,field,case,struct-trusted-percpu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,17,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,17,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,17,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,18,observation,text,ARGUMENT case=struct-trusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,18,field,case,struct-trusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,18,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,18,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,18,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,19,observation,text,ARGUMENT case=struct-trusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,19,field,case,struct-trusted-rcu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,19,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,19,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,19,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,20,observation,text,ARGUMENT case=struct-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,20,field,case,struct-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,20,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,20,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,20,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,21,observation,text,ARGUMENT case=struct-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,21,field,case,struct-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,21,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,21,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,21,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,22,observation,text,ARGUMENT case=struct-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,22,field,case,struct-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,22,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,22,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,22,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,23,observation,text,ARGUMENT case=struct-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,23,field,case,struct-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,23,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,23,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,23,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,24,observation,text,ARGUMENT case=struct-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,24,field,case,struct-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,24,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,24,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,24,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,25,observation,text,ARGUMENT case=struct-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,25,field,case,struct-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,25,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,25,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,25,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,26,observation,text,ARGUMENT case=struct-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,26,field,case,struct-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,26,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,26,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,26,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,27,observation,text,ARGUMENT case=struct-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,27,field,case,struct-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,27,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,27,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,27,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,28,observation,text,ARGUMENT case=int-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,28,field,case,int-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,28,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,28,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,28,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,29,observation,text,ARGUMENT case=int-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,29,field,case,int-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,29,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,29,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,29,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,30,observation,text,ARGUMENT case=int-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,30,field,case,int-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,30,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,30,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,30,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,31,observation,text,ARGUMENT case=int-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,31,field,case,int-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,31,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,31,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,31,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,32,observation,text,ARGUMENT case=int-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,32,field,case,int-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,32,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,32,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,32,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,33,observation,text,ARGUMENT case=int-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,33,field,case,int-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,33,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,33,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,33,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,34,observation,text,ARGUMENT case=int-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,34,field,case,int-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,34,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,34,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,34,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,35,observation,text,ARGUMENT case=int-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,35,field,case,int-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,35,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,35,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,35,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,36,observation,text,ARGUMENT case=void-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,36,field,case,void-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,36,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,36,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,36,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,37,observation,text,ARGUMENT case=void-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,37,field,case,void-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,37,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,37,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,37,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,38,observation,text,ARGUMENT case=void-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,38,field,case,void-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,38,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,38,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,38,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,39,observation,text,ARGUMENT case=void-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,39,field,case,void-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,39,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,39,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,39,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,40,observation,text,ARGUMENT case=void-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,40,field,case,void-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,40,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,40,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,40,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,41,observation,text,ARGUMENT case=void-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,41,field,case,void-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,41,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,41,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,41,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,42,observation,text,ARGUMENT case=void-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,42,field,case,void-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,42,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,42,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,42,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,43,observation,text,ARGUMENT case=void-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,43,field,case,void-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,43,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,43,field,errno,95
+u-percpu-global-contracts-20261011/controller-production.log.gz,43,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,44,observation,text,ARGUMENT case=matching-percpu-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,44,field,case,matching-percpu-unused
+u-percpu-global-contracts-20261011/controller-production.log.gz,44,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,44,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,44,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,45,observation,text,ARGUMENT case=matching-percpu-read admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,45,field,case,matching-percpu-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,45,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,45,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,45,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,observation,text,primitives QUALIFIED case=set_child_tid-untrusted-read qualification=user admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,field,case,set_child_tid-untrusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,47,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,observation,text,QUALIFIED case=set_child_tid-untrusted-write qualification=user admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,field,case,set_child_tid-untrusted-write
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,48,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,observation,text,QUALIFIED case=set_child_tid-untrusted-global qualification=user admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,field,case,set_child_tid-untrusted-global
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,49,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,observation,text,QUALIFIED case=set_child_tid-trusted-read qualification=user admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,field,case,set_child_tid-trusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,50,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,observation,text,QUALIFIED case=set_child_tid-trusted-write qualification=user admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,field,case,set_child_tid-trusted-write
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,51,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,observation,text,QUALIFIED case=set_child_tid-trusted-global qualification=user admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,field,case,set_child_tid-trusted-global
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,field,qualification,user
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,52,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,observation,text,QUALIFIED case=elem_count-untrusted-read qualification=percpu admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,field,case,elem_count-untrusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,field,qualification,percpu
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,53,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,observation,text,QUALIFIED case=elem_count-untrusted-write qualification=percpu admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,field,case,elem_count-untrusted-write
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,field,qualification,percpu
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,54,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,observation,text,QUALIFIED case=elem_count-untrusted-global qualification=percpu admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,field,case,elem_count-untrusted-global
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,field,qualification,percpu
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,55,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,observation,text,QUALIFIED case=stack-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,field,case,stack-untrusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,56,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,observation,text,QUALIFIED case=stack-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,field,case,stack-untrusted-write
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,57,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,observation,text,QUALIFIED case=stack-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,field,case,stack-untrusted-global
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,58,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,observation,text,QUALIFIED case=stack-trusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,field,case,stack-trusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,59,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,observation,text,QUALIFIED case=stack-trusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,field,case,stack-trusted-write
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,60,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,observation,text,QUALIFIED case=stack-trusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,field,case,stack-trusted-global
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,61,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,63,observation,text,lifetimes ARGUMENT case=rcu-direct-publication admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,63,field,case,rcu-direct-publication
+u-percpu-global-contracts-20261011/controller-production.log.gz,63,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,63,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,63,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,64,observation,text,ARGUMENT case=rcu-global-publication admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,64,field,case,rcu-global-publication
+u-percpu-global-contracts-20261011/controller-production.log.gz,64,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,64,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,64,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,65,observation,text,ARGUMENT case=rcu-untrusted-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,65,field,case,rcu-untrusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,65,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,65,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,65,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,66,observation,text,ARGUMENT case=reference-direct-publication admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,66,field,case,reference-direct-publication
+u-percpu-global-contracts-20261011/controller-production.log.gz,66,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,66,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,66,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,67,observation,text,ARGUMENT case=reference-global-publication admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,67,field,case,reference-global-publication
+u-percpu-global-contracts-20261011/controller-production.log.gz,67,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,67,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,67,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,68,observation,text,ARGUMENT case=reference-untrusted-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,68,field,case,reference-untrusted-read
+u-percpu-global-contracts-20261011/controller-production.log.gz,68,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,68,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,68,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,70,observation,text,stores ARGUMENT case=valid_value admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,70,field,case,valid_value
+u-percpu-global-contracts-20261011/controller-production.log.gz,70,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,70,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,70,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,71,observation,text,ARGUMENT case=scalar_7 admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,71,field,case,scalar_7
+u-percpu-global-contracts-20261011/controller-production.log.gz,71,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,71,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,71,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,72,observation,text,ARGUMENT case=null_value admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,72,field,case,null_value
+u-percpu-global-contracts-20261011/controller-production.log.gz,72,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,72,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,72,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,73,observation,text,ARGUMENT case=wrong_pointee admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,73,field,case,wrong_pointee
+u-percpu-global-contracts-20261011/controller-production.log.gz,73,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,73,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,73,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,74,observation,text,ARGUMENT case=missing_field admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,74,field,case,missing_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,74,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,74,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,74,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,75,observation,text,ARGUMENT case=other_global_field admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,75,field,case,other_global_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,75,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,75,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,75,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,observation,text,OPERAND case=read admitted=1 errno=0 executed=1 global=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,field,case,read
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,field,executed,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,79,field,global,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,observation,text,OPERAND case=update admitted=1 errno=0 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,field,case,update
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,80,field,global,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,observation,text,OPERAND case=missing_field admitted=0 errno=13 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,field,case,missing_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,81,field,global,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,observation,text,OPERAND case=other_global_field admitted=0 errno=13 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,field,case,other_global_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,82,field,global,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,observation,text,OPERAND case=null_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,field,case,null_argument
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,83,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,observation,text,OPERAND case=selected_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,field,case,selected_argument
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,84,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,observation,text,OPERAND case=untrusted_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,field,case,untrusted_argument
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,85,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,observation,text,OPERAND case=global_read admitted=1 errno=0 executed=1 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,field,case,global_read
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,field,executed,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,86,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,observation,text,OPERAND case=global_update admitted=1 errno=0 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,field,case,global_update
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,87,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,observation,text,OPERAND case=global_missing_field admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,field,case,global_missing_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,88,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,observation,text,OPERAND case=global_other_field admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,field,case,global_other_field
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,89,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,observation,text,OPERAND case=incompatible_pointee admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,field,case,incompatible_pointee
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,90,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,observation,text,OPERAND case=template_dereference admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,field,case,template_dereference
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,91,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,observation,text,OPERAND case=scalar_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,field,case,scalar_argument
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,field,errno,22
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,92,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,observation,text,OPERAND case=offset_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,field,case,offset_argument
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,field,admitted,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,field,errno,13
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,field,executed,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,93,field,global,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,observation,text,OPERAND case=global_chain admitted=1 errno=0 executed=1 global=1
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,field,case,global_chain
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,field,admitted,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,field,errno,0
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,field,executed,1
+u-percpu-global-contracts-20261011/controller-production.log.gz,94,field,global,1
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/production/production-native-initramfs.gz
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/production-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-global-contracts-20261011/production-stores-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_global_stores.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/stores""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-stores-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-stores-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final-operands-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/operands""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-operands-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-operands-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final-primitives-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_primitives.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/primitives""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-primitives-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-primitives-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final-lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/lowered.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-lower.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-percpu-global-contracts-20261011/gcc-final-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-percpu-global-contracts-20261011/gcc-final-lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-global-contracts-20261011/gcc-lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/lowered.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-lower.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-percpu-global-contracts-20261011/gcc-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-percpu-global-contracts-20261011/gcc-lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-global-contracts-20261011/checkpatch.log.gz,3,observation,text,Your patch has no obvious style problems and is ready for submission.
+u-percpu-global-contracts-20261011/gcc-final-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/native.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-native-object.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-percpu-global-contracts-20261011/gcc-final-native-object.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv.length,16
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[2],-cpu
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[3],host
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[4],-smp
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[5],4
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[6],-m
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[7],1024
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[8],-kernel
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-5c4c21634/image/arch/x86/boot/bzImage
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[10],-initrd
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-global-contracts/production/production-candidate-initramfs.gz
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[12],-append
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[14],-nographic
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-global-contracts-20261011/production-candidate-command.json.gz,0,json,image_sha256,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c
+u-percpu-global-contracts-20261011/gcc-final-describe.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/operands"", ""describe"", ""/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-describe.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DCPU_NUMBER_OFFSET=81964"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.c"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/source.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-source.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-source.log.gz,1,field,DCPU_NUMBER_OFFSET,"81964"","
+u-percpu-global-contracts-20261011/production-primitives-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_primitives.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/primitives""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-primitives-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-primitives-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/controller-final.log.gz,12,observation,text,matrix ARGUMENT case=struct-trusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,12,field,case,struct-trusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,12,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,12,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,12,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,13,observation,text,ARGUMENT case=struct-trusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,13,field,case,struct-trusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,13,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,13,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,13,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,14,observation,text,ARGUMENT case=struct-trusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,14,field,case,struct-trusted-user-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,14,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,14,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,14,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,15,observation,text,ARGUMENT case=struct-trusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,15,field,case,struct-trusted-user-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,15,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,15,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,15,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,16,observation,text,ARGUMENT case=struct-trusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,16,field,case,struct-trusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,16,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,16,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,16,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,17,observation,text,ARGUMENT case=struct-trusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,17,field,case,struct-trusted-percpu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,17,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,17,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,17,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,18,observation,text,ARGUMENT case=struct-trusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,18,field,case,struct-trusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,18,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,18,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,18,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,19,observation,text,ARGUMENT case=struct-trusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,19,field,case,struct-trusted-rcu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,19,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,19,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,19,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,20,observation,text,ARGUMENT case=struct-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,20,field,case,struct-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,20,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,20,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,20,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,21,observation,text,ARGUMENT case=struct-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,21,field,case,struct-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,21,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,21,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,21,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,22,observation,text,ARGUMENT case=struct-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,22,field,case,struct-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,22,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,22,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,22,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,23,observation,text,ARGUMENT case=struct-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,23,field,case,struct-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,23,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,23,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,23,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,24,observation,text,ARGUMENT case=struct-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,24,field,case,struct-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,24,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,24,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,24,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,25,observation,text,ARGUMENT case=struct-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,25,field,case,struct-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,25,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,25,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,25,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,26,observation,text,ARGUMENT case=struct-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,26,field,case,struct-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,26,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,26,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,26,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,27,observation,text,ARGUMENT case=struct-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,27,field,case,struct-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,27,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,27,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,27,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,28,observation,text,ARGUMENT case=int-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,28,field,case,int-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,28,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,28,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,28,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,29,observation,text,ARGUMENT case=int-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,29,field,case,int-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,29,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,29,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,29,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,30,observation,text,ARGUMENT case=int-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,30,field,case,int-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,30,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,30,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,30,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,31,observation,text,ARGUMENT case=int-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,31,field,case,int-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,31,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,31,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,31,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,32,observation,text,ARGUMENT case=int-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,32,field,case,int-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,32,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,32,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,32,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,33,observation,text,ARGUMENT case=int-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,33,field,case,int-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,33,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,33,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,33,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,34,observation,text,ARGUMENT case=int-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,34,field,case,int-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,34,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,34,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,34,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,35,observation,text,ARGUMENT case=int-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,35,field,case,int-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,35,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,35,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,35,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,36,observation,text,ARGUMENT case=void-untrusted-ordinary-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,36,field,case,void-untrusted-ordinary-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,36,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,36,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,36,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,37,observation,text,ARGUMENT case=void-untrusted-ordinary-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,37,field,case,void-untrusted-ordinary-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,37,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,37,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,37,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,38,observation,text,ARGUMENT case=void-untrusted-user-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,38,field,case,void-untrusted-user-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,38,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,38,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,38,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,39,observation,text,ARGUMENT case=void-untrusted-user-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,39,field,case,void-untrusted-user-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,39,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,39,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,39,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,40,observation,text,ARGUMENT case=void-untrusted-percpu-unused admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,40,field,case,void-untrusted-percpu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,40,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,40,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,40,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,41,observation,text,ARGUMENT case=void-untrusted-percpu-read admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,41,field,case,void-untrusted-percpu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,41,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,41,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,41,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,42,observation,text,ARGUMENT case=void-untrusted-rcu-unused admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,42,field,case,void-untrusted-rcu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,42,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,42,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,42,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,43,observation,text,ARGUMENT case=void-untrusted-rcu-read admitted=0 errno=95 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,43,field,case,void-untrusted-rcu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,43,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,43,field,errno,95
+u-percpu-global-contracts-20261011/controller-final.log.gz,43,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,44,observation,text,ARGUMENT case=matching-percpu-unused admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,44,field,case,matching-percpu-unused
+u-percpu-global-contracts-20261011/controller-final.log.gz,44,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,44,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,44,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,45,observation,text,ARGUMENT case=matching-percpu-read admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,45,field,case,matching-percpu-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,45,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,45,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,45,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,observation,text,primitives QUALIFIED case=set_child_tid-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,field,case,set_child_tid-untrusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,47,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,observation,text,QUALIFIED case=set_child_tid-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,field,case,set_child_tid-untrusted-write
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,48,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,observation,text,QUALIFIED case=set_child_tid-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,field,case,set_child_tid-untrusted-global
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,49,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,observation,text,QUALIFIED case=set_child_tid-trusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,field,case,set_child_tid-trusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,50,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,observation,text,QUALIFIED case=set_child_tid-trusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,field,case,set_child_tid-trusted-write
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,51,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,observation,text,QUALIFIED case=set_child_tid-trusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,field,case,set_child_tid-trusted-global
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,52,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,observation,text,QUALIFIED case=elem_count-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,field,case,elem_count-untrusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,53,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,observation,text,QUALIFIED case=elem_count-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,field,case,elem_count-untrusted-write
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,54,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,observation,text,QUALIFIED case=elem_count-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,field,case,elem_count-untrusted-global
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,55,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,observation,text,QUALIFIED case=stack-untrusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,field,case,stack-untrusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,56,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,observation,text,QUALIFIED case=stack-untrusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,field,case,stack-untrusted-write
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,57,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,observation,text,QUALIFIED case=stack-untrusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,field,case,stack-untrusted-global
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,58,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,observation,text,QUALIFIED case=stack-trusted-read qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,field,case,stack-trusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,59,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,observation,text,QUALIFIED case=stack-trusted-write qualification=absent admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,field,case,stack-trusted-write
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,60,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,observation,text,QUALIFIED case=stack-trusted-global qualification=absent admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,field,case,stack-trusted-global
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,field,qualification,absent
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,61,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,63,observation,text,lifetimes ARGUMENT case=rcu-direct-publication admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,63,field,case,rcu-direct-publication
+u-percpu-global-contracts-20261011/controller-final.log.gz,63,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,63,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,63,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,64,observation,text,ARGUMENT case=rcu-global-publication admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,64,field,case,rcu-global-publication
+u-percpu-global-contracts-20261011/controller-final.log.gz,64,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,64,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,64,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,65,observation,text,ARGUMENT case=rcu-untrusted-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,65,field,case,rcu-untrusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,65,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,65,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,65,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,66,observation,text,ARGUMENT case=reference-direct-publication admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,66,field,case,reference-direct-publication
+u-percpu-global-contracts-20261011/controller-final.log.gz,66,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,66,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,66,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,67,observation,text,ARGUMENT case=reference-global-publication admitted=0 errno=22 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,67,field,case,reference-global-publication
+u-percpu-global-contracts-20261011/controller-final.log.gz,67,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,67,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,67,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,68,observation,text,ARGUMENT case=reference-untrusted-read admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,68,field,case,reference-untrusted-read
+u-percpu-global-contracts-20261011/controller-final.log.gz,68,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,68,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,68,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,70,observation,text,stores ARGUMENT case=valid_value admitted=1 errno=0 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,70,field,case,valid_value
+u-percpu-global-contracts-20261011/controller-final.log.gz,70,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,70,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,70,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,71,observation,text,ARGUMENT case=scalar_7 admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,71,field,case,scalar_7
+u-percpu-global-contracts-20261011/controller-final.log.gz,71,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,71,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,71,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,72,observation,text,ARGUMENT case=null_value admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,72,field,case,null_value
+u-percpu-global-contracts-20261011/controller-final.log.gz,72,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,72,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,72,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,73,observation,text,ARGUMENT case=wrong_pointee admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,73,field,case,wrong_pointee
+u-percpu-global-contracts-20261011/controller-final.log.gz,73,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,73,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,73,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,74,observation,text,ARGUMENT case=missing_field admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,74,field,case,missing_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,74,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,74,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,74,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,75,observation,text,ARGUMENT case=other_global_field admitted=0 errno=13 executed=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,75,field,case,other_global_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,75,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,75,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,75,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,observation,text,OPERAND case=read admitted=1 errno=0 executed=1 global=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,field,case,read
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,field,executed,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,79,field,global,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,observation,text,OPERAND case=update admitted=1 errno=0 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,field,case,update
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,80,field,global,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,observation,text,OPERAND case=missing_field admitted=0 errno=13 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,field,case,missing_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,81,field,global,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,observation,text,OPERAND case=other_global_field admitted=0 errno=13 executed=0 global=0
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,field,case,other_global_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,82,field,global,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,observation,text,OPERAND case=null_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,field,case,null_argument
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,83,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,observation,text,OPERAND case=selected_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,field,case,selected_argument
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,84,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,observation,text,OPERAND case=untrusted_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,field,case,untrusted_argument
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,85,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,observation,text,OPERAND case=global_read admitted=1 errno=0 executed=1 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,field,case,global_read
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,field,executed,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,86,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,observation,text,OPERAND case=global_update admitted=1 errno=0 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,field,case,global_update
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,87,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,observation,text,OPERAND case=global_missing_field admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,field,case,global_missing_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,88,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,observation,text,OPERAND case=global_other_field admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,field,case,global_other_field
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,89,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,observation,text,OPERAND case=incompatible_pointee admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,field,case,incompatible_pointee
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,90,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,observation,text,OPERAND case=template_dereference admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,field,case,template_dereference
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,91,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,observation,text,OPERAND case=scalar_argument admitted=0 errno=22 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,field,case,scalar_argument
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,field,errno,22
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,92,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,observation,text,OPERAND case=offset_argument admitted=0 errno=13 executed=0 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,field,case,offset_argument
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,field,admitted,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,field,errno,13
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,field,executed,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,93,field,global,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,observation,text,OPERAND case=global_chain admitted=1 errno=0 executed=1 global=1
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,field,case,global_chain
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,field,admitted,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,field,errno,0
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,field,executed,1
+u-percpu-global-contracts-20261011/controller-final.log.gz,94,field,global,1
+u-percpu-global-contracts-20261011/gcc-matrix-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_arguments.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/matrix""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-matrix-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-matrix-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-describe.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-global-contracts/gcc/operands"", ""describe"", ""/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-describe.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-matrix-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_arguments.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/matrix""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-matrix-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-matrix-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,rows,3072
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,columns.length,4
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,columns[0],cpu
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,columns[1],case
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,columns[2],contract
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,columns[3],result
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,header_recognized,true
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,preface.length,0
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,schema_known,true
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,schema_source,named header
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,counts.result.0,768
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,counts.result.1,768
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,counts.result.2,768
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,counts.result.3,768
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-global-contracts-20261011/gcc-final/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,rows,3072
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,columns.length,4
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,columns[0],cpu
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,columns[1],case
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,columns[2],contract
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,columns[3],result
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,malformed_rows,0
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,header_recognized,true
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,preface.length,0
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,schema_known,true
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,schema_source,named header
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,counts.result.0,768
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,counts.result.1,768
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,counts.result.2,768
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,counts.result.3,768
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,outcomes.length,0
+u-percpu-global-contracts-20261011/gcc-final/native-effects.csv.gz,0,json,small_rows.length,0
+u-percpu-global-contracts-20261011/kernel-build-command.json.gz,0,json,rc,0
+u-percpu-global-contracts-20261011/production-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/lowered.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/operands.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-llc.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-llc.log.gz,1,field,mtriple,"bpf"","
+u-percpu-global-contracts-20261011/production-llc.log.gz,1,field,mcpu,"v3"","
+u-percpu-global-contracts-20261011/production-llc.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/gcc-primitives-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_primitives.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/primitives""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-primitives-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-primitives-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final-lifetimes-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/global_lifetimes.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/lifetimes""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-lifetimes-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-lifetimes-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production-operands-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/operands""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-operands-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-operands-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-final-stores-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_global_stores.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/stores""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-stores-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-stores-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/gcc-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/lowered.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/operands.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-llc.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-llc.log.gz,1,field,mtriple,"bpf"","
+u-percpu-global-contracts-20261011/gcc-llc.log.gz,1,field,mcpu,"v3"","
+u-percpu-global-contracts-20261011/gcc-llc.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/gcc-final-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DCPU_NUMBER_OFFSET=81964"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.c"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-final/source.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-final-source.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-final-source.log.gz,1,field,DCPU_NUMBER_OFFSET,"81964"","
+u-percpu-global-contracts-20261011/gcc-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/native.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-native-object.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-percpu-global-contracts-20261011/gcc-native-object.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/gcc-operands-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/operands""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-operands-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-operands-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production-matrix-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/qualified_arguments.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/matrix""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-matrix-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-matrix-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production-lower.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/lowered.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-lower.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/kop-bindings.so"","
+u-percpu-global-contracts-20261011/production-lower.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-cpu-bindings-next/tools/assembly.so"","
+u-percpu-global-contracts-20261011/production-lower.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+u-percpu-global-contracts-20261011/production-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-DCPU_NUMBER_OFFSET=81960"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.c"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/source.bc""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-source.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-source.log.gz,1,field,DCPU_NUMBER_OFFSET,"81960"","
+u-percpu-global-contracts-20261011/production-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/native.o""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-native-object.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-percpu-global-contracts-20261011/production-native-object.log.gz,1,field,filetype,"obj"","
+u-percpu-global-contracts-20261011/gcc-literal-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tests/typed-kernel-memory/percpu_global_stores.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc-literal/stores""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-literal-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-literal-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production-lifetimes-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/global_lifetimes.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/production/lifetimes""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/production-lifetimes-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/production-lifetimes-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,rows,3072
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,columns.length,4
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,columns[0],cpu
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,columns[1],case
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,columns[2],contract
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,columns[3],result
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,malformed_rows,0
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,header_recognized,true
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,preface.length,0
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,schema_known,true
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,schema_source,named header
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,counts.result.0,768
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,counts.result.1,768
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,counts.result.2,768
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,counts.result.3,768
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,outcomes.length,0
+u-percpu-global-contracts-20261011/production/effects.csv.gz,0,json,small_rows.length,0
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,rows,3072
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,columns.length,4
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,columns[0],cpu
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,columns[1],case
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,columns[2],contract
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,columns[3],result
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,malformed_rows,0
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,header_recognized,true
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,preface.length,0
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,schema_known,true
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,schema_source,named header
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,counts.result.0,768
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,counts.result.1,768
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,counts.result.2,768
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,counts.result.3,768
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,outcomes.length,0
+u-percpu-global-contracts-20261011/production/native-effects.csv.gz,0,json,small_rows.length,0
+u-percpu-global-contracts-20261011/gcc-native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_operands.cpp"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-percpu-global-contracts/gcc/native""], ""rc"": 0}"
+u-percpu-global-contracts-20261011/gcc-native-build.log.gz,1,json_log_field,rc,0
+u-percpu-global-contracts-20261011/gcc-native-build.log.gz,1,field,std,"c++17"","
+u-percpu-global-contracts-20261011.tar.gz:artifact-counts,0,json,regular_files,310
+u-percpu-global-contracts-20261011.tar.gz:artifact-counts,0,json,member_bytes,34865404
+u-percpu-global-contracts-20261011.tar.gz:artifact-counts,0,json,extensions..gz,310

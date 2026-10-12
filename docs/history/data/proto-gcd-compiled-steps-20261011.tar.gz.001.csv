@@ -1,0 +1,1059 @@
+member,line_in_preview,record,key,value
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/16-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-3/16-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-3/16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,600,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,602,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-3/16-ir.log.gz,624,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-3/completion.json.gz,0,json,guests,2
+proto-gcd-compiled-steps-20261011/attempt-3/completion.json.gz,0,json,execution_rc.1,5
+proto-gcd-compiled-steps-20261011/attempt-3/completion.json.gz,0,json,execution_rc.4,5
+proto-gcd-compiled-steps-20261011/attempt-3/completion.json.gz,0,json,execution_rc.16,5
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/0-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""native"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/stats-load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/division-recurrence-collapse/stats_load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/loader""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/stats-load-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/stats-load-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-3/original/0.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-3/original/0.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-3/original/0.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-3/original/0.json.gz,0,json,load_instructions,319
+proto-gcd-compiled-steps-20261011/attempt-3/original/0.json.gz,0,json,global_functions,0
+proto-gcd-compiled-steps-20261011/attempt-3/16-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/16-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/originalguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-3/original-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,quantum,1
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,translated_slots,404
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,jit_bytes,1820
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.status_errors.1,6688
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.status_errors.0,3040
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,counts.result_errors.1,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,numeric.calls.max,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,numeric.calls.sum,9728.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,quantum,16
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,translated_slots,467
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,jit_bytes,2098
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/attempt-3/execution/16.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.status_errors.1,3468
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.status_errors.0,6260
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,counts.result_errors.1,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,numeric.calls.max,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,numeric.calls.sum,9728.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/1.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,quantum,4
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,translated_slots,419
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,jit_bytes,1897
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.status_errors.1,5588
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.status_errors.0,4140
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,counts.result_errors.1,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,numeric.calls.max,1.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,numeric.calls.sum,9728.0
+proto-gcd-compiled-steps-20261011/attempt-3/execution/4.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,504,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,506,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-3/4-ir.log.gz,528,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-3/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/compiler.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-gcd-compiled-steps-20261011/attempt-3/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-3/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-3/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/1-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/executionguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-3/execution-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-3/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/qemu-version.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-gcd-compiled-steps-20261011/attempt-3/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-gcd-compiled-steps-20261011/attempt-3/input-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/input-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/input-ir.log.gz,325,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-3/16-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/16-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,473,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !158"
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,475,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-3/1-ir.log.gz,496,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-3/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/shape-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-3/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-3/executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DSTATE_SLOTS=31"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/execute.cpp"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-0.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-1.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-4.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-16.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/executor""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/executor-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/executor-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-3/executor-build.log.gz,1,field,DSTATE_SLOTS,"31"","
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/4-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/native-16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-3/native-16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/unit.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/0-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-ir.log.gz,322,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !251"
+proto-gcd-compiled-steps-20261011/attempt-3/0-ir.log.gz,324,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-3/0-ir.log.gz,349,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-3/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-3/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-3/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-3/execution-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-3/execution-serial.log.gz,3323,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-3/original-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-3/original-serial.log.gz,22,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-3/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-3/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-3/1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-3/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-3/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-3/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/16-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-2/16-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-2/16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,600,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,602,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-2/16-ir.log.gz,624,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-2/completion.json.gz,0,json,guests,2
+proto-gcd-compiled-steps-20261011/attempt-2/completion.json.gz,0,json,execution_rc.1,3
+proto-gcd-compiled-steps-20261011/attempt-2/completion.json.gz,0,json,execution_rc.4,3
+proto-gcd-compiled-steps-20261011/attempt-2/completion.json.gz,0,json,execution_rc.16,3
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/0-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""native"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/stats-load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/division-recurrence-collapse/stats_load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/loader""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/stats-load-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/stats-load-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-2/original/0.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-2/original/0.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-2/original/0.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-2/original/0.json.gz,0,json,load_instructions,319
+proto-gcd-compiled-steps-20261011/attempt-2/original/0.json.gz,0,json,global_functions,0
+proto-gcd-compiled-steps-20261011/attempt-2/16-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/16-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/originalguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-2/original-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.meta.json.gz,0,json,quantum,1
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.meta.json.gz,0,json,quantum,16
+proto-gcd-compiled-steps-20261011/attempt-2/execution/16.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/1.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.meta.json.gz,0,json,quantum,4
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution/4.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,504,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,506,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-2/4-ir.log.gz,528,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-2/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/compiler.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-gcd-compiled-steps-20261011/attempt-2/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-2/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-2/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/1-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/executionguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-2/execution-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-2/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/qemu-version.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-gcd-compiled-steps-20261011/attempt-2/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-gcd-compiled-steps-20261011/attempt-2/input-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/input-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/input-ir.log.gz,325,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-2/16-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/16-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,473,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !158"
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,475,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-2/1-ir.log.gz,496,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-2/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/shape-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-2/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-2/executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DSTATE_SLOTS=31"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/execute.cpp"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-0.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-1.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-4.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-16.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/executor""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/executor-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/executor-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-2/executor-build.log.gz,1,field,DSTATE_SLOTS,"31"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/4-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/native-16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-2/native-16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/unit.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/0-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-ir.log.gz,322,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !251"
+proto-gcd-compiled-steps-20261011/attempt-2/0-ir.log.gz,324,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-2/0-ir.log.gz,349,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-2/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-2/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-2/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-2/execution-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-2/execution-serial.log.gz,59,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-2/original-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-2/original-serial.log.gz,26,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-2/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-2/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-2/1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-2/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-2/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-2/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/16-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-1/16-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-1/16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,600,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,602,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-1/16-ir.log.gz,624,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-1/completion.json.gz,0,json,guests,2
+proto-gcd-compiled-steps-20261011/attempt-1/completion.json.gz,0,json,execution_rc.1,3
+proto-gcd-compiled-steps-20261011/attempt-1/completion.json.gz,0,json,execution_rc.4,3
+proto-gcd-compiled-steps-20261011/attempt-1/completion.json.gz,0,json,execution_rc.16,3
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/0-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""native"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/stats-load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/division-recurrence-collapse/stats_load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/loader""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/stats-load-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/stats-load-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-1/original/0.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-1/original/0.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-1/original/0.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-1/original/0.json.gz,0,json,load_instructions,319
+proto-gcd-compiled-steps-20261011/attempt-1/original/0.json.gz,0,json,global_functions,0
+proto-gcd-compiled-steps-20261011/attempt-1/16-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/16-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/originalguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-1/original-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.meta.json.gz,0,json,quantum,1
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.meta.json.gz,0,json,quantum,16
+proto-gcd-compiled-steps-20261011/attempt-1/execution/16.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/1.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.meta.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.meta.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.meta.json.gz,0,json,quantum,4
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,columns.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,header_recognized,false
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,schema_source,empty table
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution/4.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,504,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,506,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-1/4-ir.log.gz,528,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-1/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/compiler.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-gcd-compiled-steps-20261011/attempt-1/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-1/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-1/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/1-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/executionguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/attempt-1/execution-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/attempt-1/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/qemu-version.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-gcd-compiled-steps-20261011/attempt-1/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-gcd-compiled-steps-20261011/attempt-1/input-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/input-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/input-ir.log.gz,325,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-1/16-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/16-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,473,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !158"
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,475,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-1/1-ir.log.gz,496,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-1/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-1/executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DSTATE_SLOTS=31"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/execute.cpp"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-0.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-1.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-4.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-16.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/executor""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/executor-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/executor-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/attempt-1/executor-build.log.gz,1,field,DSTATE_SLOTS,"31"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/4-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/native-16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/attempt-1/native-16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/unit.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/0-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-ir.log.gz,322,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !251"
+proto-gcd-compiled-steps-20261011/attempt-1/0-ir.log.gz,324,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/attempt-1/0-ir.log.gz,349,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/attempt-1/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-1/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-1/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/attempt-1/execution-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-1/execution-serial.log.gz,37,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-1/original-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/attempt-1/original-serial.log.gz,26,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/attempt-1/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/attempt-1/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/attempt-1/1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/attempt-1/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/attempt-1/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/attempt-1/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/final/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/16-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/final/16-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/final/16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,600,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,602,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/final/16-ir.log.gz,624,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/final/completion.json.gz,0,json,guests,3
+proto-gcd-compiled-steps-20261011/final/completion.json.gz,0,json,execution_rc.1,0
+proto-gcd-compiled-steps-20261011/final/completion.json.gz,0,json,execution_rc.4,0
+proto-gcd-compiled-steps-20261011/final/completion.json.gz,0,json,execution_rc.16,0
+proto-gcd-compiled-steps-20261011/final/native-0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/stock/0.json.gz,0,json,rc,-22
+proto-gcd-compiled-steps-20261011/final/stock/0.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/final/stock/0.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/stock/0.json.gz,0,json,load_instructions,319
+proto-gcd-compiled-steps-20261011/final/stock/0.json.gz,0,json,global_functions,0
+proto-gcd-compiled-steps-20261011/final/stock/1.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/stock/1.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/final/stock/1.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/stock/1.json.gz,0,json,load_instructions,404
+proto-gcd-compiled-steps-20261011/final/stock/1.json.gz,0,json,global_functions,2
+proto-gcd-compiled-steps-20261011/final/stock/16.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/stock/16.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/final/stock/16.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/stock/16.json.gz,0,json,load_instructions,467
+proto-gcd-compiled-steps-20261011/final/stock/16.json.gz,0,json,global_functions,3
+proto-gcd-compiled-steps-20261011/final/stock/4.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/stock/4.json.gz,0,json,errno,22
+proto-gcd-compiled-steps-20261011/final/stock/4.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/stock/4.json.gz,0,json,load_instructions,419
+proto-gcd-compiled-steps-20261011/final/stock/4.json.gz,0,json,global_functions,3
+proto-gcd-compiled-steps-20261011/final/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/final/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/0-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-16-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""native"", ""16"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-16.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-16-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/16-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/16-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,errno,2
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,quantum,1
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,translated_slots,404
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,jit_bytes,1828
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/final/execution/1.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.status_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,counts.result_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,numeric.calls.max,7.0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,numeric.calls.sum,17746.0
+proto-gcd-compiled-steps-20261011/final/execution/16.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,errno,2
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,quantum,16
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,translated_slots,467
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,jit_bytes,2113
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/final/execution/16.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.status_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,counts.result_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,numeric.calls.max,101.0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,numeric.calls.sum,177988.0
+proto-gcd-compiled-steps-20261011/final/execution/1.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,rc,0
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,errno,2
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,quantum,4
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,stage,load
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,translated_slots,419
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,jit_bytes,1909
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,frame_map_bytes,504
+proto-gcd-compiled-steps-20261011/final/execution/4.meta.json.gz,0,json,key_map_bytes,4
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,rows,9728
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns.length,18
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[4],mutate
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[5],quantum
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[6],source
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[7],oracle
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[8],answer
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[9],calls
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[10],pending
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[11],status_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[12],state_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[13],result_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[14],done_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[15],invalid_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[16],relocation_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,columns[17],test_run_errors
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.kind.u5-grid,4096
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.kind.width-edges,4096
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.kind.random-u64,1024
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.kind.common-three,512
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.status_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,counts.result_errors.0,9728
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,numeric.calls.count,9728
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,numeric.calls.min,1.0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,numeric.calls.max,26.0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,numeric.calls.sum,49228.0
+proto-gcd-compiled-steps-20261011/final/execution/4.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/final/native-4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-4-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/final/native-4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-source-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/native.cpp"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-0.o"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/executor""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-source-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-source-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,504,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !163"
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,506,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/final/4-ir.log.gz,528,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/final/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/compiler.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-gcd-compiled-steps-20261011/final/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/4-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/final/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/final/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/1-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/stock-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/final/stock-serial.log.gz,1134,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/executionguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/final/execution-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/nativeguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/final/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/final/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/qemu-version.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-gcd-compiled-steps-20261011/final/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-gcd-compiled-steps-20261011/final/input-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/input-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/input-ir.log.gz,325,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,.length,16
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[3],host
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[5],4
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[6],-m
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[7],4096
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/stockguest/initramfs.gz
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[12],-append
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-gcd-compiled-steps-20261011/final/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-gcd-compiled-steps-20261011/final/16-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/16-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,64,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,449,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,473,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !158"
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,475,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/final/1-ir.log.gz,496,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/final/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/shape-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/final/shape-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/final/executor-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DSTATE_SLOTS=31"", ""/workspaces/repository/experiments/proto/gcd-compiled-steps/execute.cpp"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-1.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-4.o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-16.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/executor""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/executor-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/executor-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/final/executor-build.log.gz,1,field,DSTATE_SLOTS,"31"","
+proto-gcd-compiled-steps-20261011/final/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/loader""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/load-build.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/load-build.log.gz,1,field,std,"c++17"","
+proto-gcd-compiled-steps-20261011/final/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/final/native-serial.log.gz,461,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/final/native-1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-1.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-1-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-4.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-4-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/4.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/4-stack.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-16.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/native-16.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/native-16-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/native-16-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-gcd-compiled-steps-20261011/final/native-16-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/shape"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/unit.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.bc""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/0-shape.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/0-ir.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-ir.log.gz,322,observation,text,"br i1 %1, label %invalid.selector, label %run, !dbg !251"
+proto-gcd-compiled-steps-20261011/final/0-ir.log.gz,324,observation,text,invalid.selector:                                 ; preds = %entry
+proto-gcd-compiled-steps-20261011/final/0-ir.log.gz,349,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-gcd-compiled-steps-20261011/final/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/0.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/0-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/final/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/final/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,rows,4864
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns.length,6
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[0],kind
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[1],a
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[2],b
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[3],key
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[4],source
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,columns[5],oracle
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,malformed_rows,0
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,header_recognized,true
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,preface.length,0
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,schema_known,true
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,schema_source,named header
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,counts.kind.u5-grid,2048
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,counts.kind.width-edges,2048
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,counts.kind.random-u64,512
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,counts.kind.common-three,256
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,outcomes.length,0
+proto-gcd-compiled-steps-20261011/final/native/0.csv.gz,0,json,small_rows.length,0
+proto-gcd-compiled-steps-20261011/final/execution-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-gcd-compiled-steps-20261011/final/execution-serial.log.gz,3478,observation,text,PROTO_RESULTS_END
+proto-gcd-compiled-steps-20261011/final/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-gcd-compiled-steps-20261011/final/work/1.o""], ""rc"": 0}"
+proto-gcd-compiled-steps-20261011/final/1-codegen.log.gz,1,json_log_field,rc,0
+proto-gcd-compiled-steps-20261011/final/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-gcd-compiled-steps-20261011/final/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-gcd-compiled-steps-20261011/final/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-gcd-compiled-steps-20261011.tar.gz:artifact-counts,0,json,regular_files,378
+proto-gcd-compiled-steps-20261011.tar.gz:artifact-counts,0,json,member_bytes,76250400
+proto-gcd-compiled-steps-20261011.tar.gz:artifact-counts,0,json,extensions..gz,378

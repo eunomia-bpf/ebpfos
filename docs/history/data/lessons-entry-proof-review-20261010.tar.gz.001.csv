@@ -1,0 +1,102 @@
+member,line_in_preview,record,key,value
+lessons-entry-proof-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,delta_chronology,"5eea234549d95914cc3643d06770881762fdfda7 2026-10-10 docs: continue pre-October review of native-benchmark-stack-exhaustion, trajectory-transcript-without-replay-actions, sdk-authentication-versus-public-endpoint
+d41ddec6c5cb407f8266fb351ee6c3f1b585cd86 2026-10-10 docs: condense p-asm-carry-batch and preserve full rule table
+a96a3d50eed0672b6282ba09e0d68b70894e40c4 2026-10-10 docs: extend existing lessons with pre-October evidence
+d8e323c420851f123ee4be17548c03482c73cc32 2026-10-10 docs: explain pointer-OR selection and unlocked carry contracts
+b21425feb84fd8739369952e6e405c5605e53760 2026-10-10 docs: complete stack atomic range and hard-entry storage lessons
+fc99f36446121b57664853e505e6370343cff713 2026-10-10 docs: continue pre-October review of default-cache-permissions, btf-forward-declaration-without-kernel-feature, fuse-mount-source-name-mismatch
+c029b41291e5152500ce1cda71c394cfd8ff715f 2026-10-10 docs: complete futex address reuse and queued registration lessons
+1a40be414a35375a4caac7a39ec53a8601d625f1 2026-10-10 docs: complete recovery history and batch-call timing lessons
+d72ae926b9096c719ebaa7de20fc940ef3d4338a 2026-10-10 docs: continue pre-October review of image-tag-without-registry-namespace, patched-image-versus-test-patch-input, benchmark-task-data-without-environments
+816b4bd589437167a9795bf455cdd5506b1609e4 2026-10-10 docs: separate module packet counts from actual function frames
+911cf48056fd1a38cd9713114f6d4ba1ed31b23b 2026-10-10 docs: record callback metadata, relocation extent and linker address lessons
+c5596337ac59d30256cfcc78a1ea192a033f56cf 2026-10-10 proto: measure private-stack entry recursion contract
+0df5843aca376f097ae426b2d07d2a4f35390bb1 2026-10-10 docs: continue pre-October review of stale-workload-cli-contract, text-error-classification-drift, feature-present-but-unexercised-backend
+c401b8b967f1dfa86c0226fa2d0c978ff7003120 2026-10-10 docs: retain scoped inventory comparisons and loaded-callee evidence
+8ac0566a1ee2e71b3404f26012b15b146b05ceb5 2026-10-10 proto: measure futex restart against unmapped and reused words
+54832f2fbaacbe0f2d28e1012492006092bded14 2026-10-10 PX2: measure caller loop bounds across stock global verification
+1cc7d10e4c2e81aa3e5642cecb5c7761aa81bcbe 2026-10-10 docs: separate compiler watcher omissions from cache validity
+837709644187cd1edbbe9515109e46cb43e19989 2026-10-10 V: exercise original narrow scalar exports in differential tests
+1c2adfc40bfc261537fcc920018a59457d971697 2026-10-10 docs: continue pre-October review of checkpoint-restored-log-descriptor, unix-socket-path-budget, ctest-registration-versus-built-tests
+bdbe3d53e55cb25fee032d3423fd638b5442c6d5 2026-10-10 docs: separate stale catalog counts and kernel upstream refs
+42c3cdfc7b0ea086a00556cbc314dfde71ba1ef6 2026-10-10 docs: continue pre-October review of allow-tests-with-failing-deny-tests, resource-test-baseline-failure, compiler-crash-before-workload
+a090cb3fbdc8907be7d833e8e735ddab280cbe28 2026-10-10 docs: move distinct carry, catalog and submodule traps into their records
+68344a5ae677dfd8820003e862ce6448b7bbe379 2026-10-10 docs: record retained definition and loader metadata failures
+6c9633d6bfe03ce72b5463efecad23a81fb9f743 2026-10-10 docs: update October 1-6 history review progress
+389d6a67928817edeba31896573ed3ef2dc73f6b 2026-10-10 docs: record interleaved guest output and evidence-preserving parsing
+900b6fc265dce4534fec759cd78f55fe9d08c5f7 2026-10-10 docs: preserve early workload and dependency boundaries
+40e3316cf7ddfdb1a02a39b343a35d4bf8f0a011 2026-10-10 docs: continue pre-October review of umask-versus-fixed-permission-oracle, evaluator-failure-not-propagated-to-process-exit, trajectory-placeholder-test-patch
+71d3f98f58d8e177a344f0bbfb1ced3e17ee813a 2026-10-10 docs: separate duplicate extracted state and missing test input
+ecafbc9093b26cd65dd123ef10be95d66a9080f2 2026-10-10 docs: explain callback identity and typed export selection failures
+9bba053312c1a512f6423d671313c78b8f57fbed 2026-10-10 docs: keep extraction and test-input failures in their own lessons
+ee313f943049b715dc098cc2994690a6bc2c06a0 2026-10-10 docs: preserve concurrent entry and restart findings in the manual index
+9c63f04640f78697b543f6bb615133393041f4ed 2026-10-10 wk: publish audited ready-stock checkpoint and cache reuse
+7eb7bea7e34a0e4cb2529266bc08d501c3310626 2026-10-10 docs: publish the current-era history follow-up through e9c50b04
+23e055ddfd59e13f2db5e62b28b4a97db27710d2 2026-10-10 docs: continue pre-October review of qemu-build-missing-network-backend, guest-boot-versus-service-readiness, generated-module-source-wildcard
+c3061468017306030aa842e170102117dbae4eea 2026-10-10 docs: update the manual lesson index and LS review status
+9af4428744cb9f1a7b56ae2d676aeb0d98aca0a2 2026-10-10 proto: measure proof work across repeated bounded loop calls
+051ba581cadc446ceca5daac7c5df0d286ae968b 2026-10-10 docs: continue pre-October review of search-absence-versus-artifact-absence, live-network-workload-oracle, reference-solution-versus-tested-outcome
+"
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes.length,44
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[0],179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[1],79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[2],623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[3],8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[4],45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[5],d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[6],1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[7],cc08ab005963cfcec43128773bf779e22f97c959
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[8],e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[9],ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[10],2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[11],bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[12],a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[13],446112ed6c675ee6c99b55659c210e9c97199009
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[14],ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[15],52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[16],a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[17],10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[18],fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[19],3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[20],5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[21],1997f434b10095e893aa660cc731d45262c11af4
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[22],e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[23],bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[24],90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[25],369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[26],90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[27],8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[28],0a25d0552667ebc9aa46281a386863cad5534040
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[29],914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[30],5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[31],11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[32],f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[33],c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[34],4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[35],d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[36],342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[37],b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[38],7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[39],2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[40],3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[41],3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[42],ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,design_changes[43],6243b3af87a57b879b204394e93372459510eac5
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,inventory.length,848
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.base,e9c50b0432f96483de3ea6e566f1c1bbb50c4343
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.delta_commits,37
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.design_changes,44
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.design_snapshot_bytes,627185
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.era_commits,1822
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.expanded_bytes,70653599
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.failure_mentions,10086
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.history_files,818
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.history_markdown,426
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.idiom_files,30
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.new_design_changes,0
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.parent_commits,4880
+lessons-entry-proof-review-20261010/source-inventory.json.gz,0,json,metadata.source,051ba581cadc446ceca5daac7c5df0d286ae968b
+lessons-entry-proof-review-20261010.tar.gz:artifact-counts,0,json,regular_files,2
+lessons-entry-proof-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,277517
+lessons-entry-proof-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2

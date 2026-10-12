@@ -1,0 +1,2094 @@
+member,line_in_preview,record,key,value
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/2-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-shape.log.gz,3,observation,text,"global_helper,global,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/6-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,native_cases,8192
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,completed_loads,8
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,corrected_loads,5
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,initial_loads,8
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,btf_only_loads,2
+proto-bitmap-popcount-boundary-20261011/completion.json.gz,0,json,bpf_entry_executions,0
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/initial/2-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/initial/5-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/initial/7-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/initial/1-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/initial/4-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/corrected-shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/corrected-shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/corrected-shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/corrected-shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-ir.log.gz,148,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/corrected-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-popcount-boundary-20261011/corrected-serial.log.gz,103746,observation,text,PROTO_RESULTS_END
+proto-bitmap-popcount-boundary-20261011/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/5-btf.csv.gz,0,json,small_rows[4][2],0
+proto-bitmap-popcount-boundary-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/native.cpp"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/executor""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-ir.log.gz,148,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""inline"", ""native"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-shape.log.gz,3,observation,text,"inline,native,unbounded,2,0"
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/5-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/7-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""global_helper"", ""static"", ""64"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/executor""], ""rc"": 1}"
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz,1,json_log_field,rc,1
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz,15,observation,text,1 error generated.
+proto-bitmap-popcount-boundary-20261011/btf-check-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/executor""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/btf-check-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,archive_compared.files,63
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,archive_compared.directories,22
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,archive_compared.links,0
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,archive_compared.bytes,49341642
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,scratch_removed,true
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,logs_compressed.length,3
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,logs_compressed[0],initial-runner.log
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,logs_compressed[1],btf-host-failed-runner.log
+proto-bitmap-popcount-boundary-20261011/retired-scratch.json.gz,0,json,logs_compressed[2],runner.log
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,commit,aec465af49215f66843715129df156ca1cf567ff
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,output,"[main aec465af4] proto: measure bitmap popcount verification boundaries
+ 21 files changed, 8941 insertions(+)
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/README.md
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/admission.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/analysis.md
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/btf-metadata.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/btf.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/check-btf.cpp
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/extract.py
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/guests.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/host-attempts.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/initial-loads.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/metadata-code.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/named-checks.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/native-cases.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/native-summary.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/native.cpp
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/run.py
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/selected-wk.csv
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/shape.cpp
+ create mode 100644 experiments/proto/bitmap-popcount-boundary/shape.csv
+"
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths.length,21
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[0],docs/lessons/px2-repeated-loop-proof-work.md
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[1],docs/lessons/unnamed-btf-function-parameters.md
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[2],experiments/proto/bitmap-popcount-boundary/README.md
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[3],experiments/proto/bitmap-popcount-boundary/admission.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[4],experiments/proto/bitmap-popcount-boundary/analysis.md
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[5],experiments/proto/bitmap-popcount-boundary/btf-metadata.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[6],experiments/proto/bitmap-popcount-boundary/btf.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[7],experiments/proto/bitmap-popcount-boundary/check-btf.cpp
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[8],experiments/proto/bitmap-popcount-boundary/extract.py
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[9],experiments/proto/bitmap-popcount-boundary/guests.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[10],experiments/proto/bitmap-popcount-boundary/host-attempts.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[11],experiments/proto/bitmap-popcount-boundary/initial-loads.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[12],experiments/proto/bitmap-popcount-boundary/metadata-code.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[13],experiments/proto/bitmap-popcount-boundary/named-checks.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[14],experiments/proto/bitmap-popcount-boundary/native-cases.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[15],experiments/proto/bitmap-popcount-boundary/native-summary.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[16],experiments/proto/bitmap-popcount-boundary/native.cpp
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[17],experiments/proto/bitmap-popcount-boundary/run.py
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[18],experiments/proto/bitmap-popcount-boundary/selected-wk.csv
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[19],experiments/proto/bitmap-popcount-boundary/shape.cpp
+proto-bitmap-popcount-boundary-20261011/commit.json.gz,0,json,paths[20],experiments/proto/bitmap-popcount-boundary/shape.csv
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/correctedguest/initramfs.gz
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-popcount-boundary-20261011/corrected-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/6-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/5-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""static_helper"", ""static"", ""4096"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""static"", ""64"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/stock-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-popcount-boundary-20261011/stock-serial.log.gz,51751,observation,text,PROTO_RESULTS_END
+proto-bitmap-popcount-boundary-20261011/global_helper-native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/lesson-baselines.json.gz,0,json,docs/lessons/px2-repeated-loop-proof-work.md,"# One emitted static callee still incurred proof work at each call site
+
+Sharing one emitted loop body does not necessarily share its verification.
+Caller-context checking can repeat expensive loop analysis even when static
+and independently verified global programs have equal code sizes.
+
+## What happened
+
+The [repeated-loop prototype](../../experiments/proto/repeated-loop-calls/README.md)
+compiled static/global pairs with 1, 2, 8, 32 and 128 call sites to the same
+nine-slot unsigned recurrence loop. Its count mask is part of the toy source
+operation. All ten callee bodies were byte-identical, with one emitted copy
+per object; caller instruction bytes matched within each linkage pair
+before ELF relocations. Linkage and call metadata differed.
+
+On 2026-10-10,
+[9af44287](https://github.com/eunomia-bpf/ebpfos/commit/9af44287)
+recorded LLVM 18.1.3/O2/BPF v3, stock Linux 7.1.8 #10 (`2d3e88d9f`),
+one-vCPU KVM, ordinary program BTF and unchanged verifier limits.
+Canonical stock KVM admitted all ten objects. Static proof
+work was 338 / 676 / 2,684 / 10,708 / 42,804 processed instructions, versus
+330 / 337 / 373 / 517 / 1,093 for independently verified globals. Every
+global retained named `recurrence` success. At 128 sites, static total/peak
+states were 854/854 versus 70/70 for global linkage. Emitted/translated
+counts and JIT lengths matched within each pair. All 20,480 executed results
+matched the native oracle; this is a verifier-work experiment, not a cycle
+benchmark.
+
+Raw `results/proto-repeated-loop-calls-20261010/` (~2.9 MiB compressed)
+retains executed sources, optimized IR, symbols, caller byte comparisons,
+KVM serial, verifier logs and every native comparison. All level-one logs
+were complete and under 200 bytes; the 8-MiB capacity did not limit this control.
+
+## Root cause
+
+Sharing a machine-code body does not guarantee that the verifier can share
+its proof across static call sites. In the measured counts from 2 through
+128, static work grew by 334 processed instructions per added site, whereas
+global work grew by six. The independently bounded global avoided repeated
+loop analysis while callers still contained and executed every call. This
+is an observed slope for one source shape, not a bound on arbitrary kernel
+functions or a prediction of the first limit a larger example would hit.
+
+## Options and trade-offs
+
+The [caller-bound lesson](px2-global-loop-caller-bounds.md) supplies the other
+half of this trade-off: a global loses ordinary scalar bounds established
+only by its caller. Its independent body must have sufficient information
+for verification. Static linkage preserves caller information but repeated
+analysis costs load-time proof work; a global's independent proof reduced
+that work here without reducing executed calls or JIT sizes. This fixture
+supplies its bound through source semantics; inserting its mask into Linux
+would change behavior. Recovering sound independent contracts takes compiler
+effort and must use stock-supported facts under [Design P3/P4/P9](../design.md).
+Neither byte sharing nor this proof-work reduction establishes a runtime
+performance gain. Raising budgets would leave the repeated analysis in place
+and violates the existing repository rule.
+
+## Decision and rule location
+
+The existing source-equality and honest-evidence requirements are in
+[AGENTS.md](../../AGENTS.md); the compilation architecture is in
+[design.md](../design.md). Neither experiment supplies a product lowering
+or WK admission credit. Linkage is a proof-boundary choice whose caller facts
+and independent callee obligations both matter; no verifier rule changed.
+
+## Notice it early
+
+Count actual call sites and inspect emitted body multiplicity separately
+from processed instructions/states. Keep source, caller bytes and callee
+bytes equal where possible, and record linkage/relocation differences.
+Measure several finite counts before claiming work is shared; report work
+counts separately from wall time, JIT bytes and execution cycles.
+
+## Related lessons
+
+[Caller bounds across globals](px2-global-loop-caller-bounds.md),
+[global verification attribution](global-verification-attribution.md),
+[proof-driver work before the root](verifier-driver-budget-before-root.md),
+[small-loop proof cost](px2-loop-proof-work.md).
+"
+proto-bitmap-popcount-boundary-20261011/lesson-baselines.json.gz,0,json,docs/lessons/unnamed-btf-function-parameters.md,"# The generated global’s unnamed parameter invalidated program BTF
+
+A generated global entry can have usable LLVM argument types yet fail program-BTF validation when the required parameter description is missing. Successful fallback loading then tests a different verification mode.
+
+## What happened
+
+On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) records typed-memory global wrappers without a named BTF parameter failing BTF load. Libbpf retried without BTF. Naming the parameter `ctx` in [LLVM debug metadata](../../tests/typed-kernel-memory/prepare.cpp) fixed the description; the corrected diagnostic rejects any load with discarded BTF. Evidence: failed/corrected logs in `results/u-typed-memory-20261010.tar.gz` and [the report](../../tests/typed-kernel-memory/README.md). The independently checked globals are distinct from the earlier fallback loads.
+
+The earlier 2026-10-05 [f1c022ab private-continuation record](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) retains an initial unnamed-argument trial whose BTF libbpf discarded. Its changed rejection was not successful type propagation. The corrected continuation parameter had a valid identifier and whole-value debug description; retained source parameters were installed after DIBuilder finalization, which otherwise overwrote them. Both actual mutex cuts then loaded BTF, passed typed pointers into private two-argument implementations, and still failed atomic compare-exchange. Full newer stock loading stayed 747 emitted/19 admitted; no new source function ran. Raw: `results/v-btf-intrinsic-params-20261005.tar.gz`. This supplies era evidence for the same missing-parameter prerequisite and its fallback trap.
+
+The recovered October 5 [C++ scalar-slot integration](../history/data/lk-cpp-slots-20261005.tar.gz.md) retains another occurrence: the cloned global entry `ebpfos_entry_2a44c3a98004` had `Invalid arg#1`, and libbpf discarded optional BTF. The first attempt later failed function-info querying with errno 14; the next diagnostic explicitly refused missing kernel-accepted BTF with errno 22. Those are successive stages, not independent-global successes. The [license/debug repair at dfd06b02](https://github.com/eunomia-bpf/ebpfos/commit/dfd06b022c189518e4fbbc8c24b8036a0418e85a) retained cloned entry parameter names. Completed reload execution accepted BTF and reported three global scalar members on unchanged S #43, two active/six cumulative programs; it still supplied no resumable or full-Linux admission. [Failed diagnostics](../history/data/lk-cpp-slots-20261005.tar.gz.diagnostics.csv), [completed scope](../history/data/lk-cpp-slots-20261005.tar.gz.measured-scope.csv).
+
+## Root cause
+
+The wrapper emitted the function prototype without the parameter metadata needed for this global definition. Optional BTF fallback concealed that prerequisite if only the final load status was inspected.
+
+## Options and trade-offs
+
+Emitting the actual named parameter through LLVM APIs is small compiler-API work and preserves the wrapper’s semantics. Removing BTF can support ordinary caller-context programs but changes the independent-global question. Requiring intact BTF in this diagnostic catches the observed bug without granting authority or adding a product admission policy. It fits P2/P3/P4; no speedup follows.
+
+## Decision and rule location
+
+The [diagnostic preparer](../../tests/typed-kernel-memory/prepare.cpp) owns complete wrapper metadata. [Design Verification](../design.md) owns typed contracts; the [fallback lesson](px2-optional-program-btf.md) owns interpretation of fallback evidence.
+
+## Notice it early
+
+Validate the emitted FUNC/FUNC_PROTO argument names and inspect libbpf’s original BTF error before counting global admission.
+
+## Related lessons
+
+[px2 optional program btf](px2-optional-program-btf.md), [global verification attribution](global-verification-attribution.md), [debug type recovery](debug-type-recovery.md).
+
+The recovered [October 4 import-ABI archive](../history/data/i-import-abi-20261004.tar.gz.md) retains the same optional-BTF distinction. Initial fixture loading fails; several later controls execute with rejected object BTF and a negative BTF fd, while corrected attempts keep valid BTF. Parameter names alone also expose stale GLOBAL descriptions on ELF-local helpers: names plus actual linkage restore the affected loads, with unchanged executable instructions checked in caller context. The adjacent diagnostics and decision CSVs preserve these different verification modes and the names-only losses. This is historical evidence from a retired native/eBPF route; accepted metadata does not supply current component or whole-kernel authority.
+
+
+The [parameter-debug control](../history/data/lk-parameter-debug-20261005.tar.gz.md) supplies another before-load fallback: stale private `lk_scope_use` reports `Invalid arg#2`, optional BTF is discarded, both ordinary programs load, and the harness then fails function-info allocation. The corrected callable descriptions retain a named result pointer and accurate private arity; positive canonical admission and separate development-image execution keep valid inventory. This fixes the description, without claiming that the earlier fallback established independent-global admission or that correct BTF itself grants preemption/RCU authority.
+
+The [refresh collection](../history/data/lk-refresh-20261005.tar.gz.md) retains this fallback for both `mm_free_global_asid` and `special_mapping_close`: Linux #15 rejects the unnamed fault-result parameter as `Invalid arg#2`, libbpf discards optional BTF, and the ordinary program load succeeds before the component loader refuses the missing member description. The named failure extract preserves complete-object refusal separately from the successful individual-provider loads. A zero load return alone does not establish global-member admission.
+"
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,.length,8
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].object,0
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[0].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].object,1
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[1].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].object,2
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].shape,static_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].root_linkage,global
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[2].caller_max_bits,unbounded
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].object,3
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[3].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].object,4
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[4].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].object,5
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].shape,static_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[5].caller_max_bits,4096
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].object,6
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].shape,inline
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[6].caller_max_bits,64
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].object,7
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].shape,global_helper
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].root_linkage,static
+proto-bitmap-popcount-boundary-20261011/variants.json.gz,0,json,[7].caller_max_bits,64
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-ir.log.gz,156,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-runner.log.gz,6,observation,text,RuntimeError: btf-check-build: /workspaces/repository/experiments/proto/bitmap-popcount-boundary/check-btf.cpp:21:80: error: non-constant-expression cannot be narrowed from type 'size_type' (aka 'unsigned long') to '__u32' (aka 'unsigned int') in initializer list [-Wc++11-narrowing]
+proto-bitmap-popcount-boundary-20261011/btf-host-failed-runner.log.gz,19,observation,text,1 error generated.
+proto-bitmap-popcount-boundary-20261011/6-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/nativeguest/initramfs.gz
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-popcount-boundary-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/3-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-popcount-boundary-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-popcount-boundary-20261011/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/README.md,"# Bitmap popcount verification boundary
+
+**Question.** Does outlining the two population-count operations in the real
+`__bitmap_weight` body reduce stock verifier work, and does that admit its
+unrestricted word loop?
+
+**Setup.** One saved WK body, unchanged word-loop edges and partial-word mask,
+LLVM 18.1.3/BPF v3. Eight controls compare inline operations with one static
+or global scalar helper, and unrestricted global roots with caller-bounded
+static roots. Canonical stock Linux 7.1.8 #10 runs in four-vCPU KVM. Separate
+native builds of the selected original and outlined LLVM bodies run against
+a per-bit oracle. No whole-image batch runs.
+
+**Result.** All three unrestricted global roots reach 1,000,001 processed
+instructions. With a 0–4,096-bit caller range, inline/global-helper/static-helper
+work is 1,936/907/2,203 instructions, with 23/20/32 total and peak states;
+all three admit. Root plus outlined helper falls from 92 to 72 BPF slots;
+root stack falls from 24 to 16 bytes. All 8,192 native cases agree. The initial
+helper had an unnamed BTF parameter: five loads discarded BTF and failed at
+a scalar memory read. Naming it repaired metadata with identical root/helper
+instruction bytes; those failures are retained separately.
+
+**What it teaches.** A scalar arithmetic operation can be a useful independent
+verification boundary once the loop extent is known. Static outlining can
+increase verification work despite smaller emitted code. Neither form solves
+the unrestricted source loop; the diagnostic caller range is no all-caller
+proof. This supplies no WK admission credit or BPF execution result.
+
+[Analysis](analysis.md), [admission](admission.csv),
+[native comparisons](native-cases.csv), [native summary](native-summary.csv),
+[named checks](named-checks.csv), [shapes](shape.csv), [BTF](btf.csv),
+[initial loads](initial-loads.csv), [BTF repair](btf-metadata.csv),
+[unchanged code](metadata-code.csv), [host attempts](host-attempts.csv),
+[guests](guests.csv), [selected WK row](selected-wk.csv).
+Raw: `results/proto-bitmap-popcount-boundary-20261011/` (compressed).
+The existing [repeated-proof lesson](../../../docs/lessons/px2-repeated-loop-proof-work.md)
+and [unnamed-parameter lesson](../../../docs/lessons/unnamed-btf-function-parameters.md)
+are updated.
+
+```sh
+python3 experiments/proto/bitmap-popcount-boundary/run.py --out results/<fresh-run>
+python3 experiments/proto/bitmap-popcount-boundary/extract.py --raw results/<fresh-run>
+```
+
+A fresh run reproduces the corrected eight-load matrix and native comparisons;
+the additional initial/correction tables describe the retained original campaign.
+The selected WK cache, frozen proof driver and canonical image named in `run.py`
+must remain available. C++ performs LLVM transformations, loading and native
+execution; Python only orchestrates and extracts reports.
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/analysis.md,"# Outlining the real bitmap population count
+
+Outlining `llvm.ctpop.i64` into an independently checked scalar helper reduced
+verification work for a caller-bounded `__bitmap_weight` loop by 53.2%, from
+1,936 to 907 processed instructions. Static outlining increased work to 2,203.
+All three unrestricted global roots still exhausted the stock instruction-work
+budget. This measures one ordinary arithmetic boundary inside a real Linux
+loop; it does not establish a generic partition of arbitrary basic blocks.
+
+## Source and setup
+
+Raw evidence is `results/proto-bitmap-popcount-boundary-20261011/`.
+[The saved WK row](selected-wk.csv) selects only `__bitmap_weight`, ID 15145,
+from completed WK `wk-20261011T002309Z`; its 92-slot body previously reached
+`BPF program is too large. Processed 1000001 insn`. WK recorded errno 28 and
+`own_body_verdict=not_checked`; these new full-log controls record errno 7
+and the named root's attempted verification. The different loader records
+remain distinct. No whole-image compilation or admission batch ran.
+
+The source is `kernel/lib/bitmap.c:339`. Its `BITMAP_WEIGHT` expansion counts
+full 64-bit words, then masks and counts any partial last word. The saved
+lowered body has one natural loop and two `llvm.ctpop.i64` call sites. One
+parameter supplies the unsigned bit extent; its existing scalar-tail argument
+supplies the bitmap address. The saved `__ebpfos_read_64_a8` helper is unchanged.
+Neither its memory contract nor any verifier/store rule is broadened here.
+
+[shape.cpp](shape.cpp) replaces each intrinsic call with a call to the same
+one-argument `word_popcount` helper; that helper contains the same intrinsic.
+It preserves each operand, call metadata, source loop edges, induction variable,
+accumulator, partial-word mask and scalar-tail ABI. Its helper is `noinline`
+and either global or static. LLVM verifies each transformed module; `llc-18`
+emits BPF v3 with stack-size sections. No further optimization pass follows
+outlining. This is a conventional LLVM operation, not bytecode restructuring
+to conceal verifier-visible control flow.
+
+The unrestricted controls keep the source root global with its full unsigned
+32-bit extent. Diagnostic bounded callers compute `bits % 4097` or `bits % 65`
+and call a static source root. Those caller edits change the test input domain;
+they are not proposed edits to Linux or proofs about actual source callers.
+Only the popcount operation changes within that root. [Shapes](shape.csv) and
+[BTF linkage](btf.csv) record the resulting loop/call structure and descriptions.
+
+[Guest records](guests.csv) retain three completed real KVM boots of the
+canonical stock image `/workspaces/canonical/20261006-2d3e88d9f/image.bzImage`,
+Linux 7.1.8 #10 SMP PREEMPT, each with four vCPUs and 4 GiB. The actual compiler
+is Clang/LLVM 18.1.3; transport uses QEMU 8.2.2 and the canonical libbpf C API.
+There is no verifier patch or budget change. Images and canonical BTF are
+referenced in place. Only the selected cached unit, private objects and
+executables are materialized. Full level-two verifier logs use a 256-MiB
+diagnostic buffer; the three large final logs are 150,496,933, 131,817,830 and
+192,056,691 bytes before compression, and each ends with the budget failure
+and complete state summary.
+
+## Stock admission
+
+[Admission](admission.csv) contains the final eight-control comparison.
+The five outlined controls use their corrected BTF loads; the three inline
+controls retain their first physical loads. States below are total/peak;
+maximum means `max_states_per_insn`.
+
+| Object | Source root / caller bits | Population count | Root + helper slots | Processed instructions | States | Maximum | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | global / unrestricted | inline | 92 + 0 | 1,000,001 | 8,626 / 8,626 | 4 | instruction-work limit |
+| 1 | global / unrestricted | global helper | 48 + 24 | 1,000,001 | 11,547 / 11,547 | 4 | instruction-work limit |
+| 2 | global / unrestricted | static helper | 48 + 24 | 1,000,001 | 9,651 / 9,651 | 5 | instruction-work limit |
+| 3 | static / 0–4,096 | inline | 92 + 0 | 1,936 | 23 / 23 | 4 | admitted |
+| 4 | static / 0–4,096 | global helper | 48 + 24 | 907 | 20 / 20 | 4 | admitted |
+| 5 | static / 0–4,096 | static helper | 48 + 24 | 2,203 | 32 / 32 | 7 | admitted |
+| 6 | static / 0–64 | inline | 92 + 0 | 96 | 4 / 4 | 0 | admitted |
+| 7 | static / 0–64 | global helper | 48 + 24 | 83 | 6 / 6 | 1 | admitted |
+
+The independently verified root starts in all three unrestricted controls,
+but none finishes; no named independent popcount check is reached there.
+In objects 4 and 7, `word_popcount` has an explicit independent success after
+the bounded caller/root analysis. In object 5 its static body is checked in
+caller context, with no independent helper success. The unchanged global read
+helper succeeds in each admitted object. [Named checks](named-checks.csv)
+retain these distinctions. A reported zero `global_functions` on failed loads
+means no successful function-info query occurred, not that emitted BTF was local.
+
+The outlined helper's 24-slot body is byte-identical in all outlined objects,
+including the static/global pair. Root plus helper shrinks by 20 slots (21.7%),
+excluding the driver and existing read helper. LLVM's root stack measurement
+falls from 24 to 16 bytes. The admitted translated program sizes are 99 slots
+inline and 79 outlined; failed loads report libbpf's assembled size, not a
+queried translated program. These are code/stack measurements, not cycle costs.
+There are still two static helper call sites and one dynamic call per full word
+plus one for a nonempty partial word: at most 64 calls in the 4,096-bit fixture,
+and at most one in the 64-bit fixture. That call overhead is not benchmarked.
+
+The unrestricted loop permits up to 67,108,863 full-word iterations from its
+unsigned bit count. Outlining a fixed arithmetic sequence does not supply a
+smaller extent. The first observed limit remains 1,000,001 processed instructions;
+this body does not first report jump-sequence complexity or an infinite loop.
+Neither the byte-size reduction nor the bounded fixture's lower work admits
+the unrestricted root under unchanged limits.
+
+## Native output check
+
+The native KVM guest runs separate x86-64 builds of the selected saved Linux
+LLVM body and its outlined form. [native.cpp](native.cpp) supplies a private
+65-word bitmap through the same scalar-tail ABI, then compares both answers
+to an independent per-bit oracle. This is native userspace execution of the
+selected compiled code on Linux, not a live kernel bitmap operation.
+
+[8,192 case rows](native-cases.csv) cover every extent from 0 through 4,096
+and 16 pattern classes: zero, all-one, alternating masks, single-bit,
+one-bit-cleared and ten deterministic random classes. [Summary](native-summary.csv):
+all 8,192 original/outlined/oracle results agree, with zero mismatches. A negative
+control that counts the complete final word without the source mask gives
+7,266 wrong answers. Thus the fixtures exercise the tail-mask behavior;
+finite input coverage is not a proof over all bitmaps or extents.
+
+The native build preceded the BTF correction below. That repair only supplies
+a helper argument name/debug description; [code comparisons](metadata-code.csv)
+confirm identical BPF root/helper instruction bytes before and after it.
+No BPF entry is attached or executed, and no BPF/native cycle ratio is measured.
+
+## Retained failures and corrected metadata
+
+The initial eight-load stock guest completed, but all five outlined objects
+had an unnamed helper parameter. Libbpf rejected their BTF and discarded it.
+The unchanged read helper then received a scalar in caller-context verification
+and failed `invalid mem access 'scalar'`, after 23 or 24 processed instructions.
+[Initial loads](initial-loads.csv) retain these results. This earlier failure
+cannot be counted as reduced loop verification work or independent admission.
+
+The C++ generator now creates the actual argument name `word` and its retained
+LLVM parameter debug variable. It changes no executable instruction bytes.
+The separate [direct BTF diagnostic](check-btf.cpp) runs both descriptions in
+the corrected stock guest. [Metadata results](btf-metadata.csv): the old helper
+has parameter-name offset 0 and receives `Invalid arg#1`, rc -22; the corrected
+helper has name `word` at offset 533 and BTF load succeeds. The remaining
+`errno=22` after a successful call is stale; rc determines success. Successful
+program loads likewise retain a stale errno field in the frozen loader.
+
+During preparation of that diagnostic, one host-only C++ build failed because
+a `size_t` initializer narrowed into the 32-bit BTF log-size field. An explicit
+conversion for the same fixed 1-MiB buffer repaired it. [Host attempts](host-attempts.csv)
+retain both build outcomes; that failure ran no additional guest.
+
+The corrected stock guest performed five replacement program loads and two
+BTF-only calls. Therefore the campaign contains **13 physical program-load
+attempts**, **two direct BTF-load attempts**, **one native execution** and
+**zero BPF entry executions** across **three completed KVM guests**.
+`loads/` is a report cohort, not another guest: it combines original objects
+0/3/6 with corrected objects 1/2/4/5/7. `initial-loads/`, `corrected-loads/`,
+their serial logs and completion records retain the actual attempts. The
+compressed failed build, old objects and original generator remain in raw.
+
+## What this gives the compiler
+
+The experiment extends the earlier
+[repeated static-call measurement](../repeated-loop-calls/README.md) to one
+real Linux arithmetic loop. A pure scalar operation whose independent contract
+needs no caller extent can share a useful verification boundary. The same
+emitted body with static linkage need not share verification work. A bound on
+the surrounding loop remains a separate obligation, and independently checked
+roots lose a caller-only range. No product pass, source annotation, memory
+rule or WK verdict is changed by this prototype.
+
+The existing [repeated-proof lesson](../../../docs/lessons/px2-repeated-loop-proof-work.md)
+and [unnamed-parameter lesson](../../../docs/lessons/unnamed-btf-function-parameters.md)
+record this result and the metadata trap. All 12 adjacent CSV files total
+261,485 bytes in the original extract (each below 1 MB). Raw includes selected
+inputs, compiler logs, final/initial objects, BTF/stack/disassembly reports,
+complete verifier logs, native comparisons and transport archives.
+`initial-work.tar.gz` and final `work.tar.gz` preserve private scratch bytes;
+raw is retained compressed. Scratch is removed only after the analysis and
+extracts are pushed and its archive is compared byte for byte.
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/shape.cpp,"// SPDX-License-Identifier: GPL-2.0-only
+// Diagnostic LLVM outline: two ctpop sites share one noinline scalar body.
+#include ""llvm/IRReader/IRReader.h""
+#include ""llvm/Bitcode/BitcodeWriter.h""
+#include ""llvm/IR/IRBuilder.h""
+#include ""llvm/IR/DIBuilder.h""
+#include ""llvm/IR/Verifier.h""
+#include ""llvm/IR/IntrinsicInst.h""
+#include ""llvm/Support/SourceMgr.h""
+#include ""llvm/Support/FileSystem.h""
+#include ""llvm/Transforms/Utils/ValueMapper.h""
+using namespace llvm;
+
+static void makeLocal(Module &m, Function &f) {
+ f.setLinkage(GlobalValue::InternalLinkage);
+ auto *sp=f.getSubprogram();
+ auto *local=DISubprogram::getDistinct(m.getContext(),sp->getScope(),sp->getName(),sp->getLinkageName(),
+  sp->getFile(),sp->getLine(),sp->getType(),sp->getScopeLine(),sp->getContainingType(),
+  sp->getVirtualIndex(),sp->getThisAdjustment(),sp->getFlags(),
+  sp->getSPFlags()|DISubprogram::SPFlagLocalToUnit,sp->getUnit(),sp->getTemplateParams(),
+  sp->getDeclaration(),nullptr,sp->getThrownTypes(),sp->getAnnotations(),sp->getTargetFuncName());
+ ValueToValueMapTy map; map.MD()[sp].reset(local);
+ for(auto *unit:m.getNamedMetadata(""llvm.dbg.cu"")->operands())map.MD()[unit].reset(unit);
+ local->replaceRetainedNodes(cast<MDTuple>(MapMetadata(sp->getRetainedNodes().get(),map,RF_IgnoreMissingLocals)));
+ RemapFunction(f,map,RF_IgnoreMissingLocals); f.setSubprogram(local);
+}
+
+int main(int argc,char **argv) {
+ if(argc!=6)return 2;
+ LLVMContext c; SMDiagnostic diagnostic;
+ auto m=parseIRFile(argv[1],diagnostic,c);
+ if(!m){diagnostic.print(argv[0],errs());return 3;}
+ auto *root=m->getFunction(""__bitmap_weight"");if(!root || root->arg_size()!=2)return 4;
+ StringRef shape(argv[2]),linkage(argv[3]),bound(argv[4]);
+ if(shape!=""inline"" && shape!=""global_helper"" && shape!=""static_helper"")return 5;
+ if(linkage!=""native"" && linkage!=""static"" && linkage!=""global"")return 6;
+ SmallVector<CallInst*,4> sites;
+ for(auto &bb:*root)for(auto &i:bb)
+  if(auto *call=dyn_cast<CallInst>(&i);call && call->getCalledFunction() &&
+     call->getCalledFunction()->getIntrinsicID()==Intrinsic::ctpop)sites.push_back(call);
+ if(sites.size()!=2)return 7;
+ Function *helper=nullptr;
+ if(shape!=""inline"") {
+  helper=Function::Create(FunctionType::get(Type::getInt64Ty(c),{Type::getInt64Ty(c)},false),
+   shape==""global_helper""?GlobalValue::ExternalLinkage:GlobalValue::InternalLinkage,""word_popcount"",*m);
+  helper->addFnAttr(Attribute::NoInline); helper->addFnAttr(Attribute::NoUnwind);
+  helper->addFnAttr(Attribute::WillReturn); helper->addFnAttr(Attribute::NoFree);
+  helper->addFnAttr(Attribute::NoSync); helper->addFnAttr(Attribute::NoRecurse);
+  helper->setMemoryEffects(MemoryEffects::none());
+  DIBuilder debug(*m);
+  auto *file=debug.createFile(""popcount-boundary"", ""."");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,""LLVM outline prototype"",false,"""",0);
+  auto *u64=debug.createBasicType(""unsigned long long"",64,dwarf::DW_ATE_unsigned);
+  auto *type=debug.createSubroutineType(debug.getOrCreateTypeArray({u64,u64}));
+  auto flags=DISubprogram::SPFlagDefinition;
+  if(shape==""static_helper"")flags|=DISubprogram::SPFlagLocalToUnit;
+  auto *sp=debug.createFunction(file,""word_popcount"",""word_popcount"",file,1,type,1,
+                                DINode::FlagPrototyped,flags);
+  helper->setSubprogram(sp);
+  helper->getArg(0)->setName(""word"");
+  debug.createParameterVariable(sp,""word"",1,file,1,u64,true);
+  IRBuilder<> b(BasicBlock::Create(c,""entry"",helper));
+  b.SetCurrentDebugLocation(DILocation::get(c,1,1,sp));
+  auto *pop=Intrinsic::getDeclaration(m.get(),Intrinsic::ctpop,{b.getInt64Ty()});
+  b.CreateRet(b.CreateCall(pop,{helper->getArg(0)}));debug.finalize();
+  for(auto *site:sites) {
+   IRBuilder<> at(site);at.SetCurrentDebugLocation(site->getDebugLoc());
+   auto *call=at.CreateCall(helper,{site->getArgOperand(0)});
+   call->copyMetadata(*site);site->replaceAllUsesWith(call);site->eraseFromParent();
+  }
+ }
+ if(linkage==""native"") {
+  std::string prefix=shape==""inline""?""native_bitmap_inline"":""native_bitmap_outlined"";
+  for(auto &f:*m)if(!f.isDeclaration())
+   f.setName(&f==root?prefix:prefix+""_""+f.getName().str());
+ } else {
+  if(linkage==""static"")makeLocal(*m,*root);
+  auto *entry=m->getFunction(""__wk_load_test"");if(!entry)return 8;
+  unsigned calls=0;uint64_t maximum=0;
+  if(bound!=""unbounded"" && (bound.getAsInteger(10,maximum) || maximum>=UINT32_MAX))return 9;
+  for(auto &bb:*entry)for(auto &i:bb)
+   if(auto *call=dyn_cast<CallInst>(&i);call && call->getCalledFunction()==root) {
+    calls++;
+    if(bound!=""unbounded"") {
+     IRBuilder<> b(call);b.SetCurrentDebugLocation(call->getDebugLoc());
+     call->setArgOperand(0,b.CreateURem(call->getArgOperand(0),b.getInt32(maximum+1),""caller.bits""));
+    }
+   }
+  if(calls!=1)return 10;
+ }
+ if(verifyModule(*m,&errs()))return 11;
+ outs()<<""shape,root_linkage,caller_max_bits,popcount_sites,helper_parameters\n""
+       <<shape<<','<<linkage<<','<<bound<<"",2,""<<(helper?1:0)<<'\n';
+ std::error_code ec;raw_fd_ostream out(argv[5],ec);if(ec)return 12;
+ WriteBitcodeToFile(*m,out);
+}
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/native.cpp,"// SPDX-License-Identifier: GPL-2.0-only
+// Execute both native LLVM forms against an independent per-bit oracle.
+#include <cstdint>
+#include <cstdio>
+extern ""C"" uint32_t native_bitmap_inline(uint32_t,const uint64_t *);
+extern ""C"" uint32_t native_bitmap_outlined(uint32_t,const uint64_t *);
+static uint64_t next(uint64_t &s) {
+ s^=s<<13;s^=s>>7;s^=s<<17;return s;
+}
+int main() {
+ unsigned bad=0,wrong_tail=0;
+ std::puts(""case_id,bits,pattern,source,outlined,oracle,unmasked_tail,bad"");
+ for(unsigned i=0;i<8192;i++) {
+  uint64_t bitmap[65],seed=0x9e3779b97f4a7c15ULL^(uint64_t(i+1)*0x100000001b3ULL);
+  unsigned bits=i<4097?i:(i*977u)%4097,pattern=i%16;
+  for(unsigned j=0;j<65;j++) {
+   uint64_t r=next(seed);
+   bitmap[j]=pattern==0?0:pattern==1?~0ULL:pattern==2?0xaaaaaaaaaaaaaaaaULL:
+    pattern==3?0x5555555555555555ULL:pattern==4?1ULL<<((i+j)%64):
+    pattern==5?~(1ULL<<((i+j)%64)):r;
+  }
+  uint64_t tail[]={reinterpret_cast<uintptr_t>(bitmap)};
+  unsigned a=native_bitmap_inline(bits,tail),b=native_bitmap_outlined(bits,tail),oracle=0,wrong=0;
+  for(unsigned bit=0;bit<bits;bit++)oracle+=(bitmap[bit/64]>>(bit%64))&1;
+  for(unsigned bit=0;bit<((bits+63)/64)*64;bit++)wrong+=(bitmap[bit/64]>>(bit%64))&1;
+  unsigned mismatch=a!=oracle || b!=oracle;bad+=mismatch;wrong_tail+=wrong!=oracle;
+  std::printf(""%u,%u,%u,%u,%u,%u,%u,%u\n"",i,bits,pattern,a,b,oracle,wrong,mismatch);
+ }
+ std::fprintf(stderr,""cases=8192 bad=%u unmasked_tail_wrong=%u\n"",bad,wrong_tail);
+ return bad?1:0;
+}
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/check-btf.cpp,"// SPDX-License-Identifier: GPL-2.0-only
+// Direct BTF diagnostics retain the cause of optional libbpf fallback.
+#define main load_program
+#include ""../memcmp-length-proof/load.cpp""
+#undef main
+#include <unistd.h>
+int main(int argc,char **argv) {
+ if(argc!=4 || std::strcmp(argv[3],""--btf-only""))return load_program(argc,argv);
+ auto *btf=btf__parse_elf(argv[1],nullptr);
+ if(libbpf_get_error(btf))return 2;
+ unsigned type_id=0,parameter_name=0;
+ for(unsigned i=1;i<btf__type_cnt(btf);i++) {
+  auto *t=btf__type_by_id(btf,i);
+  if(btf_is_func(t) && !std::strcmp(btf__name_by_offset(btf,t->name_off),""word_popcount"")) {
+   type_id=i;auto *prototype=btf__type_by_id(btf,t->type);
+   if(btf_vlen(prototype)==1)parameter_name=btf_params(prototype)[0].name_off;
+  }
+ }
+ unsigned size=0;auto *data=btf__raw_data(btf,&size);
+ std::vector<char> log(1024*1024);
+ LIBBPF_OPTS(bpf_btf_load_opts,opts,.log_buf=log.data(),.log_level=1,.log_size=static_cast<unsigned>(log.size()));
+ int fd=bpf_btf_load(data,size,&opts),saved=errno;
+ char path[512];std::snprintf(path,sizeof(path),""%s.verifier"",argv[2]);
+ if(auto *f=std::fopen(path,""w"")) {std::fwrite(log.data(),1,strnlen(log.data(),log.size()),f);std::fclose(f);}
+ std::snprintf(path,sizeof(path),""%s.json"",argv[2]);auto *f=std::fopen(path,""w"");
+ if(!f)return 3;
+ std::fprintf(f,""{\""rc\"":%d,\""errno\"":%d,\""helper_type_id\"":%u,\""parameter_name_offset\"":%u,\""parameter_name\"":\""%s\""}\n"",
+              fd<0?fd:0,saved,type_id,parameter_name,btf__name_by_offset(btf,parameter_name));
+ std::fclose(f);if(fd>=0)close(fd);btf__free(btf);return 0;
+}
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/run.py,"#!/usr/bin/env python3
+""""""A selected real bitmap body, two native forms and eight stock load controls.""""""
+import argparse, gzip, importlib.util, json, shlex, subprocess, tarfile, zipfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
+def packed(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(data))
+def invoke(out,args,name):
+    args=list(map(str,args));p=subprocess.run(args,capture_output=True)
+    packed(out/(name+'.log.gz'),json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr)
+    if p.returncode:raise RuntimeError(name+': '+p.stderr.decode(errors='replace')[-3000:])
+    return p.stdout
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True)
+    out=p.parse_args().out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir()
+    try:
+        for name in ['run.py','shape.cpp','native.cpp']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
+        with gzip.open(ROOT/'results/wk-20261011T002309Z/per-function.jsonl.gz','rt') as stream:
+            for line in stream:
+                row=json.loads(line)
+                if row['function']=='__bitmap_weight':break
+            else:raise RuntimeError('Selected WK row absent')
+        packed(out/'wk-row.json.gz',json.dumps(row).encode())
+        key=row['compilation_cache_key']
+        with zipfile.ZipFile(ROOT/'results/wk-cache/records'/key[:2]/(key+'.zip')) as z:
+            record=json.loads(z.read('record.json'))
+        packed(out/'cache-record.json.gz',json.dumps(record).encode());h=record['outputs']['unit']
+        unit=gzip.decompress((ROOT/'results/wk-cache/blobs'/h[:2]/(h+'.gz')).read_bytes())
+        packed(out/'unit.bc.gz',unit);(w/'unit.bc').write_bytes(unit)
+        driver=w/'driver'
+        driver.write_bytes(gzip.decompress((ROOT/'results/proto-bitmap-word-loop-20261011/driver.gz').read_bytes()))
+        driver.chmod(0o755);packed(out/'driver.gz',driver.read_bytes())
+        invoke(out,['clang++-18','--version'],'compiler')
+        invoke(out,['qemu-system-x86_64','--version'],'qemu-version')
+        flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils'],text=True))
+        invoke(out,['clang++-18','-O2',*flags,'-std=c++17',HERE/'shape.cpp','-o',w/'shape'],'shape-build')
+        native=[]
+        for shape in ['inline','global_helper']:
+            bc=w/(shape+'-native.bc')
+            invoke(out,[w/'shape',w/'unit.bc',shape,'native','unbounded',bc],shape+'-native-shape')
+            invoke(out,['llc-18','-mtriple=x86_64-linux-gnu','-filetype=obj',bc,'-o',w/(shape+'-native.o')],shape+'-native-codegen')
+            packed(out/(shape+'-native.bc.gz'),bc.read_bytes())
+            packed(out/(shape+'-native.o.gz'),(w/(shape+'-native.o')).read_bytes())
+            invoke(out,['objdump','-dr',w/(shape+'-native.o')],shape+'-native-disassembly')
+            native.append(w/(shape+'-native.o'))
+        invoke(out,['clang++-18','-O2','-static',HERE/'native.cpp',*native,'-o',w/'executor'],'native-build')
+        common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
+        libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
+        for name in ['load','btf']:
+            source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp')
+            packed(out/(name+'.cpp.gz'),source.read_bytes())
+            invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
+        base=w/'driver.bc'
+        invoke(out,[driver,'--input',w/'unit.bc','--entry','__bitmap_weight','--btf',CANONICAL/'vmlinux.btf','--out',base],'driver')
+        configurations=[('inline','global','unbounded'),('global_helper','global','unbounded'),
+            ('static_helper','global','unbounded'),('inline','static','4096'),
+            ('global_helper','static','4096'),('static_helper','static','4096'),
+            ('inline','static','64'),('global_helper','static','64')]
+        variants=[]
+        for i,(shape,linkage,bound) in enumerate(configurations):
+            bc=w/f'{i}.bc'
+            invoke(out,[w/'shape',base,shape,linkage,bound,bc],str(i)+'-shape')
+            invoke(out,['opt-18','-passes=verify',bc,'-disable-output'],str(i)+'-verify')
+            packed(out/f'{i}.bc.gz',bc.read_bytes())
+            packed(out/f'{i}.ll.gz',invoke(out,['llvm-dis-18',bc,'-o','-'],str(i)+'-ir'))
+            invoke(out,['opt-18','-passes=print<loops>',bc,'-disable-output'],str(i)+'-loops')
+            invoke(out,['llc-18','-mtriple=bpf','-mcpu=v3','-stack-size-section','-filetype=obj',bc,'-o',w/f'{i}.o'],str(i)+'-codegen')
+            packed(out/f'{i}.o.gz',(w/f'{i}.o').read_bytes())
+            invoke(out,['llvm-objdump-18','-dr',w/f'{i}.o'],str(i)+'-disassembly')
+            invoke(out,['llvm-readobj-18','--stack-sizes',w/f'{i}.o'],str(i)+'-stack')
+            packed(out/f'{i}-btf.csv.gz',invoke(out,[w/'btf',w/f'{i}.o'],str(i)+'-btf'))
+            variants.append(dict(object=i,shape=shape,root_linkage=linkage,caller_max_bits=bound))
+        packed(out/'variants.json.gz',json.dumps(variants).encode())
+        path=ROOT/'experiments/proto/atomic-or-retry-collapse/run.py'
+        packed(out/'transport.py.gz',path.read_bytes())
+        spec=importlib.util.spec_from_file_location('bitmap_transport',path)
+        transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+        dispatch=w/'dispatch';dispatch.write_text('#!/bin/busybox sh\n/executor\n');dispatch.chmod(0o755)
+        for name,data in transport.guest(out,w,ids=[0],execute=dispatch,label='native').items():
+            packed(out/'native'/(name+'.gz'),data)
+        assert gzip.decompress((out/'native/0.rc.gz').read_bytes()).strip()==b'0'
+        for name,data in transport.guest(out,w,ids=range(len(variants)),label='stock').items():
+            packed(out/'loads'/(name+'.gz'),data)
+        assert all((out/f'loads/{i}.json.gz').exists() for i in range(len(variants)))
+        packed(out/'completion.json.gz',json.dumps(dict(native_cases=8192,completed_loads=8,bpf_entry_executions=0)).encode())
+        print('8192 native bitmap pairs and eight stock loads complete',flush=True)
+    finally:
+        with tarfile.open(out/'work.tar.gz','w:gz',dereference=False) as t:t.add(w,arcname='work')
+if __name__=='__main__':main()
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/extract.py,"#!/usr/bin/env python3
+""""""Extract emitted sizes, named verification checks and native output pairs.""""""
+import argparse,csv,gzip,json,re,struct
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def read(path):return gzip.decompress(path.read_bytes()).decode()
+def table(name,rows):
+    with (HERE/name).open('w',newline='') as f:
+        w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    assert (HERE/name).stat().st_size<=1_000_000
+def body(blob,name):
+    offset=struct.unpack_from('<Q',blob,40)[0]
+    stride,count=struct.unpack_from('<HH',blob,58)
+    sections=[struct.unpack_from('<IIQQQQIIQQ',blob,offset+i*stride) for i in range(count)]
+    for section in sections:
+        if section[1]!=2:continue
+        strings=sections[section[6]];names=blob[strings[4]:strings[4]+strings[5]]
+        for n in range(section[5]//section[9]):
+            symbol=struct.unpack_from('<IBBHQQ',blob,section[4]+n*section[9])
+            if names[symbol[0]:].split(b'\0',1)[0].decode()==name:
+                code=sections[symbol[3]]
+                return blob[code[4]+symbol[4]:code[4]+symbol[4]+symbol[5]]
+    raise ValueError(name)
+def named_checks(log):
+    starts=list(re.finditer(r'Validating (\S+)\(\) func#(\d+)\.\.\.',log))
+    result=[]
+    for i,m in enumerate(starts):
+        segment=log[m.end():starts[i+1].start() if i+1<len(starts) else len(log)]
+        result.append(dict(name=m[1],function_id=int(m[2]),
+            safe=int(bool(re.search(r'Func#'+m[2]+r'.* is safe',segment)))))
+    return result
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True)
+    raw=p.parse_args().raw.resolve()
+    completion=json.loads(read(raw/'completion.json.gz'))
+    assert completion['completed_loads']==8 and completion['native_cases']==8192
+    cases=list(csv.DictReader(read(raw/'native/0.csv.gz').splitlines()))
+    assert len(cases)==8192 and read(raw/'native/0.rc.gz').strip()=='0'
+    assert all(int(r['bad'])==0 and r['source']==r['outlined']==r['oracle'] for r in cases)
+    table('native-cases.csv',cases)
+    table('native-summary.csv',[dict(cases=len(cases),bad=sum(int(r['bad']) for r in cases),
+        min_bits=min(int(r['bits']) for r in cases),max_bits=max(int(r['bits']) for r in cases),
+        distinct_bits=len({r['bits'] for r in cases}),patterns=len({r['pattern'] for r in cases}),
+        unmasked_tail_wrong=sum(r['unmasked_tail']!=r['oracle'] for r in cases),
+        raw=(raw/'native/0.csv.gz').as_posix())])
+    repairs=(raw/'initial-loads/0.json.gz').exists()
+    admissions=[];btfs=[];checks=[];shapes=[]
+    inline=body(gzip.decompress((raw/'0.o.gz').read_bytes()),'__bitmap_weight')
+    helper_reference=None
+    for v in json.loads(read(raw/'variants.json.gz')):
+        i=v['object'];record=json.loads(read(raw/f'loads/{i}.json.gz'))
+        log=read(raw/f'loads/{i}.verifier.gz')
+        stats=re.findall(r'processed (\d+) insns.*?max_states_per_insn (\d+) total_states (\d+) peak_states (\d+) mark_read (\d+)',log)
+        assert stats,('No statistics',i)
+        processed,maximum,total,peak,mark=map(int,stats[-1])
+        blob=gzip.decompress((raw/f'{i}.o.gz').read_bytes())
+        root=body(blob,'__bitmap_weight')
+        helper=b'' if v['shape']=='inline' else body(blob,'word_popcount')
+        if helper:
+            if helper_reference is None:helper_reference=helper
+            assert helper==helper_reference,('Changed helper bytes',i)
+        verdict='admitted' if record['rc']==0 else 'instruction_work' if 'Processed 1000001 insn' in log else 'jump_complexity' if 'sequence of 8193 jumps' in log else 'infinite_loop' if 'infinite loop detected' in log else 'other'
+        error_match=re.search(r'^.*(?:too complex|infinite loop detected|Processed 1000001|invalid mem access).*$' ,log,re.M)
+        error=error_match[0].strip() if error_match else ''
+        assert 'BTF is optional, ignoring' not in read(raw/f'loads/{i}.libbpf.gz'),('Dropped BTF',i)
+        validations=named_checks(log)
+        checks.extend(dict(object=i,**r) for r in validations)
+        helper_check=next((r for r in validations if r['name']=='word_popcount'),None)
+        root_check=next((r for r in validations if r['name']=='__wk_btf_5f5f6269746d61705f776569676874'),None)
+        stack=re.search(r'Functions: \[__bitmap_weight\]\s+Size: (0x[0-9a-f]+)',read(raw/f'{i}-stack.log.gz'))
+        assert stack
+        admissions.append(dict(**v,load_attempt=('initial' if i in [0,3,6] else 'corrected') if repairs else 'reproduction',root_slots=len(root)//8,helper_slots=len(helper)//8,
+            root_stack=int(stack[1],16),root_identical_to_inline=int(root==inline),**record,
+            processed=processed,max_states_per_insn=maximum,total_states=total,peak_states=peak,
+            mark_read=mark,verdict=verdict,message=error,
+            helper_independent_check=int(helper_check is not None),
+            helper_independent_safe=helper_check['safe'] if helper_check else 0,
+            root_independent_check=int(root_check is not None),
+            root_independent_safe=root_check['safe'] if root_check else 0,
+            raw=(raw/f'loads/{i}.verifier.gz').as_posix()))
+        btfs.extend(dict(object=i,**r) for r in csv.DictReader(read(raw/f'{i}-btf.csv.gz').splitlines()))
+        ir=read(raw/f'{i}.ll.gz')
+        root_ir=ir.split('define dso_local i32 @__bitmap_weight',1)[-1] if v['root_linkage']=='global' else ir.split('define internal i32 @__bitmap_weight',1)[-1]
+        root_ir=root_ir.split('\n}',1)[0]
+        shapes.append(dict(object=i,shape=v['shape'],
+            root_popcount_calls=len(re.findall(r'call i64 @llvm.ctpop.i64',root_ir)),
+            root_helper_calls=len(re.findall(r'call i64 @word_popcount',root_ir)),
+            natural_loops=len(re.findall(r'Loop at depth',read(raw/f'{i}-loops.log.gz'))),
+            helper_identical_bytes=1 if helper else 'not present',
+            raw=(raw/f'{i}.ll.gz').as_posix()))
+    table('admission.csv',admissions);table('btf.csv',btfs)
+    table('named-checks.csv',checks);table('shape.csv',shapes)
+    guests=[]
+    for label in (['native','stock','corrected'] if repairs else ['native','stock']):
+        serial=read(raw/(label+'-serial.log.gz'));args=json.loads(read(raw/(label+'-qemu-command.json.gz')))
+        assert 'PROTO_COMPLETE' in serial
+        uname=re.search(r'Linux \(none\)[^\r\n]+',serial);assert uname
+        guests.append(dict(guest=label,uname=uname[0],vcpus=args[args.index('-smp')+1],
+            memory_mib=args[args.index('-m')+1],kvm=int('-enable-kvm' in args),
+            image=args[args.index('-kernel')+1],completed_loads=8 if label=='stock' else 5 if label=='corrected' else 0,
+            btf_only_loads=2 if label=='corrected' else 0,
+            native_cases=len(cases) if label=='native' else 0,bpf_entry_executions=0,
+            raw=(raw/(label+'-serial.log.gz')).as_posix()))
+    table('guests.csv',guests)
+    wk=json.loads(read(raw/'wk-row.json.gz'))
+    fields=['function','id','instructions','load_instructions','rc','errno','own_body_verdict','verifier_message','compilation_cache_key']
+    table('selected-wk.csv',[{k:wk[k] for k in fields}])
+    if repairs:
+        initial=[]
+        for i in range(8):
+            record=json.loads(read(raw/f'initial-loads/{i}.json.gz'))
+            log=read(raw/f'initial-loads/{i}.verifier.gz')
+            lib=read(raw/f'initial-loads/{i}.libbpf.gz')
+            stats=re.findall(r'processed (\d+) insns.*?total_states (\d+) peak_states (\d+)',log)
+            assert stats
+            initial.append(dict(object=i,**record,processed=int(stats[-1][0]),total_states=int(stats[-1][1]),
+                peak_states=int(stats[-1][2]),btf_dropped=int('BTF is optional, ignoring' in lib),
+                scalar_memory_failure=int(""invalid mem access 'scalar'"" in log),
+                raw=(raw/f'initial-loads/{i}.verifier.gz').as_posix()))
+        table('initial-loads.csv',initial)
+        metadata=[]
+        for name in ['old','fixed']:
+            record=json.loads(read(raw/f'corrected-loads/btf-{name}.json.gz'))
+            log=read(raw/f'corrected-loads/btf-{name}.verifier.gz')
+            metadata.append(dict(variant=name,**record,invalid_arg_1=int('Invalid arg#1' in log),
+                raw=(raw/f'corrected-loads/btf-{name}.verifier.gz').as_posix()))
+        assert metadata[0]['rc']<0 and metadata[0]['parameter_name_offset']==0 and metadata[0]['invalid_arg_1']==1
+        assert metadata[1]['rc']==0 and metadata[1]['parameter_name']=='word'
+        table('btf-metadata.csv',metadata)
+        unchanged=[]
+        for i in [1,2,4,5,7]:
+            old=gzip.decompress((raw/f'initial/{i}.o.gz').read_bytes())
+            new=gzip.decompress((raw/f'{i}.o.gz').read_bytes())
+            row=dict(object=i,root_bytes_equal=int(body(old,'__bitmap_weight')==body(new,'__bitmap_weight')),
+                     helper_bytes_equal=int(body(old,'word_popcount')==body(new,'word_popcount')))
+            assert row['root_bytes_equal']==row['helper_bytes_equal']==1
+            unchanged.append(row)
+        table('metadata-code.csv',unchanged)
+        failed=json.loads(read(raw/'btf-host-failed-btf-check-build.log.gz').splitlines()[0])
+        succeeded=json.loads(read(raw/'btf-check-build.log.gz').splitlines()[0])
+        table('host-attempts.csv',[
+            dict(attempt=1,step='btf-check-build',rc=failed['rc'],detail='size_t needed an explicit conversion to the u32 log_size field',raw=(raw/'btf-host-failed-btf-check-build.log.gz').as_posix()),
+            dict(attempt=2,step='btf-check-build',rc=succeeded['rc'],detail='Same fixed 1 MiB diagnostic buffer with explicit u32 conversion',raw=(raw/'btf-check-build.log.gz').as_posix())])
+    print(json.dumps(dict(native_cases=len(cases),admission=admissions,csv_bytes=sum(p.stat().st_size for p in HERE.glob('*.csv'))),indent=2))
+if __name__=='__main__':main()
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/admission.csv,"object,shape,root_linkage,caller_max_bits,load_attempt,root_slots,helper_slots,root_stack,root_identical_to_inline,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,helper_independent_check,helper_independent_safe,root_independent_check,root_independent_safe,raw
+0,inline,global,unbounded,initial,92,0,24,1,-7,7,load,101,0,1000001,4,8626,8626,0,instruction_work,BPF program is too large. Processed 1000001 insn,0,0,1,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/0.verifier.gz
+1,global_helper,global,unbounded,corrected,48,24,16,0,-7,7,load,81,0,1000001,4,11547,11547,0,instruction_work,BPF program is too large. Processed 1000001 insn,0,0,1,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/1.verifier.gz
+2,static_helper,global,unbounded,corrected,48,24,16,0,-7,7,load,81,0,1000001,5,9651,9651,0,instruction_work,BPF program is too large. Processed 1000001 insn,0,0,1,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/2.verifier.gz
+3,inline,static,4096,initial,92,0,24,1,0,22,load,99,2,1936,4,23,23,0,admitted,,0,0,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/3.verifier.gz
+4,global_helper,static,4096,corrected,48,24,16,0,0,22,load,79,3,907,4,20,20,0,admitted,,1,1,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/4.verifier.gz
+5,static_helper,static,4096,corrected,48,24,16,0,0,22,load,79,2,2203,7,32,32,0,admitted,,0,0,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/5.verifier.gz
+6,inline,static,64,initial,92,0,24,1,0,22,load,99,2,96,0,4,4,0,admitted,,0,0,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/6.verifier.gz
+7,global_helper,static,64,corrected,48,24,16,0,0,22,load,79,3,83,1,6,6,0,admitted,,1,1,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/loads/7.verifier.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/btf-metadata.csv,"variant,rc,errno,helper_type_id,parameter_name_offset,parameter_name,invalid_arg_1,raw
+old,-22,22,17,0,,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.verifier.gz
+fixed,0,22,17,533,word,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.verifier.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/btf.csv,"object,type_id,name,linkage
+0,6,__wk_btf_5f5f6269746d61705f776569676874,1
+0,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+0,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+1,6,__wk_btf_5f5f6269746d61705f776569676874,1
+1,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+1,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+1,17,word_popcount,1
+2,6,__wk_btf_5f5f6269746d61705f776569676874,1
+2,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+2,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+2,17,word_popcount,0
+3,6,__wk_btf_5f5f6269746d61705f776569676874,0
+3,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+3,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+4,6,__wk_btf_5f5f6269746d61705f776569676874,0
+4,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+4,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+4,17,word_popcount,1
+5,6,__wk_btf_5f5f6269746d61705f776569676874,0
+5,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+5,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+5,17,word_popcount,0
+6,6,__wk_btf_5f5f6269746d61705f776569676874,0
+6,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+6,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+7,6,__wk_btf_5f5f6269746d61705f776569676874,0
+7,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+7,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+7,17,word_popcount,1
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/guests.csv,"guest,uname,vcpus,memory_mib,kvm,image,completed_loads,btf_only_loads,native_cases,bpf_entry_executions,raw
+native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,0,8192,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/native-serial.log.gz
+stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,8,0,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/stock-serial.log.gz
+corrected,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,4,4096,1,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,5,2,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/corrected-serial.log.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/host-attempts.csv,"attempt,step,rc,detail,raw
+1,btf-check-build,1,size_t needed an explicit conversion to the u32 log_size field,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/btf-host-failed-btf-check-build.log.gz
+2,btf-check-build,0,Same fixed 1 MiB diagnostic buffer with explicit u32 conversion,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/btf-check-build.log.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/initial-loads.csv,"object,rc,errno,stage,load_instructions,global_functions,processed,total_states,peak_states,btf_dropped,scalar_memory_failure,raw
+0,-7,7,load,101,0,1000001,8626,8626,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/0.verifier.gz
+1,-13,13,load,81,0,23,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/1.verifier.gz
+2,-13,13,load,81,0,23,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/2.verifier.gz
+3,0,22,load,99,2,1936,23,23,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/3.verifier.gz
+4,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/4.verifier.gz
+5,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/5.verifier.gz
+6,0,22,load,99,2,96,4,4,0,0,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/6.verifier.gz
+7,-13,13,load,82,0,24,2,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/initial-loads/7.verifier.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/metadata-code.csv,"object,root_bytes_equal,helper_bytes_equal
+1,1,1
+2,1,1
+4,1,1
+5,1,1
+7,1,1
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/named-checks.csv,"object,name,function_id,safe
+0,__wk_btf_5f5f6269746d61705f776569676874,1,0
+1,__wk_btf_5f5f6269746d61705f776569676874,1,0
+2,__wk_btf_5f5f6269746d61705f776569676874,1,0
+3,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+4,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+4,word_popcount,3,1
+5,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+6,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+7,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+7,word_popcount,3,1
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/native-summary.csv,"cases,bad,min_bits,max_bits,distinct_bits,patterns,unmasked_tail_wrong,raw
+8192,0,0,4096,4097,16,7266,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/native/0.csv.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/selected-wk.csv,"function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,compilation_cache_key
+__bitmap_weight,15145,92,101,-28,28,not_checked,BPF program is too large. Processed 1000001 insn,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,experiments/proto/bitmap-popcount-boundary/shape.csv,"object,shape,root_popcount_calls,root_helper_calls,natural_loops,helper_identical_bytes,raw
+0,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/0.ll.gz
+1,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/1.ll.gz
+2,static_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/2.ll.gz
+3,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/3.ll.gz
+4,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/4.ll.gz
+5,static_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/5.ll.gz
+6,inline,2,0,1,not present,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/6.ll.gz
+7,global_helper,0,2,1,1,/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/7.ll.gz
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,docs/lessons/px2-repeated-loop-proof-work.md,"# One emitted static callee still incurred proof work at each call site
+
+Sharing one emitted loop body does not necessarily share its verification.
+Caller-context checking can repeat expensive loop analysis even when static
+and independently verified global programs have equal code sizes.
+
+## What happened
+
+The [repeated-loop prototype](../../experiments/proto/repeated-loop-calls/README.md)
+compiled static/global pairs with 1, 2, 8, 32 and 128 call sites to the same
+nine-slot unsigned recurrence loop. Its count mask is part of the toy source
+operation. All ten callee bodies were byte-identical, with one emitted copy
+per object; caller instruction bytes matched within each linkage pair
+before ELF relocations. Linkage and call metadata differed.
+
+On 2026-10-10,
+[9af44287](https://github.com/eunomia-bpf/ebpfos/commit/9af44287)
+recorded LLVM 18.1.3/O2/BPF v3, stock Linux 7.1.8 #10 (`2d3e88d9f`),
+one-vCPU KVM, ordinary program BTF and unchanged verifier limits.
+Canonical stock KVM admitted all ten objects. Static proof
+work was 338 / 676 / 2,684 / 10,708 / 42,804 processed instructions, versus
+330 / 337 / 373 / 517 / 1,093 for independently verified globals. Every
+global retained named `recurrence` success. At 128 sites, static total/peak
+states were 854/854 versus 70/70 for global linkage. Emitted/translated
+counts and JIT lengths matched within each pair. All 20,480 executed results
+matched the native oracle; this is a verifier-work experiment, not a cycle
+benchmark.
+
+Raw `results/proto-repeated-loop-calls-20261010/` (~2.9 MiB compressed)
+retains executed sources, optimized IR, symbols, caller byte comparisons,
+KVM serial, verifier logs and every native comparison. All level-one logs
+were complete and under 200 bytes; the 8-MiB capacity did not limit this control.
+
+## Root cause
+
+Sharing a machine-code body does not guarantee that the verifier can share
+its proof across static call sites. In the measured counts from 2 through
+128, static work grew by 334 processed instructions per added site, whereas
+global work grew by six. The independently bounded global avoided repeated
+loop analysis while callers still contained and executed every call. This
+is an observed slope for one source shape, not a bound on arbitrary kernel
+functions or a prediction of the first limit a larger example would hit.
+
+## Options and trade-offs
+
+The [caller-bound lesson](px2-global-loop-caller-bounds.md) supplies the other
+half of this trade-off: a global loses ordinary scalar bounds established
+only by its caller. Its independent body must have sufficient information
+for verification. Static linkage preserves caller information but repeated
+analysis costs load-time proof work; a global's independent proof reduced
+that work here without reducing executed calls or JIT sizes. This fixture
+supplies its bound through source semantics; inserting its mask into Linux
+would change behavior. Recovering sound independent contracts takes compiler
+effort and must use stock-supported facts under [Design P3/P4/P9](../design.md).
+Neither byte sharing nor this proof-work reduction establishes a runtime
+performance gain. Raising budgets would leave the repeated analysis in place
+and violates the existing repository rule.
+
+## Decision and rule location
+
+The existing source-equality and honest-evidence requirements are in
+[AGENTS.md](../../AGENTS.md); the compilation architecture is in
+[design.md](../design.md). Neither experiment supplies a product lowering
+or WK admission credit. Linkage is a proof-boundary choice whose caller facts
+and independent callee obligations both matter; no verifier rule changed.
+
+## Notice it early
+
+Count actual call sites and inspect emitted body multiplicity separately
+from processed instructions/states. Keep source, caller bytes and callee
+bytes equal where possible, and record linkage/relocation differences.
+Measure several finite counts before claiming work is shared; report work
+counts separately from wall time, JIT bytes and execution cycles.
+
+## Related lessons
+
+[Caller bounds across globals](px2-global-loop-caller-bounds.md),
+[global verification attribution](global-verification-attribution.md),
+[proof-driver work before the root](verifier-driver-budget-before-root.md),
+[small-loop proof cost](px2-loop-proof-work.md).
+
+## Real Linux bitmap arithmetic boundary (2026-10-11)
+
+The [bitmap popcount prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+outlined the two `llvm.ctpop.i64` sites in the saved `__bitmap_weight` body
+into one noinline scalar helper. Stock Linux 7.1.8 #10, LLVM 18.1.3/BPF v3
+and real four-vCPU KVM admitted all three static-root controls with a diagnostic
+0–4,096-bit caller range. Inline/global-helper/static-helper work was
+1,936/907/2,203 processed instructions, with 23/20/32 total and peak states.
+Both outlined helpers had the same 24-slot body, and the bounded global had
+a named independent success. Root plus helper shrank from 92 to 72 slots;
+root stack fell from 24 to 16 bytes. Smaller code alone did not mean less
+verification work. The range is diagnostic, not an actual-caller proof.
+
+All three unrestricted global roots still reached 1,000,001 instructions;
+none completed the root or reached a named independent helper check. A
+scalar arithmetic boundary can reduce work once a loop extent is known,
+but does not bound that extent. Separate native KVM execution of the original
+and outlined saved bodies matched an independent bit oracle on 8,192 inputs;
+no BPF entry executed, no cycle cost or WK admission gain was measured.
+Raw: `results/proto-bitmap-popcount-boundary-20261011/`; the adjacent admission,
+shape, named-check and native CSVs preserve counts. Initial unnamed-parameter
+loads discarded BTF and failed at a scalar read before the loop; the
+[parameter lesson](unnamed-btf-function-parameters.md) records that correction.
+"
+proto-bitmap-popcount-boundary-20261011/publication.json.gz,0,json,docs/lessons/unnamed-btf-function-parameters.md,"# The generated global’s unnamed parameter invalidated program BTF
+
+A generated global entry can have usable LLVM argument types yet fail program-BTF validation when the required parameter description is missing. Successful fallback loading then tests a different verification mode.
+
+## What happened
+
+On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) records typed-memory global wrappers without a named BTF parameter failing BTF load. Libbpf retried without BTF. Naming the parameter `ctx` in [LLVM debug metadata](../../tests/typed-kernel-memory/prepare.cpp) fixed the description; the corrected diagnostic rejects any load with discarded BTF. Evidence: failed/corrected logs in `results/u-typed-memory-20261010.tar.gz` and [the report](../../tests/typed-kernel-memory/README.md). The independently checked globals are distinct from the earlier fallback loads.
+
+The earlier 2026-10-05 [f1c022ab private-continuation record](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) retains an initial unnamed-argument trial whose BTF libbpf discarded. Its changed rejection was not successful type propagation. The corrected continuation parameter had a valid identifier and whole-value debug description; retained source parameters were installed after DIBuilder finalization, which otherwise overwrote them. Both actual mutex cuts then loaded BTF, passed typed pointers into private two-argument implementations, and still failed atomic compare-exchange. Full newer stock loading stayed 747 emitted/19 admitted; no new source function ran. Raw: `results/v-btf-intrinsic-params-20261005.tar.gz`. This supplies era evidence for the same missing-parameter prerequisite and its fallback trap.
+
+The recovered October 5 [C++ scalar-slot integration](../history/data/lk-cpp-slots-20261005.tar.gz.md) retains another occurrence: the cloned global entry `ebpfos_entry_2a44c3a98004` had `Invalid arg#1`, and libbpf discarded optional BTF. The first attempt later failed function-info querying with errno 14; the next diagnostic explicitly refused missing kernel-accepted BTF with errno 22. Those are successive stages, not independent-global successes. The [license/debug repair at dfd06b02](https://github.com/eunomia-bpf/ebpfos/commit/dfd06b022c189518e4fbbc8c24b8036a0418e85a) retained cloned entry parameter names. Completed reload execution accepted BTF and reported three global scalar members on unchanged S #43, two active/six cumulative programs; it still supplied no resumable or full-Linux admission. [Failed diagnostics](../history/data/lk-cpp-slots-20261005.tar.gz.diagnostics.csv), [completed scope](../history/data/lk-cpp-slots-20261005.tar.gz.measured-scope.csv).
+
+## Root cause
+
+The wrapper emitted the function prototype without the parameter metadata needed for this global definition. Optional BTF fallback concealed that prerequisite if only the final load status was inspected.
+
+## Options and trade-offs
+
+Emitting the actual named parameter through LLVM APIs is small compiler-API work and preserves the wrapper’s semantics. Removing BTF can support ordinary caller-context programs but changes the independent-global question. Requiring intact BTF in this diagnostic catches the observed bug without granting authority or adding a product admission policy. It fits P2/P3/P4; no speedup follows.
+
+## Decision and rule location
+
+The [diagnostic preparer](../../tests/typed-kernel-memory/prepare.cpp) owns complete wrapper metadata. [Design Verification](../design.md) owns typed contracts; the [fallback lesson](px2-optional-program-btf.md) owns interpretation of fallback evidence.
+
+## Notice it early
+
+Validate the emitted FUNC/FUNC_PROTO argument names and inspect libbpf’s original BTF error before counting global admission.
+
+## Related lessons
+
+[px2 optional program btf](px2-optional-program-btf.md), [global verification attribution](global-verification-attribution.md), [debug type recovery](debug-type-recovery.md).
+
+The recovered [October 4 import-ABI archive](../history/data/i-import-abi-20261004.tar.gz.md) retains the same optional-BTF distinction. Initial fixture loading fails; several later controls execute with rejected object BTF and a negative BTF fd, while corrected attempts keep valid BTF. Parameter names alone also expose stale GLOBAL descriptions on ELF-local helpers: names plus actual linkage restore the affected loads, with unchanged executable instructions checked in caller context. The adjacent diagnostics and decision CSVs preserve these different verification modes and the names-only losses. This is historical evidence from a retired native/eBPF route; accepted metadata does not supply current component or whole-kernel authority.
+
+
+The [parameter-debug control](../history/data/lk-parameter-debug-20261005.tar.gz.md) supplies another before-load fallback: stale private `lk_scope_use` reports `Invalid arg#2`, optional BTF is discarded, both ordinary programs load, and the harness then fails function-info allocation. The corrected callable descriptions retain a named result pointer and accurate private arity; positive canonical admission and separate development-image execution keep valid inventory. This fixes the description, without claiming that the earlier fallback established independent-global admission or that correct BTF itself grants preemption/RCU authority.
+
+The [refresh collection](../history/data/lk-refresh-20261005.tar.gz.md) retains this fallback for both `mm_free_global_asid` and `special_mapping_close`: Linux #15 rejects the unnamed fault-result parameter as `Invalid arg#2`, libbpf discards optional BTF, and the ordinary program load succeeds before the component loader refuses the missing member description. The named failure extract preserves complete-object refusal separately from the successful individual-provider loads. A zero load return alone does not establish global-member admission.
+
+## Generated scalar popcount helper recurrence (2026-10-11)
+
+The [bitmap prototype](../../experiments/proto/bitmap-popcount-boundary/analysis.md)
+hit the same missing-parameter prerequisite. Its generated `word_popcount`
+helper initially had a correct LLVM scalar prototype but no retained named
+parameter. All five outlined stock program-load controls discarded optional
+BTF, then the unchanged read helper failed a scalar memory access after
+23 or 24 processed instructions. Those are earlier caller-context failures,
+not reduced loop work or successful independent checks.
+
+Adding the argument name `word` and a retained LLVM parameter debug variable
+fixed the description. BPF root and helper instruction bytes were unchanged
+in all five corrected objects. Direct BTF loads in stock Linux 7.1.8 #10 KVM
+confirmed old parameter-name offset 0 with `Invalid arg#1` / rc -22 and corrected
+name `word` at offset 533 with rc 0. The corrected bounded global helpers then
+had named independent successes, while unrestricted roots still exhausted
+the unchanged instruction-work limit. Raw:
+`results/proto-bitmap-popcount-boundary-20261011/`; adjacent initial-loads,
+BTF-metadata and metadata-code CSVs retain the failed mode, exact correction
+and unchanged executable bodies. Naming metadata restored the intended
+verification mode; it did not add pointer authority or make the unrestricted
+loop admissible.
+"
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/inline-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-popcount-boundary-20261011/inline-native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,errno,28
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,id,15145
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-popcount-boundary-20261011/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-popcount-boundary-20261011/4-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/stockguest/initramfs.gz
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-popcount-boundary-20261011/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,rows,4
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/6-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-ir.log.gz,155,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/push.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/push.json.gz,0,json,stdout,
+proto-bitmap-popcount-boundary-20261011/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   9555a024f..aec465af4  main -> main
+"
+proto-bitmap-popcount-boundary-20261011/push.json.gz,0,json,commit,aec465af49215f66843715129df156ca1cf567ff
+proto-bitmap-popcount-boundary-20261011/7-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-popcount-boundary/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-popcount-boundary-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/loader""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-popcount-boundary-20261011/native-serial.log.gz,1397,observation,text,PROTO_RESULTS_END
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/7-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""global_helper"", ""native"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/global_helper-native-shape.log.gz,3,observation,text,"global_helper,native,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""static_helper"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-shape.log.gz,3,observation,text,"static_helper,global,unbounded,2,1"
+proto-bitmap-popcount-boundary-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/scratch-archive-comparison.json.gz,0,json,files,63
+proto-bitmap-popcount-boundary-20261011/scratch-archive-comparison.json.gz,0,json,directories,22
+proto-bitmap-popcount-boundary-20261011/scratch-archive-comparison.json.gz,0,json,links,0
+proto-bitmap-popcount-boundary-20261011/scratch-archive-comparison.json.gz,0,json,bytes,49341642
+proto-bitmap-popcount-boundary-20261011/initial-loads/6.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/6.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/initial-loads/6.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/6.json.gz,0,json,load_instructions,99
+proto-bitmap-popcount-boundary-20261011/initial-loads/6.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/initial-loads/0.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/initial-loads/0.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/initial-loads/0.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/0.json.gz,0,json,load_instructions,101
+proto-bitmap-popcount-boundary-20261011/initial-loads/0.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/1.json.gz,0,json,rc,-13
+proto-bitmap-popcount-boundary-20261011/initial-loads/1.json.gz,0,json,errno,13
+proto-bitmap-popcount-boundary-20261011/initial-loads/1.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/1.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/initial-loads/1.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/7.json.gz,0,json,rc,-13
+proto-bitmap-popcount-boundary-20261011/initial-loads/7.json.gz,0,json,errno,13
+proto-bitmap-popcount-boundary-20261011/initial-loads/7.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/7.json.gz,0,json,load_instructions,82
+proto-bitmap-popcount-boundary-20261011/initial-loads/7.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/4.json.gz,0,json,rc,-13
+proto-bitmap-popcount-boundary-20261011/initial-loads/4.json.gz,0,json,errno,13
+proto-bitmap-popcount-boundary-20261011/initial-loads/4.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/4.json.gz,0,json,load_instructions,82
+proto-bitmap-popcount-boundary-20261011/initial-loads/4.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/5.json.gz,0,json,rc,-13
+proto-bitmap-popcount-boundary-20261011/initial-loads/5.json.gz,0,json,errno,13
+proto-bitmap-popcount-boundary-20261011/initial-loads/5.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/5.json.gz,0,json,load_instructions,82
+proto-bitmap-popcount-boundary-20261011/initial-loads/5.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/3.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/initial-loads/3.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/initial-loads/3.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/3.json.gz,0,json,load_instructions,99
+proto-bitmap-popcount-boundary-20261011/initial-loads/3.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/initial-loads/2.json.gz,0,json,rc,-13
+proto-bitmap-popcount-boundary-20261011/initial-loads/2.json.gz,0,json,errno,13
+proto-bitmap-popcount-boundary-20261011/initial-loads/2.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/initial-loads/2.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/initial-loads/2.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/6.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/6.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/loads/6.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/6.json.gz,0,json,load_instructions,99
+proto-bitmap-popcount-boundary-20261011/loads/6.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/loads/0.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/loads/0.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/loads/0.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/0.json.gz,0,json,load_instructions,101
+proto-bitmap-popcount-boundary-20261011/loads/0.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/loads/1.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/loads/1.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/loads/1.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/1.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/loads/1.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/loads/7.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/7.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/loads/7.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/7.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/loads/7.json.gz,0,json,global_functions,3
+proto-bitmap-popcount-boundary-20261011/loads/4.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/4.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/loads/4.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/4.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/loads/4.json.gz,0,json,global_functions,3
+proto-bitmap-popcount-boundary-20261011/loads/5.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/5.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/loads/5.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/5.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/loads/5.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/loads/3.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/loads/3.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/loads/3.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/3.json.gz,0,json,load_instructions,99
+proto-bitmap-popcount-boundary-20261011/loads/3.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/loads/2.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/loads/2.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/loads/2.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/loads/2.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/loads/2.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/6.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/6-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/4-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/remote-confirmed.json.gz,0,json,commit,aec465af49215f66843715129df156ca1cf567ff
+proto-bitmap-popcount-boundary-20261011/remote-confirmed.json.gz,0,json,remote_main,cfe18b798050988bdeef817be3186a981fbff219
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/9.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/corrected-loads/1.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/corrected-loads/7.json.gz,0,json,global_functions,3
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.json.gz,0,json,rc,-22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.json.gz,0,json,helper_type_id,17
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.json.gz,0,json,parameter_name_offset,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-old.json.gz,0,json,parameter_name,
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.json.gz,0,json,global_functions,3
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.json.gz,0,json,helper_type_id,17
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.json.gz,0,json,parameter_name_offset,533
+proto-bitmap-popcount-boundary-20261011/corrected-loads/btf-fixed.json.gz,0,json,parameter_name,word
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.json.gz,0,json,rc,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.json.gz,0,json,errno,22
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.json.gz,0,json,load_instructions,79
+proto-bitmap-popcount-boundary-20261011/corrected-loads/5.json.gz,0,json,global_functions,2
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,columns.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,schema_known,true
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,schema_source,empty table
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/4.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.json.gz,0,json,rc,-7
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.json.gz,0,json,errno,7
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.json.gz,0,json,stage,load
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.json.gz,0,json,load_instructions,81
+proto-bitmap-popcount-boundary-20261011/corrected-loads/2.json.gz,0,json,global_functions,0
+proto-bitmap-popcount-boundary-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/unit.bc"", ""--entry"", ""__bitmap_weight"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/1-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/global_helper-native.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-popcount-boundary-20261011/global_helper-native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/5-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/5.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/5-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,rows,5
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][1],word_popcount
+proto-bitmap-popcount-boundary-20261011/4-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/3-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,.length,21
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[0],experiments/proto/bitmap-popcount-boundary/README.md
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[1],experiments/proto/bitmap-popcount-boundary/analysis.md
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[2],experiments/proto/bitmap-popcount-boundary/shape.cpp
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[3],experiments/proto/bitmap-popcount-boundary/native.cpp
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[4],experiments/proto/bitmap-popcount-boundary/check-btf.cpp
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[5],experiments/proto/bitmap-popcount-boundary/run.py
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[6],experiments/proto/bitmap-popcount-boundary/extract.py
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[7],experiments/proto/bitmap-popcount-boundary/admission.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[8],experiments/proto/bitmap-popcount-boundary/btf-metadata.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[9],experiments/proto/bitmap-popcount-boundary/btf.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[10],experiments/proto/bitmap-popcount-boundary/guests.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[11],experiments/proto/bitmap-popcount-boundary/host-attempts.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[12],experiments/proto/bitmap-popcount-boundary/initial-loads.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[13],experiments/proto/bitmap-popcount-boundary/metadata-code.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[14],experiments/proto/bitmap-popcount-boundary/named-checks.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[15],experiments/proto/bitmap-popcount-boundary/native-cases.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[16],experiments/proto/bitmap-popcount-boundary/native-summary.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[17],experiments/proto/bitmap-popcount-boundary/selected-wk.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[18],experiments/proto/bitmap-popcount-boundary/shape.csv
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[19],docs/lessons/px2-repeated-loop-proof-work.md
+proto-bitmap-popcount-boundary-20261011/publish-paths.json.gz,0,json,[20],docs/lessons/unnamed-btf-function-parameters.md
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/driver.bc"", ""inline"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-shape.log.gz,3,observation,text,"inline,global,unbounded,2,0"
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/2-ir.log.gz,155,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-ir.log.gz,147,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,8,repeated_observation,occurrences,3
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,8,repeated_observation,last_source_line,64
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,19,repeated_observation,occurrences,3
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,19,repeated_observation,last_source_line,75
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,24,repeated_observation,occurrences,3
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,24,repeated_observation,last_source_line,80
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,25,repeated_observation,occurrences,3
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,25,repeated_observation,last_source_line,81
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,108,repeated_observation,occurrences,5
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,108,repeated_observation,last_source_line,220
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,8,observation,text,"""caller_max_bits"": ""unbounded"","
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,19,observation,text,"""processed"": 1000001,"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,24,observation,text,"""verdict"": ""instruction_work"","
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,25,observation,text,"""message"": ""BPF program is too large. Processed 1000001 insn"","
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,103,observation,text,"""processed"": 1936,"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,108,observation,text,"""verdict"": ""admitted"","
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,131,observation,text,"""processed"": 907,"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,159,observation,text,"""processed"": 2203,"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,187,observation,text,"""processed"": 96,"
+proto-bitmap-popcount-boundary-20261011/extract.log.gz,215,observation,text,"""processed"": 83,"
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,rows,8193
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns.length,8
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[0],column_1
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[1],column_2
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[2],column_3
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[3],column_4
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[4],column_5
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[5],column_6
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[6],column_7
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,columns[7],column_8
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,malformed_rows,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,header_recognized,false
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,preface.length,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,schema_known,false
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,schema_source,unknown
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,outcomes.length,0
+proto-bitmap-popcount-boundary-20261011/native/0.csv.gz,0,json,small_rows.length,0
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/7.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/7-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011/initial-completion.json.gz,0,json,native_cases,8192
+proto-bitmap-popcount-boundary-20261011/initial-completion.json.gz,0,json,completed_loads,8
+proto-bitmap-popcount-boundary-20261011/initial-completion.json.gz,0,json,bpf_entry_executions,0
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-popcount-boundary-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-popcount-boundary-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-popcount-boundary-20261011.tar.gz:artifact-counts,0,json,regular_files,263
+proto-bitmap-popcount-boundary-20261011.tar.gz:artifact-counts,0,json,member_bytes,70429455
+proto-bitmap-popcount-boundary-20261011.tar.gz:artifact-counts,0,json,extensions..gz,263

@@ -1,0 +1,309 @@
+member,line_in_preview,record,key,value
+u-bitmap-regression-20261011/bpf/execute.log.gz,3,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG
+u-bitmap-regression-20261011/bpf/execute.log.gz,4,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -E2BIG
+u-bitmap-regression-20261011/bpf/execute.log.gz,5,observation,text,libbpf: failed to load object '/source.o'
+u-bitmap-regression-20261011/native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-bitmap-regression/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential/native-executor""], ""rc"": 0}"
+u-bitmap-regression-20261011/native-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/final-build-identity.json.gz,0,json,byte_identical,true
+u-bitmap-regression-20261011/final-build-identity.json.gz,0,json,sha256,7db4fea44583657cd4d3f3c5a5903bad7da86309d2bc97ca203d54878e5fb0e4
+u-bitmap-regression-20261011/compile.json.gz,0,json,.length,2
+u-bitmap-regression-20261011/compile.json.gz,0,json,[0].arm,baseline
+u-bitmap-regression-20261011/compile.json.gz,0,json,[0].stage,compiled
+u-bitmap-regression-20261011/compile.json.gz,0,json,[0].diagnostic,
+u-bitmap-regression-20261011/compile.json.gz,0,json,[1].arm,rule
+u-bitmap-regression-20261011/compile.json.gz,0,json,[1].stage,compiled
+u-bitmap-regression-20261011/compile.json.gz,0,json,[1].diagnostic,
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv.length,16
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[3],host
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[5],4
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[6],-m
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[7],1024
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-regression/diff-bpf-initramfs.gz
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[12],-append
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-regression-20261011/early-exit/diff-bpf-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-bitmap-regression-20261011/early-exit/differential.json.gz,0,json,records,2048
+u-bitmap-regression-20261011/early-exit/differential.json.gz,0,json,differences,0
+u-bitmap-regression-20261011/early-exit/differential.json.gz,0,json,all_masks,256
+u-bitmap-regression-20261011/early-exit/differential.json.gz,0,json,annotations_added,0
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv.length,16
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[3],host
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[4],-smp
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[5],4
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[6],-m
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[7],1024
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-regression/diff-native-initramfs.gz
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[12],-append
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-regression-20261011/early-exit/diff-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-bitmap-regression-20261011/native-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/differential/source.bc"", ""--entry"", ""bitmap_scan"", ""--native"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/differential/native.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/native-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv.length,16
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[3],host
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[5],4
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[6],-m
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[7],1024
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-regression/diff-bpf-initramfs.gz
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[12],-append
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-regression-20261011/diff-bpf-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-bitmap-regression-20261011/baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/driver.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/fields"", ""--report"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/sites""], ""rc"": 0}"
+u-bitmap-regression-20261011/baseline-fields.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/final-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/cttz-final.so""], ""rc"": 0}"
+u-bitmap-regression-20261011/final-build.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/final-build.log.gz,1,field,std,"c++17"","
+u-bitmap-regression-20261011/final-build.log.gz,1,field,std,"c++17"","
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv.length,16
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[3],host
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[4],-smp
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[5],4
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[6],-m
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[7],1024
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-regression/regression-initramfs.gz
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[12],-append
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-regression-20261011/regression-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf/execute.log.gz,3,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf/execute.log.gz,4,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -E2BIG
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf/execute.log.gz,5,observation,text,libbpf: failed to load object '/source.o'
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native.o"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native-executor""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/source.bc"", ""--entry"", ""bitmap_scan"", ""--native"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv.length,16
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[3],host
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[5],4
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[6],-m
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[7],1024
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-regression/diff-bpf-initramfs.gz
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[12],-append
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-regression-20261011/early-exit-before-joined-proof/diff-bpf-command.json.gz,0,json,image_sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/bpf-executor""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/source.bc"", ""--entry"", ""bitmap_scan"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/bpf-source.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/bpf-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native.o""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-object.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-object.log.gz,1,field,relocation-model,"pic"","
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-bitmap-regression-20261011/early-exit-before-joined-proof/native-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-regression-20261011/early-exit-before-joined-proof/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_source.c"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential-tagged/source.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/early-exit-before-joined-proof/source.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/orchestration/load-final.log.gz,39,observation,text,processed 9256 insns (limit 1000000) max_states_per_insn 16 total_states 324 peak_states 109 mark_read 0
+u-bitmap-regression-20261011/orchestration/load-final.log.gz,65,observation,text,infinite loop detected at insn 35
+u-bitmap-regression-20261011/orchestration/load-final.log.gz,68,observation,text,processed 114 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+u-bitmap-regression-20261011/orchestration/load-second.log.gz,39,observation,text,processed 9256 insns (limit 1000000) max_states_per_insn 16 total_states 324 peak_states 109 mark_read 0
+u-bitmap-regression-20261011/orchestration/load-second.log.gz,65,observation,text,infinite loop detected at insn 35
+u-bitmap-regression-20261011/orchestration/load-second.log.gz,68,observation,text,processed 114 insns (limit 1000000) max_states_per_insn 1 total_states 10 peak_states 10 mark_read 0
+u-bitmap-regression-20261011/orchestration/differential.log.gz,8,observation,text,"bpf b'4\n' b"" for section(21) .eh_frame\nlibbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG\nlibbpf: prog '__v_scalar_driver': failed to load: -E2BIG\nlibbpf: failed to load object '/source.o'\nLOAD -7\n"""
+u-bitmap-regression-20261011/orchestration/load.log.gz,7,observation,text,SyntaxError: unterminated string literal (detected at line 1)
+u-bitmap-regression-20261011/orchestration/differential-second.log.gz,8,observation,text,"bpf b'4\n' b"" for section(21) .eh_frame\nlibbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG\nlibbpf: prog '__v_scalar_driver': failed to load: -E2BIG\nlibbpf: failed to load object '/source.o'\nLOAD -7\n"""
+u-bitmap-regression-20261011/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/products/cttz.so""], ""rc"": 0}"
+u-bitmap-regression-20261011/build.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/build.log.gz,1,field,std,"c++17"","
+u-bitmap-regression-20261011/build.log.gz,1,field,std,"c++17"","
+u-bitmap-regression-20261011/rule-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-regression/rule/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/rule/driver.o""], ""rc"": 0}"
+u-bitmap-regression-20261011/rule-llc.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/rule-llc.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-regression-20261011/rule-llc.log.gz,1,field,mcpu,"v3"","
+u-bitmap-regression-20261011/rule-llc.log.gz,1,field,filetype,"obj"","
+u-bitmap-regression-20261011/rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/rule/driver.bc"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-bitmap-regression/rule/scalar.tsv"", ""--load-table"", ""/workspaces/repository/.build/u-bitmap-regression/rule/fields"", ""--report"", ""/workspaces/repository/.build/u-bitmap-regression/rule/sites""], ""rc"": 0}"
+u-bitmap-regression-20261011/rule-fields.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential/bpf-executor""], ""rc"": 0}"
+u-bitmap-regression-20261011/bpf-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/bpf-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/differential/source.bc"", ""--entry"", ""bitmap_scan"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/differential/bpf-source.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/bpf-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/rule-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-regression/products/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/rule/types.bc"", ""--entry"", ""llc_count_cores"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/rule/driver.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/rule-driver.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/baseline-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-regression/products/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/types.bc"", ""--entry"", ""llc_count_cores"", ""--btf"", ""/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/driver.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/baseline-driver.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/load/baseline.json.gz,0,json,rc,-22
+u-bitmap-regression-20261011/load/baseline.json.gz,0,json,errno,22
+u-bitmap-regression-20261011/load/baseline.json.gz,0,json,stage,load
+u-bitmap-regression-20261011/load/baseline.json.gz,0,json,load_instructions,100
+u-bitmap-regression-20261011/load/baseline.json.gz,0,json,global_functions,0
+u-bitmap-regression-20261011/load/rule.json.gz,0,json,rc,0
+u-bitmap-regression-20261011/load/rule.json.gz,0,json,errno,22
+u-bitmap-regression-20261011/load/rule.json.gz,0,json,stage,load
+u-bitmap-regression-20261011/load/rule.json.gz,0,json,load_instructions,105
+u-bitmap-regression-20261011/load/rule.json.gz,0,json,global_functions,4
+u-bitmap-regression-20261011/identities.json.gz,0,json,image.path,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/arch/x86/boot/bzImage
+u-bitmap-regression-20261011/identities.json.gz,0,json,image.sha256,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-bitmap-regression-20261011/identities.json.gz,0,json,btf.path,/workspaces/repository/.build/wk-typed-store-3fde97bea/image/vmlinux
+u-bitmap-regression-20261011/identities.json.gz,0,json,btf.sha256,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+u-bitmap-regression-20261011/identities.json.gz,0,json,native_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bitmap-regression-20261011/identities.json.gz,0,json,native_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-bitmap-regression-20261011/native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-regression/differential/native.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential/native.o""], ""rc"": 0}"
+u-bitmap-regression-20261011/native-object.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/native-object.log.gz,1,field,relocation-model,"pic"","
+u-bitmap-regression-20261011/native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-bitmap-regression-20261011/native-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-regression-20261011/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_source.c"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/differential/source.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/source.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/baseline-llc.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-regression/baseline/driver.o""], ""rc"": 0}"
+u-bitmap-regression-20261011/baseline-llc.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/baseline-llc.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-regression-20261011/baseline-llc.log.gz,1,field,mcpu,"v3"","
+u-bitmap-regression-20261011/baseline-llc.log.gz,1,field,filetype,"obj"","
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,rows,0
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,columns.length,4
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,columns[0],function
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,columns[1],btf_id
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,columns[2],offset
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,columns[3],size
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,malformed_rows,0
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,header_recognized,true
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,preface.length,0
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,schema_known,true
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,schema_source,named header
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,outcomes.length,0
+u-bitmap-regression-20261011/artifacts/baseline/scalar.tsv.gz,0,json,small_rows.length,0
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,rows,0
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,columns.length,4
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,columns[0],function
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,columns[1],btf_id
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,columns[2],offset
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,columns[3],size
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,malformed_rows,0
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,header_recognized,true
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,preface.length,0
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,schema_known,true
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,schema_source,named header
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,outcomes.length,0
+u-bitmap-regression-20261011/artifacts/rule/scalar.tsv.gz,0,json,small_rows.length,0
+u-bitmap-regression-20261011/artifacts/host-joined/signed-exit.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/signed-exit.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/signed-exit-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/signed-exit.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/signed-exit.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/signed-exit.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/missing-nonzero-proof.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/missing-nonzero-proof.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/missing-nonzero-proof-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/missing-nonzero-proof.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/missing-nonzero-proof.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/missing-nonzero-proof.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/joined-zero-exit.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/joined-zero-exit.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/joined-zero-exit-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/joined-zero-exit.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/joined-zero-exit.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/joined-zero-exit.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/initial-cursor-not-proved.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/initial-cursor-not-proved.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/initial-cursor-not-proved-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/initial-cursor-not-proved.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/initial-cursor-not-proved.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/initial-cursor-not-proved.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/wrapping-cursor.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/wrapping-cursor.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/wrapping-cursor-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/wrapping-cursor.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/wrapping-cursor.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/wrapping-cursor.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/wrong-scan-direction.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/wrong-scan-direction.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/wrong-scan-direction-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/wrong-scan-direction.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/wrong-scan-direction.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/wrong-scan-direction.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,.length,11
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[0].case,source
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[0].bounds,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[0].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[0].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[1].case,no-progress
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[1].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[1].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[1].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[2].case,wrapping-cursor
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[2].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[2].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[2].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[3].case,signed-exit
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[3].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[3].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[3].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[4].case,missing-nonzero-proof
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[4].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[4].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[4].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[5].case,OR-reintroduces-low-bits
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[5].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[5].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[5].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[6].case,initial-cursor-not-proved
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[6].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[6].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[6].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[7].case,wrong-scan-direction
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[7].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[7].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[7].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[8].case,cursor-outside-width
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[8].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[8].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[8].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[9].case,joined-zero-exit
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[9].bounds,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[9].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[9].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[10].case,joined-without-exit-proof
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[10].bounds,0
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[10].source_effects,1
+u-bitmap-regression-20261011/artifacts/host-joined/summary.json.gz,0,json,[10].llvm_verified,true
+u-bitmap-regression-20261011/artifacts/host-joined/OR-reintroduces-low-bits.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/OR-reintroduces-low-bits.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/OR-reintroduces-low-bits-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/OR-reintroduces-low-bits.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/OR-reintroduces-low-bits.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/OR-reintroduces-low-bits.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/cursor-outside-width.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/cursor-outside-width.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/cursor-outside-width-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/cursor-outside-width.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/cursor-outside-width.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/cursor-outside-width.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/source.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/source.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/source-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/source.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/source.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/source.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/joined-without-exit-proof.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/joined-without-exit-proof.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/joined-without-exit-proof-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/joined-without-exit-proof.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/joined-without-exit-proof.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/joined-without-exit-proof.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011/artifacts/host-joined/no-progress.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-bitmap-regression/host-joined/no-progress.ll"", ""-o"", "".build/u-bitmap-regression/host-joined/no-progress-lower.bc""], ""rc"": 0}"
+u-bitmap-regression-20261011/artifacts/host-joined/no-progress.log.gz,1,json_log_field,rc,0
+u-bitmap-regression-20261011/artifacts/host-joined/no-progress.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-regression/products/cttz.so"","
+u-bitmap-regression-20261011/artifacts/host-joined/no-progress.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-regression-20261011.tar.gz:artifact-counts,0,json,regular_files,205
+u-bitmap-regression-20261011.tar.gz:artifact-counts,0,json,member_bytes,6410153
+u-bitmap-regression-20261011.tar.gz:artifact-counts,0,json,extensions..gz,205

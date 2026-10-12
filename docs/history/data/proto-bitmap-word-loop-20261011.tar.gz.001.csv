@@ -1,0 +1,1248 @@
+member,line_in_preview,record,key,value
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/5-unfold.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/unfold"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/5.bc"", ""_find_next_bit"", ""8"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/changed.bc""], ""rc"": -6}"
+proto-bitmap-word-loop-20261011/5-unfold.log.gz,1,json_log_field,rc,-6
+proto-bitmap-word-loop-20261011/5-unfold.log.gz,2,observation,text,"unfold: /usr/lib/llvm-18/include/llvm/IR/Instructions.h:2807: void llvm::PHINode::setIncomingValue(unsigned int, Value *): Assertion `V && ""PHI node got a null value!""' failed."
+proto-bitmap-word-loop-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""global"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/3-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,1,observation,text,# A bounded extent admitted the unchanged core bitmap scan
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,3,observation,text,One stock KVM guest made six load attempts: three admitted and three rejected.
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,13,observation,text,its whole-load verdict originated in WK `20261010T201109Z/73.tar.gz`.
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,58,observation,text,| Object | Verification | Caller nbits | Loop change | Body slots | Stack bytes | Result | Processed | Total / peak states |
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,60,observation,text,"| 0 | Independent global | Unknown u64 | None | 110 | 16 | Infinite loop, insn 41 | 243 | 22 / 22 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,61,observation,text,"| 1 | Independent global | 0–512 | None | 110 | 16 | Infinite loop, insn 42 | 244 | 22 / 22 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,62,observation,text,"| 2 | Static, caller context | Unknown u64 | None | 110 | 16 | Infinite loop, insn 41 | 255 | 23 / 23 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,63,observation,text,"| 3 | Static, caller context | 0–512 | None | 110 | 16 | Admitted | 344 | 28 / 28 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,64,observation,text,"| 4 | Static, caller context | 0–512 | Induction cleanup | 110 | 16 | Admitted | 344 | 28 / 28 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,65,observation,text,"| 5 | Static, caller context | 0–512 | Unfold eight visits | 220 | 8 | Admitted | 340 | 28 / 28 |"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,70,observation,text,processed-instruction budget. No jump or instruction budget is reached.
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,74,observation,text,root checks only for 0/1; neither succeeds. Each admitted load finishes caller
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,79,observation,text,"Rejected load counts are emitted slots (122, 123, 122). Admitted kernel"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,82,observation,text,a successful-load error. The measurement loader returns zero after recording
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,90,observation,text,"Eight-visit unfolding doubles root slots for four fewer processed instructions,"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,94,observation,text,The independent global with the very same caller bound remains rejected.
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,95,observation,text,Splitting into independently verified functions still needs a sound contract
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,99,observation,text,Linux inputs or an independently verified unrestricted global. Its generic
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,112,observation,text,"`retry/` contains the corrected build, six verified modules, objects, IR,"
+proto-bitmap-word-loop-20261011/publication-analysis.md.gz,131,observation,text,"including the failed host attempt, remains retained. No whole-image batch."
+proto-bitmap-word-loop-20261011/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,rows,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns.length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[0],function
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[1],blocks
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[2],ir_instructions
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[3],natural_loops
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[4],calls
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,columns[5],object
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,header_recognized,true
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,schema_known,true
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,schema_source,named header
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,numeric.calls.count,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,numeric.calls.min,3.0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,numeric.calls.max,10.0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,numeric.calls.sum,25.0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows.length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][1],10
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][2],97
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][3],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][4],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[0][5],0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][1],10
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][2],97
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][3],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][4],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[1][5],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][1],10
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][2],97
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][3],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][4],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[2][5],2
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][1],10
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][2],97
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][3],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][4],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[3][5],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][1],13
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][2],102
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][3],1
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][4],3
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[4][5],4
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5].length,6
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][0],_find_next_bit
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][1],24
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][2],181
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][3],0
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][4],10
+proto-bitmap-word-loop-20261011/shape.csv.gz,0,json,small_rows[5][5],5
+proto-bitmap-word-loop-20261011/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/5-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/3-ir.log.gz,181,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/4-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""results/proto-bitmap-word-loop-20261011/retry/work/btf""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,rows,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns.length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[0],object
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[1],linkage
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[2],caller_nbits
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[3],caller_start
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[4],loop_change
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[5],body_slots
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[6],body_bytes_equal_baseline
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[7],stack_bytes
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[8],rc
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[9],errno
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[10],stage
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[11],load_instructions
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[12],global_functions
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[13],instruction_count_kind
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[14],root_independent_check
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[15],processed
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[16],max_states_per_insn
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[17],total_states
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[18],peak_states
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[19],mark_read
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[20],verdict
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[21],diagnostic
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,columns[22],raw
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,header_recognized,true
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,schema_known,true
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,schema_source,named header
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,counts.stage.load,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,counts.instruction_count_kind.emitted,3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,counts.instruction_count_kind.translated,3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,counts.verdict.infinite_loop,3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,counts.verdict.admitted,3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes.length,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[0].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[0].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[0].verdict,infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[1].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[1].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[1].verdict,infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[2].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[2].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[2].verdict,infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[3].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[3].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[3].verdict,admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[4].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[4].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[4].verdict,admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[5].errno,22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[5].stage,load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,outcomes[5].verdict,admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.count,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.min,0.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.max,1.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.body_bytes_equal_baseline.sum,5.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.count,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.min,8.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.max,16.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.sum,88.0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows.length,6
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][0],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][1],global
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][2],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][4],none
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][5],110
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][6],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][7],16
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][8],-22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][11],122
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][12],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][13],emitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][14],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][15],243
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][16],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][17],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][18],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][20],infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][21],infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[0][22],results/proto-bitmap-word-loop-20261011/retry/loads/0.verifier.gz
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][0],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][1],global
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][2],0..512
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][4],none
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][5],110
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][6],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][7],16
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][8],-22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][11],123
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][12],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][13],emitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][14],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][15],244
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][16],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][17],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][18],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][20],infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][21],infinite loop detected at insn 42
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[1][22],results/proto-bitmap-word-loop-20261011/retry/loads/1.verifier.gz
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][0],2
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][1],static
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][2],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][4],none
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][5],110
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][6],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][7],16
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][8],-22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][11],122
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][12],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][13],emitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][14],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][15],255
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][16],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][17],23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][18],23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][20],infinite_loop
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][21],infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[2][22],results/proto-bitmap-word-loop-20261011/retry/loads/2.verifier.gz
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][0],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][1],static
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][2],0..512
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][4],none
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][5],110
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][6],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][7],16
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][8],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][11],120
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][12],2
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][13],translated
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][14],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][15],344
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][16],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][17],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][18],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][20],admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][21],
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[3][22],results/proto-bitmap-word-loop-20261011/retry/loads/3.verifier.gz
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][0],4
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][1],static
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][2],0..512
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][4],indvars
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][5],110
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][6],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][7],16
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][8],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][11],120
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][12],2
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][13],translated
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][14],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][15],344
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][16],3
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][17],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][18],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][20],admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][21],
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[4][22],results/proto-bitmap-word-loop-20261011/retry/loads/4.verifier.gz
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5].length,23
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][0],5
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][1],static
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][2],0..512
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][3],unknown_u64
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][4],unfold8
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][5],220
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][6],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][7],8
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][8],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][9],22
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][10],load
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][11],221
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][12],2
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][13],translated
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][14],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][15],340
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][16],1
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][17],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][18],28
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][19],0
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][20],admitted
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][21],
+proto-bitmap-word-loop-20261011/publication-admission.csv.gz,0,json,small_rows[5][22],results/proto-bitmap-word-loop-20261011/retry/loads/5.verifier.gz
+proto-bitmap-word-loop-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,8,observation,text,"The unchanged static root admits with 344 processed instructions and 28 states,"
+proto-bitmap-word-loop-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,9,observation,text,while global unbounded/bounded and static unbounded controls reject for an
+proto-bitmap-word-loop-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,10,observation,text,infinite loop after 243/244/255 processed instructions. All four emit the same
+proto-bitmap-word-loop-20261011/lesson-append-px2-global-loop-caller-bounds.md.gz,15,observation,text,"Eight-visit unfolding admits at 220 slots, 340 processed instructions and"
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,rows,19
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,columns.length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,columns[3],column_4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows.length,19
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[0].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[0][3],object
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[1].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[1][3],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[2].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[2][3],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[3].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[3][3],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[4].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[4][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[4][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[4][3],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[5].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[5][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[5][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[5][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[5][3],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[6].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[6][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[6][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[6][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[6][3],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[7].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[7][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[7][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[7][2],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[7][3],2
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[8].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[8][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[8][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[8][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[8][3],2
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[9].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[9][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[9][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[9][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[9][3],2
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[10].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[10][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[10][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[10][2],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[10][3],3
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[11].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[11][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[11][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[11][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[11][3],3
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[12].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[12][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[12][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[12][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[12][3],3
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[13].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[13][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[13][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[13][2],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[13][3],4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[14].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[14][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[14][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[14][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[14][3],4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[15].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[15][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[15][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[15][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[15][3],4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[16].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[16][0],6
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[16][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[16][2],0
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[16][3],5
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[17].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[17][0],9
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[17][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[17][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[17][3],5
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[18].length,4
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[18][0],13
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[18][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[18][2],1
+proto-bitmap-word-loop-20261011/publication-btf.csv.gz,0,json,small_rows[18][3],5
+proto-bitmap-word-loop-20261011/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-ir.log.gz,192,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,rows,3
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns.length,5
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns[3],column_4
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,columns[4],column_5
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows.length,3
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0][2],rc
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0][3],kvm_runs
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1][0],initial
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1][1],5-unfold
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1][2],-6
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[1][4],results/proto-bitmap-word-loop-20261011/5-unfold.log.gz
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2][0],corrected
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2][1],six-stock-loads
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2][2],0
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2][3],1
+proto-bitmap-word-loop-20261011/publication-attempts.csv.gz,0,json,small_rows[2][4],results/proto-bitmap-word-loop-20261011/retry/serial.log.gz
+proto-bitmap-word-loop-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-word-loop-20261011/retry/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/retry/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-unfold.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/unfold"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.bc"", ""_find_next_bit"", ""8"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/changed.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-unfold.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""global"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/5-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-word-loop-20261011/retry/serial.log.gz,896,observation,text,PROTO_RESULTS_END
+proto-bitmap-word-loop-20261011/retry/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-ir.log.gz,181,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/4-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/5-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/5-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/5-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/retry/4-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-ir.log.gz,192,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,.length,16
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[3],host
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[5],1
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/guest/initramfs.gz
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-word-loop-20261011/retry/qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-word-loop-20261011/retry/input.json.gz,0,json,unit,/workspaces/repository/results/wk-20261011T002309Z/units/15270.bc.gz
+proto-bitmap-word-loop-20261011/retry/input.json.gz,0,json,function,_find_next_bit
+proto-bitmap-word-loop-20261011/retry/input.json.gz,0,json,prepared_id,15270
+proto-bitmap-word-loop-20261011/retry/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/retry/5-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/unfold-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/unfold.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/unfold""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/unfold-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/unfold-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/retry/unfold-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/retry/5-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-ir.log.gz,293,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/2-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/retry/4-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compilation_cache_key,dc5082039e58554aacc1a8f8f90d48aa0ab31666be843774594576148cf9c556
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,failed_subprogram,_find_next_bit
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,function,_find_next_bit
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,id,15270
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,idiom_candidates.length,1
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,idiom_candidates[0],loop_no_static_bound
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,input_ir_hash,cad223ed43cdc1bcec93f2459ac2c39dc4543305dc8dbdeb38d9cd9ddd53f2ea
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,instructions,110
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,load_instructions,122
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,load_verifier_class,loop_bound
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,load_verifier_instruction,75
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,load_verifier_message,infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.function,_find_next_bit
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.instruction,116
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.load_id,15269
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.message,infinite loop detected at insn 82
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.raw_function,__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.subprogram,2
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_evidence.verdict,rejected
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,own_body_verdict,rejected
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,preparation_cache_key,fd131f45eb32dcafacfb8ba3b9b0875e177be3f16c8d66616532288aae394cb3
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,rc,-22
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts.length,1
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].function,_find_next_bit
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].instruction,75
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].message,infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].raw_function,__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].subprogram,1
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,subprogram_verdicts[0].verdict,rejected
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verdict_cache_key,f5be110a4d1da4056947775d4d3d140fce916b2ef646fb0c7a32bd117d571fa1
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verdict_cache_origin.archive,73.tar.gz
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15270
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verification,verifier_failure
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verifier_class,loop_bound
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verifier_instruction,116
+proto-bitmap-word-loop-20261011/retry/wk-row.json.gz,0,json,verifier_message,infinite loop detected at insn 82
+proto-bitmap-word-loop-20261011/retry/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-ir.log.gz,181,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/retry/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/retry/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/3-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""static"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-shape.log.gz,3,observation,text,"static,unbounded,97"
+proto-bitmap-word-loop-20261011/retry/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/loads/0.json.gz,0,json,rc,-22
+proto-bitmap-word-loop-20261011/retry/loads/0.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/0.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/0.json.gz,0,json,load_instructions,122
+proto-bitmap-word-loop-20261011/retry/loads/0.json.gz,0,json,global_functions,0
+proto-bitmap-word-loop-20261011/retry/loads/1.json.gz,0,json,rc,-22
+proto-bitmap-word-loop-20261011/retry/loads/1.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/1.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/1.json.gz,0,json,load_instructions,123
+proto-bitmap-word-loop-20261011/retry/loads/1.json.gz,0,json,global_functions,0
+proto-bitmap-word-loop-20261011/retry/loads/4.json.gz,0,json,rc,0
+proto-bitmap-word-loop-20261011/retry/loads/4.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/4.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/4.json.gz,0,json,load_instructions,120
+proto-bitmap-word-loop-20261011/retry/loads/4.json.gz,0,json,global_functions,2
+proto-bitmap-word-loop-20261011/retry/loads/5.json.gz,0,json,rc,0
+proto-bitmap-word-loop-20261011/retry/loads/5.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/5.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/5.json.gz,0,json,load_instructions,221
+proto-bitmap-word-loop-20261011/retry/loads/5.json.gz,0,json,global_functions,2
+proto-bitmap-word-loop-20261011/retry/loads/3.json.gz,0,json,rc,0
+proto-bitmap-word-loop-20261011/retry/loads/3.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/3.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/3.json.gz,0,json,load_instructions,120
+proto-bitmap-word-loop-20261011/retry/loads/3.json.gz,0,json,global_functions,2
+proto-bitmap-word-loop-20261011/retry/loads/2.json.gz,0,json,rc,-22
+proto-bitmap-word-loop-20261011/retry/loads/2.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/retry/loads/2.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/retry/loads/2.json.gz,0,json,load_instructions,122
+proto-bitmap-word-loop-20261011/retry/loads/2.json.gz,0,json,global_functions,0
+proto-bitmap-word-loop-20261011/retry/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/1-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-indvars.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=function(loop-simplify,lcssa,loop(indvars)),verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/changed.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/4-indvars.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/4-indvars.log.gz,1,field,passes,"function(loop-simplify,lcssa,loop(indvars)),verify"","
+proto-bitmap-word-loop-20261011/retry/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/driver"", ""--input"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input-unit.bc"", ""--entry"", ""_find_next_bit"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/driver.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/retry/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/5-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/5.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/5-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/input.bc"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-shape.log.gz,3,observation,text,"global,unbounded,97"
+proto-bitmap-word-loop-20261011/retry/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/2-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/2-ir.log.gz,180,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-ir.log.gz,180,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/retry/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/retry/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/loader""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/loader-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/retry/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/retry/1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/retry/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/retry/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/retry/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/input.json.gz,0,json,unit,/workspaces/repository/results/wk-20261011T002309Z/units/15270.bc.gz
+proto-bitmap-word-loop-20261011/input.json.gz,0,json,function,_find_next_bit
+proto-bitmap-word-loop-20261011/input.json.gz,0,json,prepared_id,15270
+proto-bitmap-word-loop-20261011/publication-checkpoint-exit-phi.md.gz,7,observation,text,"The [2026-10-05 unified loop record](../history/toolchain-before-end-state/p-loop-native-entries/UNIFIED.md) reports that the first loop-enabled cohort compiled 776 roots: `folio_batch_move_lru` and `folios_put_refs` regressed to invalid LLVM modules. `SplitEdge` created LCSSA PHIs in iterator cleanup, and the added exhaustion edge had no incoming value. Supplying the original latch's last-iteration value restored both objects. The final combined comparison was 778 to 779 compiled; its sole new object came from the separate [DIV scratch fix](static-helper-scratch-allocation.md). No cohort admission or running gain was measured. Native LCSSA controls matched 4,000 inputs; a matching four-vCPU KVM fixture admitted parent/child at 87/72 processed instructions while the original million-iteration control rejected. Raw: `results/p-unified-loops-20261005/{11107-4.log,11113-4.log,iterators-lcssa-native.log,lcssa-kvm/console.log}`."
+proto-bitmap-word-loop-20261011/publication-checkpoint-exit-phi.md.gz,15,observation,text,"Leaving the source loop unchanged avoids the defect but retains its stock proof-work failure. Completing PHIs with the source's last-iteration value requires CFG/SSA analysis and preserves the original exit result; inventing zero would make valid IR with wrong behavior. Bounded iterators add setup/cleanup work, whose cost must be measured. This is generic C++ compiler work fitting [Design P2/P3/P4](../design.md), with stock budgets unchanged."
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/4-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/4-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/5-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""static"", ""bits0to512"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/5.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/5-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,.length,17
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[0],experiments/proto/bitmap-word-loop/README.md
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[1],experiments/proto/bitmap-word-loop/admission.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[2],experiments/proto/bitmap-word-loop/analysis.md
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[3],experiments/proto/bitmap-word-loop/attempts.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[4],experiments/proto/bitmap-word-loop/btf.cpp
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[5],experiments/proto/bitmap-word-loop/btf.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[6],experiments/proto/bitmap-word-loop/extract.py
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[7],experiments/proto/bitmap-word-loop/guest.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[8],experiments/proto/bitmap-word-loop/inspect.cpp
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[9],experiments/proto/bitmap-word-loop/load.cpp
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[10],experiments/proto/bitmap-word-loop/run.py
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[11],experiments/proto/bitmap-word-loop/shape.cpp
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[12],experiments/proto/bitmap-word-loop/shape.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[13],experiments/proto/bitmap-word-loop/unfold.cpp
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[14],experiments/proto/bitmap-word-loop/wk.csv
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[15],docs/lessons/px2-global-loop-caller-bounds.md
+proto-bitmap-word-loop-20261011/publication-paths.json.gz,0,json,[16],docs/lessons/checkpoint-exit-phi.md
+proto-bitmap-word-loop-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/unfold-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/unfold.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/unfold""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/unfold-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/unfold-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/unfold-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,commit,fe4b3ffb187682d4f3637ba1dbbbb186feba0aa9
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths.length,17
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[0],experiments/proto/bitmap-word-loop/README.md
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[1],experiments/proto/bitmap-word-loop/admission.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[2],experiments/proto/bitmap-word-loop/analysis.md
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[3],experiments/proto/bitmap-word-loop/attempts.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[4],experiments/proto/bitmap-word-loop/btf.cpp
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[5],experiments/proto/bitmap-word-loop/btf.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[6],experiments/proto/bitmap-word-loop/extract.py
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[7],experiments/proto/bitmap-word-loop/guest.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[8],experiments/proto/bitmap-word-loop/inspect.cpp
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[9],experiments/proto/bitmap-word-loop/load.cpp
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[10],experiments/proto/bitmap-word-loop/run.py
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[11],experiments/proto/bitmap-word-loop/shape.cpp
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[12],experiments/proto/bitmap-word-loop/shape.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[13],experiments/proto/bitmap-word-loop/unfold.cpp
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[14],experiments/proto/bitmap-word-loop/wk.csv
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[15],docs/lessons/px2-global-loop-caller-bounds.md
+proto-bitmap-word-loop-20261011/publication-commit.json.gz,0,json,paths[16],docs/lessons/checkpoint-exit-phi.md
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,rows,2
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns.length,7
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[3],column_4
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[4],column_5
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[5],column_6
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,columns[6],column_7
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows.length,2
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0].length,7
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][0],image
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][1],version
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][2],vcpus
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][3],kvm
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][4],loads
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][5],executions
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[0][6],raw
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1].length,7
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][0],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][1],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][3],True
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][4],6
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][5],0
+proto-bitmap-word-loop-20261011/publication-guest.csv.gz,0,json,small_rows[1][6],results/proto-bitmap-word-loop-20261011/retry/serial.log.gz
+proto-bitmap-word-loop-20261011/2-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,87,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,89,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,91,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,93,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,96,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,110,observation,text,"The unchanged static root admits with 344 processed instructions and 28 states,"
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,111,observation,text,while global unbounded/bounded and static unbounded controls reject for an
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,112,observation,text,infinite loop after 243/244/255 processed instructions. All four emit the same
+proto-bitmap-word-loop-20261011/publication-px2-global-loop-caller-bounds.md.gz,117,observation,text,"Eight-visit unfolding admits at 220 slots, 340 processed instructions and"
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/3-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/inspect-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/inspect.cpp"", ""-o"", ""results/proto-bitmap-word-loop-20261011/retry/work/inspect""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/inspect-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/inspect-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/inspect-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/4-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compilation_cache_key,dc5082039e58554aacc1a8f8f90d48aa0ab31666be843774594576148cf9c556
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,errno,22
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,failed_subprogram,_find_next_bit
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,function,_find_next_bit
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,id,15270
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,idiom_candidates.length,1
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,idiom_candidates[0],loop_no_static_bound
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,input_ir_hash,cad223ed43cdc1bcec93f2459ac2c39dc4543305dc8dbdeb38d9cd9ddd53f2ea
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,instructions,110
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,load_instructions,122
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,load_verifier_class,loop_bound
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,load_verifier_instruction,75
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,load_verifier_message,infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.function,_find_next_bit
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.instruction,116
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.load_id,15269
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.message,infinite loop detected at insn 82
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.raw_function,__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.subprogram,2
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_evidence.verdict,rejected
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,own_body_verdict,rejected
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,preparation_cache_key,fd131f45eb32dcafacfb8ba3b9b0875e177be3f16c8d66616532288aae394cb3
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,rc,-22
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,stage,load
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,1
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].function,_find_next_bit
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].instruction,75
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].message,infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].raw_function,__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].subprogram,1
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].verdict,rejected
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verdict_cache_key,f5be110a4d1da4056947775d4d3d140fce916b2ef646fb0c7a32bd117d571fa1
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,73.tar.gz
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15270
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verification,verifier_failure
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verifier_class,loop_bound
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verifier_instruction,116
+proto-bitmap-word-loop-20261011/wk-row.json.gz,0,json,verifier_message,infinite loop detected at insn 82
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,rows,1
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns.length,7
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[0],id
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[1],function
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[2],instructions
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[3],compilation_cache_origin
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[4],own_body_verdict
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[5],verifier_message
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,columns[6],load_verifier_message
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,header_recognized,true
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,schema_known,true
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,schema_source,named header
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,counts.own_body_verdict.rejected,1
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows.length,1
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0].length,7
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][0],15270
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][1],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][2],110
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][3],/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][4],rejected
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][5],infinite loop detected at insn 82
+proto-bitmap-word-loop-20261011/publication-wk.csv.gz,0,json,small_rows[0][6],infinite loop detected at insn 41
+proto-bitmap-word-loop-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-ir.log.gz,181,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,87,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,89,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,91,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,93,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-bitmap-word-loop-20261011/lesson-before-px2-global-loop-caller-bounds.md.gz,96,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,rows,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns.length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[0],function
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[1],blocks
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[2],ir_instructions
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[3],natural_loops
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[4],calls
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,columns[5],object
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,header_recognized,true
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,schema_known,true
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,schema_source,named header
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,numeric.calls.count,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,numeric.calls.min,3.0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,numeric.calls.max,10.0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,numeric.calls.sum,25.0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows.length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][1],10
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][2],97
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][3],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][4],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[0][5],0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][1],10
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][2],97
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][3],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][4],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[1][5],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][1],10
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][2],97
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][3],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][4],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[2][5],2
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][1],10
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][2],97
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][3],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][4],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[3][5],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][1],13
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][2],102
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][3],1
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][4],3
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[4][5],4
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5].length,6
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][0],_find_next_bit
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][1],24
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][2],181
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][3],0
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][4],10
+proto-bitmap-word-loop-20261011/publication-shape.csv.gz,0,json,small_rows[5][5],5
+proto-bitmap-word-loop-20261011/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/3-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""static"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/2-shape.log.gz,3,observation,text,"static,unbounded,97"
+proto-bitmap-word-loop-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/publication-README.md.gz,3,observation,text,**Question.** Is the real `_find_next_bit` word-index loop rejected because its
+proto-bitmap-word-loop-20261011/publication-README.md.gz,12,observation,text,**Result.** The two globals and unbounded static body reject for an infinite
+proto-bitmap-word-loop-20261011/publication-README.md.gz,13,observation,text,loop after 243–255 processed instructions. Bounded static admits with the
+proto-bitmap-word-loop-20261011/publication-README.md.gz,14,observation,text,"unchanged 110-slot body, 344 processed instructions and 28 states. Ordinary"
+proto-bitmap-word-loop-20261011/publication-README.md.gz,16,observation,text,340 processed instructions and 28 states; stack falls from 16 to 8 bytes.
+proto-bitmap-word-loop-20261011/publication-README.md.gz,27,observation,text,`retry/` contains the one KVM run. Failed host construction remains compressed.
+proto-bitmap-word-loop-20261011/1-symbols.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--wide"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-symbols.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/scratch-retired.json.gz,0,json,commit,fe4b3ffb187682d4f3637ba1dbbbb186feba0aa9
+proto-bitmap-word-loop-20261011/scratch-retired.json.gz,0,json,remote,fe4b3ffb187682d4f3637ba1dbbbb186feba0aa9
+proto-bitmap-word-loop-20261011/scratch-retired.json.gz,0,json,retired_files,46
+proto-bitmap-word-loop-20261011/scratch-retired.json.gz,0,json,retired_directories,9
+proto-bitmap-word-loop-20261011/scratch-retired.json.gz,0,json,compressed_raw_retained,true
+proto-bitmap-word-loop-20261011/4-indvars.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=function(loop-simplify,lcssa,loop(indvars)),verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/changed.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/4-indvars.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-indvars.log.gz,1,field,passes,"function(loop-simplify,lcssa,loop(indvars)),verify"","
+proto-bitmap-word-loop-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261011T002309Z/driver"", ""--input"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input-unit.bc"", ""--entry"", ""_find_next_bit"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/2-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-word-loop-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,rows,4
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f66696e645f6e6578745f626974
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[2][0],9
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[3][0],13
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-word-loop-20261011/4-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-word-loop-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/shape"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/input.bc"", ""global"", ""unbounded"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.bc""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-shape.log.gz,3,observation,text,"global,unbounded,97"
+proto-bitmap-word-loop-20261011/lesson-before-checkpoint-exit-phi.md.gz,7,observation,text,"The [2026-10-05 unified loop record](../history/toolchain-before-end-state/p-loop-native-entries/UNIFIED.md) reports that the first loop-enabled cohort compiled 776 roots: `folio_batch_move_lru` and `folios_put_refs` regressed to invalid LLVM modules. `SplitEdge` created LCSSA PHIs in iterator cleanup, and the added exhaustion edge had no incoming value. Supplying the original latch's last-iteration value restored both objects. The final combined comparison was 778 to 779 compiled; its sole new object came from the separate [DIV scratch fix](static-helper-scratch-allocation.md). No cohort admission or running gain was measured. Native LCSSA controls matched 4,000 inputs; a matching four-vCPU KVM fixture admitted parent/child at 87/72 processed instructions while the original million-iteration control rejected. Raw: `results/p-unified-loops-20261005/{11107-4.log,11113-4.log,iterators-lcssa-native.log,lcssa-kvm/console.log}`."
+proto-bitmap-word-loop-20261011/lesson-before-checkpoint-exit-phi.md.gz,15,observation,text,"Leaving the source loop unchanged avoids the defect but retains its stock proof-work failure. Completing PHIs with the source's last-iteration value requires CFG/SSA analysis and preserves the original exit result; inventing zero would make valid IR with wrong behavior. Bounded iterators add setup/cleanup work, whose cost must be measured. This is generic C++ compiler work fitting [Design P2/P3/P4](../design.md), with stock budgets unchanged."
+proto-bitmap-word-loop-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/2-ir.log.gz,180,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-ir.log.gz,180,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-word-loop-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011/scratch-verified.json.gz,0,json,files,46
+proto-bitmap-word-loop-20261011/scratch-verified.json.gz,0,json,links,0
+proto-bitmap-word-loop-20261011/scratch-verified.json.gz,0,json,directories,9
+proto-bitmap-word-loop-20261011/scratch-verified.json.gz,0,json,bytes,19197666
+proto-bitmap-word-loop-20261011/scratch-verified.json.gz,0,json,raw_compressed_bytes,24719477
+proto-bitmap-word-loop-20261011/loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/bitmap-word-loop/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/loader""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/loader-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-word-loop-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-word-loop-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-word-loop-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-word-loop-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-word-loop-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-word-loop-20261011.tar.gz:artifact-counts,0,json,regular_files,206
+proto-bitmap-word-loop-20261011.tar.gz:artifact-counts,0,json,member_bytes,21892510
+proto-bitmap-word-loop-20261011.tar.gz:artifact-counts,0,json,extensions..gz,206

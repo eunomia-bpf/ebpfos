@@ -1,0 +1,113 @@
+member,line_in_preview,record,key,value
+lessons-registration-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,delta_chronology,"0b824ad11efd7fb9f2ccd7108c0d230aafd25615 2026-10-10 docs: keep WK ready-stock checkpoint within one page
+e891c7aeffc3e538fe0421dcbb2dd2159def5856 2026-10-10 docs: extend era lessons with storage, Kbuild and extraction failures
+2195d538afd5f65cf4d5c4f3d52efd6f53510632 2026-10-10 docs: continue pre-October review of silent-goal-narrowing, competing-current-claim-documents, recursive-make-dry-run
+89da63cd5b71c7fa1f5bfc4e4270ca32b9bfd2a5 2026-10-10 docs: condense v-original-byte-report and preserve full rule table
+ea2e11bf7dcd9e81a7aa7046d03f917f2455ca35 2026-10-10 proto: measure selective futex wakes across requeue and rollback
+ccb767775861c20f8f63fe13ce01bfb12594d39d 2026-10-10 docs: separate narrow diagnostic inputs from stale expected admission gains
+36bf14f4a75c1f259561bd511bcc182f4bced7a6 2026-10-10 docs: continue pre-October review of requested-versus-reported-task-denominator, expected-test-subset-versus-whole-run, placeholder-test-name-oracle
+b1e0bdf28310b21f24e1753355d4a202c852e07d 2026-10-10 docs: collect restricted I/O, hotplug and loop-progress problems
+ee1d2c9138178879a8897e4b5853a45096836e4a 2026-10-10 docs: condense futex-unmap-restart report and retain full evidence
+d1649f3229d048abe0197344a597d844c5d0972f 2026-10-10 docs: condense global-loop-bounds report and retain full evidence
+6ce77226bdc6c5027b1ab5738416e5df143061e3 2026-10-10 docs: continue pre-October review of benchmark-global-cache-drop, tablefs-metadata-runtime-crash, distributed-workload-progress-not-established
+fa215f46feb366df5b37f721a2ef83f200da7af7 2026-10-10 SC: withhold unchanged hub storage-effect candidate
+895fe0455a409c56dc5ef402260244e05004e2e3 2026-10-10 P: distinguish missing MC memory bindings and preserve first failures
+1dbb2898ae96516716c8630936f2fe89a644fb12 2026-10-10 docs: continue pre-October review of sample-output-inside-operation-timer, passing-matrix-with-missing-cases, selected-directory-final-operation-gap
+c79683aabe17734982c641e0969bd37095dcc0a0 2026-10-10 docs: collect historical report ordering and coverage loss
+19a946120fd4453bcc4fd56a65817145ba2c461a 2026-10-10 docs: continue pre-October review of mounted-fixture-credentials, nested-test-service-dependencies, guest-image-without-build-tools
+3341eb35028a43a5c4defb6dfce220f34b6eb215 2026-10-10 docs: extend oracle and scalar-bound lessons with era evidence
+01bc01bc1ca0e20694ffe3acf5d42d776b5ffe56 2026-10-10 docs: condense futex-requeue-bitset report and retain full evidence
+08a462e959ee6e971250704c60c528698acf638e 2026-10-10 docs: condense repeated-loop-calls report and retain full evidence
+cd5992d92f6fa7cd59cb6100914401c225cdb7e1 2026-10-10 docs: link completed WK diagnostics to compressed evidence
+f171bcdba393a35df3f67d0c7b98455fdc42e4d1 2026-10-10 docs: extend old workload dependency identity and verdict lessons
+05ff02b059f7c5ef114866a5a1423feecf71a073 2026-10-10 docs: repair compressed core evidence links and record relocation trap
+cfa43dc9c68be17a1f2b6b9c6593f0a98b8eff3e 2026-10-10 docs: collect retargeting, storage-origin and encoder dependency failures
+6e1e4d2063da50d541bfdef29aa8876e3e501c7e 2026-10-10 U: verify a matching L1 image for frame descriptors
+111f872c4648e7565ee0923dc59958188f18901f 2026-10-10 docs: explain caller bounds and repeated callee verification trade-offs
+f51b377cc4b648d65a90893092453dbbff2a44ee 2026-10-10 proto: measure compiler merging of branch-local loop calls
+f983419e5fb3447d32998e780e8d86b4e41a4c63 2026-10-10 docs: continue pre-October review of unsupported-cli-option-syntax, dockerfile-path-versus-build-context, missing-bibliography-command
+3815faee3b38eff4bf4a88282074e86b4b6140b1 2026-10-10 docs: condense p-core-rmw-report and preserve full rule table
+9da3fecf0969f5a0024b79e89491b8231f604e8c 2026-10-10 proto: measure waiter identities after partial futex requeue rollback
+66915c4ad45a9e405d44ed113ca8a03e0ff290ab 2026-10-10 docs: separate private-stack entry safety, delivery and accounting traps
+d88b9c2ce88a6cd2eb3dded6e595d816576a0847 2026-10-10 docs: record partial gate failure and native bridge boot constraints
+763e2dd60856fe63f7cba3b8a1d9d93d3cfea959 2026-10-10 docs: condense branch-loop-call-sites report and retain full evidence
+c8f1adf1327127a000323a9ccd159cab24a2ec39 2026-10-10 docs: continue pre-October review of btf-generator-debug-format-crash, recursive-run-id-expansion, cgroup-runner-return-contract
+ba7fd7efc50713091231db6526c7685d6b5028fb 2026-10-10 V: retain finite mutable-array reads at constant source addresses
+4878b50ecac761a7d78e77f432da89c9e5317f8d 2026-10-10 docs: complete mapping-dependent restart and configured tracepoint lessons
+f4736b2e26570b7df43a9d9a9fc3c5400692edaf 2026-10-10 docs: continue pre-October review of coalesced-context-stores, kernel-commandline-versus-failure-record, static-library-source-dependencies
+6db56c212b69dc5e92a47332c9790f30e56861e9 2026-10-10 docs: condense v-mutable-array-report and preserve full rule table
+8313a04bb007cb67f86baaf51ba0cf627c39ddd5 2026-10-10 docs: publish the current-era entry and proof history review
+aff2dfcb8824f8a4ac39f44e1f71543c22be44ce 2026-10-10 proto: measure shared-call proof cost with branch-selected bounds
+71f5e770ca065061d03e10f6946ebcf7b781d45e 2026-10-10 proto: measure early BTF call registration prerequisites
+1d0f1d15e62eb434531cf182bf059efa68bf8c4f 2026-10-10 docs: condense futex-partial-requeue-rollback report and retain full evidence
+9d20e48e95c4ec5a58d0879811d9f7da9c2ccb5a 2026-10-10 docs: continue pre-October review of parent-git-discovery-pollutes-build-trace, build-clean-included-results, upstream-source-layout-assumption
+8a4c9c67e6f848cfdc1a2feb467ab4a04f256827 2026-10-10 docs: retain concurrent lesson entries and update the LS review boundary
+4624403f8c08a925612526628a66a6b9588a4923 2026-10-10 docs: continue pre-October review of candidate-trace-hits-versus-policy-engagement, recorded-checksum-without-validation, summary-omits-executed-tests
+ea15c2b5d4ed2b816670ff2cfe9d5c0a275b03bf 2026-10-10 docs: record fixed operands, report baselines and reused guest cleanup
+51b408b5c3b840c2e2c8c75cb1823a021493aa40 2026-10-10 docs: condense bootstrap-btf-kfunc report and retain full evidence
+044e3587346619077e379c4ede90274554440855 2026-10-10 docs: condense branch-loop-bounds report and retain full evidence
+92a1b225a69df47f34a18c7cfe9fd1e436329d6f 2026-10-10 docs: extend ownership and observation lessons with June evidence
+"
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes.length,44
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[0],179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[1],79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[2],623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[3],8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[4],45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[5],d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[6],1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[7],cc08ab005963cfcec43128773bf779e22f97c959
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[8],e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[9],ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[10],2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[11],bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[12],a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[13],446112ed6c675ee6c99b55659c210e9c97199009
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[14],ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[15],52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[16],a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[17],10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[18],fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[19],3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[20],5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[21],1997f434b10095e893aa660cc731d45262c11af4
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[22],e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[23],bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[24],90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[25],369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[26],90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[27],8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[28],0a25d0552667ebc9aa46281a386863cad5534040
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[29],914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[30],5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[31],11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[32],f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[33],c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[34],4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[35],d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[36],342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[37],b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[38],7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[39],2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[40],3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[41],3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[42],ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,design_changes[43],6243b3af87a57b879b204394e93372459510eac5
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,inventory.length,857
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.base,051ba581cadc446ceca5daac7c5df0d286ae968b
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.delta_commits,48
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.design_changes,44
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.design_snapshot_bytes,627185
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.era_commits,1870
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.expanded_bytes,70724332
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.failure_mentions,10122
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.history_files,827
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.history_markdown,435
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.idiom_files,30
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.new_design_changes,0
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.parent_commits,4928
+lessons-registration-review-20261010/source-inventory.json.gz,0,json,metadata.source,92a1b225a69df47f34a18c7cfe9fd1e436329d6f
+lessons-registration-review-20261010.tar.gz:artifact-counts,0,json,regular_files,2
+lessons-registration-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,280594
+lessons-registration-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2

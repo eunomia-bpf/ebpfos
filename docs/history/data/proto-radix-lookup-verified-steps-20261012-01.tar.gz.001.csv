@@ -1,0 +1,294 @@
+member,line_in_preview,record,key,value
+proto-radix-lookup-verified-steps-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-radix-lookup-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.o
+proto-radix-lookup-verified-steps-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/control""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,308,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,549,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,720,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,721,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,727,observation,text,"!9 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,742,observation,text,"!24 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""50389eae9b2a1bbfb732e9af325b2104"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,764,observation,text,"!46 = distinct !DICompileUnit(language: DW_LANG_C11, file: !47, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,767,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-radix-lookup-verified-steps-20261012-01/ir-16.log.gz,859,observation,text,"!141 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-radix-lookup-verified-steps-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,308,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,549,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,593,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,594,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,600,observation,text,"!9 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,615,observation,text,"!24 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""50389eae9b2a1bbfb732e9af325b2104"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,637,observation,text,"!46 = distinct !DICompileUnit(language: DW_LANG_C11, file: !47, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,640,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-radix-lookup-verified-steps-20261012-01/ir-1.log.gz,731,observation,text,"!140 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-radix-lookup-verified-steps-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.o
+proto-radix-lookup-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/compiled-guest/initramfs.gz
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-radix-lookup-verified-steps-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-radix-lookup-verified-steps-20261012-01/input.json.gz,0,json,path,/workspaces/repository/results/proto-radix-retry-ranking-20261011/unit.bc.gz
+proto-radix-lookup-verified-steps-20261012-01/input.json.gz,0,json,source_wk,20261011T002309Z
+proto-radix-lookup-verified-steps-20261012-01/input.json.gz,0,json,source,retained selected compiler unit; prepared 210138 module pruned
+proto-radix-lookup-verified-steps-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,423,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,424,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,430,observation,text,"!9 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b1a49f3798f97e6304eb41a734f26870"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,445,observation,text,"!24 = !DIFile(filename: ""results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""50389eae9b2a1bbfb732e9af325b2104"")"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,467,observation,text,"!46 = distinct !DICompileUnit(language: DW_LANG_C11, file: !47, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,470,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-radix-lookup-verified-steps-20261012-01/ir-0.log.gz,560,observation,text,"!139 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-radix-lookup-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,.length,3
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[0].raw,results/proto-radix-lookup-verified-steps-20261011-01
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[0].archive,results/proto-radix-lookup-verified-steps-20261011-01/work.tar.gz
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[0].verified_files,0
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[0].archive_bytes,192
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[1].raw,results/proto-radix-lookup-verified-steps-20261011-02
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[1].archive,results/proto-radix-lookup-verified-steps-20261011-02/work.tar.gz
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[1].verified_files,1
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[1].archive_bytes,9317
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[2].raw,results/proto-radix-lookup-verified-steps-20261012-01
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[2].archive,results/proto-radix-lookup-verified-steps-20261012-01/work.tar.gz
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[2].verified_files,34
+proto-radix-lookup-verified-steps-20261012-01/work-compression.json.gz,0,json,[2].archive_bytes,15517998
+proto-radix-lookup-verified-steps-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-radix-lookup-verified-steps-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-lookup-verified-steps-20261012-01/compiled/1-verifier.log.gz,2020,observation,text,processed 519 insns (limit 1000000) max_states_per_insn 1 total_states 36 peak_states 36 mark_read 0
+proto-radix-lookup-verified-steps-20261012-01/compiled/0-verifier.log.gz,981,observation,text,infinite loop detected at insn 57
+proto-radix-lookup-verified-steps-20261012-01/compiled/0-verifier.log.gz,984,observation,text,processed 137 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,rows,641
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns.length,21
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,641
+proto-radix-lookup-verified-steps-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-radix-lookup-verified-steps-20261012-01/compiled/kernel.log.gz,349,observation,text,"[    0.478457] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-radix-lookup-verified-steps-20261012-01/compiled/kernel.log.gz,356,observation,text,[    0.480823] busybox (72) used greatest stack depth: 13848 bytes left
+proto-radix-lookup-verified-steps-20261012-01/compiled/kernel.log.gz,358,observation,text,[    1.475748] control (77) used greatest stack depth: 12904 bytes left
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns.length,7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][6],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],324
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1721
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],112128
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][6],31
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],387
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],2006
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],112128
+proto-radix-lookup-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][6],31
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],640
+proto-radix-lookup-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,72,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,85,observation,text,libbpf: prog 'radix_entry': BPF program load failed: -EINVAL
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,86,observation,text,libbpf: prog 'radix_entry': failed to load: -EINVAL
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,87,observation,text,libbpf: failed to load object '/0.o'
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,159,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-radix-lookup-verified-steps-20261012-01/compiled/control.log.gz,260,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-radix-lookup-verified-steps-20261012-01/compiled/16-verifier.log.gz,2330,observation,text,processed 567 insns (limit 1000000) max_states_per_insn 1 total_states 42 peak_states 42 mark_read 0
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/native-guest/initramfs.gz
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-radix-lookup-verified-steps-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-radix-lookup-verified-steps-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/source.bc"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/source-ir.log.gz,187,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-lookup-verified-steps-20261012-01/source-ir.log.gz,270,observation,text,"!94 = !DIBasicType(name: ""__ebpfos_address_result"", size: 64, encoding: DW_ATE_unsigned)"
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/shape.cpp:3:
+proto-radix-lookup-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/sources/radix-lookup-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-radix-lookup-verified-steps-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-radix-lookup-verified-steps-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-radix-lookup-verified-steps-20261012-01/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-radix-lookup-verified-steps-20261012-01/native-serial.log.gz,687,observation,text,PROTO_RESULTS_END
+proto-radix-lookup-verified-steps-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-radix-lookup-verified-steps-20261012-01/compiled-serial.log.gz,819,observation,text,PROTO_RESULTS_END
+proto-radix-lookup-verified-steps-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,rows,320
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns.length,15
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[1],depth
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[2],retries
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[3],kind
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[4],index
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[5],result
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[6],node
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[7],slot
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[8],events
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[9],publications
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[10],stable_result
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[11],stable_node
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[12],stable_slot
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[13],stable_input_errors
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[14],errors
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.kind.0,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.kind.1,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.kind.2,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.kind.3,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.16784,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.0,240
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.stable_result.16784,80
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.stable_result.0,240
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.length,320
+proto-radix-lookup-verified-steps-20261012-01/native/cases.csv.gz,0,json,small_rows.length,320
+proto-radix-lookup-verified-steps-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-radix-lookup-verified-steps-20261012-01/native/kernel.log.gz,349,observation,text,"[    0.486677] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-radix-lookup-verified-steps-20261012-01/native/kernel.log.gz,356,observation,text,[    0.489406] busybox (72) used greatest stack depth: 13848 bytes left
+proto-radix-lookup-verified-steps-20261012-01/native/kernel.log.gz,357,observation,text,[    0.495256] busybox (76) used greatest stack depth: 13352 bytes left
+proto-radix-lookup-verified-steps-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-radix-lookup-verified-steps-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-radix-lookup-verified-steps-20261012-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-radix-lookup-verified-steps-20261012-01/work/1.o
+proto-radix-lookup-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,71
+proto-radix-lookup-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,18073889
+proto-radix-lookup-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,71

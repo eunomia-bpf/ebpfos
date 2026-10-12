@@ -1,0 +1,2094 @@
+member,line_in_preview,record,key,value
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,rows,5
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[1][0],4
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[2][0],8
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[3][0],15
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[3][1],bitmap_step
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[4][1],bitmap_group_4
+proto-bitmap-loop-step-20261011/2-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-loop-step-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-loop-step-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-loop-step-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-1-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/2-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/2-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,sha,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths.length,19
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[0],experiments/proto/bitmap-loop-step/README.md
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[1],experiments/proto/bitmap-loop-step/analysis.md
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[2],experiments/proto/bitmap-loop-step/cut.cpp
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[3],experiments/proto/bitmap-loop-step/native.cpp
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[4],experiments/proto/bitmap-loop-step/run.py
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[5],experiments/proto/bitmap-loop-step/extract.py
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[6],experiments/proto/bitmap-loop-step/admission.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[7],experiments/proto/bitmap-loop-step/argument-record.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[8],experiments/proto/bitmap-loop-step/attempts.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[9],experiments/proto/bitmap-loop-step/btf.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[10],experiments/proto/bitmap-loop-step/cases.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[11],experiments/proto/bitmap-loop-step/guests.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[12],experiments/proto/bitmap-loop-step/named-checks.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[13],experiments/proto/bitmap-loop-step/native-summary.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[14],experiments/proto/bitmap-loop-step/shape.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[15],experiments/proto/bitmap-loop-step/wk.csv
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[16],docs/lessons/bounded-step-context-and-cost.md
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[17],docs/lessons/checkpoint-scalar-snapshots.md
+proto-bitmap-loop-step-20261011/committed-sha.json.gz,0,json,paths[18],docs/lessons/cloned-retained-debug-scopes.md
+proto-bitmap-loop-step-20261011/completion.json.gz,0,json,native_cases,8197
+proto-bitmap-loop-step-20261011/completion.json.gz,0,json,argument_record_cases,12
+proto-bitmap-loop-step-20261011/completion.json.gz,0,json,quanta,3
+proto-bitmap-loop-step-20261011/completion.json.gz,0,json,completed_loads,4
+proto-bitmap-loop-step-20261011/completion.json.gz,0,json,bpf_entry_executions,0
+proto-bitmap-loop-step-20261011/native-4-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-4-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-0-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-0-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-4-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-4-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/native-16-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-16.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-16-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/proto/bitmap-loop-step/native.cpp"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-16.o"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/executor""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-ir.log.gz,315,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-loop-step-20261011/1-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/1-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-loop-step-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/btf""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-16-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""16"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-16.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-16-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-4-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-4-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-4-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/native-4-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/commit.json.gz,0,json,rc,0
+proto-bitmap-loop-step-20261011/commit.json.gz,0,json,stdout,"[main 03081907d] proto: cut bitmap loop into independently verified finite steps
+create mode 100644 experiments/proto/bitmap-loop-step/native-summary.csv"
+proto-bitmap-loop-step-20261011/commit.json.gz,0,json,stderr,
+proto-bitmap-loop-step-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-0-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-loop-step-20261011/0-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/native-1-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/attempt-3/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/attempt-3/native-4-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""4"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-4.bc""], ""rc"": 9}"
+proto-bitmap-loop-step-20261011/attempt-3/native-4-cut.log.gz,1,json_log_field,rc,9
+proto-bitmap-loop-step-20261011/attempt-3/native-0-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-0-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/native-1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/native-1-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/attempt-3/native-1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/attempt-3/native-0-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-loop-step-20261011/attempt-3/native-1-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/native-1-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-3/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-loop-step-20261011/attempt-3/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-loop-step-20261011/attempt-3/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,errno,28
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,id,15145
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-loop-step-20261011/attempt-3/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-3/cut-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-3/cut-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-3/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-3/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-3/runner.log.gz,10,observation,text,RuntimeError: native-4-cut: inlinable function call in a function with debug info must have a !dbg location
+proto-bitmap-loop-step-20261011/0-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,rows,4
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[1][0],6
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f6269746d61705f776569676874
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[2][0],10
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[3][0],14
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[3][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-loop-step-20261011/0-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-loop-step-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/stock-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-loop-step-20261011/stock-serial.log.gz,51624,observation,text,PROTO_RESULTS_END
+proto-bitmap-loop-step-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/lesson-baselines.json.gz,0,json,docs/lessons/bounded-step-context-and-cost.md,"# Syscall-driven re-entry did not establish kernel continuation cost
+
+A userspace-triggered bounded-step fixture can show saved arithmetic progress and measure its own dispatch overhead, yet cannot establish the cost or semantic correctness of the compiled kernel’s continuation runtime under locks, interrupts or other effects.
+
+## What happened
+
+On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) executed five admitted recurrence fixtures for exactly 4,096 iterations, with native results matching across 31 timing samples. Steps saved recurrence value, sum and progress in a map; userspace `getpid` triggered syscall tracepoint re-entry. Steps from 1 to 4,096 iterations amortized the measured entry cost. [The report](../../experiments/proto/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain samples, bracket costs and the unattached-syscall subtraction.
+
+Subtracting that syscall batch still leaves tracepoint and state-save work. One guest CPU had uncontrolled host scheduling/frequency. Locks, IRQ state and arbitrary kernel effects were not tested; the result earns zero source-function admission credit. This lane did not rerun it.
+
+## Root cause
+
+The fixture’s entry path and state model differ from the required compiled runtime. Its saved arithmetic state is only a subset of kernel continuation obligations.
+
+## Options and trade-offs
+
+Small quanta bound verification work but increase dispatch/state-save overhead. Larger steps amortize that overhead but may require more proof work and retain context longer. A direct compiled re-entry path needs extra compiler/runtime effort to preserve the original CPU, lock, interrupt and effect semantics. Syscall triggers are convenient diagnostics but P3/P4/P6/P7 require measuring the eventual path separately, under unchanged stock admission.
+
+## Decision and rule location
+
+[Design Execution and Performance](../design.md) own faithful resumable steps and measured runtime cost; [AGENTS.md](../../AGENTS.md) prevents promoting a bounded control to a proof.
+
+## Notice it early
+
+List the state and effects a continuation must retain, and measure the actual re-entry mechanism separately from the arithmetic body.
+
+## Related lessons
+
+[px2 loop proof work](px2-loop-proof-work.md), [loop caps short io](loop-caps-short-io.md), [execution context](execution-context.md), [performance attribution](performance-attribution.md).
+"
+proto-bitmap-loop-step-20261011/lesson-baselines.json.gz,0,json,docs/lessons/checkpoint-scalar-snapshots.md,"# Re-entering a loop could reload a value the source captured once
+
+A resumable loop must retain source values computed before the loop, including values used after completion. Recomputing a mutable load or effectful call on each entry changes behavior even when the loop's PHIs are restored correctly.
+
+## What happened
+
+[5d4bf5c6](https://github.com/eunomia-bpf/ebpfos/commit/5d4bf5c6), 2026-10-05, and the [complete snapshot record](../history/toolchain-before-end-state/p-loop-native-entries/SNAPSHOTS.md) save integer invariants that cannot be recomputed from current arguments. Its differential deliberately changes the invariant's source memory inside the loop; 1,000 new snapshot cases and 5,000 prior cases pass. In four-vCPU KVM, a 24-byte frame retains the original entry counter over 600 parent entries for 280 logical calls and 1,200 child entries for 600 calls. Parent/child admit at 813/723 processed instructions; the original control exceeds one million. Pointer and oversized snapshots remain unsupported. The frozen full-cohort recipe stays 13 compiled out of 1,031, with admission and running unmeasured. Raw: `results/p-loop-snapshots-20261005/`.
+
+## Root cause
+
+Inference from the control: a value invariant in the source loop is not necessarily repeatable at a new physical entry. Its load or call has a source-time meaning, and completion code can still depend on it.
+
+## Options and trade-offs
+
+Recompute pure argument-derived values to save frame space. Save mutable-load and call results to preserve source behavior, paying storage and dispatch cost and introducing typed lifetime obligations for pointers. Rerunning effectful preludes or dropping values to fit a frame violates fidelity. The historical 64-byte/64-iteration subset is a control limitation, not a stock limit or proof for arbitrary kernel scopes. [Design Execution, P4/P7 and Performance](../design.md) requires faithful same-CPU compiled re-entry and measured cost.
+
+## Decision and rule location
+
+The scalar subset was extended; its native entry machinery was later [retired](../design.md). Pointer state, locks, IRQ/RCU scopes and restart effects remain open in the compiled runtime. Rules live in Design Execution and Safety, not in the old fixture's quantum.
+
+## Notice it early
+
+Change pre-loop source memory during the loop and inspect both iteration and completion values. Count logical calls separately from physical entries and test that prelude effects execute once.
+
+## Related lessons
+
+[Bounded I/O continuation](loop-caps-short-io.md), [checkpoint exit PHIs](checkpoint-exit-phi.md), [entry restart partial effects](px1-entry-restart-partial-effects.md).
+"
+proto-bitmap-loop-step-20261011/lesson-baselines.json.gz,0,json,docs/lessons/cloned-retained-debug-scopes.md,"# Cloned retained debug variables still belonged to the original function
+
+Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
+
+## What happened
+
+On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+The [recovered October 4 Q archive](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md) separates the initial feature-only census from the two repaired loads. All 1,031 rows in each named table agree on stage outcomes except these two roots: compilation recovers 869→871, admissions stay 146. The other 1,029 outcomes are reused, so this is an incremental repaired census. The [guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) identifies the actual later failures: stock denial of `flush_tlb_mm_range` for `tlb_flush_mmu`, and libbpf's bad `__tracepoint_mmap_lock_start_locking` map relocation for `create_init_stack_vma`. Completed cases precede the init-exit panic; neither a repaired host build nor the terminal guest marker establishes source execution.
+
+## Root cause
+
+The dated record locates retained tuple ownership, not source instruction semantics. Inference: cloning instructions without their complete metadata ownership graph deferred the defect to codegen. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Options and trade-offs
+
+Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Decision and rule location
+
+The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Notice it early
+
+Compare the retained tuple's direct and lexical-block owners before emission. The complete [a51b063a C++ repair and regression](https://github.com/eunomia-bpf/ebpfos/commit/a51b063a) remaps local/label owners and checks actual BTF emission. The saved [executable comparison](../history/data/q-feature-effect-canonical-20261004.tar.gz.executable-comparison.csv) reports equal executable bytes against a metadata-free diagnostic for both roots; that comparison cannot make the metadata-free object a typed loadable control. These are retained historical observations, not a new compiler run.
+
+Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Outlined predicate scope ownership
+
+The current source transformation is [3061e803](https://github.com/eunomia-bpf/ebpfos/commit/3061e803)'s [immutable record predicate lowering](immutable-record-sentinel-predicates.md); its debug repair is an instance of this metadata-ownership trap, not a separate admission route.
+
+On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
+
+## SHA diagnostic compile-unit identity
+
+On 2026-10-10, [a265c896](https://github.com/eunomia-bpf/ebpfos/commit/a265c896)'s
+generic LLVM `MapMetadata` used to internalize the SHA diagnostic
+cloned a `DICompileUnit` outside `llvm.dbg.cu`. `llc-18` reported
+`DICompileUnit not listed in llvm.dbg.cu` and discarded all debug/BTF even
+though the earlier `opt -passes=verify` invocation returned zero. Its two
+metadata-free KVM loads did not test typed contracts. Using the existing
+`normalizeDebugLinkage` preserves compile-unit/type identity while rebasing
+local scopes. Final objects retain BTF, report static root linkage and admit
+in canonical stock KVM; the original-source differential matches 256 cases.
+The global object remains rejected by the instruction limit. Require actual
+emitted metadata and distinguish static execution from independent globals.
+[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+raw `results/u-sha-source-control-20261010.tar.gz`: `static-1-build-final.log`,
+`debug-scope-payloads/`, `stock-btf/`.
+
+The first input also lacked the direct call's debug location; later cloning
+the compile unit was a separate remaining metadata defect. The final static
+objects retain the typed source inventory and expose the actual encoded BTF
+name. Their one/two-block admissions and execution do not turn the two
+earlier metadata-free admissions into typed controls, or make the original
+global pass. Preserve the real compile-unit graph and emitted BTF rather
+than rely on an earlier IR verifier return code. This keeps source fidelity
+at metadata-repair effort without changing stock verification; no runtime
+speed was measured. [Complete attempts and final build](../../experiments/u-imports/sha-source-control-20261010.md).
+
+## Related lessons
+
+[Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md).
+
+## Fixed-field branch clones
+
+The 2026-10-10 typed-store diagnostic's `CloneBasicBlock` followed by general
+`RemapInstruction` cloned a subprogram/compile-unit graph while the new blocks
+remained in their original function. LLVM verification rejected foreign debug
+ownership. `RF_NoModuleLevelChanges` retains the original metadata graph when
+only local instruction operands change. The repair keeps BTF/source metadata;
+the real LRU writer admits and matches 64 native snapshots. A later independent
+NULL-destination counterexample stops model rollout. [Analysis/CSV](../../experiments/u-imports/typed-store-source-views-20261010.md);
+raw `results/u-modeled-store-20261010/field-source-prepare.log` and
+`field-source-retry.log`. No metadata deletion or verifier-budget change.
+
+
+The [October 5 returned-import archive](../history/data/lk-import-returned-20261005.tar.gz.md) adds a parameter-ownership instance. Unoptimized producers already supplied formal variables through debug intrinsics or records without listing them in `retainedNodes`. Synthesizing a second variable for the same parameter left an unattached DWARF DIE; host Clang and BPF llc crashed in `DIE::getUnitDie`/`DwarfDebug::finalizeModuleInfo`. [Failed attempts](../history/data/lk-import-returned-20261005.tar.gz.host-attempts.csv) preserve failures with call-site emission disabled and provider linking omitted, so neither option repaired the metadata defect. [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99) retains the existing named parameter variables from both producer representations before synthesizing absent ones. Final controls preserve BTF prototypes, equal intrinsic/record objects and repeat finalization; successful guest scalar-fixture execution remains separately scoped. Stripping debug in the old host wrong-result oracle was a diagnostic workaround, not a faithful typed product repair.
+
+## Allocation diagnostic linkage, 2026-10-11
+
+The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/analysis.md)
+reencountered this graph-ownership trap when changing only a diagnostic
+root's linkage. Replacing all uses of its permanent `DISubprogram` asserted
+`Expected temporary/replaceable node`; assigning a pointer directly to the
+metadata tracking reference then failed compilation. After using the
+reference's `reset`, general `MapMetadata` again cloned a compile unit outside
+`llvm.dbg.cu`; module verification rejected it. All three host attempts are
+retained and ran no guest.
+
+The final C++ transformer creates a distinct local-to-unit subprogram, maps
+each existing compile unit to itself, remaps retained nodes and the full
+function's local scopes, and retains the remaining source/type metadata.
+LLVM verification and actual BTF emission complete: roots have the intended
+global/static FUNC linkage, and their first four emitted bodies are equal.
+One canonical stock KVM run makes five loads, admitting two in caller context;
+neither global root admits, and no entry executes. Repairing debug ownership
+is separate from establishing the source contract or admission.
+[Attempts CSV](../../experiments/proto/zone-order-call-boundary/attempts.csv),
+raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
+`2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
+`final-corrected/` build/load output.
+"
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,.length,4
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[0].object,0
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[0].quantum,0
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[0].kind,source
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[1].object,1
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[1].quantum,1
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[1].kind,compiled step
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[2].object,2
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[2].quantum,4
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[2].kind,compiled group
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[3].object,3
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[3].quantum,16
+proto-bitmap-loop-step-20261011/variants.json.gz,0,json,[3].kind,compiled group
+proto-bitmap-loop-step-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-loop-step-20261011/1-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-1-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-1-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-loop-step-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-loop-step-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/nativeguest/initramfs.gz
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-loop-step-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-loop-step-20261011/2-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver.bc"", ""bpf"", ""4"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,rows,5
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows.length,5
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[1][0],4
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[2][0],8
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[3][0],15
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[3][1],bitmap_step
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[4].length,3
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[4][0],17
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[4][1],bitmap_group_16
+proto-bitmap-loop-step-20261011/3-btf.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-loop-step-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-loop-step-20261011/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-loop-step-20261011/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/README.md,"# Cutting the real bitmap word loop into steps
+
+**Question.** Can an LLVM cut of `__bitmap_weight` admit finite steps on the
+stock verifier without a caller length cap? Which scalar state and captured
+arguments must survive until the complete source result is available?
+
+**Setup.** One saved WK body, cut at its single-block loop backedge in C++.
+The two loop PHIs become a word index and sum; a returned scalar distinguishes
+pending from complete. The original read helper, exits and partial-word mask
+remain. Independent step and four-/sixteen-step groups are offered to canonical
+stock Linux in KVM. Separate native builds of the original and transformed
+LLVM bodies complete 8,197 inputs at all three quanta, including five NULL-tail
+controls. Twelve additional cases change the encoded argument record after a
+pending return. No whole-image batch runs.
+
+**Result.** Stock KVM admits the primitive and both groups with named independent
+successes, at 117/143/263 processed instructions and 6/9/21 total and peak states.
+The original still reaches 1,000,001. All 24,591 native comparisons match across
+321,468 pending returns. Dropping the count breaks 7,440 cases; resetting the
+index prevents completion in 7,936. Changing the encoded argument cell breaks
+all 12 staged cases; freezing its original value repairs all 12. The primitive
+has 100 BPF slots and zero stack bytes, versus 92 slots/24 bytes for the original.
+Initial host API/debug failures remain in [attempts](attempts.csv).
+
+**What it teaches.** A quantum is a return to a caller that retains progress,
+not a source completion. An eight-byte scalar cursor excludes the original
+arguments and their lifetime. The new finite body does not by itself admit a
+compiled re-entry runtime or establish bitmap bounds, pointer authority,
+concurrent mutation semantics or whole-source admission.
+
+[Case data](cases.csv), [BTF](btf.csv), [named checks](named-checks.csv),
+[shapes](shape.csv), [guests](guests.csv), [selected WK row](wk.csv).
+Raw: `results/proto-bitmap-loop-step-20261011/` (compressed and retained).
+
+```sh
+python3 experiments/proto/bitmap-loop-step/run.py --out results/<fresh-run>
+python3 experiments/proto/bitmap-loop-step/extract.py --raw results/<fresh-run>
+```
+
+The selected WK cache, frozen proof driver and canonical image named in
+`run.py` must remain available. C++ transforms LLVM and executes the native
+controls; libbpf C API loaders are reused from the existing memcmp prototype.
+Python only orchestrates and extracts reports. All source is confined to this
+prototype; no product rule or verifier change is made. The existing
+[step-context](../../../docs/lessons/bounded-step-context-and-cost.md),
+[captured-value](../../../docs/lessons/checkpoint-scalar-snapshots.md) and
+[debug-scope](../../../docs/lessons/cloned-retained-debug-scopes.md) lessons are updated.
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/analysis.md,"# A finite LLVM cut of the real bitmap loop
+
+The stock verifier admits the actual compiled finite step and both groups without
+a caller extent cap, at 117/143/263 processed instructions. The unchanged source
+root still reaches 1,000,001. Separate native KVM execution completes 24,591
+source/step/oracle comparisons without mismatches, while twelve changed-argument
+controls show why the source's captured bitmap value must remain frozen. This
+measures one source loop cut and its required caller contract, not a compiled
+kernel re-entry runtime or a new WK admission.
+
+## Selected source and transformation
+
+This analysis cites `results/proto-bitmap-loop-step-20261011/`.
+[The selected WK row](wk.csv) is only `__bitmap_weight`, ID 15145, from
+completed WK `wk-20261011T002309Z`. Its cache key is
+`22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa`.
+The saved lowered body has 92 BPF slots and reached the stock instruction-work
+limit in WK and the [popcount-boundary prototype](../bitmap-popcount-boundary/README.md).
+The earlier prototype outlined arithmetic but retained the loop. This question
+instead cuts its backedge into a pending return. It is not another measurement
+of the earlier helper or a timing study.
+
+The original Linux operation (`lib/bitmap.c:339`, `BITMAP_WEIGHT`) counts complete
+64-bit words, then masks any final partial word before counting it. Its saved
+LLVM body has one single-block loop with an i64 word-index PHI and an i32
+accumulator PHI. [cut.cpp](cut.cpp) clones that body into a four-argument
+`bitmap_step(bits, scalar_tail, word_index, sum)` function. It replaces the
+PHI entry values with scalar inputs and redirects only the backedge to a new
+pending return. The latch's original source-completion condition still reaches
+the original exit and partial-word code. The original memory read helper and
+every population-count operand remain. A last full-word iteration may also
+read/count the final partial word in the same call: the quantum counts full-word
+loop iterations, not every memory access.
+
+The word index is passed as u32 and widened back to the original i64 arithmetic.
+This representation can hold all valid source indices because the unsigned
+32-bit bit extent divided by 64 is at most 67,108,863. The completed source
+result remains an i32 count. Pending returns pack the updated index into the
+high 32 bits and count into the low 32 bits; completion sets bit 63 and retains
+the count. Valid source indices fit below the flag. This encoding assumes
+valid resumption state initialized at zero and taken from prior pending results;
+ordinary BTF scalar parameters do not independently prove that protocol.
+
+The physical ABI changes and needs a new complete debug/BTF description.
+The diagnostic step has four named parameters with their actual scalar/tail
+types. Copied source debug intrinsics are removed from this newly described ABI,
+and its instruction locations use that diagnostic scope. The cut's obsolete
+loop metadata is removed. Full original source metadata remains in the saved
+input. This does not install a product debug/type recovery scheme or write
+authority. All compiler code and controls remain under this prototype.
+
+Two additional global functions call the same step up to four or sixteen times
+in ordinary acyclic code, returning immediately when complete. They decode
+only pending results before the next call. Their LLVM bodies retain every
+step invocation; there is no bytecode rewriting. Their emitted step bodies
+are byte-identical across all three objects. [Shape data](shape.csv) records
+one original loop and zero loops in each transformed module. LLVM verifies
+each module; `llc-18` emits BPF v3 without a subsequent LLVM optimization pass.
+
+## Real KVM runs and stock admission
+
+[Guest records](guests.csv) retain two completed four-vCPU, 4-GiB KVM runs of
+canonical stock Linux 7.1.8 #10 SMP PREEMPT, using
+`/workspaces/canonical/20261006-2d3e88d9f/image.bzImage` in place. Clang/LLVM is
+18.1.3 and QEMU is 8.2.2. Canonical BTF is read in place. The existing frozen
+proof driver, libbpf C API loader/BTF reader and KVM transport are reused and
+captured in raw. No canonical IR, BTF or image is copied and no whole-image
+compilation/load batch runs.
+
+The stock guest loads four objects: the unchanged global source body, the
+global one-iteration step and its two global groups. Length and resume inputs
+are unrestricted scalars. The entry's volatile globals prevent specialization
+of its resume operands; independent function verification must check their
+BTF prototypes. The entry invokes only one quantum and is never attached or
+executed. It is a loading fixture, not the complete-operation driver.
+
+| Object | Independently checked body | Body slots | Step slots beside wrapper | Processed instructions | Total / peak states | Verdict |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | original `__bitmap_weight` | 92 | — | 1,000,001 | 8,626 / 8,626 | instruction-work limit |
+| 1 | one-iteration `bitmap_step` | 100 | included | 117 | 6 / 6 | admitted |
+| 2 | four-call `bitmap_group_4` | 39 | 100 | 143 | 9 / 9 | admitted |
+| 3 | sixteen-call `bitmap_group_16` | 159 | 100 | 263 | 21 / 21 | admitted |
+
+The original root's independent check starts but does not finish. Every admitted
+object retains named independent successes for its primitive and unchanged read
+helper; the two groups also have their own named independent successes. The
+three admitted objects have `max_states_per_insn=0`; the original has 4. The
+original's complete level-two log is 150,496,933 bytes, under the frozen loader's
+256-MiB buffer, ending in the stock one-million-work failure and summary.
+
+[Admission](admission.csv) retains processed instructions, maximum states per
+instruction, total/peak states, emitted slots and stack. [Named checks](named-checks.csv)
+separate attempted and successful independent checks; [BTF](btf.csv) retains
+actual FUNC linkage and parameter counts. On failed loads the frozen loader
+cannot query `global_functions`, so zero is not a claim of local BTF. On successful
+loads its errno can be stale; rc determines success. Queried translated slots
+and failed-load libbpf assembled slots are distinguished by rc.
+
+The original root uses 24 stack bytes; the step and both groups use zero LLVM
+stack bytes. The primitive is 100 slots, compared with the original 92; the
+four-/sixteen-call wrappers add 39/159 slots beside one copy of that primitive.
+These are static sizes, not execution cycles, frame-store counts or transport
+costs. A finite step's admission does not admit the complete unbounded re-entry
+loop of a future compiled runtime.
+
+## Native completion and scalar state
+
+The separate native guest executes x86-64 builds of the same saved original
+LLVM body and the same transformed LLVM step/group bodies. The caller in
+[native.cpp](native.cpp) keeps calling until the returned completion flag is
+set and compares the completed result with the original and an independent
+per-bit oracle. It reconstructs a `Cursor` containing two u32 scalars (eight
+bytes); the test source uses two slots and erases the abandoned slot. Scalars
+pass through registers at the step ABI; no resident frame layout, relocation
+cost or actual memory-copy cost is claimed.
+
+[Case data](cases.csv) contains 8,192 private allocated bitmap inputs covering
+every extent 0–4,096 and 16 pattern classes: zero, all-one, alternating masks,
+single bit, one cleared bit and ten deterministic random classes. Five separate
+NULL-tail controls use extents 0, 1, 64, 4,096 and UINT_MAX; the original guard
+returns zero without dereferencing or iterating. They do not execute an enormous
+bitmap traversal. At three quanta there are **24,591 comparisons**, all with
+zero mismatches. [Native summary](native-summary.csv):
+
+| Quantum | Inputs | Pending returns | Maximum calls per complete operation |
+| ---: | ---: | ---: | ---: |
+| 1 | 8,197 | 250,031 | 64 |
+| 4 | 8,197 | 59,531 | 16 |
+| 16 | 8,197 | 11,906 | 4 |
+
+The total is **321,468 pending returns**. Each call count matches
+`ceil(max(floor(bits/64),1)/quantum)` for allocated inputs; NULL-tail controls
+complete in one call. The source's partial-word arm is included at the last
+full-word completion, or directly when no full word is present. A compiler
+quantum therefore partitions work without returning a completed prefix.
+
+Two deliberately wrong one-iteration callers isolate the carried values.
+Resetting the accumulated count after a pending return changes **7,440** final
+answers. Resetting the word index prevents completion in **7,936** cases,
+stopped by a diagnostic 97-call watchdog. All correct cases complete within
+64 calls. The watchdog characterizes the wrong control; it is not installed
+in a source operation or treated as successful completion. These cases do
+not execute rejected BPF, and finite private data coverage is not a proof over
+all bitmaps or concurrent readers/writers.
+
+## Captured arguments are a separate obligation
+
+Eight scalar bytes do not include the original bit extent, bitmap pointer,
+argument-record storage or their lifetime. The saved ABI initially reads an
+encoded bitmap address from `scalar_tail`. The cut re-enters that prelude,
+so that record must preserve the original value. Pure expressions such as
+`bits >> 6` may be recomputed from fixed arguments; a changed memory-loaded
+argument cannot be treated that way.
+
+[Argument-record controls](argument-record.csv) provide twelve native cases:
+six extents (128, 129, 255, 512, 1,024, 4,096) and both all-one/zero bitmap
+directions. After the first pending result, the caller changes its encoded
+argument cell to name the opposite bitmap. The unchanged source reference
+was run with the original captured bitmap. Re-reading the changed cell gives
+a different result in all **12/12** cases, while resuming with a frozen copy
+of its original encoded value matches in all **12/12**. Both arrays remain
+allocated and unchanged, isolating the argument value rather than content
+mutation or faults. This is a staged argument-record diagnostic, not a
+concurrent invocation of a live kernel bitmap function.
+
+The result supports a fixed argument/capture contract for this cut. It does
+not justify encoding arbitrary kernel pointers as unchecked scalar state;
+the compiled runtime still needs typed pointer transport, object extent,
+lifetime, original context and legal re-entry. None is supplied merely by
+independent admission of scalar parameters.
+
+## Failed host attempts and retained evidence
+
+[Attempts](attempts.csv) retains three host failures preceding the completed
+run. Attempt 1 fails C++ compilation on an omitted IntrinsicInst header and
+the wrong LLVM 18 cloning-enum spelling. Attempt 2 constructs the primitive
+but LLVM verification rejects foreign source locations in its obsolete loop
+metadata and missing locations on copied calls. Attempt 3 constructs the
+primitive but rejects missing locations on the group's new calls. No failed
+attempt boots a guest. The final transformer uses LLVM 18's actual API,
+removes obsolete loop metadata and describes both copied and new calls under
+their correct ABI scopes. No verifier result is attributed to a host build.
+
+The campaign has **four completed stock program-load attempts**, **one native
+executor run**, **two completed KVM guests**, and **zero BPF executions**.
+The native executor additionally performs the twelve argument-record controls.
+No cycles are measured, no product pass or verifier rule changes, and no new
+WK function or closure admission is credited. The source root remains subject
+to its original standalone failure; the new steps are separate derived bodies.
+
+Ten adjacent CSVs total 507,944 bytes and retain the key counts/results; each
+is below 1 MB.
+`attempt-1/` through `attempt-3/` retain failed sources, inputs, compiler output
+and work archives. The final raw files retain the selected input, original and
+cut IR/objects, native comparisons, complete stock logs, BTF/stack reports,
+serial streams and transport archives. Scratch duplicates are removed only
+after this analysis and its CSVs are pushed and each archive is compared byte
+for byte. Raw remains compressed.
+
+The existing [bounded-step](../../../docs/lessons/bounded-step-context-and-cost.md),
+[captured-invariant](../../../docs/lessons/checkpoint-scalar-snapshots.md) and
+[cloned-debug-scope](../../../docs/lessons/cloned-retained-debug-scopes.md) lessons
+are updated with this evidence. No new annotation, product gate or authority
+model is introduced by the prototype.
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/cut.cpp,"// SPDX-License-Identifier: GPL-2.0-only
+// Cut one single-block loop at its backedge; carry its two scalar PHIs.
+#include ""llvm/IRReader/IRReader.h""
+#include ""llvm/IR/IRBuilder.h""
+#include ""llvm/IR/DIBuilder.h""
+#include ""llvm/IR/Verifier.h""
+#include ""llvm/IR/IntrinsicInst.h""
+#include ""llvm/Bitcode/BitcodeWriter.h""
+#include ""llvm/Analysis/LoopInfo.h""
+#include ""llvm/IR/Dominators.h""
+#include ""llvm/Transforms/Utils/Cloning.h""
+#include ""llvm/Support/SourceMgr.h""
+#include ""llvm/Support/FileSystem.h""
+using namespace llvm;
+
+static DISubprogram *describe(Module &m,Function &f,DIType *tail) {
+ DIBuilder di(m);auto *file=di.createFile(""bitmap-loop-step"", ""."");
+ di.createCompileUnit(dwarf::DW_LANG_C,file,""LLVM loop-cut prototype"",false,"""",0);
+ auto *u32=di.createBasicType(""unsigned int"",32,dwarf::DW_ATE_unsigned);
+ auto *u64=di.createBasicType(""unsigned long long"",64,dwarf::DW_ATE_unsigned);
+ auto *type=di.createSubroutineType(di.getOrCreateTypeArray({u64,u32,tail,u32,u32}));
+ auto *sp=di.createFunction(file,f.getName(),f.getName(),file,1,type,1,
+                            DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+ const char *names[]={""bits"",""scalar_tail"",""word_index"",""sum""};
+ DIType *types[]={u32,tail,u32,u32};
+ for(unsigned i=0;i<4;i++) {
+  f.getArg(i)->setName(names[i]);di.createParameterVariable(sp,names[i],i+1,file,1,types[i],true);
+ }
+ f.setSubprogram(sp);di.finalize();return sp;
+}
+static void cleanDebug(Function &f) {
+ // Its new four-argument ABI has its own retained debug/BTF description.
+ // Original instruction locations are retained in the saved input, not reused
+ // as stale source formal arguments on the newly described step.
+ SmallVector<Instruction*,32> erase;
+ for(auto &bb:f)for(auto &i:bb) {
+  if(isa<DbgInfoIntrinsic>(i))erase.push_back(&i);
+  else i.setDebugLoc(DebugLoc());
+ }
+ for(auto *i:erase)i->eraseFromParent();
+}
+static Value *encode(IRBuilder<> &b,Value *index,Value *sum,bool done) {
+ auto *low=b.CreateZExt(sum,b.getInt64Ty());
+ if(done)return b.CreateOr(low,b.getInt64(1ULL<<63));
+ return b.CreateOr(low,b.CreateShl(index,b.getInt64(32)));
+}
+static Function *cut(Module &m,Function &source,DIType *tail) {
+ auto &c=m.getContext();auto *u32=Type::getInt32Ty(c);auto *u64=Type::getInt64Ty(c);
+ auto *type=FunctionType::get(u64,{u32,source.getArg(1)->getType(),u32,u32},false);
+ auto *f=Function::Create(type,GlobalValue::ExternalLinkage,""bitmap_step"",m);
+ ValueToValueMapTy map;map[source.getArg(0)]=f->getArg(0);map[source.getArg(1)]=f->getArg(1);
+ SmallVector<ReturnInst*,4> returns;
+ CloneFunctionInto(f,&source,map,CloneFunctionChangeType::LocalChangesOnly,returns);
+ cleanDebug(*f);describe(m,*f,tail);
+ DominatorTree dom(*f);LoopInfo loops(dom);
+ if(loops.getLoopsInPreorder().size()!=1 || (*loops.begin())->getNumBlocks()!=1)report_fatal_error(""Expected one single-block loop"");
+ auto *loop=*loops.begin();auto *header=loop->getHeader();auto *pre=loop->getLoopPreheader();
+ auto *branch=dyn_cast<BranchInst>(header->getTerminator());
+ if(!pre || !branch || !branch->isConditional())report_fatal_error(""Unsupported loop entry/latch"");
+ unsigned back=branch->getSuccessor(0)==header?0:branch->getSuccessor(1)==header?1:2;
+ if(back==2)report_fatal_error(""Expected a header backedge"");
+ PHINode *index=nullptr,*sum=nullptr;
+ for(auto &phi:header->phis()) {
+  if(phi.getType()==u64 && !index)index=&phi;
+  else if(phi.getType()==u32 && !sum)sum=&phi;
+  else report_fatal_error(""Unsupported loop PHI"");
+ }
+ if(!index || !sum || index->getNumIncomingValues()!=2 || sum->getNumIncomingValues()!=2)
+  report_fatal_error(""Expected index and accumulator PHIs"");
+ auto *advance=dyn_cast<BinaryOperator>(index->getIncomingValueForBlock(header));
+ auto *total=sum->getIncomingValueForBlock(header);
+ if(!advance || advance->getOpcode()!=Instruction::Add || advance->getOperand(0)!=index ||
+    !isa<ConstantInt>(advance->getOperand(1)) || !cast<ConstantInt>(advance->getOperand(1))->isOne())
+  report_fatal_error(""Expected unit index advance"");
+ IRBuilder<> entry(pre->getTerminator());auto *resume=entry.CreateZExt(f->getArg(2),u64,""resume.index"");
+ index->replaceAllUsesWith(resume);index->eraseFromParent();
+ sum->replaceAllUsesWith(f->getArg(3));sum->eraseFromParent();
+ // uint32 -> uint64 + 1 remains within signed/unsigned 64-bit arithmetic.
+ auto *pending=BasicBlock::Create(c,""pending"",f);IRBuilder<> b(pending);
+ b.CreateRet(encode(b,advance,total,false));branch->setSuccessor(back,pending);
+ // Every original completion keeps its exact i32 source result.
+ for(auto *ret:returns) {
+  IRBuilder<> at(ret);at.CreateRet(encode(at,nullptr,ret->getReturnValue(),true));ret->eraseFromParent();
+ }
+ f->addFnAttr(Attribute::NoInline);
+ for(auto &bb:*f)for(auto &i:bb) {
+  i.setDebugLoc(DILocation::get(c,1,1,f->getSubprogram()));
+  i.setMetadata(LLVMContext::MD_loop,nullptr);
+ }
+ // Removing the backedge leaves both source exits, including last-word masking.
+ DominatorTree after(*f);LoopInfo remaining(after);
+ if(!remaining.empty())report_fatal_error(""Cut retained a loop"");
+ return f;
+}
+static Function *group(Module &m,Function &step,DIType *tail,unsigned quantum) {
+ auto &c=m.getContext();auto *f=Function::Create(step.getFunctionType(),GlobalValue::ExternalLinkage,
+   ""bitmap_group_""+Twine(quantum),m);f->addFnAttr(Attribute::NoInline);describe(m,*f,tail);
+ auto *bb=BasicBlock::Create(c,""entry"",f);IRBuilder<> b(bb);
+ b.SetCurrentDebugLocation(DILocation::get(c,1,1,f->getSubprogram()));
+ Value *index=f->getArg(2),*sum=f->getArg(3);
+ for(unsigned i=0;i<quantum;i++) {
+  auto *result=b.CreateCall(&step,{f->getArg(0),f->getArg(1),index,sum});
+  if(i+1==quantum){b.CreateRet(result);break;}
+  auto *done=BasicBlock::Create(c,""complete"",f);auto *next=BasicBlock::Create(c,""next"",f);
+  b.CreateCondBr(b.CreateICmpNE(b.CreateAnd(result,b.getInt64(1ULL<<63)),b.getInt64(0)),done,next);
+  b.SetInsertPoint(done);b.CreateRet(result);b.SetInsertPoint(next);
+  index=b.CreateTrunc(b.CreateLShr(result,b.getInt64(32)),b.getInt32Ty());
+  sum=b.CreateTrunc(result,b.getInt32Ty());
+ }
+ return f;
+}
+int main(int argc,char **argv) {
+ if(argc!=5)return 2;
+ LLVMContext c;SMDiagnostic diagnostic;auto m=parseIRFile(argv[1],diagnostic,c);
+ if(!m){diagnostic.print(argv[0],errs());return 3;}
+ auto *source=m->getFunction(""__bitmap_weight"");if(!source || source->arg_size()!=2)return 4;
+ StringRef mode(argv[2]);unsigned quantum=0;
+ if(StringRef(argv[3]).getAsInteger(10,quantum) || (quantum!=0 && quantum!=1 && quantum!=4 && quantum!=16))return 5;
+ auto *tail=cast<DIType>(source->getSubprogram()->getType()->getTypeArray()[2]);
+ Function *selected=source;
+ if(quantum) {
+  auto *step=cut(*m,*source,tail);selected=quantum==1?step:group(*m,*step,tail,quantum);
+  if(auto *entry=m->getFunction(""__wk_load_test"")) {
+   SmallVector<CallInst*,2> calls;
+   for(auto &bb:*entry)for(auto &i:bb)if(auto *call=dyn_cast<CallInst>(&i);call && call->getCalledFunction()==source)calls.push_back(call);
+   if(calls.size()!=1)return 6;
+   // The step's independent check receives unconstrained scalar arguments.
+   // These loads also keep the entry from specializing its resume operands.
+   auto *idx=new GlobalVariable(*m,Type::getInt32Ty(c),false,GlobalValue::ExternalLinkage,
+                               ConstantInt::get(Type::getInt32Ty(c),0),""resume_index"");
+   auto *sum=new GlobalVariable(*m,Type::getInt32Ty(c),false,GlobalValue::ExternalLinkage,
+                               ConstantInt::get(Type::getInt32Ty(c),0),""resume_sum"");
+   auto *old=calls[0];IRBuilder<> b(old);b.SetCurrentDebugLocation(old->getDebugLoc());auto *i=b.CreateLoad(b.getInt32Ty(),idx);i->setVolatile(true);
+   auto *s=b.CreateLoad(b.getInt32Ty(),sum);s->setVolatile(true);
+   auto *value=b.CreateCall(selected,{old->getArgOperand(0),old->getArgOperand(1),i,s});
+   old->replaceAllUsesWith(b.CreateTrunc(value,b.getInt32Ty()));old->eraseFromParent();
+  }
+  if(!source->use_empty())return 7;source->eraseFromParent();
+ }
+ if(mode==""native"") {
+  std::string prefix=quantum?""saved_bitmap_""+std::to_string(quantum):""saved_bitmap_original"";
+  for(auto &f:*m)if(!f.isDeclaration())f.setName(&f==selected?prefix:prefix+""_""+f.getName().str());
+ } else if(mode!=""bpf"")return 8;
+ if(verifyModule(*m,&errs()))return 9;
+ outs()<<""quantum,source_loops,step_loops,scalar_state_bytes\n""<<quantum<<"",1,""<<(quantum?0:1)<<"",""<<(quantum?8:0)<<""\n"";
+ std::error_code ec;raw_fd_ostream out(argv[4],ec);if(ec)return 10;WriteBitcodeToFile(*m,out);
+}
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/native.cpp,"// SPDX-License-Identifier: GPL-2.0-only
+// Execute the compiled source and compiled cuts; pending never means completion.
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+extern ""C"" uint32_t saved_bitmap_original(uint32_t,const uint64_t *);
+extern ""C"" uint64_t saved_bitmap_1(uint32_t,const uint64_t *,uint32_t,uint32_t);
+extern ""C"" uint64_t saved_bitmap_4(uint32_t,const uint64_t *,uint32_t,uint32_t);
+extern ""C"" uint64_t saved_bitmap_16(uint32_t,const uint64_t *,uint32_t,uint32_t);
+using Step=uint64_t (*)(uint32_t,const uint64_t *,uint32_t,uint32_t);
+struct Cursor {uint32_t index,sum;};
+struct Answer {uint32_t value,calls,pending,maximum_index,limited;};
+static Answer complete(Step step,uint32_t bits,const uint64_t *tail,unsigned wrong=0,Cursor initial={}) {
+ Cursor slots[2]{initial,{}};unsigned active=0;Answer out{};
+ for(unsigned n=0;n<97;n++) {
+  Cursor &state=slots[active];uint64_t result=step(bits,tail,state.index,state.sum);out.calls++;
+  if(result>>63){out.value=uint32_t(result);return out;}
+  out.pending++;Cursor next{uint32_t(result>>32),uint32_t(result)};
+  if(next.index>out.maximum_index)out.maximum_index=next.index;
+  if(wrong==1)next.sum=0;if(wrong==2)next.index=0;
+  // Carry only scalar values across a new address; erase the abandoned copy.
+  std::memcpy(&slots[active^1],&next,sizeof(next));std::memset(&slots[active],0xa5,sizeof(Cursor));active^=1;
+ }
+ out.limited=1;return out;
+}
+static uint64_t random_word(uint64_t &s){s^=s<<13;s^=s>>7;s^=s<<17;return s;}
+int main() {
+ unsigned bad=0,wrong_sum=0,wrong_index=0;uint64_t pending=0;
+ std::puts(""case_id,bits,pattern,null_tail,source,oracle,step1,calls1,pending1,step4,calls4,pending4,step16,calls16,pending16,max_index,reset_sum,reset_sum_bad,reset_index_limited,bad"");
+ for(unsigned i=0;i<8197;i++) {
+  bool missing=i>=8192;unsigned null_bits[]={0,1,64,4096,0xffffffffu};
+  uint32_t bits=missing?null_bits[i-8192]:i<4097?i:(i*977u)%4097,pattern=i%16;
+  uint64_t bitmap[65],seed=0x9e3779b97f4a7c15ULL^(uint64_t(i+1)*0x100000001b3ULL);
+  for(unsigned j=0;j<65;j++) {
+   uint64_t r=random_word(seed);bitmap[j]=pattern==0?0:pattern==1?~0ULL:
+    pattern==2?0xaaaaaaaaaaaaaaaaULL:pattern==3?0x5555555555555555ULL:
+    pattern==4?1ULL<<((i+j)%64):pattern==5?~(1ULL<<((i+j)%64)):r;
+  }
+  uint64_t encoded[]={reinterpret_cast<uintptr_t>(bitmap)};const uint64_t *tail=missing?nullptr:encoded;
+  unsigned oracle=0;if(!missing)for(unsigned bit=0;bit<bits;bit++)oracle+=(bitmap[bit/64]>>(bit%64))&1;
+  auto source=saved_bitmap_original(bits,tail);
+  auto a=complete(saved_bitmap_1,bits,tail),b=complete(saved_bitmap_4,bits,tail),c=complete(saved_bitmap_16,bits,tail);
+  auto lose_sum=complete(saved_bitmap_1,bits,tail,1),lose_index=complete(saved_bitmap_1,bits,tail,2);
+  unsigned mismatch=source!=oracle || a.value!=oracle || b.value!=oracle || c.value!=oracle || a.limited || b.limited || c.limited;
+  unsigned sum_bad=lose_sum.value!=oracle || lose_sum.limited;bad+=mismatch;wrong_sum+=sum_bad;wrong_index+=lose_index.limited;
+  pending+=a.pending+b.pending+c.pending;
+  std::printf(""%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n"",
+   i,bits,pattern,missing,source,oracle,a.value,a.calls,a.pending,b.value,b.calls,b.pending,c.value,c.calls,c.pending,
+   a.maximum_index,lose_sum.value,sum_bad,lose_index.limited,mismatch);
+ }
+ FILE *snap=std::fopen(""/output/argument-record.csv"",""w"");if(!snap)return 2;
+ std::fputs(""case_id,bits,initial_ones,source,first_sum,first_index,reread_tail,frozen_tail,reread_bad,frozen_bad,bad\n"",snap);
+ unsigned lengths[]={128,129,255,512,1024,4096},record_bad=0,id=0;
+ for(unsigned bits:lengths)for(unsigned ones=0;ones<2;ones++) {
+  uint64_t a_words[65],b_words[65];
+  for(unsigned j=0;j<65;j++){a_words[j]=ones?~0ULL:0;b_words[j]=ones?0:~0ULL;}
+  uint64_t live[]={reinterpret_cast<uintptr_t>(a_words)},frozen[]={live[0]};
+  auto source=saved_bitmap_original(bits,live);auto first=saved_bitmap_1(bits,live,0,0);
+  unsigned error=bool(first>>63);Cursor state{uint32_t(first>>32),uint32_t(first)};
+  live[0]=reinterpret_cast<uintptr_t>(b_words);
+  auto reread=complete(saved_bitmap_1,bits,live,0,state),kept=complete(saved_bitmap_1,bits,frozen,0,state);
+  unsigned reread_bad=reread.value!=source || reread.limited,frozen_bad=kept.value!=source || kept.limited;
+  error|=frozen_bad || !reread_bad;record_bad+=error;
+  std::fprintf(snap,""%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n"",id++,bits,ones,source,state.sum,state.index,
+   reread.value,kept.value,reread_bad,frozen_bad,error);
+ }
+ std::fclose(snap);bad+=record_bad;
+ std::fprintf(stderr,""argument_record_cases=12 reread_bad=12 frozen_bad=%u\n"",record_bad);
+ std::fprintf(stderr,""cases=8197 quanta=3 bad=%u pending=%llu reset_sum_bad=%u reset_index_limited=%u cursor_bytes=%zu\n"",
+  bad,(unsigned long long)pending,wrong_sum,wrong_index,sizeof(Cursor));return bad?1:0;
+}
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/run.py,"#!/usr/bin/env python3
+""""""One selected bitmap loop cut in LLVM, native completion and stock loads.""""""
+import argparse,gzip,importlib.util,json,shlex,subprocess,tarfile,zipfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
+def packed(path,data):path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
+def invoke(out,args,name):
+ args=list(map(str,args));p=subprocess.run(args,capture_output=True)
+ packed(out/(name+'.log.gz'),json.dumps(dict(argv=args,rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr)
+ if p.returncode:raise RuntimeError(name+': '+p.stderr.decode(errors='replace')[-3000:])
+ return p.stdout
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+ out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir()
+ try:
+  for name in ['run.py','cut.cpp','native.cpp']:packed(out/(name+'.gz'),(HERE/name).read_bytes())
+  with gzip.open(ROOT/'results/wk-20261011T002309Z/per-function.jsonl.gz','rt') as stream:
+   for line in stream:
+    row=json.loads(line)
+    if row['function']=='__bitmap_weight':break
+   else:raise RuntimeError('Selected WK row absent')
+  packed(out/'wk-row.json.gz',json.dumps(row).encode());key=row['compilation_cache_key']
+  with zipfile.ZipFile(ROOT/'results/wk-cache/records'/key[:2]/(key+'.zip')) as archive:record=json.loads(archive.read('record.json'))
+  packed(out/'cache-record.json.gz',json.dumps(record).encode());h=record['outputs']['unit']
+  unit=gzip.decompress((ROOT/'results/wk-cache/blobs'/h[:2]/(h+'.gz')).read_bytes());packed(out/'unit.bc.gz',unit);(w/'unit.bc').write_bytes(unit)
+  driver=w/'driver';driver.write_bytes(gzip.decompress((ROOT/'results/proto-bitmap-word-loop-20261011/driver.gz').read_bytes()));driver.chmod(0o755);packed(out/'driver.gz',driver.read_bytes())
+  invoke(out,['clang++-18','--version'],'compiler');invoke(out,['qemu-system-x86_64','--version'],'qemu-version')
+  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','analysis'],text=True))
+  invoke(out,['clang++-18','-O2',*flags,'-std=c++17',HERE/'cut.cpp','-o',w/'cut'],'cut-build')
+  native=[]
+  for quantum in [0,1,4,16]:
+   bc=w/f'native-{quantum}.bc';obj=w/f'native-{quantum}.o'
+   invoke(out,[w/'cut',w/'unit.bc','native',quantum,bc],f'native-{quantum}-cut')
+   invoke(out,['llc-18','-mtriple=x86_64-linux-gnu','-filetype=obj',bc,'-o',obj],f'native-{quantum}-codegen')
+   packed(out/f'native-{quantum}.bc.gz',bc.read_bytes());packed(out/f'native-{quantum}.o.gz',obj.read_bytes())
+   invoke(out,['objdump','-dr',obj],f'native-{quantum}-disassembly');native.append(obj)
+  invoke(out,['clang++-18','-O2','-static',HERE/'native.cpp',*native,'-o',w/'executor'],'native-build')
+  common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
+  for name in ['load','btf']:
+   source=ROOT/'experiments/proto/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),source.read_bytes())
+   invoke(out,[*common,source,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
+  invoke(out,[driver,'--input',w/'unit.bc','--entry','__bitmap_weight','--btf',CANONICAL/'vmlinux.btf','--out',w/'driver.bc'],'driver')
+  variants=[]
+  for i,quantum in enumerate([0,1,4,16]):
+   bc=w/f'{i}.bc';obj=w/f'{i}.o'
+   invoke(out,[w/'cut',w/'driver.bc','bpf',quantum,bc],str(i)+'-cut')
+   invoke(out,['opt-18','-passes=verify',bc,'-disable-output'],str(i)+'-verify')
+   invoke(out,['llc-18','-mtriple=bpf','-mcpu=v3','-stack-size-section','-filetype=obj',bc,'-o',obj],str(i)+'-codegen')
+   packed(out/f'{i}.bc.gz',bc.read_bytes());packed(out/f'{i}.o.gz',obj.read_bytes())
+   packed(out/f'{i}.ll.gz',invoke(out,['llvm-dis-18',bc,'-o','-'],str(i)+'-ir'))
+   invoke(out,['opt-18','-passes=print<loops>',bc,'-disable-output'],str(i)+'-loops')
+   invoke(out,['llvm-objdump-18','-dr',obj],str(i)+'-disassembly');invoke(out,['llvm-readobj-18','--stack-sizes',obj],str(i)+'-stack')
+   packed(out/f'{i}-btf.csv.gz',invoke(out,[w/'btf',obj],str(i)+'-btf'))
+   variants.append(dict(object=i,quantum=quantum,kind='source' if not quantum else 'compiled step' if quantum==1 else 'compiled group'))
+  packed(out/'variants.json.gz',json.dumps(variants).encode())
+  path=ROOT/'experiments/proto/atomic-or-retry-collapse/run.py';packed(out/'transport.py.gz',path.read_bytes())
+  spec=importlib.util.spec_from_file_location('bitmap_step_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  dispatch=w/'dispatch';dispatch.write_text('#!/bin/busybox sh\n/executor\n');dispatch.chmod(0o755)
+  for name,data in transport.guest(out,w,ids=[0],execute=dispatch,label='native').items():packed(out/'native'/(name+'.gz'),data)
+  assert gzip.decompress((out/'native/0.rc.gz').read_bytes()).strip()==b'0'
+  for name,data in transport.guest(out,w,ids=range(4),label='stock').items():packed(out/'loads'/(name+'.gz'),data)
+  assert all((out/f'loads/{i}.json.gz').exists() for i in range(4))
+  packed(out/'completion.json.gz',json.dumps(dict(native_cases=8197,argument_record_cases=12,quanta=3,completed_loads=4,bpf_entry_executions=0)).encode())
+  print('8197 native inputs at three quanta and four stock loads complete',flush=True)
+ finally:
+  with tarfile.open(out/'work.tar.gz','w:gz',dereference=False) as archive:archive.add(w,arcname='work')
+if __name__=='__main__':main()
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/extract.py,"#!/usr/bin/env python3
+""""""Report native completion, frozen arguments and stock step admission.""""""
+import argparse,csv,gzip,json,re,struct
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+def read(path):return gzip.decompress(path.read_bytes()).decode()
+def table(out,name,rows):
+ with (out/name).open('w',newline='') as f:
+  w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+ assert (out/name).stat().st_size<=1_000_000
+
+def body(blob,name):
+ offset=struct.unpack_from('<Q',blob,40)[0];stride,count=struct.unpack_from('<HH',blob,58)
+ sections=[struct.unpack_from('<IIQQQQIIQQ',blob,offset+i*stride) for i in range(count)]
+ for section in sections:
+  if section[1]!=2:continue
+  strings=sections[section[6]];names=blob[strings[4]:strings[4]+strings[5]]
+  for n in range(section[5]//section[9]):
+   sym=struct.unpack_from('<IBBHQQ',blob,section[4]+n*section[9])
+   if names[sym[0]:].split(b'\0',1)[0].decode()==name:
+    code=sections[sym[3]];return blob[code[4]+sym[4]:code[4]+sym[4]+sym[5]]
+ raise ValueError(name)
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,default=HERE);a=p.parse_args()
+ raw=a.raw.resolve();out=a.out;out.mkdir(exist_ok=True)
+ completed=json.loads(read(raw/'completion.json.gz'));assert completed['native_cases']==8197 and completed['completed_loads']==4
+ cases=list(csv.DictReader(read(raw/'native/0.csv.gz').splitlines()));assert len(cases)==8197
+ assert read(raw/'native/0.rc.gz').strip()=='0'
+ assert all(int(r['bad'])==0 and r['source']==r['oracle']==r['step1']==r['step4']==r['step16'] for r in cases)
+ # Native call counts test complete work above the quantum, not a truncated prefix.
+ for r in cases:
+  iterations=1 if int(r['null_tail']) else max(int(r['bits'])//64,1)
+  for q in [1,4,16]:
+   assert int(r[f'calls{q}'])==(iterations+q-1)//q
+   assert int(r[f'pending{q}'])==int(r[f'calls{q}'])-1
+ table(out,'cases.csv',cases)
+ summaries=[]
+ for q in [1,4,16]:
+  summaries.append(dict(quantum=q,cases=len(cases),regular_cases=8192,null_tail_cases=5,
+   comparisons=len(cases),mismatches=sum(int(r['bad']) for r in cases),
+   pending=sum(int(r[f'pending{q}']) for r in cases),maximum_calls=max(int(r[f'calls{q}']) for r in cases),
+   maximum_pending=max(int(r[f'pending{q}']) for r in cases),
+   reset_sum_bad=sum(int(r['reset_sum_bad']) for r in cases) if q==1 else 'not tested',
+   reset_index_limited=sum(int(r['reset_index_limited']) for r in cases) if q==1 else 'not tested',
+   scalar_cursor_bytes=8,raw=(raw/'native/0.csv.gz').as_posix()))
+ table(out,'native-summary.csv',summaries)
+ args=list(csv.DictReader(read(raw/'native/argument-record.csv.gz').splitlines()));assert len(args)==12
+ assert all(r['bad']=='0' and r['reread_bad']=='1' and r['frozen_bad']=='0' for r in args)
+ table(out,'argument-record.csv',args)
+ admissions=[];btfs=[];named=[];shapes=[];step_reference=None
+ for v in json.loads(read(raw/'variants.json.gz')):
+  i=v['object'];q=v['quantum'];record=json.loads(read(raw/f'loads/{i}.json.gz'));log=read(raw/f'loads/{i}.verifier.gz')
+  assert 'BTF is optional, ignoring' not in read(raw/f'loads/{i}.libbpf.gz')
+  stats=re.findall(r'processed (\d+) insns.*?max_states_per_insn (\d+) total_states (\d+) peak_states (\d+) mark_read (\d+)',log);assert stats
+  processed,maximum,total,peak,mark=map(int,stats[-1]);blob=gzip.decompress((raw/f'{i}.o.gz').read_bytes())
+  root='__bitmap_weight' if not q else 'bitmap_step' if q==1 else f'bitmap_group_{q}'
+  code=body(blob,root);step=body(blob,'bitmap_step') if q else b''
+  if step:
+   if step_reference is None:step_reference=step
+   assert step_reference==step,('Step instructions differ',i)
+  starts=list(re.finditer(r'Validating (\S+)\(\) func#(\d+)\.\.\.',log))
+  for j,m in enumerate(starts):
+   segment=log[m.end():starts[j+1].start() if j+1<len(starts) else len(log)]
+   named.append(dict(object=i,name=m[1],function_id=int(m[2]),safe=int(bool(re.search(r'Func#'+m[2]+r'.* is safe',segment)))))
+  btf=list(csv.DictReader(read(raw/f'{i}-btf.csv.gz').splitlines()));btfs.extend(dict(object=i,**r) for r in btf)
+  stack=re.search(r'Functions: \['+root+r'\]\s+Size: (0x[0-9a-f]+)',read(raw/f'{i}-stack.log.gz'));assert stack
+  error=re.search(r'^.*(?:too complex|infinite loop detected|Processed 1000001|invalid mem access).*$' ,log,re.M)
+  verdict='admitted' if record['rc']==0 else 'instruction_work' if 'Processed 1000001 insn' in log else 'other'
+  admissions.append(dict(**v,root=root,root_slots=len(code)//8,step_slots=len(step)//8,
+   root_stack=int(stack[1],16),**record,processed=processed,max_states_per_insn=maximum,total_states=total,peak_states=peak,mark_read=mark,
+   verdict=verdict,message=error[0].strip() if error else '',log_bytes=len(log.encode()),raw=(raw/f'loads/{i}.verifier.gz').as_posix()))
+  ir=read(raw/f'{i}.ll.gz');loops=len(re.findall(r'Loop at depth',read(raw/f'{i}-loops.log.gz')))
+  shapes.append(dict(object=i,quantum=q,loops_in_module=loops,
+   step_call_sites=len(re.findall(r'call i64 @bitmap_step\(',ir)),
+   original_root_present=int(bool(re.search(r'^define .*@__bitmap_weight\(',ir,re.M))),
+   repeated_step_bytes_equal=1 if q else 'not present',scalar_cursor_bytes=8 if q else 0,
+   raw=(raw/f'{i}.ll.gz').as_posix()))
+ table(out,'admission.csv',admissions);table(out,'btf.csv',btfs);table(out,'named-checks.csv',named);table(out,'shape.csv',shapes)
+ guests=[]
+ for label in ['native','stock']:
+  serial=read(raw/(label+'-serial.log.gz'));command=json.loads(read(raw/(label+'-qemu-command.json.gz')))
+  assert 'PROTO_COMPLETE' in serial;uname=re.search(r'Linux \(none\)[^\r\n]+',serial);assert uname
+  guests.append(dict(guest=label,uname=uname[0],kvm=int('-enable-kvm' in command),vcpus=command[command.index('-smp')+1],
+   memory_mib=command[command.index('-m')+1],image=command[command.index('-kernel')+1],
+   native_cases=8197 if label=='native' else 0,argument_record_cases=12 if label=='native' else 0,
+   loads=4 if label=='stock' else 0,bpf_executions=0,raw=(raw/(label+'-serial.log.gz')).as_posix()))
+ table(out,'guests.csv',guests)
+ wk=json.loads(read(raw/'wk-row.json.gz'));fields=['function','id','instructions','load_instructions','rc','errno','own_body_verdict','verifier_message','compilation_cache_key']
+ table(out,'wk.csv',[{f:wk[f] for f in fields}])
+ attempts=[]
+ for prior in sorted(raw.glob('attempt-*')):
+  for name in ['cut-build','native-1-cut','native-4-cut','native-16-cut','1-cut','2-cut','3-cut']:
+   path=prior/(name+'.log.gz')
+   if not path.exists():continue
+   record=json.loads(read(path).splitlines()[0])
+   if not record['rc']:continue
+   detail=('Missing IntrinsicInst header and incorrect LLVM18 clone enum spelling' if name=='cut-build' else 'Missing debug locations on new group calls' if name=='native-4-cut' else 'Foreign loop debug locations and absent debug location on copied calls')
+   attempts.append(dict(attempt=prior.name,stage='host '+name,rc=record['rc'],native_cases=0,stock_loads=0,detail=detail,raw=path.as_posix()))
+   break
+ attempts.append(dict(attempt='final',stage='native and stock KVM',rc=0,native_cases=8197,stock_loads=4,detail='completed; argument-record diagnostics 12',raw=(raw/'completion.json.gz').as_posix()))
+ table(out,'attempts.csv',attempts)
+ print(json.dumps(dict(admission=admissions,native=summaries,argument_cases=len(args),csv_bytes=sum(p.stat().st_size for p in out.glob('*.csv'))),indent=2))
+if __name__=='__main__':main()
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/admission.csv,"object,quantum,kind,root,root_slots,step_slots,root_stack,rc,errno,stage,load_instructions,global_functions,processed,max_states_per_insn,total_states,peak_states,mark_read,verdict,message,log_bytes,raw
+0,0,source,__bitmap_weight,92,0,24,-7,7,load,101,0,1000001,4,8626,8626,0,instruction_work,BPF program is too large. Processed 1000001 insn,150496933,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/0.verifier.gz
+1,1,compiled step,bitmap_step,100,100,0,0,22,load,115,3,117,0,6,6,0,admitted,,23556,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/1.verifier.gz
+2,4,compiled group,bitmap_group_4,39,100,0,0,22,load,154,4,143,0,9,9,0,admitted,,29882,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/2.verifier.gz
+3,16,compiled group,bitmap_group_16,159,100,0,0,22,load,274,4,263,0,21,21,0,admitted,,53811,/workspaces/repository/results/proto-bitmap-loop-step-20261011/loads/3.verifier.gz
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/argument-record.csv,"case_id,bits,initial_ones,source,first_sum,first_index,reread_tail,frozen_tail,reread_bad,frozen_bad,bad
+0,128,0,0,0,1,64,0,1,0,0
+1,128,1,128,64,1,64,128,1,0,0
+2,129,0,0,0,1,65,0,1,0,0
+3,129,1,129,64,1,64,129,1,0,0
+4,255,0,0,0,1,191,0,1,0,0
+5,255,1,255,64,1,64,255,1,0,0
+6,512,0,0,0,1,448,0,1,0,0
+7,512,1,512,64,1,64,512,1,0,0
+8,1024,0,0,0,1,960,0,1,0,0
+9,1024,1,1024,64,1,64,1024,1,0,0
+10,4096,0,0,0,1,4032,0,1,0,0
+11,4096,1,4096,64,1,64,4096,1,0,0
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/attempts.csv,"attempt,stage,rc,native_cases,stock_loads,detail,raw
+attempt-1,host cut-build,1,0,0,Missing IntrinsicInst header and incorrect LLVM18 clone enum spelling,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz
+attempt-2,host native-1-cut,9,0,0,Foreign loop debug locations and absent debug location on copied calls,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-2/native-1-cut.log.gz
+attempt-3,host native-4-cut,9,0,0,Missing debug locations on new group calls,/workspaces/repository/results/proto-bitmap-loop-step-20261011/attempt-3/native-4-cut.log.gz
+final,native and stock KVM,0,8197,4,completed; argument-record diagnostics 12,/workspaces/repository/results/proto-bitmap-loop-step-20261011/completion.json.gz
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/btf.csv,"object,type_id,name,linkage
+0,6,__wk_btf_5f5f6269746d61705f776569676874,1
+0,10,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+0,14,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+1,4,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+1,8,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+1,15,bitmap_step,1
+2,4,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+2,8,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+2,15,bitmap_step,1
+2,17,bitmap_group_4,1
+3,4,__wk_btf_5f5f656270666f735f726561645f36345f6138,1
+3,8,__wk_btf_5f5f776b5f6c6f61645f74657374,1
+3,15,bitmap_step,1
+3,17,bitmap_group_16,1
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/guests.csv,"guest,uname,kvm,vcpus,memory_mib,image,native_cases,argument_record_cases,loads,bpf_executions,raw
+native,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,8197,12,0,0,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native-serial.log.gz
+stock,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,1,4,4096,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,0,0,4,0,/workspaces/repository/results/proto-bitmap-loop-step-20261011/stock-serial.log.gz
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/named-checks.csv,"object,name,function_id,safe
+0,__wk_btf_5f5f6269746d61705f776569676874,1,0
+1,bitmap_step,1,1
+1,__wk_btf_5f5f656270666f735f726561645f36345f6138,2,1
+2,bitmap_group_4,1,1
+2,bitmap_step,2,1
+2,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,1
+3,bitmap_group_16,1,1
+3,bitmap_step,2,1
+3,__wk_btf_5f5f656270666f735f726561645f36345f6138,3,1
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/native-summary.csv,"quantum,cases,regular_cases,null_tail_cases,comparisons,mismatches,pending,maximum_calls,maximum_pending,reset_sum_bad,reset_index_limited,scalar_cursor_bytes,raw
+1,8197,8192,5,8197,0,250031,64,63,7440,7936,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz
+4,8197,8192,5,8197,0,59531,16,15,not tested,not tested,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz
+16,8197,8192,5,8197,0,11906,4,3,not tested,not tested,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/native/0.csv.gz
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/shape.csv,"object,quantum,loops_in_module,step_call_sites,original_root_present,repeated_step_bytes_equal,scalar_cursor_bytes,raw
+0,0,1,0,1,not present,0,/workspaces/repository/results/proto-bitmap-loop-step-20261011/0.ll.gz
+1,1,0,1,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/1.ll.gz
+2,4,0,4,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/2.ll.gz
+3,16,0,16,0,1,8,/workspaces/repository/results/proto-bitmap-loop-step-20261011/3.ll.gz
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,experiments/proto/bitmap-loop-step/wk.csv,"function,id,instructions,load_instructions,rc,errno,own_body_verdict,verifier_message,compilation_cache_key
+__bitmap_weight,15145,92,101,-28,28,not_checked,BPF program is too large. Processed 1000001 insn,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,docs/lessons/bounded-step-context-and-cost.md,"# Syscall-driven re-entry did not establish kernel continuation cost
+
+A userspace-triggered bounded-step fixture can show saved arithmetic progress and measure its own dispatch overhead, yet cannot establish the cost or semantic correctness of the compiled kernel’s continuation runtime under locks, interrupts or other effects.
+
+## What happened
+
+On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) executed five admitted recurrence fixtures for exactly 4,096 iterations, with native results matching across 31 timing samples. Steps saved recurrence value, sum and progress in a map; userspace `getpid` triggered syscall tracepoint re-entry. Steps from 1 to 4,096 iterations amortized the measured entry cost. [The report](../../experiments/proto/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain samples, bracket costs and the unattached-syscall subtraction.
+
+Subtracting that syscall batch still leaves tracepoint and state-save work. One guest CPU had uncontrolled host scheduling/frequency. Locks, IRQ state and arbitrary kernel effects were not tested; the result earns zero source-function admission credit. This lane did not rerun it.
+
+## Root cause
+
+The fixture’s entry path and state model differ from the required compiled runtime. Its saved arithmetic state is only a subset of kernel continuation obligations.
+
+## Options and trade-offs
+
+Small quanta bound verification work but increase dispatch/state-save overhead. Larger steps amortize that overhead but may require more proof work and retain context longer. A direct compiled re-entry path needs extra compiler/runtime effort to preserve the original CPU, lock, interrupt and effect semantics. Syscall triggers are convenient diagnostics but P3/P4/P6/P7 require measuring the eventual path separately, under unchanged stock admission.
+
+## Decision and rule location
+
+[Design Execution and Performance](../design.md) own faithful resumable steps and measured runtime cost; [AGENTS.md](../../AGENTS.md) prevents promoting a bounded control to a proof.
+
+## Notice it early
+
+List the state and effects a continuation must retain, and measure the actual re-entry mechanism separately from the arithmetic body.
+
+## Related lessons
+
+[px2 loop proof work](px2-loop-proof-work.md), [loop caps short io](loop-caps-short-io.md), [execution context](execution-context.md), [performance attribution](performance-attribution.md).
+
+## Actual bitmap LLVM cut, 2026-10-11
+
+The [bitmap-loop-step prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+replaces the saved `__bitmap_weight` backedge with a pending return while
+retaining its completion branch and last-word mask. Separate native x86 builds
+of the original and transformed LLVM bodies complete 8,197 fixed-record inputs
+at quanta 1/4/16: 24,591 comparisons, zero mismatches, 321,468 pending returns.
+The longest operation uses 64/16/4 physical calls. Dropping the count changes
+7,440 answers; resetting the word index prevents completion in 7,936 diagnostic
+cases. These wrong controls never supply a source completion.
+
+An eight-byte scalar cursor holds word index/count and excludes original
+arguments. Twelve staged argument-cell changes require the original captured
+bitmap value; the [snapshot lesson](checkpoint-scalar-snapshots.md) owns that
+fact. Larger groups are ordinary calls to the same finite primitive, with
+completion checked between calls, rather than a larger source work cap.
+
+Stock KVM admits the finite primitive and four-/sixteen-call groups with named
+independent successes: 117/143/263 processed instructions, 6/9/21 total and peak
+states. The unchanged original still reaches 1,000,001. The primitive grows
+from the original 92 slots to 100; its stack drops from 24 to zero bytes.
+Adjacent CSVs and raw `results/proto-bitmap-loop-step-20261011/` retain those
+load-only verdicts separately from native completion. No BPF entry executes,
+no cycle or frame-transport cost is measured, and no all-source/WK admission
+or compiled dispatcher is established. Finite-step admission still leaves
+same-CPU/context re-entry, typed pointer extent/lifetime and valid cursor origin
+as obligations of the compiled runtime. This extends the existing scoped
+observation, without a new dispatch mechanism or verifier rule.
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,docs/lessons/checkpoint-scalar-snapshots.md,"# Re-entering a loop could reload a value the source captured once
+
+A resumable loop must retain source values computed before the loop, including values used after completion. Recomputing a mutable load or effectful call on each entry changes behavior even when the loop's PHIs are restored correctly.
+
+## What happened
+
+[5d4bf5c6](https://github.com/eunomia-bpf/ebpfos/commit/5d4bf5c6), 2026-10-05, and the [complete snapshot record](../history/toolchain-before-end-state/p-loop-native-entries/SNAPSHOTS.md) save integer invariants that cannot be recomputed from current arguments. Its differential deliberately changes the invariant's source memory inside the loop; 1,000 new snapshot cases and 5,000 prior cases pass. In four-vCPU KVM, a 24-byte frame retains the original entry counter over 600 parent entries for 280 logical calls and 1,200 child entries for 600 calls. Parent/child admit at 813/723 processed instructions; the original control exceeds one million. Pointer and oversized snapshots remain unsupported. The frozen full-cohort recipe stays 13 compiled out of 1,031, with admission and running unmeasured. Raw: `results/p-loop-snapshots-20261005/`.
+
+## Root cause
+
+Inference from the control: a value invariant in the source loop is not necessarily repeatable at a new physical entry. Its load or call has a source-time meaning, and completion code can still depend on it.
+
+## Options and trade-offs
+
+Recompute pure argument-derived values to save frame space. Save mutable-load and call results to preserve source behavior, paying storage and dispatch cost and introducing typed lifetime obligations for pointers. Rerunning effectful preludes or dropping values to fit a frame violates fidelity. The historical 64-byte/64-iteration subset is a control limitation, not a stock limit or proof for arbitrary kernel scopes. [Design Execution, P4/P7 and Performance](../design.md) requires faithful same-CPU compiled re-entry and measured cost.
+
+## Decision and rule location
+
+The scalar subset was extended; its native entry machinery was later [retired](../design.md). Pointer state, locks, IRQ/RCU scopes and restart effects remain open in the compiled runtime. Rules live in Design Execution and Safety, not in the old fixture's quantum.
+
+## Notice it early
+
+Change pre-loop source memory during the loop and inspect both iteration and completion values. Count logical calls separately from physical entries and test that prelude effects execute once.
+
+## Related lessons
+
+[Bounded I/O continuation](loop-caps-short-io.md), [checkpoint exit PHIs](checkpoint-exit-phi.md), [entry restart partial effects](px1-entry-restart-partial-effects.md).
+
+## Bitmap argument-record capture, 2026-10-11
+
+The [bitmap LLVM-cut prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+keeps a word index and count in an eight-byte scalar cursor, but re-enters its
+saved scalar-tail prelude. That prelude reads the encoded bitmap address from
+an argument cell. A fixed bit count permits recomputing the word limit; the
+memory-loaded address needs its original value or an immutable argument record.
+
+Twelve native stock-KVM controls change that cell after the first pending
+return, keeping both old/new bitmaps allocated and unchanged. Re-reading the
+new cell changes every answer; freezing the original encoded value preserves
+all twelve original-source results. This staged control isolates argument
+capture, not live bitmap mutation. The main fixed-record comparisons complete
+24,591 source/step/oracle pairs at quanta 1/4/16 with zero differences.
+Raw: `results/proto-bitmap-loop-step-20261011/`; adjacent argument-record,
+case and summary CSVs retain outputs and scope.
+
+These are native executions of compiled original/cut LLVM bodies, not a
+compiled re-entry runtime or pointer-authority proof. Eight scalar bytes exclude
+captured arguments, their storage and lifetime. Retaining cursor PHIs alone
+cannot justify reloading a value the source captured once. This updates the
+existing capture obligation; no scalar-pointer storage rule is introduced.
+"
+proto-bitmap-loop-step-20261011/publication.json.gz,0,json,docs/lessons/cloned-retained-debug-scopes.md,"# Cloned retained debug variables still belonged to the original function
+
+Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
+
+## What happened
+
+On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+The [recovered October 4 Q archive](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md) separates the initial feature-only census from the two repaired loads. All 1,031 rows in each named table agree on stage outcomes except these two roots: compilation recovers 869→871, admissions stay 146. The other 1,029 outcomes are reused, so this is an incremental repaired census. The [guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) identifies the actual later failures: stock denial of `flush_tlb_mm_range` for `tlb_flush_mmu`, and libbpf's bad `__tracepoint_mmap_lock_start_locking` map relocation for `create_init_stack_vma`. Completed cases precede the init-exit panic; neither a repaired host build nor the terminal guest marker establishes source execution.
+
+## Root cause
+
+The dated record locates retained tuple ownership, not source instruction semantics. Inference: cloning instructions without their complete metadata ownership graph deferred the defect to codegen. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Options and trade-offs
+
+Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Decision and rule location
+
+The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Notice it early
+
+Compare the retained tuple's direct and lexical-block owners before emission. The complete [a51b063a C++ repair and regression](https://github.com/eunomia-bpf/ebpfos/commit/a51b063a) remaps local/label owners and checks actual BTF emission. The saved [executable comparison](../history/data/q-feature-effect-canonical-20261004.tar.gz.executable-comparison.csv) reports equal executable bytes against a metadata-free diagnostic for both roots; that comparison cannot make the metadata-free object a typed loadable control. These are retained historical observations, not a new compiler run.
+
+Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Outlined predicate scope ownership
+
+The current source transformation is [3061e803](https://github.com/eunomia-bpf/ebpfos/commit/3061e803)'s [immutable record predicate lowering](immutable-record-sentinel-predicates.md); its debug repair is an instance of this metadata-ownership trap, not a separate admission route.
+
+On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
+
+## SHA diagnostic compile-unit identity
+
+On 2026-10-10, [a265c896](https://github.com/eunomia-bpf/ebpfos/commit/a265c896)'s
+generic LLVM `MapMetadata` used to internalize the SHA diagnostic
+cloned a `DICompileUnit` outside `llvm.dbg.cu`. `llc-18` reported
+`DICompileUnit not listed in llvm.dbg.cu` and discarded all debug/BTF even
+though the earlier `opt -passes=verify` invocation returned zero. Its two
+metadata-free KVM loads did not test typed contracts. Using the existing
+`normalizeDebugLinkage` preserves compile-unit/type identity while rebasing
+local scopes. Final objects retain BTF, report static root linkage and admit
+in canonical stock KVM; the original-source differential matches 256 cases.
+The global object remains rejected by the instruction limit. Require actual
+emitted metadata and distinguish static execution from independent globals.
+[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+raw `results/u-sha-source-control-20261010.tar.gz`: `static-1-build-final.log`,
+`debug-scope-payloads/`, `stock-btf/`.
+
+The first input also lacked the direct call's debug location; later cloning
+the compile unit was a separate remaining metadata defect. The final static
+objects retain the typed source inventory and expose the actual encoded BTF
+name. Their one/two-block admissions and execution do not turn the two
+earlier metadata-free admissions into typed controls, or make the original
+global pass. Preserve the real compile-unit graph and emitted BTF rather
+than rely on an earlier IR verifier return code. This keeps source fidelity
+at metadata-repair effort without changing stock verification; no runtime
+speed was measured. [Complete attempts and final build](../../experiments/u-imports/sha-source-control-20261010.md).
+
+## Related lessons
+
+[Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md).
+
+## Fixed-field branch clones
+
+The 2026-10-10 typed-store diagnostic's `CloneBasicBlock` followed by general
+`RemapInstruction` cloned a subprogram/compile-unit graph while the new blocks
+remained in their original function. LLVM verification rejected foreign debug
+ownership. `RF_NoModuleLevelChanges` retains the original metadata graph when
+only local instruction operands change. The repair keeps BTF/source metadata;
+the real LRU writer admits and matches 64 native snapshots. A later independent
+NULL-destination counterexample stops model rollout. [Analysis/CSV](../../experiments/u-imports/typed-store-source-views-20261010.md);
+raw `results/u-modeled-store-20261010/field-source-prepare.log` and
+`field-source-retry.log`. No metadata deletion or verifier-budget change.
+
+
+The [October 5 returned-import archive](../history/data/lk-import-returned-20261005.tar.gz.md) adds a parameter-ownership instance. Unoptimized producers already supplied formal variables through debug intrinsics or records without listing them in `retainedNodes`. Synthesizing a second variable for the same parameter left an unattached DWARF DIE; host Clang and BPF llc crashed in `DIE::getUnitDie`/`DwarfDebug::finalizeModuleInfo`. [Failed attempts](../history/data/lk-import-returned-20261005.tar.gz.host-attempts.csv) preserve failures with call-site emission disabled and provider linking omitted, so neither option repaired the metadata defect. [d3d7c33ae](https://github.com/eunomia-bpf/ebpfos/commit/d3d7c33aec5b5fb56a3acaa4a428fe5882119e99) retains the existing named parameter variables from both producer representations before synthesizing absent ones. Final controls preserve BTF prototypes, equal intrinsic/record objects and repeat finalization; successful guest scalar-fixture execution remains separately scoped. Stripping debug in the old host wrong-result oracle was a diagnostic workaround, not a faithful typed product repair.
+
+## Allocation diagnostic linkage, 2026-10-11
+
+The [allocation-order boundary prototype](../../experiments/proto/zone-order-call-boundary/analysis.md)
+reencountered this graph-ownership trap when changing only a diagnostic
+root's linkage. Replacing all uses of its permanent `DISubprogram` asserted
+`Expected temporary/replaceable node`; assigning a pointer directly to the
+metadata tracking reference then failed compilation. After using the
+reference's `reset`, general `MapMetadata` again cloned a compile unit outside
+`llvm.dbg.cu`; module verification rejected it. All three host attempts are
+retained and ran no guest.
+
+The final C++ transformer creates a distinct local-to-unit subprogram, maps
+each existing compile unit to itself, remaps retained nodes and the full
+function's local scopes, and retains the remaining source/type metadata.
+LLVM verification and actual BTF emission complete: roots have the intended
+global/static FUNC linkage, and their first four emitted bodies are equal.
+One canonical stock KVM run makes five loads, admitting two in caller context;
+neither global root admits, and no entry executes. Repairing debug ownership
+is separate from establishing the source contract or admission.
+[Attempts CSV](../../experiments/proto/zone-order-call-boundary/attempts.csv),
+raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
+`2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
+`final-corrected/` build/load output.
+
+## New loop-step ABI and call locations, 2026-10-11
+
+The [bitmap cut prototype](../../experiments/proto/bitmap-loop-step/analysis.md)
+clones a two-argument/i32-return source body into a four-argument/i64-return
+step. Its first LLVM-verifier attempt retained loop metadata with locations
+owned by the original subprogram and cleared locations on copied calls.
+After repairing those, a separate attempt still omitted locations on the new
+four-call wrapper. Both host failures precede every guest; they are not stock
+verifier rejections or negative admission results.
+
+The diagnostic now gives the physical step ABI four retained named parameters,
+assigns copied/new calls to their own diagnostic scopes, and removes loop
+metadata only after removing the corresponding backedge. Original source
+inventory remains in the selected raw input. It deliberately describes the
+new ABI rather than pretending its formal arguments are the original source
+formals. This is prototype metadata preparation, not a product source-scope
+preservation or write-authority scheme. Full product cloning still needs the
+complete source ownership graph described above.
+
+Raw: `results/proto-bitmap-loop-step-20261011/attempt-2/` and `attempt-3/`;
+[attempts](../../experiments/proto/bitmap-loop-step/attempts.csv) separate
+LLVM host rc 9 from final KVM outcomes. The earlier missing-header/enum-spelling
+build failure is retained separately. A valid instruction clone or a new
+subprogram alone does not repair every call and loop-location owner.
+"
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,errno,28
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,id,15145
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-loop-step-20261011/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,.length,16
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[3],host
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[5],4
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[6],-m
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[7],4096
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/stockguest/initramfs.gz
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[12],-append
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-bitmap-loop-step-20261011/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-bitmap-loop-step-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/1-ir.log.gz,127,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-loop-step-20261011/push.json.gz,0,json,rc,0
+proto-bitmap-loop-step-20261011/push.json.gz,0,json,stdout,
+proto-bitmap-loop-step-20261011/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   d7390c139..03081907d  main -> main
+"
+proto-bitmap-loop-step-20261011/push.json.gz,0,json,own_commit,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/attempt-2/native-0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/native-0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/native-0-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/attempt-2/native-0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/attempt-2/native-0-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/native-0-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/native-0-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/native-0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-loop-step-20261011/attempt-2/native-1-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""native"", ""1"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-1.bc""], ""rc"": 9}"
+proto-bitmap-loop-step-20261011/attempt-2/native-1-cut.log.gz,1,json_log_field,rc,9
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-2/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-loop-step-20261011/attempt-2/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-loop-step-20261011/attempt-2/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,errno,28
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,id,15145
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-loop-step-20261011/attempt-2/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-2/cut-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-2/cut-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-2/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-2/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-2/runner.log.gz,10,observation,text,RuntimeError: native-1-cut: !dbg attachment points at wrong subprogram for function
+proto-bitmap-loop-step-20261011/cut-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/cut-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/loader""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-loop-step-20261011/native-serial.log.gz,2399,observation,text,PROTO_RESULTS_END
+proto-bitmap-loop-step-20261011/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-loop-step-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/btf"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/loads/0.json.gz,0,json,rc,-7
+proto-bitmap-loop-step-20261011/loads/0.json.gz,0,json,errno,7
+proto-bitmap-loop-step-20261011/loads/0.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/loads/0.json.gz,0,json,load_instructions,101
+proto-bitmap-loop-step-20261011/loads/0.json.gz,0,json,global_functions,0
+proto-bitmap-loop-step-20261011/loads/1.json.gz,0,json,rc,0
+proto-bitmap-loop-step-20261011/loads/1.json.gz,0,json,errno,22
+proto-bitmap-loop-step-20261011/loads/1.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/loads/1.json.gz,0,json,load_instructions,115
+proto-bitmap-loop-step-20261011/loads/1.json.gz,0,json,global_functions,3
+proto-bitmap-loop-step-20261011/loads/3.json.gz,0,json,rc,0
+proto-bitmap-loop-step-20261011/loads/3.json.gz,0,json,errno,22
+proto-bitmap-loop-step-20261011/loads/3.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/loads/3.json.gz,0,json,load_instructions,274
+proto-bitmap-loop-step-20261011/loads/3.json.gz,0,json,global_functions,4
+proto-bitmap-loop-step-20261011/loads/2.json.gz,0,json,rc,0
+proto-bitmap-loop-step-20261011/loads/2.json.gz,0,json,errno,22
+proto-bitmap-loop-step-20261011/loads/2.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/loads/2.json.gz,0,json,load_instructions,154
+proto-bitmap-loop-step-20261011/loads/2.json.gz,0,json,global_functions,4
+proto-bitmap-loop-step-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-loop-step-20261011/3-cut.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-cut.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-1/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-1/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-1/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,kind,function-compilation
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,outputs.object,c9d0d3b4b14d40e16bdfc0c630843cdb6e9e68acfce2498f5fd26c916be141b8
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,outputs.unit,c2ea9fe59967b84f4bdabc28dff6e1ca0bc0e1708b42f5cfeabe6e8b0ad89bdf
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.admitted,false
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.compiled,true
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.compiler_message,
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.id,15145
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.instructions,92
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-1/cache-record.json.gz,0,json,row.verification,pending
+proto-bitmap-loop-step-20261011/attempt-1/qemu-version.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/attempt-1/qemu-version.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/attempt-1/qemu-version.log.gz,2,observation,text,QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+proto-bitmap-loop-step-20261011/attempt-1/qemu-version.log.gz,3,observation,text,Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,admitted,false
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,closure_complete,false
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compilation_cache_key,22ceb5255ed2e714b4e65396baf6dcb948e167ce72dc3df088ba938a1f9964aa
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compilation_cached,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compiled,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compiler_message,
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,errno,28
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,failed_subprogram,null
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,function,__bitmap_weight
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,global_functions,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,global_root_verified,false
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,id,15145
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,idiom_candidates.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,input_ir_hash,f91e647bbfef409c9e25385b9e30d5e13d96be40481c0dfc681ec89646a3a7f6
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,instructions,92
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,load_instructions,101
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,load_verifier_class,verifier_limit
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,load_verifier_instruction,46
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,own_body_admitted,false
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,own_body_verdict,not_checked
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,preparation_cache_key,d55cb184189de7ac261389cd9c3f0b3197331dce45ace8ceb865c5b5924616df
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,preparation_cached,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,rc,-28
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,shared_state_external,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,stage,load
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,subprogram_verdicts.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cache_key,add8abad775c394be5556312c21f1aea83e9c00a42212a0caa70102c3bf3aa80
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cache_measurement_limit,verifier log capacity (ENOSPC)
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cache_origin.archive,retry-1-68.tar.gz
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cache_origin.load_id,15145
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verdict_cached,true
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verification,not_checked
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verifier_class,load_entry
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verifier_instruction,null
+proto-bitmap-loop-step-20261011/attempt-1/wk-row.json.gz,0,json,verifier_message,BPF program is too large. Processed 1000001 insn
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/cut""], ""rc"": 1}"
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,1,json_log_field,rc,1
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp:36:10: error: use of undeclared identifier 'DbgInfoIntrinsic'
+proto-bitmap-loop-step-20261011/attempt-1/cut-build.log.gz,5,observation,text,/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp:52:59: error: no member named 'LocalChanges' in 'llvm::CloneFunctionChangeType'; did you mean 'GlobalChanges'?
+proto-bitmap-loop-step-20261011/attempt-1/runner.log.gz,10,observation,text,RuntimeError: cut-build: /workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp:36:10: error: use of undeclared identifier 'DbgInfoIntrinsic'
+proto-bitmap-loop-step-20261011/attempt-1/runner.log.gz,13,observation,text,/workspaces/repository/experiments/proto/bitmap-loop-step/cut.cpp:52:59: error: no member named 'LocalChanges' in 'llvm::CloneFunctionChangeType'; did you mean 'GlobalChanges'?
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,remote.own_commit,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,remote.remote_main,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,remote.own_is_ancestor,true
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records.length,4
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].archive,results/proto-bitmap-loop-step-20261011/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].retired,results/proto-bitmap-loop-step-20261011/work
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].files,40
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].directories,15
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].bytes,28434615
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[0].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].archive,results/proto-bitmap-loop-step-20261011/attempt-1/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].retired,results/proto-bitmap-loop-step-20261011/attempt-1/work
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].files,2
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].directories,1
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].bytes,2246764
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[1].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].archive,results/proto-bitmap-loop-step-20261011/attempt-2/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].retired,results/proto-bitmap-loop-step-20261011/attempt-2/work
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].files,5
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].directories,1
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].bytes,2344076
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[2].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].archive,results/proto-bitmap-loop-step-20261011/attempt-3/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].retired,results/proto-bitmap-loop-step-20261011/attempt-3/work
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].files,7
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].directories,1
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].bytes,2356244
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,records[3].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-retired.json.gz,0,json,compressed_raw_retained,true
+proto-bitmap-loop-step-20261011/remote-confirmed.json.gz,0,json,own_commit,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/remote-confirmed.json.gz,0,json,remote_main,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/remote-confirmed.json.gz,0,json,own_is_ancestor,true
+proto-bitmap-loop-step-20261011/native-16-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-16.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/native-16.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/native-16-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/native-16-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-loop-step-20261011/native-16-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/unit.bc"", ""--entry"", ""__bitmap_weight"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/driver.bc""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,rows,4
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows.length,4
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[1][0],4
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f656270666f735f726561645f36345f6138
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[1][2],1
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[2][0],8
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[3].length,3
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[3][0],15
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[3][1],bitmap_step
+proto-bitmap-loop-step-20261011/1-btf.csv.gz,0,json,small_rows[3][2],1
+proto-bitmap-loop-step-20261011/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-verify.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/2-verify.log.gz,1,field,passes,"verify"","
+proto-bitmap-loop-step-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/3-loops.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/3-loops.log.gz,1,field,passes,"print<loops>"","
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,remote.own_commit,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,remote.remote_main,03081907d5db4765e5bee15a05852938d121a1b7
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,remote.own_is_ancestor,true
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records.length,4
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].archive,results/proto-bitmap-loop-step-20261011/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].retired,results/proto-bitmap-loop-step-20261011/work
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].files,40
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].directories,15
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].bytes,28434615
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[0].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].archive,results/proto-bitmap-loop-step-20261011/attempt-1/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].retired,results/proto-bitmap-loop-step-20261011/attempt-1/work
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].files,2
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].directories,1
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].bytes,2246764
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[1].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].archive,results/proto-bitmap-loop-step-20261011/attempt-2/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].retired,results/proto-bitmap-loop-step-20261011/attempt-2/work
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].files,5
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].directories,1
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].bytes,2344076
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[2].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].archive,results/proto-bitmap-loop-step-20261011/attempt-3/work.tar.gz
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].retired,results/proto-bitmap-loop-step-20261011/attempt-3/work
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].files,7
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].directories,1
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].symlinks,0
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].bytes,2356244
+proto-bitmap-loop-step-20261011/scratch-compared.json.gz,0,json,records[3].byte_comparison_passed,true
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,.length,19
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[0],experiments/proto/bitmap-loop-step/README.md
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[1],experiments/proto/bitmap-loop-step/analysis.md
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[2],experiments/proto/bitmap-loop-step/cut.cpp
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[3],experiments/proto/bitmap-loop-step/native.cpp
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[4],experiments/proto/bitmap-loop-step/run.py
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[5],experiments/proto/bitmap-loop-step/extract.py
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[6],experiments/proto/bitmap-loop-step/admission.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[7],experiments/proto/bitmap-loop-step/argument-record.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[8],experiments/proto/bitmap-loop-step/attempts.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[9],experiments/proto/bitmap-loop-step/btf.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[10],experiments/proto/bitmap-loop-step/cases.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[11],experiments/proto/bitmap-loop-step/guests.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[12],experiments/proto/bitmap-loop-step/named-checks.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[13],experiments/proto/bitmap-loop-step/native-summary.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[14],experiments/proto/bitmap-loop-step/shape.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[15],experiments/proto/bitmap-loop-step/wk.csv
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[16],docs/lessons/bounded-step-context-and-cost.md
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[17],docs/lessons/checkpoint-scalar-snapshots.md
+proto-bitmap-loop-step-20261011/publish-paths.json.gz,0,json,[18],docs/lessons/cloned-retained-debug-scopes.md
+proto-bitmap-loop-step-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/2-ir.log.gz,171,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-loop-step-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-ir.log.gz,147,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-loop-step-20261011/extract.log.gz,44,repeated_observation,occurrences,3
+proto-bitmap-loop-step-20261011/extract.log.gz,44,repeated_observation,last_source_line,90
+proto-bitmap-loop-step-20261011/extract.log.gz,16,observation,text,"""processed"": 1000001,"
+proto-bitmap-loop-step-20261011/extract.log.gz,21,observation,text,"""verdict"": ""instruction_work"","
+proto-bitmap-loop-step-20261011/extract.log.gz,22,observation,text,"""message"": ""BPF program is too large. Processed 1000001 insn"","
+proto-bitmap-loop-step-20261011/extract.log.gz,39,observation,text,"""processed"": 117,"
+proto-bitmap-loop-step-20261011/extract.log.gz,44,observation,text,"""verdict"": ""admitted"","
+proto-bitmap-loop-step-20261011/extract.log.gz,62,observation,text,"""processed"": 143,"
+proto-bitmap-loop-step-20261011/extract.log.gz,85,observation,text,"""processed"": 263,"
+proto-bitmap-loop-step-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/0.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-loop-step-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-loop-step-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,rows,8198
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns.length,20
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[3],column_4
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[4],column_5
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[5],column_6
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[6],column_7
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[7],column_8
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[8],column_9
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[9],column_10
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[10],column_11
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[11],column_12
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[12],column_13
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[13],column_14
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[14],column_15
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[15],column_16
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[16],column_17
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[17],column_18
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[18],column_19
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,columns[19],column_20
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/native/0.csv.gz,0,json,small_rows.length,0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,rows,13
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns.length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[0],column_1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[1],column_2
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[2],column_3
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[3],column_4
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[4],column_5
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[5],column_6
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[6],column_7
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[7],column_8
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[8],column_9
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[9],column_10
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,columns[10],column_11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,malformed_rows,0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,header_recognized,false
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,preface.length,0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,schema_known,false
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,schema_source,unknown
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,outcomes.length,0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows.length,13
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][0],case_id
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][1],bits
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][2],initial_ones
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][3],source
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][4],first_sum
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][5],first_index
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][6],reread_tail
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][7],frozen_tail
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][8],reread_bad
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][9],frozen_bad
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[0][10],bad
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][0],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][1],128
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[1][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][0],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][1],128
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][3],128
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][7],128
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[2][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][0],2
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][1],129
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][6],65
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[3][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][0],3
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][1],129
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][3],129
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][7],129
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[4][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][0],4
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][1],255
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][6],191
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[5][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][0],5
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][1],255
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][3],255
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][7],255
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[6][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][0],6
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][1],512
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][6],448
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[7][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][0],7
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][1],512
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][3],512
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][7],512
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[8][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][0],8
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][1],1024
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][6],960
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[9][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][0],9
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][1],1024
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][3],1024
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][7],1024
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[10][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][0],10
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][1],4096
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][2],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][3],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][4],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][6],4032
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][7],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[11][10],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12].length,11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][0],11
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][1],4096
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][2],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][3],4096
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][4],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][5],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][6],64
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][7],4096
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][8],1
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][9],0
+proto-bitmap-loop-step-20261011/native/argument-record.csv.gz,0,json,small_rows[12][10],0
+proto-bitmap-loop-step-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-loop-step-20261011/work/1.o""], ""rc"": 0}"
+proto-bitmap-loop-step-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-loop-step-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-loop-step-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-loop-step-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-loop-step-20261011.tar.gz:artifact-counts,0,json,regular_files,176
+proto-bitmap-loop-step-20261011.tar.gz:artifact-counts,0,json,member_bytes,29264285
+proto-bitmap-loop-step-20261011.tar.gz:artifact-counts,0,json,extensions..gz,176

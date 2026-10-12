@@ -1,0 +1,960 @@
+member,line_in_preview,record,key,value
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,rows,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,columns.length,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows.length,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[0].length,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[0][1],name
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[1].length,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[1][0],48
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[1][2],1
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[2].length,3
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[2][0],52
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/2-btf.csv.gz,0,json,small_rows[2][2],1
+proto-radix-retry-ranking-20261011/2-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-radix-retry-ranking-20261011/3-codegen.log.gz,1,field,mcpu,"v3"","
+proto-radix-retry-ranking-20261011/3-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011/3-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-stack.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-loops.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-loops.log.gz,1,field,passes,"print<loops>"","
+proto-radix-retry-ranking-20261011/1-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/driver.bc"", ""static"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,12,observation,text,"separate bounded function agree on every traversal-event array, result and"
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,25,observation,text,`advance` distinguishes advancing beyond an already processed slot from
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,77,observation,text,changes 934 sequences: 485 mismatch and 449 reach a diagnostic watchdog.
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,100,observation,text,"`infinite loop detected at insn 29`, while private map-backed steps of one,"
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,105,observation,text,"the analysis has adjacent cases, inputs, admission and summary CSVs."
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,122,observation,text,"rises from 58 to 23,762 processed instructions at one versus sixteen actions"
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,138,observation,text,"retries takes 2,838 descents: height bounds one unchanged pass, not restart"
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,140,observation,text,not a source NULL result. Omitting parent/slot reset at root restart changes
+proto-radix-retry-ranking-20261011/lesson-planned.md.gz,152,observation,text,"controls fail earlier on pointer-contract loss, recorded in the"
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,45,observation,text,| Body / linkage | Root slots | Load slots | Processed | Total/peak states | First failure |
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,47,observation,text,"| Original global | 51 | 62 | 49 | 4/4 | infinite loop, instruction 28 |"
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,48,observation,text,"| Partial-unroll global | 105 | 116 | 49 | 4/4 | infinite loop, instruction 28 |"
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,49,observation,text,| Original static | 51 | 62 | 15 | 1/1 | invalid scalar memory access |
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,50,observation,text,| Partial-unroll static | 105 | 116 | 15 | 1/1 | invalid scalar memory access |
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,58,observation,text,[btf.csv](btf.csv) retains function linkage. Rejected load counts describe
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,62,observation,text,"says `arg#0 type tag is not supported in static functions`, reads root head"
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,64,observation,text,shift-byte dereference: `R0 invalid mem access 'scalar'`. The global instead
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,68,observation,text,say the restart is bounded or unbounded in caller context: verification
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,100,observation,text,[summary.csv](summary.csv) retains extracted totals and maxima.
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,114,observation,text,"No pointer-read-array, result, output-pointer or early-publication comparison"
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,127,observation,text,lookup. The cap's status stays separate from a source NULL result. These
+proto-radix-retry-ranking-20261011/publication-analysis.md.gz,143,observation,text,"Finite path height constrains a single pass through an unchanged tree, not"
+proto-radix-retry-ranking-20261011/3-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unrolled.bc"", ""static"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/completion.json.gz,0,json,native_cases,4500
+proto-radix-retry-ranking-20261011/completion.json.gz,0,json,completed_loads,4
+proto-radix-retry-ranking-20261011/completion.json.gz,0,json,bpf_entry_executions,0
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,commit,d1a933344992eb2f60a95a13965a189622e5f2c4
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,remote_main,d1a933344992eb2f60a95a13965a189622e5f2c4
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,commit_is_remote_ancestor,true
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,archive,work.tar.gz
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,regular_files,38
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,symlinks,0
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,directories,15
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,bytes_checked,24833624
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,archive_membership_complete,true
+proto-radix-retry-ranking-20261011/scratch-retirement.json.gz,0,json,compressed_raw_retained,true
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,rows,13
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,columns.length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,columns[0],metric
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,columns[1],value
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,columns[2],raw
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,header_recognized,true
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,schema_known,true
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,schema_source,named header
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows.length,13
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[0].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[0][0],rows
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[0][1],4500
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[0][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[1].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[1][0],bad
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[1][1],0
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[1][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[2].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[2][0],cap_bad
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[2][1],600
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[2][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[3].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[3][0],missing_reset_bad
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[3][1],360
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[3][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[4].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[4][0],stable_bad
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[4][1],0
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[4][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[5].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[5][0],pending
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[5][1],151260
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[5][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[6].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[6][0],cursor_bytes
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[6][1],56
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[6][2],results/proto-radix-retry-ranking-20261011/native/0.libbpf.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[7].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[7][0],max_calls
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[7][1],3097
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[7][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[8].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[8][0],max_descents
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[8][1],2838
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[8][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[9].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[9][0],max_events
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[9][1],3096
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[9][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[10].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[10][0],null_with_both_outputs_unchanged
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[10][1],225
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[10][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[11].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[11][0],null_with_both_outputs_updated
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[11][1],735
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[11][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[12].length,3
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[12][0],descents_exceed_height
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[12][1],600
+proto-radix-retry-ranking-20261011/publication-summary.csv.gz,0,json,small_rows[12][2],results/proto-radix-retry-ranking-20261011/native/0.csv.gz
+proto-radix-retry-ranking-20261011/0-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-stack.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,87,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,89,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,91,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,93,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,96,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,110,observation,text,"The unchanged static root admits with 344 processed instructions and 28 states,"
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,111,observation,text,while global unbounded/bounded and static unbounded controls reject for an
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,112,observation,text,infinite loop after 243/244/255 processed instructions. All four emit the same
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,117,observation,text,"Eight-visit unfolding admits at 220 slots, 340 processed instructions and"
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,131,observation,text,"185, 416, 2,918, 25,430 and 205,526 processed instructions respectively."
+proto-radix-retry-ranking-20261011/boundary-lesson-base.md.gz,138,observation,text,"processes more instructions but peaks at 141 states. Processed work, total"
+proto-radix-retry-ranking-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/proto/radix-retry-ranking/native.cpp"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/native.o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/observe.o"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/executor""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/native-build.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-ir.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-ir.log.gz,349,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-retry-ranking-20261011/3-ir.log.gz,434,observation,text,"!96 = !DIBasicType(name: ""__ebpfos_address_result"", size: 64, encoding: DW_ATE_unsigned)"
+proto-radix-retry-ranking-20261011/1-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-loops.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/1-loops.log.gz,1,field,passes,"print<loops>"","
+proto-radix-retry-ranking-20261011/btf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/btf.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/btf""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/btf-build.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/observe-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/observe.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/observe.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/observe-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/observe-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-radix-retry-ranking-20261011/observe-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011/commit.log.gz,15,observation,text,create mode 100644 experiments/proto/radix-retry-ranking/summary.csv
+proto-radix-retry-ranking-20261011/push-confirmation.json.gz,0,json,commit,d1a933344992eb2f60a95a13965a189622e5f2c4
+proto-radix-retry-ranking-20261011/push-confirmation.json.gz,0,json,remote_main,d1a933344992eb2f60a95a13965a189622e5f2c4
+proto-radix-retry-ranking-20261011/push-confirmation.json.gz,0,json,commit_is_remote_ancestor,true
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,rows,4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns.length,21
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[0],object
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[1],shape
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[2],linkage
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[3],body_slots
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[4],stack_bytes
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[5],body_identical_to_original
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[6],rc
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[7],errno
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[8],stage
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[9],load_instructions
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[10],global_functions
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[11],processed
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[12],max_states_per_insn
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[13],total_states
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[14],peak_states
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[15],mark_read
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[16],verdict
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[17],message
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[18],static_type_tag_unsupported
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[19],root_independent_check
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,columns[20],raw
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,header_recognized,true
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,schema_known,true
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,schema_source,named header
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,counts.stage.load,4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,counts.verdict.infinite_loop,2
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,counts.verdict.scalar_memory_access,2
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes.length,4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[0].errno,22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[0].stage,load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[0].verdict,infinite_loop
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[1].errno,13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[1].stage,load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[1].verdict,scalar_memory_access
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[2].errno,22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[2].stage,load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[2].verdict,infinite_loop
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[3].errno,13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[3].stage,load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,outcomes[3].verdict,scalar_memory_access
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.count,4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.min,0.0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.max,0.0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,numeric.stack_bytes.sum,0.0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows.length,4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0].length,21
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][0],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][1],original
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][2],global
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][3],51
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][4],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][5],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][6],-22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][7],22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][8],load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][9],62
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][10],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][11],49
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][12],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][13],4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][14],4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][15],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][16],infinite_loop
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][17],infinite loop detected at insn 28
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][18],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][19],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[0][20],results/proto-radix-retry-ranking-20261011/loads/0.verifier.gz
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1].length,21
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][0],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][1],original
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][2],static
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][3],51
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][4],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][5],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][6],-13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][7],13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][8],load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][9],62
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][10],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][11],15
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][12],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][13],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][14],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][15],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][16],scalar_memory_access
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][17],R0 invalid mem access 'scalar'
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][18],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][19],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[1][20],results/proto-radix-retry-ranking-20261011/loads/1.verifier.gz
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2].length,21
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][0],2
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][1],partial_unroll4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][2],global
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][3],105
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][4],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][5],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][6],-22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][7],22
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][8],load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][9],116
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][10],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][11],49
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][12],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][13],4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][14],4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][15],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][16],infinite_loop
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][17],infinite loop detected at insn 28
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][18],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][19],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[2][20],results/proto-radix-retry-ranking-20261011/loads/2.verifier.gz
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3].length,21
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][0],3
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][1],partial_unroll4
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][2],static
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][3],105
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][4],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][5],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][6],-13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][7],13
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][8],load
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][9],116
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][10],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][11],15
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][12],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][13],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][14],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][15],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][16],scalar_memory_access
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][17],R5 invalid mem access 'scalar'
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][18],1
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][19],0
+proto-radix-retry-ranking-20261011/publication-admission.csv.gz,0,json,small_rows[3][20],results/proto-radix-retry-ranking-20261011/loads/3.verifier.gz
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,rows,8
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,columns.length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,columns[0],object
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,columns[1],type_id
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,columns[2],name
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,columns[3],linkage
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,header_recognized,true
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,schema_known,true
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,schema_source,named header
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows.length,8
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[0].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[0][0],0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[0][1],48
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[0][2],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[0][3],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[1].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[1][0],0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[1][1],52
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[1][2],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[1][3],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[2].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[2][0],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[2][1],75
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[2][2],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[2][3],0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[3].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[3][0],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[3][1],79
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[3][2],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[3][3],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[4].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[4][0],2
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[4][1],48
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[4][2],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[4][3],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[5].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[5][0],2
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[5][1],52
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[5][2],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[5][3],1
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[6].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[6][0],3
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[6][1],75
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[6][2],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[6][3],0
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[7].length,4
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[7][0],3
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[7][1],79
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[7][2],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/publication-btf.csv.gz,0,json,small_rows[7][3],1
+proto-radix-retry-ranking-20261011/1-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/btf"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-btf.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/compiler.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-radix-retry-ranking-20261011/pre-commit-status.txt.gz,25,observation,text,M tools/componentizer/static_calls/pass.cpp
+proto-radix-retry-ranking-20261011/0-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-loops.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-loops.log.gz,1,field,passes,"print<loops>"","
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,rows,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,columns.length,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows.length,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[0].length,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[0][1],name
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[1].length,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[1][0],48
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[1][2],1
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[2].length,3
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[2][0],52
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/0-btf.csv.gz,0,json,small_rows[2][2],1
+proto-radix-retry-ranking-20261011/1-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-stack.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/stock-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-radix-retry-ranking-20261011/stock-serial.log.gz,102,observation,text,PROTO_RESULTS_END
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,.length,16
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[0],experiments/proto/radix-retry-ranking/README.md
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[1],experiments/proto/radix-retry-ranking/analysis.md
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[2],experiments/proto/radix-retry-ranking/admission.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[3],experiments/proto/radix-retry-ranking/btf.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[4],experiments/proto/radix-retry-ranking/cases.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[5],experiments/proto/radix-retry-ranking/guests.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[6],experiments/proto/radix-retry-ranking/layout.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[7],experiments/proto/radix-retry-ranking/shape.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[8],experiments/proto/radix-retry-ranking/summary.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[9],experiments/proto/radix-retry-ranking/wk.csv
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[10],experiments/proto/radix-retry-ranking/native.cpp
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[11],experiments/proto/radix-retry-ranking/shape.cpp
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[12],experiments/proto/radix-retry-ranking/run.py
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[13],experiments/proto/radix-retry-ranking/extract.py
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[14],docs/lessons/xarray-advance-state-crosses-loop-cuts.md
+proto-radix-retry-ranking-20261011/publication-paths.json.gz,0,json,[15],docs/lessons/px2-global-loop-caller-bounds.md
+proto-radix-retry-ranking-20261011/2-stack.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-stack.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,.length,4
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[0].object,0
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[0].shape,original
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[0].linkage,global
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[1].object,1
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[1].shape,original
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[1].linkage,static
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[2].object,2
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[2].shape,partial_unroll4
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[2].linkage,global
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[3].object,3
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[3].shape,partial_unroll4
+proto-radix-retry-ranking-20261011/variants.json.gz,0,json,[3].linkage,static
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,1,observation,text,# Caller bounds did not constrain an independently verified global loop
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,10,observation,text,passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,12,observation,text,"reached 1,000,001 processed instructions and 10,003 total/peak states."
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,18,observation,text,with 336 processed instructions and eight total/peak states. The static
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,22,observation,text,with 332 processed instructions each and named global success. All four
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,27,observation,text,the two rejected objects returned E2BIG with the same proof counts. Both
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,45,observation,text,Retaining static linkage carries caller facts into verification and admitted
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,48,observation,text,measures. Independently verified globals can share proof work but need an
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,52,observation,text,source guard/mask admitted these controls but changes behavior for
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,69,observation,text,named successes and processed work; retain rejected logs without executing
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,70,observation,text,rejected objects. Check specialization before treating a constant-input
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,87,observation,text,"unchanged. The static bounded control admits with 2,402 processed instructions"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,89,observation,text,"unbounded, global bounded and static unbounded controls, all rejected at"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,91,observation,text,"323,448 instructions with 3,854 states; static unbounded processes 323,445"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,93,observation,text,"admission: it admits at 170 slots, 2,015 processed instructions and 62 states."
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,96,observation,text,The two admitted static roots use caller context; the entry and three read
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,110,observation,text,"The unchanged static root admits with 344 processed instructions and 28 states,"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,111,observation,text,while global unbounded/bounded and static unbounded controls reject for an
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,112,observation,text,infinite loop after 243/244/255 processed instructions. All four emit the same
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,117,observation,text,"Eight-visit unfolding admits at 220 slots, 340 processed instructions and"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,131,observation,text,"185, 416, 2,918, 25,430 and 205,526 processed instructions respectively."
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,138,observation,text,"processes more instructions but peaks at 141 states. Processed work, total"
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,161,observation,text,"cycle: 49 processed instructions, four total/peak states, instruction 28."
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,167,observation,text,15 processed instructions and one state. The log reports `arg#0 type tag is
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,168,observation,text,not supported in static functions`; the map-backed entry's head is a scalar
+proto-radix-retry-ranking-20261011/boundary-lesson-planned.md.gz,169,observation,text,and its shift-byte dereference rejects with invalid scalar memory access.
+proto-radix-retry-ranking-20261011/0-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-verify.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-verify.log.gz,1,field,passes,"verify"","
+proto-radix-retry-ranking-20261011/partial-unroll.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/simplified.bc"", ""unroll4"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unrolled.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/partial-unroll.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/partial-unroll.log.gz,4,observation,text,"partial_unroll_result,1"
+proto-radix-retry-ranking-20261011/0-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/btf"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-btf.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/native.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/observe-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unit.bc"", ""observe"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/observe.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/observe-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-radix-retry-ranking-20261011/2-codegen.log.gz,1,field,mcpu,"v3"","
+proto-radix-retry-ranking-20261011/2-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/native.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/native-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-radix-retry-ranking-20261011/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,.length,16
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[2],-cpu
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[3],host
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[4],-smp
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[5],4
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[6],-m
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[7],4096
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[8],-kernel
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[10],-initrd
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/nativeguest/initramfs.gz
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[12],-append
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[14],-nographic
+proto-radix-retry-ranking-20261011/native-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,rows,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,columns.length,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows.length,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[0].length,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[0][1],name
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[1].length,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[1][0],75
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[1][2],0
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[2].length,3
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[2][0],79
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/3-btf.csv.gz,0,json,small_rows[2][2],1
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,kind,function-compilation
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,outputs.object,dfe2774e8b9761652ef477d8e0de4e4745c0a8b1e2bdc848a2114a0f5265c8fe
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,outputs.unit,13393efc1bb5128a7ef90326824f5cd9e898534f9de2ec2b9400f4f38ad88002
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.admitted,false
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.compiled,true
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.compiler_message,
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.compiler_stage,compiled
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.function,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.id,20701
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.input_ir_hash,94cab4cb49d35ed91457ac6b03cb679f80b6e2a898bf77bda31b422ccf9b2198
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.instructions,51
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.shared_state_external,true
+proto-radix-retry-ranking-20261011/cache-record.json.gz,0,json,row.verification,pending
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,admitted,false
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,blocking_callees.length,0
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,blocking_dependencies.length,0
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,closure_complete,false
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compilation_cache_key,7505d081c441406d980f0bf2c6103f8350dc4c6aeb567706a501902bcbf44b7f
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compilation_cache_origin,/workspaces/repository/results/wk-20261010T222602Z
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compilation_cached,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compiled,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compiler_message,
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,compiler_stage,compiled
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,errno,22
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,failed_subprogram,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,function,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,global_functions,0
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,global_root_verified,false
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,id,20701
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,idiom_candidates.length,3
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,idiom_candidates[0],loop_no_static_bound
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,idiom_candidates[1],pointer_traversal_candidate
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,idiom_candidates[2],tagged_pointer_candidate
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,input_ir_hash,94cab4cb49d35ed91457ac6b03cb679f80b6e2a898bf77bda31b422ccf9b2198
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,instructions,51
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,load_instructions,62
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,load_verification,verifier_failure
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,load_verifier_class,loop_bound
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,load_verifier_instruction,27
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,load_verifier_message,infinite loop detected at insn 28
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_admitted,false
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.function,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.instruction,49
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.load_id,3412
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.message,infinite loop detected at insn 50
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.raw_function,__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.subprogram,3
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_evidence.verdict,rejected
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,own_body_verdict,rejected
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,preparation_cache_key,bfbe658f9fb38bff8ae8777fe1560db8d873b0cff2a10b053eec4a85a6d235b6
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,preparation_cached,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,rc,-22
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,shared_state_external,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,stage,load
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,stock_verifier_attempted,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts.length,1
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].function,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].instruction,27
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].message,infinite loop detected at insn 28
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].raw_function,__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].subprogram,1
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,subprogram_verdicts[0].verdict,rejected
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,unresolved_compiled_callees.length,0
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,unresolved_load_symbols.length,0
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verdict_cache_key,420e9038ecedc6f276bc8c96905aecf56b27814e6ec3473ac40bf302bbacf27e
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verdict_cache_origin.archive,111.tar.gz
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verdict_cache_origin.load_id,20701
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verdict_cache_origin.run,/workspaces/repository/results/wk-20261010T201109Z
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verdict_cached,true
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verification,verifier_failure
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verifier_class,loop_bound
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verifier_instruction,49
+proto-radix-retry-ranking-20261011/wk-row.json.gz,0,json,verifier_message,infinite loop detected at insn 50
+proto-radix-retry-ranking-20261011/canonicalize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=function(loop-simplify,lcssa)"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/driver.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/simplified.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/canonicalize.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/canonicalize.log.gz,1,field,passes,"function(loop-simplify,lcssa)"","
+proto-radix-retry-ranking-20261011/3-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/btf"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-btf.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,12,observation,text,"separate bounded function agree on every traversal-event array, result and"
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,25,observation,text,`advance` distinguishes advancing beyond an already processed slot from
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,77,observation,text,changes 934 sequences: 485 mismatch and 449 reach a diagnostic watchdog.
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,100,observation,text,"`infinite loop detected at insn 29`, while private map-backed steps of one,"
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,105,observation,text,"the analysis has adjacent cases, inputs, admission and summary CSVs."
+proto-radix-retry-ranking-20261011/lesson-base.md.gz,122,observation,text,"rises from 58 to 23,762 processed instructions at one versus sixteen actions"
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,.length,16
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[0],qemu-system-x86_64
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[1],-enable-kvm
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[2],-cpu
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[3],host
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[4],-smp
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[5],4
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[6],-m
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[7],4096
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[8],-kernel
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[10],-initrd
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[11],/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/stockguest/initramfs.gz
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[12],-append
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[14],-nographic
+proto-radix-retry-ranking-20261011/stock-qemu-command.json.gz,0,json,[15],-no-reboot
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,rows,1
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns.length,10
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[0],function
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[1],id
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[2],instructions
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[3],load_instructions
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[4],rc
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[5],errno
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[6],own_body_verdict
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[7],verifier_message
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[8],load_verifier_message
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,columns[9],compilation_cache_key
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,header_recognized,true
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,schema_known,true
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,schema_source,named header
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,counts.own_body_verdict.rejected,1
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,outcomes.length,1
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,outcomes[0].function,__radix_tree_lookup
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,outcomes[0].id,20701
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,outcomes[0].errno,22
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows.length,1
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0].length,10
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][0],__radix_tree_lookup
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][1],20701
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][2],51
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][3],62
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][4],-22
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][5],22
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][6],rejected
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][7],infinite loop detected at insn 50
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][8],infinite loop detected at insn 28
+proto-radix-retry-ranking-20261011/publication-wk.csv.gz,0,json,small_rows[0][9],7505d081c441406d980f0bf2c6103f8350dc4c6aeb567706a501902bcbf44b7f
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,rows,3
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns.length,10
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[3],column_4
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[4],column_5
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[5],column_6
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[6],column_7
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[7],column_8
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[8],column_9
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,columns[9],column_10
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows.length,3
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0].length,10
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][0],guest
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][1],uname
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][2],vcpus
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][3],memory_mib
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][4],kvm
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][5],image
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][6],completed_loads
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][7],native_comparisons
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][8],bpf_entry_executions
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[0][9],raw
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1].length,10
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][0],native
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][1],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][2],4
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][3],4096
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][4],1
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][5],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][6],0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][7],4500
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][8],0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[1][9],results/proto-radix-retry-ranking-20261011/native-serial.log.gz
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2].length,10
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][0],stock
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][1],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][2],4
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][3],4096
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][4],1
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][5],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][6],4
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][7],0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][8],0
+proto-radix-retry-ranking-20261011/publication-guests.csv.gz,0,json,small_rows[2][9],results/proto-radix-retry-ranking-20261011/stock-serial.log.gz
+proto-radix-retry-ranking-20261011/1-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-ir.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/1-ir.log.gz,204,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-retry-ranking-20261011/1-ir.log.gz,289,observation,text,"!96 = !DIBasicType(name: ""__ebpfos_address_result"", size: 64, encoding: DW_ATE_unsigned)"
+proto-radix-retry-ranking-20261011/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/radix-retry-ranking/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/shape-build.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-radix-retry-ranking-20261011/shape-build.log.gz,1,field,std,"c++17"","
+proto-radix-retry-ranking-20261011/load-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/memcmp-length-proof/load.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/loader""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/load-build.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-radix-retry-ranking-20261011/native-serial.log.gz,329,observation,text,PROTO_RESULTS_END
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,rows,4
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns.length,6
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[0],object
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[1],shape
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[2],natural_loops
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[3],maximum_nesting
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[4],partial_unroll_result
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,columns[5],raw
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,header_recognized,true
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,schema_known,true
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,schema_source,named header
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,counts.partial_unroll_result.not applied,2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,counts.partial_unroll_result.1,2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows.length,4
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0].length,6
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][0],0
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][1],original
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][2],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][3],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][4],not applied
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[0][5],results/proto-radix-retry-ranking-20261011/0-loops.log.gz
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1].length,6
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][0],1
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][1],original
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][2],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][3],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][4],not applied
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[1][5],results/proto-radix-retry-ranking-20261011/1-loops.log.gz
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2].length,6
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][0],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][1],partial_unroll4
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][2],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][3],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][4],1
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[2][5],results/proto-radix-retry-ranking-20261011/2-loops.log.gz
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3].length,6
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][0],3
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][1],partial_unroll4
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][2],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][3],2
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][4],1
+proto-radix-retry-ranking-20261011/publication-shape.csv.gz,0,json,small_rows[3][5],results/proto-radix-retry-ranking-20261011/3-loops.log.gz
+proto-radix-retry-ranking-20261011/3-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-verify.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-verify.log.gz,1,field,passes,"verify"","
+proto-radix-retry-ranking-20261011/2-btf.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/btf"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-btf.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unrolled.bc"", ""global"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/loads/0.json.gz,0,json,rc,-22
+proto-radix-retry-ranking-20261011/loads/0.json.gz,0,json,errno,22
+proto-radix-retry-ranking-20261011/loads/0.json.gz,0,json,stage,load
+proto-radix-retry-ranking-20261011/loads/0.json.gz,0,json,load_instructions,62
+proto-radix-retry-ranking-20261011/loads/0.json.gz,0,json,global_functions,0
+proto-radix-retry-ranking-20261011/loads/1.json.gz,0,json,rc,-13
+proto-radix-retry-ranking-20261011/loads/1.json.gz,0,json,errno,13
+proto-radix-retry-ranking-20261011/loads/1.json.gz,0,json,stage,load
+proto-radix-retry-ranking-20261011/loads/1.json.gz,0,json,load_instructions,62
+proto-radix-retry-ranking-20261011/loads/1.json.gz,0,json,global_functions,0
+proto-radix-retry-ranking-20261011/loads/3.json.gz,0,json,rc,-13
+proto-radix-retry-ranking-20261011/loads/3.json.gz,0,json,errno,13
+proto-radix-retry-ranking-20261011/loads/3.json.gz,0,json,stage,load
+proto-radix-retry-ranking-20261011/loads/3.json.gz,0,json,load_instructions,116
+proto-radix-retry-ranking-20261011/loads/3.json.gz,0,json,global_functions,0
+proto-radix-retry-ranking-20261011/loads/2.json.gz,0,json,rc,-22
+proto-radix-retry-ranking-20261011/loads/2.json.gz,0,json,errno,22
+proto-radix-retry-ranking-20261011/loads/2.json.gz,0,json,stage,load
+proto-radix-retry-ranking-20261011/loads/2.json.gz,0,json,load_instructions,116
+proto-radix-retry-ranking-20261011/loads/2.json.gz,0,json,global_functions,0
+proto-radix-retry-ranking-20261011/1-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-verify.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/1-verify.log.gz,1,field,passes,"verify"","
+proto-radix-retry-ranking-20261011/publication-README.md.gz,14,observation,text,"**Result.** All 4,500 native comparisons match, across 151,260 pending"
+proto-radix-retry-ranking-20261011/publication-README.md.gz,18,observation,text,both globals still fail the restart loop after 49 processed instructions.
+proto-radix-retry-ranking-20261011/publication-README.md.gz,19,observation,text,Static controls instead fail an earlier scalar-memory access.
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,rows,2
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns.length,6
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[3],column_4
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[4],column_5
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,columns[5],column_6
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows.length,2
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0].length,6
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][0],root_bytes
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][1],head_offset
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][2],node_bytes
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][3],slots_offset
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][4],shift_offset
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[0][5],raw
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1].length,6
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][0],16
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][1],8
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][2],576
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][3],40
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][4],0
+proto-radix-retry-ranking-20261011/publication-layout.csv.gz,0,json,small_rows[1][5],results/proto-radix-retry-ranking-20261011/native-shape.log.gz
+proto-radix-retry-ranking-20261011/observe-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/observe.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/observe-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/driver"", ""--input"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unit.bc"", ""--entry"", ""__radix_tree_lookup"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/driver.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/driver.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,rows,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,columns.length,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows.length,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[0].length,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[0][0],type_id
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[0][1],name
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[0][2],linkage
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[1].length,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[1][0],75
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[1][1],__wk_btf_5f5f72616469785f747265655f6c6f6f6b7570
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[1][2],0
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[2].length,3
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[2][0],79
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[2][1],__wk_btf_5f5f776b5f6c6f61645f74657374
+proto-radix-retry-ranking-20261011/1-btf.csv.gz,0,json,small_rows[2][2],1
+proto-radix-retry-ranking-20261011/2-verify.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=verify"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-verify.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-verify.log.gz,1,field,passes,"verify"","
+proto-radix-retry-ranking-20261011/1-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-disassembly.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,rows,4501
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns.length,20
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[3],column_4
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[4],column_5
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[5],column_6
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[6],column_7
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[7],column_8
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[8],column_9
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[9],column_10
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[10],column_11
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[11],column_12
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[12],column_13
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[13],column_14
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[14],column_15
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[15],column_16
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[16],column_17
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[17],column_18
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[18],column_19
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,columns[19],column_20
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/publication-cases.csv.gz,0,json,small_rows.length,0
+proto-radix-retry-ranking-20261011/3-loops.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/3.bc"", ""-disable-output""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/3-loops.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/3-loops.log.gz,1,field,passes,"print<loops>"","
+proto-radix-retry-ranking-20261011/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/unit.bc"", ""native"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/native.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/native-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/shape"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/driver.bc"", ""global"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.bc""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-shape.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/2-ir.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/2-ir.log.gz,349,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-retry-ranking-20261011/2-ir.log.gz,434,observation,text,"!96 = !DIBasicType(name: ""__ebpfos_address_result"", size: 64, encoding: DW_ATE_unsigned)"
+proto-radix-retry-ranking-20261011/0-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-ir.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-ir.log.gz,204,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-radix-retry-ranking-20261011/0-ir.log.gz,289,observation,text,"!96 = !DIBasicType(name: ""__ebpfos_address_result"", size: 64, encoding: DW_ATE_unsigned)"
+proto-radix-retry-ranking-20261011/0-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/0.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/0-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/0-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-radix-retry-ranking-20261011/0-codegen.log.gz,1,field,mcpu,"v3"","
+proto-radix-retry-ranking-20261011/0-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,rows,4501
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns.length,20
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[0],column_1
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[1],column_2
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[2],column_3
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[3],column_4
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[4],column_5
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[5],column_6
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[6],column_7
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[7],column_8
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[8],column_9
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[9],column_10
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[10],column_11
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[11],column_12
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[12],column_13
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[13],column_14
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[14],column_15
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[15],column_16
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[16],column_17
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[17],column_18
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[18],column_19
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,columns[19],column_20
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,malformed_rows,0
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,header_recognized,false
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,preface.length,0
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,schema_known,false
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,schema_source,unknown
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,outcomes.length,0
+proto-radix-retry-ranking-20261011/native/0.csv.gz,0,json,small_rows.length,0
+proto-radix-retry-ranking-20261011/1-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-radix-retry-ranking-20261011/work/1.o""], ""rc"": 0}"
+proto-radix-retry-ranking-20261011/1-codegen.log.gz,1,json_log_field,rc,0
+proto-radix-retry-ranking-20261011/1-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-radix-retry-ranking-20261011/1-codegen.log.gz,1,field,mcpu,"v3"","
+proto-radix-retry-ranking-20261011/1-codegen.log.gz,1,field,filetype,"obj"","
+proto-radix-retry-ranking-20261011.tar.gz:artifact-counts,0,json,regular_files,130
+proto-radix-retry-ranking-20261011.tar.gz:artifact-counts,0,json,member_bytes,15041823
+proto-radix-retry-ranking-20261011.tar.gz:artifact-counts,0,json,extensions..gz,130

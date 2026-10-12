@@ -1,0 +1,341 @@
+member,line_in_preview,record,key,value
+lessons-pointer-and-carry-review-20261010/check-document-scope.json.gz,0,json,publication_source,e5131f3cba2501c00a830e1028c0e03a49b551ab
+lessons-pointer-and-carry-review-20261010/check-document-scope.json.gz,0,json,foreign_dirty_documents_checked_at_publication.docs/lessons/signature-btf-records.md,e5131f3cba2501c00a830e1028c0e03a49b551ab
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses.length,16
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].path,docs/history/data/lessons-linkage-and-rollback-review-20261010.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].full_bytes,1155
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].unique_paragraphs,6
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].path,docs/history/data/p-assembly-inputs-20261010.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].full_bytes,1463
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].unique_paragraphs,9
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].path,docs/history/data/p-core-hubs-20261009.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].full_bytes,2326
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].unique_paragraphs,8
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].path,docs/history/data/p-linked-constants-20261010.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].full_bytes,2832
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].unique_paragraphs,7
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].path,docs/history/data/proto-bpf-loop-record-pointer-argument-20261010.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].full_bytes,2009
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].unique_paragraphs,6
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].path,docs/history/data/px1-drain-nested-admission-20261010a.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].full_bytes,2464
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].unique_paragraphs,7
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].path,docs/history/data/px1-rollback-counter-copyback-20261010a.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].full_bytes,2952
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].unique_paragraphs,10
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].path,docs/history/data/px3-adx-independent-carry-flags-20261010-01.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].full_bytes,2108
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].unique_paragraphs,6
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].path,docs/history/data/px3-inc-dec-carry-consumer-20261010-01.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].full_bytes,1931
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].unique_paragraphs,6
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].path,docs/history/data/sc-producer-sites-20261010.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].full_bytes,1873
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].unique_paragraphs,8
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].path,docs/history/data/v-global-address-words-20261009.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].full_bytes,3449
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].unique_paragraphs,10
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].path,docs/history/data/v-integer-results-20261010.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].full_bytes,2968
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].unique_paragraphs,10
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].path,docs/history/data/v-nullable-types-20261009.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].full_bytes,2357
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].unique_paragraphs,6
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].path,docs/history/data/v-read-cursors-20261009.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].full_bytes,2291
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].unique_paragraphs,4
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].path,docs/history/data/v-record-fragments-20261010.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].full_bytes,1036
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].unique_paragraphs,5
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].path,docs/history/data/v-return-read-20261009.tar.gz.md
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].full_bytes,2322
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].unique_paragraphs,4
+lessons-pointer-and-carry-review-20261010/changed-data-analysis-scope.json.gz,0,json,unique_complete_paragraphs,112
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,removed_publication_lesson_files.length,0
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/spindle-write-only-fixtures.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/optional-junit-file-attribute.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-pointer-and-carry-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.source,7399801f73de09f585629462d0f3e03dcbfbfd6b
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.base,673ca9bb5a064633fcc971ad69eb85e29c80dc8d
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,50
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7305
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4247
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12933
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3455
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6242571506
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,68
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,records.length,12965
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,chronology.length,7305
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,50
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],ee9658b0ecb5e84cc9b76050d99b33848640ef58 2026-10-10 compiler: lower integer aggregate results through caller storage
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],6ea1d7997d15b71d8b28ffe924ba8f515e780862 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],73cf43a38f29a4cddb93b76313b36ce9a2ff4537 2026-10-10 docs: refresh M2 following-read and historical recheck retirements
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],b26af53002146d64fa52e0dd14495e1f92d71c8d 2026-10-10 P: validate ELF literal contents and complete MC access spans
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],52a6782b9b314458834f2f8fd4e0fbb7d6052585 2026-10-10 proto: measure update loss in rollback counter copyback
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],544d874036903278be3c3cd57cc1bb50df8a03c2 2026-10-10 docs: complete dispatch factoring and verifier linkage lessons
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],b24316208fe4208d5203ebeb78229a430c9525e6 2026-10-10 docs(data): journal oldest BusyBox retirements and closing evidence
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],ac6bd5d39bc520baeb4b923474c086fe5b2eb22c 2026-10-10 docs(lessons): complete historical word-atomic probe context failure
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],45fe09d7ca21ebc105add304c5b1ef1f352a8fda 2026-10-10 docs(history): retain section-trial source losses and compiler crashes
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],003c6a72e00f2e5371d15aa662d412d045a91787 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],d1618f36a3e57a26b847a343bad87e47cfe3b250 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],d59136c0b382b166a6fb3bb21a80bbed26c219fe 2026-10-10 WK queue sequential one-plugin timing after normalized canonical baseline
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],5f40ef264839927f7ace2ac476cc63df7a9b8bd3 2026-10-10 docs(history): record feature-cut and selected-provider review coverage
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],ee70e6d94850ab15af5ef34ab2372683f732cafd 2026-10-10 docs: record August KOperation proof boundaries and JIT failure selection
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],65b00dfa9e9d61caeec02bed47e0b743bd78a4fa 2026-10-10 docs(data): reconcile archived inputs and record closing arrivals
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],c00f8394507608c75505712594943053d1a35649 2026-10-10 docs: complete double-shift and carry flag lessons
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],262e5820fb6af711b5ebcf6d387f82f0f1b09298 2026-10-10 Prototype independent ADX carry flags and instruction order
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],f64ce50e10dbdf05eb27cc96ef41aeeaacb722e0 2026-10-10 docs: record per-payload KOperation requirements and mode compatibility
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],7b6b60b294c7b919e6d74503122c2b8929162917 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],f3cbab584b5ffc0ecc7050a0166716e981cb8f20 2026-10-10 docs: complete dependent compensation and escaped-reference lessons
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],082e226c19c6e16e2cc146354306c2f515c204c4 2026-10-10 docs: trace optional substrate link closure to August BPF destruction
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],47b1bd053684f30cfecb34bfd485d4ee16d1b373 2026-10-10 docs(data): record final pointer-dispatch and nested-drain snapshot
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],9ed5eb0c88c672637da489bdda3deabba05243e4 2026-10-10 docs: complete selected-graph measurement lesson and batch scope
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],38f318da95bdc09b53917079e2e88b0fd9688143 2026-10-10 data: recover historical migration and fixture ID table schemas
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],760ef18dadc042417b81173a930dc330fc98f4ce 2026-10-10 docs: record provider diagnostic compatibility in the August verifier oracle
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],e363990317318fa4c08ced4023a658cf4406a46c 2026-10-10 docs: complete BTF reader and native prototype build lessons
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],4fd78d20bf7d03a15f287bb3f110cdf3ac58f3d1 2026-10-10 sc: retain core callback producers and stabilize dispatcher publication
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],a27ea71ffa7d86f19a0fe111231a30caf5a44e71 2026-10-10 proto: measure record-pointer dispatch verification boundaries
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],6d0fdece5981b54d122beb5171d193c37bfb3a12 2026-10-10 data: index recovered V address-word table extract
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],3dbaf906cfd2852a783c1364a126dc2cc480476c 2026-10-10 docs: retain integer-result ABI scope and repair lesson link
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],3fda24b1d2656fe11d990fd7bec83da050032146 2026-10-10 data: retire V address-word raw after schema recovery push
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],138bd8191c5eb2eb5cc0730e68eba664e82aae37 2026-10-10 data: record V address-word archive retirement
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],cf0f569c980da86b1f950f2b2cef784d94c5f83e 2026-10-10 proto: measure nested admission dependencies during drain
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],0b695ff91c610f579bb07e82fb93a72c844d1ffc 2026-10-10 docs: checkpoint early kernel proof and optional-build history coverage
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],f5566cc809327f6219f66e4607b6df8352adefb0 2026-10-10 data: resolve historical table holds for returned cursor and nullable reads
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],622c4b422db9c64caf4aec7ddcbbe840823bb0c0 2026-10-10 WK measure 28 newly compiled leaf admissions with 26 fresh stock loads
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],52d9a5e3b3da5f9a7fe0bd08d184468f1b253c0d 2026-10-10 data: index returned cursor and nullable read schema extracts
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],6e9c8ddee62bffd9929308d0dbeecc0e7988031b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],8565025bc032f671955978be61567761d781552a 2026-10-10 data: retire aged returned cursor and nullable read archives
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],aca67a5997e2bb8940ebc1ce30b402fb94049d22 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],aaa2e8e879926c4fe1c4f8e5fa935036898ed760 2026-10-10 data: record returned cursor and nullable read retirements
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],d1c06b86f7079f30c75cf94818c66a335491631c 2026-10-10 Prototype increment and decrement carry reaching the next instruction
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],5aa60b936374f1b02f531b06b52c355fe519eed5 2026-10-10 docs: publish dispatch linkage and rollback review evidence
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],a6fcc38e42aec28e402a576515caef8b136c4497 2026-10-10 data: condense core-hub compiler requirement evidence
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],c452c20e19b20d5d19c602114624f40b35e36a02 2026-10-10 docs: restore nine publication entries with manual index hunks
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],ab5604e8207e970bf229c3325284e6485189f022 2026-10-10 docs: checkpoint current-era lessons through linkage review
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],28b869adcd1e787c407f4f68ae49dd6d9763badb 2026-10-10 docs(data): distinguish new host preparation and native carry outcomes
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],cdb00d91893268dd56c6db0edafcaf473b9170e7 2026-10-10 data: retire newly aged core-hub diagnosis raw
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],c21c4088bcb5bac76dc4d97fa3bbaccabf4edaa7 2026-10-10 data: index newly aged core-hub retirement
+lessons-pointer-and-carry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],7399801f73de09f585629462d0f3e03dcbfbfd6b 2026-10-10 docs: record V table recovery and newly aged core-hub retirement
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,publication_source,e5131f3cba2501c00a830e1028c0e03a49b551ab
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,indexed_lines,1154
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,publication_files,1161
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing.length,7
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[0],docs/lessons/inc-dec-preserved-carry-reaches-next-instruction.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[1],docs/lessons/multiply-high-half-and-signed-overflow.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[2],docs/lessons/px1-drain-cross-component.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[3],docs/lessons/px1-drain-nested-admission.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[4],docs/lessons/px2-global-record-pointer-needs-nonnull-contract.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[5],docs/lessons/px2-nonnull-contract-does-not-reduce-caller-work.md
+lessons-pointer-and-carry-review-20261010/publication-membership.json.gz,0,json,missing[6],docs/lessons/px2-static-record-specialization-retains-pointer-btf.md
+lessons-pointer-and-carry-review-20261010/full-delta-bodies.txt.gz,239,observation,text,docs: retain integer-result ABI scope and repair lesson link
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.commit_references,1640
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.completed_lane_files,7
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.design_changes,45
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.document_links_anchors,13801
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.era_commits,4247
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.foreign_dirty_documents_checked_at_publication,1
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.historical_document_targets_unavailable_live,0
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.historical_git_paths,1064
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.historical_raw_paths_missing_not_asserted,2
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.historical_structure_paths,4
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.history_files,12933
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.history_markdown,3455
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.idiom_files,32
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.indexed_live,1161
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.indexed_source,1144
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.later_index_targets_excluded_from_link_scope,0
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.new_lane_files,7
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.parent_commits,7305
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.removed_publication_lesson_files,0
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.removed_source_files_absent_from_index,0
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.required_structure_checked,702
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.source,7399801f73de09f585629462d0f3e03dcbfbfd6b
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,metadata.updated_lane_files,3
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,stdout,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,inventory_reader,"from pathlib import Path
+import subprocess,gzip,json
+cut='7399801f73de09f585629462d0f3e03dcbfbfd6b'
+base='673ca9bb5a064633fcc971ad69eb85e29c80dc8d'
+rawdir=Path('results/lessons-pointer-and-carry-review-20261010');rawdir.mkdir(exist_ok=True)
+tree=subprocess.check_output(['git','ls-tree','-r',cut,'--','docs/history','docs/idioms'],text=True).splitlines()
+changed=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,cut,'--','docs/history','docs/idioms'],text=True).splitlines())
+reader=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+records=[];details=[];total=0
+for row in tree:
+ meta,path=row.split('\t',1);oid=meta.split()[2]
+ reader.stdin.write((oid+'\n').encode());reader.stdin.flush();size=int(reader.stdout.readline().split()[2]);blob=reader.stdout.read(size);reader.stdout.read(1)
+ if path.endswith('.gz'):
+  try:blob=gzip.decompress(blob)
+  except (OSError,EOFError):pass
+ total+=len(blob)
+ records.append({'path':path,'blob':oid,'expanded_bytes':len(blob)})
+ if path in changed and path.endswith('.md') and '/data/' not in path:
+  details.append({'path':path,'text':blob.decode(errors='replace')})
+ del blob
+reader.stdin.close();reader.wait()
+designs=[]
+for rev in subprocess.check_output(['git','log','--format=%H',cut,'--','docs/design.md'],text=True).splitlines():
+ r=subprocess.run(['git','show',rev+':docs/design.md'],capture_output=True)
+ total+=len(r.stdout);designs.append({'commit':rev,'bytes':len(r.stdout),'exists':r.returncode==0})
+chronology=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',cut],text=True).splitlines()
+delta=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',base+'..'+cut],text=True).splitlines()
+summary={'source':cut,'base':base,'delta_commits':len(delta),'parent_commits':len(chronology),'era_commits':sum(r.split()[1]>='2026-10-06' for r in chronology),'history_files':sum(r['path'].startswith('docs/history/') for r in records),'history_markdown':sum(r['path'].startswith('docs/history/') and r['path'].endswith('.md') for r in records),'idiom_files':sum(r['path'].startswith('docs/idioms/') for r in records),'design_changes':len(designs),'delta_design_changes':len(subprocess.check_output(['git','log','--format=%H',base+'..'+cut,'--','docs/design.md'],text=True).splitlines()),'expanded_bytes_including_designs':total,'changed_history_idiom_paths':len(changed)}
+inventory={'summary':summary,'records':records,'designs':designs,'chronology':chronology,'delta_chronology':delta}
+(rawdir/'source-inventory.json.gz').write_bytes(gzip.compress(json.dumps(inventory).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-pointer-and-carry-summary.json').write_text(json.dumps(summary))
+Path('/tmp/ebpfos-lessons-pointer-and-carry-delta.json.gz').write_bytes(gzip.compress(json.dumps(details).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-source-cutoff.txt').write_text(cut)
+print(json.dumps(summary))
+"
+lessons-pointer-and-carry-review-20261010/review-checks.json.gz,0,json,scope,Documentation checks only; no compiler or guest run.
+lessons-pointer-and-carry-review-20261010.tar.gz:artifact-counts,0,json,regular_files,8
+lessons-pointer-and-carry-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,811823
+lessons-pointer-and-carry-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,8

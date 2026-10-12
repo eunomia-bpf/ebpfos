@@ -1,0 +1,751 @@
+member,line_in_preview,record,key,value
+proto-bitmap-zero-verified-steps-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-bitmap-zero-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/lowered.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.o
+proto-bitmap-zero-verified-steps-20261012-01/assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/assembly.so"", ""-passes=p-x86-lower,verify"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/asm.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/assembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/assembly.so"","
+proto-bitmap-zero-verified-steps-20261012-01/assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/lowered.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,149,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,152,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,484,observation,text,"!335 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !336}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1285,observation,text,"!1136 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1137}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1381,observation,text,"!1232 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1233}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1399,observation,text,"!1250 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1251}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1513,observation,text,"!1364 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1780,observation,text,"!1631 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1812,observation,text,"!1663 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,1818,observation,text,"!1669 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/lowered-ir.log.gz,5707,observation,text,"!5558 = !{i32 0, i32 4133, !""struct rc.error"", !1694}"
+proto-bitmap-zero-verified-steps-20261012-01/work-archive-check.json.gz,0,json,files,36
+proto-bitmap-zero-verified-steps-20261012-01/work-archive-check.json.gz,0,json,sha256,406a5afe43e7b8000366c85eadcc35bd14353477a67914d2458de7cf77a17d4f
+proto-bitmap-zero-verified-steps-20261012-01/work-archive-check.json.gz,0,json,checked,all file bytes match expanded working files
+proto-bitmap-zero-verified-steps-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/sources/bitmap-zero-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/control""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,53,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,214,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,245,observation,text,"br i1 %10, label %read.error, label %done, !dbg !7844"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,247,observation,text,read.error:                                       ; preds = %load
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,251,observation,text,"done:                                             ; preds = %read.error, %load"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,406,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,409,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,411,observation,text,"!5 = !DIFile(filename: ""bitmap-zero-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,415,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,747,observation,text,"!341 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !342}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1548,observation,text,"!1142 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1143}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1644,observation,text,"!1238 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1239}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1662,observation,text,"!1256 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1257}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,1776,observation,text,"!1370 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,2043,observation,text,"!1637 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,2075,observation,text,"!1669 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,2081,observation,text,"!1675 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-16.log.gz,5970,observation,text,"!5564 = !{i32 0, i32 4133, !""struct rc.error"", !1700}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/lowered.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,53,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,214,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,245,observation,text,"br i1 %10, label %read.error, label %done, !dbg !7843"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,247,observation,text,read.error:                                       ; preds = %load
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,251,observation,text,"done:                                             ; preds = %read.error, %load"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,279,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,282,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,284,observation,text,"!5 = !DIFile(filename: ""bitmap-zero-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,287,observation,text,"!8 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,619,observation,text,"!340 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !341}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1420,observation,text,"!1141 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1142}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1516,observation,text,"!1237 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1238}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1534,observation,text,"!1255 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1256}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1648,observation,text,"!1369 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1915,observation,text,"!1636 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1947,observation,text,"!1668 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,1953,observation,text,"!1674 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-1.log.gz,5842,observation,text,"!5563 = !{i32 0, i32 4133, !""struct rc.error"", !1699}"
+proto-bitmap-zero-verified-steps-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.o
+proto-bitmap-zero-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/compiled-guest/initramfs.gz
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-bitmap-zero-verified-steps-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-bitmap-zero-verified-steps-20261012-01/input.json.gz,0,json,native_source,/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc
+proto-bitmap-zero-verified-steps-20261012-01/input.json.gz,0,json,lowering_plugins,/workspaces/repository/results/wk-20261011T235356Z/compiler
+proto-bitmap-zero-verified-steps-20261012-01/input.json.gz,0,json,function,_find_next_zero_bit
+proto-bitmap-zero-verified-steps-20261012-01/input.json.gz,0,json,recorded_compiled_callers,12268
+proto-bitmap-zero-verified-steps-20261012-01/input.json.gz,0,json,wk_ranking,wk-20261011T175901Z
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,153,observation,text,"br i1 %10, label %read.error, label %done, !dbg !7826"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,155,observation,text,read.error:                                       ; preds = %load
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,159,observation,text,"done:                                             ; preds = %read.error, %load"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,187,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,190,observation,text,"!3 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,192,observation,text,"!5 = !DIFile(filename: ""bitmap-zero-verified-steps"", directory: ""."")"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,195,observation,text,"!8 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,527,observation,text,"!340 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !341}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1328,observation,text,"!1141 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1142}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1424,observation,text,"!1237 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1238}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1442,observation,text,"!1255 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1256}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1556,observation,text,"!1369 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1823,observation,text,"!1636 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1855,observation,text,"!1668 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,1861,observation,text,"!1674 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/ir-0.log.gz,5750,observation,text,"!5563 = !{i32 0, i32 4133, !""struct rc.error"", !1699}"
+proto-bitmap-zero-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-bitmap-zero-verified-steps-20261012-01/native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/native-disassembly.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.o:     file format elf64-x86-64
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-16.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-16.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-16.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.o:	file format elf64-bpf
+proto-bitmap-zero-verified-steps-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-bitmap-zero-verified-steps-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-bitmap-zero-verified-steps-20261012-01/compiled/1-verifier.log.gz,1197,observation,text,processed 292 insns (limit 1000000) max_states_per_insn 1 total_states 24 peak_states 24 mark_read 0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/0-verifier.log.gz,937,observation,text,infinite loop detected at insn 35
+proto-bitmap-zero-verified-steps-20261012-01/compiled/0-verifier.log.gz,940,observation,text,processed 191 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,rows,2457
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns.length,17
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-bitmap-zero-verified-steps-20261012-01/compiled/kernel.log.gz,349,observation,text,"[    0.973638] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-bitmap-zero-verified-steps-20261012-01/compiled/kernel.log.gz,356,observation,text,[    0.981497] busybox (69) used greatest stack depth: 13848 bytes left
+proto-bitmap-zero-verified-steps-20261012-01/compiled/kernel.log.gz,357,observation,text,[    0.984634] busybox (70) used greatest stack depth: 13808 bytes left
+proto-bitmap-zero-verified-steps-20261012-01/compiled/kernel.log.gz,359,observation,text,[    1.331535] control (74) used greatest stack depth: 13032 bytes left
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns.length,7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][6],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],184
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],924
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],16584
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][6],23
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],247
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1209
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],16584
+proto-bitmap-zero-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][6],23
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],2456
+proto-bitmap-zero-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,42,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,49,observation,text,libbpf: prog 'bitmap_zero_entry': BPF program load failed: -EINVAL
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,50,observation,text,libbpf: prog 'bitmap_zero_entry': failed to load: -EINVAL
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,51,observation,text,libbpf: failed to load object '/0.o'
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,93,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bitmap-zero-verified-steps-20261012-01/compiled/control.log.gz,158,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-bitmap-zero-verified-steps-20261012-01/compiled/16-verifier.log.gz,1535,observation,text,processed 355 insns (limit 1000000) max_states_per_insn 0 total_states 32 peak_states 32 mark_read 0
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-1.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-1.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-1.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.o:	file format elf64-bpf
+proto-bitmap-zero-verified-steps-20261012-01/publication.json.gz,0,json,commit,0c947ef14b4a8b3732eb7adedce0db585be57051
+proto-bitmap-zero-verified-steps-20261012-01/publication.json.gz,0,json,initial_check,CSV CRLF refused by whitespace check; extractor changed to LF before commit
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native-guest/initramfs.gz
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-bitmap-zero-verified-steps-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-bitmap-zero-verified-steps-20261012-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=_find_next_zero_bit"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/source.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/source-extraction.log.gz,1,field,func,"_find_next_zero_bit"","
+proto-bitmap-zero-verified-steps-20261012-01/publication-confirmed.json.gz,0,json,commit,0c947ef14b4a8b3732eb7adedce0db585be57051
+proto-bitmap-zero-verified-steps-20261012-01/publication-confirmed.json.gz,0,json,published,true
+proto-bitmap-zero-verified-steps-20261012-01/publication-confirmed.json.gz,0,json,expanded_work_removed,true
+proto-bitmap-zero-verified-steps-20261012-01/publication-confirmed.json.gz,0,json,raw_retained,results/proto-bitmap-zero-verified-steps-20261012-01
+proto-bitmap-zero-verified-steps-20261012-01/publication-confirmed.json.gz,0,json,archive_files,36
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,111,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,114,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,446,observation,text,"!335 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !336}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1247,observation,text,"!1136 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1137}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1343,observation,text,"!1232 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1233}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1361,observation,text,"!1250 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1251}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1475,observation,text,"!1364 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1742,observation,text,"!1631 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1774,observation,text,"!1663 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,1780,observation,text,"!1669 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-bitmap-zero-verified-steps-20261012-01/source-ir.log.gz,5669,observation,text,"!5558 = !{i32 0, i32 4133, !""struct rc.error"", !1694}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/sources/bitmap-zero-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/sources/bitmap-zero-verified-steps/shape.cpp:4:
+proto-bitmap-zero-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/sources/bitmap-zero-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-bitmap-zero-verified-steps-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-bitmap-zero-verified-steps-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-bitmap-zero-verified-steps-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-zero-verified-steps-20261012-01/native-serial.log.gz,400,observation,text,PROTO_RESULTS_END
+proto-bitmap-zero-verified-steps-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-bitmap-zero-verified-steps-20261012-01/compiled-serial.log.gz,849,observation,text,PROTO_RESULTS_END
+proto-bitmap-zero-verified-steps-20261012-01/cttz.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/asm.bc"", ""-o"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/lowered.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/cttz.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/cttz.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/cttz.so"","
+proto-bitmap-zero-verified-steps-20261012-01/cttz.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+proto-bitmap-zero-verified-steps-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/lowered.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-0.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-0.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/disassembly-0.log.gz,3,observation,text,/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/0.o:	file format elf64-bpf
+proto-bitmap-zero-verified-steps-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,rows,1228
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns.length,10
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[1],bits
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[2],start
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[3],words
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[4],result
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[5],traced_result
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[6],reference
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[7],read_count
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[8],read_indices
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[9],errors
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.0,59
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1,49
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.63,53
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62,6
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64,48
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.65,39
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.127,33
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.126,9
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.128,159
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.129,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.511,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.510,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.512,32
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.513,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4095,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4094,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4096,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4097,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.65535,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.65534,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.65536,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.5,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.6,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.7,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.8,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.9,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.10,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.11,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.12,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.13,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.14,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.15,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.16,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.17,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.18,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.19,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.20,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.21,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.22,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.23,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.24,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.25,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.26,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.27,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.28,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.29,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.30,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.31,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.32,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.33,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.34,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.35,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.36,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.37,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.38,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.39,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.40,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.41,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.42,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.43,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.44,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.45,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.46,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.47,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.48,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.49,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.50,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.51,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.52,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.53,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.54,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.55,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.56,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.57,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.58,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.59,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.60,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.61,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.66,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.67,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.68,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.69,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.70,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.71,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.72,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.73,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.74,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.75,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.76,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.77,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.78,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.79,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.80,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.81,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.82,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.83,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.84,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.85,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.86,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.87,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.88,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.89,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.90,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.91,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.92,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.93,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.94,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.95,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.96,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.97,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.98,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.99,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.100,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.101,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.102,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.103,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.104,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.105,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.106,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.107,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.108,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.109,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.110,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.111,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.112,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.113,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.114,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.115,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.116,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.117,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.118,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.119,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.120,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.121,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.122,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.123,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.124,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.125,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4294967296,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.9223372036854775808,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.18446744073709551615,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1670,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.214,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2642,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.850,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.832,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.210,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2950,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.239,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.890,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.243,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1603,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.154,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2089,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.300,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1009,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3107,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.410,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2908,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1809,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3467,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3664,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4013,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.141,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3076,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.998,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.466,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1084,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.516,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1776,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2457,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1486,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.458,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2676,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1618,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1744,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.484,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.3633,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2800,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.482,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2021,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1030,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2955,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.200,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1178,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1193,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.720,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1613,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.647,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1738,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1815,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1982,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2477,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1302,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1505,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1112,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4046,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.[other values],177
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.0,59
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1,49
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.63,53
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.62,6
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.64,48
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.65,39
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.127,33
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.126,9
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.128,159
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.129,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.511,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.510,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.512,32
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.513,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4095,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4094,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4096,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4097,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.65535,31
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.65534,7
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.65536,24
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.5,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.6,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.7,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.8,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.10,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.11,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.12,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.13,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.14,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.15,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.16,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.17,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.18,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.19,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.20,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.21,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.22,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.23,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.24,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.25,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.26,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.27,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.28,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.29,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.30,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.31,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.32,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.33,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.34,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.35,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.36,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.37,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.38,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.39,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.40,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.41,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.42,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.43,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.44,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.45,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.46,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.47,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.48,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.49,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.50,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.51,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.52,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.53,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.54,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.55,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.56,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.57,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.58,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.59,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.60,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.61,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.66,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.67,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.68,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.69,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.70,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.71,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.72,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.73,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.74,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.75,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.76,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.77,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.78,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.79,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.80,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.81,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.82,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.83,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.84,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.85,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.86,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.87,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.88,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.89,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.90,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.91,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.92,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.93,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.94,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.95,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.96,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.97,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.98,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.99,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.100,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.101,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.102,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.103,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.104,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.105,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.106,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.107,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.108,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.109,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.110,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.111,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.112,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.113,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.114,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.115,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.116,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.117,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.118,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.119,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.120,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.121,3
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.122,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.123,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.124,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.125,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4294967296,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9223372036854775808,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.18446744073709551615,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1670,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.214,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2642,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.850,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.832,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.210,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2950,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.239,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.890,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.243,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1603,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.154,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2089,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.300,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1009,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3107,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.410,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2908,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1809,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3467,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3664,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4013,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.141,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3076,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.998,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.466,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1084,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.516,2
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1776,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2457,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1486,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.458,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2676,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1618,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1744,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.484,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.3633,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2800,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.482,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2021,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1030,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2955,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.200,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1178,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1193,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.720,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1613,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.647,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1738,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1815,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1982,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.2477,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1302,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1505,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.1112,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4046,1
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.[other values],177
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.length,1228
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.read_count.count,1228
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.read_count.min,0.0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.read_count.max,1024.0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.read_count.sum,36942.0
+proto-bitmap-zero-verified-steps-20261012-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-bitmap-zero-verified-steps-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-bitmap-zero-verified-steps-20261012-01/native/kernel.log.gz,349,observation,text,"[    1.823457] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-bitmap-zero-verified-steps-20261012-01/native/kernel.log.gz,356,observation,text,[    1.832411] busybox (67) used greatest stack depth: 13848 bytes left
+proto-bitmap-zero-verified-steps-20261012-01/native/kernel.log.gz,357,observation,text,[    1.854849] control (72) used greatest stack depth: 13840 bytes left
+proto-bitmap-zero-verified-steps-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-bitmap-zero-verified-steps-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-bitmap-zero-verified-steps-20261012-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-bitmap-zero-verified-steps-20261012-01/work/1.o
+proto-bitmap-zero-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,82
+proto-bitmap-zero-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,20865861
+proto-bitmap-zero-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,82

@@ -1,0 +1,504 @@
+member,line_in_preview,record,key,value
+u-percpu-area-20261011/build-standard.log.gz,3076,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#14)
+u-percpu-area-20261011/invalid-alias.log.gz,1,observation,text,FAILED: this_cpu_off is not a zero-storage alias of the per-CPU section
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/native-standard-initramfs.gz
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/standard/native-standard-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/candidate-standard-initramfs.gz
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/standard/candidate-standard-command.json.gz,0,json,image_sha256,d38a0dad7981c809aed77a728ccf27277adc55f7adc98802014b78d08a4655ad
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,observation,text,CPU_CASE name=area_scalar_read admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,field,name,area_scalar_read
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,field,errno,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,field,instructions,7
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,1,field,executed,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,observation,text,CPU_CASE name=area_scalar_write admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,field,name,area_scalar_write
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,field,admitted,1
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,field,errno,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,field,instructions,7
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,2,field,executed,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,observation,text,CPU_CASE name=area_missing_authority admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,field,name,area_missing_authority
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,field,admitted,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,field,errno,13
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,field,instructions,7
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,3,field,executed,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,observation,text,CPU_CASE name=area_bounds admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,field,name,area_bounds
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,field,admitted,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,field,errno,13
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,field,instructions,7
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,4,field,executed,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,observation,text,CPU_CASE name=area_scalar_pointer_store admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,field,name,area_scalar_pointer_store
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,field,admitted,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,field,errno,13
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,field,instructions,7
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,5,field,executed,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,observation,text,CPU_CASE name=area_nullable_destination admitted=0 errno=13 instructions=8 executed=0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,field,name,area_nullable_destination
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,field,admitted,0
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,field,errno,13
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,field,instructions,8
+u-percpu-area-20261011/standard/candidate/matrix.txt.gz,6,field,executed,0
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,observation,text,CPU_CASE name=area_execution admitted=1 errno=0 instructions=75 executed=0
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,field,name,area_execution
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,field,errno,0
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,field,instructions,75
+u-percpu-area-20261011/standard/candidate/execution.txt.gz,1,field,executed,0
+u-percpu-area-20261011/standard/identities.json.gz,0,json,.length,5
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[0].label,candidate_image
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[0].path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[0].sha256,d38a0dad7981c809aed77a728ccf27277adc55f7adc98802014b78d08a4655ad
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[1].label,candidate_vmlinux
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[1].sha256,6efc62be951b95502397b04023877f708475d99422c5d4e6afc5fe4daa35050e
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[2].label,native_image
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[2].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[2].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[3].label,matrix
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-percpu-area/matrix
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[3].sha256,a0984b5d3c33a99ef55589ea8245c5d79d37fadcefda8f76fbfdb7a116b2778a
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[4].label,native_driver
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-percpu-area/native
+u-percpu-area-20261011/standard/identities.json.gz,0,json,[4].sha256,31cfe64d91b9e5cce297ad2b199ba43e9f15c3d7cc6bc5d167721bb053f05adf
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,rows,1024
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns.length,5
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns[0],cpu
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns[1],case
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns[2],return
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns[3],errors
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,columns[4],object_bytes
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,malformed_rows,0
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,header_recognized,true
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,preface.length,0
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,schema_known,true
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,schema_source,named header
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,outcomes.length,0
+u-percpu-area-20261011/standard/native/execution.csv.gz,0,json,small_rows.length,0
+u-percpu-area-20261011/build-validated.log.gz,3076,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#15)
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/candidate-matrix-final-initramfs.gz
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/matrix-final/candidate-matrix-final-command.json.gz,0,json,image_sha256,584773d4f0f899d864d79712dbbc5233ab063a0d058ef979d02c67f3ac50a34b
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,observation,text,CPU_CASE name=area_scalar_read admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,field,name,area_scalar_read
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,field,errno,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,field,instructions,7
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,1,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,observation,text,CPU_CASE name=area_scalar_write admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,field,name,area_scalar_write
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,field,admitted,1
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,field,errno,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,field,instructions,7
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,2,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,observation,text,CPU_CASE name=area_missing_authority admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,field,name,area_missing_authority
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,field,instructions,7
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,3,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,observation,text,CPU_CASE name=area_bounds admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,field,name,area_bounds
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,field,instructions,7
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,4,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,observation,text,CPU_CASE name=area_scalar_pointer_store admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,field,name,area_scalar_pointer_store
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,field,instructions,7
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,5,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,observation,text,CPU_CASE name=area_nullable_destination admitted=0 errno=13 instructions=8 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,field,name,area_nullable_destination
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,field,instructions,8
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,6,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,observation,text,CPU_CASE name=area_null_reload admitted=0 errno=13 instructions=9 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,field,name,area_null_reload
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,field,instructions,9
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,7,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,observation,text,CPU_CASE name=area_incompatible_pointer admitted=0 errno=13 instructions=10 executed=0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,field,name,area_incompatible_pointer
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,field,admitted,0
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,field,errno,13
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,field,instructions,10
+u-percpu-area-20261011/matrix-final/candidate/matrix.txt.gz,8,field,executed,0
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,observation,text,CPU_CASE name=area_execution admitted=1 errno=0 instructions=75 executed=0
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,field,name,area_execution
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,field,errno,0
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,field,instructions,75
+u-percpu-area-20261011/matrix-final/candidate/execution.txt.gz,1,field,executed,0
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,.length,5
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[0].label,candidate_image
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[0].path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[0].sha256,584773d4f0f899d864d79712dbbc5233ab063a0d058ef979d02c67f3ac50a34b
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[1].label,candidate_vmlinux
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[1].sha256,81c53bf9ea2e84ffa4bbaa33e6bf0beed65660050056fd48b297c9a1eaca7db2
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[2].label,native_image
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[2].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[2].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[3].label,matrix
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-percpu-area/matrix
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[3].sha256,aa3c2f3347f2af32c96ea0719fc05e519f7ef9022f694dbe166de774fedcc310
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[4].label,native_driver
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-percpu-area/native
+u-percpu-area-20261011/matrix-final/identities.json.gz,0,json,[4].sha256,31cfe64d91b9e5cce297ad2b199ba43e9f15c3d7cc6bc5d167721bb053f05adf
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/native-matrix-final-initramfs.gz
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/matrix-final/native-matrix-final-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,rows,1024
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns.length,5
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns[0],cpu
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns[1],case
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns[2],return
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns[3],errors
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,columns[4],object_bytes
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,malformed_rows,0
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,header_recognized,true
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,preface.length,0
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,schema_known,true
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,schema_source,named header
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,outcomes.length,0
+u-percpu-area-20261011/matrix-final/native/execution.csv.gz,0,json,small_rows.length,0
+u-percpu-area-20261011/build.log.gz,4727,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#13)
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/candidate-first-initramfs.gz
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/first/candidate-first-command.json.gz,0,json,image_sha256,6781cc9e422d4d65cb3369855abacc7e5e2484d69bcf2d6033e77d700a7632f6
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/btf-diagnostic-initramfs.gz
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/first/btf-diagnostic-command.json.gz,0,json,image_sha256,6781cc9e422d4d65cb3369855abacc7e5e2484d69bcf2d6033e77d700a7632f6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,observation,text,CPU_CASE name=area_scalar_read admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,field,name,area_scalar_read
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,1,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,observation,text,CPU_CASE name=area_scalar_write admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,field,name,area_scalar_write
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,2,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,observation,text,CPU_CASE name=area_missing_authority admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,field,name,area_missing_authority
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,3,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,observation,text,CPU_CASE name=area_bounds admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,field,name,area_bounds
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,4,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,observation,text,CPU_CASE name=area_scalar_pointer_store admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,field,name,area_scalar_pointer_store
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,5,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,observation,text,CPU_CASE name=area_nullable_destination admitted=0 errno=22 instructions=8 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,field,name,area_nullable_destination
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,field,instructions,8
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,6,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,observation,text,CPU_CASE name=read8 admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,field,name,read8
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,8,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,observation,text,CPU_CASE name=read16 admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,field,name,read16
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,9,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,observation,text,CPU_CASE name=read32 admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,field,name,read32
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,10,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,observation,text,CPU_CASE name=outside_scalar admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,field,name,outside_scalar
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,11,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,observation,text,CPU_CASE name=scalar_template admitted=0 errno=22 instructions=5 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,field,name,scalar_template
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,field,instructions,5
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,12,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,observation,text,CPU_CASE name=modified_template admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,field,name,modified_template
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,13,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,observation,text,CPU_CASE name=read64 admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,field,name,read64
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,14,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,observation,text,CPU_CASE name=nullable_reload_write admitted=0 errno=22 instructions=7 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,field,name,nullable_reload_write
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,field,instructions,7
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,15,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,observation,text,CPU_CASE name=selected_struct_write admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,field,name,selected_struct_write
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,16,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,observation,text,CPU_CASE name=missing_write_authority admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,field,name,missing_write_authority
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,17,field,executed,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,observation,text,CPU_CASE name=scalar_pointer_store admitted=0 errno=22 instructions=6 executed=0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,field,name,scalar_pointer_store
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,field,admitted,0
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,field,errno,22
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,field,instructions,6
+u-percpu-area-20261011/first/candidate/matrix.txt.gz,18,field,executed,0
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,observation,text,CPU_CASE name=area_execution admitted=0 errno=22 instructions=75 executed=0
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,field,name,area_execution
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,field,admitted,0
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,field,errno,22
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,field,instructions,75
+u-percpu-area-20261011/first/candidate/execution.txt.gz,1,field,executed,0
+u-percpu-area-20261011/first/identities.json.gz,0,json,.length,5
+u-percpu-area-20261011/first/identities.json.gz,0,json,[0].label,candidate_image
+u-percpu-area-20261011/first/identities.json.gz,0,json,[0].path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/first/identities.json.gz,0,json,[0].sha256,6781cc9e422d4d65cb3369855abacc7e5e2484d69bcf2d6033e77d700a7632f6
+u-percpu-area-20261011/first/identities.json.gz,0,json,[1].label,candidate_vmlinux
+u-percpu-area-20261011/first/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux
+u-percpu-area-20261011/first/identities.json.gz,0,json,[1].sha256,ed718ab828936af6303bae10218b115298348f3a2bbc3d7a394fc8b8c842e636
+u-percpu-area-20261011/first/identities.json.gz,0,json,[2].label,native_image
+u-percpu-area-20261011/first/identities.json.gz,0,json,[2].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/first/identities.json.gz,0,json,[2].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/first/identities.json.gz,0,json,[3].label,matrix
+u-percpu-area-20261011/first/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-percpu-area/matrix
+u-percpu-area-20261011/first/identities.json.gz,0,json,[3].sha256,54baa78b07aa455ffe02d585ab119f81c84baa5cdea73cbdc4779d25585e431c
+u-percpu-area-20261011/first/identities.json.gz,0,json,[4].label,native_driver
+u-percpu-area-20261011/first/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-percpu-area/native
+u-percpu-area-20261011/first/identities.json.gz,0,json,[4].sha256,31cfe64d91b9e5cce297ad2b199ba43e9f15c3d7cc6bc5d167721bb053f05adf
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,observation,text,CPU_CASE name=area_scalar_read admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,field,name,area_scalar_read
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,field,errno,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,field,instructions,7
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,1,field,executed,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,observation,text,CPU_CASE name=area_scalar_write admitted=1 errno=0 instructions=7 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,field,name,area_scalar_write
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,field,admitted,1
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,field,errno,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,field,instructions,7
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,2,field,executed,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,observation,text,CPU_CASE name=area_missing_authority admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,field,name,area_missing_authority
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,field,admitted,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,field,errno,13
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,field,instructions,7
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,3,field,executed,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,observation,text,CPU_CASE name=area_bounds admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,field,name,area_bounds
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,field,admitted,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,field,errno,13
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,field,instructions,7
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,4,field,executed,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,observation,text,CPU_CASE name=area_scalar_pointer_store admitted=0 errno=13 instructions=7 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,field,name,area_scalar_pointer_store
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,field,admitted,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,field,errno,13
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,field,instructions,7
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,5,field,executed,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,observation,text,CPU_CASE name=area_nullable_destination admitted=0 errno=13 instructions=8 executed=0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,field,name,area_nullable_destination
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,field,admitted,0
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,field,errno,13
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,field,instructions,8
+u-percpu-area-20261011/final/candidate/matrix.txt.gz,6,field,executed,0
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,observation,text,CPU_CASE name=area_execution admitted=1 errno=0 instructions=75 executed=0
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,field,name,area_execution
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,field,admitted,1
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,field,errno,0
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,field,instructions,75
+u-percpu-area-20261011/final/candidate/execution.txt.gz,1,field,executed,0
+u-percpu-area-20261011/final/identities.json.gz,0,json,.length,5
+u-percpu-area-20261011/final/identities.json.gz,0,json,[0].label,candidate_image
+u-percpu-area-20261011/final/identities.json.gz,0,json,[0].path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/final/identities.json.gz,0,json,[0].sha256,584773d4f0f899d864d79712dbbc5233ab063a0d058ef979d02c67f3ac50a34b
+u-percpu-area-20261011/final/identities.json.gz,0,json,[1].label,candidate_vmlinux
+u-percpu-area-20261011/final/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux
+u-percpu-area-20261011/final/identities.json.gz,0,json,[1].sha256,81c53bf9ea2e84ffa4bbaa33e6bf0beed65660050056fd48b297c9a1eaca7db2
+u-percpu-area-20261011/final/identities.json.gz,0,json,[2].label,native_image
+u-percpu-area-20261011/final/identities.json.gz,0,json,[2].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/final/identities.json.gz,0,json,[2].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/final/identities.json.gz,0,json,[3].label,matrix
+u-percpu-area-20261011/final/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-percpu-area/matrix
+u-percpu-area-20261011/final/identities.json.gz,0,json,[3].sha256,a0984b5d3c33a99ef55589ea8245c5d79d37fadcefda8f76fbfdb7a116b2778a
+u-percpu-area-20261011/final/identities.json.gz,0,json,[4].label,native_driver
+u-percpu-area-20261011/final/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-percpu-area/native
+u-percpu-area-20261011/final/identities.json.gz,0,json,[4].sha256,31cfe64d91b9e5cce297ad2b199ba43e9f15c3d7cc6bc5d167721bb053f05adf
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/native-final-initramfs.gz
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/final/native-final-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv.length,16
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[2],-cpu
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[3],host
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[4],-smp
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[5],4
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[6],-m
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[7],1024
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[8],-kernel
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[10],-initrd
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-area/candidate-final-initramfs.gz
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[12],-append
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[14],-nographic
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,argv[15],-no-reboot
+u-percpu-area-20261011/final/candidate-final-command.json.gz,0,json,image_sha256,584773d4f0f899d864d79712dbbc5233ab063a0d058ef979d02c67f3ac50a34b
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,rows,1024
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns.length,5
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns[0],cpu
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns[1],case
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns[2],return
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns[3],errors
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,columns[4],object_bytes
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,malformed_rows,0
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,header_recognized,true
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,preface.length,0
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,schema_known,true
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,schema_source,named header
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,outcomes.length,0
+u-percpu-area-20261011/final/native/execution.csv.gz,0,json,small_rows.length,0
+u-percpu-area-20261011.tar.gz:artifact-counts,0,json,regular_files,164
+u-percpu-area-20261011.tar.gz:artifact-counts,0,json,member_bytes,14052607
+u-percpu-area-20261011.tar.gz:artifact-counts,0,json,extensions..gz,164

@@ -1,0 +1,46 @@
+# proto-entry-object-reference-20261011-01.tar.gz
+
+Recorded 2026-10-10 from `results/proto-entry-object-reference-20261011-01.tar.gz`. Run date 2026-10-11 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/proto/entry-object-reference/analysis.md](../../../experiments/proto/entry-object-reference/analysis.md):
+
+> | Raw directory | What was measured |
+> |---|---|
+> | `results/proto-entry-object-reference-20261011-01/` | Host module build stops on four misleading-indentation warnings; no guest. |
+> | `results/proto-entry-object-reference-20261011-02/` | Native passes; compiled rejects calls under the image's tracing filter and the C++ map's local linkage. |
+> | `results/proto-entry-object-reference-20261011-03/` | Native passes; typed tracepoint still hits that filter. The field annotation is absent from emitted BTF; the admission-only negative also has invalid BTF. |
+> | `results/proto-entry-object-reference-20261011-04/` | Native first publication hits the ten-second pause timeout: 127 completed calls, one correct closed-gate rejection. Compiled boot not started. Initial host tag check disproves the assumption that C++ cannot emit this tag. |
+> | `results/proto-entry-object-reference-20261011-05/` | Native first publication similarly hits the extended 60-second timeout. TC calls are available, but BTF load returns `-ENOENT` from a private/module type-name collision; the subsequently untyped slot fails ownership checking. |
+> | `results/proto-entry-object-reference-20261011-06/` | Distinct native type name and disabled probe optimization restore the native run. The combined BPF body rejects its pointer join; the unreleased-reference negative now rejects for ownership. |
+> | `results/proto-entry-object-reference-20261011-07/` | Both fixed-order fixtures and native pass all functional cases, but the internal drop-function probe records zero drops because that body was inlined into its caller; the firs [context excerpt ends]
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `proto-entry-object-reference-20261011-01/module-build.log.gz`: probe.c:48:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+- `proto-entry-object-reference-20261011-01/module-build.log.gz`: probe.c:52:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+- `proto-entry-object-reference-20261011-01/module-build.log.gz`: probe.c:56:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+- `proto-entry-object-reference-20261011-01/failure.log.gz`: make[2]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:2165: .] Error 2
+- `proto-entry-object-reference-20261011-01/failure.log.gz`: make[1]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:248: __sub-make] Error 2
+- `proto-entry-object-reference-20261011-01/failure.log.gz`: make: *** [Makefile:248: __sub-make] Error 2
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 17 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+CSV extracts: [proto-entry-object-reference-20261011-01.tar.gz.001.csv](proto-entry-object-reference-20261011-01.tar.gz.001.csv).

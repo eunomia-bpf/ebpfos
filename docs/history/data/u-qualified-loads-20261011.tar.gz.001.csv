@@ -1,0 +1,181 @@
+member,line_in_preview,record,key,value
+u-qualified-loads-20261011/build-command.txt.gz,1,observation,text,make -C kernel O=/workspaces/repository/.build/u-percpu-symbols/kernel -j8 VMLINUX_PERCPU_LAYOUT=1 bzImage
+u-qualified-loads-20261011/build-command.txt.gz,1,field,O,/workspaces/repository/.build/u-percpu-symbols/kernel
+u-qualified-loads-20261011/build-command.txt.gz,1,field,VMLINUX_PERCPU_LAYOUT,1
+u-qualified-loads-20261011/build-command.txt.gz,2,observation,text,base=ef71729749fd4c67a415bb4ba023e4de1187bfba
+u-qualified-loads-20261011/build-command.txt.gz,2,field,base,ef71729749fd4c67a415bb4ba023e4de1187bfba
+u-qualified-loads-20261011/build-command.txt.gz,3,observation,text,product=9ecbe412c
+u-qualified-loads-20261011/build-command.txt.gz,3,field,product,9ecbe412c
+u-qualified-loads-20261011/build-command.txt.gz,4,observation,text,fixture=tests/typed-kernel-memory/l1-qualified-fields-control.patch; removed before product
+u-qualified-loads-20261011/build-command.txt.gz,4,field,fixture,tests/typed-kernel-memory/l1-qualified-fields-control.patch;
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/product-initramfs.gz
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/product-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/product-command.json.gz,0,json,image_sha256,ffc608afe025e4463e7ddcd3c42df8bf475f59806a7ab766ca9b2022b5dd1c23
+u-qualified-loads-20261011/complete-build.log.gz,48,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#23)
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/baseline-initramfs.gz
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/baseline-command.json.gz,0,json,image_sha256,89d22fa246ef6d443bd2ca69b3737b33a771ce466e93046f9dc336ba8fd9425a
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/stock-initramfs.gz
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/stock-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/stock-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/before-initramfs.gz
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/before-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/before-command.json.gz,0,json,image_sha256,89d22fa246ef6d443bd2ca69b3737b33a771ce466e93046f9dc336ba8fd9425a
+u-qualified-loads-20261011/checkpatch.log.gz,3,observation,text,.build/u-qualified-loads/verifier.patch has no obvious style problems and is ready for submission.
+u-qualified-loads-20261011/baseline-build.log.gz,44,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#20)
+u-qualified-loads-20261011/final-build.log.gz,48,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#22)
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/complete-initramfs.gz
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/complete-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/complete-command.json.gz,0,json,image_sha256,52a39fdc07ff6e622a43dd64f9171f952d287f32d41a95b69fd5d2e9f9961402
+u-qualified-loads-20261011/fixed-build.log.gz,48,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#21)
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/final-initramfs.gz
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/final-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/final-command.json.gz,0,json,image_sha256,f973ceaad9b5d97e7c6d28a19d91bf8f867cbd9bc65be89db9e2f576b71e4d39
+u-qualified-loads-20261011/product-build.log.gz,44,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#24)
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/effects-bpf-initramfs.gz
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/effects-bpf-command.json.gz,0,json,image_sha256,ffc608afe025e4463e7ddcd3c42df8bf475f59806a7ab766ca9b2022b5dd1c23
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/effects-native-initramfs.gz
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/effects-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv.length,16
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[1],-enable-kvm
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[2],-cpu
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[3],host
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[4],-smp
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[5],4
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[6],-m
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[7],1024
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[8],-kernel
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[10],-initrd
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-qualified-loads/fixed-initramfs.gz
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[12],-append
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[14],-nographic
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,argv[15],-no-reboot
+u-qualified-loads-20261011/fixed-command.json.gz,0,json,image_sha256,22c6c4c453db2f0cff9b281bc2c8097cedd5029660c5a8f29f8b9e53b9b243b8
+u-qualified-loads-20261011.tar.gz:artifact-counts,0,json,regular_files,69
+u-qualified-loads-20261011.tar.gz:artifact-counts,0,json,member_bytes,18772818
+u-qualified-loads-20261011.tar.gz:artifact-counts,0,json,extensions..gz,69

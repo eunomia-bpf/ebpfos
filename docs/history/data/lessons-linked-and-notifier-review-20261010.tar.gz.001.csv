@@ -1,0 +1,431 @@
+member,line_in_preview,record,key,value
+lessons-linked-and-notifier-review-20261010/check-document-scope.json.gz,0,json,publication_source,77f1df933adeb1092a6f84105036da083f7c4943
+lessons-linked-and-notifier-review-20261010/check-document-scope.json.gz,0,json,foreign_dirty_documents_checked_at_publication.docs/lessons/return-abi-versus-parameter-type-facts.md,77f1df933adeb1092a6f84105036da083f7c4943
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses.length,32
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].path,docs/history/data/i-loader-20261004.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].bytes,6767
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0].unique_paragraphs,14
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].path,docs/history/data/i-native-globals-20261004.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].bytes,5329
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1].unique_paragraphs,13
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].path,docs/history/data/lessons-ranges-and-release-review-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].bytes,1002
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2].unique_paragraphs,5
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].path,docs/history/data/p-linked-constants-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].bytes,785
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3].unique_paragraphs,4
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].path,docs/history/data/p-linked-entries-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].bytes,1664
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].path,docs/history/data/p-linked-entries-20261010.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].bytes,1681
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].path,docs/history/data/p-local-bits-kop-20261009.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].bytes,2393
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6].unique_paragraphs,7
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].path,docs/history/data/p-local-bits-kop-kvm-20261009.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].bytes,2018
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7].unique_paragraphs,7
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].path,docs/history/data/p-mc-configured-20261009T055520Z.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].bytes,3152
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8].unique_paragraphs,8
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].path,docs/history/data/proto-bpf-loop-four-next-bounds-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].bytes,1789
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].path,docs/history/data/proto-bpf-loop-four-outline-dispatch-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].bytes,1640
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].path,docs/history/data/proto-bpf-loop-four-remainder-placement-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].bytes,914
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11].unique_paragraphs,4
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].path,docs/history/data/proto-bpf-loop-four-tenth-group-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].bytes,1596
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].path,docs/history/data/px1-notifier-robust-rollback-20261010a.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].bytes,1902
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].path,docs/history/data/px1-notifier-sleeping-unregister-20261010a.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].bytes,1227
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].path,docs/history/data/px1-notifier-sleeping-unregister-20261010b.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].bytes,2037
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[16].path,docs/history/data/px1-notifier-sleeping-unregister-20261010c.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[16].bytes,2172
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[16].unique_paragraphs,5
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[17].path,docs/history/data/px1-notifier-sleeping-unregister-20261010d.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[17].bytes,2322
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[17].unique_paragraphs,5
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[18].path,docs/history/data/px1-release-work-descendant-20261010a.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[18].bytes,1570
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[18].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[19].path,docs/history/data/px3-bit-count-cpuid-mask-20261010-01.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[19].bytes,1752
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[19].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[20].path,docs/history/data/px3-bit-count-cpuid-mask-20261010-02.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[20].bytes,2040
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[20].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[21].path,docs/history/data/px3-rotate-carry-count-20261010-01.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[21].bytes,2532
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[21].unique_paragraphs,7
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[22].path,docs/history/data/px3-rotate-full-turn-flags-20261010-01.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[22].bytes,1904
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[22].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[23].path,docs/history/data/px3-shift-masked-zero-20261010-01.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[23].bytes,2503
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[23].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[24].path,docs/history/data/sc-indexed-field-effects-20261009-archive-audit.json.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[24].bytes,831
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[24].unique_paragraphs,4
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[25].path,docs/history/data/sc-indexed-field-effects-20261009-commit.json.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[25].bytes,809
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[25].unique_paragraphs,3
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[26].path,docs/history/data/sc-indexed-field-effects-20261009.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[26].bytes,3031
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[26].unique_paragraphs,8
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[27].path,docs/history/data/sc-private-index-preconditions-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[27].bytes,1842
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[27].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[28].path,docs/history/data/sc-private-index-preconditions-20261010.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[28].bytes,1870
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[28].unique_paragraphs,3
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[29].path,docs/history/data/v-bitfield-array-check-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[29].bytes,1832
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[29].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[30].path,docs/history/data/v-bitfield-array-check-20261010.tar.gz.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[30].bytes,1759
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[30].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[31].path,docs/history/data/v-integer-results-20261010.md
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[31].bytes,1660
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[31].unique_paragraphs,6
+lessons-linked-and-notifier-review-20261010/changed-data-analysis-scope.json.gz,0,json,unique_complete_paragraphs,199
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,removed_publication_lesson_files.length,0
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/spindle-write-only-fixtures.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/optional-junit-file-attribute.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-linked-and-notifier-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.source,c808525f011650d16b6a3036e474339aee689ef6
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.base,1ec7a172e542d7325e023645486e2df327e7af6a
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,86
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7193
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4135
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12835
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3427
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6227952109
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,129
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,records.length,12867
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,chronology.length,7193
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,86
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],4f8e63561ce74ca35d0318ab8aa03ba9fb20ff27 2026-10-10 docs(data): document latest lifetime outcome and hold remainder preparation
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],0cb2101fc8eb20b5a5dd72e0b8bb37788896dc00 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],1c7a652af31b0ad3a51e50cb0b0bc5eb9ee6a753 2026-10-10 docs(data): journal published retirements and record feature present control
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],a5ac96e8f7b9ab14203fab92a2137a563af16ce1 2026-10-10 proto: measure descendant work after parent and queue joins
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],d1fe6d2b8685bc4e745934771801c57e4abb4e6b 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],654a3035b4a63017b170982081c95378084cd47a 2026-10-10 docs(data): preserve latest source inventory as unfinished review scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],28971933e2bf9c5006bf768f0f9c2b8c0021e3e4 2026-10-10 proto: measure four-visit remainder placement admission
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],dd4a3f159780ea6919ca63cf743ee18962b0e38c 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],4bc6d7e3945b74d7ead927d6b200a1dcd23b8fa1 2026-10-10 docs: explain repeated September compiler analysis costs
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],dcdd2ad3d1abd1f347a4a2340908b37252963298 2026-10-10 wk: reuse compressed stock records in audit archives
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],e73ef2b44e0f614aef679430096ba71397b99d16 2026-10-10 docs: distinguish array-mask claims from allocation proofs
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],c6b066e8b9fcd4139dc4345466b3cbd57b8695a4 2026-10-10 docs(data): recover historical configured-image verdicts and debug names
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],f84e96029e93e49202505691ca65d775d07eb391 2026-10-10 docs: separate flexible-tail capacity and source-control failures
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],2d070f424f5150221cd683a6cb495752184283d5 2026-10-10 docs: explain limits of the September Make wiring check
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],143f4747d9b7eab8d7c2b38b0d4ddb1db06af79c 2026-10-10 wk: retire published duplicate verdict archives
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],7fbc7eb07acb687c4e9e7d562107b903014491df 2026-10-10 docs(data): index recovered MC key data and resolved holds
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],091c2a96facb58ed24dbcb9df314915421237764 2026-10-10 Prototype bit-count semantics under KVM CPUID masking
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],6ee5ba90e7213dc24f23bef860718dd7b8bd78b7 2026-10-10 docs: record early stale-entry checks and analysis-cache scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],f38f241edabf5a9e4bf0884455d12103112343fc 2026-10-10 docs: explain linked-image recovery after assembly objects retire
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],e16b491b0cce9567f57b9da8cc4520ae569635b8 2026-10-10 docs(data): restore MC extract links and record retention-cell trap
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],e43cf1e57ba40a6dc51b4949829e3f3efdad93a2 2026-10-10 docs: complete loop grouping admission and cost trade-offs
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],848d1e2c13eb0fdf3c96faa9bbaf316d91c6a3bd 2026-10-10 docs(data): retire aged unlocked bit guest raw after publication
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],1413fbe226874a036b05bd03c7973fb409b65784 2026-10-10 docs(data): index unlocked bit guest raw retirement
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f 2026-10-10 docs(data): resolve loader symbols and preserve invalid versus corrected map loads
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],d4b999e98733860231f7a1a73547ac61886be1e4 2026-10-10 wk: finish stock feedback for fourteen compilation gains
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],6c30865524d6edd27d6e99472c0cb6258c3c4bf1 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],6c3130006f3ec737b2e38fa6ed3381436858ddd9 2026-10-10 docs: checkpoint September compiler-cost and bounds evidence
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],5f908c92cd26b7e30fc909dd50803cf23e6b0e3f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],554010107da13a00641ae4ea6bdbdb88d6a3879e 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],592c4ecc7231d859d9fd7e060bd552fa6a3bc85a 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],409ae5984174297cb491f648360adfc0f9787978 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],00c062b45b8950ffe95b40096edc9526c58296ca 2026-10-10 wk: retire published final-gain control build
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],54c50789614c28c3ee644a4189b1139a761126c1 2026-10-10 Verify existing record bounds on packed bitfield readers
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],86b963de2bf4614c487835fe6a65b948ae3ff752 2026-10-10 proto: measure four-visit work plateau through bound 39
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],7d9f3cd4ca922e59850da4b3bd596dbd50a5b85b 2026-10-10 docs: separate deferred final release from its queued work
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],2da1d35597ed106f2619c3be16ab51c0e72bc783 2026-10-10 docs: condense M2 lane status and preserve maintenance history
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],0333fb609eb08247d104e40ede6ec23d816594a6 2026-10-10 docs: give retry ownership and duplicate output labels separate lessons
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],c380d44a109c0ecdcdb707eb0c42e8a7f8b62374 2026-10-10 docs(data): distinguish linked assembly body loads and four visit loop outcomes
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],233db3c7ec697606428e7d16485c457c3a5e91af 2026-10-10 docs(data): retire aged unlocked bit host raw after all pages pushed
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],ccfcc132edff6cad4f604080caa7d8f124cf51f1 2026-10-10 docs(data): index unlocked bit host raw retirement
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],34d4e3a48f6015e9b9aed9c92b1be20bbc451e98 2026-10-10 Lift exact linked-image assembly entries through source ABI tails
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],494897d320db9ff29c5893064af075e6500748b4 2026-10-10 Prototype masked-zero shift register and flag effects
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],b39889a6f61c9ffced359a0a7e3ef08998d3c3f0 2026-10-10 docs(data): retain notifier build failure and partial native timeout
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],c18a10ddd9d7691428d1d019689ed3c18aa7c6bf 2026-10-10 docs(data): preserve notifier join diagnostic and corrected native outcome
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],3ea7846413877274b72833d8b2125056e40a86c7 2026-10-10 docs(data): record masked count behavior and packed bitfield load scopes
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],6589460f18f0256224d4d60fcae293c2d200ce89 2026-10-10 docs: complete partial inventory and unquoted assembly table lessons
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],58a0f5f80de74f4f15c94934526f303cb6b805f9 2026-10-10 docs: publish verified lesson index additions including data retention cell
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],db30ab11f3992a9b17c00500d1cd1bbc92370239 2026-10-10 docs: connect September test cleanup to raw evidence retention
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],566ef53cad6cefac0394ef7ef2862c189e20f59c 2026-10-10 docs(data): recover bitfield stock records after concurrent archival
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],12cf87684d5d2260fa79a1370fa739d12607caa8 2026-10-10 proto: measure unregister joins around sleeping notifier callbacks
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],30e66eb0da11012d492e21d4e2c9ce2dac1a0db7 2026-10-10 docs: update recovered spans and actual prepared array-loop scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],a8920312aa8d86e778119f6f3fba2b2a0531b16c 2026-10-10 docs: date repeated-instruction evidence and preserve export limits
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],9db1cf708534df8be5efb9dad449433df0966994 2026-10-10 docs(data): resolve compact native globals inputs and preserve missing control scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],a4c8e5b99f2d0883cda9ab44dc330fca38c19065 2026-10-10 docs: distinguish syscall context and scalar observation channels
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],d4cb3fc08e6ecb3b1200dd4a17618712e8028cdd 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],fbfceca06fe470d2b13ef0941b496529869709f7 2026-10-10 docs(data): link full notifier attempt extract and consolidate completion lesson
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],2d37adee95a860e3e769e258da76c2294a70b58b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],8c1134f2e2e18a0e3f31191e5210250569d06a04 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],d2450c683d976ea108009aac92f9bf8e669c22b6 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],6270c1d862803a9de70a3eebd4270ed9b09f3e0d 2026-10-10 docs(data): condense deferred indexed-field effects and preserve failed control
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],712abb70ca03df9945f720f8e4ef61f1133a5c60 2026-10-10 docs(history): distinguish opcode removal from source callback execution
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],14f55f9a6f723315a7217c8457a95c99b4be2495 2026-10-10 docs(history): preserve corrected map and interrupted symbol evidence
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],caa17c55e0a5b2d611a485bc14d601949c296730 2026-10-10 docs: scope canonical conversion observations to the actual fixture
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],5108d5d4daea5032784f33409a3efbed9891b6d4 2026-10-10 docs(data): record archived linked entries and tenth group work boundary
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],a85ba3da26cbddbff4e7092ca2c668d60b6973dd 2026-10-10 docs(data): record full register shift effects and archived bitfield checks
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],c4cc14018c9626aeae05f89ffb5dd6f438270319 2026-10-10 docs(data): retire aged historical MC raw after recovered extracts pushed
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],6d3f382c91c8f33f662a39434cbd28e2ebd8db81 2026-10-10 docs(data): document current integer result buffer control and remaining raw scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[67],63508ccefdef3a245a1ea540d0b5c85dbcaef92b 2026-10-10 docs(history): record loader and native-global source coverage
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[68],49e8f47acea18e58638436f6e51c1002524c7a20 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[69],645b99b3c1fc1501533337775a014ee9913de1d1 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[70],4006165c79d7729d5f78709c11d432647ceccdb6 2026-10-10 proto: measure four-visit work boundary at the tenth group
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[71],d9b8c16cf0be474685c28136ac75120a1b54cf7e 2026-10-10 docs: checkpoint end-of-September invocation and evidence scope
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[72],ee52be0fe861de9fd90f0c6967bbe6addf67c90e 2026-10-10 Prototype rotate-through-carry count reduction and flags
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[73],2c2b77dc9a0e37781f7d3443e579583771425279 2026-10-10 docs(data): index historical MC retirement after hold recovery
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[74],2eb4f0acdeaddaebcf34cf599e7ce8976af0dd9a 2026-10-10 docs(data): record native compensation and carry rotate scopes with pending constants
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[75],38800cb44c9988ededfe4d6f2e08edd5d1b07a3f 2026-10-10 docs: refresh M2 queue after MC and unlocked-bit retirements
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[76],89a9fba11d74dfdea4c4e6a6b4e6303be790b3b9 2026-10-10 docs: publish allocation and release history review with CSV evidence
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[77],47b9291e35c296dbf8d07d63e65ffeb455ac7036 2026-10-10 docs(data): journal loader and native global retirements with new result scopes
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[78],50d94c4efdf1c89ba9397e448dc64ae6bd485331 2026-10-10 proto: measure partial state left by robust notifier rollback
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[79],3d6bf241c12cc719e82efd79bc823e1d78a09e35 2026-10-10 docs: restore surviving lesson index lines by hand
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[80],ef9875727fb236fcf76e7f70c58335be8cf2fc6e 2026-10-10 docs: checkpoint LS allocation and release review coverage
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[81],1f48399bd0b8e37fb58144dc485a209fb757aa58 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[82],0fb74ef7267b9682255f3d54f4ddfb7722ae3876 2026-10-10 sc: record indexed actual-input prerequisites for core bindings
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[83],ea3a02b00a722e7504ddb07a7018ba64fcd1c3e4 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[84],6cf6b239a300013dfe30d207ccb3cda4b7295730 2026-10-10 docs(data): preserve outline admission and full turn flags with named writer queries
+lessons-linked-and-notifier-review-20261010/source-inventory.json.gz,0,json,delta_chronology[85],c808525f011650d16b6a3036e474339aee689ef6 2026-10-10 Prototype ordinary rotate full-turn carry and register effects
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,publication_source,77f1df933adeb1092a6f84105036da083f7c4943
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,publication_files,1125
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,indexed_lines,1118
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing.length,7
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[0],docs/lessons/carry-rotate-mask-versus-ring-steps.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[1],docs/lessons/full-turn-rotate-is-not-flag-noop.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[2],docs/lessons/px1-notifier-dependent-inverses.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[3],docs/lessons/px2-btf-function-linkage-is-vlen.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[4],docs/lessons/px2-four-last-hits-work-limit-at-40.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[5],docs/lessons/px2-global-record-dispatch-admits-with-more-stack.md
+lessons-linked-and-notifier-review-20261010/publication-membership.json.gz,0,json,missing[6],docs/lessons/px2-static-record-dispatch-admits-with-more-work.md
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,119,observation,text,wk: retire published duplicate verdict archives
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,191,observation,text,docs(data): resolve loader symbols and preserve invalid versus corrected map loads
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,343,observation,text,docs(data): retain notifier build failure and partial native timeout
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,375,observation,text,docs: publish verified lesson index additions including data retention cell
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,479,observation,text,docs(data): condense deferred indexed-field effects and preserve failed control
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,535,observation,text,docs(data): document current integer result buffer control and remaining raw scope
+lessons-linked-and-notifier-review-20261010/full-delta-bodies.txt.gz,623,observation,text,docs(data): journal loader and native global retirements with new result scopes
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.commit_references,1598
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.completed_lane_files,13
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.design_changes,45
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.document_links_anchors,13398
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.era_commits,4135
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.foreign_dirty_documents_checked_at_publication,1
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.historical_document_targets_unavailable_live,0
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.historical_git_paths,1038
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.historical_raw_paths_missing_not_asserted,2
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.historical_structure_paths,4
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.history_files,12835
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.history_markdown,3427
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.idiom_files,32
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.indexed_live,1125
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.indexed_source,1117
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.later_index_targets_excluded_from_link_scope,1
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.new_lane_files,2
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.parent_commits,7193
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.removed_publication_lesson_files,0
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.removed_source_files_absent_from_index,0
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.required_structure_checked,678
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.source,c808525f011650d16b6a3036e474339aee689ef6
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,metadata.updated_lane_files,1
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,stdout,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,inventory_reader,"from pathlib import Path
+import subprocess,gzip,json
+cut='c808525f011650d16b6a3036e474339aee689ef6'
+base='1ec7a172e542d7325e023645486e2df327e7af6a'
+rawdir=Path('results/lessons-linked-and-notifier-review-20261010');rawdir.mkdir(exist_ok=True)
+tree=subprocess.check_output(['git','ls-tree','-r',cut,'--','docs/history','docs/idioms'],text=True).splitlines()
+changed=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,cut,'--','docs/history','docs/idioms'],text=True).splitlines())
+reader=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+records=[];details=[];total=0
+for row in tree:
+ meta,path=row.split('\t',1);oid=meta.split()[2]
+ reader.stdin.write((oid+'\n').encode());reader.stdin.flush();size=int(reader.stdout.readline().split()[2]);blob=reader.stdout.read(size);reader.stdout.read(1)
+ if path.endswith('.gz'):
+  try:blob=gzip.decompress(blob)
+  except (OSError,EOFError):pass
+ total+=len(blob)
+ records.append({'path':path,'blob':oid,'expanded_bytes':len(blob)})
+ if path in changed and path.endswith('.md') and '/data/' not in path:
+  details.append({'path':path,'text':blob.decode(errors='replace')})
+ del blob
+reader.stdin.close();reader.wait()
+designs=[]
+for rev in subprocess.check_output(['git','log','--format=%H',cut,'--','docs/design.md'],text=True).splitlines():
+ r=subprocess.run(['git','show',rev+':docs/design.md'],capture_output=True)
+ total+=len(r.stdout);designs.append({'commit':rev,'bytes':len(r.stdout),'exists':r.returncode==0})
+chronology=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',cut],text=True).splitlines()
+delta=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',base+'..'+cut],text=True).splitlines()
+summary={'source':cut,'base':base,'delta_commits':len(delta),'parent_commits':len(chronology),'era_commits':sum(r.split()[1]>='2026-10-06' for r in chronology),'history_files':sum(r['path'].startswith('docs/history/') for r in records),'history_markdown':sum(r['path'].startswith('docs/history/') and r['path'].endswith('.md') for r in records),'idiom_files':sum(r['path'].startswith('docs/idioms/') for r in records),'design_changes':len(designs),'delta_design_changes':len(subprocess.check_output(['git','log','--format=%H',base+'..'+cut,'--','docs/design.md'],text=True).splitlines()),'expanded_bytes_including_designs':total,'changed_history_idiom_paths':len(changed)}
+inventory={'summary':summary,'records':records,'designs':designs,'chronology':chronology,'delta_chronology':delta}
+(rawdir/'source-inventory.json.gz').write_bytes(gzip.compress(json.dumps(inventory).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-linked-and-notifier-summary.json').write_text(json.dumps(summary))
+Path('/tmp/ebpfos-lessons-linked-and-notifier-delta.json.gz').write_bytes(gzip.compress(json.dumps(details).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-source-cutoff.txt').write_text(cut)
+print(json.dumps(summary))
+"
+lessons-linked-and-notifier-review-20261010/review-checks.json.gz,0,json,scope,Documentation checks only; no compiler or guest run.
+lessons-linked-and-notifier-review-20261010.tar.gz:artifact-counts,0,json,regular_files,8
+lessons-linked-and-notifier-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,809297
+lessons-linked-and-notifier-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,8

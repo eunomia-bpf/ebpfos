@@ -1,0 +1,127 @@
+member,line_in_preview,record,key,value
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,1,observation,text,# Payload preparation survives failed binding publication
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,4,observation,text,"binding fails, does removing the failed count contribution preserve work already"
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,12,observation,text,slot 2. Cleanup always subtracts only the failed contribution. Sixteen trials
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,16,observation,text,**Result.** All **48 binding attempts per guest fail with actual -E2BIG (-7)**.
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,24,observation,text,"First builds, guests and extraction pass; timeouts and unexpected errors are zero."
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,26,observation,text,**What it teaches.** A failed final publication does not undo an earlier payload
+px2-payload-series-close-20261011/migration-access-binding-failure-README.md.gz,31,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/publication-bases.json.gz,0,json,appends.docs/lessons/hash-map-value-reuse.md,"
+## Series summary and closure (coordinator, 2026-10-11)
+
+The payload-ownership/recovery series is stopped. The current
+[recovery retry](../../experiments/proto/migration-access-recovery-retry/README.md)
+is already published as `bda67f52b`; no further replacement-protocol variants
+will run before the core compiler/verifier blockers are covered.
+[Series evidence](hash-map-value-reuse-series.csv) links the ten related
+prototype records, including the earlier storage controls. Their finite schedules
+establish these connected lessons:
+
+- A retained pointer preserves an address/lifetime contract, not the earlier
+  record contents. Reused shared storage can change work already claimed;
+  independent native snapshots can conceal that change.
+- Pending-count ownership, payload ownership and new-work readiness are separate
+  resources. Correct counts and balanced releases can coexist with the wrong
+  increment. Claim before a reachable write; return claims actually acquired
+  after count refusal; publish a new record in its own ready state.
+- Restoring saved claim state after consumption can revive completed work.
+  A late claim refusal prevents that replay but cannot undo an increment already
+  observed and applied. Exclusion must cover mutation and restoration.
+- A real failed restore followed by reopening consumption can expose failed
+  preparation. Keeping ownership prevents that effect here but leaves recovery
+  incomplete. A later successful store still needs the original fields retained
+  across producer return, rather than rereading the changed payload.
+- A returning recovery failure needs a phase the next recovery can acquire.
+  Returning running phase three to needs-recovery phase two permits the measured
+  retry while still excluding ordinary consumers. Retaining phase three strands
+  accepted work even with a valid journal. Neither recovery subtracts accepted work.
+
+Stock admission and native/JIT agreement include deliberately incorrect or
+blocked policies; neither alone establishes OS equivalence. The records preserve
+actual helper failures, initial setup/extraction failures, image differences and
+finite-schedule limits. They establish no automatic ownership lowering, general
+concurrency/owner-death protocol, code retirement, WK gain or eBPF kernel boot.
+The existing design and safety rules remain unchanged.
+
+The series answered progressively narrower variations rather than reducing the
+current compiler's leading blocked closures. PX2 now returns to WK's measured
+verifier-limit and loop-bound failures, ranked by compiled callers reaching them.
+One real core function family per prototype will compare a generic compiler
+transformation under unchanged stock limits with separately run native Linux.
+The next family is `_parse_integer_limit`, the highest measured failure in the
+recorded `175901Z` graph (12,390 compiled callers; overlapping reach, not an
+isolated closure-gain estimate). Earlier watermark/GCD/XArray steps already have
+execution records; they are not repeated merely to restart the lane.
+"
+px2-payload-series-close-20261011/publication-bases.json.gz,0,json,appends.docs/user-instruction.md,"
+## 2026-10-11: PX2 returns to ranked core blockers
+
+> Coordinator: the recovery and payload-ownership series has produced about eight closely related prototypes in an hour; publish the current one, write one summary lesson for the series, and stop it. Return to the critical path: take WK's blocking-callee ranking and its verifier-limit and loop-bound clusters, pick the core functions that block the most closures, and for each one answer with a prototype what generic compiler transformation (loop splitting into verified steps, block outlining, bound recovery) would let the stock verifier admit it under unchanged limits, executed against native Linux run separately. One function family per prototype; no further replacement-protocol variants until the core blockers are covered.
+"
+px2-payload-series-close-20261011/migration-access-claim-reservation-failure-README.md.gz,14,observation,text,**Result.** Releasing the claim preserves both accepted increments in all
+px2-payload-series-close-20261011/migration-access-claim-reservation-failure-README.md.gz,22,observation,text,bytes); verifier budgets are unchanged. Both first builds and guests pass. An
+px2-payload-series-close-20261011/migration-access-claim-reservation-failure-README.md.gz,27,observation,text,resources. Failed count acquisition can still require releasing payload
+px2-payload-series-close-20261011/migration-access-claim-reservation-failure-README.md.gz,30,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,1,observation,text,# Returning a failed recovery claim for retry
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,6,observation,text,**Setup.** Failed publication and initial restoration leave one accepted
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,14,observation,text,"**Result.** All **16 retained running phases per guest** block the retry,"
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,24,observation,text,"unchanged. First builds, guests and extraction pass; timeouts, recursion misses"
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,30,observation,text,"This measures one failed store and one retry, not a general recovery protocol."
+px2-payload-series-close-20261011/migration-access-recovery-retry-README.md.gz,32,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,commit,a0000844be65fd31be8b594f57214e061069fadf
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,paths.length,4
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,paths[0],docs/lessons/hash-map-value-reuse-series.csv
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,paths[1],docs/lessons/hash-map-value-reuse.md
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,paths[2],docs/user-instruction.md
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,paths[3],docs/implementation.md
+px2-payload-series-close-20261011/publication-commit.json.gz,0,json,already_committed.length,0
+px2-payload-series-close-20261011/migration-access-preparation-claim-README.md.gz,4,observation,text,consumption until failed-publication cleanup restores the accepted work? Is a
+px2-payload-series-close-20261011/migration-access-preparation-claim-README.md.gz,17,observation,text,**Result.** All **16 early claims per guest** exclude the held-stage consumer
+px2-payload-series-close-20261011/migration-access-preparation-claim-README.md.gz,29,observation,text,guests and extraction pass; timeouts and unexpected execution errors are zero.
+px2-payload-series-close-20261011/migration-access-preparation-claim-README.md.gz,32,observation,text,preserves this fixture's accepted work. A later failed claim avoids stale-state
+px2-payload-series-close-20261011/migration-access-preparation-claim-README.md.gz,36,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-publication-handoff-README.md.gz,15,observation,text,**Result.** All **16 ready records per guest** complete during the hold;
+px2-payload-series-close-20261011/migration-access-publication-handoff-README.md.gz,23,observation,text,"unchanged verifier budgets. First builds, guests and extraction pass; timeouts,"
+px2-payload-series-close-20261011/migration-access-publication-handoff-README.md.gz,31,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,10,observation,text,"fails -EEXIST. Compare ignoring that error and releasing the claim, retaining"
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,14,observation,text,**Result.** All **16 ignored failures per guest** let the accepted continuation
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,24,observation,text,"unchanged. First builds, guests and extraction pass; timeouts, recursion misses"
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,27,observation,text,**What it teaches.** Ownership release after failed rollback can expose the
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,28,observation,text,"failed preparation as accepted work. Refusing release avoids that effect here,"
+px2-payload-series-close-20261011/migration-access-restoration-failure-README.md.gz,32,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-map-storage-reuse-README.md.gz,16,observation,text,"**Result.** In each attempt, all **16 late-read cases under each allocation"
+px2-payload-series-close-20261011/migration-access-map-storage-reuse-README.md.gz,28,observation,text,"guests pass. Both attempts together retain **192 execution cases / 2,880"
+px2-payload-series-close-20261011/migration-access-map-storage-reuse-README.md.gz,38,observation,text,"[reports](reports.csv), [summary](summary.csv), [attempts](attempts.csv),"
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,3,observation,text,"**Question.** After failed restoration leaves accepted work claimed, can later"
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,9,observation,text,publication (-E2BIG) and restoration (-EEXIST). It removes only its failed count
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,16,observation,text,**Result.** All **16 saved-field recoveries per guest** restore the accepted
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,26,observation,text,"unchanged budgets. First builds, guests and extraction pass; timeouts,"
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,30,observation,text,original fields from a payload already changed by failed preparation. Retaining
+px2-payload-series-close-20261011/migration-access-restoration-recovery-README.md.gz,34,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-payload-slots-README.md.gz,15,observation,text,**Result.** Reusing the claimed slot changes the old increment in **all 16
+px2-payload-series-close-20261011/migration-access-payload-slots-README.md.gz,22,observation,text,"and unchanged verifier budgets. First builds, guests and extraction pass;"
+px2-payload-series-close-20261011/migration-access-payload-slots-README.md.gz,32,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,3,observation,text,**Question.** Can restoring a saved continuation record after failed publication
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,11,observation,text,of a distinct unbound slot. Cleanup subtracts only the failed contribution and
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,15,observation,text,**Result.** All **48 binding failures per guest return actual -E2BIG (-7)**.
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,19,observation,text,"The earlier accepted entry also used the failed submission's increment, leaving"
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,26,observation,text,guests and extraction pass; timeouts and unexpected execution errors are zero.
+px2-payload-series-close-20261011/migration-access-payload-rollback-README.md.gz,34,observation,text,"[Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),"
+px2-payload-series-close-20261011/remote-proof.json.gz,0,json,commit,a0000844be65fd31be8b594f57214e061069fadf
+px2-payload-series-close-20261011/remote-proof.json.gz,0,json,remote,a0000844be65fd31be8b594f57214e061069fadf
+px2-payload-series-close-20261011/remote-proof.json.gz,0,json,contained,true
+px2-payload-series-close-20261011/publication-expected.json.gz,0,json,docs/lessons/hash-map-value-reuse-series.csv,"prototype,execution_cases,stock_loads,readme,analysis
+migration-access-map-storage-reuse,192,96,experiments/proto/migration-access-map-storage-reuse/README.md,experiments/proto/migration-access-map-storage-reuse/analysis.md
+migration-access-payload-slots,96,48,experiments/proto/migration-access-payload-slots/README.md,experiments/proto/migration-access-payload-slots/analysis.md
+migration-access-binding-failure,96,48,experiments/proto/migration-access-binding-failure/README.md,experiments/proto/migration-access-binding-failure/analysis.md
+migration-access-payload-rollback,96,48,experiments/proto/migration-access-payload-rollback/README.md,experiments/proto/migration-access-payload-rollback/analysis.md
+migration-access-preparation-claim,96,48,experiments/proto/migration-access-preparation-claim/README.md,experiments/proto/migration-access-preparation-claim/analysis.md
+migration-access-claim-reservation-failure,64,32,experiments/proto/migration-access-claim-reservation-failure/README.md,experiments/proto/migration-access-claim-reservation-failure/analysis.md
+migration-access-publication-handoff,64,32,experiments/proto/migration-access-publication-handoff/README.md,experiments/proto/migration-access-publication-handoff/analysis.md
+migration-access-restoration-failure,96,48,experiments/proto/migration-access-restoration-failure/README.md,experiments/proto/migration-access-restoration-failure/analysis.md
+migration-access-restoration-recovery,64,32,experiments/proto/migration-access-restoration-recovery/README.md,experiments/proto/migration-access-restoration-recovery/analysis.md
+migration-access-recovery-retry,64,32,experiments/proto/migration-access-recovery-retry/README.md,experiments/proto/migration-access-recovery-retry/analysis.md
+"
+px2-payload-series-close-20261011.tar.gz:artifact-counts,0,json,regular_files,18
+px2-payload-series-close-20261011.tar.gz:artifact-counts,0,json,member_bytes,148607
+px2-payload-series-close-20261011.tar.gz:artifact-counts,0,json,extensions..gz,18

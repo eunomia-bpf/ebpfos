@@ -1,0 +1,42 @@
+member,line_in_preview,record,key,value
+proto-printk-sequence-verified-steps-20261011-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-printk-sequence-verified-steps-20261011-01/qemu.log.gz,1,json_log_field,rc,0
+proto-printk-sequence-verified-steps-20261011-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-printk-sequence-verified-steps-20261011-01/compiler.log.gz,1,json_log_field,rc,0
+proto-printk-sequence-verified-steps-20261011-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-printk-sequence-verified-steps-20261011-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=prb_next_reserve_seq"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/source.bc""], ""rc"": 0}"
+proto-printk-sequence-verified-steps-20261011-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-printk-sequence-verified-steps-20261011-01/source-extraction.log.gz,1,field,func,"prb_next_reserve_seq"","
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,342,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,345,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,659,observation,text,"!317 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !318}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1459,observation,text,"!1117 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1118}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1555,observation,text,"!1213 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1214}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1573,observation,text,"!1231 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1232}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1687,observation,text,"!1345 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1954,observation,text,"!1612 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1986,observation,text,"!1644 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,1992,observation,text,"!1650 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,5870,observation,text,"!5528 = !{i32 0, i32 4133, !""struct rc.error"", !1675}"
+proto-printk-sequence-verified-steps-20261011-01/source-ir.log.gz,8381,observation,text,"!8039 = !DIDerivedType(tag: DW_TAG_member, name: ""fail"", scope: !8028, file: !7752, line: 98, baseType: !7770, size: 64, offset: 640)"
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/shape""], ""rc"": 1}"
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,1,json_log_field,rc,1
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:3:
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,6,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:138:73: error: member access into incomplete type 'llvm::InlineAsm'
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,12,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:139:27: error: incomplete type 'llvm::InlineAsm' named in nested name specifier
+proto-printk-sequence-verified-steps-20261011-01/shape-build.log.gz,18,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:139:50: error: member access into incomplete type 'llvm::InlineAsm'
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/printk-sequence-verified-steps/run.py"", line 22, in main"
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/printk-sequence-verified-steps/run.py"", line 10, in command"
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,7,observation,text,RuntimeError: shape-build: In file included from /workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:3:
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,8,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,11,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:138:73: error: member access into incomplete type 'llvm::InlineAsm'
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,17,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:139:27: error: incomplete type 'llvm::InlineAsm' named in nested name specifier
+proto-printk-sequence-verified-steps-20261011-01/failure.log.gz,23,observation,text,/workspaces/repository/results/proto-printk-sequence-verified-steps-20261011-01/work/sources/printk-sequence-verified-steps/shape.cpp:139:50: error: member access into incomplete type 'llvm::InlineAsm'
+proto-printk-sequence-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,regular_files,15
+proto-printk-sequence-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,member_bytes,531888
+proto-printk-sequence-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,extensions..gz,15

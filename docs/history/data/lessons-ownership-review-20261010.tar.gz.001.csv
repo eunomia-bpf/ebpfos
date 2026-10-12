@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+lessons-ownership-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,inventory.length,904
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.delta_commits,34
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.design_revisions,44
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.era_commits,1904
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.expanded_bytes_including_designs,71377001
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.history_files,830
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.history_markdown,438
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.idiom_files,30
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.parent_commits,4962
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.source,aed5879e4ae13df4af505af0f75903d07ce84582
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.tar_members_expanded,0
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.abandoned,63
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.asm,22427
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.failed,1130
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.memory,2192
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.native,14743
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.pending,1452
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.regression,496
+lessons-ownership-review-20261010/source-inventory.json.gz,0,json,metadata.term_counts.verifier,21210
+lessons-ownership-review-20261010.tar.gz:artifact-counts,0,json,regular_files,2
+lessons-ownership-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,247083
+lessons-ownership-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2

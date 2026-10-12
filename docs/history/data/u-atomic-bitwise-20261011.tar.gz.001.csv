@@ -1,0 +1,489 @@
+member,line_in_preview,record,key,value
+u-atomic-bitwise-20261011/invalid-argument.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-core-next/invalid"", ""/workspaces/repository/.build/u-percpu-core-next/release-new/driver.bc"", ""/workspaces/repository/.build/u-percpu-core-next/invalid.bc""], ""rc"": 0}"
+u-atomic-bitwise-20261011/invalid-argument.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,.length,34
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[0].case,old_word
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[0].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[0].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[1].case,renamed
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[1].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[1].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[2].case,region
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[2].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[2].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[3].case,atomic_and
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[3].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[3].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[4].case,atomic_xor
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[4].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[4].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[5].case,scalar_or
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[5].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[5].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[6].case,scalar_and
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[6].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[6].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[7].case,scalar_xor
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[7].transformed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[7].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[8].case,scalar_unknown_source
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[8].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[8].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[9].case,scalar_wrong_extent
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[9].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[9].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[10].case,scalar_mmio
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[10].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[10].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[11].case,scalar_escape
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[11].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[11].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[12].case,retry_load
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[12].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[12].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[13].case,retry_store
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[13].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[13].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[14].case,retry_call
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[14].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[14].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[15].case,retry_fence
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[15].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[15].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[16].case,retry_asm
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[16].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[16].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[17].case,different_mask
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[17].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[17].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[18].case,different_update
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[18].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[18].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[19].case,different_pointer
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[19].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[19].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[20].case,weak
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[20].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[20].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[21].case,ordering
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[21].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[21].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[22].case,scope
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[22].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[22].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[23].case,alignment
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[23].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[23].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[24].case,nonvolatile
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[24].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[24].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[25].case,atomic_load
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[25].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[25].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[26].case,raw_scalar
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[26].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[26].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[27].case,unknown_source
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[27].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[27].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[28].case,unknown_layout
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[28].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[28].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[29].case,unsigned_counter
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[29].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[29].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[30].case,after_attempt_effect
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[30].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[30].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[31].case,success_escapes
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[31].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[31].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[32].case,wrong_exit_word
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[32].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[32].passed,true
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[33].case,no_source_origin
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[33].transformed,false
+u-atomic-bitwise-20261011/host-final.json.gz,0,json,[33].passed,true
+u-atomic-bitwise-20261011/new-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-percpu-core-next/release-new/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-bitwise-20261011/new-ir.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/new-ir.log.gz,70,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !11, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,command.length,3
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,command[0],llvm-diff-18
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,command[1],/workspaces/repository/.build/u-percpu-core-next/invalid.bc
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,command[2],/workspaces/repository/.build/u-percpu-core-next/invalid-replay.bc
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,rc,0
+u-atomic-bitwise-20261011/replay-tool-equivalence.json.gz,0,json,scope,generic CLI mutation produces the exact measured negative IR; no new KVM run
+u-atomic-bitwise-20261011/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/experiments/u-imports/atomic-retry-execute.cpp"", ""/workspaces/repository/.build/u-percpu-core-next/native-source.o"", ""/workspaces/repository/.build/u-atomic-retry/replay/irq_work_claim-native.o"", ""/workspaces/repository/.build/u-atomic-retry/replay/ring_buffer_record_off-native.o"", ""-pthread"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/native""], ""rc"": 0}"
+u-atomic-bitwise-20261011/native-build.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/kernel-build.log.gz,28,repeated_observation,occurrences,4
+u-atomic-bitwise-20261011/kernel-build.log.gz,28,repeated_observation,last_source_line,105
+u-atomic-bitwise-20261011/kernel-build.log.gz,28,observation,text,Error in reading or end of file.
+u-atomic-bitwise-20261011/kernel-build.log.gz,104,observation,text,Enable full Section mismatch analysis (DEBUG_SECTION_MISMATCH) [N/y/?] (NEW)
+u-atomic-bitwise-20261011/kernel-build.log.gz,107,observation,text,Make section mismatch errors non-fatal (SECTION_MISMATCH_WARN_ONLY) [N/y/?] n
+u-atomic-bitwise-20261011/kernel-build.log.gz,236,observation,text,CC      kernel/panic.o
+u-atomic-bitwise-20261011/kernel-build.log.gz,1764,observation,text,CC      arch/x86/boot/compressed/error.o
+u-atomic-bitwise-20261011/kernel-build.log.gz,1784,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#19)
+u-atomic-bitwise-20261011/old-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-core-next/release-old/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/old.o""], ""rc"": 0}"
+u-atomic-bitwise-20261011/old-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/old-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-bitwise-20261011/old-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-bitwise-20261011/old-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-bitwise-20261011/old-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-percpu-core-next/release-old/driver.bc"", ""-o"", ""-""], ""rc"": 0}"
+u-atomic-bitwise-20261011/old-ir.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/old-ir.log.gz,94,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !11, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv.length,16
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[2],-cpu
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[3],host
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[4],-smp
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[5],4
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[6],-m
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[7],1024
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[8],-kernel
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[10],-initrd
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-core-next/bitwise-stock-load-initramfs.gz
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[12],-append
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[14],-nographic
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-bitwise-20261011/bitwise-stock-load-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,.length,6
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].arm,old
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].body_instructions,24
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].guest,stock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].rc,-7
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].errno,7
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].load_instructions,28
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].global_functions,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].verifier_summary,processed 81930 insns (limit 1000000) max_states_per_insn 4 total_states 823 peak_states 823 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].verifier_message,The sequence of 8193 jumps is too complex.
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[0].global_safe,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].arm,new
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].body_instructions,5
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].guest,stock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].rc,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].errno,22
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].load_instructions,9
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].global_functions,2
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].verifier_summary,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].verifier_message,
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[1].global_safe,true
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].arm,invalid
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].body_instructions,5
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].guest,stock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].rc,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].errno,22
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].load_instructions,8
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].global_functions,2
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].verifier_summary,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].verifier_message,
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[2].global_safe,true
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].arm,old
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].body_instructions,24
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].guest,l1
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].rc,-7
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].errno,7
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].load_instructions,28
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].global_functions,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].verifier_summary,processed 81930 insns (limit 1000000) max_states_per_insn 4 total_states 823 peak_states 823 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].verifier_message,The sequence of 8193 jumps is too complex.
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[3].global_safe,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].arm,new
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].body_instructions,5
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].guest,l1
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].rc,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].errno,22
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].load_instructions,9
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].global_functions,2
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].verifier_summary,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].verifier_message,
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[4].global_safe,true
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].arm,invalid
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].body_instructions,5
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].guest,l1
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].executed,false
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].rc,-22
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].errno,22
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].stage,load
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].load_instructions,8
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].global_functions,0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].verifier_summary,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].verifier_message,arg#0 is expected to be non-NULL
+u-atomic-bitwise-20261011/verdicts.json.gz,0,json,[5].global_safe,false
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv.length,16
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[2],-cpu
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[3],host
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[4],-smp
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[5],4
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[6],-m
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[7],1024
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[8],-kernel
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[10],-initrd
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-core-next/bitwise-native-initramfs.gz
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[12],-append
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[14],-nographic
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-bitwise-20261011/bitwise-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-bitwise-20261011/invalid-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-core-next/invalid.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/invalid.o""], ""rc"": 0}"
+u-atomic-bitwise-20261011/invalid-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/invalid-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-bitwise-20261011/invalid-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-bitwise-20261011/invalid-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-bitwise-20261011/host-final.log.gz,1,observation,text,old_word PASS
+u-atomic-bitwise-20261011/host-final.log.gz,2,observation,text,renamed PASS
+u-atomic-bitwise-20261011/host-final.log.gz,3,observation,text,region PASS
+u-atomic-bitwise-20261011/host-final.log.gz,4,observation,text,atomic_and PASS
+u-atomic-bitwise-20261011/host-final.log.gz,5,observation,text,atomic_xor PASS
+u-atomic-bitwise-20261011/host-final.log.gz,6,observation,text,scalar_or PASS
+u-atomic-bitwise-20261011/host-final.log.gz,7,observation,text,scalar_and PASS
+u-atomic-bitwise-20261011/host-final.log.gz,8,observation,text,scalar_xor PASS
+u-atomic-bitwise-20261011/host-final.log.gz,9,observation,text,scalar_unknown_source PASS
+u-atomic-bitwise-20261011/host-final.log.gz,10,observation,text,scalar_wrong_extent PASS
+u-atomic-bitwise-20261011/host-final.log.gz,11,observation,text,scalar_mmio PASS
+u-atomic-bitwise-20261011/host-final.log.gz,12,observation,text,scalar_escape PASS
+u-atomic-bitwise-20261011/host-final.log.gz,13,observation,text,retry_load PASS
+u-atomic-bitwise-20261011/host-final.log.gz,14,observation,text,retry_store PASS
+u-atomic-bitwise-20261011/host-final.log.gz,15,observation,text,retry_call PASS
+u-atomic-bitwise-20261011/host-final.log.gz,16,observation,text,retry_fence PASS
+u-atomic-bitwise-20261011/host-final.log.gz,17,observation,text,retry_asm PASS
+u-atomic-bitwise-20261011/host-final.log.gz,18,observation,text,different_mask PASS
+u-atomic-bitwise-20261011/host-final.log.gz,19,observation,text,different_update PASS
+u-atomic-bitwise-20261011/host-final.log.gz,20,observation,text,different_pointer PASS
+u-atomic-bitwise-20261011/host-final.log.gz,21,observation,text,weak PASS
+u-atomic-bitwise-20261011/host-final.log.gz,22,observation,text,ordering PASS
+u-atomic-bitwise-20261011/host-final.log.gz,23,observation,text,scope PASS
+u-atomic-bitwise-20261011/host-final.log.gz,24,observation,text,alignment PASS
+u-atomic-bitwise-20261011/host-final.log.gz,25,observation,text,nonvolatile PASS
+u-atomic-bitwise-20261011/host-final.log.gz,26,observation,text,atomic_load PASS
+u-atomic-bitwise-20261011/host-final.log.gz,27,observation,text,raw_scalar PASS
+u-atomic-bitwise-20261011/host-final.log.gz,28,observation,text,unknown_source PASS
+u-atomic-bitwise-20261011/host-final.log.gz,29,observation,text,unknown_layout PASS
+u-atomic-bitwise-20261011/host-final.log.gz,30,observation,text,unsigned_counter PASS
+u-atomic-bitwise-20261011/host-final.log.gz,31,observation,text,after_attempt_effect PASS
+u-atomic-bitwise-20261011/host-final.log.gz,32,observation,text,success_escapes PASS
+u-atomic-bitwise-20261011/host-final.log.gz,33,observation,text,wrong_exit_word PASS
+u-atomic-bitwise-20261011/host-final.log.gz,34,observation,text,no_source_origin PASS
+u-atomic-bitwise-20261011/host-final.log.gz,35,observation,text,34 atomic retry controls PASS
+u-atomic-bitwise-20261011/differential.json.gz,0,json,function,__acpi_release_global_lock
+u-atomic-bitwise-20261011/differential.json.gz,0,json,sequential_cases,4096
+u-atomic-bitwise-20261011/differential.json.gz,0,json,concurrent_rounds,32
+u-atomic-bitwise-20261011/differential.json.gz,0,json,concurrent_calls_per_arm,8192
+u-atomic-bitwise-20261011/differential.json.gz,0,json,differences,0
+u-atomic-bitwise-20261011/new-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-core-next/release-new/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/new.o""], ""rc"": 0}"
+u-atomic-bitwise-20261011/new-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/new-codegen.log.gz,1,field,mtriple,"bpf"","
+u-atomic-bitwise-20261011/new-codegen.log.gz,1,field,mcpu,"v3"","
+u-atomic-bitwise-20261011/new-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv.length,7
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[0],make
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[1],-C
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[2],kernel
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[3],O=/workspaces/repository/.build/u-percpu-symbols/kernel
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[4],-j8
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[5],VMLINUX_PERCPU_LAYOUT=1
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,argv[6],bzImage
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,rc,0
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,base,743b4ca42
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,patch,ef7172974
+u-atomic-bitwise-20261011/kernel-build-command.json.gz,0,json,build_number,19
+u-atomic-bitwise-20261011/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-percpu-core-next/native-source.bc"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/native-source.o""], ""rc"": 0}"
+u-atomic-bitwise-20261011/native-codegen.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-atomic-bitwise-20261011/native-codegen.log.gz,1,field,filetype,"obj"","
+u-atomic-bitwise-20261011/old-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-percpu-core-next/release-old/types.bc"", ""--entry"", ""__acpi_release_global_lock"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-percpu-core-next/release-old/driver.bc""], ""rc"": 0}"
+u-atomic-bitwise-20261011/old-driver.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv.length,16
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[2],-cpu
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[3],host
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[4],-smp
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[5],4
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[6],-m
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[7],1024
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[8],-kernel
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[10],-initrd
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-core-next/bitwise-l1-load-initramfs.gz
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[12],-append
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[14],-nographic
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-bitwise-20261011/bitwise-l1-load-command.json.gz,0,json,image_sha256,0f93eabf59c00c76ea4d5ee8cdfd20f3b60e58beb6ea9275480eb4470cb8b3a0
+u-atomic-bitwise-20261011/identities.json.gz,0,json,.length,12
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[0].path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[0].sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[1].path,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[1].sha256,0f93eabf59c00c76ea4d5ee8cdfd20f3b60e58beb6ea9275480eb4470cb8b3a0
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[2].path,/workspaces/repository/.build/u-percpu-area-effects/tools/memory.so
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[2].sha256,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[3].path,/workspaces/repository/.build/u-percpu-core-next/tools/memory.so
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[3].sha256,ef6da78bc053984f8d04e5873047b908d1a91daf429703c80f649d1620b12848
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[4].path,/workspaces/repository/.build/u-percpu-symbols/driver
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[4].sha256,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[5].path,/workspaces/repository/.build/u-atomic-retry/replay/loader
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[5].sha256,ed974560e8a50c1747d5b63e1f2e342c7778e87356068bb29a47277c6b7e9238
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[6].path,/workspaces/repository/.build/u-percpu-core-next/native
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[6].sha256,4a66189fb97c9a5790bf6a91b23358bf344fc4b1cbec79ab048ace46ad14bc76
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[7].path,/workspaces/repository/.build/u-percpu-core-next/bpf
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[7].sha256,d94a5d0fd906fa0d77bc883fec91b3fac081423f45b391a2d0ec8459f34a9960
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[8].path,/workspaces/repository/.build/u-percpu-core-next/old.o
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[8].sha256,acbe13693e7c477a7e26f46e793711d9bd456e487659b98d7793027a06f640ff
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[9].path,/workspaces/repository/.build/u-percpu-core-next/new.o
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[9].sha256,235a1e8882bb25fbc0117398a36ff1835a0b35ce7d0846d1638280fd869c3563
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[10].path,/workspaces/repository/.build/u-percpu-core-next/invalid.o
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[10].sha256,d74d2c5589b12a1d56fdd2556dfd6808ced5b39152cea06301e168aaf2f323ba
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[11].path,/workspaces/repository/.build/u-percpu-core-next/retries/1841.bc
+u-atomic-bitwise-20261011/identities.json.gz,0,json,[11].sha256,db7fb5e6ff06fdc72ea7c3fcaacea7d45d40bf1ef7854f8838aaadc553293135
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv.length,16
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[2],-cpu
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[3],host
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[4],-smp
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[5],4
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[6],-m
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[7],1024
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[8],-kernel
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[10],-initrd
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-percpu-core-next/bitwise-bpf-initramfs.gz
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[12],-append
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[14],-nographic
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-atomic-bitwise-20261011/bitwise-bpf-command.json.gz,0,json,image_sha256,0f93eabf59c00c76ea4d5ee8cdfd20f3b60e58beb6ea9275480eb4470cb8b3a0
+u-atomic-bitwise-20261011/new-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-percpu-symbols/driver"", ""--input"", ""/workspaces/repository/.build/u-percpu-core-next/release-new/types.bc"", ""--entry"", ""__acpi_release_global_lock"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/u-percpu-core-next/release-new/driver.bc""], ""rc"": 0}"
+u-atomic-bitwise-20261011/new-driver.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/host.json.gz,0,json,.length,34
+u-atomic-bitwise-20261011/host.json.gz,0,json,[0].case,old_word
+u-atomic-bitwise-20261011/host.json.gz,0,json,[0].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[0].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[1].case,renamed
+u-atomic-bitwise-20261011/host.json.gz,0,json,[1].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[1].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[2].case,region
+u-atomic-bitwise-20261011/host.json.gz,0,json,[2].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[2].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[3].case,atomic_and
+u-atomic-bitwise-20261011/host.json.gz,0,json,[3].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[3].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[4].case,atomic_xor
+u-atomic-bitwise-20261011/host.json.gz,0,json,[4].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[4].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[5].case,scalar_or
+u-atomic-bitwise-20261011/host.json.gz,0,json,[5].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[5].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[6].case,scalar_and
+u-atomic-bitwise-20261011/host.json.gz,0,json,[6].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[6].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[7].case,scalar_xor
+u-atomic-bitwise-20261011/host.json.gz,0,json,[7].transformed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[7].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[8].case,scalar_unknown_source
+u-atomic-bitwise-20261011/host.json.gz,0,json,[8].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[8].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[9].case,scalar_wrong_extent
+u-atomic-bitwise-20261011/host.json.gz,0,json,[9].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[9].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[10].case,scalar_mmio
+u-atomic-bitwise-20261011/host.json.gz,0,json,[10].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[10].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[11].case,scalar_escape
+u-atomic-bitwise-20261011/host.json.gz,0,json,[11].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[11].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[12].case,retry_load
+u-atomic-bitwise-20261011/host.json.gz,0,json,[12].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[12].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[13].case,retry_store
+u-atomic-bitwise-20261011/host.json.gz,0,json,[13].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[13].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[14].case,retry_call
+u-atomic-bitwise-20261011/host.json.gz,0,json,[14].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[14].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[15].case,retry_fence
+u-atomic-bitwise-20261011/host.json.gz,0,json,[15].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[15].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[16].case,retry_asm
+u-atomic-bitwise-20261011/host.json.gz,0,json,[16].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[16].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[17].case,different_mask
+u-atomic-bitwise-20261011/host.json.gz,0,json,[17].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[17].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[18].case,different_update
+u-atomic-bitwise-20261011/host.json.gz,0,json,[18].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[18].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[19].case,different_pointer
+u-atomic-bitwise-20261011/host.json.gz,0,json,[19].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[19].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[20].case,weak
+u-atomic-bitwise-20261011/host.json.gz,0,json,[20].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[20].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[21].case,ordering
+u-atomic-bitwise-20261011/host.json.gz,0,json,[21].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[21].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[22].case,scope
+u-atomic-bitwise-20261011/host.json.gz,0,json,[22].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[22].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[23].case,alignment
+u-atomic-bitwise-20261011/host.json.gz,0,json,[23].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[23].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[24].case,nonvolatile
+u-atomic-bitwise-20261011/host.json.gz,0,json,[24].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[24].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[25].case,atomic_load
+u-atomic-bitwise-20261011/host.json.gz,0,json,[25].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[25].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[26].case,raw_scalar
+u-atomic-bitwise-20261011/host.json.gz,0,json,[26].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[26].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[27].case,unknown_source
+u-atomic-bitwise-20261011/host.json.gz,0,json,[27].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[27].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[28].case,unknown_layout
+u-atomic-bitwise-20261011/host.json.gz,0,json,[28].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[28].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[29].case,unsigned_counter
+u-atomic-bitwise-20261011/host.json.gz,0,json,[29].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[29].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[30].case,after_attempt_effect
+u-atomic-bitwise-20261011/host.json.gz,0,json,[30].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[30].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[31].case,success_escapes
+u-atomic-bitwise-20261011/host.json.gz,0,json,[31].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[31].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[32].case,wrong_exit_word
+u-atomic-bitwise-20261011/host.json.gz,0,json,[32].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[32].passed,true
+u-atomic-bitwise-20261011/host.json.gz,0,json,[33].case,no_source_origin
+u-atomic-bitwise-20261011/host.json.gz,0,json,[33].transformed,false
+u-atomic-bitwise-20261011/host.json.gz,0,json,[33].passed,true
+u-atomic-bitwise-20261011/bpf-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/u-imports/atomic-retry-execute.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-pthread"", ""-o"", ""/workspaces/repository/.build/u-percpu-core-next/bpf""], ""rc"": 0}"
+u-atomic-bitwise-20261011/bpf-build.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011/native-wrapper.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-atomic-retry/replay/wrapper"", ""/workspaces/repository/.build/u-percpu-core-next/retries/1841.bc"", ""__acpi_release_global_lock"", ""native"", ""/workspaces/repository/.build/u-percpu-core-next/native-source.bc""], ""rc"": 0}"
+u-atomic-bitwise-20261011/native-wrapper.log.gz,1,json_log_field,rc,0
+u-atomic-bitwise-20261011.tar.gz:artifact-counts,0,json,regular_files,84
+u-atomic-bitwise-20261011.tar.gz:artifact-counts,0,json,member_bytes,1236737
+u-atomic-bitwise-20261011.tar.gz:artifact-counts,0,json,extensions..gz,84

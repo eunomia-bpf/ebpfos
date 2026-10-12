@@ -1,0 +1,347 @@
+member,line_in_preview,record,key,value
+lessons-contracts-and-pending-state-review-20261010/check-document-scope.json.gz,0,json,publication_source,08d51ac49038ec8b08739fdacd5476b6f0571606
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses.length,30
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[0],docs/history/data/lessons-pointer-and-carry-review-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[1],docs/history/data/m2-u-provider-pinned-20261004.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[2],docs/history/data/m3-exact-forwarding-20261004.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[3],docs/history/data/p-assembly-inputs-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[4],docs/history/data/p-assembly-inputs-20261010.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[5],docs/history/data/p-atomic-access-align-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[6],docs/history/data/p-atomic-regions-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[7],docs/history/data/p-byte-flags-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[8],docs/history/data/p-vector-phis-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[9],docs/history/data/proto-bpf-loop-record-nonnull-work-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[10],docs/history/data/proto-bpf-loop-record-pointer-smaller-bounds-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[11],docs/history/data/proto-bpf-record-pointer-nonnull-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[12],docs/history/data/px1-drain-cross-component-20261010a.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[13],docs/history/data/px1-wait-transfer-pending-wake-20261010a.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[14],docs/history/data/px1-wait-transfer-pending-wake-20261010b.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[15],docs/history/data/px3-inc-dec-carry-consumer-20261010-01.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[16],docs/history/data/px3-multiply-full-product-sign-20261010-01.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[17],docs/history/data/px3-mulx-overlapping-registers-20261010-01.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[18],docs/history/data/sc-guarded-objects-20261010.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[19],docs/history/data/sc-producer-sites-20261010.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[20],docs/history/data/v-forward-reads-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[21],docs/history/data/v-integer-input-reads-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[22],docs/history/data/v-local-pointer-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[23],docs/history/data/v-read-copy-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[24],docs/history/data/v-read-results-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[25],docs/history/data/v-read-uses-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[26],docs/history/data/v-record-forward-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[27],docs/history/data/v-scalar-read-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[28],docs/history/data/v-type-forward-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,complete_changed_analyses[29],docs/history/data/v-type-views-20261009.tar.gz.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,unique_complete_paragraphs,191
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,paragraphs.length,191
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,inventory_documents_excluded_from_whole_analysis_reading.length,2
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,inventory_documents_excluded_from_whole_analysis_reading[0],docs/history/data/INDEX.md
+lessons-contracts-and-pending-state-review-20261010/changed-data-analysis-scope.json.gz,0,json,inventory_documents_excluded_from_whole_analysis_reading[1],docs/history/data/RETIREMENT.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,removed_publication_lesson_files.length,1
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,removed_publication_lesson_files[0],bzhi-index-domain-and-defined-flags.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/spindle-write-only-fixtures.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/optional-junit-file-attribute.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-contracts-and-pending-state-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.source,e12f6f9a02e01f459ebcdd96a27c92565ff589ba
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.base,7399801f73de09f585629462d0f3e03dcbfbfd6b
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,65
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7370
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4312
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13018
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3469
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6255588034
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,129
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,records.length,13050
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,chronology.length,7370
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,65
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],3071129d41ceaf44330bf145e06d65878e33e462 2026-10-10 docs: record August boot reservation and direct-map permission obligations
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],15189f1be39d721e2de0d6b0faeb136bb23910e1 2026-10-10 docs(data): resolve pinned provider stages and interrupted inventory
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],79ef9dd9eb59baf9070c837e2f0445e812c538a3 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],59461909bfcfabbd51055798ec328e3604585b2e 2026-10-10 docs: complete global pointer dispatch verification lesson
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],488280d7d1cab15012dd8e51d7b546149904b4c6 2026-10-10 data: recover historical schemas for forwarded and integer reads
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],8b7abdf6d22ff93e998b0001ac12cf20cf6f8c41 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],17631a4aaa9f474798c680d03795b4f75ab3e534 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],c2d90e14d6d1f1ddeb042b62738e6ec5358ed07d 2026-10-10 docs: distinguish August donor unmapping from physical reclamation
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],b3793d4e3100c684b67973c164c2efd0484b070c 2026-10-10 proto: isolate stock nonnull record-pointer verification
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],de906c9855e0413e9ecce535d3c630db2bc5f671 2026-10-10 data: index forwarded and integer read schema recovery
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],4ed635675add2aff02d6ab6708458df602c02af3 2026-10-10 WK retire pushed 28-leaf checkpoint objects and borrowed units
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],d9971a5c124c6e6f29d2301cdeedf7b76540222f 2026-10-10 data: retire aged forwarded and integer read archives
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],dc248ac294188c9bf25e73211d79886b02224e23 2026-10-10 proto: measure cross-component drain and early old entry
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],b82bb225de97048e491ee0aed52ee938f5ca2629 2026-10-10 docs(data): resolve exact pointer-forwarding census hold
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],9db0f00a9db1f1aace464d36145539263c7ec9db 2026-10-10 data: record forwarded and integer read retirements
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],0cd87d1963a9bf7aa03b886f9235542adb3696f3 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],03d9ed5f7f46698be0d6962ef3dacbe762c5b5fe 2026-10-10 docs: scope August nolibc continuation and dirty handoff identities
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],7320e95ab3b8ef53f9c9673a9b0712b3bf2c2f36 2026-10-10 docs: separate ELF literal storage and access contract traps
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],c66bd7de3f9955368f138fe4c5258167fefd74f5 2026-10-10 Prototype full multiply products and signed overflow flags
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],3a61d7000170784e7eff34c6f2e33d07ac7dab57 2026-10-10 data: recover local-pointer record-forward and read-view table schemas
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],c0441d523d9d5e84c4355fa8fe9b00a0ffe14268 2026-10-10 docs(data): record nonnull admission and cross-component drain controls
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],e358eff5ba21027f7e1ba5f942ff64a296dc8749 2026-10-10 P: restore assembly relocation inputs for the WK image batch
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],8b9a4c1d0c9cddddd3e53468f25b5c5025f3cdac 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],267291504fb039f4af5ec72066540d47cd7b6299 2026-10-10 docs: checkpoint August boot memory and application history audit
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],2213c7f87ac3ffddb5b92688742c04f2313ba791 2026-10-10 data: index local-pointer record-forward and read-view schemas
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],d346ce7b4e5d33e95cf38a04b1586c9486f67658 2026-10-10 data: retire local-pointer record-forward and read-view raw
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],a9faafa237fdb35c27794c8a57b6f44d4ed155fe 2026-10-10 data: record local-pointer record-forward and read-view retirements
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],bc3447b1a69cc2cd627eeeeb1a8cee49f216cf61 2026-10-10 docs: separate dispatcher determinism and metadata API traps
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],844cb49138d4b8a33bc95fc63856e3dff11a95c5 2026-10-10 docs(data): journal provider and forwarding retirements
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],38504e966ab22cb44111653459934f1997d60fac 2026-10-10 docs: complete independent carry and downstream flag lessons
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],39291e477913002e3fef5d9e515b4fa972eab1d4 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],e7755618543bd570f3c3bd59c229802e106945b0 2026-10-10 data: resolve saved read-copy result-use and scalar-read schemas
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],5c9e4b00db39ed4ac5e4da04c237d31d880d8f24 2026-10-10 data: index saved read-copy result-use and scalar-read schemas
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],af7975205fc8cdc34c66d36782d8dab949a5f6de 2026-10-10 docs(data): retain finalized assembly archive and nonnull work failure
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],c37d2d87de68d43e0095e14629d27486bfd46432 2026-10-10 data: retire saved read-copy result-use and scalar-read raw
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],63501a0f43b1b60c3b33fdbccbeaca8dc8488926 2026-10-10 docs: separate provider parser failure from interface mismatch
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],3e4186cba74d847dec8e6097ffb56c6d2a7f7a8a 2026-10-10 docs: separate rollback observations and complete drain dependency lesson
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],23a19552751496bec06f2900e3371b8a110d25d2 2026-10-10 data: record read-copy result-use and scalar-read retirements
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],011916193d76ded51122722838880dcc368bf72d 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],71771cc741940c7e148b22d322d3592af20f8310 2026-10-10 docs(data): retain failed pending-wake module attempt
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],6472662cca6342c539cab480cf9b8a6ae9054bdd 2026-10-10 proto: measure nonnull contract impact on loop caller work
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],80d73e3b99cfed0eacf353f0ba299d4116d8fae7 2026-10-10 docs: update October 1–6 provider and forwarding coverage
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],73732c427baf460438411e1f0cb738c4baa622a4 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],6038bc7782a040b8a9c1af2531fa411a5d16a213 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],b9b643248ad61fc03377a8619ed4687e4fbb606e 2026-10-10 docs: distinguish per-CPU variadic slots from active call storage
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],a69032b6458d33cf12e2381c18089603c084fa7c 2026-10-10 docs(data): record vector-PHI baseline preparation
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],1a70ab94a0ab2f98fecd0f90bb1b118f5ecb14bd 2026-10-10 docs: complete void-pointee and LLVM metadata-copy lessons
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],57c268366f17425eeb237814e5c80ed2824d2a13 2026-10-10 wk: publish complete compilation delta and audited blocker ranks
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],e5131f3cba2501c00a830e1028c0e03a49b551ab 2026-10-10 docs: link split compiler traps and retain queued-measurement scope
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],f28a3d2905bd9bb18bac9750b3269970a099b566 2026-10-10 data: recover nested atomic guest evidence and P table schemas
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],054c478be1aa8b2454b7aef6c97b9d1627737326 2026-10-10 docs: trace August pointer projections and incomplete runtime state transfer
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],d2a6de30c2868565fdc22162467f0a4b174de338 2026-10-10 data: index nested atomic KVM and P schema recovery
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],7511f6a499aca218c77af313bc690d5b00bc0e40 2026-10-10 data: retire P alignment region and byte-flag archives after evidence push
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],ef83247c7cd3e5cd0b1f3e5eea7e0e07bc37b14b 2026-10-10 docs: checkpoint August variadic and pointer lowering history audit
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],a176588cc9e8b8e9dc86edbbe592a667ed24d40c 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],152f2cb0eed9cb28094db20d706e08a855fe3adf 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],c323d9559f0b67e12d2a6ec3792d44b1881aae24 2026-10-10 proto: retain early wake state during wait entry transfer
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],94f3fef1ab90a1a371698a2f53d0aa188d5b1a86 2026-10-10 data: record P alignment region and byte-flag raw retirement
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],5861a6ec94a658fe0a712eee7377c5c931fa5813 2026-10-10 Prototype MULX input snapshots and overlapping destinations
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],e630a91a9aa79f83ae3ed04d7e6db12673b76fcf 2026-10-10 docs: record V P raw retirement and nested atomic evidence recovery
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],f9edc434e861c749978dba32f0467facbf18bc5f 2026-10-10 docs: publish pointer carry and literal-storage history review with CSV
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],c4b171394d3e43c7f2f666a6822452b641b0a623 2026-10-10 docs: restore seven lesson index omissions by hand
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],4ed45630086fda29ece150afe510e5e4561f698f 2026-10-10 sc: identify distinct core callback source contracts
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],de718c50cda40965294f13b7588993d67c1b07f9 2026-10-10 docs: record completed pointer and carry lessons lane checkpoint
+lessons-contracts-and-pending-state-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],e12f6f9a02e01f459ebcdd96a27c92565ff589ba 2026-10-10 docs: record GEP index and byte displacement mismatch
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,publication_source,08d51ac49038ec8b08739fdacd5476b6f0571606
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,indexed_lines,1166
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,publication_files,1172
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing.length,6
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[0],docs/lessons/bzhi-index-does-not-wrap-at-register-width.md
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[1],docs/lessons/bzhi-index-domain-and-defined-flags.md
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[2],docs/lessons/mulx-input-snapshot-and-high-destination.md
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[3],docs/lessons/px1-completion-state-transfer.md
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[4],docs/lessons/px1-wait-transfer-pending-wake.md
+lessons-contracts-and-pending-state-review-20261010/publication-membership.json.gz,0,json,missing[5],docs/lessons/px2-nonnull-record-loop-admits-eight-groups.md
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,127,observation,text,data: resolve saved read-copy result-use and scalar-read schemas
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,131,observation,text,data: index saved read-copy result-use and scalar-read schemas
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,139,observation,text,data: retire saved read-copy result-use and scalar-read raw
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,143,observation,text,docs: separate provider parser failure from interface mismatch
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,151,observation,text,data: record read-copy result-use and scalar-read retirements
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,159,observation,text,docs(data): retain failed pending-wake module attempt
+lessons-contracts-and-pending-state-review-20261010/full-delta-bodies.txt.gz,259,observation,text,docs: record GEP index and byte displacement mismatch
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.commit_references,1664
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.completed_lane_files,7
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.design_changes,45
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.document_links_anchors,13965
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.era_commits,4312
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.foreign_dirty_documents_checked_at_publication,0
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.historical_document_targets_unavailable_live,0
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.historical_git_paths,1077
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.historical_raw_paths_missing_not_asserted,2
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.historical_structure_paths,4
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.history_files,13018
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.history_markdown,3469
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.idiom_files,32
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.indexed_live,1171
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.indexed_source,1164
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.later_index_targets_excluded_from_link_scope,1
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.new_lane_files,3
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.parent_commits,7370
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.removed_publication_lesson_files,1
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.removed_source_files_absent_from_index,0
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.required_structure_checked,713
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.source,e12f6f9a02e01f459ebcdd96a27c92565ff589ba
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,metadata.updated_lane_files,4
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,stdout,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,inventory_reader,"from pathlib import Path
+import subprocess,gzip,json
+cut='e12f6f9a02e01f459ebcdd96a27c92565ff589ba'
+base='7399801f73de09f585629462d0f3e03dcbfbfd6b'
+rawdir=Path('results/lessons-contracts-and-pending-state-review-20261010');rawdir.mkdir(exist_ok=True)
+tree=subprocess.check_output(['git','ls-tree','-r',cut,'--','docs/history','docs/idioms'],text=True).splitlines()
+changed=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,cut,'--','docs/history','docs/idioms'],text=True).splitlines())
+reader=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+records=[];details=[];total=0
+for row in tree:
+ meta,path=row.split('\t',1);oid=meta.split()[2]
+ reader.stdin.write((oid+'\n').encode());reader.stdin.flush();size=int(reader.stdout.readline().split()[2]);blob=reader.stdout.read(size);reader.stdout.read(1)
+ if path.endswith('.gz'):
+  try:blob=gzip.decompress(blob)
+  except (OSError,EOFError):pass
+ total+=len(blob)
+ records.append({'path':path,'blob':oid,'expanded_bytes':len(blob)})
+ if path in changed and path.endswith('.md') and '/data/' not in path:
+  details.append({'path':path,'text':blob.decode(errors='replace')})
+ del blob
+reader.stdin.close();reader.wait()
+designs=[]
+for rev in subprocess.check_output(['git','log','--format=%H',cut,'--','docs/design.md'],text=True).splitlines():
+ r=subprocess.run(['git','show',rev+':docs/design.md'],capture_output=True)
+ total+=len(r.stdout);designs.append({'commit':rev,'bytes':len(r.stdout),'exists':r.returncode==0})
+chronology=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',cut],text=True).splitlines()
+delta=subprocess.check_output(['git','log','--reverse','--format=%H %cs %s',base+'..'+cut],text=True).splitlines()
+summary={'source':cut,'base':base,'delta_commits':len(delta),'parent_commits':len(chronology),'era_commits':sum(r.split()[1]>='2026-10-06' for r in chronology),'history_files':sum(r['path'].startswith('docs/history/') for r in records),'history_markdown':sum(r['path'].startswith('docs/history/') and r['path'].endswith('.md') for r in records),'idiom_files':sum(r['path'].startswith('docs/idioms/') for r in records),'design_changes':len(designs),'delta_design_changes':len(subprocess.check_output(['git','log','--format=%H',base+'..'+cut,'--','docs/design.md'],text=True).splitlines()),'expanded_bytes_including_designs':total,'changed_history_idiom_paths':len(changed)}
+inventory={'summary':summary,'records':records,'designs':designs,'chronology':chronology,'delta_chronology':delta}
+(rawdir/'source-inventory.json.gz').write_bytes(gzip.compress(json.dumps(inventory).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-contracts-and-pending-state-summary.json').write_text(json.dumps(summary))
+Path('/tmp/ebpfos-lessons-contracts-and-pending-state-delta.json.gz').write_bytes(gzip.compress(json.dumps(details).encode(),mtime=0))
+Path('/tmp/ebpfos-lessons-source-cutoff.txt').write_text(cut)
+print(json.dumps(summary))
+"
+lessons-contracts-and-pending-state-review-20261010/review-checks.json.gz,0,json,scope,Documentation checks only; no compiler or guest run.
+lessons-contracts-and-pending-state-review-20261010.tar.gz:artifact-counts,0,json,regular_files,8
+lessons-contracts-and-pending-state-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,838185
+lessons-contracts-and-pending-state-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,8

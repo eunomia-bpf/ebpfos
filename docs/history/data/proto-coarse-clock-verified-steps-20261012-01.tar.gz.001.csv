@@ -1,0 +1,468 @@
+member,line_in_preview,record,key,value
+proto-coarse-clock-verified-steps-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-coarse-clock-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.o
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,frozen_sources_equal,true
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,python_parses,true
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,csv_bytes.cases.csv,34527
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,csv_bytes.layout.csv,167
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,csv_bytes.attempts.csv,193
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,csv_bytes.measurements.csv,819
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,csv_bytes.native.csv,18892
+proto-coarse-clock-verified-steps-20261012-01/final-check.json.gz,0,json,aggregates_checked,true
+proto-coarse-clock-verified-steps-20261012-01/assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/assembly.so"", ""-passes=p-x86-lower,verify"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/lowered.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/assembly.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/assembly.so"","
+proto-coarse-clock-verified-steps-20261012-01/assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-coarse-clock-verified-steps-20261012-01/work-archive-check.json.gz,0,json,files,40
+proto-coarse-clock-verified-steps-20261012-01/work-archive-check.json.gz,0,json,compressed_bytes,16845985
+proto-coarse-clock-verified-steps-20261012-01/work-archive-check.json.gz,0,json,expanded_bytes,34476197
+proto-coarse-clock-verified-steps-20261012-01/work-archive-check.json.gz,0,json,all_bytes_match,true
+proto-coarse-clock-verified-steps-20261012-01/work-archive-check.json.gz,0,json,pushed_commit,56ca6db44c5a3e9dd8962580be47a871e08f4178
+proto-coarse-clock-verified-steps-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/control""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,238,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,390,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,559,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !7, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,560,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,567,observation,text,"!10 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,581,observation,text,"!24 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""eadcdcabc1f54e2216f4b03278f28602"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,602,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,604,observation,text,"!47 = distinct !DICompileUnit(language: DW_LANG_C11, file: !48, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,607,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,612,observation,text,"!55 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,934,observation,text,"!377 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !378}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1735,observation,text,"!1178 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1179}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1831,observation,text,"!1274 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1275}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1849,observation,text,"!1292 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1293}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,1963,observation,text,"!1406 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,2230,observation,text,"!1673 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,2262,observation,text,"!1705 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,2268,observation,text,"!1711 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-16.log.gz,6157,observation,text,"!5600 = !{i32 0, i32 4133, !""struct rc.error"", !1736}"
+proto-coarse-clock-verified-steps-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,238,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,390,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,432,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !7, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,433,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,440,observation,text,"!10 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,454,observation,text,"!24 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""eadcdcabc1f54e2216f4b03278f28602"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,475,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,477,observation,text,"!47 = distinct !DICompileUnit(language: DW_LANG_C11, file: !48, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,480,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,484,observation,text,"!54 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,806,observation,text,"!376 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !377}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1607,observation,text,"!1177 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1178}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1703,observation,text,"!1273 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1274}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1721,observation,text,"!1291 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1292}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,1835,observation,text,"!1405 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,2102,observation,text,"!1672 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,2134,observation,text,"!1704 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,2140,observation,text,"!1710 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-1.log.gz,6029,observation,text,"!5599 = !{i32 0, i32 4133, !""struct rc.error"", !1735}"
+proto-coarse-clock-verified-steps-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.o
+proto-coarse-clock-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/compiled-guest/initramfs.gz
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-coarse-clock-verified-steps-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,function,ktime_get_coarse_real_ts64_mg
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,wk_rank,13
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,recorded_compiled_callers,12265
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,wk_ranking,wk-20261011T175901Z
+proto-coarse-clock-verified-steps-20261012-01/input.json.gz,0,json,lowering_plugin,/workspaces/repository/results/wk-20261011T235356Z/compiler/assembly.so.gz
+proto-coarse-clock-verified-steps-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,343,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !7, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,344,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,351,observation,text,"!10 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9b8981aa1b10a739f73a0287839ff32e"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,365,observation,text,"!24 = !DIFile(filename: ""results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""eadcdcabc1f54e2216f4b03278f28602"")"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,386,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,388,observation,text,"!47 = distinct !DICompileUnit(language: DW_LANG_C11, file: !48, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,391,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,394,observation,text,"!53 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,716,observation,text,"!375 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !376}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1517,observation,text,"!1176 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1177}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1613,observation,text,"!1272 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1273}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1631,observation,text,"!1290 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1291}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,1745,observation,text,"!1404 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,2012,observation,text,"!1671 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,2044,observation,text,"!1703 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,2050,observation,text,"!1709 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/ir-0.log.gz,5939,observation,text,"!5598 = !{i32 0, i32 4133, !""struct rc.error"", !1734}"
+proto-coarse-clock-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-coarse-clock-verified-steps-20261012-01/native-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/native-disassembly.log.gz,3,observation,text,/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.o:     file format elf64-x86-64
+proto-coarse-clock-verified-steps-20261012-01/disassembly-16.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/disassembly-16.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/disassembly-16.log.gz,3,observation,text,/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.o:	file format elf64-bpf
+proto-coarse-clock-verified-steps-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-coarse-clock-verified-steps-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-coarse-clock-verified-steps-20261012-01/compiled/1-verifier.log.gz,1958,observation,text,processed 436 insns (limit 1000000) max_states_per_insn 3 total_states 37 peak_states 37 mark_read 0
+proto-coarse-clock-verified-steps-20261012-01/compiled/0-verifier.log.gz,899,observation,text,infinite loop detected at insn 17
+proto-coarse-clock-verified-steps-20261012-01/compiled/0-verifier.log.gz,902,observation,text,processed 112 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,rows,589
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns.length,21
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,589
+proto-coarse-clock-verified-steps-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-coarse-clock-verified-steps-20261012-01/compiled/kernel.log.gz,350,observation,text,"[    1.954268] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-coarse-clock-verified-steps-20261012-01/compiled/kernel.log.gz,357,observation,text,[    1.971285] busybox (68) used greatest stack depth: 13848 bytes left
+proto-coarse-clock-verified-steps-20261012-01/compiled/kernel.log.gz,358,observation,text,[    1.975687] busybox (69) used greatest stack depth: 13808 bytes left
+proto-coarse-clock-verified-steps-20261012-01/compiled/kernel.log.gz,363,observation,text,[    5.565865] control (73) used greatest stack depth: 12904 bytes left
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns.length,7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][6],8
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],300
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1660
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],199808
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][6],21
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],363
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1945
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],199808
+proto-coarse-clock-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][6],21
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],588
+proto-coarse-clock-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,73,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,93,observation,text,libbpf: prog 'clock_entry': BPF program load failed: -EINVAL
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,94,observation,text,libbpf: prog 'clock_entry': failed to load: -EINVAL
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,95,observation,text,libbpf: failed to load object '/0.o'
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,168,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-coarse-clock-verified-steps-20261012-01/compiled/control.log.gz,277,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-coarse-clock-verified-steps-20261012-01/compiled/16-verifier.log.gz,2304,observation,text,processed 501 insns (limit 1000000) max_states_per_insn 2 total_states 46 peak_states 46 mark_read 0
+proto-coarse-clock-verified-steps-20261012-01/disassembly-1.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/disassembly-1.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/disassembly-1.log.gz,3,observation,text,/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.o:	file format elf64-bpf
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,.length,5
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].argv.length,3
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].argv[1],branch
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].argv[2],--show-current
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].rc,0
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].stdout,"main
+"
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[0].stderr,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].argv.length,3
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].argv[1],status
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].argv[2],--short
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].rc,0
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].stdout,"M docs/lessons/generator-used-as-llvm-pass-plugin.md
+M tools/componentizer/plan/asm_register_results.h
+M tools/componentizer/plan/koperation_result.h
+M tools/componentizer/plan/x86_ir_pass.cpp
+M tools/componentizer/static_calls/pass.cpp
+?? experiments/proto/coarse-clock-verified-steps/"
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[1].stderr,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv.length,18
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[1],add
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[2],--
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[3],experiments/proto/coarse-clock-verified-steps/README.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[4],experiments/proto/coarse-clock-verified-steps/analysis.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[5],experiments/proto/coarse-clock-verified-steps/measurements.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[6],experiments/proto/coarse-clock-verified-steps/cases.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[7],experiments/proto/coarse-clock-verified-steps/native.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[8],experiments/proto/coarse-clock-verified-steps/attempts.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[9],experiments/proto/coarse-clock-verified-steps/layout.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[10],experiments/proto/coarse-clock-verified-steps/shape.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[11],experiments/proto/coarse-clock-verified-steps/control.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[12],experiments/proto/coarse-clock-verified-steps/reader.bpf.c
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[13],experiments/proto/coarse-clock-verified-steps/fixture.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[14],experiments/proto/coarse-clock-verified-steps/cases.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[15],experiments/proto/coarse-clock-verified-steps/run.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[16],experiments/proto/coarse-clock-verified-steps/extract.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].argv[17],docs/implementation.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].rc,0
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].stdout,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[2].stderr,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv.length,20
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[1],diff
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[2],--cached
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[3],--check
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[4],--
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[5],experiments/proto/coarse-clock-verified-steps/README.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[6],experiments/proto/coarse-clock-verified-steps/analysis.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[7],experiments/proto/coarse-clock-verified-steps/measurements.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[8],experiments/proto/coarse-clock-verified-steps/cases.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[9],experiments/proto/coarse-clock-verified-steps/native.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[10],experiments/proto/coarse-clock-verified-steps/attempts.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[11],experiments/proto/coarse-clock-verified-steps/layout.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[12],experiments/proto/coarse-clock-verified-steps/shape.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[13],experiments/proto/coarse-clock-verified-steps/control.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[14],experiments/proto/coarse-clock-verified-steps/reader.bpf.c
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[15],experiments/proto/coarse-clock-verified-steps/fixture.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[16],experiments/proto/coarse-clock-verified-steps/cases.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[17],experiments/proto/coarse-clock-verified-steps/run.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[18],experiments/proto/coarse-clock-verified-steps/extract.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].argv[19],docs/implementation.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].rc,0
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].stdout,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[3].stderr,
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv.length,21
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[1],commit
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[2],--only
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[3],-m
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[4],proto: split coarse clock retry loops into verified steps
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[5],--
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[6],experiments/proto/coarse-clock-verified-steps/README.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[7],experiments/proto/coarse-clock-verified-steps/analysis.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[8],experiments/proto/coarse-clock-verified-steps/measurements.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[9],experiments/proto/coarse-clock-verified-steps/cases.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[10],experiments/proto/coarse-clock-verified-steps/native.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[11],experiments/proto/coarse-clock-verified-steps/attempts.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[12],experiments/proto/coarse-clock-verified-steps/layout.csv
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[13],experiments/proto/coarse-clock-verified-steps/shape.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[14],experiments/proto/coarse-clock-verified-steps/control.cpp
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[15],experiments/proto/coarse-clock-verified-steps/reader.bpf.c
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[16],experiments/proto/coarse-clock-verified-steps/fixture.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[17],experiments/proto/coarse-clock-verified-steps/cases.h
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[18],experiments/proto/coarse-clock-verified-steps/run.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[19],experiments/proto/coarse-clock-verified-steps/extract.py
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].argv[20],docs/implementation.md
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].rc,0
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].stdout,"[main 56ca6db44] proto: split coarse clock retry loops into verified steps
+create mode 100644 experiments/proto/coarse-clock-verified-steps/README.md
+create mode 100644 experiments/proto/coarse-clock-verified-steps/analysis.md
+create mode 100644 experiments/proto/coarse-clock-verified-steps/attempts.csv
+create mode 100644 experiments/proto/coarse-clock-verified-steps/run.py
+create mode 100644 experiments/proto/coarse-clock-verified-steps/shape.cpp"
+proto-coarse-clock-verified-steps-20261012-01/publication.json.gz,0,json,[4].stderr,
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native-guest/initramfs.gz
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-coarse-clock-verified-steps-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-coarse-clock-verified-steps-20261012-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=ktime_get_coarse_real_ts64_mg"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/source.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/source-extraction.log.gz,1,field,func,"ktime_get_coarse_real_ts64_mg"","
+proto-coarse-clock-verified-steps-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/lowered.bc"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,.length,1
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].argv.length,4
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].argv[0],git
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].argv[1],push
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].argv[2],origin
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].argv[3],main
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].rc,0
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].stdout,
+proto-coarse-clock-verified-steps-20261012-01/push.json.gz,0,json,[0].stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   39e745267..56ca6db44  main -> main
+"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,184,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,1280,observation,text,"!1098 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1095, file: !565, line: 625, baseType: !86, size: 64, offset: 128)"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,3592,observation,text,"!3410 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !3403, file: !3356, line: 100, baseType: !3411, size: 64, offset: 128)"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,4372,observation,text,"!4190 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4191, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,4375,observation,text,"!4193 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,4707,observation,text,"!4525 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !4526}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,5508,observation,text,"!5326 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !5327}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,5604,observation,text,"!5422 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !5423}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,5622,observation,text,"!5440 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !5441}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,5736,observation,text,"!5554 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,6003,observation,text,"!5821 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,6035,observation,text,"!5853 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,6041,observation,text,"!5859 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-coarse-clock-verified-steps-20261012-01/source-ir.log.gz,9929,observation,text,"!9747 = !{i32 0, i32 4133, !""struct rc.error"", !491}"
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/shape.cpp:3:
+proto-coarse-clock-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/sources/coarse-clock-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-coarse-clock-verified-steps-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-coarse-clock-verified-steps-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-coarse-clock-verified-steps-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-coarse-clock-verified-steps-20261012-01/native-serial.log.gz,562,observation,text,PROTO_RESULTS_END
+proto-coarse-clock-verified-steps-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-coarse-clock-verified-steps-20261012-01/compiled-serial.log.gz,763,observation,text,PROTO_RESULTS_END
+proto-coarse-clock-verified-steps-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/disassembly-0.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/disassembly-0.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/disassembly-0.log.gz,3,observation,text,/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/0.o:	file format elf64-bpf
+proto-coarse-clock-verified-steps-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,rows,294
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns.length,15
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[1],odd_reads
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[2],retries
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[3],floor_advance
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[4],sec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[5],nsec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[6],held_original_sec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[7],held_original_nsec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[8],fresh_sec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[9],fresh_nsec
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[10],fresh_diff
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[11],attempts
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[12],reads
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[13],floor_reads
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[14],errors
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.length,0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.held_original_nsec.count,294
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.held_original_nsec.min,0.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.held_original_nsec.max,999999999.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.held_original_nsec.sum,127886027834.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.fresh_nsec.count,294
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.fresh_nsec.min,0.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.fresh_nsec.max,999999999.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,numeric.fresh_nsec.sum,124135996244.0
+proto-coarse-clock-verified-steps-20261012-01/native/cases.csv.gz,0,json,small_rows.length,294
+proto-coarse-clock-verified-steps-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-coarse-clock-verified-steps-20261012-01/native/kernel.log.gz,321,observation,text,[    1.970239] kwatchdog (65) used greatest stack depth: 15568 bytes left
+proto-coarse-clock-verified-steps-20261012-01/native/kernel.log.gz,354,observation,text,"[    2.329868] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-coarse-clock-verified-steps-20261012-01/native/kernel.log.gz,361,observation,text,[    2.343674] busybox (69) used greatest stack depth: 13848 bytes left
+proto-coarse-clock-verified-steps-20261012-01/native/kernel.log.gz,362,observation,text,[    2.364454] busybox (74) used greatest stack depth: 13808 bytes left
+proto-coarse-clock-verified-steps-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-coarse-clock-verified-steps-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-coarse-clock-verified-steps-20261012-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-coarse-clock-verified-steps-20261012-01/work/1.o
+proto-coarse-clock-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,87
+proto-coarse-clock-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,21378513
+proto-coarse-clock-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,87

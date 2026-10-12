@@ -1,0 +1,37 @@
+member,line_in_preview,record,key,value
+proto-entry-object-reference-20261011-01/header-input.json.gz,0,json,path,/workspaces/repository/results/proto-active-helper-rebind-20261011-03/headers-and-build-source.tar.gz
+proto-entry-object-reference-20261011-01/header-input.json.gz,0,json,revision,b809cfaaf37b
+proto-entry-object-reference-20261011-01/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source"", ""O=/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/prepared"", ""M=/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/module"", ""-j2"", ""modules""], ""rc"": 2}"
+proto-entry-object-reference-20261011-01/module-build.log.gz,1,json_log_field,rc,2
+proto-entry-object-reference-20261011-01/module-build.log.gz,1,field,O,"/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/prepared"","
+proto-entry-object-reference-20261011-01/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/module"","
+proto-entry-object-reference-20261011-01/module-build.log.gz,3,observation,text,probe.c:48:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,3,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,10,observation,text,probe.c:52:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,10,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,17,observation,text,probe.c:56:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,17,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,24,observation,text,probe.c:85:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,24,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/module-build.log.gz,31,observation,text,make[3]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-entry-object-reference-20261011-01/module-build.log.gz,32,observation,text,make[2]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:2165: .] Error 2
+proto-entry-object-reference-20261011-01/module-build.log.gz,33,observation,text,make[1]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:248: __sub-make] Error 2
+proto-entry-object-reference-20261011-01/module-build.log.gz,34,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-entry-object-reference-20261011-01/failure.log.gz,8,observation,text,RuntimeError: module-build: probe.c: In function ‘acquire_probe_entry’:
+proto-entry-object-reference-20261011-01/failure.log.gz,9,observation,text,probe.c:48:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,9,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,16,observation,text,probe.c:52:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,16,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,23,observation,text,probe.c:56:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,23,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,30,observation,text,probe.c:85:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,30,field,Werror,misleading-indentation]
+proto-entry-object-reference-20261011-01/failure.log.gz,37,observation,text,make[3]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/scripts/Makefile.build:289: probe.o] Error 1
+proto-entry-object-reference-20261011-01/failure.log.gz,38,observation,text,make[2]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:2165: .] Error 2
+proto-entry-object-reference-20261011-01/failure.log.gz,39,observation,text,make[1]: *** [/workspaces/repository/results/proto-entry-object-reference-20261011-01/work/source/Makefile:248: __sub-make] Error 2
+proto-entry-object-reference-20261011-01/failure.log.gz,40,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-entry-object-reference-20261011-01/native-compiler.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+proto-entry-object-reference-20261011-01/native-compiler.log.gz,1,json_log_field,rc,0
+proto-entry-object-reference-20261011-01.tar.gz:artifact-counts,0,json,regular_files,17
+proto-entry-object-reference-20261011-01.tar.gz:artifact-counts,0,json,member_bytes,14537
+proto-entry-object-reference-20261011-01.tar.gz:artifact-counts,0,json,extensions..gz,17

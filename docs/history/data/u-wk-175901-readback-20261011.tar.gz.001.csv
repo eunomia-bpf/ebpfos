@@ -1,0 +1,937 @@
+member,line_in_preview,record,key,value
+u-wk-175901-readback-20261011/command.json.gz,0,json,argv.length,2
+u-wk-175901-readback-20261011/command.json.gz,0,json,argv[0],python3
+u-wk-175901-readback-20261011/command.json.gz,0,json,argv[1],.build/u-wk-175901-readback/readback.py
+u-wk-175901-readback-20261011/command.json.gz,0,json,exit_code,0
+u-wk-175901-readback-20261011/command.json.gz,0,json,scope,saved WK result query; no build or KVM
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.bindings.so,c47f0c38c10936ce5e1665758642762dd8852bea04ff4549113869b30b969faa
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.driver,a0b7b25cb7450d2bfda015beb04a10b0fca88bde22b1a01c1f1c2100d37404c3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.field-tool,76ac55a6853f3a2179843e19347513a9b9055bb9541ec388e80764b1a6d193d6
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.kop-bindings.so,48e335c98078c0e67afd253b68d0a3b764a2e13a0ac4542b8770ac6ac8b735fd
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.subprograms.so,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.types.so,7f867900c59a8990928f0e19cc194eb2695eb990f34217cca2b7f4b8da14afbe
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.units,db39158d2ce1f72251084a48448889af73fa6c207468c5d4d1a92160b5bbd621
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,compiler_snapshot,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,git,14488d6300b35a565b58542303e406ef00e80421
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.image.bzImage,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,input.vmlinux.btf,a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-5c4c21634/image
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages.length,7
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][0],idioms
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][1].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1][1].length,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][0],optimize
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1].length,5
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1][0],memory
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1][3],returns
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][1][4],offsets
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[3].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[3][0],memory-lowering
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[3][1].length,1
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[3][1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][0],refine
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1].length,8
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][0],induction
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][2],scaled
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][3],rounded
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][4],identities
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][6],tables
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][0],types
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1].length,6
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][0],types
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][1],abi
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][3],subprograms
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][4],fences
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[6].length,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[6][1].length,1
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[6][1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,source_key,38795c7250b9c88f02bac4c50c66b4bad7e8261c52c82ebe5655a2fb0830f832
+u-wk-175901-readback-20261011/wk-20261011T145603Z-identity.json.gz,0,json,stock_baseline,null
+u-wk-175901-readback-20261011/verification.json.gz,0,json,annotations_added,0
+u-wk-175901-readback-20261011/verification.json.gz,0,json,bytes,10972
+u-wk-175901-readback-20261011/verification.json.gz,0,json,closures,7
+u-wk-175901-readback-20261011/verification.json.gz,0,json,csv_sha256,2d709061c02ebcfdf6b49cefd4279348686047019d6c1b2110b95454296c3e4e
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains.length,7
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[0],account_guest_time
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[1],account_user_time
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[2],bpf_preempt_disable
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[3],btf_record_find
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[4],cp_in_range16
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[5],cp_in_range32
+u-wk-175901-readback-20261011/verification.json.gz,0,json,gains[6],search_extable
+u-wk-175901-readback-20261011/verification.json.gz,0,json,names,27
+u-wk-175901-readback-20261011/verification.json.gz,0,json,regressions_admitted,12
+u-wk-175901-readback-20261011/verification.json.gz,0,json,regressions_rejected.length,2
+u-wk-175901-readback-20261011/verification.json.gz,0,json,regressions_rejected[0],init_cea_offsets
+u-wk-175901-readback-20261011/verification.json.gz,0,json,regressions_rejected[1],nr_processes
+u-wk-175901-readback-20261011/verification.json.gz,0,json,rows,77
+u-wk-175901-readback-20261011/verification.json.gz,0,json,scope,saved WK results only; no compilation or KVM calls
+u-wk-175901-readback-20261011/publication.json.gz,0,json,commit,b5220e3d85a0376b420c306d3fe69378bc8f5616
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths.length,6
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[0],docs/idioms/memory-model.md
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[1],docs/implementation.md
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[2],docs/lessons/partial-stock-cohort-scope.md
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[3],experiments/u-imports/STATUS.md
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[4],experiments/u-imports/wk-175901-readback-20261011.csv
+u-wk-175901-readback-20261011/publication.json.gz,0,json,paths[5],experiments/u-imports/wk-175901-readback-20261011.md
+u-wk-175901-readback-20261011/publication.json.gz,0,json,pushed,true
+u-wk-175901-readback-20261011/publication.json.gz,0,json,raw_retained,true
+u-wk-175901-readback-20261011/publication.json.gz,0,json,staged_shared_file,U row only; concurrent V row left unstaged
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.function,account_guest_time
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.id,4683
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.input_ir_hash,8fa0b19c794fcd8a528794203d43d8b566dd53d10c8907a163afce3c6e32f49a
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.instructions,35
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_guest_time.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.compiled,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.function,account_system_time
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.global_functions,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.id,4685
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.input_ir_hash,8590add8decaf1228d5318c5e2fbd31c62e42746952bd34f8ff189bd9a9d64f0
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.instructions,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.own_body_verdict,not_compiled
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_system_time.verifier_message,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.function,account_user_time
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.id,4682
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.input_ir_hash,ef5272ca0784eaaf22f536d31eb73ff5ec9e946add3dbc93500ecdb0869dad50
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.instructions,16
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,account_user_time.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.function,bpf_map_sum_elem_count
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.id,9125
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.input_ir_hash,c32958c41030e547406fd75d87efc1bf0961b37b568a2c78ebd2f0c43a0d39cb
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.instructions,163
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_map_sum_elem_count.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.function,bpf_preempt_disable
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.id,8886
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.input_ir_hash,c86ac61cd83c8d8a459c966f15afd74bb1e6c038f70b5855300021b7750e5a64
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.instructions,6
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_preempt_disable.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.function,bpf_prog_get_stats
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.id,8489
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.input_ir_hash,c0ee2f955c89fa07a9c3dcbb73fc0ef171deba3c079c08e7a33ce7909593e50c
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.instructions,201
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,bpf_prog_get_stats.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.function,btf_get
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.id,9588
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.input_ir_hash,ecbcdde8bb2182be09c47d72c810d837cc3b27182eb4766a29d5ec8431eae8f5
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_get.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.function,btf_record_find
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.id,8546
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.input_ir_hash,daf6c5cb8dc84e2fe623ec7195a0599001beaae5e4340ef337c12bfe072d39e3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.instructions,78
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,btf_record_find.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.function,cp_in_range16
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.global_functions,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.id,18106
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.input_ir_hash,abd6dff0dc5e7f1fddbf7d9480cc1575d7b6523267d2071d1cc0b43cef570756
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.instructions,89
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range16.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.function,cp_in_range32
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.global_functions,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.id,18107
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.input_ir_hash,c2d5090db79cd0aae869ad301cc4e8d43a2bb97045df3facd923d5e992b5ed70
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.instructions,82
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,cp_in_range32.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.function,event_file_get
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.id,7705
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.input_ir_hash,14503bf908bdefeb6b6274b630a42ce392459915157ca8f753652bea11dc2aab
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,event_file_get.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.function,gcd
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.id,15420
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.input_ir_hash,83f9426dcf87dbbe38cee6498ab355844196315a8568b2a9286c8670169634ef
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.instructions,303
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.verifier_instruction,210
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,gcd.verifier_message,infinite loop detected at insn 211
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.function,get_total_entries
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.global_functions,6
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.id,7291
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.input_ir_hash,f9c5bbeb310f5a6bfd3e18729ef939d5044e7130a49ebfa203f8ae807f54d791
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.instructions,112
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,get_total_entries.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.function,init_cea_offsets
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.id,2542
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.input_ir_hash,bf0cb7d503e7bd0da8d70b83eea92a9b738e4e8b3a1005990e716956ca157648
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.instructions,143
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.verifier_instruction,139
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_cea_offsets.verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.function,init_setup
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.id,22
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.input_ir_hash,270b795fa439174efdadca1eccfc040722be49246b3301339d9fb9ed8c280472
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.instructions,39
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,init_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.function,int_sqrt
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.id,15426
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.input_ir_hash,47bfabebceea162fdcf9f958284c5e552f7cd01688788a267edc85aa390bbc79
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.instructions,65
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,int_sqrt.verifier_message,BPF program is too large. Processed 1000001 insn
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.function,mnt_get_count
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.id,13635
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.input_ir_hash,7e87267813f0b938d216eb5f66190d8b4e20e488e824b65efbec25989566e579
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.instructions,162
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_count.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.function,mnt_get_writers
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.id,13638
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.input_ir_hash,6d404d9967d1d85412f2250520183105cee8b99a93156d111445486deafc2728
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.instructions,163
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,mnt_get_writers.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.function,nr_processes
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.id,2725
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.input_ir_hash,00e8cc81d21f6fb9c150293a697c32406a18f657d1868e0dd7270eef97efdcea
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.instructions,151
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.verifier_instruction,140
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,nr_processes.verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.function,percpu_is_read_locked
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.global_functions,5
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.id,5019
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.input_ir_hash,30ef53dd05b803512ab53ce030c232359a4d0a558fd39a06621e7255211edbe2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.instructions,177
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,percpu_is_read_locked.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.function,rdinit_setup
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.id,18
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.input_ir_hash,e3b087e88b031939c60ad0e907048437a9f9f773f97912044be3cf31b605acdf
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.instructions,43
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rdinit_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.function,ring_buffer_entries
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.id,7083
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.input_ir_hash,aebb5bf5dd7f160a736bc3c8f7a4a5019803f250d3304c92f0b104fb1acfc2b2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.instructions,152
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_entries.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.function,ring_buffer_overruns
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.id,7063
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.input_ir_hash,c2b76fb559c2bea51682e1b6667a2e01eba1340ef07510be3a377d3c2b559f2d
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.instructions,131
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,ring_buffer_overruns.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.function,rootwait_setup
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.global_functions,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.id,66
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.input_ir_hash,a88546be824276fc3bbfaa60b932fca879e035403e3184919d73d4d200a03ee8
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,rootwait_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.function,search_extable
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.global_functions,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.id,20466
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.input_ir_hash,bb91de87b4e4a1cf06e37e2deaf6550d4a79434f9b38e82907e752175fec9572
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.instructions,51
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,search_extable.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.function,srcu_readers_active
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.id,5781
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.input_ir_hash,c1274d36d501c9630508cf7bbccb4d901954ee4f243fe8c5a01988a4cc7669a7
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.instructions,195
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,srcu_readers_active.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.function,zone_reclaimable_pages
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.global_functions,5
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.id,11323
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.input_ir_hash,dc8b844b1dc1aaaa0cc8a40e1190d92e3d2060df2a00004ce41911afc7d60e9e
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.instructions,337
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-selected.json.gz,0,json,zone_reclaimable_pages.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.function,account_guest_time
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.id,4687
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.input_ir_hash,02e7435ee90c5132307e217c7be7b8cc615a49f0c0d1066c9401e739ce4b5e6a
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.instructions,35
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.verifier_instruction,31
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_guest_time.verifier_message,pointer store: field authority missing for func#1 type=23359 off=149416 size=8
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.compiled,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.function,account_system_time
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.global_functions,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.id,4689
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.input_ir_hash,1c127521c2e99e0ed1e9e6da6e2d778bb3353e9cfd1a4f1352018bfad0366e46
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.instructions,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.own_body_verdict,not_compiled
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_system_time.verifier_message,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.function,account_user_time
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.id,4686
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.input_ir_hash,98144fa16f133899991e1bf7f677f107603211247f1be29dea630b015454f91a
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.instructions,16
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.verifier_instruction,21
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,account_user_time.verifier_message,pointer store: field authority missing for func#1 type=23359 off=149416 size=8
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.function,bpf_map_sum_elem_count
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.id,9134
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.input_ir_hash,c32958c41030e547406fd75d87efc1bf0961b37b568a2c78ebd2f0c43a0d39cb
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.instructions,163
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_map_sum_elem_count.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.function,bpf_preempt_disable
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.id,8895
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.input_ir_hash,0b0cce8505acb3ea6aedff43ccc21746b8a55653e5c9ef4041e9166486dc457c
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.instructions,6
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.verifier_instruction,11
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_preempt_disable.verifier_message,pointer store: field authority missing for func#1 type=23359 off=81964 size=4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.function,bpf_prog_get_stats
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.id,8497
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.input_ir_hash,c0ee2f955c89fa07a9c3dcbb73fc0ef171deba3c079c08e7a33ce7909593e50c
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.instructions,201
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,bpf_prog_get_stats.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.function,btf_get
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.id,9598
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.input_ir_hash,ecbcdde8bb2182be09c47d72c810d837cc3b27182eb4766a29d5ec8431eae8f5
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_get.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.function,btf_record_find
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.id,8554
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.input_ir_hash,daf6c5cb8dc84e2fe623ec7195a0599001beaae5e4340ef337c12bfe072d39e3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.instructions,69
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,btf_record_find.verifier_message,The sequence of 8193 jumps is too complex.
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.function,cp_in_range16
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.id,18118
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.input_ir_hash,abd6dff0dc5e7f1fddbf7d9480cc1575d7b6523267d2071d1cc0b43cef570756
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.instructions,78
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range16.verifier_message,The sequence of 8193 jumps is too complex.
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.function,cp_in_range32
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.id,18119
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.input_ir_hash,c2d5090db79cd0aae869ad301cc4e8d43a2bb97045df3facd923d5e992b5ed70
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.instructions,73
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,cp_in_range32.verifier_message,The sequence of 8193 jumps is too complex.
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.function,event_file_get
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.id,7713
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.input_ir_hash,14503bf908bdefeb6b6274b630a42ce392459915157ca8f753652bea11dc2aab
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,event_file_get.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.function,gcd
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.id,15432
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.input_ir_hash,83f9426dcf87dbbe38cee6498ab355844196315a8568b2a9286c8670169634ef
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.instructions,303
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.verifier_instruction,210
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,gcd.verifier_message,infinite loop detected at insn 211
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.function,get_total_entries
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.global_functions,6
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.id,7299
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.input_ir_hash,f9c5bbeb310f5a6bfd3e18729ef939d5044e7130a49ebfa203f8ae807f54d791
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.instructions,112
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,get_total_entries.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.function,init_cea_offsets
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.id,2543
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.input_ir_hash,d684425ba0bb2b1de323a379b9111520040d0727a44e9b45867466e8f6405e9f
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.instructions,143
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.verifier_instruction,139
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_cea_offsets.verifier_message,math between map_value pointer and register with unbounded min value is not allowed
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.function,init_setup
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.id,22
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.input_ir_hash,270b795fa439174efdadca1eccfc040722be49246b3301339d9fb9ed8c280472
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.instructions,39
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,init_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.function,int_sqrt
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.id,15438
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.input_ir_hash,47bfabebceea162fdcf9f958284c5e552f7cd01688788a267edc85aa390bbc79
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.instructions,65
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,int_sqrt.verifier_message,BPF program is too large. Processed 1000001 insn
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.function,mnt_get_count
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.id,13647
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.input_ir_hash,7e87267813f0b938d216eb5f66190d8b4e20e488e824b65efbec25989566e579
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.instructions,162
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_count.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.function,mnt_get_writers
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.id,13650
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.input_ir_hash,6d404d9967d1d85412f2250520183105cee8b99a93156d111445486deafc2728
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.instructions,163
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,mnt_get_writers.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.function,nr_processes
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.id,2727
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.input_ir_hash,e6a9cc87d1111a199d0f28a8d652c3bc8c98910e44332e755f6d2c6f45c20822
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.instructions,151
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.own_body_verdict,rejected
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.verifier_instruction,140
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,nr_processes.verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.function,percpu_is_read_locked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.global_functions,5
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.id,5024
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.input_ir_hash,30ef53dd05b803512ab53ce030c232359a4d0a558fd39a06621e7255211edbe2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.instructions,177
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,percpu_is_read_locked.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.function,rdinit_setup
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.global_functions,2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.id,18
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.input_ir_hash,e3b087e88b031939c60ad0e907048437a9f9f773f97912044be3cf31b605acdf
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.instructions,43
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rdinit_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.function,ring_buffer_entries
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.id,7091
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.input_ir_hash,aebb5bf5dd7f160a736bc3c8f7a4a5019803f250d3304c92f0b104fb1acfc2b2
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.instructions,152
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_entries.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.function,ring_buffer_overruns
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.id,7071
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.input_ir_hash,c2b76fb559c2bea51682e1b6667a2e01eba1340ef07510be3a377d3c2b559f2d
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.instructions,131
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,ring_buffer_overruns.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.function,rootwait_setup
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.global_functions,3
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.id,66
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.input_ir_hash,a88546be824276fc3bbfaa60b932fca879e035403e3184919d73d4d200a03ee8
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.instructions,15
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,rootwait_setup.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.closure_complete,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.function,search_extable
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.global_functions,0
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.id,20478
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.input_ir_hash,bb91de87b4e4a1cf06e37e2deaf6550d4a79434f9b38e82907e752175fec9572
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.instructions,40
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.own_body_admitted,false
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.own_body_verdict,not_checked
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,search_extable.verifier_message,The sequence of 8193 jumps is too complex.
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.function,srcu_readers_active
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.global_functions,4
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.id,5786
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.input_ir_hash,c1274d36d501c9630508cf7bbccb4d901954ee4f243fe8c5a01988a4cc7669a7
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.instructions,195
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,srcu_readers_active.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.closure_complete,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.compiled,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.function,zone_reclaimable_pages
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.global_functions,5
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.id,11335
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.input_ir_hash,dc8b844b1dc1aaaa0cc8a40e1190d92e3d2060df2a00004ce41911afc7d60e9e
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.instructions,337
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.own_body_admitted,true
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.own_body_verdict,admitted
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.verifier_instruction,null
+u-wk-175901-readback-20261011/wk-20261011T145603Z-selected.json.gz,0,json,zone_reclaimable_pages.verifier_message,
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.arg-packets.so,9c58a2a4f8f3eda01e95c2f535e2e429bff733f9bb9042ebed2f2e87cc485dff
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.asm-files.so,9e591616dd01198461e4c1ae95dde89f0cd71949278e099090bc34eef9247f36
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.bindings.so,63c9436e8259855c7cf277b92e5cf3f1a7952b542371cc77bf9f9322bfc3f1df
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.driver,86614b5b57c77396749ddfb734a1c4f75fd7761ae82980bc81930eca1e71ff3a
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.field-tool,98b7b2208aaee012cc90fd424f2e3aa76260d792c28901eb401ac81d868fb9ce
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.kop-bindings.so,c93edf2ba98dac4e098673933dfd3d03e2d0d7bc1df6e1f5485b9822354af443
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.linker,fead01f48d54a8de2e7ec37fb30258ccb603e0a6ff474e45f461cf47760584ce
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.loop-counts.so,4b3f56f1209d7ab93dde09e48b35d285e0dd787455d29f3d7347609e8b699e22
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.subprograms.so,569abdc6d16e65c85db36e6031f57348ec85c23ae0933aafdfe50f3566ddc905
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.types.so,71f8d8548fd6844321eb85650ab62f6574fe4b8bd08faa52decf5551c2dc010c
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.units,990745765aeda4ea50ca04d49922ce75d254747dcf5bae607d82b7dc2ab93b02
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,compiler_snapshot,null
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,git,f8da74f50a1715aa37422986fa012f94b5dc6014
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.image.bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,input.vmlinux.btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-3fde97bea/image
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages.length,7
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][0],idioms
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][1].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][1][0],sections
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][1][1],clamp
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][1][2],fences
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1][1].length,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][0],optimize
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1].length,5
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1][0],memory
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1][3],returns
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][1][4],offsets
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[3].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[3][0],memory-lowering
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[3][1].length,1
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[3][1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][0],refine
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1].length,8
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][0],induction
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][2],scaled
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][3],rounded
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][4],identities
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][6],tables
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][0],types
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1].length,6
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][0],types
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][1],abi
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][3],subprograms
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][4],fences
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[6].length,3
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[6][1].length,1
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[6][1][0],assembly
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,source_key,dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30
+u-wk-175901-readback-20261011/wk-20261011T175901Z-identity.json.gz,0,json,stock_baseline,null
+u-wk-175901-readback-20261011.tar.gz:artifact-counts,0,json,regular_files,8
+u-wk-175901-readback-20261011.tar.gz:artifact-counts,0,json,member_bytes,13950
+u-wk-175901-readback-20261011.tar.gz:artifact-counts,0,json,extensions..gz,8

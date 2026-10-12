@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+proto-radix-lookup-verified-steps-20261011-01/failure.log.gz,1,observation,text,"{""stage"": ""source-extraction"", ""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=__radix_tree_lookup"", "".build/wk-whole-kernel/20261011T210138Z/prepared/linked.bc""], ""rc"": 1, ""diagnostic"": ""Could not open input file: No such file or directory; prepared WK module has been pruned; no source extracted, no object or guest""}"
+proto-radix-lookup-verified-steps-20261011-01/failure.log.gz,1,json_log_field,stage,source-extraction
+proto-radix-lookup-verified-steps-20261011-01/failure.log.gz,1,json_log_field,rc,1
+proto-radix-lookup-verified-steps-20261011-01/failure.log.gz,1,json_log_field,diagnostic,"Could not open input file: No such file or directory; prepared WK module has been pruned; no source extracted, no object or guest"
+proto-radix-lookup-verified-steps-20261011-01/failure.log.gz,1,field,func,"__radix_tree_lookup"","
+proto-radix-lookup-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,regular_files,2
+proto-radix-lookup-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,member_bytes,444
+proto-radix-lookup-verified-steps-20261011-01.tar.gz:artifact-counts,0,json,extensions..gz,2

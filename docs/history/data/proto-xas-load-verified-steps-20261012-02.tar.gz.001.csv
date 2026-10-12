@@ -1,0 +1,354 @@
+member,line_in_preview,record,key,value
+proto-xas-load-verified-steps-20261012-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-xas-load-verified-steps-20261012-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-xas-load-verified-steps-20261012-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-xas-load-verified-steps-20261012-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/qemu.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/shape"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.o
+proto-xas-load-verified-steps-20261012-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/control""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/control-build.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/control-build.log.gz,1,field,std,"c++17"","
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,208,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,489,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,664,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,665,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,671,observation,text,"!9 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,686,observation,text,"!24 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8acdaee0e519408dd6e1e801614ff039"")"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,707,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,710,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,715,observation,text,"!53 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1037,observation,text,"!375 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !376}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1838,observation,text,"!1176 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1177}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1934,observation,text,"!1272 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1273}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,1952,observation,text,"!1290 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1291}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,2066,observation,text,"!1404 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,2333,observation,text,"!1671 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,2365,observation,text,"!1703 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,2371,observation,text,"!1709 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-16.log.gz,6260,observation,text,"!5598 = !{i32 0, i32 4133, !""struct rc.error"", !1734}"
+proto-xas-load-verified-steps-20261012-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/shape"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,208,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,489,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,537,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,538,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,544,observation,text,"!9 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,559,observation,text,"!24 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8acdaee0e519408dd6e1e801614ff039"")"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,580,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,583,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,587,observation,text,"!52 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,909,observation,text,"!374 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !375}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1710,observation,text,"!1175 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1176}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1806,observation,text,"!1271 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1272}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1824,observation,text,"!1289 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1290}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,1938,observation,text,"!1403 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,2205,observation,text,"!1670 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,2237,observation,text,"!1702 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,2243,observation,text,"!1708 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-1.log.gz,6132,observation,text,"!5597 = !{i32 0, i32 4133, !""struct rc.error"", !1733}"
+proto-xas-load-verified-steps-20261012-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.o
+proto-xas-load-verified-steps-20261012-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/compiler.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv.length,16
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[3],host
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[5],4
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/compiled-guest/initramfs.gz
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-xas-load-verified-steps-20261012-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xas-load-verified-steps-20261012-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/reader.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,386,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,387,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,393,observation,text,"!9 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""b7c34830f307e3153070883c597cc152"")"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,408,observation,text,"!24 = !DIFile(filename: ""results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8acdaee0e519408dd6e1e801614ff039"")"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,429,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,432,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,435,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,757,observation,text,"!373 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !374}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1558,observation,text,"!1174 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1175}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1654,observation,text,"!1270 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1271}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1672,observation,text,"!1288 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1289}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,1786,observation,text,"!1402 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,2053,observation,text,"!1669 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,2085,observation,text,"!1701 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,2091,observation,text,"!1707 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-xas-load-verified-steps-20261012-02/ir-0.log.gz,5980,observation,text,"!5596 = !{i32 0, i32 4133, !""struct rc.error"", !1732}"
+proto-xas-load-verified-steps-20261012-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/0.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-xas-load-verified-steps-20261012-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-xas-load-verified-steps-20261012-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,.length,2
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[0].raw,results/proto-xas-load-verified-steps-20261012-01
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[0].archive,results/proto-xas-load-verified-steps-20261012-01/work.tar.gz
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[0].verified_files,8
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[0].archive_bytes,180229
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[1].raw,results/proto-xas-load-verified-steps-20261012-02
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[1].archive,results/proto-xas-load-verified-steps-20261012-02/work.tar.gz
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[1].verified_files,34
+proto-xas-load-verified-steps-20261012-02/work-compression.json.gz,0,json,[1].archive_bytes,15898450
+proto-xas-load-verified-steps-20261012-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/native.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-xas-load-verified-steps-20261012-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-xas-load-verified-steps-20261012-02/compiled/1-verifier.log.gz,1750,observation,text,processed 439 insns (limit 1000000) max_states_per_insn 0 total_states 34 peak_states 34 mark_read 0
+proto-xas-load-verified-steps-20261012-02/compiled/0-verifier.log.gz,996,observation,text,infinite loop detected at insn 165
+proto-xas-load-verified-steps-20261012-02/compiled/0-verifier.log.gz,999,observation,text,processed 159 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,rows,2557
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns.length,26
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-xas-load-verified-steps-20261012-02/compiled/kernel.log.gz,349,observation,text,"[    1.797773] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-xas-load-verified-steps-20261012-02/compiled/kernel.log.gz,356,observation,text,[    1.815990] busybox (68) used greatest stack depth: 13848 bytes left
+proto-xas-load-verified-steps-20261012-02/compiled/kernel.log.gz,359,observation,text,[    2.201428] control (73) used greatest stack depth: 13008 bytes left
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,rows,4
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns.length,7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,columns[6],column_7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0].length,7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][6],record_slots
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1].length,7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][6],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2].length,7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][3],300
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1618
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][5],13600
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[2][6],31
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3].length,7
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][3],363
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1903
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][5],13600
+proto-xas-load-verified-steps-20261012-02/compiled/admission.csv.gz,0,json,small_rows[3][6],31
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],2556
+proto-xas-load-verified-steps-20261012-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,72,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,95,observation,text,libbpf: prog 'load_entry': BPF program load failed: -EINVAL
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,96,observation,text,libbpf: prog 'load_entry': failed to load: -EINVAL
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,97,observation,text,libbpf: failed to load object '/0.o'
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,170,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-load-verified-steps-20261012-02/compiled/control.log.gz,283,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-xas-load-verified-steps-20261012-02/compiled/16-verifier.log.gz,2080,observation,text,processed 497 insns (limit 1000000) max_states_per_insn 0 total_states 40 peak_states 40 mark_read 0
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv.length,16
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[3],host
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[4],-smp
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[5],4
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[6],-m
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[7],1024
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/native-guest/initramfs.gz
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[12],-append
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-xas-load-verified-steps-20261012-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-xas-load-verified-steps-20261012-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=xas_load"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/source.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/source-extraction.log.gz,1,field,func,"xas_load"","
+proto-xas-load-verified-steps-20261012-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/source.bc"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/combined.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/reader-link.log.gz,2,observation,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/reader.bc' is 'e-m:e-p:64:64-i64:64-i128:128-n32:64-S128' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+proto-xas-load-verified-steps-20261012-02/reader-link.log.gz,4,observation,text,warning: Linking two modules of different target triples: '/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/reader.bc' is 'bpf' whereas 'llvm-link' is 'x86_64-unknown-linux-gnu'
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,225,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,228,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,560,observation,text,"!335 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !336}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1361,observation,text,"!1136 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1137}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1457,observation,text,"!1232 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1233}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1475,observation,text,"!1250 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1251}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1589,observation,text,"!1364 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1856,observation,text,"!1631 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1888,observation,text,"!1663 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,1894,observation,text,"!1669 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-xas-load-verified-steps-20261012-02/source-ir.log.gz,5783,observation,text,"!5558 = !{i32 0, i32 4133, !""struct rc.error"", !1694}"
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/shape""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/shape.cpp:3:
+proto-xas-load-verified-steps-20261012-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/sources/xas-load-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xas-load-verified-steps-20261012-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-xas-load-verified-steps-20261012-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-xas-load-verified-steps-20261012-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-xas-load-verified-steps-20261012-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xas-load-verified-steps-20261012-02/native-serial.log.gz,600,observation,text,PROTO_RESULTS_END
+proto-xas-load-verified-steps-20261012-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-xas-load-verified-steps-20261012-02/compiled-serial.log.gz,996,observation,text,PROTO_RESULTS_END
+proto-xas-load-verified-steps-20261012-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/shape"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/16.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/shape"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/native.bc""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,rows,1278
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns.length,19
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[0],id
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[1],depth
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[2],kind
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[3],mode
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[4],wanted
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[5],index
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[6],result
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[7],original_result
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[8],events
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[9],xa
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[10],xa_index
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[11],packed
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[12],node
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[13],alloc
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[14],update
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[15],lru
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[16],cursor_errors
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[17],input_errors
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,columns[18],errors
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,preface.length,0
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,schema_known,true
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.0,234
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.1,234
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.2,234
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.3,234
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.4,234
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.5,36
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.6,36
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.kind.7,36
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.10448,112
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.0,490
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.4114,170
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.1026,97
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.1030,97
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.247,112
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.5266,70
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.4690,50
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.result.9874,80
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.10448,112
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.0,490
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.4114,170
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.1026,97
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.1030,97
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.247,112
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.5266,70
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.4690,50
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,counts.original_result.9874,80
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,outcomes.length,1278
+proto-xas-load-verified-steps-20261012-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-xas-load-verified-steps-20261012-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-xas-load-verified-steps-20261012-02/native/kernel.log.gz,349,observation,text,"[    1.706365] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-xas-load-verified-steps-20261012-02/native/kernel.log.gz,356,observation,text,[    1.719260] busybox (68) used greatest stack depth: 13848 bytes left
+proto-xas-load-verified-steps-20261012-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.o""], ""rc"": 0}"
+proto-xas-load-verified-steps-20261012-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-xas-load-verified-steps-20261012-02/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-xas-load-verified-steps-20261012-02/work/1.o
+proto-xas-load-verified-steps-20261012-02.tar.gz:artifact-counts,0,json,regular_files,73
+proto-xas-load-verified-steps-20261012-02.tar.gz:artifact-counts,0,json,member_bytes,19464743
+proto-xas-load-verified-steps-20261012-02.tar.gz:artifact-counts,0,json,extensions..gz,73

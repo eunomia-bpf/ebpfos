@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+lessons-effects-review-20261010/checks.log.gz,2,observation,text,"PASS: structure/date/evidence, summaries/uniqueness/source membership, local document links/anchors and historical Git citations. Documentation checks only; no product or guest execution."
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,inventory.length,908
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.delta_commits,41
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.design_revisions,44
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.era_commits,1945
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.expanded_bytes_including_designs,71426383
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.history_files,834
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.history_markdown,442
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.idiom_files,30
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.parent_commits,5003
+lessons-effects-review-20261010/source-inventory.json.gz,0,json,metadata.source,0da8e37c1e01327b7e202c61bc8537ecc60236e6
+lessons-effects-review-20261010.tar.gz:artifact-counts,0,json,regular_files,2
+lessons-effects-review-20261010.tar.gz:artifact-counts,0,json,member_bytes,249038
+lessons-effects-review-20261010.tar.gz:artifact-counts,0,json,extensions..gz,2
