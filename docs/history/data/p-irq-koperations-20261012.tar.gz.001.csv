@@ -1,0 +1,561 @@
+member,line_in_preview,record,key,value
+p-irq-koperations-20261012/family/codegen.log,1,repeated_observation,occurrences,2
+p-irq-koperations-20261012/family/codegen.log,1,repeated_observation,last_source_line,5
+p-irq-koperations-20261012/family/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-irq-koperations-20261012/family/commands.json,0,json,.length,3
+p-irq-koperations-20261012/family/commands.json,0,json,[0].label,driver
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv.length,10
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[0],clang-18
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[1],-target
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[3],-O2
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[4],-g
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[5],-emit-llvm
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[6],-c
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/irq_region_driver.c
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[8],-o
+p-irq-koperations-20261012/family/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family-irq/driver.bc
+p-irq-koperations-20261012/family/commands.json,0,json,[1].label,lift
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv.length,7
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[0],opt-18
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-irq/driver.bc
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[5],-o
+p-irq-koperations-20261012/family/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-irq/lifted.bc
+p-irq-koperations-20261012/family/commands.json,0,json,[2].label,codegen
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv.length,7
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[0],llc-18
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[3],-filetype=obj
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-irq/lifted.bc
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[5],-o
+p-irq-koperations-20261012/family/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-irq/closure.o
+p-irq-koperations-20261012/family-final/bpf-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Mon Oct 12 00:41:43 UTC 2026"
+p-irq-koperations-20261012/family-final/bpf-kernel.log,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-irq-koperations-20261012/family-final/bpf-kernel.log,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-irq-koperations-20261012/family-final/bpf-verifier.log,1,observation,text,processed 92 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+p-irq-koperations-20261012/family-final/commands.json,0,json,.length,6
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].label,driver
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv.length,10
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[0],clang-18
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[1],-target
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[3],-O2
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[4],-g
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[5],-emit-llvm
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[6],-c
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[7],/workspaces/repository/experiments/p-inline-asm/irq_region_driver.c
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[8],-o
+p-irq-koperations-20261012/family-final/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/driver.bc
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].label,lift
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv.length,7
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[0],opt-18
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-published.so
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/driver.bc
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[5],-o
+p-irq-koperations-20261012/family-final/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/lifted.bc
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].label,codegen
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv.length,7
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[0],llc-18
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[3],-filetype=obj
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/lifted.bc
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[5],-o
+p-irq-koperations-20261012/family-final/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/closure.o
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].label,runner
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv.length,14
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[0],clang-18
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[1],-O2
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[2],-static
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[3],-I
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[5],-I
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[8],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[9],-lelf
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[10],-lz
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[11],-lzstd
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[12],-o
+p-irq-koperations-20261012/family-final/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/runner
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].label,native-kvm
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv.length,16
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[1],-enable-kvm
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[2],-cpu
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[3],host
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[4],-smp
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[5],4
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[6],-m
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[7],2048
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[8],-kernel
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[10],-initrd
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/native-initramfs.gz
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[12],-append
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_irq_region_native
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[14],-nographic
+p-irq-koperations-20261012/family-final/commands.json,0,json,[4].argv[15],-no-reboot
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].label,bpf-kvm
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv.length,16
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[1],-enable-kvm
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[2],-cpu
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[3],host
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[4],-smp
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[5],4
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[6],-m
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[7],2048
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[8],-kernel
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[10],-initrd
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-user-window-20261011/family-irq-final/bpf-initramfs.gz
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[12],-append
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[14],-nographic
+p-irq-koperations-20261012/family-final/commands.json,0,json,[5].argv[15],-no-reboot
+p-irq-koperations-20261012/family-final/native-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Mon Oct 12 00:41:43 UTC 2026"
+p-irq-koperations-20261012/family-final/native-kernel.log,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-irq-koperations-20261012/family-final/native-kernel.log,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-irq-koperations-20261012/family-final/summary.json,0,json,paired_cases,1024
+p-irq-koperations-20261012/family-final/summary.json,0,json,differences,0
+p-irq-koperations-20261012/family-final/summary.json,0,json,family,irq-regions
+p-irq-koperations-20261012/family-final/summary.json,0,json,comparison,paired output values
+p-irq-koperations-20261012/family-final/summary.json,0,json,inline_call_alternatives,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,late_memory,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,following_alignment,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,atomic_witness,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,plain_offsets,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,instructions.length,3
+p-irq-koperations-20261012/family-final/summary.json,0,json,instructions[0],PUSHF64
+p-irq-koperations-20261012/family-final/summary.json,0,json,instructions[1],CLI
+p-irq-koperations-20261012/family-final/summary.json,0,json,instructions[2],STI
+p-irq-koperations-20261012/family-final/summary.json,0,json,canonical_stock_load,false
+p-irq-koperations-20261012/family-final/summary.json,0,json,stock_load,true
+p-irq-koperations-20261012/family-final/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-user-window-20261011/image/vmlinux
+p-irq-koperations-20261012/family-final/summary.json,0,json,admission_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/family-final/summary.json,0,json,execution_image,/workspaces/repository/.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/family-final/summary.json,0,json,verifier,Linux L1
+p-irq-koperations-20261012/family-final/summary.json,0,json,native_oracle,original local and nested IRQ source family built into separate native Linux guest
+p-irq-koperations-20261012/family-final/summary.json,0,json,observables,IF before/disabled/restored; unchanged outer entry IF; complete XOR data; 512 initially enabled and 512 nested initially disabled regions; arithmetic flags are caller-clobbered
+p-irq-koperations-20261012/family.log,8,observation,text,"subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-user-window-20261011/family-irq/lifted.bc', '-o', '/workspaces/repository/.build/p-user-window-20261011/family-irq/closure.o']' returned non-zero exit status 1."
+p-irq-koperations-20261012/family.log,8,field,mtriple,"bpf',"
+p-irq-koperations-20261012/family.log,8,field,mcpu,"v3',"
+p-irq-koperations-20261012/family.log,8,field,filetype,"obj',"
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,.length,4
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].control,fold
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].lowered,true
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv.length,7
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[0],opt-18
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[3],-S
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[4],results/p-irq-koperations-20261012/host-controls/fold.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[5],-o
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[0].argv[6],results/p-irq-koperations-20261012/host-controls/fold.out.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].control,effectful
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].lowered,true
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv.length,7
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[0],opt-18
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[3],-S
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[4],results/p-irq-koperations-20261012/host-controls/effectful.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[5],-o
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[1].argv[6],results/p-irq-koperations-20261012/host-controls/effectful.out.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].control,absent_restore
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].lowered,false
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv.length,7
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[0],opt-18
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[3],-S
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[4],results/p-irq-koperations-20261012/host-controls/absent_restore.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[5],-o
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[2].argv[6],results/p-irq-koperations-20261012/host-controls/absent_restore.out.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].control,escaped_flags
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].lowered,false
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv.length,7
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[0],opt-18
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[3],-S
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[4],results/p-irq-koperations-20261012/host-controls/escaped_flags.ll
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[5],-o
+p-irq-koperations-20261012/host-controls/controls.json.gz,0,json,[3].argv[6],results/p-irq-koperations-20261012/host-controls/escaped_flags.out.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,.length,4
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].control,fold
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].lowered,true
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv.length,7
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[0],opt-18
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-published.so
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[3],-S
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[4],results/p-irq-koperations-20261012/host-controls-final/fold.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[5],-o
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[0].argv[6],results/p-irq-koperations-20261012/host-controls-final/fold.out.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].control,effectful
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].lowered,true
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv.length,7
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[0],opt-18
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-published.so
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[3],-S
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[4],results/p-irq-koperations-20261012/host-controls-final/effectful.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[5],-o
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[1].argv[6],results/p-irq-koperations-20261012/host-controls-final/effectful.out.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].control,absent_restore
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].lowered,false
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv.length,7
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[0],opt-18
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-published.so
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[3],-S
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[4],results/p-irq-koperations-20261012/host-controls-final/absent_restore.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[5],-o
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[2].argv[6],results/p-irq-koperations-20261012/host-controls-final/absent_restore.out.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].control,escaped_flags
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].lowered,false
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv.length,7
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[0],opt-18
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-published.so
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[2],"-passes=p-x86-lower,verify"
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[3],-S
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[4],results/p-irq-koperations-20261012/host-controls-final/escaped_flags.ll
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[5],-o
+p-irq-koperations-20261012/host-controls-final/controls.json.gz,0,json,[3].argv[6],results/p-irq-koperations-20261012/host-controls-final/escaped_flags.out.ll
+p-irq-koperations-20261012/host-controls-final.log,1,observation,text,4 IRQ binding controls passed; placeholder IDs never loaded.
+p-irq-koperations-20261012/host-controls.log,1,observation,text,4 IRQ binding controls passed; placeholder IDs never loaded.
+p-irq-koperations-20261012/kernel-build-final.log,3095,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#7)
+p-irq-koperations-20261012/kernel-build-published.log,4724,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#8)
+p-irq-koperations-20261012/kernel-build.log,4736,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#6)
+p-irq-koperations-20261012/load-controls/commands.json,0,json,.length,2
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].label,build
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv.length,13
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[0],clang-18
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[1],-O2
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[2],-static
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/irq_region_controls.c
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[8],-lelf
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[9],-lz
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[10],-lzstd
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[11],-o
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[0].argv[12],.build/p-user-window-20261011/irq-controls/run
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].label,load-controls-kvm
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv.length,16
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[1],-enable-kvm
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[2],-cpu
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[3],host
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[4],-smp
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[5],4
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[6],-m
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[7],1024
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[8],-kernel
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[10],-initrd
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[11],.build/p-user-window-20261011/irq-controls/initrd.gz
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[12],-append
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[14],-nographic
+p-irq-koperations-20261012/load-controls/commands.json,0,json,[1].argv[15],-no-reboot
+p-irq-koperations-20261012/load-controls/controls.log.gz,1,observation,text,"CONTROL,balanced,accepted,0,""processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,2,observation,text,"CONTROL,nested,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,3,observation,text,"CONTROL,leaked,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,4,observation,text,"CONTROL,uninitialized_restore,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,5,observation,text,"CONTROL,out_of_order,rejected,13,""cannot restore irq state out of order, expected id=2 acquired at insn_idx=5"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,5,field,id,2
+p-irq-koperations-20261012/load-controls/controls.log.gz,5,field,insn_idx,"5"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,6,observation,text,"CONTROL,token_overwrite,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls/controls.log.gz,7,observation,text,"CONTROL,ordinary_descriptor,rejected,13,""KOperation btf_id 28068 cannot be called as a kernel function"""
+p-irq-koperations-20261012/load-controls/verifier.log.gz,2,observation,text,CONTROL_BEGIN balanced admitted=1 errno=0 expected=1 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,2,field,admitted,1
+p-irq-koperations-20261012/load-controls/verifier.log.gz,2,field,errno,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,2,field,expected,1
+p-irq-koperations-20261012/load-controls/verifier.log.gz,2,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,54,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,57,observation,text,CONTROL_BEGIN nested admitted=1 errno=0 expected=1 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,57,field,admitted,1
+p-irq-koperations-20261012/load-controls/verifier.log.gz,57,field,errno,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,57,field,expected,1
+p-irq-koperations-20261012/load-controls/verifier.log.gz,57,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,145,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,148,observation,text,CONTROL_BEGIN leaked admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,148,field,admitted,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,148,field,errno,22
+p-irq-koperations-20261012/load-controls/verifier.log.gz,148,field,expected,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,148,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,183,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,186,observation,text,CONTROL_BEGIN uninitialized_restore admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,186,field,admitted,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,186,field,errno,22
+p-irq-koperations-20261012/load-controls/verifier.log.gz,186,field,expected,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,186,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,219,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,222,observation,text,CONTROL_BEGIN out_of_order admitted=0 errno=13 expected=0 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,222,field,admitted,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,222,field,errno,13
+p-irq-koperations-20261012/load-controls/verifier.log.gz,222,field,expected,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,222,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,306,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,309,observation,text,CONTROL_BEGIN token_overwrite admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,309,field,admitted,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,309,field,errno,22
+p-irq-koperations-20261012/load-controls/verifier.log.gz,309,field,expected,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,309,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,364,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,367,observation,text,CONTROL_BEGIN ordinary_descriptor admitted=0 errno=13 expected=0 executed=0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,367,field,admitted,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,367,field,errno,13
+p-irq-koperations-20261012/load-controls/verifier.log.gz,367,field,expected,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,367,field,executed,0
+p-irq-koperations-20261012/load-controls/verifier.log.gz,369,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,.length,2
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].label,build
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv.length,13
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[0],clang-18
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[1],-O2
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[2],-static
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/irq_region_controls.c
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[8],-lelf
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[9],-lz
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[10],-lzstd
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[11],-o
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[0].argv[12],.build/p-user-window-20261011/irq-controls-final/run
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].label,load-controls-kvm
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv.length,16
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[1],-enable-kvm
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[2],-cpu
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[3],host
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[4],-smp
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[5],4
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[6],-m
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[7],1024
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[8],-kernel
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[10],-initrd
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[11],.build/p-user-window-20261011/irq-controls-final/initrd.gz
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[12],-append
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[14],-nographic
+p-irq-koperations-20261012/load-controls-final/commands.json,0,json,[1].argv[15],-no-reboot
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,1,observation,text,"CONTROL,balanced,accepted,0,""processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,2,observation,text,"CONTROL,nested,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,3,observation,text,"CONTROL,leaked,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,4,observation,text,"CONTROL,uninitialized_restore,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,5,observation,text,"CONTROL,out_of_order,rejected,13,""cannot restore irq state out of order, expected id=2 acquired at insn_idx=5"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,5,field,id,2
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,5,field,insn_idx,"5"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,6,observation,text,"CONTROL,token_overwrite,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls-final/controls.log.gz,7,observation,text,"CONTROL,ordinary_descriptor,rejected,13,""KOperation btf_id 28067 cannot be called as a kernel function"""
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,2,observation,text,CONTROL_BEGIN balanced admitted=1 errno=0 expected=1 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,2,field,admitted,1
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,2,field,errno,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,2,field,expected,1
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,2,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,54,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,57,observation,text,CONTROL_BEGIN nested admitted=1 errno=0 expected=1 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,57,field,admitted,1
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,57,field,errno,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,57,field,expected,1
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,57,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,145,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,148,observation,text,CONTROL_BEGIN leaked admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,148,field,admitted,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,148,field,errno,22
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,148,field,expected,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,148,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,183,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,186,observation,text,CONTROL_BEGIN uninitialized_restore admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,186,field,admitted,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,186,field,errno,22
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,186,field,expected,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,186,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,219,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,222,observation,text,CONTROL_BEGIN out_of_order admitted=0 errno=13 expected=0 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,222,field,admitted,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,222,field,errno,13
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,222,field,expected,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,222,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,306,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,309,observation,text,CONTROL_BEGIN token_overwrite admitted=0 errno=22 expected=0 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,309,field,admitted,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,309,field,errno,22
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,309,field,expected,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,309,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,364,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,367,observation,text,CONTROL_BEGIN ordinary_descriptor admitted=0 errno=13 expected=0 executed=0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,367,field,admitted,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,367,field,errno,13
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,367,field,expected,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,367,field,executed,0
+p-irq-koperations-20261012/load-controls-final/verifier.log.gz,369,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-irq-koperations-20261012/load-controls-final.log,1,observation,text,"CONTROL,balanced,accepted,0,""processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+p-irq-koperations-20261012/load-controls-final.log,2,observation,text,"CONTROL,nested,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"""
+p-irq-koperations-20261012/load-controls-final.log,3,observation,text,"CONTROL,leaked,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-irq-koperations-20261012/load-controls-final.log,4,observation,text,"CONTROL,uninitialized_restore,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls-final.log,5,observation,text,"CONTROL,out_of_order,rejected,13,""cannot restore irq state out of order, expected id=2 acquired at insn_idx=5"""
+p-irq-koperations-20261012/load-controls-final.log,5,field,id,2
+p-irq-koperations-20261012/load-controls-final.log,5,field,insn_idx,"5"""
+p-irq-koperations-20261012/load-controls-final.log,6,observation,text,"CONTROL,token_overwrite,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls-final.log,7,observation,text,"CONTROL,ordinary_descriptor,rejected,13,""KOperation btf_id 28067 cannot be called as a kernel function"""
+p-irq-koperations-20261012/load-controls.log,1,observation,text,"CONTROL,balanced,accepted,0,""processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+p-irq-koperations-20261012/load-controls.log,2,observation,text,"CONTROL,nested,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"""
+p-irq-koperations-20261012/load-controls.log,3,observation,text,"CONTROL,leaked,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-irq-koperations-20261012/load-controls.log,4,observation,text,"CONTROL,uninitialized_restore,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls.log,5,observation,text,"CONTROL,out_of_order,rejected,13,""cannot restore irq state out of order, expected id=2 acquired at insn_idx=5"""
+p-irq-koperations-20261012/load-controls.log,5,field,id,2
+p-irq-koperations-20261012/load-controls.log,5,field,insn_idx,"5"""
+p-irq-koperations-20261012/load-controls.log,6,observation,text,"CONTROL,token_overwrite,rejected,22,""expected an initialized irq flag as arg#0"""
+p-irq-koperations-20261012/load-controls.log,7,observation,text,"CONTROL,ordinary_descriptor,rejected,13,""KOperation btf_id 28068 cannot be called as a kernel function"""
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,.length,2
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[0].function,perf_swevent_event
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[0].mode,baseline
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[0].ordinary_irq_calls,2
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[0].sha256,f925c9d6727647feee8ccb21c6b97248b1690cb35965f2fe6b2d729ea9d3d919
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[1].function,perf_swevent_event
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[1].mode,candidate
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[1].ordinary_irq_calls,2
+p-irq-koperations-20261012/old-image-regression.json.gz,0,json,[1].sha256,f925c9d6727647feee8ccb21c6b97248b1690cb35965f2fe6b2d729ea9d3d919
+p-irq-koperations-20261012/publication.json,0,json,parent_commit,7acce505deb02b082faf1871fe3d2e0ad2c9c77c
+p-irq-koperations-20261012/publication.json,0,json,kernel_commit,cceb25b510736ac455c1bcec6f22a236b72f75c2
+p-irq-koperations-20261012/publication.json,0,json,selected_paths.length,16
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[0],docs/implementation.md
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[1],docs/lessons/koperation-scalar-and-irq-token.md
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[2],docs/lessons/sti-delay-versus-enabled-if.md
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[3],docs/lessons/zero-gain-probes.md
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[4],experiments/p-asm-files/irq-koperations-20261012.md
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[5],experiments/p-asm-files/irq-koperations-20261012.csv
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[6],experiments/p-inline-asm/run-family.py
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[7],experiments/p-inline-asm/run-user-window-controls.py
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[8],experiments/p-inline-asm/irq_region_driver.c
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[9],experiments/p-inline-asm/irq_region_controls.c
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[10],tools/componentizer/idioms/koperation_bindings.cpp
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[11],tools/componentizer/plan/koperation_data.h
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[12],tools/componentizer/plan/x86_ir_pass.cpp
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[13],tools/componentizer/plan/irq_restore_data.h
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[14],tools/componentizer/plan/test_asm_irq_koperations.py
+p-irq-koperations-20261012/publication.json,0,json,selected_paths[15],kernel
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,.length,6
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].function,rb_commit
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].input_id,7024
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].mode,baseline
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-baseline.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/7024.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/7024-baseline.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].ordinary_irq_calls,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[0].codegen_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].function,rb_commit
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].input_id,7024
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].mode,candidate
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/7024.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/7024-candidate.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].ordinary_irq_calls,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[1].codegen_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].function,perf_swevent_event
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].input_id,10402
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].mode,baseline
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-baseline.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/10402.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/10402-baseline.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].ordinary_irq_calls,2
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[2].codegen_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].function,perf_swevent_event
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].input_id,10402
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].mode,candidate
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/10402.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/10402-candidate.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].ordinary_irq_calls,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[3].codegen_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].function,perf_swevent_set_period
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].input_id,10413
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].mode,baseline
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq-baseline.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/10413.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/10413-baseline.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].ordinary_irq_calls,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[4].codegen_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].function,perf_swevent_set_period
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].input_id,10413
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].mode,candidate
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].lower_rc,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv.length,7
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[0],opt-18
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/bindings-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-user-window-20261011/assembly-irq.so
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[4],/workspaces/repository/results/p-irq-koperations-20261012/source/10413.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[5],-o
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].argv[6],/workspaces/repository/results/p-irq-koperations-20261012/10413-candidate.bc
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].ordinary_irq_calls,0
+p-irq-koperations-20261012/scoped-source.json.gz,0,json,[5].codegen_rc,0
+p-irq-koperations-20261012/source-base.json,0,json,parent_source_base,02f76a42dc56b18185f81909b4f2cb7c3fec95e7
+p-irq-koperations-20261012/source-base.json,0,json,private_kernel_archive_base,3fde97bea
+p-irq-koperations-20261012/source-base.json,0,json,private_kernel_overlay,published window/type9/type8 and IRQ operation/native oracle; U additions not included
+p-irq-koperations-20261012/source-base.json,0,json,canonical_inputs,/workspaces/canonical/20261006-2d3e88d9f
+p-irq-koperations-20261012/source-base.json,0,json,scope,only affected local IRQ regions and one IRQ instruction family; WK sole full run
+p-irq-koperations-20261012/source-base.json,0,json,image_sha256,6ae2b1131fab2645ec71af28ad49aed1c39c84f0ab3ffc31e06743c43a4cc01a
+p-irq-koperations-20261012/source-base.json,0,json,image_bytes,2872320
+p-irq-koperations-20261012/source-base.json,0,json,compiler,Ubuntu LLVM 18.1.3
+p-irq-koperations-20261012/source-base.json,0,json,actual_version,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Mon Oct 12 00:41:43 UTC 2026"
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,regular_files,141
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,member_bytes,11253691
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..log,50
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..bc,19
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..o,12
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..gz,22
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..json,7
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..c,7
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..h,3
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..py,3
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..ll,16
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..config,1
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-irq-koperations-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,12

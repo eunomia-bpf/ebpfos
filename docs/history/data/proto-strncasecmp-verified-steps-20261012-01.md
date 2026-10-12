@@ -1,0 +1,64 @@
+# proto-strncasecmp-verified-steps-20261012-01
+
+Recorded 2026-10-10 from `results/proto-strncasecmp-verified-steps-20261012-01`. Run date 2026-10-12 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/proto/strncasecmp-verified-steps/README.md](../../../experiments/proto/strncasecmp-verified-steps/README.md):
+
+> **What it teaches.** A source length bound alone does not prevent this
+> branching comparison from exceeding the verifier's jump-history limit.
+> Returning at the actual loop boundary admits it without changing that bound,
+> case folding or early exits. String reads still use a diagnostic nofault
+> helper; typed string lifetime and compiled re-entry remain open. No timing
+> or whole-image admission gain is claimed.
+>
+> Analysis, measurements, comparisons,
+> native observations, attempts.
+> Compressed raw: `results/proto-strncasecmp-verified-steps-20261012-01/`.
+>
+> ```sh
+> python3 experiments/proto/strncasecmp-verified-steps/run.py --out results/<fresh-run>
+> python3 experiments/proto/strncasecmp-verified-steps/extract.py --raw results/<fresh-run>
+> ```
+
+Recorded command/input/tool observations:
+
+- `proto-strncasecmp-verified-steps-20261012-01/ir-16.log.gz`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+- `proto-strncasecmp-verified-steps-20261012-01/ir-16.log.gz`: !10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !11, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+- `proto-strncasecmp-verified-steps-20261012-01/ir-16.log.gz`: !20 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
+
+Observed results (source statements, including failed attempts):
+
+- `proto-strncasecmp-verified-steps-20261012-01/ir-16.log.gz`: !352 = !{i32 0, i32 14634, !"__SCK__tp_func_x86_fpu_xstate_check_failed", !353}
+- `proto-strncasecmp-verified-steps-20261012-01/ir-16.log.gz`: !1153 = !{i32 0, i32 14441, !"__SCK__tp_func_bpf_xdp_link_attach_failed", !1154}
+- `proto-strncasecmp-verified-steps-20261012-01/codegen-1.log.gz`: {"argv": ["llc-18", "-mtriple=bpf", "-mcpu=v3", "-stack-size-section", "-filetype=obj", "/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/1.bc", "-o", "/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/1.o"], "rc": 0}
+- `proto-strncasecmp-verified-steps-20261012-01/shape-0.log.gz`: {"argv": ["/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/shape", "/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/source.bc", "bpf", "0", "/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/0.bc"], "rc": 0}
+- `proto-strncasecmp-verified-steps-20261012-01/stack-0.log.gz`: {"argv": ["llvm-readobj-18", "--stack-sizes", "/workspaces/repository/results/proto-strncasecmp-verified-steps-20261012-01/work/0.o"], "rc": 0}
+- `proto-strncasecmp-verified-steps-20261012-01/native/kernel.log.gz`: [    1.673485] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+- `proto-strncasecmp-verified-steps-20261012-01/native/kernel.log.gz`: [    1.690769] busybox (69) used greatest stack depth: 13848 bytes left
+- `proto-strncasecmp-verified-steps-20261012-01/native/kernel.log.gz`: [    1.760862] control (74) used greatest stack depth: 13592 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 78 regular files and read 46 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- proto-strncasecmp-verified-steps-20261012-01/compiled/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- proto-strncasecmp-verified-steps-20261012-01/compiled/admission.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- proto-strncasecmp-verified-steps-20261012-01/compiled/verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [proto-strncasecmp-verified-steps-20261012-01.001.csv](proto-strncasecmp-verified-steps-20261012-01.001.csv).
