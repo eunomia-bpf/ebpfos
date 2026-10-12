@@ -1272,7 +1272,7 @@ def resume_verification(args):
         with gzip.open(serial,'rt') as stream: text = stream.read()
         if 'WK_COMPLETE' not in text or 'WK_RESULTS_END' not in text: continue
         try:
-            data = decode_results(text)
+            data = decode_results(text, build/'result-codec')
             with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as saved:
                 contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
         except (ValueError,tarfile.TarError,EOFError,OSError): continue
