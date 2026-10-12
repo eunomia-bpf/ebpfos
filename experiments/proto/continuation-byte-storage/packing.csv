@@ -1,0 +1,13 @@
+strategy,old_slot,observed_bits,byte_offset,storage_bits
+word_storage,6,64,48,64
+word_storage,7,8,56,64
+word_storage,8,8,64,64
+word_storage,9,64,72,64
+word_storage,10,8,80,64
+word_storage,11,64,88,64
+byte_storage,6,64,48,64
+byte_storage,9,64,56,64
+byte_storage,11,64,64,64
+byte_storage,7,8,72,8
+byte_storage,8,8,73,8
+byte_storage,10,8,74,8
