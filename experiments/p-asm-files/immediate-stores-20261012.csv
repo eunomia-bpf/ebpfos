@@ -1,0 +1,39 @@
+scope,arm,subject,verdict,count_or_instructions,sha256,executed_cases,key_data,raw_member
+original,before,__x64_sys_waitid,assembly-requirements,,6081f98d53192acce6e456d7390cd6de08e42986d8c0b432daf356fdfb15aaae,0,"error: unlowered x86 assembly: opcode=MOV32mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 13 in __x64_sys_waitid at line 2161216493",originals/before/2947
+original,before,x64_setup_rt_frame,assembly-requirements,,2564be2f4748f19059e99a0d1fb748600c6df877da6a6ca3d6df578c8f9cae3c,0,"error: unlowered x86 assembly: opcode=MOV16mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 12 in x64_setup_rt_frame",originals/before/757
+original,before,fault_in_writeable,assembly-requirements,,c0711ffb63434b9243f48022b37519689f24aee0583afab91e9b7363774472b3,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in fault_in_writeable at line 2158065872",originals/before/11895
+original,before,fillonedir,assembly-requirements,,c794bd8a0254caa7e10f80979e1cb26feaee56b415e79b58f96beb069b6f938b,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in fillonedir at line 2157952234",originals/before/13288
+original,before,get_futex_key,assembly-requirements,,5fb787eed5eddc98b8302ed12027d2d6bb1c956d716ebeae917d1852dde8ffcf,0,"error: unlowered x86 assembly: opcode=MOV32mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 13 in get_futex_key",originals/before/6639
+original,before,filldir,assembly-requirements,,c8e1c884fe5a1e35a9ecee16118c4e2f0c1f0b17cc86db1b576c1df88df95fe5,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in filldir at line 2158012018",originals/before/13290
+original,before,filldir64,assembly-requirements,,6353691d516947cacc8445599bfcde63cab323429e53c832496029e724ac85cf,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in filldir64 at line 2158076322",originals/before/13292
+original,after,__x64_sys_waitid,compiled,191,6081f98d53192acce6e456d7390cd6de08e42986d8c0b432daf356fdfb15aaae,0,,originals/after/2947
+original,after,x64_setup_rt_frame,assembly-requirements,,2564be2f4748f19059e99a0d1fb748600c6df877da6a6ca3d6df578c8f9cae3c,0,error: unlowered x86 assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr in x64_setup_rt_frame at line 737,originals/after/757
+original,after,fault_in_writeable,compiled,50,c0711ffb63434b9243f48022b37519689f24aee0583afab91e9b7363774472b3,0,,originals/after/11895
+original,after,fillonedir,compiled,185,c794bd8a0254caa7e10f80979e1cb26feaee56b415e79b58f96beb069b6f938b,0,,originals/after/13288
+original,after,get_futex_key,assembly-requirements,,5fb787eed5eddc98b8302ed12027d2d6bb1c956d716ebeae917d1852dde8ffcf,0,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in get_futex_key,originals/after/6639
+original,after,filldir,compiled,233,c8e1c884fe5a1e35a9ecee16118c4e2f0c1f0b17cc86db1b576c1df88df95fe5,0,,originals/after/13290
+original,after,filldir64,compiled,230,6353691d516947cacc8445599bfcde63cab323429e53c832496029e724ac85cf,0,,originals/after/13292
+host,after,fault-store tests,pass,5,,0,64 immediate width/type/value/policy probes plus existing four methods,host-tests.log
+host,guard retry,guard truth table,match,32768,,0,differences=0; every family case and byte position,guard-equivalence.json
+admission,initial,MOV immediate family,rejected,1000001,,0,guard loop; unchanged one-million limit,family-guard-budget-failure/bpf-verifier.log
+admission,final,MOV immediate family,admitted,46500,,1024,JIT bytes=2685; source/guard failures=0,family/bpf-verifier.log
+execution,initial native,handler 1,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family-guard-budget-failure/native-cases.log
+execution,initial native,handler 3,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family-guard-budget-failure/native-cases.log
+execution,final native,handler 1,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family/native-cases.log
+execution,final native,handler 3,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family/native-cases.log
+execution,final bpf,handler 1,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family/bpf-execution.log
+execution,final bpf,handler 3,pass,512,,512,all byte/guard checks pass; carry=1; source word preserved,family/bpf-execution.log
+differential,final,native/L1 pairs,match,1024,,1024,differences=0; faults untested,family/summary.json
+negative,final,null-destination-8-verifier,rejected,7,,0,Possibly NULL pointer passed to trusted arg1,family/null-destination-8-verifier.log
+negative,final,short-destination-16-verifier,rejected,7,,0,R2 min value is outside of the allowed memory range,family/short-destination-16-verifier.log
+negative,final,short-destination-32-verifier,rejected,7,,0,R2 min value is outside of the allowed memory range,family/short-destination-32-verifier.log
+negative,final,short-destination-64-verifier,rejected,7,,0,R2 min value is outside of the allowed memory range,family/short-destination-64-verifier.log
+identity,final,L1 image,read in place,,551ad07b790edd39b12ba5de8b87ef17b563cf0694a710fe1eadad9046d25f4c,0,fixture-free Linux 7.1.8 #28; fd131b2a4,original-context.json
+identity,final,L1 BTF,read in place,,45cd5494ca8c0240adbac13779bf16a1c4526be79fad02b30fe15edc47805ca9,0,fixture-free Linux 7.1.8 #28; fd131b2a4,original-context.json
+identity,initial,native image,read in place,,598470b158f5bb590657dc95cf50e9500cc7977b70a9e92720ca91015b33632f,0,private image reused in place; no canonical asset copied,native-initial-build-command.json
+identity,initial,native btf,read in place,,a815b16ca8511199c211e51c6c9a0effa23d19f6275549d9a33cf1de8ff50ddc,0,private image reused in place; no canonical asset copied,native-initial-build-command.json
+identity,initial,native config,read in place,,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,0,private image reused in place; no canonical asset copied,native-initial-build-command.json
+identity,final,native image,read in place,,2d9f73e4924abf57f626f835dbfecb25ef6887c8bbeb9df0eb247dca7d533ad4,0,private image reused in place; no canonical asset copied,native-build-command.json
+identity,final,native btf,read in place,,0d35176ab377df2b84819ea05277faa32fb3d7d23ea90dc4b401355cfaee69bb,0,private image reused in place; no canonical asset copied,native-build-command.json
+identity,final,native config,read in place,,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,0,private image reused in place; no canonical asset copied,native-build-command.json
+evidence,initial,native host build log,unavailable,,,0,overwritten by retry; source reconstructed and hash verified; serial and verifier records intact,build-log-loss.json

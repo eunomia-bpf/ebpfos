@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_sections.h"
+#include "asm_runtime_sites.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Transforms/Utils/PromoteMemToReg.h"
 #include "llvm/IR/Dominators.h"
@@ -93,6 +94,12 @@ inline bool nonfaultingExceptionSite(const FunctionInstruction &item,
 
 inline unsigned streamingStoreWidth(StringRef opcode) {
   return opcode=="MOVNTImr"?32:opcode=="MOVNTI_64mr"?64:0;
+}
+
+inline unsigned immediateStoreWidth(StringRef opcode) {
+  for (unsigned bits:{8U,16U,32U})
+    if (opcode=="MOV"+std::to_string(bits)+"mi") return bits;
+  return opcode=="MOV64mi32"?64:0;
 }
 
 struct FaultLoadOpcode {
@@ -380,7 +387,8 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
           !(record.data&0xfffff000U) && ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5));
       bool scalarStore=false,scalarLoad=false;
       for (unsigned width:{8U,16U,32U,64U}) {
-        if (opcode=="MOV"+std::to_string(width)+"mr" &&
+        if ((opcode=="MOV"+std::to_string(width)+"mr" ||
+             immediateStoreWidth(opcode)==width) &&
             (instruction->inst.getFlags()==0 ||
              (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
             (record.data==1 || record.data==3)) scalarStore=true;
@@ -425,6 +433,44 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       if (!item.branch) {item.branch=*target;item.externalFunction.clear();item.externalFunctionDefined=false;}
     }
   auto live=reachable();
+  if (purpose==ObjectDecodePurpose::Execution) {
+    auto patches=readRuntimePatchSites(object);
+    if (!patches) return patches.takeError();
+    std::vector<AlternativePatch> activeAlternatives;
+    if (!patches->empty()) {
+      auto collect=[&](SectionLocation start,uint64_t size)->Error {
+        auto selected=selectAlternatives(*records,start.section,start.offset,size,features);
+        if (!selected) return selected.takeError();
+        activeAlternatives.insert(activeAlternatives.end(),selected->begin(),selected->end());
+        return Error::success();
+      };
+      if (auto error=collect(start,length)) return std::move(error);
+      for (const auto &range:recoveryRanges)
+        if (auto error=collect(range.start,range.size)) return std::move(error);
+    }
+    for (const auto &patch:*patches) {
+      auto site=locate(patch.immediate);
+      for (const auto &alternative:activeAlternatives) {
+        if (patch.immediate.section==alternative.original.section &&
+            patch.immediate.offset>=alternative.original.offset &&
+            patch.immediate.offset-alternative.original.offset<alternative.length)
+          site.reset(); // These original bytes are not executed.
+        if (patch.immediate.section==alternative.replacement.section &&
+            patch.immediate.offset>=alternative.replacement.offset &&
+            patch.immediate.offset-alternative.replacement.offset<alternative.replacementLength)
+          if (auto original=locate(alternative.original))
+            site=*original+patch.immediate.offset-alternative.replacement.offset;
+      }
+      if (!site) continue;
+      for (const auto &item:instructions)
+        if (live.count(item.offset) && *site>=item.offset && *site-item.offset<item.size) {
+          if (refusal) *refusal=instructionRefusal(item,nullptr,decoder);
+          return createStringError(inconvertibleErrorCode(),
+              "runtime-constant patch site requires captured-value binding: %s",
+              patch.group.c_str());
+        }
+    }
+  }
   for (const auto &record:*records) {
     if (record.kind!="__jump_table") continue;
     auto site=locate(record.original);
@@ -1083,18 +1129,26 @@ public:
           auto loadOpcode=faultLoadOpcode(opcode);
           bool load=loadOpcode.memoryBits!=0;
           unsigned streamingWidth=streamingStoreWidth(opcode);
+          unsigned immediateWidth=immediateStoreWidth(opcode);
           for (unsigned candidate:{8U,16U,32U,64U})
             if (opcode=="MOV"+std::to_string(candidate)+(load?"rm":"mr")) width=candidate;
           if (streamingWidth) width=streamingWidth;
+          if (immediateWidth) width=immediateWidth;
           if (load) width=loadOpcode.memoryBits;
-          if (!width || inst.getNumOperands()!=6 || !inst.getOperand(load?0:5).isReg())
+          if (!width || inst.getNumOperands()!=6 ||
+              (immediateWidth?!inst.getOperand(5).isImm():!inst.getOperand(load?0:5).isReg()))
             return fail("unsupported fault-MOV operands");
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
               load?loadOpcode.descriptor:
               std::string(streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
           if (!descriptor) return fail("fault MOV requires its image descriptor");
           Value *address=memoryAddress(inst,load?1:0,width/8,!load);
-          Value *value=load?builder.getIntN(width,0):read(inst.getOperand(5).getReg());
+          // MOV r/m64,imm32 sign-extends its encoded immediate. Narrow
+          // stores retain only their exact 8/16/32-bit destination word.
+          Value *value=load?builder.getIntN(width,0):immediateWidth?
+              builder.getIntN(width,width==64?
+                  int64_t(int32_t(inst.getOperand(5).getImm())):inst.getOperand(5).getImm()):
+              read(inst.getOperand(5).getReg());
           if (!address || !value || !value->getType()->isIntegerTy(width)) return fail(error);
           IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
           auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.mov.fault");

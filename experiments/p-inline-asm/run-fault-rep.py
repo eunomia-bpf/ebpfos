@@ -23,6 +23,7 @@ def main():
     for name in ('kernel-build','admission-build','native-image','plugin','bindings','lifter','build','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--compile-only',action='store_true',help='prepare only this family test object')
+    parser.add_argument('--immediate-stores',action='store_true',help='store family: compare both signed immediate extremes at each width')
     args=argparse.Namespace(**{k:v.resolve() if isinstance(v,Path) else v
                               for k,v in vars(parser.parse_args()).items()})
     args.build.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
@@ -32,6 +33,8 @@ def main():
     msr=rdmsr or wrmsr or msr_default
     store=args.family in ('store','stream')
     streaming=args.family=='stream'
+    if args.immediate_stores and args.family!='store':
+        parser.error('--immediate-stores requires --family store')
     commands=[]
 
     def command(name,argv):
@@ -108,6 +111,7 @@ def main():
     flags=shlex.split(saved.split(':=',1)[1]);flags[flags.index('-o')+1]=str(args.build/'driver.bc')
     flags[-1]=str(ROOT/'experiments/p-inline-asm'/('msr_default_driver.c' if msr_default else 'wrmsr_driver.c' if wrmsr else 'rdmsr_driver.c' if rdmsr else 'fault_store_driver.c' if store else 'fault_rep_driver.c'))
     if streaming:flags.insert(1,'-DSTREAMING_STORES')
+    if args.immediate_stores:flags.insert(1,'-DIMMEDIATE_STORES')
     command('driver',flags)
     command('bind',['opt-18','-load-pass-plugin='+str(args.bindings),
         '-passes=ebpfos-koperation-bindings,verify',args.build/'driver.bc','-o',args.build/'bound.bc'])
@@ -162,8 +166,8 @@ char closure_license[] SEC("license")="GPL";
 unsigned char destination[{width//8-1 if width!=8 else 1}] SEC(".data.destination")={{0}};
 SEC("syscall") int write_closure_driver(void *context) {{
  unsigned long value=1; void *target={'0' if width==8 or null else 'destination'};
- asm goto volatile("1:{'movnti' if streaming else 'mov'+suffix} %{part}1,%0\n" _ASM_EXTABLE_TYPE(1b,%l2,3)
- : "=m"(*((unsigned {'char' if width==8 else 'short' if width==16 else 'int' if width==32 else 'long'} *)target)) : "r"(value) : "memory" : failed);
+ asm goto volatile("1:{'movnti' if streaming else 'mov'+suffix} {'$17' if args.immediate_stores else '%'+part+'1'},%0\n" _ASM_EXTABLE_TYPE(1b,%l{1 if args.immediate_stores else 2},3)
+ : "=m"(*((unsigned {'char' if width==8 else 'short' if width==16 else 'int' if width==32 else 'long'} *)target)) : {'' if args.immediate_stores else '"r"(value)'} : "memory" : failed);
  return 0;
 failed:return 0;
 }}
@@ -177,7 +181,7 @@ char closure_license[] SEC("license")="GPL";
             command(name+'-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
                 args.build/(name+'-lifted.bc'),'-o',args.build/(name+'.o')])
             guest(name,args.admission_build/'arch/x86/boot/bzImage',args.build/(name+'.o'))
-        for width,suffix,part in (() if streaming else ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b'))):
+        for width,suffix,part in (() if streaming or args.immediate_stores else ((16,'w','w'),(32,'l','k'),(64,'q','q'),(8,'b','b'))):
             name='short-source-'+str(width)
             source=fr'''#include <asm/asm.h>
 #define SEC(name) __attribute__((section(name),used))
@@ -221,7 +225,9 @@ char closure_license[] SEC("license")="GPL";
                 raise RuntimeError('default MSR state mismatch: '+line)
     summary=dict(native_cases=len(native),bpf_cases=len(bpf),differences=len(differences),
         scope='RDMSR/WRMSR default recovery, full AX/DX preserved on fault, original 32-bit error fixup and flags; TSC_AUX restored, stable reads and invalid MSR faults, one guest CPU' if msr_default else 'safe WRMSR success/fault, original register/error and flags; TSC_AUX restored, invalid MSR faults, one guest CPU' if wrmsr else 'safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only' if rdmsr else 'MOVNTI32/64 + SFENCE, typed destinations; faults and concurrent ordering untested' if streaming else 'valid typed MOV sources/destinations; recovery untested' if store else 'valid typed sources/destinations; partial fault and MCE recovery untested',
-        controls='MC controls for handler data, register overlap and missing image descriptor' if msr else 'stock undersized/null destination rejection' if streaming else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+        controls='MC controls for handler data, register overlap and missing image descriptor' if msr else 'stock undersized/null destination rejection' if streaming or args.immediate_stores else 'stock undersized/null source and destination rejection' if store else 'stock source and destination bounds rejection',image_admission_delta='unmeasured')
+    if args.immediate_stores:
+        summary['scope']='MOV immediate stores: exact byte spans, imm32 sign-extension to 64 bits, preserved carry and source value; recovery untested'
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'differences.json').write_text(json.dumps(differences,indent=2)+'\n')
     for name in ('driver.bc','file.bc','lifted.bc','closure.o'):shutil.copyfile(args.build/name,args.out/name)

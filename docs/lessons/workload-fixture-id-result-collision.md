@@ -4,6 +4,15 @@ A workload ID was used both as a shell-loop item and as a result-path component.
 
 ## What happened
 
+The [October 12 immediate-store retry/CSV](../../experiments/p-asm-files/immediate-stores-20261012.md)
+reused a scratch native build-log path and overwrote its first host build log.
+The first native serial output and BPF verifier failure remain intact; the
+first native source was reconstructed and matches its retained command's
+SHA256. The missing host log is explicitly unavailable, not reconstructed.
+Retry build output and initial/final identities now have separate names under
+`results/p-immediate-stores-20261012.tar.gz`. Preserve each attempt's output
+before starting a retry, even when the build directory is reused in place.
+
 On September 25 at 00:09 UTC, [3360cf4e](https://github.com/eunomia-bpf/ebpfos/commit/3360cf4e853982374a9ab48ac09b240668447d7a) reports that run-kvm-test-busybox joined fixture IDs with spaces and word-split them. A whitespace ID produced several bogus workloads; a duplicate ran the same workload twice into one result directory. The commit identifies no retained failed guest run or overwritten raw file, so actual data loss is not established here. This is the compiler workload runner, separate from the retired external application surveys summarized in [historical workloads](historical-workload-oracles.md).
 
 The full patch requires nonempty string IDs without whitespace or a leading dash, checks uniqueness and emits one ID per line. Its fixture tries `busybox echo`, two `busybox-echo` records and an empty ID; each must refuse without invoking the stub stage or emitting workload PASS. These are host orchestration controls, not compiler execution or KVM results. The same commit separately repairs workload mode and verdict selection, recorded in [publication/workload observations](publication-workload-oracle.md).

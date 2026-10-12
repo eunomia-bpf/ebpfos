@@ -10,6 +10,37 @@ PLUGIN=Path(os.environ['ASM_INLINE_PLUGIN']).resolve()
 
 
 class FaultStore(unittest.TestCase):
+    def test_immediate_width_sign_extension_and_recovery(self):
+        for width,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            for kind in (1,3):
+                for immediate in (2**(min(width,32)-1)-1,-2**(min(width,32)-1)):
+                    with self.subTest(width=width,kind=kind,immediate=immediate),tempfile.TemporaryDirectory() as directory:
+                        work=Path(directory)
+                        source=fr'''target triple = "x86_64-pc-linux-gnu"
+define i8 @store(ptr %dest) {{
+%carry=callbr i8 asm sideeffect "stc;1:mov{suffix} $2,$1\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long ${{3:l}}-.\0A.long {kind}\0A.popsection", "={{@ccc}},=*m,i,!i,~{{memory}},~{{flags}}"(ptr elementtype(i{width}) %dest,i32 {immediate}) to label %ok [label %bad]
+ok: ret i8 %carry
+bad: ret i8 %carry
+}}
+!ebpfos.koperation.bindings=!{{!0}}
+!0=!{{!"fault_store{width}",i32 101}}
+'''
+                        for probe,accepted in ((source,True),(source.replace('i32 101','i32 0'),False),
+                                (source.replace(f'.long {kind}\\0A','.long 2\\0A'),False),
+                                (source.replace('stc;1:','1:'),False)):
+                            (work/'input.ll').write_text(probe)
+                            result=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                                '-passes=p-x86-lower,verify','-S',work/'input.ll','-o',work/'output.ll'],
+                                capture_output=True,text=True)
+                            self.assertEqual(result.returncode,0,result.stderr)
+                            output=(work/'output.ll').read_text()
+                            if accepted:
+                                self.assertNotIn('callbr',output)
+                                self.assertIn(f'i64 {immediate if width==64 else immediate%(2**width)}',output)
+                                self.assertIn(f'!{{i32 1, i32 {width//8}, i1 true}}',output)
+                                self.assertIn('switch i32',output)
+                            else:self.assertIn('__ex_table',output)
+
     def test_late_output_load_retains_input_address_on_fault(self):
         # Canonical arch_get_kernel_nofault stores this asm-goto lvalue output
         # on the recovery edge too. The destination's initializer is not a

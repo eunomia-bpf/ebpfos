@@ -6,6 +6,17 @@ arithmetic admitted this fixture, while the branch form exhausted that budget.
 
 ## What happened
 
+The [October 12 immediate-store family/CSV](../../experiments/p-asm-files/immediate-stores-20261012.md)
+repeats this distinction in a diagnostic byte-guard loop. Its conditional
+span/shift form rejects at 1,000,001 processed instructions, 19,144 total
+states and 99 peak states, before any BPF execution. Equivalent arithmetic
+masks agree on 32,768 host byte checks; the revised family admits at 46,500
+processed instructions, 944 total states and 265 peak states. All 1,024
+separate-native/L1 pairs and four destination refusals pass. The tested MOV
+lowering and verifier limits did not change between guard forms. This repairs
+only the diagnostic; five newly compiled originals still await WK admission.
+Raw `results/p-immediate-stores-20261012.tar.gz` retains the failed load.
+
 On 2026-10-10, [6c5bf834](https://github.com/eunomia-bpf/ebpfos/commit/6c5bf834)
 published the real KVM experiment, executed sources and extracts below.
 
