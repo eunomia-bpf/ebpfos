@@ -1,0 +1,9 @@
+metric,value,raw_source
+host_controls_passed,5,controls.json.gz / host-controls.log.gz
+kvm_calls,0,controls.json.gz / host-controls.log.gz
+run,results/wk-20261012T212637Z/,controls.json.gz / host-controls.log.gz
+controller_pid,1990491,controls.json.gz / host-controls.log.gz
+trigger_disk_percent,84,controls.json.gz / host-controls.log.gz
+poll_seconds,30,controls.json.gz / host-controls.log.gz
+stop,current full audit or controller exit,controls.json.gz / host-controls.log.gz
+activation,after this verified step is pushed,controls.json.gz / host-controls.log.gz

@@ -188,3 +188,10 @@ publish finished units/objects as atomic links to the existing validated P9
 blobs, keeping raw paths and the live lease. Fifty-five controls preserve
 changed-output isolation, open readers and damaged-blob fallback. The active
 frozen controller adopts that producer change only after its completed boundary.
+
+The [active-wave retention watcher and controls](../history/wk-runs/wk-terminal-retention-watch-20261012.md)
+address continued duplicate growth before that boundary: manual shared subsets
+do not keep disk below target throughout a long frozen run. Five host controls
+preserve publication-before-sharing, raw-after-outcome publication and concurrent
+checkpoint sharing. The watcher processes only terminal outputs and stops at
+the current completed audit; future producers use their validated P9 links.
