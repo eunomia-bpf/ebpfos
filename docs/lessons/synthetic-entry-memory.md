@@ -52,4 +52,16 @@ terminators. These diagnostic nofault reads still do not establish the actual
 Linux string pointer/lifetime contract; matching results alone did not detect
 the overwrite.
 
+The [October 12 list/string lookup](../../experiments/proto/trace-array-find-verified-steps/analysis.md)
+retains another fixture-extent failure in
+`results/proto-trace-array-find-verified-steps-20261012-01/`: all 888 original,
+observation-clone and model answers match, but nine traces exceed the
+16,384-event allocation, reaching 16,707 reads. Native returns 3 and compiled
+execution is not started. The `-02` retry enlarges diagnostic trace storage
+and the controller's timeout guard, then retains all 1,776 separate-native/JIT
+comparisons and 2,255,238 ordered reads with zero errors. Complete evidence
+needs room for nested-loop observations as well as source bytes; a matching
+answer cannot certify a truncated trace. Neither repair changes Linux's loops,
+verifier budgets or the diagnostic source-pointer contract.
+
 The [October 12 sized-buffer WK check/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) supplies one-byte diagnostic buffers but an unbounded volatile length, so both hub root calls reject before body verification. The generic load entry now supplies a variable count 0–1 and scalar user-address values under the actual contract. This satisfies only the diagnostic caller: globals retain independent full-contract verification, real callers still need their actual extents, and entries remain unexecuted. Host checks preserve Linux instructions and legacy-image entries; KVM body verdicts are separate.

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,maximum_reads,list_pending,string_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,2,2,0,170,1000000,18,18,1,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 46,results/proto-trace-array-find-verified-steps-20261012-02
+1,0,177,937,976544,192,18,2,0,2,244,1000000,19,19,0,1,0,888,538422,541086,1127619,16707,30459,507963,0,,results/proto-trace-array-find-verified-steps-20261012-02
+16,0,240,1222,976544,192,18,2,0,2,304,1000000,26,26,0,1,1,888,33264,35928,1127619,16707,1734,31530,0,,results/proto-trace-array-find-verified-steps-20261012-02

@@ -687,3 +687,18 @@ encoding, product, native registration or KOperation changes. The 50-function
 native set's admission effect remains pending. Next distinct candidate:
 `trace_array_find`'s list walk and string comparison, to be re-ranked against
 WK's native-set results. Typed lifetime and compiled re-entry remain open.
+
+The [trace-array lookup prototype/CSVs](../experiments/proto/trace-array-find-verified-steps/README.md)
+retains the actual Linux `strcmp` closure inside the circular-list search.
+The unchanged generic cut admits step/group independently at 244/304 processed
+instructions, with unchanged limits; unsplit rejects an infinite loop. All
+1,776 separate native/eBPF KVM comparisons preserve the first matching object
+or NULL and 2,255,238 ordered reads, zero errors. Single-step execution covers
+30,459 list advances and 507,963 comparison continuations; pending result
+sentinels and every read prefix match. The first native attempt's nine truncated
+traces remain recorded; larger diagnostic storage completes the retry. No
+record encoding, product, native registration or KOperation changes. WK's
+completed native-set admission effect remains pending at selection. Next
+distinct candidate: `perf_event_groups_first`'s tuple comparison and leftmost
+matching entry, subject to WK re-ranking. Typed lifetime and compiled re-entry
+remain open.
