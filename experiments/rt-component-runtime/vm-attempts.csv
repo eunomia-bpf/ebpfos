@@ -1,0 +1,13 @@
+run,side,controller_rc,source_calls,cause
+rt-busybox-vm-20261012-01,native,,0,selected original IR; header diagnostic only
+rt-busybox-vm-20261012-01,compiled,,0,selected original IR; header diagnostic only
+rt-busybox-vm-20261012-02,native,,0,physical declaration mismatch; missing Dwarf include; qualified/char source mismatch
+rt-busybox-vm-20261012-02,compiled,,0,physical declaration mismatch; missing Dwarf include; qualified/char source mismatch
+rt-busybox-vm-20261012-03,native,,0,source matches; encoded imported BTF name does not match ELF symbol
+rt-busybox-vm-20261012-03,compiled,,0,source matches; encoded imported BTF name does not match ELF symbol
+rt-busybox-vm-20261012-04,native,0,288,native succeeds; compiled callback loses slot bound
+rt-busybox-vm-20261012-04,compiled,5,0,native succeeds; compiled callback loses slot bound
+rt-busybox-vm-20261012-05,native,0,288,all source calls complete; readiness copy used as a stable state snapshot
+rt-busybox-vm-20261012-05,compiled,13,288,all source calls complete; readiness copy used as a stable state snapshot
+rt-busybox-vm-20261012-06,native,0,288,complete separate KVM differential passes
+rt-busybox-vm-20261012-06,compiled,0,288,complete separate KVM differential passes

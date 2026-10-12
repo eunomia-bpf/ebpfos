@@ -210,3 +210,14 @@ Keep the whole original GS window and the terminal CPU-offline context;
 do not register separated SWAPGS calls or add a reachable return after offline
 halt. Source review only; neither interface was newly registered or
 executed.
+
+The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+exposes the same source/physical distinction at compiled imports. The original
+`vm_stat_account` body uses a checked byte-extent argument while its separate
+caller retains the complete source record. Typed ELF linking refuses that
+mismatch. The C++ import tool first checks original source types, qualifiers,
+field order, complete records and register ABI, then copies the provider's
+physical declaration with its actual ELF symbol. Its first copied encoded
+debug name is retained as a real link failure. Instructions stay unchanged;
+`.ksyms` keeps the kernel prototype. Seven compiler controls and eight paired
+KVM publications pass; no new WK admission gain is claimed.

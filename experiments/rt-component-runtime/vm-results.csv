@@ -1,0 +1,3 @@
+side,requests,source_calls,switches,denied,observations,failures,release_to_publication_median_ns,native_workload_function_events,live_kernel_functions_replaced
+native,128,288,8,8,176,0,65246.5,6538,0
+compiled,128,288,8,8,176,0,63367.0,6538,0

@@ -23,3 +23,14 @@ A mapping reduces copy cost but retains backing-file mutation hazards. A private
 ## Notice it early
 
 Change/truncate backing input during parsing as a negative control and verify one owned buffer feeds every parser/load step. Distinguish a complete read from a coherent externally authenticated snapshot. For a future negative control, distinguish truncation during acquisition (`EIO` when it causes early EOF), malformed captured ELF (`ENOEXEC`), and actual `BPF_PROG_LOAD` refusal, using the [historical error paths](https://github.com/eunomia-bpf/ebpfos/blob/5226f327f512f210c6fa0e37e20a0f1d4a09097b/cmd/ebpfos-elf.c) as the diagnostic comparison. These are suggested controls, not historical guest verdicts.
+
+RT's [BusyBox accounting comparison/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+measures the same acquisition-coherence limit on mutable map state. Raw run
+`05` completes all 288 source calls and 176 logged states match native, but
+two earlier controller checks fail: the map copy reads old counter fields
+and then a newer readiness field while workers finish writing. A completed
+copy is stable after acquisition, but need not describe one earlier instant.
+Run `06` uses readiness only to establish that both writers are parked, then
+collects a fresh complete state. Native readiness polling is atomic. All
+checks then pass; this controlled pause is not a general concurrent snapshot
+protocol or a reason to add an unrelated metadata gate.

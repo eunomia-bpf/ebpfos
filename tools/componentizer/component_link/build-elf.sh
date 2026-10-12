@@ -15,3 +15,7 @@ llvm_config=${LLVM_CONFIG:-llvm-config-18}
   $("$llvm_config" --cxxflags --ldflags --system-libs --libs core passes) \
   -std=c++17 -O2 -fPIC -shared -Wall -Wextra -Wno-unused-parameter \
   -o "$output/elf-prepare.so"
+"$cxx" "$root/tools/componentizer/component_link/compiled_imports.cpp" \
+  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader bitwriter) \
+  -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter \
+  -o "$output/compiled-imports"

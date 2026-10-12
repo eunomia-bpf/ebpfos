@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#include "vm_fixture.h"
+#define SEC(s) __attribute__((section(s),used))
+struct rt_vm_data rt_vm_data;
+struct boundary {unsigned int slot;ebpfos_u64 nonce;int result;};
+static long enter(unsigned int unused,void *opaque)
+{
+ (void)unused;struct boundary *ctx=opaque;
+ if(ctx->slot>=RT_VM_SLOTS){ctx->result=-22;return 1;}
+ if(!ctx->nonce){
+  long long nonce=ebpfos_execution_begin_bound(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],&rt_vm_data.binding,EBPFOS_TASK_SEGMENT);
+  if(nonce==-11 && !__sync_val_compare_and_swap(&rt_vm_data.binding.closed,0,0))return 0;
+  if(nonce<0){ctx->result=nonce;return 1;}ctx->nonce=nonce;
+ }
+ ctx->result=ebpfos_execution_change(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],ctx->nonce,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING);
+ return ctx->result!=-11;
+}
+static long leave(unsigned int unused,void *opaque)
+{
+ (void)unused;struct boundary *ctx=opaque;
+ if(ctx->slot>=RT_VM_SLOTS){ctx->result=-22;return 1;}
+ ctx->result=ebpfos_execution_change(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],ctx->nonce,EBPFOS_EXECUTING,0);
+ return ctx->result!=-11;
+}
+static long released(unsigned int unused,void *opaque)
+{ (void)unused;unsigned int slot=*(unsigned int *)opaque;if(slot>=RT_VM_SLOTS)return 1;return __sync_val_compare_and_swap(&rt_vm_data.released[slot],0,0)!=0; }
+#ifdef RT_VM_NATIVE
+static long fixture_loop(unsigned int count,long (*callback)(unsigned int,void *),void *context,unsigned long flags)
+{ (void)flags;for(unsigned int i=0;i<count;++i)if(callback(i,context))return i+1;return count; }
+#else
+static long (*fixture_loop)(unsigned int,long (*)(unsigned int,void *),void *,unsigned long)=(void *)181;
+#endif
+int rt_vm_hold(unsigned int slot)
+{
+ if(slot>=RT_VM_SLOTS)return -22;
+ __sync_fetch_and_add(&rt_vm_data.waiting,1);
+ for(unsigned int round=0;round<16;++round){
+  fixture_loop(8388608,released,&slot,0);
+  if(slot>=RT_VM_SLOTS)return -22;
+  if(__sync_val_compare_and_swap(&rt_vm_data.released[slot],0,0))return 0;
+ }return -110;
+}
+SEC("syscall") int rt_vm_worker(const struct rt_vm_request *request)
+{
+ if(request->slot>=RT_VM_SLOTS)return -22;
+ struct boundary ctx={request->slot,0,-11};fixture_loop(8388608,enter,&ctx,0);
+ if(ctx.result)return ctx.result;
+ ebpfos_u64 version=rt_vm_data.slots[ctx.slot].record.code_version;
+ int result=version==rt_vm_data.providers[0].version?rt_vm_segment_v1(request):
+  version==rt_vm_data.providers[1].version?rt_vm_segment_v2(request):-116;
+ ctx.result=-11;fixture_loop(8388608,leave,&ctx,0);return ctx.result?ctx.result:result;
+}
+SEC("syscall") int rt_vm_manager(const struct rt_vm_request *request)
+{
+ if(request->operation==0){
+  if(request->slot>=RT_VM_SLOTS)return -22;
+  __sync_lock_test_and_set(&rt_vm_data.released[request->slot],1);return 0;
+ }
+ if(request->operation==3)return ebpfos_execution_close(&rt_vm_data.inventory,&rt_vm_data.binding);
+ if(request->operation==4)return ebpfos_execution_reopen(&rt_vm_data.inventory,&rt_vm_data.binding,rt_vm_data.binding.code_version);
+ if(request->operation==6){
+  if(request->slot>1)return -22;struct rt_vm_provider *provider=&rt_vm_data.providers[request->slot];
+  ebpfos_link_begin(&rt_vm_data.selection,&rt_vm_data.required,1);
+  int error=ebpfos_link_consider(&rt_vm_data.selection,&provider->contract,provider->version);
+  return error?error:ebpfos_link_finish(&rt_vm_data.selection);
+ }
+ if(request->operation==7)return ebpfos_execution_publish(&rt_vm_data.inventory,&rt_vm_data.binding,&rt_vm_data.scan,&rt_vm_data.selection);
+ if(request->operation==8){
+  rt_vm_data.waiting=0;for(unsigned int i=0;i<RT_VM_SLOTS;++i)rt_vm_data.released[i]=0;return 0;
+ }
+ if(request->operation!=1)return -22;
+ long long generation=ebpfos_execution_snapshot(&rt_vm_data.inventory);if(generation<0)return generation;
+ int error=ebpfos_drain_begin(&rt_vm_data.scan,rt_vm_data.binding.code_version,RT_VM_SLOTS,generation);
+ for(unsigned int i=0;i<RT_VM_SLOTS && !error;++i){
+  generation=ebpfos_execution_snapshot(&rt_vm_data.inventory);if(generation<0)return generation;
+  error=ebpfos_drain_consider(&rt_vm_data.scan,&rt_vm_data.slots[i].record,generation);
+ }
+ generation=ebpfos_execution_snapshot(&rt_vm_data.inventory);if(generation<0)return generation;
+ return error?error:ebpfos_drain_finish(&rt_vm_data.scan,generation);
+}
+char rt_vm_license[] SEC("license")="GPL";

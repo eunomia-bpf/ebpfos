@@ -447,3 +447,13 @@ L1 component flag (`rt-kfunc-link-20261012-01`, no guest). The corrected include
 path uses the project UAPI. The later ABI override is rebuilt from committed
 `f24fac1f7` with its relative include tree, preserving real kfunc pointer
 returns; the remaining compiler tools are streamed from the retained archive.
+
+The [BusyBox accounting comparison/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+repeats dependency and environment failures. `unit_types.h` depended on its
+caller including Dwarf constants; it now includes that header itself. The
+fixture's config header was included after compiler types, suppressing pointer
+tags, and default signed `char` differed from Linux's unsigned convention.
+Strict source comparison refuses these actual descriptions. Config first and
+`-funsigned-char` preserve the source contract; complete preprocessed kernel
+declarations stay compressed with the experiment. No source annotation is
+discarded to force compatibility.

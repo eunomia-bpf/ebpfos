@@ -1,0 +1,8 @@
+case,rc,message,instructions_changed
+matching,0,,False
+reordered,1,incompatible logical source prototype: rt_generic_account,False
+signedness,1,incompatible logical source prototype: rt_generic_account,False
+width,1,incompatible logical source prototype: rt_generic_account,False
+incomplete,1,incompatible logical source prototype: rt_generic_account,False
+kfunc,0,,False
+ambiguous,1,ambiguous compiled provider: rt_generic_account,False

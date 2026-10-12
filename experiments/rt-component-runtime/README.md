@@ -391,3 +391,23 @@ python3 experiments/rt-component-runtime/extract_kfunc.py
 The runner restores only the selected component and compiler tools, then builds
 the ABI pass from committed `f24fac1f7` with its include tree. The extractor's
 seven retained run paths document this particular comparison.
+
+The first BusyBox-path component is now the original Linux `vm_stat_account`,
+owning four mapping counters. [Analysis and CSVs](vm-analysis.md) record
+128 BusyBox-generated requests, 288 source calls, eight resident-graph
+publications and 176 matching observations in separate native/eBPF KVM guests.
+Two calls park with live state; early publication and a late entry refuse,
+then a fresh drain permits publication without mixing a completed segment's
+versions. Actual BusyBox file work traces the selected native function.
+The component objects are private: live kernel syscall routing is still
+native, and this does not count toward an 80% replacement claim.
+
+```sh
+python3 experiments/rt-component-runtime/run_vm.py --out results/rt-busybox-vm-NEW
+python3 experiments/rt-component-runtime/extract_vm.py --run results/rt-busybox-vm-NEW
+```
+
+The C++ compiled-import tool checks the original source prototype before
+adopting its provider's physical BPF declaration. Kernel imports retain their
+kernel prototypes. Source/header, BTF-name, callback-bounds and observation
+failures are retained; the final kernel and verifier budgets stay unchanged.

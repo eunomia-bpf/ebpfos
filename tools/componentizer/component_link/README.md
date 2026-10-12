@@ -117,3 +117,16 @@ The ABI pass must preserve kfunc pointer returns (`f24fac1f7`). The
 [focused KVM differential](../../../experiments/rt-component-runtime/kfunc-analysis.md)
 uses the selected Linux min/max component and stock numeric iterator kfuncs;
 it does not measure the native-set hubs or WK's expanded dependent population.
+
+`compiled-imports CALLER.bc OUTPUT.bc PROVIDER.bc ...` prepares imports after
+provider lowering and before ELF emission. It checks the original source
+prototype retained in `ebpfos.source.value-abi` (or the ordinary source debug
+type), argument record completeness, register ABI and target data layout.
+Matching imports receive the provider's physical BPF debug prototype with the
+actual ELF symbol. Instructions and source values stay unchanged. Duplicate
+providers and source differences refuse; `.ksyms` declarations retain the
+kernel prototype. This does not supply verification or code ownership.
+`build-elf.sh` also builds this tool. The
+[BusyBox accounting differential](../../../experiments/rt-component-runtime/vm-analysis.md)
+records the real memory-extent/source-record mismatch, strict header checks,
+typed ELF binding and eight compiled publications.
