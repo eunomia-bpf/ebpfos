@@ -1,0 +1,22 @@
+family,control,verdict_or_sha256,executed_cases,processed_insns,key_data,raw_member_or_input
+window,balanced,accepted,0,5,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,window/verifier.log.gz
+window,sequential,accepted,0,8,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,window/verifier.log.gz
+window,unreleased,rejected,0,3,Unreleased reference id=1 alloc_insn=0,window/verifier.log.gz
+window,double_close,rejected,0,6,R1 type=scalar expected=fp,window/verifier.log.gz
+window,token_byte_write,rejected,0,3,access beyond struct bpf_ebpfos_user_access_window at off 0 size 1,window/verifier.log.gz
+window,forged_scalar_close,rejected,0,2,R1 type=scalar expected=fp,window/verifier.log.gz
+window,null_close,rejected,0,2,Possibly NULL pointer passed to trusted arg0,window/verifier.log.gz
+window,token_byte_read,rejected,0,3,access beyond struct bpf_ebpfos_user_access_window at off 0 size 1,window/verifier.log.gz
+window,window_grants_no_null_authority,rejected,0,4,R1 invalid mem access 'scalar',window/verifier.log.gz
+window,ordinary_kfunc_open,rejected,0,0,KOperation btf_id 28320 cannot be called as a kernel function,window/verifier.log.gz
+rep,destination-nonempty,rejected,0,5,arg#0 nonzero byte count requires a non-NULL buffer,destination-nonempty/admission-verifier.log
+rep,source-nonempty,rejected,0,5,arg#2 nonzero byte count requires a non-NULL buffer,source-nonempty/admission-verifier.log
+rep,destination-empty,accepted,0,7,zero-length nullable buffer admitted,destination-empty/admission-verifier.log
+rep,source-empty,accepted,0,7,zero-length nullable buffer admitted,source-empty/admission-verifier.log
+rep,hash-source-nonempty,rejected,0,11,arg#2 nonzero byte count requires a non-NULL buffer,hash-source-nonempty/admission-verifier.log
+rep,hash-source-empty,accepted,0,13,zero-length nullable buffer admitted,hash-source-empty/admission-verifier.log
+rep,maybe-source-nonempty,accepted,0,13,constant in-range ARRAY lookup is verified nonnull,maybe-source-nonempty/admission-verifier.log
+host,register-result projection,verified,0,0,args=2; source buffer remapped to argument 0 with nonnull and dereferenceable(1),projection.log
+identity,arch/x86/boot/bzImage,551ad07b790edd39b12ba5de8b87ef17b563cf0694a710fe1eadad9046d25f4c,0,0,Linux 7.1.8 #28; fixture-free fd131b2a4; read in place,.build/p-idtr-20261012/image/arch/x86/boot/bzImage
+identity,vmlinux,45cd5494ca8c0240adbac13779bf16a1c4526be79fad02b30fe15edc47805ca9,0,0,Linux 7.1.8 #28; fixture-free fd131b2a4; read in place,.build/p-idtr-20261012/image/vmlinux
+identity,.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,0,0,Linux 7.1.8 #28; fixture-free fd131b2a4; read in place,.build/p-idtr-20261012/image/.config

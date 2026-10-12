@@ -28,6 +28,15 @@ Keeping a private callee static can retain caller facts that independent global 
 
 Record which inputs reach the checked root and which source caller would supply them. Distinguish scalar NULL, bounded fixture memory and live source objects; inspect every loaded pointer edge. Report emission, synthetic admission and source execution separately.
 
+The [October 12 window/REP audit](../../experiments/p-asm-files/nonnull-contracts-20261012.md)
+initially expected a constant-key ARRAY lookup to remain maybe-NULL. The
+load-only control admitted: `can_elide_value_nullness` removes nullness for an
+in-range constant key in ARRAY/PERCPU_ARRAY maps. A HASH lookup retained
+`map_value_or_null` and rejected the nonempty REP source; a zero-length copy
+admitted. Inspect actual helper-return refinement before labeling a contract
+gap. Raw `results/p-nonnull-contracts-20261012.tar.gz` retains the failed
+expectation and corrected controls; no instruction was executed.
+
 Inspect the final BTF linkage and each actual verifier path before attributing a rejection to object size. Keep a global nullable-parameter stop separate from a static nested-pointer stop, and require the nested pointer's real producer rather than inferring it from the outer allocation. [Retained paired comparison](../history/toolchain-before-end-state/orphaned-bindings/p-entry-root/timer-linkage.md).
 
 ## String fixture extent recurrence, 2026-10-11

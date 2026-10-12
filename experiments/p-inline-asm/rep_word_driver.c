@@ -9,22 +9,46 @@ struct answer { int result; unsigned untouched; unsigned long values[4]; };
 struct answer closure_answer SEC(".bss.answer");
 unsigned char bytes[64] SEC(".bss.bytes");
 #define EX(type) ".pushsection __ex_table,\"a\"\n.balign 4\n.long 1b-.\n.long 2b-.\n.long " #type "\n.popsection\n"
-#if defined(REP_WORD_NULL_DRIVER) || defined(REP_WORD_BOUNDS_DRIVER) || defined(REP_WORD_SOURCE_BOUNDS_DRIVER)
+#if defined(REP_WORD_MAYBE_NULL_SOURCE_DRIVER) || defined(REP_WORD_MAYBE_NULL_SOURCE_ZERO_DRIVER)
+struct {
+#ifdef REP_WORD_ARRAY_SOURCE_DRIVER
+ int (*type)[2];
+#else
+ int (*type)[1];
+#endif
+ int (*max_entries)[1]; unsigned *key;
+ unsigned char (*value)[16];
+} source_map SEC(".maps");
+static void *(*lookup_source)(void *, const void *) = (void *)1;
+#endif
+#if defined(REP_WORD_NULL_DRIVER) || defined(REP_WORD_BOUNDS_DRIVER) || defined(REP_WORD_SOURCE_BOUNDS_DRIVER) || defined(REP_WORD_NULL_SOURCE_DRIVER) || defined(REP_WORD_NULL_ZERO_DRIVER) || defined(REP_WORD_NULL_SOURCE_ZERO_DRIVER) || defined(REP_WORD_MAYBE_NULL_SOURCE_DRIVER) || defined(REP_WORD_MAYBE_NULL_SOURCE_ZERO_DRIVER)
 SEC("syscall") int write_closure_driver(const struct request *request) {
- unsigned long count=8;
+ unsigned long count=
+#if defined(REP_WORD_NULL_ZERO_DRIVER) || defined(REP_WORD_NULL_SOURCE_ZERO_DRIVER) || defined(REP_WORD_MAYBE_NULL_SOURCE_ZERO_DRIVER)
+ 0;
+#else
+ 8;
+#endif
  void *dest=
-#ifdef REP_WORD_NULL_DRIVER
+#if defined(REP_WORD_NULL_DRIVER) || defined(REP_WORD_NULL_ZERO_DRIVER)
  (void *)0;
 #elif defined(REP_WORD_BOUNDS_DRIVER)
  bytes+57;
 #else
  bytes;
 #endif
+#if defined(REP_WORD_MAYBE_NULL_SOURCE_DRIVER) || defined(REP_WORD_MAYBE_NULL_SOURCE_ZERO_DRIVER)
+ unsigned key=0;
+ const void *src=lookup_source(&source_map,&key);
+#else
  const void *src=
-#ifdef REP_WORD_SOURCE_BOUNDS_DRIVER
+#if defined(REP_WORD_NULL_SOURCE_DRIVER) || defined(REP_WORD_NULL_SOURCE_ZERO_DRIVER)
+ (const void *)0;
+#elif defined(REP_WORD_SOURCE_BOUNDS_DRIVER)
  bytes+57;
 #else
  bytes;
+#endif
 #endif
  asm volatile("shrq $3,%%rcx;1:rep movsq;2:\n" EX(3)
               : "+c"(count),"+D"(dest),"+S"(src) : : "memory","cc");

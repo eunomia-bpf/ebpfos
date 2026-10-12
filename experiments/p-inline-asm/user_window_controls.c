@@ -122,10 +122,22 @@ int main(void)
  instruction(&p,BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7); kop(&p,close_id);
  failures+=load_control(logs,"forged_scalar_close",&p,0);
  p=(struct program){0};
+ instruction(&p,BPF_ALU64|BPF_MOV|BPF_K,1,0,0,0); kop(&p,close_id);
+ failures+=load_control(logs,"null_close",&p,0);
+ p=(struct program){0}; kop(&p,open_id); move(&p,6,0);
+ instruction(&p,BPF_LDX|BPF_B|BPF_MEM,0,6,0,0);
+ move(&p,1,6); kop(&p,close_id);
+ failures+=load_control(logs,"token_byte_read",&p,0);
+ p=(struct program){0}; kop(&p,open_id); move(&p,6,0);
+ instruction(&p,BPF_ALU64|BPF_MOV|BPF_K,1,0,0,0);
+ instruction(&p,BPF_LDX|BPF_B|BPF_MEM,0,1,0,0);
+ move(&p,1,6); kop(&p,close_id);
+ failures+=load_control(logs,"window_grants_no_null_authority",&p,0);
+ p=(struct program){0};
  instruction(&p,BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,open_id);
  failures+=load_control(logs,"ordinary_kfunc_open",&p,0);
- fprintf(logs,"CONTROL_SUMMARY cases=7 failures=%u executed=0\n",failures);
+ fprintf(logs,"CONTROL_SUMMARY cases=10 failures=%u executed=0\n",failures);
  fclose(logs);
- printf("CONTROL_SUMMARY cases=7 failures=%u executed=0\n",failures);
+ printf("CONTROL_SUMMARY cases=10 failures=%u executed=0\n",failures);
  return failures?1:0;
 }

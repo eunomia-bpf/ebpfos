@@ -24,6 +24,16 @@ The compiler's `packedAttributes` owns the physical remapping; [Design Compilati
 
 After changing a prototype, inspect attributes that refer to parameter indices on both declarations and call sites. Test one retained factor, two retained factors and a factor moved into storage; compare source value/effects separately from LLVM structural checks, backend output and admission. [Three recorded attribute controls](../../experiments/v-verifier/ALLOCATION-ABI-20261010.csv).
 
+Do not infer the same failure for ordinary parameter attributes. The
+[October 12 REP contract host diagnostic](../../experiments/p-asm-files/nonnull-contracts-20261012.md)
+removes an encoding operand and a forwarded pointer result through
+`projectRegisterResults`: LLVM 18's `CloneFunctionInto` remaps the retained
+pointer from argument one to zero with `nonnull` and `dereferenceable(1)`
+intact, and module verification passes. This differs from function attributes
+that encode physical parameter indices. Raw `results/p-nonnull-contracts-20261012.tar.gz`
+retains the diagnostic source and output; this is structural evidence, not
+a KVM execution or whole-image inference result.
+
 ## Related lessons
 
 [BPF call ABI](bpf-call-abi.md), [scalar argument lifetimes](scalar-argument-packet-lifetimes.md), [logical versus physical signatures](signature-btf-records.md), [pointer-return scope](pointer-return-globals.md).
