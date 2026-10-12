@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "29f01a9e21d2425e762ffac7a4f0f21e708a1ff1f57b0c009368f901eed4cc9d",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T112046103251Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -28,6 +31,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "dce6f5f21283a4beaa08243ef36de547375c73855d0c3746deb4f8275a3660b3",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -58,6 +63,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "fd03941d35e73eca4aebe05a43359f3464bec1f4053903f67f95ed92c866d733",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T112046103251Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -81,6 +89,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "a10630c100633e7d057dce15f80beecfded1d24af9e40b721ee9b9a54a4e2047",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -160,6 +170,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "970077c5cbae7c0d8f67d66dd1944b938ab73dd7a051567666595b0b90d49d52",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T112046103251Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -231,6 +244,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "28ed78cc9a3d7bd998f08603fcc2b2a8fa25eb79ab0ef3dd4499aeb67540f0a7",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T112046103251Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -273,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "aacc4f1f48a04ea1e2c0d01e448bb52dda8db0fc241affdbe9ddc8003de13b0a",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -307,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T112046103251Z",
-  "note": "Pushed rules `f78faba82304`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T112046103251Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T113547951405Z",
+  "note": "Pushed rules `6665fd03aa14`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T113547951405Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
