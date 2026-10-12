@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+proto-strcasecmp-verified-steps-20261012-01/work-archive-check.json.gz,0,json,files,0
+proto-strcasecmp-verified-steps-20261012-01/work-archive-check.json.gz,0,json,compressed_bytes,193
+proto-strcasecmp-verified-steps-20261012-01/work-archive-check.json.gz,0,json,expanded_bytes,0
+proto-strcasecmp-verified-steps-20261012-01/work-archive-check.json.gz,0,json,all_bytes_match,true
+proto-strcasecmp-verified-steps-20261012-01/work-archive-check.json.gz,0,json,pushed_commit,0cdb1655f6213131cef56de4b7f3e97a19ec8b1b
+proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=strcasecmp"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc"", ""-o"", ""results/proto-strcasecmp-verified-steps-20261012-01/work/source.bc""], ""rc"": 1}"
+proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz,1,json_log_field,rc,1
+proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz,1,field,func,"strcasecmp"","
+proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz,2,observation,text,llvm-extract-18: /workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc: error: Could not open input file: No such file or directory
+proto-strcasecmp-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,3
+proto-strcasecmp-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,565
+proto-strcasecmp-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,3

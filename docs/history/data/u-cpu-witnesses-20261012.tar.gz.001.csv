@@ -1,0 +1,214 @@
+member,line_in_preview,record,key,value
+u-cpu-witnesses-20261012/host-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/host""], ""rc"": 0}"
+u-cpu-witnesses-20261012/host-build.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/host-build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/host-build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/GS-stores.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-witnesses/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-witnesses/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-cpu-initializers/field-tool"", ""--out"", ""/workspaces/repository/.build/u-cpu-witnesses/stores""], ""rc"": 0}"
+u-cpu-witnesses-20261012/GS-stores.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv.length,16
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[2],-cpu
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[3],host
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[4],-smp
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[5],4
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[6],-m
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[7],1024
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[8],-kernel
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[10],-initrd
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-witnesses/nofault-final-initramfs.gz
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[12],-append
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[14],-nographic
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-witnesses-20261012/nofault-final-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms"", ""/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/host""], ""rc"": 1}"
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,1,json_log_field,rc,1
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,2,observation,text,/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp:30:5: error: use of undeclared identifier 'retainCpuInitializer'; did you mean 'ebpfos::retainCpuInitializer'?
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,9,observation,text,/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp:33:5: error: use of undeclared identifier 'preserveInitializerWitnesses'; did you mean 'ebpfos::preserveInitializerWitnesses'?
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,16,observation,text,/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp:42:12: error: use of undeclared identifier 'preserveInitializerWitnesses'; did you mean 'ebpfos::preserveInitializerWitnesses'?
+u-cpu-witnesses-20261012/available-only/host-build.log.gz,23,observation,text,/workspaces/repository/tools/componentizer/idioms/test_source_initializer_witnesses.cpp:47:14: error: use of undeclared identifier 'preserveInitializerWitnesses'; did you mean 'ebpfos::preserveInitializerWitnesses'?
+u-cpu-witnesses-20261012/available-only/baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-initializers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/facts""], ""rc"": 0}"
+u-cpu-witnesses-20261012/available-only/baseline-fields.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,rc,-2
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,errno,2
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,stage,open
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,load_instructions,0
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,verifier_log_bytes,0
+u-cpu-witnesses-20261012/available-only/three-load/baseline.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,rc,-22
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,errno,22
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,stage,load
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,load_instructions,125
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,verifier_log_bytes,28997
+u-cpu-witnesses-20261012/available-only/three-load/rule.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/available-only/rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-initializers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/facts""], ""rc"": 0}"
+u-cpu-witnesses-20261012/available-only/rule-fields.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,rc,-2
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,errno,2
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,stage,open
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,load_instructions,0
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,verifier_log_bytes,0
+u-cpu-witnesses-20261012/available-only/load/baseline.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,rc,-2
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,errno,2
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,stage,open
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,load_instructions,0
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,verifier_log_bytes,0
+u-cpu-witnesses-20261012/available-only/load/rule.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/available-only/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/assembly.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/available-only/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/available-only/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/available-only/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/available-only/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/kop-bindings.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/available-only/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/available-only/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/available-only/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/host-invalid-declaration-linkage.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-witnesses/host""], ""rc"": -6}"
+u-cpu-witnesses-20261012/host-invalid-declaration-linkage.log.gz,1,json_log_field,rc,-6
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv.length,16
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[2],-cpu
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[3],host
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[4],-smp
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[5],4
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[6],-m
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[7],1024
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[8],-kernel
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[10],-initrd
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-witnesses/nofault-pair-initramfs.gz
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[12],-append
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[14],-nographic
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-witnesses-20261012/nofault-pair-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-witnesses-20261012/baseline-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-cpu-witnesses/baseline-three/facts""], ""rc"": 0}"
+u-cpu-witnesses-20261012/baseline-fields.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv.length,16
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[2],-cpu
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[3],host
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[4],-smp
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[5],4
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[6],-m
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[7],1024
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[8],-kernel
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[10],-initrd
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-witnesses/witness-diff-native-initramfs.gz
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[12],-append
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[14],-nographic
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-witnesses-20261012/witness-diff-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-cpu-witnesses-20261012/host.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-witnesses/host""], ""rc"": 0}"
+u-cpu-witnesses-20261012/host.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/differential.json.gz,0,json,records,1024
+u-cpu-witnesses-20261012/differential.json.gz,0,json,cpus,4
+u-cpu-witnesses-20261012/differential.json.gz,0,json,differences,0
+u-cpu-witnesses-20261012/differential.json.gz,0,json,packet_guards,5
+u-cpu-witnesses-20261012/differential.json.gz,0,json,unchanged_object,true
+u-cpu-witnesses-20261012/differential.json.gz,0,json,original_nofault_executed,false
+u-cpu-witnesses-20261012/differential.json.gz,0,json,annotations_added,0
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv.length,16
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[2],-cpu
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[3],host
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[4],-smp
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[5],4
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[6],-m
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[7],1024
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[8],-kernel
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[10],-initrd
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-witnesses/witness-diff-bpf-initramfs.gz
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[12],-append
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[14],-nographic
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-witnesses-20261012/witness-diff-bpf-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-witnesses-20261012/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/assembly.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/build.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/initializers.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_initializers.py"", ""--tool"", ""/workspaces/repository/.build/u-cpu-initializers/field-tool"", ""--baseline"", ""/workspaces/repository/.build/u-field-identity/field-tool"", ""--bindings"", ""/workspaces/repository/.build/u-cpu-witnesses/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-cpu-witnesses/products/assembly.so"", ""--out"", ""/workspaces/repository/.build/u-cpu-witnesses/initializers""], ""rc"": 0}"
+u-cpu-witnesses-20261012/initializers.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/three-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/u-cpu-initializers/core/11038.bc"", ""/workspaces/repository/.build/u-cpu-initializers/core/2547.bc"", ""/workspaces/repository/.build/u-cpu-witnesses/real-source/3241.bc"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/three-source/linked.bc""], ""rc"": 0}"
+u-cpu-witnesses-20261012/three-link.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/host-declaration-getter.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-witnesses/host""], ""rc"": -6}"
+u-cpu-witnesses-20261012/host-declaration-getter.log.gz,1,json_log_field,rc,-6
+u-cpu-witnesses-20261012/host-declaration-getter.log.gz,2,observation,text,"host: /usr/lib/llvm-18/include/llvm/IR/GlobalVariable.h:146: Constant *llvm::GlobalVariable::getInitializer(): Assertion `hasInitializer() && ""GV doesn't have initializer!""' failed."
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,rc,-2
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,errno,2
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,stage,open
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,load_instructions,0
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,verifier_log_bytes,0
+u-cpu-witnesses-20261012/three-load/baseline.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,rc,-22
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,errno,22
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,stage,load
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,load_instructions,125
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,global_functions,0
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,verifier_log_capacity,8388608
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,verifier_log_bytes,16044
+u-cpu-witnesses-20261012/three-load/rule.json.gz,0,json,verifier_log_full,false
+u-cpu-witnesses-20261012/rule-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-witnesses/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/fields"", ""--report"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-cpu-witnesses/rule-three/facts""], ""rc"": 0}"
+u-cpu-witnesses-20261012/rule-fields.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/types.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/field-tool""], ""rc"": 0}"
+u-cpu-witnesses-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/differential-object-identity.json.gz,0,json,sha256,ed2686ae97ddd6e0fac38cdd8d050501d79ef9bc0dce82e63aba731b8156b7f3
+u-cpu-witnesses-20261012/differential-object-identity.json.gz,0,json,byte_identical,true
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv.length,16
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[1],-enable-kvm
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[2],-cpu
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[3],host
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[4],-smp
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[5],4
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[6],-m
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[7],1024
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[8],-kernel
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[10],-initrd
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-cpu-witnesses/nofault-three-initramfs.gz
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[12],-append
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[14],-nographic
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,argv[15],-no-reboot
+u-cpu-witnesses-20261012/nofault-three-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+u-cpu-witnesses-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/assembly.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-cpu-witnesses/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-cpu-witnesses/products/kop-bindings.so""], ""rc"": 0}"
+u-cpu-witnesses-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-cpu-witnesses-20261012/three-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-cpu-witnesses/three-source/linked.bc"", ""--entry"", ""copy_from_kernel_nofault"", ""--btf"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-cpu-witnesses/three-source/source.bc""], ""rc"": 0}"
+u-cpu-witnesses-20261012/three-driver.log.gz,1,json_log_field,rc,0
+u-cpu-witnesses-20261012.tar.gz:artifact-counts,0,json,regular_files,163
+u-cpu-witnesses-20261012.tar.gz:artifact-counts,0,json,member_bytes,25409365
+u-cpu-witnesses-20261012.tar.gz:artifact-counts,0,json,extensions..gz,163

@@ -1,0 +1,69 @@
+member,line_in_preview,record,key,value
+proto-percpu-hint-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/assembly.so"", ""-passes=p-x86-lower,verify"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/lowered.bc""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/assembly.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/assembly.so"","
+proto-percpu-hint-verified-steps-20261012-01/assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-percpu-hint-verified-steps-20261012-01/work-archive-check.json.gz,0,json,files,15
+proto-percpu-hint-verified-steps-20261012-01/work-archive-check.json.gz,0,json,compressed_bytes,1010415
+proto-percpu-hint-verified-steps-20261012-01/work-archive-check.json.gz,0,json,expanded_bytes,4733341
+proto-percpu-hint-verified-steps-20261012-01/work-archive-check.json.gz,0,json,all_bytes_match,true
+proto-percpu-hint-verified-steps-20261012-01/work-archive-check.json.gz,0,json,pushed_commit,b5119b76a80f2f7656d15b58c52a82f72b3cdc13
+proto-percpu-hint-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,function,pcpu_chunk_refresh_hint
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,wk_rank,14
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,recorded_compiled_callers,12264
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,wk_ranking,wk-20261011T175901Z
+proto-percpu-hint-verified-steps-20261012-01/input.json.gz,0,json,lowering_plugin,/workspaces/repository/results/wk-20261011T235356Z/compiler/assembly.so.gz
+proto-percpu-hint-verified-steps-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/sources/percpu-hint-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.o""], ""rc"": -6}"
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,-6
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,2,observation,text,LLVM ERROR: unimplemented opcode: 191
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,5,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -stack-size-section -filetype=obj /workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.bc -o /workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.o
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,5,field,mtriple,bpf
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,5,field,mcpu,v3
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,5,field,filetype,obj
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.bc'.
+proto-percpu-hint-verified-steps-20261012-01/codegen-0.log.gz,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@hint_original'
+proto-percpu-hint-verified-steps-20261012-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=pcpu_chunk_refresh_hint"", ""/workspaces/repository/.build/wk-whole-kernel/20261011T235356Z/prepared/linked.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/source.bc""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/source-extraction.log.gz,1,field,func,"pcpu_chunk_refresh_hint"","
+proto-percpu-hint-verified-steps-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/lowered.bc"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,401,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,404,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,736,observation,text,"!335 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !336}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1537,observation,text,"!1136 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1137}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1633,observation,text,"!1232 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1233}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1651,observation,text,"!1250 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1251}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,1765,observation,text,"!1364 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,2032,observation,text,"!1631 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,2064,observation,text,"!1663 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,2070,observation,text,"!1669 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-hint-verified-steps-20261012-01/source-ir.log.gz,5959,observation,text,"!5558 = !{i32 0, i32 4133, !""struct rc.error"", !1694}"
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/sources/percpu-hint-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/sources/percpu-hint-verified-steps/shape.cpp:3:
+proto-percpu-hint-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/sources/percpu-hint-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-percpu-hint-verified-steps-20261012-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/percpu-hint-verified-steps/run.py"", line 32, in main"
+proto-percpu-hint-verified-steps-20261012-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/percpu-hint-verified-steps/run.py"", line 10, in command"
+proto-percpu-hint-verified-steps-20261012-01/failure.log.gz,7,observation,text,RuntimeError: codegen-0: ts/proto-percpu-hint-verified-steps-20261012-01/work/0.o
+proto-percpu-hint-verified-steps-20261012-01/failure.log.gz,8,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/proto-percpu-hint-verified-steps-20261012-01/work/0.bc'.
+proto-percpu-hint-verified-steps-20261012-01/failure.log.gz,9,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@hint_original'
+proto-percpu-hint-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,25
+proto-percpu-hint-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,1912516
+proto-percpu-hint-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,25
