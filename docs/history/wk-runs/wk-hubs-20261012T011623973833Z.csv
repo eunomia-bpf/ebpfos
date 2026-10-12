@@ -11,4 +11,64 @@ scoped context,,btf,
 scoped context,,loader,
 scoped context,,protocol,
 scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+incomplete check,,failure,scoped receipt differs from actual load evidence
+partial measured unit,copy_from_kernel_nofault_allowed,compiled,True
+partial measured unit,copy_from_kernel_nofault_allowed,own_body_verdict,admitted
+partial measured unit,copy_from_kernel_nofault_allowed,verification,admitted
+partial measured unit,copy_from_kernel_nofault_allowed,compiler_stage,compiled
+partial measured unit,copy_from_kernel_nofault_allowed,compiler_message,
+partial measured unit,do_no_restart_syscall,compiled,True
+partial measured unit,do_no_restart_syscall,own_body_verdict,admitted
+partial measured unit,do_no_restart_syscall,verification,admitted
+partial measured unit,do_no_restart_syscall,compiler_stage,compiled
+partial measured unit,do_no_restart_syscall,compiler_message,
+partial measured unit,desc_read,compiled,True
+partial measured unit,desc_read,own_body_verdict,admitted
+partial measured unit,desc_read,verification,admitted
+partial measured unit,desc_read,compiler_stage,compiled
+partial measured unit,desc_read,compiler_message,
+partial measured unit,get_data,compiled,True
+partial measured unit,get_data,own_body_verdict,rejected
+partial measured unit,get_data,verification,verifier_failure
+partial measured unit,get_data,compiler_stage,compiled
+partial measured unit,get_data,compiler_message,
+partial measured unit,_prb_read_valid,compiled,True
+partial measured unit,_prb_read_valid,own_body_verdict,not_checked
+partial measured unit,_prb_read_valid,verification,link_failure
+partial measured unit,_prb_read_valid,compiler_stage,compiled
+partial measured unit,_prb_read_valid,compiler_message,
+partial measured unit,desc_read_finalized_seq,compiled,True
+partial measured unit,desc_read_finalized_seq,own_body_verdict,admitted
+partial measured unit,desc_read_finalized_seq,verification,admitted
+partial measured unit,desc_read_finalized_seq,compiler_stage,compiled
+partial measured unit,desc_read_finalized_seq,compiler_message,
+partial measured unit,prb_first_seq,compiled,True
+partial measured unit,prb_first_seq,own_body_verdict,not_checked
+partial measured unit,prb_first_seq,verification,not_checked
+partial measured unit,prb_first_seq,compiler_stage,compiled
+partial measured unit,prb_first_seq,compiler_message,
+partial measured unit,prb_next_reserve_seq,compiled,True
+partial measured unit,prb_next_reserve_seq,own_body_verdict,rejected
+partial measured unit,prb_next_reserve_seq,verification,verifier_failure
+partial measured unit,prb_next_reserve_seq,compiler_stage,compiled
+partial measured unit,prb_next_reserve_seq,compiler_message,
+partial measured unit,copy_from_kernel_nofault,compiled,True
+partial measured unit,copy_from_kernel_nofault,own_body_verdict,not_checked
+partial measured unit,copy_from_kernel_nofault,verification,link_failure
+partial measured unit,copy_from_kernel_nofault,compiler_stage,compiled
+partial measured unit,copy_from_kernel_nofault,compiler_message,
+partial measured unit,__mod_zone_page_state,compiled,False
+partial measured unit,__mod_zone_page_state,own_body_verdict,not_compiled
+partial measured unit,__mod_zone_page_state,verification,not_compiled
+partial measured unit,__mod_zone_page_state,compiler_stage,assembly-requirements
+partial measured unit,__mod_zone_page_state,compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+partial measured unit,_copy_from_user,compiled,False
+partial measured unit,_copy_from_user,own_body_verdict,not_compiled
+partial measured unit,_copy_from_user,verification,not_compiled
+partial measured unit,_copy_from_user,compiler_stage,assembly-requirements
+partial measured unit,_copy_from_user,compiler_message,"error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in _copy_from_user at line 5116026"
+partial measured unit,memchr,compiled,True
+partial measured unit,memchr,own_body_verdict,rejected
+partial measured unit,memchr,verification,verifier_failure
+partial measured unit,memchr,compiler_stage,compiled
+partial measured unit,memchr,compiler_message,
