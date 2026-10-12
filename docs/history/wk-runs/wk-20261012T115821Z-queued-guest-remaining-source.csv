@@ -45,3 +45,11 @@ retained,/workspaces/repository/.build/sc-fixed-memory/image/vmlinux,sha256,e1ae
 retained,/workspaces/repository/.build/sc-fixed-memory/image/arch/x86/boot/bzImage,sha256,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73
 retained,/workspaces/repository/.build/sc-fixed-memory/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
 retained,/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a,sha256,d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952
+outcome,,state,retired
+outcome,,removed_file_count,33173
+outcome,,removed_allocated_bytes,382808064
+outcome,,consumed_asset_hashes_unchanged,True
+outcome,,source_roots_remaining,[]
+outcome,,disk_used_percent,84.73972630934952
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
