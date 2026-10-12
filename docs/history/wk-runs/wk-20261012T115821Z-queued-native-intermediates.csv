@@ -1,0 +1,9 @@
+phase,path,metric,value
+inventory,,file_count,3224
+inventory,,allocated_bytes,486068224
+inventory,,pin,7939ca97abd7be6d7b3b7d781c57eaf11b928883
+inventory,,active_references,0
+retained,/workspaces/repository/.build/sc-fixed-memory/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+retained,/workspaces/repository/.build/sc-fixed-memory/image/arch/x86/boot/bzImage,sha256,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73
+retained,/workspaces/repository/.build/sc-fixed-memory/image/vmlinux,sha256,e1ae31f3c8a29e7c2d5a8d3d74287d9720c51b549cf024efd16e7caed135885c
+retained,/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a,sha256,d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952
