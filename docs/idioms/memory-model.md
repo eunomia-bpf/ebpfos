@@ -230,3 +230,15 @@ both destination identity and the actual stored value into pointer-writer
 accounting, including literal NULL; a widened scalar operand does not widen
 the write. Dynamic offsets and numeric producers remain unresolved, and all
 inferred effective nullability stays conservative. No annotation was added.
+
+## Second extension: kfunc-style contracts for global functions
+
+Approved by the operator on 2026-10-12 ("去做"). Calls between compiled
+global functions may declare the verifier's kfunc argument contracts
+(`__sz` pointer and byte-count pairs, nullable and non-null, trusted,
+acquire and release). The existing kfunc checking code checks every call;
+the callee is verified assuming the contract. Compiled functions are never
+registered as real kfuncs. The bulk copy in `_copy_from_user` and
+`copy_from_kernel_nofault` becomes one KOperation (the REP MOVS instruction)
+with a `dst, src, len__sz` contract. Like the typed-store rule, it only adds
+checks, is generic and upstreamable, and changes no verifier budget.

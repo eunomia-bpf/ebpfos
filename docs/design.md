@@ -113,8 +113,9 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 
 ### Verification
 
-The stock verifier, extended by one generic rule for typed pointer stores,
-checks every program. Admission comes only from static
+The stock verifier, extended by two generic rules (typed pointer stores, and
+kfunc-style argument contracts for compiled global functions), checks every
+program. Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
 `docs/idioms/<idiom>.md` and shown on real functions. Pointers that enter a
@@ -139,6 +140,16 @@ from a nullable field is a write destination only after a source NULL check.
 Where a fact cannot be inferred, a type- or field-level safety-proof
 annotation, kept in one separate file and checked at every store, may state
 it; annotations add obligations, never assumptions.
+
+**Global function contracts** (operator 2026-10-12). Calls between compiled
+global functions may carry the verifier's kfunc argument-contract vocabulary
+(pointer and byte-count pairs, nullability, trusted pointers, reference
+acquire and release): every call is checked with the existing kfunc checking
+code and the verified callee is checked assuming the contract. Compiled
+functions are never registered as real kfuncs, since a kfunc body is not
+verified. Bulk copies whose extent is another argument are single-instruction
+KOperations with such a contract, so no body needs a relation between a
+pointer extent and another register.
 
 ### Execution
 

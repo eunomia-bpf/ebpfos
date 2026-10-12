@@ -35,9 +35,11 @@ problem. Merge records of the same problem while preserving their content.
 ## Safety invariant
 
 - Never weaken verifier semantics and never build a project-specific verifier,
-  interpreter, JIT or code cache. The one approved verifier extension is the
-  generic, upstreamable typed-pointer-store rule in `docs/idioms/memory-model.md`
-  (operator, 2026-10-10); it only adds checks and changes no budget. Other
+  interpreter, JIT or code cache. The approved verifier extensions are the
+  generic, upstreamable typed-pointer-store rule (operator, 2026-10-10) and
+  kfunc-style argument contracts for compiled global functions (operator,
+  2026-10-12), both in `docs/idioms/memory-model.md`; they only add checks and
+  change no budget. Other
   kernel changes are limited to the
   policy-free L1 substrate in `docs/design.md` and should be upstreamable.
   Raising verifier budgets, forking verifier analyses, or rewriting bytecode
