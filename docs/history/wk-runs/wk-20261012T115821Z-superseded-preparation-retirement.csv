@@ -5,3 +5,10 @@ inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030425Z,file_co
 inventory,/workspaces/repository/.build/wk-whole-kernel/20261012T030425Z,allocated_bytes,321265664
 inventory,,active_references,0
 inventory,,disk_used_percent,85.24984898266645
+outcome,,state,retired
+outcome,,removed_file_count,72
+outcome,,removed_allocated_bytes,338460672
+outcome,,retained_raw_hashes_unchanged,True
+outcome,,disk_used_percent,85.37807133343946
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
