@@ -10,10 +10,13 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 BUILD = ROOT / '.build/u-current-task-control'
 OUT = ROOT / 'results/u-current-task-control-20261010'
 IMAGE = Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage')
@@ -72,7 +75,8 @@ def guest(label):
         lines += ['/control kop.o', 'echo TEST_RC=$?', 'echo LOGS_BEGIN',
                   '/bin/busybox tar -cf - current-task.* | /bin/busybox gzip -c | /bin/busybox base64',
                   'echo LOGS_END']
-    lines += ['echo CONTROL_COMPLETE', 'while true; do /bin/busybox sleep 60; done']
+    lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+              '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
     (fs / 'init').write_text('\n'.join(lines) + '\n')
     (fs / 'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -87,7 +91,7 @@ def guest(label):
     (OUT / (label + '-command.json')).write_text(json.dumps(argv))
     serial = OUT / (label + '.serial')
     with serial.open('wb') as stream:
-        process = subprocess.Popen(argv, stdout=stream, stderr=subprocess.STDOUT)
+        process = GuestProcess(argv, timeout=180, stdout=stream, stderr=subprocess.STDOUT)
         deadline = time.monotonic() + 180
         try:
             while time.monotonic() < deadline:
@@ -99,12 +103,7 @@ def guest(label):
                 time.sleep(1)
             raise RuntimeError(f'{label}: incomplete KVM control')
         finally:
-            process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+            process.shutdown()
 
 
 def main():

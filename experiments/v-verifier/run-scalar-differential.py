@@ -10,9 +10,12 @@ from pathlib import Path
 import shutil
 import shlex
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 
 
@@ -295,7 +298,9 @@ if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_END
 fi
 echo V_SCALAR_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''')
         (fs / 'init').chmod(0o755)
         initrd = a.build / (mode + '-initramfs.gz')
@@ -313,7 +318,7 @@ while true; do /bin/busybox sleep 60; done
         path = a.out / (mode + '-kvm.log')
         complete = False
         with path.open('w') as log:
-            process = subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            process = GuestProcess(argv, timeout=180, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 180
             try:
                 while process.poll() is None and time.monotonic() < deadline:
@@ -322,16 +327,13 @@ while true; do /bin/busybox sleep 60; done
                         break
                     time.sleep(0.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
-        row.update(returncode=process.returncode, stopped_after_marker=complete)
-        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+                process.shutdown()
         text = path.read_text()
+        complete = 'V_SCALAR_RC=' in text
+        row.update(returncode=process.returncode,
+                   stopped_after_marker=complete and process.host_reclaimed,
+                   host_reclaimed=process.host_reclaimed)
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         if 'VERIFIER_GZIP_BASE64_BEGIN' in text:
             encoded = text.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
             (a.out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))

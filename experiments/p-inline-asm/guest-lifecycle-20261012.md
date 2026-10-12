@@ -33,3 +33,8 @@ WK source is fixed, preserving its unrelated recovery edits. Already running
 controllers retain loaded code: WK must adopt this at its next completed
 resume boundary. The final process inventory observed no PPID-1 QEMU and no
 P lifecycle guest; another lane's live WK guest was left alone.
+
+The later [consumer repair/CSV](guest-consumers-20261012.md) fixes the named
+U/V/SC paths and three typed-memory/store launchers (ten consumers total).
+It retains fresh transport KVM evidence; the broad historical inventory above
+is not an exhaustive current audit.

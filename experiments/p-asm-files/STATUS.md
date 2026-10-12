@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Guest-consumer repair/CSV](../p-inline-asm/guest-consumers-20261012.md) closes
+the named U/V/SC and typed-memory/store lifecycle gaps in ten launchers.
+Independent timeout, parent-death ownership, guest power-off and group cleanup
+are shared. Seven host and three transport KVM controls pass; no compiler
+workload or new original admission. Broader legacy launcher review remains.
+
 [Memory selection correction/CSV](native-memory-selection-20261012.md) applies
 the source-proved aliases and local fallback finding to the live list:
 174 → 169 declared functions; the three public dispatchers retain their

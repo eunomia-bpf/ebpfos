@@ -10,9 +10,12 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 
 
@@ -86,7 +89,9 @@ if [ -f /verifier.log ]; then
   echo OPS_VERIFIER_END
 fi
 echo OPS_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('RUN_ARGUMENT','--load-only' if mode=='canonical' else ''))
         (fs/'init').chmod(0o755)
         listing = subprocess.check_output(['find','.','-print0'],cwd=fs)
@@ -101,19 +106,14 @@ while true; do /bin/busybox sleep 60; done
         (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         path = run/(mode+'-kvm.log')
         with path.open('w') as log:
-            process = subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+            process = GuestProcess(argv,timeout=180,stdout=log,stderr=subprocess.STDOUT)
             deadline = time.monotonic()+180
             try:
                 while process.poll() is None and time.monotonic()<deadline:
                     if 'OPS_RC=' in path.read_text(): break
                     time.sleep(.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try: process.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
+                process.shutdown()
         text = path.read_text()
         if 'OPS_VERIFIER_BEGIN' in text:
             encoded = text.split('OPS_VERIFIER_BEGIN',1)[1].split('OPS_VERIFIER_END',1)[0]

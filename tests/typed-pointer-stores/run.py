@@ -8,9 +8,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 
 
 def main():
@@ -175,7 +178,8 @@ def main():
                       'echo VERIFIER_LOGS_BEGIN',
                       '/bin/busybox tar -cf - *.verifier | /bin/busybox gzip -c | /bin/busybox base64',
                       'echo VERIFIER_LOGS_END']
-        lines += ['echo CONTROL_COMPLETE', 'while true; do /bin/busybox sleep 60; done']
+        lines += ['echo CONTROL_COMPLETE', '/bin/busybox sync',
+                  '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
         (fs / 'init').write_text('\n'.join(lines) + '\n')
         (fs / 'init').chmod(0o755)
         listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -189,7 +193,7 @@ def main():
                              '-nographic', '-no-reboot']))
         serial = a.out / (label + '.serial.log')
         with serial.open('w') as log:
-            process = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+            process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)
             try:
                 deadline = time.monotonic() + 180
                 while process.poll() is None and time.monotonic() < deadline:
@@ -197,12 +201,7 @@ def main():
                         break
                     time.sleep(.5)
             finally:
-                process.terminate()
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+                process.shutdown()
         commands.append({'label': label, 'argv': argv, 'rc': process.returncode})
         text = serial.read_text()
         if 'CONTROL_COMPLETE' not in text or 'CONTROL_CPUS=4' not in text:

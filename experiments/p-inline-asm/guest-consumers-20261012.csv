@@ -1,0 +1,28 @@
+kind,subject,verdict,value,returncode,elapsed_seconds,timeout_seconds,guest_cpus,guest_memory_mb,poweroff_requested,host_reclaimed,survivors,detail
+consumer source/import check,experiments/u-imports/run-write-closures.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/v-verifier/run-list-closures.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/v-verifier/run-assembly-calls.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/v-verifier/run-scalar-differential.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/sc-static-calls/run-closure.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/sc-static-calls/run-ops.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,experiments/v-verifier/closure_fixture_kvm.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,tests/typed-kernel-memory/run.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,tests/typed-kernel-memory/run_current_task.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+consumer source/import check,tests/typed-pointer-stores/run.py,pass,,,,180,,,yes,,,syntax/imports; owned guest; finally group cleanup; workload not executed
+host lifecycle,test_cleanup_signals_guest_group,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_controller_sigkill,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_dead_parent_startup,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_independent_timeout,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_normal_exit,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_shell_launcher_timeout,pass,,,,,,,,,,actual host process control; no KVM
+host lifecycle,test_timeout_kills_term_ignoring_guest,pass,,,,,,,,,,actual host process control; no KVM
+KVM lifecycle,poweroff,pass,,0,7.159,60,1,512,yes,true,,transport only; existing canonical Linux image in place; no eBPF workload
+KVM lifecycle,timeout,pass,,124,20.061,20,1,512,no,false,,transport only; existing canonical Linux image in place; no eBPF workload
+KVM lifecycle,controller-death,pass,,-9,1.054,60,1,512,no,false,0,transport only; existing canonical Linux image in place; no eBPF workload
+after-process inventory,QEMU,pass,,,,,,,,,0,no QEMU observed after the scoped controls; no other lane killed
+admission,original Linux functions,unmeasured,0,,,,,,,,,no new original admission claimed
+host early guest exit,experiments/v-verifier/closure_fixture_kvm.py,pass after repair,,,,,,,,,,actual collector tail: before false failure/status; after completed serial and no host reclamation; host diagnostic only
+host early guest exit,experiments/v-verifier/run-assembly-calls.py,pass after repair,,,,,,,,,,actual collector tail: before false failure/status; after completed serial and no host reclamation; host diagnostic only
+host early guest exit,experiments/v-verifier/run-scalar-differential.py,pass after repair,,,,,,,,,,actual collector tail: before false failure/status; after completed serial and no host reclamation; host diagnostic only
+host early guest exit,experiments/v-verifier/run-list-closures.py,pass after repair,,,,,,,,,,actual collector tail: before false failure/status; after completed serial and no host reclamation; host diagnostic only
+host diagnostic setup,initial tail extraction,failed then corrected,,,,,,,,,,prelaunch local flags omitted; retained separately from actual consumer failures

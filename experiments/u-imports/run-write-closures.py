@@ -9,10 +9,13 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 
 
@@ -627,7 +630,9 @@ if [ -f /verifier.log ]; then
   echo VERIFIER_END
 fi
 echo U_WRITE_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('/run\n','/run --load-only\n' if mode=='admission' else '/run\n'))
         init.chmod(0o755)
         listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -644,7 +649,7 @@ while true; do /bin/busybox sleep 60; done
         (run / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         path = run / (mode + '-kvm.log')
         with path.open('w') as log:
-            process = subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            process = GuestProcess(argv, timeout=180, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 180
             try:
                 while process.poll() is None and time.monotonic() < deadline:
@@ -652,13 +657,7 @@ while true; do /bin/busybox sleep 60; done
                         break
                     time.sleep(0.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
+                process.shutdown()
         text = path.read_text()
         if 'VERIFIER_BEGIN' in text:
             encoded = text.split('VERIFIER_BEGIN', 1)[1].split('VERIFIER_END', 1)[0]

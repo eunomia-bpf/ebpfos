@@ -35,3 +35,25 @@ adopt the helper. Existing running controllers need to reload the changed
 orchestration at a completed boundary. Inspect actual `/proc/<pid>/cmdline`
 argv and PPID when auditing guests; do not kill other lanes by matching
 script text containing QEMU names.
+
+The [remaining-consumer repair/CSV](../../experiments/p-inline-asm/guest-consumers-20261012.md)
+applies that same launcher to ten named U/V/SC and typed-memory/store paths.
+Their controller deadlines and `finally` blocks had remained unchanged after
+the shared helper landed; adoption is required at each actual QEMU launch.
+The old post-completion sleep loops now request power-off after a serial flush
+delay. Ten import/source checks and seven host controls pass; three fresh KVM
+transport controls retain a 20.061-second timeout, zero survivors after
+controller SIGKILL and host reclamation of the halted power-off guest in
+7.159 seconds. The compiler workloads were not rerun. Compressed evidence is
+`results/p-guest-consumers-20261012/`; broader unreviewed legacy launchers remain
+separate from the ten repaired paths.
+
+That repair also exposes a normal-exit race: polling only while QEMU is alive
+can miss the marker it wrote immediately before exiting. The
+[collection-tail host control](../../tools/test_guest_consumers.py) reproduces
+three false failures and one false completion status in the actual consumer
+logic. Read the final serial after cleanup, retain the original successful
+status/CPU/output checks, and distinguish observed completion from actual host
+reclamation. All four corrected tails pass. The initial extraction omitted
+the pre-launch local flags; both that diagnostic error and the corrected
+before/after results are retained in the same raw directory.

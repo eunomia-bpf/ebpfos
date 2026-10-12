@@ -9,9 +9,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 PLAN = ROOT / 'tools/componentizer/plan'
 
@@ -106,7 +109,9 @@ if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_END
 fi
 echo V_CLOSURE_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''')
         (fs / 'init').chmod(0o755)
         with (build / (mode + '-initramfs.gz')).open('wb') as archive:
@@ -123,7 +128,7 @@ while true; do /bin/busybox sleep 60; done
         log_path = out / (mode + '-kvm.log')
         completed = False
         with log_path.open('w') as log:
-            process = subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            process = GuestProcess(argv, timeout=180, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 180
             try:
                 while process.poll() is None and time.monotonic() < deadline:
@@ -132,16 +137,13 @@ while true; do /bin/busybox sleep 60; done
                         break
                     time.sleep(0.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
-        entry.update({'returncode': process.returncode, 'host_stopped_after_marker': completed})
-        record()
+                process.shutdown()
         output = log_path.read_text()
+        completed = 'V_CLOSURE_RC=' in output
+        entry.update({'returncode': process.returncode,
+                      'host_stopped_after_marker': completed and process.host_reclaimed,
+                      'host_reclaimed': process.host_reclaimed})
+        record()
         if mode == 'bpf' and 'VERIFIER_GZIP_BASE64_BEGIN' in output:
             encoded = output.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
             (out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))

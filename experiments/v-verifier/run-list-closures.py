@@ -7,10 +7,13 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 
 
@@ -458,9 +461,10 @@ if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_END
 fi
 echo V_CLOSURE_RC=$status
-# The host stops this VM after the marker. A reboot printk can split pending
-# serial CASE lines, so do not start shutdown while those bytes are queued.
-while true; do /bin/busybox sleep 60; done
+# Flush queued serial output before requesting power-off.
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 """)
         init.chmod(0o755)
         with (build / "initramfs.gz").open("wb") as archive:
@@ -479,7 +483,7 @@ while true; do /bin/busybox sleep 60; done
         (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
         log_path = run / (mode + "-kvm.log")
         with log_path.open("w") as log:
-            process = subprocess.Popen([str(v) for v in argv], cwd=ROOT,
+            process = GuestProcess([str(v) for v in argv], timeout=180, cwd=ROOT,
                 stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 180
             completed = False
@@ -490,17 +494,13 @@ while true; do /bin/busybox sleep 60; done
                         break
                     time.sleep(0.2)
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
+                process.shutdown()
+        output = log_path.read_text()
+        completed = "V_CLOSURE_RC=" in output
         (run / (mode + "-guest-status.json")).write_text(json.dumps({
             "completed_marker": completed, "qemu_returncode": process.returncode,
-            "host_stopped_after_marker": completed}, indent=2) + "\n")
-        output = log_path.read_text()
+            "host_stopped_after_marker": completed and process.host_reclaimed,
+            "host_reclaimed": process.host_reclaimed}, indent=2) + "\n")
         if mode == "bpf" and "VERIFIER_GZIP_BASE64_BEGIN" in output:
             encoded = output.split("VERIFIER_GZIP_BASE64_BEGIN", 1)[1].split(
                 "VERIFIER_GZIP_BASE64_END", 1)[0]
