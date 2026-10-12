@@ -1,0 +1,21 @@
+function,metric,value
+srcu_notifier_call_chain,stage,assembly-requirements
+srcu_notifier_call_chain,diagnostic,"error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in srcu_notifier_call_chain at line 2154798529
+"
+__srcu_read_lock,stage,compiled
+__srcu_read_lock,diagnostic,
+__srcu_read_lock,rc,-13
+__srcu_read_lock,errno,13
+__srcu_read_lock,stage,load
+__srcu_read_lock,load_instructions,19
+__srcu_read_lock,global_functions,0
+__srcu_read_lock,verifier_log_capacity,8388608
+__srcu_read_lock,verifier_log_bytes,3962
+__srcu_read_lock,verifier_log_full,False
+__srcu_read_lock,processed,11
+__srcu_read_lock,own_body,rejected_percpu_untrusted_nullable
+__srcu_read_lock,executed,False
+scope,compiler_rule_added,False
+scope,annotation_added,0
+identity,object_sha256,6808e1e0e01c04f12cfaa964115219e21cc4c380b91e89248dcfe5c913909529
+identity,fields_sha256,a9f9095e7dc32ffd7fc6456df35a9f2d7fdb1d5d9e4a5fb378c9cbf959ccb63b

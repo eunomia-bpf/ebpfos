@@ -287,6 +287,16 @@ List functions that would become admissible if this rule alone succeeded. If the
 
 ## Related lessons
 
+U's [SRCU CPU storage follow-up](../../experiments/u-imports/srcu-cpu-binding-20261012.md)
+finds that the constant-offset counter already emits, but its own global body
+rejects an untrusted nullable per-CPU reload at eleven instructions. The
+notifier's later boolean-indexed counter still needs a lowering; adding it
+alone cannot repair that initial pointer state or its real callback closure.
+The candidate is withheld before product changes or an execution fixture.
+Check the existing counter's actual verifier state before attributing all
+CPU failures to address arithmetic. The source qualifier remains present;
+field authority supplies neither trust nor a non-null publication fact.
+
 The [October 11 memory-inlining screen and CSV](../../experiments/v-verifier/MEMORY-INLINE-SCREEN-20261011.md)
 removes a real `norecurse` eligibility restriction but admits neither scoped
 Linux caller. Kallsyms retains its CPU-assembly helper exclusion; xattr moves
