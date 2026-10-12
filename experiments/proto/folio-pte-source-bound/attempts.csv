@@ -1,0 +1,4 @@
+attempt,host_shape_rc,host_control_rc,native_rc,compiled_rc,diagnostic,raw
+1,0,0,0,4,"diagnostic passes map address to scalar observer; all three loads stop before loop verification, no compiled execution",results/proto-folio-pte-source-bound-20261012-01
+2,0,0,0,0,global scalar loaded directly before logging; page-bound and returning-step outcomes recorded separately,results/proto-folio-pte-source-bound-20261012-02
+3,unrun,0,unrun,0,same exact negative objects and image; log level 4 replaces saturated level 2; E2BIG budgets confirmed; no source execution,results/proto-folio-pte-source-bound-20261012-03

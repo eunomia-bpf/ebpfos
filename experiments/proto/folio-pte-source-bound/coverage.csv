@@ -1,0 +1,4 @@
+pte_kind,cases,reads,folio_clipped,full_extent,mismatch,page_limit,largest_result,raw
+0,1872,45516,792,1368,504,576,512,results/proto-folio-pte-source-bound-20261012-02
+1,1872,45516,792,1368,504,576,512,results/proto-folio-pte-source-bound-20261012-02
+2,1872,45516,792,1368,504,576,512,results/proto-folio-pte-source-bound-20261012-02

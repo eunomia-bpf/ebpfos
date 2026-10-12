@@ -4,6 +4,18 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [October 12 PTE source-bound prototype/CSVs](../../experiments/proto/folio-pte-source-bound/analysis.md)
+retains two 64-MiB level-two ENOSPC logs in
+`results/proto-folio-pte-source-bound-20261012-02/`, each exactly 67,108,863
+bytes. Their tails show different budget stops but do not make the saturated
+logs complete. The `-03` guest retries only those exact objects on the same
+image at level four with a one-MiB buffer: E2BIG confirms 8,193 jumps at
+245,658 processed instructions for unrestricted code and 1,000,001 instructions
+for the full-page bound. Work/state counts match; no source entry executes
+in the retry. The already complete step/group successes and 11,232 separate
+native/JIT comparisons remain in `-02/`. No verifier budget, image or program
+is changed to address log capacity.
+
 The [RT entry-count prototype/CSVs](../../experiments/proto/entry-drain-scaling/README.md)
 repeats both logging traps. Attempts `-04/` and `-05/` execute successfully
 at level one, but preserve only the last named global success; extraction

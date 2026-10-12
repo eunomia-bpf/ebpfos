@@ -1,0 +1,5 @@
+quantum,form,calls_per_entry,load_rc,initial_load_rc,initial_log_bytes,compact_retry,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,maximum_reads,errors,rejection,raw
+0,unrestricted_loop,1,-7,-28,67108863,1,0,0,0,48,0,1,1,0,245658,1000000,8795,1016,4,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-folio-pte-source-bound-20261012-03
+512,page_bound_loop,1,-7,-28,67108863,1,0,0,0,48,0,1,1,0,1000001,1000000,31193,270,34,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-folio-pte-source-bound-20261012-03
+1,returning_step,1,0,0,64973,0,235,1230,40960,208,20,1,0,1,369,1000000,21,21,0,1,0,5616,117432,134280,136548,514,0,,results/proto-folio-pte-source-bound-20261012-02
+16,returning_group,16,0,0,74630,0,298,1515,40960,208,20,1,0,1,424,1000000,28,28,0,1,1,5616,6552,23400,136548,514,0,,results/proto-folio-pte-source-bound-20261012-02

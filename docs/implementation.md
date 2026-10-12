@@ -732,3 +732,19 @@ encoding, product, native registration or KOperation changes. Full-run WK
 native-set results remain pending at selection. Next distinct candidate:
 `folio_pte_batch`'s caller-supplied extent and page-table boundary, subject to
 WK re-ranking. Typed lifetime and compiled re-entry remain open.
+
+The [folio PTE source-bound prototype/CSVs](../experiments/proto/folio-pte-source-bound/README.md)
+shows that the full 512-entry table bound alone still reaches 1,000,001
+processed instructions with unrestricted source values. Unrestricted code
+hits 8,193 jumps; exact-object compact retries separate both E2BIG budgets
+from verbose-log ENOSPC. The unchanged generic cut admits step/group
+independently at 369/424 instructions, limits unchanged. All 11,232 separate
+native/eBPF KVM comparisons preserve counts through 512, 273,096 ordered reads
+and unchanged inputs, zero errors. Folio ends, ignored/retained bits and
+PROT_NONE inverted PFNs are retained; pending prefixes/result sentinels match.
+The initial observer pointer/scalar failure remains recorded. Real caller bound
+recovery, typed memory and compiled re-entry remain open. No record encoding,
+product, native registration or KOperation changes. Full-run WK native-set
+results remain pending at selection. Next distinct candidate:
+`pcpu_next_md_free_region`'s metadata-block extent and signed index relations,
+subject to WK re-ranking.

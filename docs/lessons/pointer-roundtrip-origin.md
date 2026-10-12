@@ -18,6 +18,15 @@ An earlier source-description consumer had the same need to preserve exact addre
 
 ## Root cause
 
+The [October 12 PTE prototype](../../experiments/proto/folio-pte-source-bound/analysis.md)
+retains `results/proto-folio-pte-source-bound-20261012-01/`: its diagnostic
+observer receives the global map address after LLVM ptrtoint, but its BTF
+formal is scalar. Unsplit/page-bound/step loads reject with `R1 is not a scalar`
+before checking their loops; no compiled entry executes. Loading the actual
+scalar `vmemmap_base` first and logging that value repairs the boundary in
+`-02/`. Numeric LLVM spelling did not erase the verifier pointer class.
+This is an observer repair, not a new pointer-authority rule or WK gain.
+
 The September provider source made integer address tests part of memory operations that still needed typed dereferences. Inference: numeric equality alone could be mistaken for verifier capability preservation. A pointer load, numeric address or encoded tag may have a different lifetime/origin obligation.
 
 ## Options and trade-offs
