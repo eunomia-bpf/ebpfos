@@ -1,4 +1,5 @@
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -167,6 +168,35 @@ class Transition(unittest.TestCase):
                     kernel_transition.refresh(args, runner)
                 execute.assert_not_called()
             self.assertTrue(marker.exists())
+
+    def test_matching_queued_image_and_btf_adopt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            marker.write_text(json.dumps(dict(kernel_build=str(image),
+                image_sha256=hashlib.sha256(b'image').hexdigest(),
+                btf_sha256=hashlib.sha256(b'btf').hexdigest())))
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.refresh(args, runner)
+                execute.assert_called_once()
+
+    def test_rebuilt_queued_artifact_preserves_request_and_prior_archive(self):
+        for key, relative in [('image_sha256', 'arch/x86/boot/bzImage'),
+                              ('btf_sha256', 'vmlinux')]:
+            with self.subTest(artifact=key), tempfile.TemporaryDirectory() as directory:
+                runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+                marker = self.refresh_request(runner, marker)
+                target = image/relative
+                expected = hashlib.sha256(target.read_bytes()).hexdigest()
+                marker.write_text(json.dumps(dict(kernel_build=str(image), **{key:expected})))
+                target.write_bytes(b'next experiment')
+                with patch.dict(kernel_transition.os.environ, {'EBPFOS_LIBBPF_ARCHIVE':'prior.a'}):
+                    with patch.object(kernel_transition.os, 'execv') as execute:
+                        with self.assertRaisesRegex(RuntimeError, 'queued guest artifact changed'):
+                            kernel_transition.refresh(args, runner)
+                        execute.assert_not_called()
+                    self.assertEqual(kernel_transition.os.environ['EBPFOS_LIBBPF_ARCHIVE'], 'prior.a')
+                self.assertTrue(marker.exists())
 
 
 if __name__ == '__main__':

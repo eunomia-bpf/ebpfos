@@ -1,5 +1,6 @@
 """Switch the sole controller at a completed stock boundary, freezing that arm."""
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -57,6 +58,14 @@ def refresh(args, runner):
     for path in [build / 'vmlinux', build / 'arch/x86/boot/bzImage']:
         if not path.is_file():
             raise RuntimeError('guest refresh image build is incomplete: ' + str(path))
+    for key, path in [('image_sha256', build/'arch/x86/boot/bzImage'),
+                      ('btf_sha256', build/'vmlinux')]:
+        expected = request.get(key)
+        if expected:
+            with path.open('rb') as stream:
+                actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if actual != expected:
+                raise RuntimeError('queued guest artifact changed: ' + str(path))
     archive = request.get('libbpf_archive')
     if archive:
         archive = Path(archive).resolve()

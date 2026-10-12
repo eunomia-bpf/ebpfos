@@ -1,0 +1,12 @@
+metric,value
+controls_passed,12
+expected_image_sha256,2a7586863abb417d15cba317c9414485e8b0906690e24b24d441414e9b82c802
+actual_image_sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+expected_btf_elf_sha256,fe443d34f19f84fd3dd0d65ca4b0f4622cc7d7d9a23f59922ea139541fb8a33e
+actual_btf_elf_sha256,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+obsolete_guest_adopted,False
+current_run,results/wk-20261012T163930Z/
+current_verifier_image,9534c876d19e
+new_kvm_runs,0
+handoff_state,obsolete ten-entry queue disabled; await pushed matching clock image/list
+retained_request,.build/wk-whole-kernel/guest-refresh.image-changed.json
