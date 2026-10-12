@@ -9,3 +9,9 @@ pending_scope,cb32a35c16fd8dec4d910d94eadf2d5b6544a7e4,snapshot import failed; n
 control,host_tests,18
 control,compiler_calls,0
 control,kvm_calls,0
+restart,old_pid,1215374
+restart,new_pid,2042442
+restart,queue_preserved,True
+restart,full_pid,1990491
+restart,full_alive,True
+restart,observed_utc,2026-10-12T08:08:05.594186+00:00
