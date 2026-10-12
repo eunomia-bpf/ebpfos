@@ -60,3 +60,12 @@ remain open at `unassociated_update_sites, unattributed_memory_writes`.
 No new compiler rule, fixture, result directory or full run accompanies this
 priority refresh. Detailed earlier checks remain in their linked analyses and
 Git history; they do not establish APIC closure or recover the four losses.
+
+Current-stage [original CR4 integration/CSV](NATIVE-INLINE-CR4-20261012.md)
+registers thirteen entries; two original TLB callers load. The matching
+`115821` saved literal graph joins 1,924/1,928 frozen CORE names and ranks
+`native_write_cr4` at 1,582 CORE / 14,942 image roots, ahead of the remaining
+fwnode property hub at 1,579 / 14,944. Delay/APIC/clock native registrations
+are already published; their eBPF forms remain open. Final WK blockers
+(13,203 for the CR4 writer) differ from literal reach counts; no gain is
+predicted. Next full measurement belongs to WK.

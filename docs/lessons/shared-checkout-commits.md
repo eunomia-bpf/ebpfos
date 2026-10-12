@@ -305,3 +305,11 @@ finds six P paths staged before SC staging; its ownership assertion stops both
 staging and the dependent commit. Their publication clears the index before
 SC retries, without changing foreign work. Raw refusal:
 `results/sc-native-clock-20261012/publication-index-refusal.json.gz`.
+
+The [original-inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+stops its publication hash check after V adds container-typing hunks to the
+shared type pass. SC stages its exact tested frozen file into the index,
+without rewriting the live file; the foreign hunks remain uncommitted.
+`results/sc-native-inline-cr4-20261012/publication-owner-refusal.json.gz`
+retains both hashes and the foreign diff. Explicit paths alone would have
+included untested code and its still-uncommitted header.

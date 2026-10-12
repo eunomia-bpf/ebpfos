@@ -1,5 +1,12 @@
 # An exclusive component lease prevented shared arena methods
 
+The [October 12 original CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+loads both original TLB callers, but `cr4_init` stops at the same exclusive-map
+diagnostic with zero processed instructions. Its body is unmeasured; compiling
+its exact native read does not discharge data ownership. The complete failed
+guest and verifier archive remain under `results/sc-native-inline-cr4-20261012/`;
+no lease rule is changed.
+
 Two programs can share an ordinary BPF arena while a project-added component lease prevents the same pair from loading. That failure measures the lease policy, rather than a stock verifier inability to share memory.
 
 ## What happened

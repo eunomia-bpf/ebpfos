@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import json
+import os
 from pathlib import Path
 import shutil
 import shlex
@@ -17,6 +18,53 @@ import run
 class ImageSelection(unittest.TestCase):
     def tearDown(self):
         run.KERNEL_BUILD = None
+        run.NATIVE_SET = None
+
+    def test_stock_preparation_drops_inherited_inline_template(self):
+        with patch.dict(os.environ, {'EBPFOS_NATIVE_SET':'foreign.def',
+                                     'EBPFOS_NATIVE_INLINE_IR':'foreign.bc'}):
+            self.assertNotIn('EBPFOS_NATIVE_SET', run.environment())
+            self.assertNotIn('EBPFOS_NATIVE_INLINE_IR', run.environment())
+
+    def test_native_preparation_uses_frozen_inline_input_in_environment_and_cache(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            run.KERNEL_BUILD = root/'image'
+            run.NATIVE_SET = root/'native.def'
+            build = root/'build'
+            emitted = run.KERNEL_BUILD/'kernel/ebpfos/native_inline.o'
+            frozen = build/'inputs/native-inline.bc'
+            emitted.parent.mkdir(parents=True)
+            frozen.parent.mkdir(parents=True)
+            emitted.write_bytes(b'newly rebuilt template')
+            frozen.write_bytes(b'original frozen template')
+            captured = []
+            def command(*args, **kwargs):
+                captured.append((args, kwargs))
+                return 0, ''
+            with patch.object(run, 'cached_command', side_effect=command):
+                self.assertEqual(run.prepare_native_set(build, root/'raw', root/'source.bc'),
+                                 build/'native.bc')
+            args, kwargs = captured[0]
+            _, _, _, inputs, _, environment = args
+            self.assertEqual(inputs['native-inline'], frozen)
+            self.assertEqual(environment['EBPFOS_NATIVE_INLINE_IR'], str(frozen))
+            self.assertEqual(frozen.read_bytes(), b'original frozen template')
+
+    def test_resume_refuses_changed_original_inline_body(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            image = root/'image'
+            emitted = image/'kernel/ebpfos/native_inline.o'
+            emitted.parent.mkdir(parents=True)
+            emitted.write_bytes(b'changed')
+            native = root/'native.def'
+            native.write_bytes(b'list')
+            identity = dict(input={'vmlinux.btf':'same', 'image.bzImage':'same',
+                                   'native-set.def':'same', 'native-inline.bc':'before'})
+            with patch.object(run, 'digest', return_value='same'):
+                with self.assertRaisesRegex(RuntimeError, 'original inline bodies'):
+                    run.configure_image(SimpleNamespace(kernel_build=image, native_set=native), identity)
 
     def test_fresh_round_follows_default_pin(self):
         run.configure_image(SimpleNamespace(kernel_build=None))

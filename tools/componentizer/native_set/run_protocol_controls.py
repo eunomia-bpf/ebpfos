@@ -46,6 +46,10 @@ CASES = [
     (33, "ktime_offset_unknown", "reject", "scalar exceeds declared maximum"),
     (34, "ktime_offset_bounded", "accept", ""),
     (28, "ktime_offset_ordinary_import_filtered", "reject", "calling kernel function"),
+    (35, "cr4_read", "accept", ""),
+    (36, "cr4_write", "accept", ""),
+    (36, "cr4_write_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
+    (35, "cr4_read_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):
@@ -92,7 +96,8 @@ def main():
                      "-o", work / (name + ".o")])
             with (work / (name + ".relocations")).open("w") as log:
                 command(["llvm-readelf", "-r", work / (name + ".o")], stdout=log)
-            mode = "ordinary" if name.endswith("ordinary_import_filtered") else "component"
+            mode = ("ordinary" if name.endswith("ordinary_import_filtered") else
+                    "component-no-boot" if name.endswith("no_boot") else "component")
             manifest.append(dict(name=name, expected=expected, diagnostic=diagnostic, mode=mode))
         (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         shell = ["#!/bin/sh", 'work=${1:?controls directory required}',

@@ -216,6 +216,110 @@ NATIVE_ALIAS(__SCT__sample, __SCT__sample)
     print('unmarked_static_call_lower_default PASS')
 
 
+def inline_frame_controls(work, plugin):
+    """Original retained graph, source identity and all frame uses are required."""
+    source = work / 'inline-source.c'
+    source.write_text(r'''
+static __attribute__((always_inline)) inline unsigned long native_frame(void) {
+    unsigned long value;
+    asm volatile("" : "=r"(value));
+    return (value << 3) ^ 17;
+}
+#ifdef RETAIN_ORIGINAL
+static __typeof__(&native_frame) const __attribute__((used)) retained = &native_frame;
+#endif
+unsigned long caller(unsigned long extra) { return native_frame() + extra; }
+''')
+    (work / 'inline-image.c').write_text('''
+__attribute__((btf_decl_tag("bpf_kfunc")))
+unsigned long native_frame(void) { return 0; }
+''')
+    (work / 'inline-set.def').write_text('NATIVE_INLINE_FUNCTION(native_frame, native_frame, 0)\n')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'inline-source.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'inline-template.bc')
+    run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'inline-image.c', '-o', work / 'inline-image.o')
+    env = {**os.environ, 'EBPFOS_NATIVE_SET': str(work / 'inline-set.def'),
+           'EBPFOS_TYPE_BTF': str(work / 'inline-image.o'),
+           'EBPFOS_NATIVE_INLINE_IR': str(work / 'inline-template.bc')}
+    before = run('llvm-dis', work / 'inline-source.bc', '-o', '-').stdout
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-source.bc',
+                 '-o', work / 'inline-import.bc', env=env)
+    assert '"native_inline_frames":1' in result.stdout, result.stdout
+    after = run('llvm-dis', work / 'inline-import.bc', '-o', '-').stdout
+    assert ' asm ' not in after and re.search(r'call i64 @native_frame\(\)', after), after
+    assert re.search(r'add i64 .*%0', after), after  # outer caller arithmetic survives
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'inline-import.bc', '-o', work / 'inline-import.o')
+    relocs = run('llvm-readelf', '-r', work / 'inline-import.o').stdout
+    assert re.search(r'R_BPF_64_32\s+[^\n]*\bnative_frame\b', relocs), relocs
+    emitted = btf_types(work / 'inline-import.o')
+    assert any(t['kind'] == 12 and t['name'] == 'native_frame' and t['count'] == 2 for t in emitted.values())
+    repeated = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-import.bc',
+                   '-disable-output', env={k: v for k, v in env.items() if k != 'EBPFOS_NATIVE_INLINE_IR'})
+    assert '"native_inline_frames":0' in repeated.stdout
+    absent = {k: v for k, v in env.items() if k != 'EBPFOS_NATIVE_SET'}
+    run('opt', '-passes=no-op-module', work / 'inline-source.bc', '-o', work / 'inline-noop.bc')
+    run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-o', work / 'inline-absent.bc', env=absent)
+    assert (work / 'inline-noop.bc').read_bytes() == (work / 'inline-absent.bc').read_bytes()
+    print('native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS')
+    assembly = next(line for line in before.splitlines() if ' asm ' in line)
+    shift = next(line for line in before.splitlines() if ' = shl ' in line)
+    scalar = next(line for line in before.splitlines() if ' = xor ' in line)
+    scalar_value = scalar.strip().split(' = ')[0]
+    intermediate = shift.strip().split(' = ')[0]
+    caller_dbg = re.search(r'\n  ret i64 .*?!dbg !(\d+)', before)[1]
+    changed = {
+        'opcode': before.replace(' = shl ', ' = lshr '),
+        'constant': before.replace(', 17, !dbg', ', 19, !dbg'),
+        'flags': before.replace(' = shl i64 ', ' = shl nsw i64 '),
+        'effect': before.replace('asm sideeffect ', 'asm '),
+        'tail_kind': before.replace(assembly, assembly.replace('tail call', 'call')),
+        'checksum': re.sub(r'checksum: "[0-9a-f]+"', 'checksum: "' + '0' * 32 + '"', before),
+        'source_type': before.replace('encoding: DW_ATE_unsigned', 'encoding: DW_ATE_signed'),
+        'incomplete': before.replace(scalar, re.sub(r'!dbg !\d+', '!dbg !' + caller_dbg, scalar)),
+        'intermediate_escape': before.replace('  ret i64 ', f'  call void @escape(i64 {intermediate})\n  ret i64 ') + '\ndeclare void @escape(i64)\n',
+        'foreign_instruction': before.replace(shift, '  call void @escape(i64 0)\n' + shift) + '\ndeclare void @escape(i64)\n',
+        'split_frame': before.replace(shift, '  br label %split\nsplit:\n' + shift),
+        'missing_result_use': re.sub(r'( = add i64 )' + re.escape(scalar_value) + r',', r'\g<1>0,', before),
+    }
+    for name, ir in changed.items():
+        assert ir != before, name
+        (work / 'inline-negative.ll').write_text(ir)
+        refused = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-negative.ll',
+                      '-o', work / 'inline-refused.bc', env=env)
+        assert 'refused frame' in refused.stderr, (name, refused.stderr)
+        assert '"native_inline_refusals":1' in refused.stdout, (name, refused.stdout)
+        run('opt', '-passes=no-op-module', work / 'inline-negative.ll', '-o', work / 'inline-control.bc')
+        refused_ir = run('llvm-dis', work / 'inline-refused.bc', '-o', '-').stdout.splitlines()[1:]
+        control_ir = run('llvm-dis', work / 'inline-control.bc', '-o', '-').stdout.splitlines()[1:]
+        assert refused_ir == control_ir, name
+        print('native_inline_' + name + '_refusal PASS')
+    missing = {k: v for k, v in env.items() if k != 'EBPFOS_NATIVE_INLINE_IR'}
+    failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-disable-output', env=missing, good=False)
+    assert 'EBPFOS_NATIVE_INLINE_IR' in failed.stderr
+    retained = run('llvm-dis', work / 'inline-template.bc', '-o', '-').stdout
+    incompatible = retained.replace('define internal i64 @native_frame', 'define internal ghccc i64 @native_frame')
+    assert incompatible != retained
+    (work / 'inline-template-incompatible.ll').write_text(incompatible)
+    failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-disable-output',
+                 env={**env, 'EBPFOS_NATIVE_INLINE_IR': str(work / 'inline-template-incompatible.ll')}, good=False)
+    assert 'single zero-argument scalar boundary' in failed.stderr
+    print('native_inline_template_calling_convention_refusal PASS')
+    source.write_text(source.read_text() + '\nunsigned long other_caller(unsigned long extra) { return native_frame() + extra; }\n')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'inline-source.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'inline-template.bc')
+    mixed = run('llvm-dis', work / 'inline-source.bc', '-o', '-').stdout.replace(' = shl ', ' = lshr ', 1)
+    (work / 'inline-mixed.ll').write_text(mixed)
+    partial = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'inline-mixed.ll', '-o', work / 'inline-mixed.bc', env=env)
+    assert '"native_inline_frames":1' in partial.stdout and '"native_inline_refusals":1' in partial.stdout, partial.stdout
+    mixed_after = run('llvm-dis', work / 'inline-mixed.bc', '-o', '-').stdout
+    assert mixed_after.count(' asm ') == 1 and mixed_after.count('call i64 @native_frame()') == 1, mixed_after
+    print('native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS')
+    (work / 'inline-set.def').write_text('NATIVE_INLINE_FUNCTION(native_frame, other_name, 0)\n')
+    failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'inline-source.bc', '-disable-output', env=env, good=False)
+    assert 'invalid native set' in failed.stderr
+    print('native_inline_missing_template_unequal_names_refusal PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -224,6 +328,7 @@ def main():
     plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
     with tempfile.TemporaryDirectory(prefix='native-set-controls-') as directory:
         work = Path(directory)
+        inline_frame_controls(work, plugin)
         if args.static_plugin:
             static_call_controls(work, plugin, args.static_plugin)
         (work / 'native.c').write_text(NATIVE)

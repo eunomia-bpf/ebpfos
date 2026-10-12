@@ -23,3 +23,12 @@ The C++ pass constructed a new uniqued declaration and kept matching parameter n
 ## Notice it early
 
 Verify recovered LLVM modules before codegen; exercise declarations with an existing scope separately from definitions and generated adapter scopes. [Whole registered-import report](https://github.com/eunomia-bpf/ebpfos/blob/97dd32bf/experiments/v-verifier/BTF-REGISTERED-IMPORTS.md), [source repair](https://github.com/eunomia-bpf/ebpfos/commit/7be0c44c).
+
+The [October 12 original-inline check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+repeats the declaration-storage failure on a second native import: replacing
+an already resolved zero-argument scope's empty retained-node list makes it
+distinct. LLVM rejects the declaration's `!dbg`. Preserve that empty list;
+metadata saved around body deletion is restored only after deleting a body.
+The retained before/after control and final idempotence checks pass without
+removing prototype debug information. Raw:
+`results/sc-native-inline-cr4-20261012/idempotence-before-after.log.gz`.

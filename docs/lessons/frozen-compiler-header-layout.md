@@ -2,6 +2,17 @@
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
+The [original inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+repeats two setup failures: an old binding plugin and newer assembly plugin
+share an incompatible catalog ABI and fail with LLVM “out of memory”; then
+the scoped recipe omits canonical feature/table/source-ELF inputs. A coherent
+frozen pair and complete environment compile all five selected originals.
+WK subsequently retires its tool directory before a final guard replay.
+Archived stages support ten exact NativeSet comparisons and four identical
+protocol objects; a final full pipeline replay is not claimed. Raw failures,
+dependency audit, snapshots and objects remain in
+`results/sc-native-inline-cr4-20261012/`.
+
 The [October 12 key-mutation comparison/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
 uses one shared, preserved include tree for both plugins. An earlier guessed
 commit differed in three headers; bytewise checks identify all 196 headers and

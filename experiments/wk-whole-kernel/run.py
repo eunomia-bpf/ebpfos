@@ -84,6 +84,16 @@ def image_binary():
     return KERNEL_BUILD/'arch/x86/boot/bzImage' if KERNEL_BUILD else CANONICAL/'image.bzImage'
 
 
+def native_inline_ir(build=None):
+    if not NATIVE_SET or not KERNEL_BUILD:
+        return None
+    frozen = build/'inputs/native-inline.bc' if build else None
+    if frozen is not None and frozen.is_file():
+        return frozen
+    emitted = KERNEL_BUILD/'kernel/ebpfos/native_inline.o'
+    return emitted if emitted.is_file() else None
+
+
 def libbpf_archive():
     override = os.environ.get('EBPFOS_LIBBPF_ARCHIVE')
     if override:
@@ -116,6 +126,9 @@ def configure_image(args, identity=None):
         recorded = identity['input'].get('native-set.def')
         if (digest(NATIVE_SET) if NATIVE_SET else None) != recorded:
             raise RuntimeError('resume requires the recorded native-set list; use a fresh preparation for changed native entries')
+        inline = native_inline_ir()
+        if identity['input'].get('native-inline.bc') != (digest(inline) if inline else None):
+            raise RuntimeError('resume requires the recorded original inline bodies; recompile after changing them')
 
 
 def source_key():
@@ -130,6 +143,9 @@ def source_key():
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
     if NATIVE_SET:
         h.update(digest(NATIVE_SET).encode())
+        inline = native_inline_ir()
+        if inline:
+            h.update(digest(inline).encode())
     # Assembly input preparation is outside this directory. Its retained
     # source objects restore relocation/constant metadata lost by stripped
     # extents; changed preparation must reach the next image snapshot.
@@ -353,7 +369,8 @@ def build_all(build, run, jobs):
 def environment():
     # Native imports are explicitly selected for one registered L1 image.
     # An inherited variable must not alter a stock or historical preparation.
-    env = {name:value for name,value in os.environ.items() if name != 'EBPFOS_NATIVE_SET'}
+    env = {name:value for name,value in os.environ.items()
+           if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR')}
     return dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
@@ -395,10 +412,15 @@ def prepare_native_set(build, run, source):
     declaration = build/'inputs/native-set.def'
     output = build/'native.bc'
     env = dict(environment(), EBPFOS_NATIVE_SET=str(declaration))
+    inputs = {'unit':source, 'btf':image_btf(), 'native-set':declaration}
+    inline = native_inline_ir(build)
+    if inline:
+        env['EBPFOS_NATIVE_INLINE_IR'] = str(inline)
+        inputs['native-inline'] = inline
     rc, text = cached_command('image/native-set',
         ['opt-18', '-load-pass-plugin='+str(build/'types.so'),
          '-passes=ebpfos-native-set,verify', source, '-o', output],
-        run/'native-set.gz', {'unit':source, 'btf':image_btf(), 'native-set':declaration},
+        run/'native-set.gz', inputs,
         {'unit':output}, env, timeout=1800)
     if rc: raise RuntimeError('whole-image native imports: '+text[-2000:])
     return output
@@ -427,6 +449,10 @@ def prepare_call_bindings(build, run):
         declaration = build/'inputs/native-set.def'
         env['EBPFOS_NATIVE_SET'] = str(declaration)
         inputs.update(btf=image_btf(), native_set=declaration)
+        inline = native_inline_ir(build)
+        if inline:
+            env['EBPFOS_NATIVE_INLINE_IR'] = str(inline)
+            inputs['native-inline'] = inline
         plugins.insert(0, '-load-pass-plugin='+str(build/'types.so'))
         passes = 'ebpfos-native-set,'+passes.removesuffix(',verify')+',ebpfos-native-set,verify'
     rc, text = cached_command('image/bindings',
@@ -1059,11 +1085,17 @@ def run_once(args):
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
     native_input = None
+    inline_input = None
     if NATIVE_SET:
         native_input = build/'inputs/native-set.def'
         native_input.parent.mkdir(parents=True)
         native_input.write_bytes(NATIVE_SET.read_bytes())
         packed(run/'native-set.def.gz', native_input.read_bytes())
+        inline = native_inline_ir()
+        if inline:
+            inline_input = build/'inputs/native-inline.bc'
+            inline_input.write_bytes(inline.read_bytes())
+            packed(run/'native-inline.bc.gz', inline_input.read_bytes())
     from cache import Cache
     CACHE = Cache(ROOT/'results/wk-cache',run)
     CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
@@ -1073,6 +1105,8 @@ def run_once(args):
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     if native_input:
         CACHE.context['native_set'] = digest(native_input)
+    if inline_input:
+        CACHE.context['native_inline'] = digest(inline_input)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
     # A long build/preparation phase already owns a results directory. Give
     # it an explicitly incomplete analysis/extract before producing raw logs.
@@ -1103,6 +1137,8 @@ def run_once(args):
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     if native_input:
         identities['native-set.def'] = digest(native_input)
+    if inline_input:
+        identities['native-inline.bc'] = digest(inline_input)
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():
         if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())

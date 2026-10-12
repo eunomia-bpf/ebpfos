@@ -35,10 +35,13 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/Support/SourceMgr.h"
 #include "llvm/TargetParser/Triple.h"
 #include <cstdlib>
 #include <functional>
@@ -268,6 +271,182 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
   return true;
 }
 
+// Restore only a complete source inline boundary whose executable graph is
+// identical to an original retained body. Debug locations identify candidates;
+// they cannot replace the graph, source-type, or matching-image ABI checks.
+static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
+                                          const ebpfos::native_set::List &list, unsigned &refusals) {
+  using Key=std::pair<DISubprogram *,DILocation *>;
+  struct Frame { Function *caller; Key key; SmallVector<Instruction *,8> instructions; };
+  SmallVector<Frame,8> frames;
+  for(Function &caller:module) {
+    std::map<Key,unsigned> indexes;
+    for(Instruction &instruction:instructions(caller)) {
+      auto location=instruction.getDebugLoc();
+      if(!location || !location->getInlinedAt())continue;
+      auto *scope=location->getScope()->getSubprogram();
+      if(!scope || !list.inlineSources.count(scope->getName().str()))continue;
+      Key key{scope,location->getInlinedAt()};
+      auto inserted=indexes.emplace(key,frames.size());
+      if(inserted.second)frames.push_back({&caller,key,{}});
+      frames[inserted.first->second].instructions.push_back(&instruction);
+    }
+  }
+  if(frames.empty())return 0;
+  const char *path=std::getenv("EBPFOS_NATIVE_INLINE_IR");
+  if(!path)report_fatal_error("native inline frames require EBPFOS_NATIVE_INLINE_IR");
+  SMDiagnostic error;
+  auto retained=parseIRFile(path,error,module.getContext());
+  if(!retained) {
+    error.print("native inline template",errs());
+    report_fatal_error("cannot read original native inline LLVM bodies");
+  }
+  if(retained->getDataLayout()!=module.getDataLayout() ||
+      retained->getTargetTriple()!=module.getTargetTriple())
+    report_fatal_error("native inline template target differs from source module");
+  auto basic=[](DIType *type) -> DIBasicType * {
+    SmallPtrSet<DIType *,8> seen;
+    while(type && seen.insert(type).second) {
+      if(auto *result=dyn_cast<DIBasicType>(type))return result;
+      auto *derived=dyn_cast<DIDerivedType>(type);
+      if(!derived || (derived->getTag()!=dwarf::DW_TAG_typedef &&
+          derived->getTag()!=dwarf::DW_TAG_const_type && derived->getTag()!=dwarf::DW_TAG_volatile_type))return nullptr;
+      type=derived->getBaseType();
+    }
+    return nullptr;
+  };
+  auto resultType=[&](DISubprogram *scope) -> DIBasicType * {
+    if(!scope || !scope->getType() || scope->getType()->getTypeArray().size()!=1)return nullptr;
+    return basic(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0]));
+  };
+  auto sourceIdentity=[&](DISubprogram *source,DISubprogram *reference) {
+    auto *a=source->getFile(),*b=reference->getFile();
+    auto *at=resultType(source),*bt=resultType(reference);
+    return a && b && a->getChecksum() && b->getChecksum() &&
+        *a->getChecksum()==*b->getChecksum() && source->getName()==reference->getName() &&
+        source->getLine()==reference->getLine() && source->getScopeLine()==reference->getScopeLine() &&
+        at && bt && at->getSizeInBits()==bt->getSizeInBits() && at->getEncoding()==bt->getEncoding();
+  };
+  unsigned sourceLocationKind=module.getContext().getMDKindID("srcloc");
+  auto semanticMetadata=[&](Instruction *instruction) {
+    SmallVector<std::pair<unsigned,MDNode *>,4> result,all;
+    instruction->getAllMetadataOtherThanDebugLoc(all);
+    for(auto &item:all)if(item.first!=sourceLocationKind)result.push_back(item);
+    return result;
+  };
+  struct Plan {Frame *frame; Function *reference; Instruction *result; SmallVector<Instruction *,8> executable;};
+  SmallVector<Plan,8> plans;
+  for(auto &frame:frames) {
+    StringRef name=frame.key.first->getName();
+    auto fail=[&](StringRef reason) {report_fatal_error(Twine("native inline ")+name+": "+reason);};
+    Function *reference=nullptr;
+    for(Function &candidate:*retained)
+      if(!candidate.isDeclaration() && candidate.getSubprogram() && candidate.getSubprogram()->getName()==name) {
+        if(reference)fail("ambiguous original retained body");reference=&candidate;
+      }
+    if(!reference || !reference->arg_empty() || reference->isVarArg() || reference->size()!=1 ||
+        !reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64 ||
+        reference->getAddressSpace()!=0 ||
+        (reference->getCallingConv()!=CallingConv::C && reference->getCallingConv()!=CallingConv::Fast))
+      fail("original body is not a single zero-argument scalar boundary");
+    auto *debugResult=resultType(reference->getSubprogram());
+    if(!debugResult)fail("original body is missing its source scalar type");
+    if(debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth() ||
+        (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
+         debugResult->getEncoding()!=dwarf::DW_ATE_boolean))fail("unsupported source scalar result");
+    auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
+    auto *proto=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
+    if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto))
+      fail("retained body ABI differs from matching-image FUNC_PROTO");
+    auto *nativeResult=types.image.type(types.image.strip(proto->type));
+    if(!nativeResult || !btf_is_int(nativeResult) ||
+        ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed) ||
+        ((btf_int_encoding(nativeResult)&BTF_INT_BOOL)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_boolean))
+      fail("source scalar encoding differs from matching-image result");
+    if(auto *existing=module.getFunction(name);existing &&
+        (existing->getFunctionType()!=reference->getFunctionType() || existing->getAddressSpace()!=0 ||
+         (existing->getCallingConv()!=CallingConv::C && existing->getCallingConv()!=CallingConv::Fast)))
+      fail("existing source boundary has an incompatible ABI");
+    SmallVector<Instruction *,8> body;
+    for(Instruction &instruction:reference->getEntryBlock()) {
+      if(isa<DbgInfoIntrinsic>(instruction) || isa<ReturnInst>(instruction))continue;
+      auto location=instruction.getDebugLoc();
+      if(!location || location->getInlinedAt() || location->getScope()->getSubprogram()!=reference->getSubprogram() ||
+          instruction.isTerminator() || isa<PHINode>(instruction))fail("retained body has a mixed or incomplete frame");
+      body.push_back(&instruction);
+    }
+    auto *returned=dyn_cast<ReturnInst>(reference->getEntryBlock().getTerminator());
+    auto *output=returned ? dyn_cast_or_null<Instruction>(returned->getReturnValue()) : nullptr;
+    if(body.empty() || !output || !is_contained(body,output))fail("retained scalar result is not produced by the frame");
+    auto inspect=[&]() -> std::optional<Plan> {
+    auto refuse=[&](StringRef reason) -> std::optional<Plan> {
+      errs()<<"native inline "<<name<<" in "<<frame.caller->getName()<<": refused frame: "<<reason<<"\n";
+      ++refusals;return std::nullopt;
+    };
+    if(!sourceIdentity(frame.key.first,reference->getSubprogram()))return refuse("source checksum/type differs from retained body");
+    SmallVector<Instruction *,8> executable;
+    for(auto *instruction:frame.instructions)if(!isa<DbgInfoIntrinsic>(instruction))executable.push_back(instruction);
+    if(executable.size()!=body.size())return refuse("inline frame is incomplete or has extra executable instructions");
+    auto *block=executable.front()->getParent();
+    for(auto *instruction:frame.instructions)if(instruction->getParent()!=block)return refuse("inline frame spans basic blocks");
+    unsigned position=0;
+    for(auto it=executable.front()->getIterator();; ++it) {
+      if(!isa<DbgInfoIntrinsic>(*it)) {
+        if(position==executable.size() || &*it!=executable[position++])return refuse("inline frame contains foreign instructions");
+      }
+      if(&*it==executable.back())break;
+    }
+    DenseMap<Value *,Value *> values;
+    for(unsigned index=0;index<body.size();++index) {
+      auto *expected=body[index],*actual=executable[index];
+      Instruction *comparison=expected->clone();bool operands=true;
+      for(unsigned n=0;n<expected->getNumOperands();++n) {
+        Value *operand=expected->getOperand(n);
+        if(auto found=values.find(operand);found!=values.end())operand=found->second;
+        else if((!isa<Constant>(operand) && !isa<InlineAsm>(operand)) ||
+            isa<GlobalValue>(operand) || isa<ConstantExpr>(operand)) {operands=false;break;}
+        comparison->setOperand(n,operand);
+      }
+      bool same=operands && actual->isIdenticalTo(comparison) && semanticMetadata(actual)==semanticMetadata(expected);
+      comparison->deleteValue();if(!same)return refuse("inline instruction graph differs from original retained body");
+      values[expected]=actual;
+    }
+    auto *result=cast<Instruction>(values.lookup(output));
+    SmallPtrSet<Instruction *,8> members(executable.begin(),executable.end());
+    bool escaped=false;
+    for(auto *instruction:executable)for(User *user:instruction->users()) {
+      auto *use=dyn_cast<Instruction>(user);
+      if(use && (members.count(use) || isa<DbgInfoIntrinsic>(use)))continue;
+      if(instruction!=result)return refuse("intermediate inline value escapes the frame");
+      escaped=true;
+    }
+    if(!escaped)return refuse("inline scalar boundary has no external result use");
+    return Plan{&frame,reference,result,executable};
+    };
+    if(auto plan=inspect())plans.push_back(*plan);
+  }
+  // All selected boundaries have been checked before mutating caller code.
+  for(auto &plan:plans) {
+    auto *scope=plan.frame->key.first;auto *callee=module.getFunction(scope->getName());
+    if(!callee) {
+      callee=Function::Create(plan.reference->getFunctionType(),GlobalValue::ExternalLinkage,scope->getName(),module);
+      callee->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
+    }
+    IRBuilder<> builder(plan.executable.front());
+    auto *call=builder.CreateCall(callee);call->setCallingConv(callee->getCallingConv());
+    call->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
+    call->setDebugLoc(plan.frame->key.second);
+    plan.result->replaceAllUsesWith(call);
+    for(auto *instruction:plan.frame->instructions)if(isa<DbgInfoIntrinsic>(instruction))instruction->eraseFromParent();
+    for(auto *instruction:reverse(plan.executable)) {
+      instruction->dropDroppableUses();
+      if(!instruction->use_empty())report_fatal_error("native inline erasure retained a semantic SSA use");
+      instruction->eraseFromParent();
+    }
+  }
+  return plans.size();
+}
+
 // The operator's declared native stage changes only the callee boundary.
 // Its ABI and debug prototype come from the matching, augmented image FUNC;
 // the list is never a source for a manufactured function signature.
@@ -287,6 +466,8 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned inlineRefusals=0;
+    unsigned inlineFrames=restoreNativeInlineFrames(module,types,list,inlineRefusals);
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes declarations(types,debug,file,true);
@@ -389,7 +570,11 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         fail(mapping.second,"image prototype cannot be represented as declaration debug types");
       imports.push_back({source,mapping.second,ids[0],native->type,signature});
     }
-    if(imports.empty()) {debug.finalize();return PreservedAnalyses::all();}
+    if(imports.empty()) {
+      debug.finalize();
+      if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
+      return PreservedAnalyses::all();
+    }
     if(!module.getNamedMetadata("llvm.dbg.cu"))
       debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
     if(!module.getModuleFlag("Debug Info Version"))
@@ -426,8 +611,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           call->setMetadata("ebpfos.binding",nullptr);++calls;
         }
       SmallVector<std::pair<unsigned,MDNode *>,8> metadata;source->getAllMetadata(metadata);
-      if(!source->isDeclaration()) {source->deleteBody();++bodies;}
-      for(auto &old:metadata)source->setMetadata(old.first,old.second);
+      if(!source->isDeclaration()) {
+        source->deleteBody();++bodies;
+        for(auto &old:metadata)source->setMetadata(old.first,old.second);
+      }
       source->setMetadata("ebpfos.binding",nullptr);
       auto *target=module.getFunction(entry.native);
       if(!target) {
@@ -472,14 +659,18 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         parameters.push_back(debug.createParameterVariable(scope,name,index+1,file,0,cast<DIType>(signature[index+1]),
             false,DINode::FlagZero,debug.getOrCreateArray(argumentTags)));
       }
-      scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
+      // A zero-parameter declaration may reuse an already resolved, uniqued
+      // DISubprogram on a repeated pass. Mutating its empty retained-node list
+      // would make it distinct, which LLVM forbids on function declarations.
+      if(!parameters.empty())scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
       target->setSubprogram(cast<DISubprogram>(scopeReference.get()));
     }
     unsigned forwardedAddresses=ebpfos::native_set::describeForwardedUserAddresses(module,addressParameters);
     debug.finalize();
     if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
-          <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses<<"}\n";
+          <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
+          <<",\"native_inline_frames\":"<<inlineFrames<<",\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
     return PreservedAnalyses::none();
   }
 };

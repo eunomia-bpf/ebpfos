@@ -4,12 +4,14 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include <cctype>
 #include <map>
+#include <set>
 #include <vector>
 namespace ebpfos::native_set {
 struct Row { std::string macro; std::vector<std::string> arguments; };
 struct List {
   std::map<std::string,std::string> sources;
   std::map<std::string,Row> entries;
+  std::set<std::string> inlineSources;
   std::vector<Row> contracts;
 };
 inline List read(const char *path) {
@@ -59,10 +61,14 @@ inline List read(const char *path) {
       char separator=text[at++];if(separator==')')break;if(separator!=',')fail();
     }
     unsigned count=row.arguments.size();
-    bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL";
+    bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL";
     if(entry) {
-      if(count!=(row.macro=="NATIVE_FUNCTION" ? 3u : 5u))fail();
+      if(count!=(row.macro=="NATIVE_STATIC_CALL" ? 5u : 3u))fail();
       if(!list.entries.emplace(row.arguments[1],row).second)fail();
+      if(row.macro=="NATIVE_INLINE_FUNCTION") {
+        if(row.arguments[0]!=row.arguments[1])fail();
+        list.inlineSources.insert(row.arguments[0]);
+      }
     } else if(row.macro=="NATIVE_ALIAS") {if(count!=2)fail();}
     else if(row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG" || row.macro=="NATIVE_ENUM_MAX") {
       if(count!=(row.macro=="NATIVE_ENUM_MAX" ? 4u : 3u))fail();list.contracts.push_back(row);continue;

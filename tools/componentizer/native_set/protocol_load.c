@@ -3,14 +3,34 @@
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
+#include <linux/capability.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+static int drop_boot_capability(void)
+{
+	struct __user_cap_header_struct header = { .version = _LINUX_CAPABILITY_VERSION_3 };
+	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3] = {};
+	unsigned int index = CAP_TO_INDEX(CAP_SYS_BOOT), bit = CAP_TO_MASK(CAP_SYS_BOOT);
+
+	if (syscall(SYS_capget, &header, data))
+		return -1;
+	data[index].effective &= ~bit;
+	data[index].permitted &= ~bit;
+	return syscall(SYS_capset, &header, data);
+}
 
 int main(int argc, char **argv)
 {
 	if (argc != 6) {
-		fprintf(stderr, "usage: %s OBJECT PREFIX accept|reject DIAGNOSTIC component|ordinary\n", argv[0]);
+		fprintf(stderr, "usage: %s OBJECT PREFIX accept|reject DIAGNOSTIC component|ordinary|component-no-boot\n", argv[0]);
+		return 2;
+	}
+	if (!strcmp(argv[5], "component-no-boot") && drop_boot_capability()) {
+		perror("drop CAP_SYS_BOOT");
 		return 2;
 	}
 	size_t capacity = 8 * 1024 * 1024;
@@ -29,7 +49,7 @@ int main(int argc, char **argv)
 			flags |= BPF_F_SLEEPABLE | BPF_F_EBPFOS_COMPONENT;
 			if (!strcmp(argv[5], "ordinary"))
 				flags &= ~BPF_F_EBPFOS_COMPONENT;
-			else if (strcmp(argv[5], "component"))
+			else if (strcmp(argv[5], "component") && strcmp(argv[5], "component-no-boot"))
 				return 2;
 			rc = bpf_program__set_flags(prog, flags);
 			if (rc)

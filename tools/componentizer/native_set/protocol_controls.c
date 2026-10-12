@@ -9,6 +9,8 @@ struct printk_record;
 enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
 enum tk_offsets { TK_OFFS_REAL, TK_OFFS_BOOT, TK_OFFS_TAI, TK_OFFS_MAX };
 extern long long ktime_get_with_offset(enum tk_offsets);
+extern unsigned long native_read_cr4(void);
+extern void native_write_cr4(unsigned long);
 extern unsigned long _copy_from_user(void *, const void *, unsigned long);
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long);
 extern long strncpy_from_user(char *, const char *, long);
@@ -107,6 +109,10 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	if (offset < 0 || offset >= TK_OFFS_MAX)
 		return 0;
 	ktime_get_with_offset((enum tk_offsets)offset);
+#elif CONTROL_CASE == 35
+	native_read_cr4();
+#elif CONTROL_CASE == 36
+	native_write_cr4(native_read_cr4());
 #else
 #error unknown CONTROL_CASE
 #endif
