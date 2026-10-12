@@ -167,3 +167,13 @@ The [further source retirement/CSV](../history/wk-runs/wk-more-inactive-source-r
 The [idle experimental native-output record/CSV](../history/wk-runs/wk-idle-native-output-retention-20261012.md) removes another 1,610,829,824 allocated bytes from three inactive trees after inventory publication. All nine retained image/ELF/configuration hashes stay unchanged, but shared writes leave usage at 85.28%. The [current terminal-input inventory/CSV](../history/wk-runs/wk-20261012T163930Z-terminal-input-links.md) therefore applies the previously established per-row immutable boundary again; after inventory publication, all 34,748 selected paths share equal existing compressed CAS blobs with no missing/invalid entries and every decoded content-address readback passing. Net reclaimed allocation is 6,329,044,992 bytes, independently checked from captured allocation minus retained link allocation. Disk measures 81.42%; compilation continues without an added compiler or KVM call.
 
 The [native-set accounting host controls/CSV](../history/wk-runs/wk-native-set-accounting-20261012.md) expose a reporting-test recurrence: `prune` already retires the archived baseline before the test’s explicit `shutil.rmtree`, producing `FileNotFoundError`. Preserve the exact archived gain/loss checks while removing the leftover raw directory only if it still exists. The corrected 89 reporting controls pass (97 including guest-transition controls); a compact comparison archive does not imply that the raw baseline directory survives.
+
+The [native-wave terminal input sharing/CSV](../history/wk-runs/wk-20261012T212637Z-terminal-input-links.md)
+records an accounting failure after all 5,230 paths were shared and their decoded
+contents checked: captured allocation minus later link allocation differed from
+the helper's operation counter. The counter was not saved before the assertion,
+and the discrepancy's cause remains unestablished. A second complete readback
+confirms every shared input. Report the captured 591,933,440-byte snapshot
+difference and current disk use separately, without claiming exact reclamation;
+retain operation counters before later diagnostic assertions. This storage
+accounting failure supplies no compiler or verifier rejection.

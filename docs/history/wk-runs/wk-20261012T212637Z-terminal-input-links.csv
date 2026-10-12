@@ -4,3 +4,16 @@ published immutable subset,selected_paths,5230,observations,inventory.json.gz
 published immutable subset,allocated_bytes,613355520,bytes,inventory.json.gz
 published immutable subset,disk_percent,84.3560663207832,observations,inventory.json.gz
 published immutable subset,state,selected; sharing pending,observations,inventory.json.gz
+post-sharing audit,allocation_failure,share.py: captured allocation minus later link allocation differed from helper released_bytes; actual helper counter not saved,observations,outcome.json.gz
+post-sharing audit,allocation_failure_cause,unestablished,observations,outcome.json.gz
+post-sharing audit,captured_allocated_bytes,613355520,bytes,outcome.json.gz
+post-sharing audit,captured_minus_retained_bytes,591933440,bytes,outcome.json.gz
+post-sharing audit,decoded_readbacks,5230,observations,outcome.json.gz
+post-sharing audit,disk_percent,84.23444619821775,observations,outcome.json.gz
+post-sharing audit,exact_operation_released_bytes,unavailable,bytes,outcome.json.gz
+post-sharing audit,invalid_linked_inputs,0,observations,outcome.json.gz
+post-sharing audit,kvm_calls,0,observations,outcome.json.gz
+post-sharing audit,linked_paths_verified,5230,observations,outcome.json.gz
+post-sharing audit,missing_linked_inputs,0,observations,outcome.json.gz
+post-sharing audit,retained_link_allocated_bytes,21422080,bytes,outcome.json.gz
+post-sharing audit,state,shared after pushed inventory; allocation counter assertion failed,observations,outcome.json.gz

@@ -18,6 +18,19 @@ retain their original files. Active and unfinished files remain separate.
 No canonical IR, BTF or image is copied, and no compiler or verifier verdict
 is added by this storage operation. The live cache lease remains in use.
 
-State: **selected; sharing pending**. The captured inventory and helper remain
-compressed until the analysis and CSV, including the subsequent sharing outcome,
-are pushed.
+State: **shared after pushed inventory**. All 5,230 selected paths reference
+existing compressed P9 blobs and pass a second complete decoded content-address
+readback; no input is missing or invalid. Captured allocation is 613,355,520
+bytes and retained links occupy 21,422,080 bytes, a snapshot difference of
+591,933,440 bytes. Disk separately measures 84.23% while shared
+writers and the full compiler continue.
+
+The first sharing script fails its final assertion comparing that snapshot
+difference with the helper's operation counter, after all links and initial
+readbacks have completed. The exact helper counter was not saved before the
+assertion; its discrepancy's cause is unestablished. The snapshot difference
+is not claimed as exact bytes reclaimed during the operation. The independent
+readback above confirms all selected inputs; it neither repeats sharing nor
+changes compiler/verifier work. The failed script and audited outcome remain
+compressed until this outcome analysis and CSV are pushed, then unused raw may
+retire. Active shared inputs and the cache lease remain.
