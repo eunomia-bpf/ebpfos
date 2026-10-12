@@ -27,5 +27,7 @@ manifest succeeds without recompilation. Raw retains both attempts.
 
 Raw: `results/p-trap-records-20261012/`, compressed after publication as
 `results/p-trap-records-20261012.tar.gz`. No canonical assets copied; no owned
-guest survives. The [shared guest audit](../p-inline-asm/guest-lifecycle-20261012.md)
-continues to identify the other lanes' launcher gaps.
+guest survives. A current source recheck confirms six U/V/SC controllers still
+use raw `Popen` and leave guest init idling; the CSV names their committed
+sources. These remain the other lanes' launcher gaps identified by the
+[shared guest audit](../p-inline-asm/guest-lifecycle-20261012.md).

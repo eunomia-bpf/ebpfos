@@ -36,3 +36,9 @@ existing UD2 differential,terminal_trap_driver,previous,differences,0,experiment
 host controls,,after,methods,6,trap-controls.log;extraction-verified/rows.json;original-rows.json
 host controls,,after,instruction-identical paired controls,5,trap-controls.log;extraction-verified/rows.json;original-rows.json
 host controls,,after,instruction-identical originals,2,trap-controls.log;extraction-verified/rows.json;original-rows.json
+current source guest audit,experiments/u-imports/run-write-closures.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/u-imports/run-write-closures.py
+current source guest audit,experiments/v-verifier/closure_fixture_kvm.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/v-verifier/closure_fixture_kvm.py
+current source guest audit,experiments/v-verifier/run-assembly-calls.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/v-verifier/run-assembly-calls.py
+current source guest audit,experiments/v-verifier/run-scalar-differential.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/v-verifier/run-scalar-differential.py
+current source guest audit,experiments/sc-static-calls/run-closure.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/sc-static-calls/run-closure.py
+current source guest audit,experiments/sc-static-calls/run-ops.py,other lane,ownership and shutdown gap,raw Popen; guest idle loop,1d1e92e29693e04dbda11034a18df0c2d7983f21:experiments/sc-static-calls/run-ops.py
