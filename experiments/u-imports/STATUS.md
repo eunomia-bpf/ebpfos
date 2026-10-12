@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[CPU linked-source repair/CSV](cpu-link-preparation-20261012.md) preserves the
+native per-CPU section that the load driver erased before GS lowering.
+Real `_prb_read_valid` and all six real callees now prepare; KVM reaches its
+unchecked nullable descriptor and rejects at 32 processed instructions.
+**Zero admission gains**; next containing WK check pending. Read-only GS
+execution matches **1,024/1,024** separate-native records across four CPUs.
+Zone's dynamic index/live CPU producer remains open. Annotations +0 / total 1.
+
 [Complete verifier logs/CSV](verifier-log-capacity-20261012.md) recover `lcm`
 in focused KVM: the identical object and real GCD/helpers admit when the
 8.85-MiB trace fits. Generic loader retries retain every full ENOSPC attempt,

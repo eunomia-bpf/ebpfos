@@ -1,5 +1,17 @@
 # Importing a global erased the section needed for per-CPU lowering
 
+## Linked-source preparation recurrence, 2026-10-12
+
+[U's paired core check/CSV](../../experiments/u-imports/cpu-link-preparation-20261012.md)
+finds the same loss in the load-test driver: it cleared `cpu_number`'s native
+per-CPU section before GS lowering, although the source name, type and metadata
+remained. Retaining that section clears `_prb_read_valid`'s preparation stop;
+the real body then rejects at its nullable descriptor access, 32 processed
+instructions. Paired prepared modules differ only in the retained section.
+The read-only GS control matches 1,024 separate-native records on four CPUs.
+Raw `results/u-cpu-link-repair-20261012/` retains both compiler arms and complete
+failure; no original-body admission, phase proof or new annotation follows.
+
 A compiler transformation can preserve a global's name and C type while discarding the storage-class fact needed by a later machine operation. Renaming the object into an import section does not erase the source's per-CPU semantics.
 
 ## What happened

@@ -67,7 +67,10 @@ int main(int argc, char **argv) {
   for (GlobalVariable &global : m->globals())
     if (!global.isDeclaration() && !global.hasAppendingLinkage() && global.hasSection() &&
         global.getSection() != "license" && global.getSection() != ".maps" &&
-        global.getSection() != "maps") global.setSection("");
+        global.getSection() != "maps" &&
+        // GS lowering needs the original template's section and BTF binding.
+        // Clearing it here makes a native CPU object look like BPF map state.
+        !global.getSection().starts_with(".data..percpu")) global.setSection("");
   // Stock checks globals in instruction order and stops at the first failure.
   // Put this root before its real callees so its independent body verdict is
   // observable even when a later callee rejects the complete load. This only
