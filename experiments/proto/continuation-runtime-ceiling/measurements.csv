@@ -1,0 +1,7 @@
+variant,object,dynamic_ceiling,bound,rc,errno,instructions,jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,record_bytes,independently_verified_step,independently_verified_reader,independently_verified_copy,independently_verified_handoff,global_handoff,handoff_arguments,map_value_bytes,raw
+928,928,0,128,0,0,282,1431,2329,1000000,4,54,45,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02
+1001,1000,1,1,0,0,290,1473,2592,1000000,4,61,40,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02
+1008,1000,1,8,0,0,290,1473,2592,1000000,4,61,40,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02
+1032,1000,1,32,0,0,290,1473,2592,1000000,4,61,40,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02
+1127,1000,1,127,0,0,290,1473,2592,1000000,4,61,40,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02
+1128,1000,1,128,0,0,290,1473,2592,1000000,4,61,40,80,1,1,1,1,1,0,25832,results/proto-continuation-runtime-ceiling-20261012-02

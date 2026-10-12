@@ -487,9 +487,16 @@ all 5,883 source comparisons preserve pointers, arrays and 1,390,710 ordered
 reads, zero errors. Each form completes the same longest 261,631-handoff call.
 Source observations use stock probe reads; typed lifetime and compiled
 CPU/context retention remain open.
-Next compiler question: derive the entry ceiling from a range-checked scalar
-field rather than a compile-time constant, preserving admission and completed
-Linux calls.
+The [runtime scalar ceiling](../experiments/proto/continuation-runtime-ceiling/README.md)
+admits one dynamic 1–128 object at 2,592 processed instructions versus 2,329
+for constant 128, limits unchanged. Five selected values execute identical
+code; all 11,766 comparisons preserve pointers, arrays and 2,781,420 ordered
+reads, zero errors. All 150 invalid/high-bit ceiling controls return before
+changing source storage or either record. The initial host indentation build
+failure and successful braced retry are retained. Source observations remain
+stock probe reads; typed lifetime and compiled CPU/context retention remain open.
+Next compiler question: vary the entry ceiling between pending resumes and
+check that saved source progress is independent of the batching schedule.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

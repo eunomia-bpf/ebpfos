@@ -1,0 +1,3 @@
+attempt,build_rc,native_rc,compiled_rc,native_cases,rejected_programs,bpf_comparisons,execution_errors,diagnostic,raw
+1,1,not_run,not_run,0,0,0,not_run,controller misleading-indentation warning rejected by Werror; braced loop; no guest ran,results/proto-continuation-runtime-ceiling-20261012-01
+2,0,0,0,1961,0,11766,0,range-checked 64-bit ceiling; one dynamic object at 1/8/32/127/128 versus constant 128,results/proto-continuation-runtime-ceiling-20261012-02
