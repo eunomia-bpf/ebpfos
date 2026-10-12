@@ -1,0 +1,9 @@
+# Whole-image verification selection checkpoint
+
+Raw: `results/wk-20261012T082200Z/verification-checkpoint/`. [CSV extract](wk-20261012T082200Z-verification-checkpoint.csv).
+
+The sole full controller finishes preparation of 18,437 load candidates from 18,440 compiled original/auxiliary bodies (17,932 originals, 508 auxiliaries). It restores 16,228 exact content-addressed verdict records and schedules 2,209 remaining loads for KVM. Sixty-six of the reused records retain an explicit measurement-limit marker; reused records are not all successful admissions. The actual controller log and selection context are retained here, while compressed triplets and object hashes remain in the run's `kvm/cached.tar.gz` and `verdict-cache-inputs.json.gz`. Full own-body admission, normalized failure clusters, and closure-complete deltas await completed loads and audit.
+
+The observation finds four active QEMU descendants of full controller PID 1990491, each using KVM, four CPUs, and 4096 MiB. The real argv vectors are retained in `observation.json.gz`; this does not claim completed guest verdicts yet. Test entries are never executed. Real compiled callee bodies and named subprogram attribution remain in use; no placeholder body, verifier semantic, or budget change.
+
+The verification context is L1 image SHA256 `2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f`, BTF `aa7ead319e35566706765c45770e0f0c4ab97147ad5075a63b7f35a5c25d9476`, loader `491efdf58352e2e601cbbcca2bc6a020f12d1bb59cfbc02d82cfcd8a2da60012`, log level 2, mounted sysfs, ordinary BPF sections. The verified newer combined L1 image remains queued for the existing completion boundary. Canonical IR/BTF/images stay in place. This is a verification-stage checkpoint, not a completed full-image result or isolated-rule timing.

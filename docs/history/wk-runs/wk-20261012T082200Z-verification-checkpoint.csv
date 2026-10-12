@@ -1,0 +1,20 @@
+scope,metric,value
+full compilation,originals_compiled,17932
+full compilation,originals_total,20965
+full compilation,auxiliaries_compiled,508
+full compilation,auxiliaries_total,612
+load preparation,compiled_total,18440
+load preparation,load_candidates,18437
+P9 verdict selection,exact_records_reused,16228
+P9 verdict selection,limited_records_within_reused,66
+P9 verdict selection,pending_kvm_loads,2209
+actual active guests,observed_kvm_guests,4
+actual active guests,cpus_each,4
+actual active guests,memory_mib_each,4096
+verification context,image_sha256,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f
+verification context,btf_sha256,aa7ead319e35566706765c45770e0f0c4ab97147ad5075a63b7f35a5c25d9476
+verification context,loader_sha256,491efdf58352e2e601cbbcca2bc6a020f12d1bb59cfbc02d82cfcd8a2da60012
+verification context,verifier_log_level,2
+verification context,entries_executed,false
+full results,own_body_admission,pending
+full results,closure_complete,pending
