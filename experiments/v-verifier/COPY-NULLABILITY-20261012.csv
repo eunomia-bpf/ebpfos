@@ -61,3 +61,32 @@ preparation,libbpf,matched_source_files,7,sdk-readback.json.gz
 preparation,libbpf,field_access_api,1,sdk-readback.json.gz
 preparation,libbpf,archive_sha256,13b41463a6afff25d10dc79769d09b3ad63af38bdbf235928a51d8779277016c,sdk-readback.json.gz
 preparation,libbpf,canonical_inputs_copied,0,sdk-readback.json.gz
+WK_scoped,copy_hubs,required_real_units,5,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,compiled,4,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,admitted,2,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,closure_complete,2,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,loader,d45a6a5e7079cbd6576e756d31007af7ee6b8b3ffee9ae4ce492234b4baf5920,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,entries_executed,False,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,fresh_KVM_loads,4,wk-scoped-result.json.gz
+WK_scoped,copy_hubs,hub_delta_closure_complete,0,wk-scoped-hub-comparison.json.gz
+WK_scoped,copy_hubs,hub_delta_compiled,0,wk-scoped-hub-comparison.json.gz
+WK_scoped,copy_hubs,hub_delta_own_body_admitted,0,wk-scoped-hub-comparison.json.gz
+WK_scoped,copy_hubs,comparison_context,context or population transition,wk-scoped-hub-comparison.json.gz
+WK_scoped,_copy_from_user,compiled,False,wk-scoped-result.json.gz
+WK_scoped,_copy_from_user,own_body_verdict,not compiled,wk-scoped-result.json.gz
+WK_scoped,_copy_from_user,reason,assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,compiled,True,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,own_body_verdict,not checked,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,reason,verifier_limit: The sequence of # jumps is too complex.,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,instructions,115,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,load_instructions,150,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,rc,-28,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,verifier_log_bytes,67108863,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,verifier_log_capacity,67108864,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,verifier_log_full,True,wk-scoped-result.json.gz
+WK_scoped,copy_from_kernel_nofault,verdict_cache_key,1667701c6ff52c8145f94166a9f15185e2fd6b95d4292a93735e72740caae8c3,wk-scoped-result.json.gz
+preparation,libbpf,retained_build_commands,2,sdk-build-commands.json.gz
+publication,implementation_plan,foreign_row_before_correction,1,publication-readback.json.gz
+publication,implementation_plan,foreign_row_after_correction,0,publication-readback.json.gz
+publication,implementation_plan,preserved_unstaged_foreign_row,1,publication-readback.json.gz
