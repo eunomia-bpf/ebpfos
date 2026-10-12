@@ -92,6 +92,6 @@ Equal call attributes retain the operation ID and exact payload across
 the merge; consumers require agreement when metadata is also present.
 This keeps the existing instruction/prototype checks without interpreting
 assembly spelling or changing verifier budgets. A merged-store counterexample
-and 8,192 fresh separate-native pairs pass; WK’s repair retry remains pending.
+and 8,192 fresh separate-native pairs pass; WK’s `125228317280Z` retry restores all five real compilations, then reaches the stock jump limit with zero hub admissions.
 LLVM 18 CallBase accepts a constructed string Attribute rather than Function’s
 two-string addFnAttr overload; the failed and repaired host builds are retained.

@@ -84,3 +84,10 @@ instruction_identity,short,"0,0,1,1",matched,results/v-buffer-mov-20261012/ident
 instruction_identity,merged-store,"1,0,0,1",matched,results/v-buffer-mov-20261012/identity-repair.tar.gz:windows-repair-controls.csv
 instruction_identity,separate_native_pairs,8192,matched,results/v-buffer-mov-20261012/differential-repair/comparison.json.gz
 instruction_identity,WK_retry,pending,no_admission_claim,
+WK_repair,_copy_from_user,35,rejected,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,_copy_from_user_stop,24,R3 type=scalar expected=fp,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,copy_from_kernel_nofault,115,not checked,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,copy_from_kernel_nofault_stop,47,The sequence of 8193 jumps is too complex.,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,real_units_emitted,5,5_of_5,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,original_admission_gain,0,no_hub_admission,results/wk-hubs-20261012T125228317280Z/result.json.gz
+WK_repair,nofault_log_capacity,67108864,log_saturated_no_named_root_verdict,results/wk-hubs-20261012T125228317280Z/result.json.gz
