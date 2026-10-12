@@ -20,6 +20,7 @@ from run_minmax import command, packed, restore_compiler, ROOT, HERE, CANONICAL
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--transaction-tokens',choices=('counterexample','fixed'))
     parser.add_argument('--recovery',choices=('counterexample','fixed','journal-counterexample','journal-fixed'))
     parser.add_argument('--prefix-layout',action='store_true')
     parser.add_argument('--reorder-layout',action='store_true')
@@ -174,14 +175,14 @@ def main():
         command(out,['clang-18','--version'],'compiler-version');image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
-            runtime_handover=args.runtime_handover, recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, grow_samples=args.grow_samples, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
+            transaction_tokens=args.transaction_tokens, runtime_handover=args.runtime_handover, recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, grow_samples=args.grow_samples, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):
             files={'control':work/'control',**{f'contract-v{v}-min.bin':work/f'contract-v{v}-min.bin' for v in (1,2)}}
             if args.runtime_handover:files.update({f'contract-rt{v}.bin':work/f'contract-rt{v}.bin' for v in (1,2)})
             if mode=='compiled':files['layout.o']=work/'layout.o'
-            transport.guest(out,work,image,files,'/control '+mode+(' '+args.recovery if args.recovery else '')+' > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)
+            transport.guest(out,work,image,files,'/control '+mode+(' token-'+args.transaction_tokens if args.transaction_tokens else (' '+args.recovery if args.recovery else ''))+' > /output/cases.csv 2> /output/control.log\necho $? > /output/control.rc',mode)
             if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
             print(mode+' KVM complete',flush=True)
         for name in ('cases.csv','storage.csv','verdict.csv')+(() if args.runtime_handover else ('transactions.csv',)):

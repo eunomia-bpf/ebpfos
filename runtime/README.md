@@ -150,3 +150,12 @@ lifetimes before admission; generated typed migration transfers retained fields
 and zeroes destination padding. Complete storage and cancellation histories
 compare against separate native KVM. General object/reference discovery remains
 outside this private domain.
+
+[Migration command ownership](../experiments/rt-component-runtime/tokens-analysis.md)
+checks the caller's saved begin token on cancellation and publication, as on
+advance. A delayed command from an earlier use of the same domain cannot cancel
+or publish its newer transaction. Cancellation takes five BPF arguments and
+publication four; both refuse a mismatch before changing the journal, bindings
+or writer. The compiled runtime caller retains its token across a held frame.
+Separate KVM reproduces the previous acceptance and verifies unchanged storage
+on stale refusal, matching-token progress, rollback and runtime handover.

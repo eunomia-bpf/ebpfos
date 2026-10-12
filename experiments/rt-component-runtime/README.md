@@ -307,3 +307,23 @@ python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --out re
 python3 experiments/rt-component-runtime/extract_growth.py --run results/rt-sample-growth-NEW \
   --recovery results/rt-sample-growth-recovery-NEW --regression results/rt-sample-growth-regression-NEW
 ```
+
+The [transaction-token measurement](tokens-analysis.md) saves a command from an
+old migration, cancels it, then prepares the same candidate in a fresh epoch.
+The old runtime accepted delayed cancellation and publication against that new
+transaction. Both now require the saved begin token and refuse without changes;
+matching-token progress still completes. The test uses the grown sample layout
+and checks every normalized storage byte. It also reruns partial-export rollback,
+unavailable inverses and replacement of the migration runtime itself.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --transaction-tokens fixed --out results/rt-token-NEW
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-token-layout-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-token-handover-NEW
+python3 experiments/rt-component-runtime/extract_tokens.py --before results/rt-transaction-token-20261012-01 \
+  --run results/rt-token-NEW --layout-regression results/rt-token-layout-NEW --handover-regression results/rt-token-handover-NEW
+```
+
+The before run retains its original runtime/fixture snapshots. The runner's
+`counterexample` mode expects the old acceptance and diagnoses a failure if run
+against the repaired runtime; it does not select an unsafe product implementation.

@@ -24,8 +24,9 @@ static bool retained_equal(const minmax &before,const minmax_v2 &after)
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
- bool recovery=argc==3, unrelated=recovery && !strncmp(argv[2],"journal-",8);
- bool counterexample=recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample"));
+ bool tokens=argc==3 && (!strcmp(argv[2],"token-counterexample") || !strcmp(argv[2],"token-fixed"));
+ bool recovery=argc==3 && !tokens, unrelated=recovery && !strncmp(argv[2],"journal-",8);
+ bool counterexample=(tokens && !strcmp(argv[2],"token-counterexample")) || (recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample")));
  if(recovery && !counterexample && strcmp(argv[2],"fixed") && strcmp(argv[2],"journal-fixed"))return 2;
  bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  if(!pin(0))return 3;
@@ -105,6 +106,64 @@ int main(int argc,char **argv)
  };
  for(unsigned op:{6U,1U,7U})failures+=invoke(false,op)!=0;
  if(!observe(8,"initial_old_exports",0,1,0))return 7;
+ if(tokens){
+  unsigned stale_cancellations=0,stale_publications=0,refusals=0,cancellations=0;
+  std::ofstream commands("/output/tokens.csv");commands<<"trial,operation,saved,current_before,current_after,result,mutated\n";
+  std::ofstream times("/output/timings.csv");times<<"trial,stale_abort_ns,stale_publish_ns,publication_ns\n";
+  for(unsigned trial=0;trial<8;++trial){
+   unsigned previous=trial%2,candidate=1-previous;
+   auto report=[&](const char *stage,int result,unsigned active,unsigned closed){return observe(trial,stage,result,active+1,closed);};
+   for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot,slot==1)!=0;source_calls+=2;}
+   if(!report("current_source_progress_before_reuse",0,previous,0))return 7;
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=0;failures+=invoke(false,6,candidate)!=0;
+   failures+=invoke(false,20)!=0;failures+=invoke(false,30)!=0;
+   int result=invoke(false,23,candidate);failures+=result!=-125;cancellations+=result==-125;
+   if(!report("original_command_cancelled_before_domain_reuse",result,previous,1))return 7;
+   failures+=invoke(false,1)!=0;failures+=invoke(false,6,candidate)!=0;failures+=invoke(false,20)!=0;
+   failures+=invoke(false,21,0)!=0;
+   if(!report("same_candidate_fresh_transaction_copied_one",0,previous,1))return 7;
+   failures+=data.stale_token==data.domain.cursor.token || !(data.inventory.generation&1);
+   auto current=data;auto a=old;auto z=next;
+   for(unsigned n=0;n<8;++n){int error=invoke(true,11,2,trial);failures+=error!=-11;denials+=error==-11;}
+   if(!read())return 7;failures+=memcmp(&current,&data,sizeof(data))||memcmp(&a,&old,sizeof(old))||memcmp(&z,&next,sizeof(next));
+   long long operation_ns=0;
+   auto attempt=[&](unsigned operation,int expected){
+    if(!read())return -1001;auto before=data;auto x=old;auto y=next;
+    auto call_start=std::chrono::steady_clock::now();int error=invoke(false,operation,1);
+    operation_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-call_start).count();
+    if(!read())return -1001;
+    bool changed=memcmp(&before,&data,sizeof(data)) || memcmp(&x,&old,sizeof(old)) || memcmp(&y,&next,sizeof(next));
+    commands<<trial<<','<<operation<<','<<before.stale_token<<','<<before.domain.cursor.token<<','<<data.domain.cursor.token<<','<<error<<','<<changed<<'\n';
+    failures+=error!=expected;if(expected==-116){failures+=changed;refusals+=error==-116;}
+    return error;
+   };
+   result=attempt(31,counterexample?-125:-116);auto cancel_ns=operation_ns;
+   stale_cancellations+=result==-125;
+   if(!report("delayed_cancel_after_reuse",result,previous,1))return 7;
+   if(counterexample){
+    failures+=data.domain.cursor.phase!=EBPFOS_MIGRATION_ABORTED || (data.inventory.generation&1);
+    failures+=invoke(false,1)!=0;failures+=invoke(false,6,candidate)!=0;failures+=invoke(false,20)!=0;failures+=invoke(false,21,0)!=0;
+   }
+   for(unsigned slot=1;slot<3;++slot)failures+=invoke(false,21,slot)!=0;
+   if(!report("fresh_transaction_copies_complete_before_publication",0,previous,1))return 7;
+   result=attempt(33,-116);if(!report("delayed_advance_refused",result,previous,1))return 7;
+   result=attempt(32,counterexample?0:-116);auto stale_pub_ns=operation_ns;
+   stale_publications+=result==0;
+   if(!report("delayed_publication_after_reuse",result,counterexample?candidate:previous,counterexample?0:1))return 7;
+   auto start=std::chrono::steady_clock::now();
+   if(!counterexample){result=invoke(false,22,candidate);failures+=result!=0;}
+   auto pub_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+   publications+=result==0;if(!report("current_owner_publication_complete",result,candidate,0))return 7;
+   for(unsigned slot=0;slot<3;++slot){failures+=!retained_equal(old.objects[slot],next.objects[slot]) || next.objects[slot].reserved;
+    failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;}
+   if(!report("source_calls_after_owner_publication",0,candidate,0))return 7;
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=0;failures+=invoke(false,9,previous)!=0;
+   failures+=invoke(false,4,candidate)!=0;failures+=invoke(false,25)!=0;
+   times<<trial<<','<<cancel_ns<<','<<stale_pub_ns<<','<<pub_ns<<'\n';
+  }
+  std::ofstream("/output/verdict.csv")<<"trials,cancellations,stale_cancellations,stale_publications,stale_refusals,publications,observations,source_calls,denials,failures\n8,"<<cancellations<<','<<stale_cancellations<<','<<stale_publications<<','<<refusals<<','<<publications<<','<<observations<<','<<source_calls<<','<<denials<<','<<failures<<'\n';
+  if(object)bpf_object__close(object);return failures?10:0;
+ }
  if(recovery){
   unsigned cancellations=0,refusals=0,validation_aborts=0,unsafe=0;
   std::ofstream times("/output/timings.csv");times<<"trial,cancellation_ns,publication_ns\n";

@@ -35,9 +35,11 @@ long long ebpfos_migration_begin(struct ebpfos_execution_inventory *, struct ebp
 int ebpfos_migration_advance(struct ebpfos_migration_cursor *, ebpfos_u64 token, ebpfos_u64 index);
 /* Abort reverses the domain's actual journal before releasing the writer, with
  * admission still closed. Neither abort nor publication accepts another journal
- * or selection. An unavailable inverse retains ownership for repair and retry. */
+ * or selection. Both require the token returned by begin, retained by the
+ * command/continuation, so delayed commands cannot act on a reused domain.
+ * An unavailable inverse retains ownership for repair and retry. */
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- struct ebpfos_migration_domain *, int error);
+ struct ebpfos_migration_domain *, ebpfos_u64 token, int error);
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
- struct ebpfos_migration_domain *);
+ struct ebpfos_migration_domain *, ebpfos_u64 token);
 #endif

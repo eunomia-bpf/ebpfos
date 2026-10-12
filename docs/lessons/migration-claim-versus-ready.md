@@ -1098,3 +1098,23 @@ from reading the engine's owned layout. The recorded continuation is an explicit
 migration restart point, not a saved arbitrary task stack. Runtime layouts stay
 unchanged; other runtime dependencies, all-context holders and retirement remain
 open. Existing design safety owns these obligations; no new rule is added.
+
+## A delayed migration command acted on a newer transaction, October 12
+
+[RT's transaction reuse differential](../../experiments/rt-component-runtime/tokens-analysis.md)
+saves an old migration command, cancels its transaction, and begins a fresh
+transaction selecting the same candidate. Cancellation and publication checked
+the domain's current writer token rather than the command's saved token. Both
+separate native/eBPF KVM guests accepted eight stale cancellations and eight
+stale publications; the existing advance API refused the older tokens.
+
+The runtime now accepts the saved begin token for cancellation and publication,
+checks equality before any journal/binding/writer changes, and carries that token
+through publication's internal failure rollback. Matching candidate identity is
+insufficient when the same candidate can be prepared again. The compiled caller
+keeps its token through a held frame; independent saved-continuation ownership
+prevents domain reuse during that continuation. Twenty-four delayed operations
+refuse with every current byte unchanged, while fresh migrations still complete.
+This covers serial commands with a deliberately delayed predecessor, not parallel
+commands sharing one valid token, arbitrary task continuation discovery or code
+retirement. The design and frozen switching obligations remain the rule location.

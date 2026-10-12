@@ -40,9 +40,9 @@ int ebpfos_migration_advance(struct ebpfos_migration_cursor *cursor, ebpfos_u64 
  ++cursor->completed;return 0;
 }
 static int owned(struct ebpfos_execution_inventory *inventory, struct ebpfos_entry_binding *binding,
-                  struct ebpfos_migration_cursor *cursor)
+                  struct ebpfos_migration_cursor *cursor, ebpfos_u64 token)
 {
- if (!cursor->token || !(cursor->token&1) || cursor->token>(~0ULL>>1) ||
+ if (token!=cursor->token || !cursor->token || !(cursor->token&1) || cursor->token>(~0ULL>>1) ||
      __sync_val_compare_and_swap(&inventory->generation,0,0)!=cursor->token ||
      cursor->phase!=EBPFOS_MIGRATION_COPYING || cursor->retiring_version!=binding->code_version)
   return -ESTALE;
@@ -50,12 +50,12 @@ static int owned(struct ebpfos_execution_inventory *inventory, struct ebpfos_ent
  return 0;
 }
 int ebpfos_migration_abort(struct ebpfos_execution_inventory *inventory, struct ebpfos_entry_binding *binding,
- struct ebpfos_migration_domain *domain, int error)
+ struct ebpfos_migration_domain *domain, ebpfos_u64 token, int error)
 {
  if (!inventory || !binding || !domain) return -EINVAL;
  struct ebpfos_effect_ledger *ledger=&domain->journal;
  struct ebpfos_migration_cursor *cursor=&domain->cursor;
- int status=owned(inventory,binding,cursor);
+ int status=owned(inventory,binding,cursor,token);
  if (status) return status;
  /* Never release exclusion with a partially changed export table. A previous
   * publication failure may already have reversed this owned ledger. */
@@ -68,17 +68,17 @@ int ebpfos_migration_abort(struct ebpfos_execution_inventory *inventory, struct 
  return error;
 }
 int ebpfos_migration_publish(struct ebpfos_execution_inventory *inventory, struct ebpfos_entry_binding *binding,
- struct ebpfos_migration_domain *domain)
+ struct ebpfos_migration_domain *domain, ebpfos_u64 token)
 {
  if (!inventory || !binding || !domain) return -EINVAL;
  struct ebpfos_migration_cursor *cursor=&domain->cursor;
  struct ebpfos_effect_ledger *ledger=&domain->journal;
- int error=owned(inventory,binding,cursor);
+ int error=owned(inventory,binding,cursor,token);
  if (error) return error;
  if (!cursor->expected || cursor->completed!=cursor->expected) return -EAGAIN;
  error=ebpfos_effect_apply(ledger,&domain->exports);
  if (!error) error=ebpfos_effect_commit(ledger);
- if (error) return ebpfos_migration_abort(inventory,binding,domain,error);
+ if (error) return ebpfos_migration_abort(inventory,binding,domain,token,error);
  binding->code_version=cursor->selected_version;
  cursor->phase=EBPFOS_MIGRATION_PUBLISHED;cursor->error=0;
  __sync_val_compare_and_swap(&binding->closed,1,0);

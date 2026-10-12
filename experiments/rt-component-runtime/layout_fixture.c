@@ -91,7 +91,7 @@ static int begin_migration(void)
 static int abort_migration(int error)
 {
  return archive_journal(ebpfos_migration_abort(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-  &rt_layout_control_data.domain,error));
+  &rt_layout_control_data.domain,rt_layout_control_data.domain.cursor.token,error));
 }
 static int publish_migration(unsigned int slot)
 {
@@ -100,7 +100,7 @@ static int publish_migration(unsigned int slot)
  if(rt_layout_control_data.domain.cursor.selected_version!=rt_layout_control_data.providers[slot].version)
   return -116;
  return archive_journal(ebpfos_migration_publish(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
-  &rt_layout_control_data.domain));
+  &rt_layout_control_data.domain,rt_layout_control_data.domain.cursor.token));
 }
 static int copy_object(unsigned int slot,unsigned int seed)
 {
@@ -147,6 +147,12 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
   return ebpfos_execution_remove_effects(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,&rt_layout_control_data.scan,
    &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain.exports);}
  #ifndef RT_LAYOUT_HANDOVER
+ if(operation==30){rt_layout_control_data.stale_token=rt_layout_control_data.domain.cursor.token;return 0;}
+ if(operation==31)return archive_journal(ebpfos_migration_abort(&rt_layout_control_data.inventory,
+  &rt_layout_control_data.binding,&rt_layout_control_data.domain,rt_layout_control_data.stale_token,-125));
+ if(operation==32)return archive_journal(ebpfos_migration_publish(&rt_layout_control_data.inventory,
+  &rt_layout_control_data.binding,&rt_layout_control_data.domain,rt_layout_control_data.stale_token));
+ if(operation==33)return ebpfos_migration_advance(&rt_layout_control_data.domain.cursor,rt_layout_control_data.stale_token,slot);
  if(operation==20)return begin_migration();
  if(operation==21)return copy_object(slot,seed);
  if(operation==22){if(slot>1)return -22;
