@@ -77,3 +77,13 @@ not rerun. The 289-file source scan also names 91 remaining prototype raw-launch
 sites and excludes WK's command-reference mock. A source reference to the
 helper is not dynamic ownership evidence, and this review claims no new orphan
 incident or KVM admission. Raw is `results/p-guest-legacy-20261012/`.
+
+The [CR4 read differential/CSVs](../../experiments/p-asm-files/native-cr4-differential-20261012.md)
+found a remaining completion sleep loop in the shared native-family transport,
+which already used the owned launcher. It now requests guest power-off and
+calls shutdown in `finally`, also retaining the final serial and reclamation
+verdict. Both separate guests complete and are reclaimed in 9.572/10.039
+seconds; this image reports power-off unavailable and halts, so host cleanup
+still matters. The independent 240-second wall-clock timeout and parent-death
+ownership remain unchanged. This is normal-completion execution evidence,
+not another controller-SIGKILL test or a newly observed orphan incident.

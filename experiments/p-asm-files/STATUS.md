@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Original CR4 read differential/CSVs](native-cr4-differential-20261012.md)
+matches all 4,096 pairs across four CPU affinities using separate guests of SC's
+existing thirteen-entry image. Actual-image imports and full-width caller
+arithmetic execute; no CR4 write or new original admission is claimed. The
+shared family transport requests power-off and always reclaims its guests.
+
 [Source-boundary plugin/CSV](native-source-20261012.md) preserves selected calls
 before source inlining, using the shared native list. Two original Linux TUs
 gain 182 sites in 34 callers; 73 host controls pass, including frontend LTO,

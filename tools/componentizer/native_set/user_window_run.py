@@ -77,7 +77,7 @@ def guest(raw, work, image, files, launch, label):
               'echo USER_WINDOW_DATA_BEGIN',
               '/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64',
               'echo USER_WINDOW_DATA_END', 'echo USER_WINDOW_COMPLETE',
-              'while :; do /bin/busybox sleep 1; done']
+              '/bin/busybox sync', '/bin/busybox sleep 1', '/bin/busybox poweroff -f']
     (fs / 'init').write_text('\n'.join(script) + '\n')
     (fs / 'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -95,21 +95,24 @@ def guest(raw, work, image, files, launch, label):
     start = time.monotonic()
     with serial.open('wb') as stream:
         process = GuestProcess(argv, timeout=240, stdout=stream, stderr=subprocess.STDOUT)
-        while process.poll() is None:
-            with serial.open('rb') as tail:
-                tail.seek(max(0, serial.stat().st_size - 8192))
-                complete = b'USER_WINDOW_COMPLETE' in tail.read()
-            if complete:
-                process.shutdown()
-                break
-            time.sleep(.5)
+        try:
+            while process.poll() is None:
+                with serial.open('rb') as tail:
+                    tail.seek(max(0, serial.stat().st_size - 8192))
+                    complete = b'USER_WINDOW_COMPLETE' in tail.read()
+                if complete:
+                    break
+                time.sleep(.5)
+        finally:
+            process.shutdown()
     output = serial.read_bytes()
     packed(raw / (label + '.serial.log.gz'), output)
     serial.unlink()
     complete = b'USER_WINDOW_COMPLETE' in output
     packed(raw / (label + '.guest.json.gz'), json.dumps(dict(
         complete=complete, returncode=process.returncode,
-        elapsed_seconds=time.monotonic() - start, source_admission_claim=False)).encode())
+        elapsed_seconds=time.monotonic() - start, host_reclaimed=process.host_reclaimed,
+        source_admission_claim=False)).encode())
     if not complete:
         raise RuntimeError(label + ' guest incomplete; compressed serial retained')
     wire = output.split(b'USER_WINDOW_DATA_BEGIN', 1)[1].split(b'USER_WINDOW_DATA_END', 1)[0]

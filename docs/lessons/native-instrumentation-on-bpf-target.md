@@ -40,3 +40,14 @@ on five bodies. The normal retargeting recipe emitted both arms of all seven
 initial controls; the final rule's three eligible core pairs also emitted.
 Those objects establish compilation only. The failed abbreviated recipe is
 retained in `results/v-finite-symbol-results-20261011.tar.gz`.
+
+The October 12 [CR4 native-boundary differential/CSVs](../../experiments/p-asm-files/native-cr4-differential-20261012.md)
+hit the same LLVM 18 `FENTRY_CALL` in a diagnostic source recipe even though
+its entry had `__no_profile` and the imported IR had no inline assembly.
+`__no_profile` did not remove `fentry-call=true` inherited from `-pg -mfentry`.
+Dropping native entry-instrumentation flags for this BPF diagnostic fixes
+emission; the existing product retargeting cleanup remains unchanged. The
+initial IR/codegen log is retained compressed. Extraction also explicitly
+retains the output global definition, rather than leaving an external reference.
+The corrected separate guests match all 4,096 read-boundary observations;
+that execution result does not credit original-body admission.

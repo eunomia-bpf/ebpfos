@@ -44,8 +44,13 @@ int main(int argc, char **argv) {
   struct bpf_object *object=bpf_object__open_file("/closure.o",&options);
   if (!object || libbpf_get_error(object)) return 1;
   struct bpf_program *program;
-  bpf_object__for_each_program(program,object)
+  bpf_object__for_each_program(program,object) {
+#ifdef WRITE_EBPFOS_COMPONENT
+    bpf_program__set_flags(program, bpf_program__flags(program) |
+        BPF_F_SLEEPABLE | BPF_F_EBPFOS_COMPONENT);
+#endif
     bpf_program__set_log_buf(program,log_buffer,sizeof(log_buffer));
+  }
   int error=bpf_object__load(object);
   FILE *log=fopen("/verifier.log","w");
   if (log) { fputs(log_buffer,log); fclose(log); }
