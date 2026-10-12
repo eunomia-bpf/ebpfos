@@ -1,0 +1,14 @@
+scope,metric,value,raw_source
+host controls,tests_passed,11,hub-delta-publication/tests.log.gz
+fixed six-hub previous,closure_complete,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub previous,compiled,2,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub previous,own_body_admitted,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub current,closure_complete,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub current,compiled,2,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub current,own_body_admitted,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub delta,closure_complete,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub delta,compiled,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub delta,own_body_admitted,0,hub-delta-publication/actual-comparison.json.gz
+fixed six-hub readback,diagnostic_changes,0,hub-delta-publication/actual-comparison.json.gz
+host diagnostic,compiler_calls,0,hub-delta-publication/tests.log.gz
+host diagnostic,kvm_calls,0,hub-delta-publication/tests.log.gz

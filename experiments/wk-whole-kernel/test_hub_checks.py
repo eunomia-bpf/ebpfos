@@ -30,6 +30,33 @@ class HubChecks(unittest.TestCase):
         checks.append(dict(function='real_helper',verdict='admitted'))
         self.assertEqual(hub_checks.missing_global_checks({'root','real_helper'},checks),[])
 
+    def test_hub_delta_ignores_growth_in_real_callee_population(self):
+        rows=[dict(function=name,compiled=False,own_body_verdict='not compiled',reason='missing body') for name in hub_checks.HUBS]
+        previous=dict(rows=rows,closed_names=[],compiled=10,admitted=4,closure_complete=4)
+        current=dict(rows=rows,closed_names=['new_real_callee'],compiled=18,admitted=8,closure_complete=8)
+        self.assertEqual(hub_checks.hub_comparison(previous,current)['delta'],dict(compiled=0,own_body_admitted=0,closure_complete=0))
+
+    def test_named_hub_success_does_not_imply_closure_or_erase_diagnostic(self):
+        rows=[dict(function=name,compiled=False,own_body_verdict='not compiled',reason='missing body') for name in hub_checks.HUBS]
+        previous=dict(rows=rows,closed_names=[])
+        changed=[dict(row) for row in rows]
+        changed[0].update(compiled=True,own_body_verdict='admitted',reason='later real callee rejects')
+        comparison=hub_checks.hub_comparison(previous,dict(rows=changed,closed_names=[]))
+        self.assertEqual(comparison['delta'],dict(compiled=1,own_body_admitted=1,closure_complete=0))
+        self.assertIn(changed[0]['function'],comparison['verdict_changes'])
+        self.assertEqual(comparison['diagnostic_changes'][changed[0]['function']]['current'],'later real callee rejects')
+        self.assertIsNone(hub_checks.hub_comparison(None,previous))
+
+    def test_previous_completed_measurement_reads_legacy_board_link(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
+            reference='results/wk-hubs-20261012T004324528629Z'
+            expected=dict(rows=[],closed_names=[])
+            hub_checks.packed(root/reference/'result.json.gz',expected)
+            (here/'hubs.json').write_text(json.dumps(dict(note='[CSV](../../docs/history/wk-runs/wk-hubs-20261012T004324528629Z.md)')))
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here):
+                self.assertEqual(hub_checks.previous_hub_result(),(reference,expected))
+
     def test_guest_follow_waits_for_new_full_preparation_context(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);old=root/'results/wk-20261011T210138Z';new=root/'results/wk-20261011T235356Z'

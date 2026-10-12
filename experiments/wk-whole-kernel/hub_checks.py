@@ -8,6 +8,7 @@ import importlib
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -308,14 +309,64 @@ def audit_scoped(runner,build,raw,rows,ready,identity):
     packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_receipts=len(seen),own_body_evidence_matches=True,kvm_calls=0))
 
 
+def hub_comparison(previous, current):
+    """Compare the fixed board population, independently of callee growth."""
+    if previous is None:
+        return None
+    def states(result):
+        closed=set(result.get('closed_names',[]))
+        return {row['function']:dict(compiled=bool(row['compiled']),
+            own_body_admitted=row['own_body_verdict']=='admitted',
+            closure_complete=row['function'] in closed)
+            for row in result['rows'] if row['function'] in HUBS}
+    before,after=states(previous),states(current)
+    totals=lambda rows:{key:sum(row[key] for row in rows.values())
+                        for key in ('compiled','own_body_admitted','closure_complete')}
+    a,b=totals(before),totals(after)
+    return dict(previous=a,current=b,delta={key:b[key]-a[key] for key in a},
+        verdict_changes={name:dict(previous=before[name],current=after[name])
+                         for name in HUBS if before.get(name)!=after.get(name)},
+        diagnostic_changes={row['function']:dict(previous=old['reason'],current=row['reason'])
+            for row in current['rows'] for old in previous['rows']
+            if row['function']==old['function'] and row['reason']!=old['reason']})
+
+
+def previous_hub_result():
+    target=HERE/'hubs.json'
+    if not target.is_file():return None,None
+    board=json.loads(target.read_text());reference=board.get('raw')
+    if not reference:
+        # Older boards already link their actual completed extract.
+        match=re.search(r'docs/history/wk-runs/(wk-hubs-[0-9TZ]+)\.md',board.get('note',''))
+        if match:reference='results/'+match[1]
+    if not reference:return None,None
+    path=ROOT/reference/'result.json.gz'
+    return (reference,read(path)) if path.is_file() else (None,None)
+
+
 def publish(raw, revision, error=None, pending=False):
     stem=raw.name;history=ROOT/'docs/history/wk-runs';md=history/(stem+'.md');extract=history/(stem+'.csv')
     result=read(raw/'result.json.gz') if (raw/'result.json.gz').exists() else {}
+    comparison=None
+    if result and not error and not pending:
+        saved=raw/'hub-comparison.json.gz'
+        if saved.is_file():comparison=read(saved)
+        else:
+            reference,previous=previous_hub_result()
+            comparison=hub_comparison(previous,result)
+            if comparison is not None:
+                comparison['previous_raw']=reference
+                packed(saved,comparison)
     buffer=io.StringIO();writer=csv.writer(buffer,lineterminator='\n');writer.writerow(['scope','function','metric','value'])
     for row in result.get('rows',[]):
         for field in ('compiled','own_body_verdict','reason','owner'):writer.writerow(['hub',row['function'],field,row[field]])
     for key,value in result.get('operations',{}).items():writer.writerow(['P9 operations','',key,value])
     for key in ('revision','parent','required_real_units','compiled','admitted','closure_complete','closed_names','image','btf','loader','protocol','entries_executed'):writer.writerow(['scoped context','',key,result.get(key)])
+    if comparison is not None:
+        writer.writerow(['fixed six-hub delta','','previous_raw',comparison['previous_raw']])
+        for key,value in comparison['delta'].items():writer.writerow(['fixed six-hub delta','',key,value])
+        for name,change in comparison['diagnostic_changes'].items():
+            for side,value in change.items():writer.writerow(['hub diagnostic change',name,side,value])
     if error:writer.writerow(['incomplete check','','failure',error])
     if error and (raw/'per-function.jsonl.gz').is_file():
         with gzip.open(raw/'per-function.jsonl.gz','rt') as stream:
@@ -325,10 +376,15 @@ def publish(raw, revision, error=None, pending=False):
     if pending:writer.writerow(['incomplete check','','state','running; no completed measurement'])
     extract.write_text(buffer.getvalue());packed(raw/'key-data.csv.gz',extract.read_bytes())
     summary=(f"Checks {result.get('required_real_units')} required real source units: {result.get('compiled')} emit, {result.get('admitted')} own bodies admit, {result.get('closure_complete')} recorded closures complete. " if result else 'The scoped controller has no completed measurement. ')
+    delta_note=''
+    if comparison is not None:
+        delta='/'.join(f'{comparison["delta"][key]:+d}' for key in ('compiled','own_body_admitted','closure_complete'))
+        delta_note=f'Fixed six-hub compiled/own-body/closure delta {delta}; {len(comparison["diagnostic_changes"])} diagnostic changes. '
+        summary+=delta_note+'The callee set may grow; these deltas count only the same six hubs. `hub-comparison.json.gz` retains the prior raw reference and states. No isolated-rule attribution. '
     md.write_text(f'# Scoped hub check {revision[:12]}\n\nRaw: `results/{stem}/`. [CSV extract]({stem}.csv).\n\n'+summary+'Only the six board hubs and their actual source/emitted-call dependencies are compiled; source assembly/binding producers consume the real module and census. Canonical IR/BTF/images stay in place. Compiler sources come from the pushed commit; real reached-input P9 recipes and full-ELF/image/BTF/actual-loader/protocol verdict receipts remain in use. Entries are never executed. This is scoped feedback, not full-image admission or closure completion.\n\n'+(f'Actual failure: `{error}`. The board retains its last completed measurement.\n\n' if error else 'Checks are running; the board retains its last completed measurement.\n\n' if pending else 'Named own-body verdicts, preparation refusals and dependency-not-compiled states remain distinct in the compressed per-function table. Real compiled callees remain global; no placeholders. The saved audit re-parses actual triplets and exact cache receipts; unmatched loaded-helper refusals also prevent closure completion.\n\n')+'Full watcher continues separately. Generated load objects, units and private build/source snapshots are retired only after this analysis and CSV are pushed.\n')
     paths=[str(md.relative_to(ROOT)),str(extract.relative_to(ROOT))]
     if result and not error and not pending:
-        board=dict(rows=result['rows'],note=f"Pushed rules `{revision[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). Full batch continues; four CPUs/4 GiB, unchanged limits.")
+        board=dict(rows=result['rows'],raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+"Full batch continues; four CPUs/4 GiB, unchanged limits.")
         target=HERE/'hubs.json';temporary=target.with_suffix('.json.tmp');temporary.write_text(json.dumps(board,indent=2)+'\n');temporary.replace(target)
         status=HERE/'STATUS.md';status.write_text(merge(status.read_text(),board));paths += [str(target.relative_to(ROOT)),str(status.relative_to(ROOT))]
     for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped six-hub incremental check','--',*paths],['git','push','origin','main']]):
