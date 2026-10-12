@@ -815,6 +815,17 @@ def completed_load_records(contents, indices):
     return results
 
 
+def write_recovered_records(destination, contents, identifiers):
+    """Retain only the new complete triplets; original serials stay untouched."""
+    with tarfile.open(destination, 'w:gz', compresslevel=1) as archive:
+        for index in sorted(identifiers):
+            for kind in ('json', 'verifier', 'libbpf'):
+                name = f'{index}.{kind}'
+                member = tarfile.TarInfo(name)
+                member.size = len(contents[name])
+                archive.addfile(member, io.BytesIO(contents[name]))
+
+
 def decode_results(text, codec=None):
     encoded = text.split('WK_RESULTS_BEGIN', 1)[1].split('WK_RESULTS_END', 1)[0]
     # Recover the complete streams from the observed old-init poweroff race.
@@ -1280,7 +1291,8 @@ def resume_verification(args):
                        if name.endswith('.json') and name.removesuffix('.json').isdigit()}
         measured_records = completed_load_records(contents, identifiers-recovered)
         if not measured_records: continue
-        destination = run/'kvm'/f'recovered-{number}.tar.gz'; destination.write_bytes(data)
+        destination = run/'kvm'/f'recovered-{number}.tar.gz'
+        write_recovered_records(destination, contents, measured_records)
         for index, measured in measured_records.items():
             apply_verdict(rows[index],measured,measured.pop('verifier_log'),measured.pop('libbpf_log'))
             recovered.add(index)
