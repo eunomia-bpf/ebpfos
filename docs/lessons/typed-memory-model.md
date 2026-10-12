@@ -443,3 +443,10 @@ The [shared nullability contract/CSV](../../experiments/u-imports/image-nonnull-
 ## Distinct construction objects still need complete write footprints, 2026-10-12
 
 The [actual-constructor analysis/CSV](../../experiments/u-imports/construction-calls-20261012.md) initially queried disjoint allocation roots before bounding a write. That overreached for unknown offsets/counts and crossing spans. The corrected source analysis clears a clobber only when its complete constant span fits the actual object; otherwise the field value stays unresolved. Fifty-five helper controls and unchanged default tables retain that distinction. The three real ring fields remain unresolved because allocation identity and publication are still missing; sequential constructor values grant no reader permission under [the memory model](../idioms/memory-model.md).
+
+The [original member equality proof/CSV](../../experiments/u-imports/address-equality-20261012.md)
+checks signed offsets with wider arithmetic and requires the final address
+inside the complete object. A dominating comparison to an embedded member can
+justify `container_of`; a variable zone index still needs its own bound. The
+canonical count stays 813 and both priority functions remain unresolved. Do
+not confuse a non-null containing address with a published non-null field.

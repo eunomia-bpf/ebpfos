@@ -293,3 +293,11 @@ publication or reader fact follows from a sequential value alone. Fifty-five
 helper, eight product, 25 constructor and 31 field controls pass with unchanged
 default tables; 2,048 fresh separate-native private observations match.
 Annotations added 0, total 1; no original gain, WK acceptance pending.
+
+[Original member equality/CSV](../../experiments/u-imports/address-equality-20261012.md)
+adds a bounded source proof for constant containing-object offsets after a
+dominating equality to a known member. Invalid/variable/wrapped offsets refuse;
+source instructions and all actual caller checks remain. Sixty-five argument
+controls and 2,048 fresh separate-native records pass. Canonical candidates
+remain 813; zone indices/physical callers and ring phases remain unresolved,
+with no original gain or annotation. Next containing WK acceptance pending.

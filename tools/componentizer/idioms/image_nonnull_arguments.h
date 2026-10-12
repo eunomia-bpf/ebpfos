@@ -9,6 +9,7 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/GetElementPtrTypeIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
@@ -136,34 +137,139 @@ inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
   return branch->getSuccessor(nonzeroSuccessor) == &to;
 }
 
+// Evaluate source byte offsets in wider signed arithmetic rather than GEP's
+// wrapping index arithmetic. A wrapped index/multiply/sum is not object proof.
+inline bool constantGEPByteOffset(const llvm::GEPOperator &gep,
+                                 const llvm::DataLayout &layout, llvm::APInt &offset) {
+  using namespace llvm;
+  unsigned bits = layout.getIndexTypeSizeInBits(gep.getType());
+  if (!bits || bits > 64) return false;
+  offset = APInt(128,0);
+  for (auto index = gep_type_begin(&gep), end = gep_type_end(&gep); index != end; ++index) {
+    auto *constant = dyn_cast<ConstantInt>(index.getOperand());
+    if (!constant || !constant->getValue().isSignedIntN(bits)) return false;
+    APInt term(128,0);
+    if (index.isStruct()) {
+      auto *type = index.getStructType();
+      if (constant->isNegative() || constant->getValue().getActiveBits() > 64 ||
+          constant->getZExtValue() >= type->getNumElements()) return false;
+      term = APInt(128,layout.getStructLayout(type)->getElementOffset(constant->getZExtValue()));
+    } else {
+      if (!index.getIndexedType()->isSized() ||
+          (index.isVector() && !layout.typeSizeEqualsStoreSize(index.getIndexedType()))) return false;
+      auto stride = index.getSequentialElementStride(layout);
+      if (stride.isScalable()) return false;
+      bool overflow = false;
+      term = constant->getValue().sextOrTrunc(128).smul_ov(APInt(128,stride.getFixedValue()),overflow);
+      if (overflow || !term.isSignedIntN(bits)) return false;
+    }
+    bool overflow = false;
+    offset = offset.sadd_ov(term,overflow);
+    if (overflow || !offset.isSignedIntN(bits)) return false;
+  }
+  return true;
+}
+inline bool constantAddress(llvm::Value *value,const llvm::DataLayout &layout,
+                            llvm::Value *&base,llvm::APInt &offset) {
+  using namespace llvm;
+  offset = APInt(128,0);
+  unsigned bits = value->getType()->isPointerTy() ? layout.getIndexTypeSizeInBits(value->getType()) : 0;
+  if (!bits || bits > 64) return false;
+  SmallPtrSet<Value *,16> seen;
+  while (seen.insert(value).second) {
+    if (auto *cast = dyn_cast<BitCastOperator>(value)) value = cast->getOperand(0);
+    else if (auto *gep = dyn_cast<GEPOperator>(value)) {
+      APInt delta(128,0);
+      if (!constantGEPByteOffset(*gep,layout,delta)) return false;
+      bool overflow = false;
+      offset = offset.sadd_ov(delta,overflow);
+      if (overflow || !offset.isSignedIntN(bits)) return false;
+      value = gep->getPointerOperand();
+    } else {base = value;return true;}
+  }
+  return false;
+}
 inline bool objectAddress(llvm::Value *value, const llvm::DataLayout &layout,
                           llvm::SmallPtrSetImpl<llvm::Value *> &active,
                           uint64_t &bytes, uint64_t &offset) {
   using namespace llvm;
   if (!active.insert(value).second) return false;
-  bool result = false;
-  offset = 0;
-  if (auto *global = dyn_cast<GlobalVariable>(value)) {
-    if (!global->hasExternalWeakLinkage() && global->getValueType()->isSized()) {
-      TypeSize size = layout.getTypeAllocSize(global->getValueType());
-      if (!size.isScalable() && size.getFixedValue()) { bytes = size.getFixedValue(); result = true; }
+  Value *base = nullptr;APInt address(128,0);
+  bool result = constantAddress(value,layout,base,address);
+  if (result) {
+    result = false;
+    if (auto *global = dyn_cast<GlobalVariable>(base)) {
+      if (!global->hasExternalWeakLinkage() && global->getValueType()->isSized()) {
+        TypeSize size = layout.getTypeAllocSize(global->getValueType());
+        if (!size.isScalable() && size.getFixedValue()) {bytes = size.getFixedValue();result = true;}
+      }
+    } else if (auto *allocation = dyn_cast<AllocaInst>(base)) {
+      auto size = allocation->getAllocationSize(layout);
+      if (size && !size->isScalable() && size->getFixedValue()) {bytes = size->getFixedValue();result = true;}
     }
-  } else if (auto *allocation = dyn_cast<AllocaInst>(value)) {
-    auto size = allocation->getAllocationSize(layout);
-    if (size && !size->isScalable() && size->getFixedValue()) { bytes = size->getFixedValue(); result = true; }
-  } else if (auto *cast = dyn_cast<BitCastOperator>(value))
-    result = objectAddress(cast->getOperand(0), layout, active, bytes, offset);
-  else if (auto *gep = dyn_cast<GEPOperator>(value)) {
-    APInt delta(layout.getIndexTypeSizeInBits(gep->getType()), 0);
-    uint64_t base = 0;
-    if (gep->accumulateConstantOffset(layout, delta) && !delta.isNegative() &&
-        delta.getActiveBits() <= 64 && objectAddress(gep->getPointerOperand(), layout, active, bytes, base)) {
-      uint64_t addition = delta.getZExtValue();
-      if (base < bytes && addition < bytes - base) { offset = base + addition; result = true; }
+    if (result) {
+      result = !address.isNegative() && address.ult(APInt(128,bytes));
+      if (result) offset = address.getZExtValue();
     }
   }
   active.erase(value);
   return result;
+}
+// Equality to a real object can refine a nullable join. Cycles here only
+// check origin eligibility; they never seed a nullability fact. Poison and
+// integer address alternatives remain disallowed even on an equality edge.
+inline bool equalitySourceOrigin(llvm::Value *value,llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+  using namespace llvm;
+  if (!value->getType()->isPointerTy()) return false;
+  if (!active.insert(value).second) return true;
+  bool result = isa<Argument>(value) || isa<AllocaInst>(value) || isa<GlobalVariable>(value) ||
+      isa<LoadInst>(value) || isa<ConstantPointerNull>(value);
+  if (auto *cast = dyn_cast<BitCastOperator>(value)) result = equalitySourceOrigin(cast->getOperand(0),active);
+  else if (auto *gep = dyn_cast<GEPOperator>(value)) result = equalitySourceOrigin(gep->getPointerOperand(),active);
+  else if (auto *call = dyn_cast<CallBase>(value)) {
+    auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+    result = callee && !callee->isIntrinsic();
+  } else if (auto *select = dyn_cast<SelectInst>(value))
+    result = equalitySourceOrigin(select->getTrueValue(),active) && equalitySourceOrigin(select->getFalseValue(),active);
+  else if (auto *phi = dyn_cast<PHINode>(value)) {
+    result = phi->getNumIncomingValues() != 0;
+    for (Value *input : phi->incoming_values()) result &= equalitySourceOrigin(input,active);
+  }
+  active.erase(value);return result;
+}
+inline bool dominatingObjectEquality(llvm::Value *value,llvm::Instruction &site,
+                                     llvm::DominatorTree &dominance) {
+  using namespace llvm;
+  const DataLayout &layout = site.getModule()->getDataLayout();
+  SmallPtrSet<Value *,16> eligible;
+  if (!equalitySourceOrigin(value,eligible)) return false;
+  Value *base = nullptr;APInt offset(128,0);
+  if (!constantAddress(value,layout,base,offset) || isa<ConstantPointerNull>(base)) return false;
+  for (auto *node = dominance.getNode(site.getParent());node;node = node->getIDom()) {
+    BasicBlock *block = node->getBlock();
+    auto *branch = dyn_cast<BranchInst>(block->getTerminator());
+    if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) continue;
+    auto *comparison = dyn_cast<ICmpInst>(branch->getCondition());
+    if (!comparison || (comparison->getPredicate() != CmpInst::ICMP_EQ &&
+                        comparison->getPredicate() != CmpInst::ICMP_NE)) continue;
+    unsigned equalityEdge = comparison->getPredicate() == CmpInst::ICMP_EQ ? 0 : 1;
+    if (!dominance.dominates(BasicBlockEdge(block,branch->getSuccessor(equalityEdge)),site.getParent())) continue;
+    for (unsigned side = 0;side != 2;++side) {
+      Value *tested = comparison->getOperand(side), *fixed = comparison->getOperand(1-side);
+      if (tested->getType() != value->getType()) continue;
+      Value *testedBase = nullptr;APInt testedOffset(128,0);
+      if (!constantAddress(tested,layout,testedBase,testedOffset) || testedBase != base) continue;
+      SmallPtrSet<Value *,16> path;uint64_t bytes = 0,fixedOffset = 0;
+      if (!objectAddress(fixed,layout,path,bytes,fixedOffset)) continue;
+      bool overflow = false;
+      APInt delta = offset.ssub_ov(testedOffset,overflow);
+      unsigned bits = layout.getIndexTypeSizeInBits(value->getType());
+      if (overflow || !delta.isSignedIntN(bits)) continue;
+      APInt final = APInt(128,fixedOffset).sadd_ov(delta,overflow);
+      if (!overflow && !final.isNegative() && final.ult(APInt(128,bytes))) return true;
+    }
+  }
+  return false;
 }
 } // namespace image_nonnull_detail
 
@@ -178,7 +284,8 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
   using namespace llvm;
   const DataLayout &layout = site.getModule()->getDataLayout();
   SmallPtrSet<Value *, 16> active;
-  if (!image_nonnull_detail::sourceOrigin(value, active)) return false;
+  if (!image_nonnull_detail::sourceOrigin(value, active))
+    return image_nonnull_detail::dominatingObjectEquality(value,site,dominance);
   auto implied = isImpliedByDomCondition(CmpInst::ICMP_NE, value,
       ConstantPointerNull::get(cast<PointerType>(value->getType())), &site, layout);
   if (implied && *implied) return true;
@@ -209,7 +316,7 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
     active.erase(candidate);
     return result;
   };
-  return prove(value);
+  return prove(value) || image_nonnull_detail::dominatingObjectEquality(value,site,dominance);
 }
 
 inline ImageNonnullResult inferImageNonnullArguments(llvm::Module &module,

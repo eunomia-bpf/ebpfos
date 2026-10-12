@@ -1,0 +1,18 @@
+scope,item,value,detail
+host,argument_controls,65,18 new equality/offset controls; instructions unchanged
+host,assembly_compatibility,29,physical caller closure preserved
+host,contract_compatibility,13,existing parameter tags preserved
+fixture,prior_inferred,0,exact same SSA source
+fixture,new_inferred,1,checked untrusted/nonnull global argument
+kvm,processed_instructions,56,admitted fixture; not original hub
+differential,records,2048,same C source on separate native Linux; both equality arms
+source,image_candidates,813,29820 pointer formals;11 rounds;readonly analysis
+source,zone_direct_callers,60,physical interface remains open
+source,zone_proved_callers,27,unchanged proofs
+source,zone_unproved_offsets,29,variable zone index remains unproved
+source,zone_unproved_formals,4,forwarded inputs remain unproved
+originals,admission_gains,0,next containing WK check pending
+annotations,added,0,U total1
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,78be333df63e3881b04ab9cd17a0a5575db0d14413ca16e52834c1311f3d5e55,SHA-256

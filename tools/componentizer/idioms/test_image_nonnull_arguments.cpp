@@ -314,6 +314,65 @@ module asm ".quad sink"
 define internal void @sink(ptr %p) {ret void}
 define void @root() {call void @sink(ptr @g) ret void}
 )",{},true,true);
+  auto equality = [&](StringRef name,StringRef pointer,StringRef comparison,StringRef branch,
+                      StringRef candidate,bool accept,StringRef extra = "") {
+    std::string source = "@g = global {i64,i64} zeroinitializer\n"
+        "define internal void @sink(ptr %p) {ret void}\n"
+        "define void @root(ptr %input, i64 %index, i1 %choice) null_pointer_is_valid {\nentry:\n" +
+        pointer.str() + "\n" + comparison.str() + "\n" + branch.str() +
+        "\nyes:\n" + candidate.str() + "\ncall void @sink(ptr %result)\nbr label %done\n" +
+        extra.str() + "\ndone: ret void\n}\n";
+    test(name,source,accept ? std::set<std::string>{"sink:0"} : std::set<std::string>{});
+  };
+  StringRef memberEq = "%test = icmp eq ptr %p, getelementptr inbounds ({i64,i64}, ptr @g, i64 0, i32 1)";
+  StringRef edge = "br i1 %test, label %yes, label %done";
+  equality("member equality/container_of","%p = getelementptr i8, ptr %input, i64 0",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",true);
+  equality("reversed member equality","%p = getelementptr i8, ptr %input, i64 0",
+      "%test = icmp eq ptr getelementptr inbounds ({i64,i64}, ptr @g, i64 0, i32 1), %p",edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",true);
+  equality("inequality false edge","%p = getelementptr i8, ptr %input, i64 0",
+      "%test = icmp ne ptr %p, getelementptr inbounds ({i64,i64}, ptr @g, i64 0, i32 1)",
+      "br i1 %test, label %done, label %yes","%result = getelementptr inbounds i8, ptr %p, i64 -8",true);
+  equality("comparison after signed offset","%p = getelementptr i8, ptr %input, i64 -8",
+      "%test = icmp eq ptr %p, @g",edge,"%result = getelementptr inbounds i8, ptr %input, i64 -8",true);
+  equality("whole object equality/member","%p = getelementptr i8, ptr %input, i64 0",
+      "%test = icmp eq ptr %p, @g",edge,"%result = getelementptr inbounds i8, ptr %p, i64 8",true);
+  equality("member equality/underflow","%p = getelementptr i8, ptr %input, i64 0",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -9",false);
+  equality("member equality/onepast","%p = getelementptr i8, ptr %input, i64 0",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 8",false);
+  equality("member equality/variable offset","%p = getelementptr i8, ptr %input, i64 0",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 %index",false);
+  equality("member equality/wrapped scale","%p = getelementptr i8, ptr %input, i64 0",memberEq,edge,
+      "%result = getelementptr i64, ptr %p, i64 2305843009213693952",false);
+  equality("member equality/opposite edge","%p = getelementptr i8, ptr %input, i64 0",memberEq,
+      "br i1 %test, label %done, label %yes","%result = getelementptr inbounds i8, ptr %p, i64 -8",false);
+  equality("member equality/not dominating","%p = getelementptr i8, ptr %input, i64 0",memberEq,
+      "br i1 %choice, label %yes, label %other","%result = getelementptr inbounds i8, ptr %p, i64 -8",false,
+      "other: br i1 %test, label %yes, label %done");
+  equality("member equality/integer address","%p = inttoptr i64 %index to ptr",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",false);
+  equality("member equality/poison alternative","%p = select i1 %choice, ptr %input, ptr poison",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",false);
+  equality("member equality/undef alternative","%p = select i1 %choice, ptr %input, ptr undef",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",false);
+  equality("member equality/nullable alternative","%p = select i1 %choice, ptr %input, ptr null",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",true);
+  equality("member equality/direct NULL","%p = getelementptr i8, ptr null, i64 0",memberEq,edge,
+      "%result = getelementptr inbounds i8, ptr %p, i64 -8",false);
+  equality("onepast fixed address cannot seed","%p = getelementptr i8, ptr %input, i64 0",
+      "%test = icmp eq ptr %p, getelementptr ({i64,i64}, ptr @g, i64 1)",edge,
+      "%result = getelementptr i8, ptr %p, i64 -8",false);
+  test("fixed member direct negative recovery",R"(
+@g = global {i64,i64} zeroinitializer
+define internal void @sink(ptr %p) {ret void}
+define void @root() null_pointer_is_valid {
+%member = getelementptr inbounds {i64,i64}, ptr @g, i64 0, i32 1
+%p = getelementptr inbounds i8, ptr %member, i64 -8
+call void @sink(ptr %p) ret void
+}
+)",{"sink:0"});
   // A newly introduced NULL caller invalidates prior inference rather than
   // allowing the persisted inferred attribute to seed itself.
   LLVMContext context; SMDiagnostic diagnostic;
