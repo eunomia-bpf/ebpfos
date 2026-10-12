@@ -54,6 +54,10 @@ def render(name, data):
         failure=data.get('batch-failure.json.gz',data.get('single-pass-interrupted.json.gz'))
         output=io.StringIO();writer=csv.writer(output,lineterminator='\n')
         writer.writerow(['scope','metric','value','unit','raw_source'])
+        identity=data.get('identity.json.gz',{})
+        if identity:
+            writer.writerow(['pending verification context','kernel_build',identity.get('kernel_build') or 'canonical stock','path','identity.json.gz'])
+            writer.writerow(['pending verification context','image_sha256',identity.get('input',{}).get('image.bzImage',''),'image','identity.json.gz'])
         for metric in ['attempted','compiled','inventory']:
             if metric in progress:writer.writerow(['partial compilation',metric,progress[metric],'functions','progress.json.gz'])
         control=data.get('evidence-control.json.gz')
@@ -86,6 +90,10 @@ def render(name, data):
               'The whole-image compiler run has no completed summary. '
               'Partial compilation does not establish stock admission, closure-complete '
               'or a completed incremental rerun time. No entry execution is claimed.\n\n')
+        if identity:
+            text+=(f'Recorded verification guest: `{identity.get("kernel_build") or "canonical stock"}`, '
+                   f'image SHA256 `{identity.get("input",{}).get("image.bzImage", "unavailable")}`. '
+                   'This is the selected guest context, not evidence of a completed KVM load.\n\n')
         if progress:text+=f'The retained progress snapshot records {progress.get("attempted")} attempts and {progress.get("compiled")} emitted bodies out of {progress.get("inventory")} original/auxiliary inventory entries.\n\n'
         if checkpoint:
             delta=checkpoint['delta']

@@ -102,3 +102,7 @@ the final retained native/BPF pair, not for the missing earlier native trace.
 Freeze each attempt's output directory before a retry; raw retention includes
 protection against overwrites, not only deletion. No rerun can recover that
 historical serial. The final run's compressed raw and CSV remain retained.
+
+## Active-run startup gap, 2026-10-12
+
+The [startup evidence repair/CSV](../history/wk-runs/wk-20261011T235356Z-startup-evidence.md) found that the active full directory had actual compiler/preparation logs and guest identity while its analysis/extract still waited for a compile checkpoint or completion. No raw deletion or lost evidence occurred. The existing incomplete publisher now runs before compiler builds create raw logs; the live run receives its pending analysis and CSV immediately. Eight host evidence tests retain empty-startup and selected-guest-without-verdict controls. A recorded image is selected context, not a KVM result; completed named verdicts and closure continue to require their actual logs/audit. Compressed observation, sources and test output are under `results/wk-20261011T235356Z/startup-evidence/`. AGENTS.md remains the sole rule location.

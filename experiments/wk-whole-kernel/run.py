@@ -986,6 +986,10 @@ def run_once(args):
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     snapshot = getattr(args,'compiler_snapshot',None)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
+    # A long build/preparation phase already owns a results directory. Give
+    # it an explicitly incomplete analysis/extract before producing raw logs.
+    from evidence import publish as publish_evidence
+    publish_evidence(ROOT/'results', [run])
     if snapshot:
         from single_pass_benchmark import restore
         FROZEN_STAGES = restore(build,snapshot,getattr(args,'plugin_replacements',{}))

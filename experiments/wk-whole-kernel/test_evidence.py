@@ -139,5 +139,18 @@ class Evidence(unittest.TestCase):
         self.assertNotIn('completed single-plugin comparison',[r['scope'] for r in rows])
         self.assertIn('KVM loads and closure results remain pending',text)
 
+    def test_startup_without_results_and_selected_guest_do_not_claim_loads(self):
+        text,table=render('wk-starting',{})
+        rows=list(csv.DictReader(io.StringIO(table)))
+        self.assertEqual([row['metric'] for row in rows],['stock_admission_complete'])
+        self.assertEqual(rows[0]['value'],'False')
+        self.assertIn('no completed summary',text)
+        identity=dict(kernel_build='/actual/l1/image',input={'image.bzImage':'actual-image-hash'})
+        text,table=render('wk-preparing',{'identity.json.gz':identity})
+        rows=list(csv.DictReader(io.StringIO(table)))
+        self.assertEqual(next(row['value'] for row in rows if row['metric']=='image_sha256'),'actual-image-hash')
+        self.assertFalse(any(row['metric'] in {'own_body_admitted','closure_complete','compiled'} for row in rows))
+        self.assertIn('not evidence of a completed KVM load',text)
+
 
 if __name__=='__main__':unittest.main()

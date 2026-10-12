@@ -1,0 +1,4 @@
+scope,metric,value,unit,raw_source
+pending verification context,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image,path,identity.json.gz
+pending verification context,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,image,identity.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
