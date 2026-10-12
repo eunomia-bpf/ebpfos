@@ -1,0 +1,10 @@
+category,cases,events,row_backedges,string_backedges,maximum_events,raw
+bool_table_and_sentinel,546,5490,960,330,25,results/proto-constant-lookup-20261012-02
+empty_duplicate_embedded_nul,24,394,72,41,29,results/proto-constant-lookup-20261012-02
+all_nonzero_bytes,510,25502,1020,10201,63,results/proto-constant-lookup-20261012-02
+wide_common_prefix,80,68018,1668,31347,16611,results/proto-constant-lookup-20261012-02
+long_common_prefix,12,59955,15,29931,12292,results/proto-constant-lookup-20261012-02
+found,469,73666,1534,33594,16611,results/proto-constant-lookup-20261012-02
+absent,703,85693,2201,38256,16513,results/proto-constant-lookup-20261012-02
+empty_table,78,78,0,0,1,results/proto-constant-lookup-20261012-02
+negative_result_bits,823,142276,3125,64863,16611,results/proto-constant-lookup-20261012-02

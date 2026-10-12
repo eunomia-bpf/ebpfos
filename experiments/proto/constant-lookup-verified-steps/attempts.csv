@@ -1,0 +1,4 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+1,unrun,unrun,controller compilation: signed versus unsigned fixture offset assertion; no guest,results/proto-constant-lookup-20261012-01
+2,0,0,original/clone/model and both returning forms execute; compact logs,results/proto-constant-lookup-20261012-02
+3,unrun,0,same exact objects/image; complete named global loads only,results/proto-constant-lookup-20261012-03
