@@ -37,8 +37,6 @@
           "verdict": "admitted"
         },
         "own_body_verdict": "admitted",
-        "preparation_cache_key": "848af1145889e49c0100e2d9bd928d1bfbd26d2f5d365783f67f4d317e7d91e6",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -111,8 +109,6 @@
         ],
         "normalized_cause": "verifier_limit: The sequence of # jumps is too complex.",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "555c0e289f33124dec2d0905babed8d4645b411c334adff60393784befaac36f",
-        "preparation_cached": true,
         "rc": -28,
         "shared_state_external": true,
         "stage": "load",
@@ -750,8 +746,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "560a2f1467a1f31d4e03c8f35673ece8afeb13fb8b316b824195ac63238ee4f1",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -787,6 +781,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T213437071226Z",
-  "note": "Pushed rules `b239d147d3e6`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T213437071226Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T213457061620Z",
+  "note": "Pushed rules `a439cbf88607`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T213457061620Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
