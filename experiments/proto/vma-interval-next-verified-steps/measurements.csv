@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,maximum_reads,outer_pending,parent_pending,descent_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,3,3,0,98310,1000000,1040,1040,4,0,0,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-vma-interval-next-verified-steps-20261012-02
+1,0,257,1365,590784,280,29,3,0,3,362,1000000,27,27,0,1,0,8040,19488,43608,78312,35,384,8184,10920,0,,results/proto-vma-interval-next-verified-steps-20261012-02
+16,0,320,1650,590784,280,29,3,0,3,419,1000000,34,34,0,1,1,8040,0,24120,78312,35,0,0,0,0,,results/proto-vma-interval-next-verified-steps-20261012-02

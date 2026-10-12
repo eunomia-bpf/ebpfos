@@ -652,3 +652,15 @@ failure ranking is pending. Next distinct prototype candidate:
 `vma_interval_tree_iter_next`'s parent climb and subtree descent, to be
 re-ranked against those results. Typed VMA lifetime and compiled re-entry
 remain open; this prototype changes no product code or WK headline.
+
+The [VMA interval iterator prototype/CSVs](../experiments/proto/vma-interval-next-verified-steps/README.md)
+completes that parent-climb question with the unchanged generic cut. All
+16,080 separate native/eBPF KVM comparisons preserve the next match, NULL,
+156,624 ordered reads and the result sentinel across 19,488 pending returns.
+All three source backedges execute: 384 outer retries, 8,184 parent climbs and
+10,920 subtree descents. Step/group admit independently at 362/419 processed
+instructions, limits unchanged; unsplit reaches 8,193 jumps. Mixed interval
+ends repair the first uniform-length control's coverage gap. No record encoding,
+product or native-set changes; live typed lifetime and compiled re-entry remain
+open. Next distinct candidate: `anon_vma_interval_tree_iter_first`'s different
+field layout, subject to re-ranking against WK's completed native-set results.
