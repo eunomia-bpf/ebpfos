@@ -1,0 +1,2 @@
+attempt,build_rc,native_rc,compiled_rc,native_cases,rejected_programs,bpf_comparisons,execution_errors,diagnostic,raw
+1,0,0,0,1961,0,7844,0,private context versus zero-argument global handoff; named independent checks and source comparisons,results/proto-continuation-global-handoff-20261012-01

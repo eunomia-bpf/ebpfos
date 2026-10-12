@@ -1,0 +1,5 @@
+variant,bound,rc,errno,instructions,jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,record_bytes,independently_verified_step,independently_verified_reader,independently_verified_copy,independently_verified_handoff,global_handoff,handoff_arguments,map_value_bytes,raw
+601,1,0,0,284,1439,486,1000000,2,37,37,80,1,1,1,0,0,1,19680,results/proto-continuation-global-handoff-20261012-01
+608,8,0,0,284,1440,3015,1000000,8,106,90,80,1,1,1,0,0,1,19680,results/proto-continuation-global-handoff-20261012-01
+701,1,0,0,282,1427,436,1000000,2,35,35,80,1,1,1,1,1,0,19680,results/proto-continuation-global-handoff-20261012-01
+708,8,0,0,282,1428,529,1000000,2,36,36,80,1,1,1,1,1,0,19680,results/proto-continuation-global-handoff-20261012-01

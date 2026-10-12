@@ -472,9 +472,16 @@ entries fall 464,308→62,773; all retain 458,425 handoffs, including the longes
 arrays and 1,854,280 ordered reads, zero errors. The inherited-global metadata
 rejection and stopped C++ build are retained; local metadata repairs byte-
 identical executable sections. Re-entry and source lifetime remain open.
-Next compiler question: remove the private handoff's unused context argument
-and check whether a global version verifies independently with the same
-bounded-loop admission and source behavior.
+The [zero-argument global handoff](../experiments/proto/continuation-global-handoff/README.md)
+removes an actually unused context argument and receives its own named stock
+check. One/eight-entry work falls 486/3,015→436/529, limits unchanged; loaded
+code loses two slots/twelve JIT bytes. Non-entry executable text is identical;
+caller text changes 192→176 bytes. All 7,844 source comparisons retain pointers,
+both arrays and 1,854,280 ordered reads, zero errors. Source-byte observation
+uses the stock probe-read helper; re-entry and typed source lifetime remain open.
+Next compiler question: test larger entry ceilings, such as 32/128 handoffs,
+with the independently verified global helper, preserving long source completion
+and read order.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
