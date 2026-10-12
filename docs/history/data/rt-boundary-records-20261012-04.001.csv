@@ -1,0 +1,1134 @@
+member,line_in_preview,record,key,value
+rt-boundary-records-20261012-04/boundary-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/boundary-object.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/boundary-object.log.gz,1,field,mtriple,"bpf"","
+rt-boundary-records-20261012-04/boundary-object.log.gz,1,field,mcpu,"v3"","
+rt-boundary-records-20261012-04/boundary-object.log.gz,1,field,filetype,"obj"","
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,stock_baseline,null
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-boundary-records-20261012-04/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/wk-20261011T235356Z.tar.gz
+rt-boundary-records-20261012-04/native-linux-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/source.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-source.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/native-linux-source.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/native-drain.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-drain.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/native-drain.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary-source.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/idioms.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/sections.so"","
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/clamp.so"","
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/fences.so"","
+rt-boundary-records-20261012-04/lower-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-boundary-records-20261012-04/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/drain.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/drain-source.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/compiler-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+rt-boundary-records-20261012-04/compiler-version.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/compiler-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+rt-boundary-records-20261012-04/compiler-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+rt-boundary-records-20261012-04/compiler-version.log.gz,4,observation,text,Thread model: posix
+rt-boundary-records-20261012-04/compiler-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+rt-boundary-records-20261012-04/execution-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/execution.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/execution-source.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/native-execution.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-execution.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/native-execution.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/boundary-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/boundary-ir.log.gz,1477,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, globals: !20, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,1569,observation,text,"!94 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !86, file: !6, line: 20, baseType: !95, size: 32, offset: 320)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,1571,observation,text,"!96 = distinct !DICompileUnit(language: DW_LANG_C11, file: !97, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !98, retainedTypes: !1125, globals: !7630, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,2516,observation,text,"!1041 = !DIEnumerator(name: ""___GFP_RETRY_MAYFAIL_BIT"", value: 14)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,2517,observation,text,"!1042 = !DIEnumerator(name: ""___GFP_NOFAIL_BIT"", value: 15)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,3243,observation,text,"!1768 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1765, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,6179,observation,text,"!4704 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !4701, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,6324,observation,text,"!4849 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4840, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,7234,observation,text,"!5759 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5746, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,7251,observation,text,"!5776 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5771, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,7526,observation,text,"!6051 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1576, file: !124, line: 100, baseType: !6052, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,9108,observation,text,"!7633 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7634, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7635, retainedTypes: !8080, globals: !15619, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,9328,observation,text,"!7853 = !DIEnumerator(name: ""FS_CONTEXT_FAILED"", value: 6)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,10169,observation,text,"!8694 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8691, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,10660,observation,text,"!9185 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !9176, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,10820,observation,text,"!9345 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !9340, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,11566,observation,text,"!10091 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !10088, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,11711,observation,text,"!10236 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !10227, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,12635,observation,text,"!11160 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !11152, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,12652,observation,text,"!11177 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !11172, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,13232,observation,text,"!11757 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !11651, file: !7812, line: 567, baseType: !9394, size: 320, offset: 2944)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,15386,observation,text,"!13911 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8521, file: !124, line: 100, baseType: !13912, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,15801,observation,text,"!14326 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14316, line: 54, size: 128, elements: !14327)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,17099,observation,text,"!15624 = distinct !DICompileUnit(language: DW_LANG_C11, file: !15625, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !15626, retainedTypes: !23512, globals: !23947, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,17655,observation,text,"!16180 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !16177, file: !16169, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,18655,observation,text,"!17180 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17177, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,19208,observation,text,"!17733 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !17725, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,19333,observation,text,"!17858 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17854, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,19818,observation,text,"!18343 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !18340, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,19963,observation,text,"!18488 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !18479, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,21288,observation,text,"!19813 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !19805, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,21305,observation,text,"!19830 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !19825, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,21713,observation,text,"!20238 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !20149, file: !7812, line: 567, baseType: !17902, size: 320, offset: 2944)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,22946,observation,text,"!21471 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !17015, file: !124, line: 100, baseType: !21472, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,24610,observation,text,"!23135 = !DIDerivedType(tag: DW_TAG_typedef, name: ""rx_handler_result_t"", file: !15794, line: 507, baseType: !23136)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,24611,observation,text,"!23136 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""rx_handler_result"", file: !15794, line: 501, baseType: !7, size: 32, elements: !23137)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,24616,observation,text,"!23141 = !DIEnumerator(name: ""RX_HANDLER_PASS"", value: 3)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,25430,observation,text,"!23955 = distinct !DICompileUnit(language: DW_LANG_C11, file: !23956, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !23957, retainedTypes: !24174, globals: !30711, imports: !30716, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,26544,observation,text,"!25069 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !25066, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,29026,observation,text,"!27551 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !27548, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,29171,observation,text,"!27696 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !27687, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,30022,observation,text,"!28547 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !28539, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,30039,observation,text,"!28564 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !28559, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,30437,observation,text,"!28962 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !28955, file: !124, line: 100, baseType: !28963, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,32209,observation,text,"!30734 = distinct !DICompileUnit(language: DW_LANG_C11, file: !30735, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !30736, retainedTypes: !30932, globals: !35220, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,33068,observation,text,"!31593 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !31590, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,35899,observation,text,"!34424 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !34417, file: !124, line: 100, baseType: !34425, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,36698,observation,text,"!35223 = distinct !DICompileUnit(language: DW_LANG_C11, file: !35224, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !35225, retainedTypes: !35526, globals: !39578, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,37243,observation,text,"!35768 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !35765, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,38155,observation,text,"!36680 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !36469, file: !124, line: 100, baseType: !36681, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,41020,observation,text,"!39545 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !35604, file: !35393, line: 1530, baseType: !35254, size: 32, offset: 31424)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,41057,observation,text,"!39582 = distinct !DICompileUnit(language: DW_LANG_C11, file: !39583, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !39584, retainedTypes: !48759, globals: !49027, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,41408,observation,text,"!39933 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !39930, file: !16169, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,42486,observation,text,"!41011 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41008, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,43032,observation,text,"!41557 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !41549, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,43157,observation,text,"!41682 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41678, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,43705,observation,text,"!42230 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !42227, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,43850,observation,text,"!42375 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !42366, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,45223,observation,text,"!43748 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !43740, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,45240,observation,text,"!43765 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !43760, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,47376,observation,text,"!45901 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !40846, file: !124, line: 100, baseType: !45902, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,49007,observation,text,"!47532 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47411, line: 345, size: 128, elements: !47533)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,50512,observation,text,"!49037 = distinct !DICompileUnit(language: DW_LANG_C11, file: !49038, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !49039, retainedTypes: !49285, globals: !55559, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,50938,observation,text,"!49463 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !49460, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,51831,observation,text,"!50356 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !50155, file: !124, line: 100, baseType: !50357, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,53000,observation,text,"!51525 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !51522, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,53145,observation,text,"!51670 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !51661, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,54021,observation,text,"!52546 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !52538, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,54038,observation,text,"!52563 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !52558, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,57037,observation,text,"!55562 = distinct !DICompileUnit(language: DW_LANG_C11, file: !55563, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !55564, retainedTypes: !55595, globals: !57323, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,57060,observation,text,"!55585 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""wd_result"", file: !55586, line: 247, baseType: !7, size: 32, elements: !55587)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,57456,observation,text,"!55981 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !55978, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,58787,observation,text,"!57312 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !57308, file: !55586, line: 261, baseType: !55585, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,58803,observation,text,"!57328 = distinct !DICompileUnit(language: DW_LANG_C11, file: !57329, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !57330, retainedTypes: !57538, globals: !64040, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,59582,observation,text,"!58107 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !58104, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,62652,observation,text,"!61177 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !61174, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,62797,observation,text,"!61322 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !61313, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,63648,observation,text,"!62173 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !62165, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,63665,observation,text,"!62190 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !62185, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,64089,observation,text,"!62614 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !57934, file: !124, line: 100, baseType: !62615, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,65518,observation,text,"!64043 = distinct !DICompileUnit(language: DW_LANG_C11, file: !64044, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !64045, retainedTypes: !64306, globals: !71055, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,65845,observation,text,"!64370 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !64331, file: !64213, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,65969,observation,text,"!64494 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !64491, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,67468,observation,text,"!65993 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !65247, file: !124, line: 100, baseType: !65994, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,69695,observation,text,"!68220 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !68217, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,69840,observation,text,"!68365 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !68356, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,70691,observation,text,"!69216 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !69208, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,70708,observation,text,"!69233 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !69228, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,72327,observation,text,"!70852 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !70848, file: !70845, line: 13, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,72561,observation,text,"!71086 = distinct !DICompileUnit(language: DW_LANG_C11, file: !71087, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !71088, retainedTypes: !71275, globals: !75310, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,72562,observation,text,"!71087 = !DIFile(filename: ""/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109/build"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,72574,observation,text,"!71099 = !DIFile(filename: ""kernel-src/include/linux/panic.h"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""e0f113522c17c0e5b27bc05863c25545"")"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,73349,observation,text,"!71874 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !71871, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,76167,observation,text,"!74692 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !74685, file: !124, line: 100, baseType: !74693, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,76788,observation,text,"!75313 = !DIFile(filename: ""kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,76789,observation,text,"!75314 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75315, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75316, retainedTypes: !75479, globals: !75550, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,77028,observation,text,"!75553 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75554, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75555, retainedTypes: !75738, globals: !81796, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,77836,observation,text,"!76361 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !76358, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,80514,observation,text,"!79039 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !79036, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,80659,observation,text,"!79184 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !79175, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,81510,observation,text,"!80035 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !80027, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,81527,observation,text,"!80052 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !80047, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,81972,observation,text,"!80497 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !76188, file: !124, line: 100, baseType: !80498, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,83275,observation,text,"!81800 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81801, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !81802, retainedTypes: !89670, globals: !89674, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,83802,observation,text,"!82327 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !82324, file: !16169, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,84818,observation,text,"!83343 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83340, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,85360,observation,text,"!83885 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !83877, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,85485,observation,text,"!84010 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !84006, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,85987,observation,text,"!84512 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !84509, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,86132,observation,text,"!84657 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !84648, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,87438,observation,text,"!85963 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !85955, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,87455,observation,text,"!85980 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !85975, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,88183,observation,text,"!86708 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !83178, file: !124, line: 100, baseType: !86709, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90260,observation,text,"!88785 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47411, line: 345, size: 128, elements: !88786)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90977,observation,text,"!89502 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_NONE"", value: 0)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90978,observation,text,"!89503 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_AUTO"", value: 1)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90979,observation,text,"!89504 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_DISABLE"", value: 2)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90980,observation,text,"!89505 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_PRCTL"", value: 3)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,90981,observation,text,"!89506 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_SECCOMP"", value: 4)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,91152,observation,text,"!89677 = distinct !DICompileUnit(language: DW_LANG_C11, file: !89678, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !89679, retainedTypes: !89685, globals: !90953, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,91273,observation,text,"!89798 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !89795, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,92433,observation,text,"!90958 = distinct !DICompileUnit(language: DW_LANG_C11, file: !90959, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !90960, retainedTypes: !90961, globals: !92256, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,92636,observation,text,"!91161 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !91158, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,93734,observation,text,"!92259 = distinct !DICompileUnit(language: DW_LANG_C11, file: !92260, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !92261, retainedTypes: !92294, globals: !94849, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,94255,observation,text,"!92780 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !92777, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,96327,observation,text,"!94852 = distinct !DICompileUnit(language: DW_LANG_C11, file: !94853, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !94854, retainedTypes: !94881, globals: !97424, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,96834,observation,text,"!95359 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !95356, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,98906,observation,text,"!97431 = distinct !DICompileUnit(language: DW_LANG_C11, file: !97432, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !97433, retainedTypes: !97438, globals: !99439, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,99158,observation,text,"!97683 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !97680, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,100917,observation,text,"!99442 = distinct !DICompileUnit(language: DW_LANG_C11, file: !99443, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !99444, retainedTypes: !99451, globals: !102149, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,101278,observation,text,"!99803 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !99800, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,103631,observation,text,"!102156 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102157, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102158, retainedTypes: !102166, globals: !102172, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,103650,observation,text,"!102175 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102176, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102177, retainedTypes: !102178, globals: !102184, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,103664,observation,text,"!102189 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102190, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102191, retainedTypes: !102403, globals: !110037, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,103980,observation,text,"!102505 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !102502, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,105457,observation,text,"!103982 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !103155, file: !124, line: 100, baseType: !103983, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,105836,observation,text,"!104361 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !104272, file: !7812, line: 567, baseType: !104362, size: 320, offset: 2944)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,107962,observation,text,"!106487 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !106484, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,108107,observation,text,"!106632 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !106623, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,108958,observation,text,"!107483 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !107475, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,108975,observation,text,"!107500 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !107495, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,110018,observation,text,"!108543 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !108535, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,110137,observation,text,"!108662 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !108658, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,111516,observation,text,"!110041 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110042, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110043, retainedTypes: !110051, globals: !110052, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,111531,observation,text,"!110056 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110057, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110058, retainedTypes: !110059, globals: !111904, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,111864,observation,text,"!110389 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !110386, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,113385,observation,text,"!111910 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111911, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111912, retainedTypes: !111913, globals: !111914, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,113392,observation,text,"!111917 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111918, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111919, retainedTypes: !112117, globals: !118263, imports: !118266, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,113848,observation,text,"!112373 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !112370, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,114758,observation,text,"!113283 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !113082, file: !124, line: 100, baseType: !113284, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,115859,observation,text,"!114384 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !114381, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,116004,observation,text,"!114529 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !114520, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,116880,observation,text,"!115405 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !115397, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,116897,observation,text,"!115422 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !115417, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,119744,observation,text,"!118269 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118270, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118271, retainedTypes: !118281, globals: !118290, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,119899,observation,text,"!118424 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118425, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118426, retainedTypes: !118438, globals: !118554, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,120033,observation,text,"!118558 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118559, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118560, retainedTypes: !118561, globals: !121845, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,120695,observation,text,"!119220 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !119217, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,122697,observation,text,"!121222 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !121215, file: !124, line: 100, baseType: !121223, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,123326,observation,text,"!121851 = distinct !DICompileUnit(language: DW_LANG_C11, file: !121852, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !121853, retainedTypes: !121920, globals: !125289, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,124044,observation,text,"!122569 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !122566, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,125103,observation,text,"!123628 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !122394, file: !124, line: 100, baseType: !123629, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,126767,observation,text,"!125292 = distinct !DICompileUnit(language: DW_LANG_C11, file: !125293, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !125294, retainedTypes: !125295, globals: !128002, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,127352,observation,text,"!125877 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !125874, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,129285,observation,text,"!127810 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !127803, file: !124, line: 100, baseType: !127811, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,129481,observation,text,"!128006 = distinct !DICompileUnit(language: DW_LANG_C11, file: !128007, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !128008, retainedTypes: !137189, globals: !137504, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,129833,observation,text,"!128358 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !128349, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,130622,observation,text,"!129147 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129144, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,131085,observation,text,"!129610 = !DIDerivedType(tag: DW_TAG_member, name: ""skc_bypass_prot_mem"", scope: !129575, file: !129572, line: 183, baseType: !224, size: 1, offset: 159, flags: DIFlagBitField, extraData: i64 152)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,131445,observation,text,"!129970 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129967, file: !16169, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,131726,observation,text,"!130251 = !DIDerivedType(tag: DW_TAG_member, name: ""res_failed"", scope: !130246, file: !130050, line: 123, baseType: !38, size: 64, offset: 192)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,132491,observation,text,"!131016 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !131013, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,133016,observation,text,"!131541 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !131533, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,133033,observation,text,"!131558 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !131553, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,133432,observation,text,"!131957 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47411, line: 345, size: 128, elements: !131958)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,134887,observation,text,"!133412 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133403, file: !133290, line: 167, baseType: !95, size: 32, offset: 192)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,134922,observation,text,"!133447 = !DIDerivedType(tag: DW_TAG_member, name: ""bpf_bypass_getsockopt"", scope: !129619, file: !129572, line: 1333, baseType: !133448, size: 64, offset: 1152)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,135099,observation,text,"!133624 = !DIDerivedType(tag: DW_TAG_member, name: ""link_failure"", scope: !133588, file: !16576, line: 28, baseType: !130117, size: 64, offset: 576)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,135138,observation,text,"!133663 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133577, file: !133578, line: 77, baseType: !2465, size: 16, offset: 768)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,135380,observation,text,"!133905 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !133897, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,135499,observation,text,"!134024 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !134020, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,136535,observation,text,"!135060 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !128974, file: !124, line: 100, baseType: !135061, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,138312,observation,text,"!136837 = !DIDerivedType(tag: DW_TAG_member, name: ""nospec_result"", scope: !136743, file: !128185, line: 614, baseType: !1499, size: 8, offset: 520)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,138982,observation,text,"!137507 = distinct !DICompileUnit(language: DW_LANG_C11, file: !137508, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !137509, retainedTypes: !137691, globals: !143638, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,139255,observation,text,"!137780 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !137777, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,140165,observation,text,"!138690 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !138489, file: !124, line: 100, baseType: !138691, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,141362,observation,text,"!139887 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !139884, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,141507,observation,text,"!140032 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !140023, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,142383,observation,text,"!140908 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !140900, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,142400,observation,text,"!140925 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !140920, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,145118,observation,text,"!143643 = distinct !DICompileUnit(language: DW_LANG_C11, file: !143644, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !143645, retainedTypes: !143898, globals: !150182, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,145929,observation,text,"!144454 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !144451, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,148630,observation,text,"!147155 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !147152, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,148775,observation,text,"!147300 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !147291, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,149626,observation,text,"!148151 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !148143, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,149643,observation,text,"!148168 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !148163, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,150079,observation,text,"!148604 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !144281, file: !124, line: 100, baseType: !148605, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,151660,observation,text,"!150185 = distinct !DICompileUnit(language: DW_LANG_C11, file: !150186, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !150187, retainedTypes: !150363, globals: !153823, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,151846,observation,text,"!150371 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !150365, file: !150355, line: 61, baseType: !95, size: 32, offset: 160)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,151941,observation,text,"!150466 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !150463, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,153947,observation,text,"!152472 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !152465, file: !124, line: 100, baseType: !152473, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,155250,observation,text,"!153775 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !153769, file: !150355, line: 50, baseType: !150378, size: 64, offset: 256)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,155301,observation,text,"!153826 = distinct !DICompileUnit(language: DW_LANG_C11, file: !153827, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !153828, retainedTypes: !161543, globals: !161866, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,155572,observation,text,"!154097 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !154094, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,157193,observation,text,"!155718 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !154905, file: !124, line: 100, baseType: !155719, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,157572,observation,text,"!156097 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !156008, file: !7812, line: 567, baseType: !156098, size: 320, offset: 2944)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,159765,observation,text,"!158290 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !158287, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,159910,observation,text,"!158435 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !158426, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,160761,observation,text,"!159286 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !159278, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,160778,observation,text,"!159303 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !159298, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,161711,observation,text,"!160236 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !160198, file: !64213, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,161998,observation,text,"!160523 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !160515, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,162113,observation,text,"!160638 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !160634, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,163017,observation,text,"!161542 = !DIEnumerator(name: ""fail"", value: 2)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,163352,observation,text,"!161877 = distinct !DICompileUnit(language: DW_LANG_C11, file: !161878, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !161879, retainedTypes: !162077, globals: !168749, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,163692,observation,text,"!162217 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !162214, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,165230,observation,text,"!163755 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !163009, file: !124, line: 100, baseType: !163756, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,167485,observation,text,"!166010 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !166007, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,167630,observation,text,"!166155 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !166146, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,168481,observation,text,"!167006 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !166998, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,168498,observation,text,"!167023 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !167018, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,169349,observation,text,"!167874 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !167836, file: !64213, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,169439,observation,text,"!167964 = !DIDerivedType(tag: DW_TAG_member, name: ""rejected"", scope: !167957, file: !167929, line: 42, baseType: !49, size: 64, offset: 320)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,170241,observation,text,"!168766 = distinct !DICompileUnit(language: DW_LANG_C11, file: !168767, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !168768, retainedTypes: !168935, globals: !174829, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,170648,observation,text,"!169173 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !169170, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,171544,observation,text,"!170069 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !169868, file: !124, line: 100, baseType: !170070, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,175205,observation,text,"!173730 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !173727, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,175350,observation,text,"!173875 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !173866, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,176201,observation,text,"!174726 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !174718, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,176218,observation,text,"!174743 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !174738, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,176307,observation,text,"!174832 = distinct !DICompileUnit(language: DW_LANG_C11, file: !174833, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !174834, retainedTypes: !174851, globals: !176090, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,176431,observation,text,"!174956 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !174953, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,176680,observation,text,"!175205 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !175200, file: !174836, line: 342, baseType: !38, size: 64, offset: 256)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,177568,observation,text,"!176093 = distinct !DICompileUnit(language: DW_LANG_C11, file: !176094, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !176095, retainedTypes: !176269, globals: !182573, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,177877,observation,text,"!176402 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !176399, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,178787,observation,text,"!177312 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !177111, file: !124, line: 100, baseType: !177313, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,180398,observation,text,"!178923 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !178920, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,180543,observation,text,"!179068 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !179059, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,181419,observation,text,"!179944 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !179936, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,181436,observation,text,"!179961 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !179956, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,184052,observation,text,"!182577 = distinct !DICompileUnit(language: DW_LANG_C11, file: !182578, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !182579, retainedTypes: !182588, globals: !185856, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,184635,observation,text,"!183160 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !183157, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,187124,observation,text,"!185649 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !185642, file: !124, line: 100, baseType: !185650, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,187769,observation,text,"!186294 = distinct !DICompileUnit(language: DW_LANG_C11, file: !186295, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !186296, retainedTypes: !186463, globals: !192460, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,188579,observation,text,"!187104 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !187101, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,191046,observation,text,"!189571 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !189568, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,191191,observation,text,"!189716 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !189707, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,192042,observation,text,"!190567 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !190559, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,192059,observation,text,"!190584 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !190579, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,192456,observation,text,"!190981 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !190974, file: !124, line: 100, baseType: !190982, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,193966,observation,text,"!192491 = distinct !DICompileUnit(language: DW_LANG_C11, file: !192492, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !192493, retainedTypes: !192671, globals: !198706, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,194356,observation,text,"!192881 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !192878, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,195175,observation,text,"!193700 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !193499, file: !124, line: 100, baseType: !193701, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,196320,observation,text,"!194845 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !194842, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,196465,observation,text,"!194990 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !194981, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,197341,observation,text,"!195866 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !195858, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,197358,observation,text,"!195883 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !195878, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,200187,observation,text,"!198712 = distinct !DICompileUnit(language: DW_LANG_C11, file: !198713, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !198714, retainedTypes: !198891, globals: !202176, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,201186,observation,text,"!199711 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !199708, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,203027,observation,text,"!201552 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !201545, file: !124, line: 100, baseType: !201553, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,203654,observation,text,"!202179 = distinct !DICompileUnit(language: DW_LANG_C11, file: !202180, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !202181, retainedTypes: !202356, globals: !208298, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,204267,observation,text,"!202792 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !202789, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,204412,observation,text,"!202937 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !202928, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,205152,observation,text,"!203677 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !203674, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,207433,observation,text,"!205958 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !203525, file: !124, line: 100, baseType: !205959, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,209684,observation,text,"!208209 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !208201, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,209701,observation,text,"!208226 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !208221, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,209776,observation,text,"!208301 = distinct !DICompileUnit(language: DW_LANG_C11, file: !208302, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !208303, retainedTypes: !208314, globals: !211824, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,210117,observation,text,"!208642 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !208639, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,213159,observation,text,"!211684 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !208463, file: !124, line: 100, baseType: !211685, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,213304,observation,text,"!211829 = distinct !DICompileUnit(language: DW_LANG_C11, file: !211830, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !211831, retainedTypes: !211998, globals: !217978, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,213573,observation,text,"!212098 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !212095, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,214483,observation,text,"!213008 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !212807, file: !124, line: 100, baseType: !213009, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,215637,observation,text,"!214162 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !214159, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,215782,observation,text,"!214307 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !214298, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,216658,observation,text,"!215183 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !215175, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,216675,observation,text,"!215200 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !215195, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,219456,observation,text,"!217981 = distinct !DICompileUnit(language: DW_LANG_C11, file: !217982, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !217983, retainedTypes: !218210, globals: !224776, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,219857,observation,text,"!218382 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !218379, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,220750,observation,text,"!219275 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !219074, file: !124, line: 100, baseType: !219276, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,222065,observation,text,"!220590 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !220587, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,222210,observation,text,"!220735 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !220726, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,223067,observation,text,"!221592 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !221584, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,223084,observation,text,"!221609 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !221604, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,226272,observation,text,"!224797 = distinct !DICompileUnit(language: DW_LANG_C11, file: !224798, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !224799, retainedTypes: !225099, globals: !231574, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,226526,observation,text,"!225051 = !DIEnumerator(name: ""TP_ERR_FAIL_REG_PROBE"", value: 55)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,227209,observation,text,"!225734 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !225731, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,229901,observation,text,"!228426 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !228423, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,230046,observation,text,"!228571 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !228562, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,230897,observation,text,"!229422 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !229414, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,230914,observation,text,"!229439 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !229434, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,231160,observation,text,"!229685 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !225561, file: !124, line: 100, baseType: !229686, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,233052,observation,text,"!231577 = distinct !DICompileUnit(language: DW_LANG_C11, file: !231578, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !231579, retainedTypes: !231785, globals: !238251, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,233446,observation,text,"!231971 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !231968, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,234338,observation,text,"!232863 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !232652, file: !124, line: 100, baseType: !232864, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,234909,observation,text,"!233434 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !233344, file: !7812, line: 567, baseType: !231869, size: 320, offset: 2944)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,236211,observation,text,"!234736 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !234733, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,236356,observation,text,"!234881 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !234872, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,237232,observation,text,"!235757 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !235749, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,237249,observation,text,"!235774 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !235769, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,238391,observation,text,"!236916 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14316, line: 54, size: 128, elements: !236917)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,239730,observation,text,"!238255 = distinct !DICompileUnit(language: DW_LANG_C11, file: !238256, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !238257, retainedTypes: !238454, globals: !242412, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,240501,observation,text,"!239026 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !239023, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,241754,observation,text,"!240279 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !238857, file: !124, line: 100, baseType: !240280, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,243891,observation,text,"!242416 = distinct !DICompileUnit(language: DW_LANG_C11, file: !242417, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !242418, retainedTypes: !242591, globals: !249013, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,244733,observation,text,"!243258 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !243255, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,245437,observation,text,"!243962 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !243747, file: !124, line: 100, baseType: !243963, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,247801,observation,text,"!246326 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !246323, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,247946,observation,text,"!246471 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !246462, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,248797,observation,text,"!247322 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !247314, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,248814,observation,text,"!247339 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !247334, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,250224,observation,text,"!248749 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !248721, file: !35393, line: 1530, baseType: !242447, size: 32, offset: 31424)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,250492,observation,text,"!249017 = distinct !DICompileUnit(language: DW_LANG_C11, file: !249018, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !249019, retainedTypes: !249237, globals: !255693, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,251279,observation,text,"!249804 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !249801, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,253934,observation,text,"!252459 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !252456, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,254079,observation,text,"!252604 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !252595, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,254936,observation,text,"!253461 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !253453, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,254953,observation,text,"!253478 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !253473, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,255438,observation,text,"!253963 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !249631, file: !124, line: 100, baseType: !253964, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,257172,observation,text,"!255697 = distinct !DICompileUnit(language: DW_LANG_C11, file: !255698, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !255699, retainedTypes: !255914, globals: !259862, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,257939,observation,text,"!256464 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !256461, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,260266,observation,text,"!258791 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !256301, file: !124, line: 100, baseType: !258792, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,261340,observation,text,"!259865 = distinct !DICompileUnit(language: DW_LANG_C11, file: !259866, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !259867, retainedTypes: !110051, globals: !260034, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,262109,observation,text,"!260634 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !260631, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,264307,observation,text,"!262832 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !262829, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,264452,observation,text,"!262977 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !262968, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,265356,observation,text,"!263881 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !263873, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,265373,observation,text,"!263898 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !263893, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,265865,observation,text,"!264390 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !260461, file: !124, line: 100, baseType: !264391, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,267430,observation,text,"!265955 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14316, line: 54, size: 128, elements: !265956)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,267473,observation,text,"!265998 = distinct !DICompileUnit(language: DW_LANG_C11, file: !265999, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !266000, retainedTypes: !266215, globals: !272556, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,268251,observation,text,"!266776 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !266773, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,268866,observation,text,"!267391 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14316, line: 54, size: 128, elements: !267392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,271379,observation,text,"!269904 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !269901, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,271524,observation,text,"!270049 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !270040, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,272391,observation,text,"!270916 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !270908, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,272408,observation,text,"!270933 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !270928, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,272890,observation,text,"!271415 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !266613, file: !124, line: 100, baseType: !271416, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,274042,observation,text,"!272567 = distinct !DICompileUnit(language: DW_LANG_C11, file: !272568, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !272569, retainedTypes: !272570, globals: !275252, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,274508,observation,text,"!273033 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !273030, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,276730,observation,text,"!275255 = distinct !DICompileUnit(language: DW_LANG_C11, file: !275256, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !275257, retainedTypes: !275451, globals: !281593, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,277551,observation,text,"!276076 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276073, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,278158,observation,text,"!276683 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !276675, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,278277,observation,text,"!276802 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276798, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,278904,observation,text,"!277429 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !277426, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,279049,observation,text,"!277574 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !277565, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,279953,observation,text,"!278478 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !278470, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,279970,observation,text,"!278495 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !278490, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,281927,observation,text,"!280452 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !275917, file: !124, line: 100, baseType: !280453, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,283071,observation,text,"!281596 = distinct !DICompileUnit(language: DW_LANG_C11, file: !281597, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !281598, retainedTypes: !281785, globals: !288044, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,283908,observation,text,"!282433 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !282430, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,284528,observation,text,"!283053 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !283045, file: !9177, line: 20, baseType: !220, size: 8, offset: 176)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,284647,observation,text,"!283172 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !283168, file: !9341, line: 17, baseType: !95, size: 32, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,285274,observation,text,"!283799 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !283796, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,285419,observation,text,"!283944 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !283935, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,286323,observation,text,"!284848 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !284840, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,286340,observation,text,"!284865 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !284860, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,288315,observation,text,"!286840 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !282278, file: !124, line: 100, baseType: !286841, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,289524,observation,text,"!288049 = distinct !DICompileUnit(language: DW_LANG_C11, file: !288050, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !288051, retainedTypes: !288218, globals: !292731, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,290266,observation,text,"!288791 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !288788, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,292551,observation,text,"!291076 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !288618, file: !124, line: 100, baseType: !291077, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,294209,observation,text,"!292734 = distinct !DICompileUnit(language: DW_LANG_C11, file: !292735, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !292736, retainedTypes: !292910, globals: !296970, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,295252,observation,text,"!293777 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !293774, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,296454,observation,text,"!294979 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !293622, file: !124, line: 100, baseType: !294980, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,298450,observation,text,"!296975 = distinct !DICompileUnit(language: DW_LANG_C11, file: !296976, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !296977, retainedTypes: !297157, globals: !300939, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,299215,observation,text,"!297740 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !297737, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,300535,observation,text,"!299060 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !297567, file: !124, line: 100, baseType: !299061, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302417,observation,text,"!300942 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300943, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !300944, globals: !300949, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302448,observation,text,"!300973 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300974, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !300975, retainedTypes: !301107, globals: !301289, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302521,observation,text,"!301046 = !DIEnumerator(name: ""ZSTD_error_dictionaryCreation_failed"", value: 34)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302543,observation,text,"!301068 = !DIEnumerator(name: ""ZSTD_error_sequenceProducer_failed"", value: 106)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302768,observation,text,"!301293 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301294, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301295, retainedTypes: !301326, globals: !301344, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,302822,observation,text,"!301347 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301348, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301349, retainedTypes: !301387, globals: !303445, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,303283,observation,text,"!301808 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !301805, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,304931,observation,text,"!303456 = distinct !DICompileUnit(language: DW_LANG_C11, file: !303457, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !303458, retainedTypes: !303469, globals: !305772, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,305312,observation,text,"!303837 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !303834, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,307252,observation,text,"!305777 = distinct !DICompileUnit(language: DW_LANG_C11, file: !305778, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !305779, retainedTypes: !305780, globals: !308196, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,307743,observation,text,"!306268 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !306265, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,309677,observation,text,"!308202 = distinct !DICompileUnit(language: DW_LANG_C11, file: !308203, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !308204, retainedTypes: !308219, globals: !312471, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,310409,observation,text,"!308934 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !308931, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,312779,observation,text,"!311304 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !311297, file: !124, line: 100, baseType: !311305, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,313953,observation,text,"!312478 = distinct !DICompileUnit(language: DW_LANG_C11, file: !312479, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !312480, retainedTypes: !316334, globals: !316338, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,314678,observation,text,"!313203 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !313200, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,317822,observation,text,"!316347 = distinct !DICompileUnit(language: DW_LANG_C11, file: !316348, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !316349, retainedTypes: !316350, globals: !320248, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,318538,observation,text,"!317063 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !317060, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,321732,observation,text,"!320257 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320258, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320259, retainedTypes: !110051, globals: !320260, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,321739,observation,text,"!320264 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320265, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320266, retainedTypes: !320267, globals: !324241, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,322464,observation,text,"!320989 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !320986, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,325119,observation,text,"!323644 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !323637, file: !124, line: 100, baseType: !323645, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,325723,observation,text,"!324248 = distinct !DICompileUnit(language: DW_LANG_C11, file: !324249, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !324250, retainedTypes: !324417, globals: !328898, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,326586,observation,text,"!325111 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !325108, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,327273,observation,text,"!325798 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !325600, file: !124, line: 100, baseType: !325799, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,330376,observation,text,"!328901 = distinct !DICompileUnit(language: DW_LANG_C11, file: !328902, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !328903, retainedTypes: !328904, globals: !332854, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,331248,observation,text,"!329773 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !329770, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,333501,observation,text,"!332026 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !331878, file: !124, line: 100, baseType: !332027, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,334332,observation,text,"!332857 = distinct !DICompileUnit(language: DW_LANG_C11, file: !332858, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !332859, retainedTypes: !332860, globals: !336777, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,334444,observation,text,"!332969 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !332966, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,336113,observation,text,"!334638 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !334439, file: !124, line: 100, baseType: !334639, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,338255,observation,text,"!336780 = distinct !DICompileUnit(language: DW_LANG_C11, file: !336781, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !336782, retainedTypes: !336783, globals: !341050, imports: !341058, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,338917,observation,text,"!337442 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !337439, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,341593,observation,text,"!340118 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !340111, file: !124, line: 100, baseType: !340119, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,342537,observation,text,"!341062 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341063, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341064, retainedTypes: !341065, globals: !341078, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,342556,observation,text,"!341081 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341082, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341083, retainedTypes: !341276, globals: !345815, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,343427,observation,text,"!341952 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !341949, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,345161,observation,text,"!343686 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !343679, file: !124, line: 100, baseType: !343687, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347299,observation,text,"!345824 = distinct !DICompileUnit(language: DW_LANG_C11, file: !345825, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !345826, retainedTypes: !345897, globals: !350702, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347336,observation,text,"!345861 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""dmaengine_tx_result"", file: !345828, line: 545, baseType: !7, size: 32, elements: !345862)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347339,observation,text,"!345864 = !DIEnumerator(name: ""DMA_TRANS_READ_FAILED"", value: 1)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347340,observation,text,"!345865 = !DIEnumerator(name: ""DMA_TRANS_WRITE_FAILED"", value: 2)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347344,observation,text,"!345869 = !DIEnumerator(name: ""SUM_CHECK_P_RESULT"", value: 1)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,347345,observation,text,"!345870 = !DIEnumerator(name: ""SUM_CHECK_Q_RESULT"", value: 2)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,348083,observation,text,"!346608 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !346605, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,350891,observation,text,"!349416 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !349409, file: !124, line: 100, baseType: !349417, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,351892,observation,text,"!350417 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !350400, file: !345828, line: 622, baseType: !350418, size: 64, offset: 384)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,351893,observation,text,"!350418 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345828, line: 557, baseType: !350419)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,351899,observation,text,"!350424 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345828, line: 552, size: 64, elements: !350425)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,351901,observation,text,"!350426 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !350424, file: !345828, line: 553, baseType: !345861, size: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,352180,observation,text,"!350705 = distinct !DICompileUnit(language: DW_LANG_C11, file: !350706, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !350707, retainedTypes: !350708, globals: !355468, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,352894,observation,text,"!351419 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !351416, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,355205,observation,text,"!353730 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !353723, file: !124, line: 100, baseType: !353731, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,356673,observation,text,"!355198 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !355183, file: !345828, line: 622, baseType: !355199, size: 64, offset: 384)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,356674,observation,text,"!355199 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345828, line: 557, baseType: !355200)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,356680,observation,text,"!355205 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345828, line: 552, size: 64, elements: !355206)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,356682,observation,text,"!355207 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !355205, file: !345828, line: 553, baseType: !345861, size: 32)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,356952,observation,text,"!355477 = distinct !DICompileUnit(language: DW_LANG_C11, file: !355478, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !355479, retainedTypes: !355480, globals: !359265, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,357614,observation,text,"!356139 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !356136, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,359056,observation,text,"!357581 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !357385, file: !124, line: 100, baseType: !357582, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,360743,observation,text,"!359268 = distinct !DICompileUnit(language: DW_LANG_C11, file: !359269, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !359270, retainedTypes: !359279, globals: !361280, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,361111,observation,text,"!359636 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !359633, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,362759,observation,text,"!361284 = distinct !DICompileUnit(language: DW_LANG_C11, file: !361285, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !361286, retainedTypes: !361465, globals: !365394, imports: !365401, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,363496,observation,text,"!362021 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !362018, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,365016,observation,text,"!363541 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !361848, file: !124, line: 100, baseType: !363542, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,366873,observation,text,"!365398 = distinct !DIGlobalVariable(name: ""i8042_bypass_aux_irq_test"", scope: !361284, file: !361454, line: 135, type: !1499, isLocal: true, isDefinition: true)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,366890,observation,text,"!365415 = distinct !DICompileUnit(language: DW_LANG_C11, file: !365416, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !365417, retainedTypes: !365418, globals: !369303, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,367600,observation,text,"!366125 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !366122, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,370781,observation,text,"!369306 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369307, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369308, retainedTypes: !369315, globals: !369316, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,370794,observation,text,"!369319 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369320, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369321, retainedTypes: !369328, globals: !373077, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,371782,observation,text,"!370307 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !370304, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,374559,observation,text,"!373084 = distinct !DICompileUnit(language: DW_LANG_C11, file: !373085, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !373086, retainedTypes: !373087, globals: !376712, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,375514,observation,text,"!374039 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !374036, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,378190,observation,text,"!376715 = distinct !DICompileUnit(language: DW_LANG_C11, file: !376716, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !376717, retainedTypes: !376745, globals: !380593, imports: !380596, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,379047,observation,text,"!377572 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !377569, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,382075,observation,text,"!380600 = distinct !DICompileUnit(language: DW_LANG_C11, file: !380601, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !380602, retainedTypes: !380819, globals: !384814, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,383026,observation,text,"!381551 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !381548, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,384129,observation,text,"!382654 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !382501, file: !124, line: 100, baseType: !382655, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,386297,observation,text,"!384822 = distinct !DICompileUnit(language: DW_LANG_C11, file: !384823, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !384824, retainedTypes: !384955, globals: !387130, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,386418,observation,text,"!384943 = !DIEnumerator(name: ""THERMAL_TRIP_PASSIVE"", value: 1)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,386802,observation,text,"!385327 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !385324, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,388608,observation,text,"!387133 = distinct !DICompileUnit(language: DW_LANG_C11, file: !387134, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !387135, retainedTypes: !387153, globals: !389169, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,388627,observation,text,"!387152 = !DIEnumerator(name: ""POWER_SUPPLY_CHARGE_TYPE_BYPASS"", value: 8)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,388999,observation,text,"!387524 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !387521, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,390647,observation,text,"!389172 = distinct !DICompileUnit(language: DW_LANG_C11, file: !389173, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !389174, retainedTypes: !389364, globals: !395736, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,391486,observation,text,"!390011 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !390008, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,392176,observation,text,"!390701 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !390500, file: !124, line: 100, baseType: !390702, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,394117,observation,text,"!392642 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !392639, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,394262,observation,text,"!392787 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !392778, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,395113,observation,text,"!393638 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !393630, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,395130,observation,text,"!393655 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !393650, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,397214,observation,text,"!395739 = distinct !DICompileUnit(language: DW_LANG_C11, file: !395740, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !395741, retainedTypes: !395742, globals: !397888, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,397553,observation,text,"!396078 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !396075, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,399366,observation,text,"!397891 = distinct !DICompileUnit(language: DW_LANG_C11, file: !397892, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !397893, retainedTypes: !398060, globals: !404320, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,400148,observation,text,"!398673 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !398670, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,402918,observation,text,"!401443 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !401440, file: !535, line: 1797, baseType: !37, size: 64, offset: 64)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,403063,observation,text,"!401588 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !401579, file: !436, line: 1720, baseType: !1128, size: 32, offset: 288)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,403914,observation,text,"!402439 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !402431, file: !535, line: 1318, baseType: !1499, size: 8, offset: 392)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,403931,observation,text,"!402456 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !402451, file: !535, line: 1787, baseType: !1499, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,404362,observation,text,"!402887 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !398500, file: !124, line: 100, baseType: !402888, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,405798,observation,text,"!404323 = distinct !DICompileUnit(language: DW_LANG_C11, file: !404324, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !404325, retainedTypes: !404326, globals: !406436, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,406130,observation,text,"!404655 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !404652, file: !1676, line: 625, baseType: !38, size: 64, offset: 128)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,407916,observation,text,"!406441 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406442, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !110051, globals: !1446, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,407918,observation,text,"!406443 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406444, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !406445, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,407924,observation,text,"!406449 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406450, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !406445, splitDebugInlining: false, nameTableKind: None)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,407929,observation,text,"!406454 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408303,observation,text,"!406828 = !DILocalVariable(name: ""error"", scope: !406808, file: !406781, line: 36, type: !95)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408371,observation,text,"!406896 = !DILocalVariable(name: ""error"", scope: !406886, file: !406781, line: 58, type: !95)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408427,observation,text,"!406952 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !406944, file: !406447, line: 20, baseType: !95, size: 32, offset: 320)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408565,observation,text,"!407090 = !DILocalVariable(name: ""error"", scope: !407076, file: !23, line: 87, type: !95)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408601,observation,text,"!407126 = !DILocalVariable(name: ""error"", scope: !407118, file: !406781, line: 58, type: !95)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408775,observation,text,"!407300 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !407294, file: !23, line: 8, baseType: !95, size: 32, offset: 192)"
+rt-boundary-records-20261012-04/boundary-ir.log.gz,408923,observation,text,"!407448 = !DILocalVariable(name: ""error"", scope: !407440, file: !406781, line: 36, type: !95)"
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/optimize.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/memory.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/bounds.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/cttz.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/returns.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/offsets.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/loop-counts.so"","
+rt-boundary-records-20261012-04/lower-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv.length,16
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[2],-cpu
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[3],host
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[4],-smp
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[5],4
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[6],-m
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[7],1024
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[8],-kernel
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[10],-initrd
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiled-guest/initramfs.gz
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[12],-append
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[14],-nographic
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,argv[15],-no-reboot
+rt-boundary-records-20261012-04/compiled-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-boundary-records-20261012-04/summary.json.gz,0,json,trials,8
+rt-boundary-records-20261012-04/summary.json.gz,0,json,snapshots,117
+rt-boundary-records-20261012-04/summary.json.gz,0,json,source_calls,48
+rt-boundary-records-20261012-04/summary.json.gz,0,json,differences,0
+rt-boundary-records-20261012-04/lower-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"","
+rt-boundary-records-20261012-04/lower-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-boundary-records-20261012-04/lower-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/memory-lowering.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"","
+rt-boundary-records-20261012-04/lower-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-boundary-records-20261012-04/keep-provider.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,globaldce,verify"", ""-internalize-public-api-list=minmax_running_min,ebpfos_execution_begin,ebpfos_execution_change,ebpfos_execution_snapshot,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/unit.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/keep-provider.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/keep-provider.log.gz,1,field,passes,"internalize,globaldce,verify"","
+rt-boundary-records-20261012-04/keep-provider.log.gz,1,field,internalize-public-api-list,"minmax_running_min,ebpfos_execution_begin,ebpfos_execution_change,ebpfos_execution_snapshot,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"","
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler_run,/workspaces/repository/results/wk-20261011T235356Z
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-boundary-records-20261012-04/context.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages.length,7
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][0],idioms
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][1].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][1][0],sections
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][1][1],clamp
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][1][2],fences
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1][0],assembly
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1][1].length,2
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1][1][0],kop-bindings
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1][1][1],assembly
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][0],optimize
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1].length,6
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][0],memory
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][1],bounds
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][2],cttz
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][3],returns
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][4],offsets
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][1][5],loop-counts
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[3].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[3][0],memory-lowering
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[3][1].length,1
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[3][1][0],assembly
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[3][2],p-x86-memory-lower
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][0],refine
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1].length,8
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][0],induction
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][1],loop-counts
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][2],scaled
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][3],rounded
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][4],identities
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][5],roundtrips
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][6],tables
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][1][7],scalar-switches
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][0],types
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1].length,6
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][0],types
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][1],abi
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][2],arg-packets
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][3],subprograms
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][4],fences
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][1][5],wide-integers
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[6].length,3
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[6][0],assembly-requirements
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[6][1].length,1
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[6][1][0],assembly
+rt-boundary-records-20261012-04/context.json.gz,0,json,stages[6][2],"p-x86-require-lowered,verify"
+rt-boundary-records-20261012-04/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-boundary-records-20261012-04/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-boundary-records-20261012-04/context.json.gz,0,json,source_run,/workspaces/repository/results/rt-loaded-exports-20261012-04
+rt-boundary-records-20261012-04/context.json.gz,0,json,scope,Compiled boundary record production and passive drain during three held task entries; no code switch.
+rt-boundary-records-20261012-04/lower-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/types.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-types.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/types.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/abi.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/arg-packets.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/subprograms.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/fences.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/wide-integers.so"","
+rt-boundary-records-20261012-04/lower-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-boundary-records-20261012-04/lower-types.log.gz,3,observation,text,"{""call_parameters"":14,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":22,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,call_parameters,14
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,container_relations,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,field_accesses,14
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,forward_enums,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,import_prototypes,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,pointer_values,14
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,prototypes,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,read_chain_loads,22
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-boundary-records-20261012-04/lower-types.log.gz,3,json_log_field,user_address_copies,0
+rt-boundary-records-20261012-04/prepare-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fPIC"", ""-shared"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/prepare.so""], ""rc"": 0}"
+rt-boundary-records-20261012-04/prepare-tool.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/prepare-tool.log.gz,1,field,std,"c++17"","
+rt-boundary-records-20261012-04/prepare-tool.log.gz,1,field,std,"c++17"","
+rt-boundary-records-20261012-04/lower-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/assembly.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-assembly.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/kop-bindings.so"","
+rt-boundary-records-20261012-04/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/assembly.so"","
+rt-boundary-records-20261012-04/lower-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv.length,16
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[1],-enable-kvm
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[2],-cpu
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[3],host
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[4],-smp
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[5],4
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[6],-m
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[7],1024
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[8],-kernel
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[10],-initrd
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-guest/initramfs.gz
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[12],-append
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[14],-nographic
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,argv[15],-no-reboot
+rt-boundary-records-20261012-04/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-boundary-records-20261012-04/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/boundary_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/fixture-source.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/fixture-source.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/refine.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/induction.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/loop-counts.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/scaled.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/rounded.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/identities.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/roundtrips.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/tables.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/compiler/scalar-switches.so"","
+rt-boundary-records-20261012-04/lower-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-boundary-records-20261012-04/control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-pthread"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/boundary_control.cpp"", ""/workspaces/repository/tools/componentizer/component_link/loaded_exports.cpp"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-source.o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-execution.o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-drain.o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-fixture.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/control""], ""rc"": 0}"
+rt-boundary-records-20261012-04/control.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+rt-boundary-records-20261012-04/native-serial.log.gz,121,observation,text,PROTO_RESULTS_END
+rt-boundary-records-20261012-04/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+rt-boundary-records-20261012-04/compiled-serial.log.gz,4246,observation,text,PROTO_RESULTS_END
+rt-boundary-records-20261012-04/boundary-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/boundary-disassembly.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/prepare-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-boundary-records-20261012-04/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary-prepared.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/prepare-boundary.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/prepare-boundary.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-boundary-records-20261012-04/work/prepare.so"","
+rt-boundary-records-20261012-04/prepare-boundary.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-boundary-records-20261012-04/native-fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DRT_BOUNDARY_NATIVE"", ""-Drt_boundary_data=native_boundary_data"", ""-Drt_boundary_worker=native_boundary_worker"", ""-Drt_boundary_control=native_boundary_control"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/boundary_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/native-fixture.o""], ""rc"": 0}"
+rt-boundary-records-20261012-04/native-fixture.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/native-fixture.log.gz,1,field,Drt_boundary_data,"native_boundary_data"","
+rt-boundary-records-20261012-04/native-fixture.log.gz,1,field,Drt_boundary_worker,"native_boundary_worker"","
+rt-boundary-records-20261012-04/native-fixture.log.gz,1,field,Drt_boundary_control,"native_boundary_control"","
+rt-boundary-records-20261012-04/assemble-boundary-closure.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/unit.bc"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/fixture-source.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/boundary-source.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/assemble-boundary-closure.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/link-provider.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/source.bc"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/execution.bc"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/drain.bc"", ""-o"", ""/workspaces/repository/results/rt-boundary-records-20261012-04/work/linked.bc""], ""rc"": 0}"
+rt-boundary-records-20261012-04/link-provider.log.gz,1,json_log_field,rc,0
+rt-boundary-records-20261012-04/compiled/rt_boundary_worker-verifier.log.gz,54102,observation,text,processed 6161 insns (limit 1000000) max_states_per_insn 10 total_states 553 peak_states 663 mark_read 0
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,rows,118
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns.length,21
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[2],column_3
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[3],column_4
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[4],column_5
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[5],column_6
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[6],column_7
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[7],column_8
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[8],column_9
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[9],column_10
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[10],column_11
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[11],column_12
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[12],column_13
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[13],column_14
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[14],column_15
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[15],column_16
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[16],column_17
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[17],column_18
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[18],column_19
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[19],column_20
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,columns[20],column_21
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/compiled/cases.csv.gz,0,json,small_rows.length,118
+rt-boundary-records-20261012-04/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-boundary-records-20261012-04/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-boundary-records-20261012-04/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,rows,2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,columns.length,2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows.length,2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[0].length,2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[0][0],error
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[0][1],programs
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[1].length,2
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+rt-boundary-records-20261012-04/compiled/admission.csv.gz,0,json,small_rows[1][1],2
+rt-boundary-records-20261012-04/compiled/rt_boundary_control-verifier.log.gz,1570,observation,text,processed 363 insns (limit 1000000) max_states_per_insn 0 total_states 28 peak_states 28 mark_read 0
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,rows,9
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,columns.length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows.length,9
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[0].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[0][0],trial
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[0][1],release_join_scan_ns
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[1].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[1][0],0
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[1][1],431177
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[2].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[2][0],1
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[2][1],232680
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[3].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[3][0],2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[3][1],197506
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[4].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[4][0],3
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[4][1],193634
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[5].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[5][0],4
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[5][1],197407
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[6].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[6][0],5
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[6][1],194235
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[7].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[7][0],6
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[7][1],193285
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[8].length,2
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[8][0],7
+rt-boundary-records-20261012-04/compiled/timings.csv.gz,0,json,small_rows[8][1],201708
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,rows,2
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns.length,7
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[2],column_3
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[3],column_4
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[4],column_5
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[5],column_6
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,columns[6],column_7
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows.length,2
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0].length,7
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][0],program_id
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][1],btf_id
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][2],function_btf_id
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][3],function_index
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][4],instructions
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][5],jit_bytes
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[0][6],jit_functions
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1].length,7
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][0],5
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][1],13
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][2],10
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][3],5
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][4],1060
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][5],4560
+rt-boundary-records-20261012-04/compiled/export.csv.gz,0,json,small_rows[1][6],8
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,rows,2
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,columns.length,4
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,columns[2],column_3
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,columns[3],column_4
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows.length,2
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[0].length,4
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[0][0],trials
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[0][1],snapshots
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[0][2],source_calls
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[0][3],failures
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[1].length,4
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[1][0],8
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[1][1],117
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[1][2],48
+rt-boundary-records-20261012-04/compiled/verdict.csv.gz,0,json,small_rows[1][3],0
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,rows,118
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns.length,21
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[2],column_3
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[3],column_4
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[4],column_5
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[5],column_6
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[6],column_7
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[7],column_8
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[8],column_9
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[9],column_10
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[10],column_11
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[11],column_12
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[12],column_13
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[13],column_14
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[14],column_15
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[15],column_16
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[16],column_17
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[17],column_18
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[18],column_19
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[19],column_20
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,columns[20],column_21
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/native/cases.csv.gz,0,json,small_rows.length,118
+rt-boundary-records-20261012-04/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-boundary-records-20261012-04/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-boundary-records-20261012-04/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,rows,9
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,columns.length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows.length,9
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[0].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[0][0],trial
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[0][1],release_join_scan_ns
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[1].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[1][0],0
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[1][1],466954
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[2].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[2][0],1
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[2][1],188730
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[3].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[3][0],2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[3][1],191231
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[4].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[4][0],3
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[4][1],223400
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[5].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[5][0],4
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[5][1],183328
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[6].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[6][0],5
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[6][1],182218
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[7].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[7][0],6
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[7][1],183169
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[8].length,2
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[8][0],7
+rt-boundary-records-20261012-04/native/timings.csv.gz,0,json,small_rows[8][1],188520
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,rows,2
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,columns.length,4
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,columns[0],column_1
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,columns[1],column_2
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,columns[2],column_3
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,columns[3],column_4
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,malformed_rows,0
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,header_recognized,false
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,preface.length,0
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,schema_known,false
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,schema_source,unknown
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,outcomes.length,0
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows.length,2
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[0].length,4
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[0][0],trials
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[0][1],snapshots
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[0][2],source_calls
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[0][3],failures
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[1].length,4
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[1][0],8
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[1][1],117
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[1][2],48
+rt-boundary-records-20261012-04/native/verdict.csv.gz,0,json,small_rows[1][3],0
+rt-boundary-records-20261012-04:artifact-counts,0,json,regular_files,73
+rt-boundary-records-20261012-04:artifact-counts,0,json,member_bytes,20559716
+rt-boundary-records-20261012-04:artifact-counts,0,json,extensions..gz,73
