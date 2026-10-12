@@ -12,7 +12,7 @@
 Pushed rules `1aec86dd020b`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T013957967367Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits. [Exact load-stop readback/CSV](../../docs/history/wk-runs/wk-20261011T235356Z-hub-load-stop-readback.md).
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation completed: **17,650/20,965 originals**, **484 auxiliaries**, original delta **+7/−0** across compiler/guest context ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-compiler-context-delta.csv)); named verdicts/closure pending on U’s refreshed L1 image `1d1d9af62b94`.
+Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation completed: **17,650/20,965 originals**, **484 auxiliaries**, original delta **+7/−0** across compiler/guest context ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-compiler-context-delta.csv)); KVM active on U’s refreshed L1 image `1d1d9af62b94`: **17,869 load candidates**, **8 exact verdict reuses**, **17,861 new candidates** ([load-start CSV](../../docs/history/wk-runs/wk-20261011T235356Z-load-start.csv)); final named verdicts/closure pending.
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +5 (5 gained/0 lost); own-body admitted -10 (6 gained/16 lost); closure-complete -8 (5 gained/13 lost). No per-rule attribution.
 

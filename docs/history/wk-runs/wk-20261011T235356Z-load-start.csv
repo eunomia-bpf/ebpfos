@@ -1,0 +1,16 @@
+scope,metric,value
+joined preparation / load start,compiled_originals,17650
+joined preparation / load start,original_denominator,20965
+joined preparation / load start,compiled_auxiliary,484
+joined preparation / load start,compiled_total,18134
+joined preparation / load start,load_candidates,17869
+joined preparation / load start,cached_complete_triplets,8
+joined preparation / load start,new_kvm_candidates,17861
+joined preparation / load start,observed_completed_batch,results/wk-20261011T235356Z/kvm/0.tar.gz
+joined preparation / load start,observed_complete_triplets,128
+joined preparation / load start,guest_cpus,4
+joined preparation / load start,guest_memory_mb,4096
+joined preparation / load start,observer_compiler_calls,0
+joined preparation / load start,observer_kvm_calls,0
+joined preparation / load start,whole_run_admission,pending
+joined preparation / load start,whole_run_closure,pending
