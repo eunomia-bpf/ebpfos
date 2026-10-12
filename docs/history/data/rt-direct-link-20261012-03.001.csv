@@ -1,0 +1,39 @@
+member,line_in_preview,record,key,value
+rt-direct-link-20261012-03/provider-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/provider.bc"", ""-o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/provider.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/provider-emit.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/provider-emit.log.gz,1,field,mtriple,"bpf"","
+rt-direct-link-20261012-03/provider-emit.log.gz,1,field,mcpu,"v3"","
+rt-direct-link-20261012-03/provider-emit.log.gz,1,field,filetype,"obj"","
+rt-direct-link-20261012-03/caller-elf.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--sections"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/caller-elf.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/prepare-plugin.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-shared"", ""-fPIC"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so""], ""rc"": 0}"
+rt-direct-link-20261012-03/prepare-plugin.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/prepare-plugin.log.gz,1,field,std,"c++17"","
+rt-direct-link-20261012-03/prepare-plugin.log.gz,1,field,std,"c++17"","
+rt-direct-link-20261012-03/provider-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-direct-link-20261012-01/work/provider.bc"", ""-o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/provider.bc""], ""rc"": 0}"
+rt-direct-link-20261012-03/provider-prepare.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/provider-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so"","
+rt-direct-link-20261012-03/provider-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-direct-link-20261012-03/linked-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/linked.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/linked-disassembly.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/caller-prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-direct-link-20261012-01/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.bc""], ""rc"": 0}"
+rt-direct-link-20261012-03/caller-prepare.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/caller-prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so"","
+rt-direct-link-20261012-03/caller-prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-direct-link-20261012-03/caller-emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.bc"", ""-o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/caller-emit.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/caller-emit.log.gz,1,field,mtriple,"bpf"","
+rt-direct-link-20261012-03/caller-emit.log.gz,1,field,mcpu,"v3"","
+rt-direct-link-20261012-03/caller-emit.log.gz,1,field,filetype,"obj"","
+rt-direct-link-20261012-03/provider-elf.log.gz,1,observation,text,"{""argv"": [""llvm-readelf-18"", ""--symbols"", ""--sections"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/provider.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/provider-elf.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03/standard-link.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-direct-link-20261012-01/work/elf-link"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/linked.o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/provider.o"", ""/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.o""], ""rc"": 0}"
+rt-direct-link-20261012-03/standard-link.log.gz,1,json_log_field,rc,0
+rt-direct-link-20261012-03:artifact-counts,0,json,regular_files,19
+rt-direct-link-20261012-03:artifact-counts,0,json,member_bytes,18488370
+rt-direct-link-20261012-03:artifact-counts,0,json,extensions..gz,13
+rt-direct-link-20261012-03:artifact-counts,0,json,extensions..bc,2
+rt-direct-link-20261012-03:artifact-counts,0,json,extensions..o,3
+rt-direct-link-20261012-03:artifact-counts,0,json,extensions..so,1
+rt-direct-link-20261012-03:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
+rt-direct-link-20261012-03:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

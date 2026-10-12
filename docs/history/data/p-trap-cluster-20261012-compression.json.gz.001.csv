@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+p-trap-cluster-20261012-compression.json.gz,0,json,commit,a57ae64b2404bc672f50639815e4e6607bf245f0
+p-trap-cluster-20261012-compression.json.gz,0,json,archive,results/p-trap-cluster-20261012.tar.gz
+p-trap-cluster-20261012-compression.json.gz,0,json,files,3477
+p-trap-cluster-20261012-compression.json.gz,0,json,compressed_bytes,114318847
+p-trap-cluster-20261012-compression.json.gz,0,json,sha256,953b87603f099ea893a39f1f3fb89bbf12d2b08b404d62442d4ec833edcc0cd7
+p-trap-cluster-20261012-compression.json.gz,0,json,raw_deleted_after_pushed_analysis_and_csv,true
+p-trap-cluster-20261012-compression.json.gz,0,json,initial_verification,"getmembers followed by extraction in filesystem traversal order; stopped with SIGTERM, exit 143"
+p-trap-cluster-20261012-compression.json.gz,0,json,interruption_helper,its command-text selector also matched its own bash; helper ended with exit 143
+p-trap-cluster-20261012-compression.json.gz,0,json,final_verification,one r|gz traversal; all 3477 file hashes equal retained raw before deletion
+p-trap-cluster-20261012-compression.json.gz,0,json,cause_inference,Random backward seeks in a gzip archive repeatedly decode earlier data; command-text matching can match the selector itself.
+p-trap-cluster-20261012-compression.json.gz:artifact-counts,0,json,regular_files,1
+p-trap-cluster-20261012-compression.json.gz:artifact-counts,0,json,member_bytes,500
+p-trap-cluster-20261012-compression.json.gz:artifact-counts,0,json,extensions..gz,1
