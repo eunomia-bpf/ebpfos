@@ -193,6 +193,30 @@ def prune(results, publisher=None):
         return _prune_locked(results, publisher)
 
 
+def retire_published_payload(directory, keep=()):
+    """Caller has pushed the analysis/extract; retain only consumed inputs."""
+    directory = Path(directory); removed = []
+    for path in list(directory.iterdir()):
+        if path.name in keep: continue
+        if path.name == 'kvm' and path.is_dir():
+            for member in list(path.iterdir()):
+                if member.name.endswith('.serial.gz'):
+                    with gzip.open(member, 'rb') as stream: command = stream.readline()
+                    temporary = member.with_suffix('.tmp')
+                    temporary.write_bytes(gzip.compress(command, mtime=0))
+                    temporary.replace(member)
+                    continue
+                if member.is_dir(): shutil.rmtree(member)
+                else: member.unlink()
+                removed.append(str(member))
+            continue
+        if path.is_dir(): shutil.rmtree(path)
+        else: path.unlink()
+        removed.append(str(path))
+    if not any(directory.iterdir()): directory.rmdir()
+    return removed
+
+
 def _prune_locked(results, publisher):
     completed = []
     for directory in sorted(results.glob('wk-*')):
@@ -240,25 +264,6 @@ def _prune_locked(results, publisher):
             table.write_bytes(comparison_table(table.read_bytes(), ('function', *VERDICT_FIELDS)))
         # Only legacy verdict-key migration reads an origin raw file: the
         # compressed QEMU serial command containing the actual CPU/RAM limits.
-        for path in list(directory.iterdir()):
-            if boundary and path.name in boundary_inputs and path.name != 'auxiliary-functions.jsonl.gz':
-                continue
-            if path.name == 'kvm' and path.is_dir():
-                for member in list(path.iterdir()):
-                    if member.name.endswith('.serial.gz'):
-                        # Migration consumes only the actual QEMU argv line.
-                        # The published verifier triplets live in CAS records.
-                        with gzip.open(member, 'rb') as stream: command = stream.readline()
-                        temporary = member.with_suffix('.tmp')
-                        temporary.write_bytes(gzip.compress(command, mtime=0))
-                        temporary.replace(member)
-                        continue
-                    if member.is_dir(): shutil.rmtree(member)
-                    else: member.unlink()
-                    removed.append(str(member))
-                continue
-            if path.is_dir(): shutil.rmtree(path)
-            else: path.unlink()
-            removed.append(str(path))
-        if not any(directory.iterdir()): directory.rmdir()
+        keep = boundary_inputs - {'auxiliary-functions.jsonl.gz'} if boundary else ()
+        removed.extend(retire_published_payload(directory, keep))
     return removed

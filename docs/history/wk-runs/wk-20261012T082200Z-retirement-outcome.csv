@@ -1,0 +1,9 @@
+metric,value,unit,raw_source
+record_shards_moved,128,shards,record-migration.json.gz
+record_files_moved,822679,files,record-migration.json.gz
+record_workspace_allocation_released,3726999552,bytes,record-migration.json.gz
+local_history_before,192190337,bytes,local-history-compaction.json.gz
+local_history_after,4098031,bytes,local-history-compaction.json.gz
+legacy_serial_tails_released,87994368,bytes,serial-tail-retirement.json.gz
+scoped_retention_tests_passed,26,host tests,scoped-retention-tests.log.gz
+shared_disk_used,83.84318915558029,percent,second-checkpoint.json.gz

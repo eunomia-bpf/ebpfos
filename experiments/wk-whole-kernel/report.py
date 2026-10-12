@@ -718,10 +718,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     header += '\n\n'
     header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
         f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
-        f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
-        f'per-function table and subprogram verdicts alongside compressed KVM logs. '
-        'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
-        'then retire published payloads; compressed cache/replay inputs and compact named comparison tables remain.\n\n'
+        f'Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/{run.name}.tar.gz`; '
+        'actual compiler/KVM payloads remain in compressed P9 records. '
+        'After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.\n\n'
         f'Rerun: `{rerun_command(identity)}`.')
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'

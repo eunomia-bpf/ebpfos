@@ -7,6 +7,23 @@ import json,gzip
 
 
 class HubChecks(unittest.TestCase):
+    def test_published_scope_retains_board_comparison_and_guest_command(self):
+        from retention import retire_published_payload
+        with tempfile.TemporaryDirectory() as tmp:
+            raw=Path(tmp)/'scope';(raw/'kvm').mkdir(parents=True)
+            hub_checks.packed(raw/'result.json.gz',{'rows':[{'function':'hub','compiled':True}]})
+            hub_checks.packed(raw/'hub-comparison.json.gz',{'delta':{'compiled':0}})
+            (raw/'per-function.jsonl.gz').write_bytes(gzip.compress(b'published table'))
+            (raw/'kvm/0.tar.gz').write_bytes(b'published duplicate triplets')
+            command=b'{"argv":["qemu","-smp","4","-m","4096"]}\n'
+            (raw/'kvm/0.serial.gz').write_bytes(gzip.compress(command+b'published serial tail\n'))
+            retire_published_payload(raw,keep={'result.json.gz','hub-comparison.json.gz'})
+            self.assertEqual(hub_checks.read(raw/'result.json.gz')['rows'][0]['function'],'hub')
+            self.assertEqual(hub_checks.read(raw/'hub-comparison.json.gz')['delta']['compiled'],0)
+            self.assertEqual(gzip.decompress((raw/'kvm/0.serial.gz').read_bytes()),command)
+            self.assertFalse((raw/'per-function.jsonl.gz').exists())
+            self.assertFalse((raw/'kvm/0.tar.gz').exists())
+
     def test_only_hubs_and_real_reachable_definitions_are_selected(self):
         root=next(iter(hub_checks.HUBS))
         graph={root:dict(callees='real_callee,missing_binding'),
