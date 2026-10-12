@@ -114,6 +114,30 @@ define i64 @caller() { ret i64 0 }
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(table.read_text(),'id\tcallees\n1\tasm_exc_invalid_op,exc_invalid_op\n')
 
+    def test_linked_exception_records_keep_each_handler(self):
+        # LLVM linking retains private records from separate source units.
+        # Alignment can put NUL padding between their terminated strings.
+        first=self.base/'first.ll'
+        first.write_text('''target triple="bpf"
+@first=private constant [35 x i8] c"asm_exc_invalid_op\\0Aexc_invalid_op\\0A\\00", section ".ebpfos.exceptions", align 8
+@llvm.compiler.used=appending global [1 x ptr] [ptr @first], section "llvm.metadata"
+define i64 @caller() { ret i64 0 }
+''')
+        second=self.base/'second.ll'
+        second.write_text('''target triple="bpf"
+@second=private constant [16 x i8] c"exc_page_fault\\0A\\00", section ".ebpfos.exceptions", align 8
+@llvm.compiler.used=appending global [1 x ptr] [ptr @second], section "llvm.metadata"
+define i64 @other() { ret i64 1 }
+''')
+        source=self.base/'linked-exceptions.bc'
+        subprocess.run(['llvm-link-18',first,second,'-o',source],check=True)
+        obj=self.base/'linked-exceptions.o'
+        subprocess.run(['llc-18','-filetype=obj',source,'-o',obj],check=True)
+        result,table=self.query(obj)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(table.read_text(),
+            'id\tcallees\n1\tasm_exc_invalid_op,exc_invalid_op,exc_page_fault\n')
+
     def test_union_retains_source_binding_and_unknown_target_obligations(self):
         with patch.object(run, 'CACHE', None):
             joined = self.retain()
