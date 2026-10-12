@@ -6,22 +6,22 @@
       "measurement": {
         "admitted": false,
         "compiled": false,
-        "compiler_cause": "assembly: opcode=STAC; effect instruction requires its lowering: STAC",
-        "compiler_diagnostic": "opcode=STAC; effect instruction requires its lowering: STAC",
-        "compiler_message": "error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user",
+        "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
+        "compiler_diagnostic": "opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
+        "compiler_message": "error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in _copy_from_user at line 5116026",
         "compiler_stage": "assembly-requirements",
         "function": "_copy_from_user",
         "id": 15345,
         "input_ir_hash": "8d5568b4e41886485a640b6fb82b1395950c94b92875b508fecf28e3d7068291",
         "instructions": null,
-        "normalized_cause": "assembly: opcode=STAC; effect instruction requires its lowering: STAC",
+        "normalized_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
         "own_body_verdict": "not_compiled",
         "shared_state_external": true,
         "verification": "not_compiled"
       },
       "own_body_verdict": "not compiled",
       "owner": "P",
-      "reason": "assembly: opcode=STAC; effect instruction requires its lowering: STAC"
+      "reason": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
     },
     {
       "compiled": true,
@@ -34,7 +34,7 @@
         "compiler_stage": "compiled",
         "function": "copy_from_kernel_nofault",
         "id": 11038,
-        "input_ir_hash": "f32d8588d1cac6682838160cd53fb9f4a20255d12575f4dc7c8124cba0cc94b8",
+        "input_ir_hash": "40c0e5f300597c021529bac52d7b3cb6055093e6be6358719b5e81b0b7c052fa",
         "instructions": 91,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
@@ -130,7 +130,7 @@
         "compiler_stage": "compiled",
         "function": "_prb_read_valid",
         "id": 5300,
-        "input_ir_hash": "3ab741a1fd04f6eaf1e019386d7810abfb7d9d10d1aff0f3aa1febf6eb5afdf7",
+        "input_ir_hash": "5c460b69ad8d54a2489c008b2fe1d2fe9cad09c60f18291b003f3c1d22ce0869",
         "instructions": 205,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
@@ -147,5 +147,5 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "note": "Pushed rules `84dc44052c93`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T235651397622Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "note": "Pushed rules `91c220c2cd6a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T001130912630Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
 }

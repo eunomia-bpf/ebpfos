@@ -3,13 +3,13 @@
 <!-- WK HUB BOARD -->
 | Hub | Compiled | Own body | Current blocking reason | Owner |
 |---|---|---|---|---|
-| `_copy_from_user` | no | not compiled | assembly: opcode=STAC; effect instruction requires its lowering: STAC | P |
+| `_copy_from_user` | no | not compiled | assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 | P |
 | `copy_from_kernel_nofault` | yes | not checked | linked assembly: typed CPU/context storage binding required | V (U storage) |
 | `__ebpfos_bound_apic_call_read` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | no | not compiled | assembly: typed CPU/context storage binding required | U |
 | `_prb_read_valid` | yes | not checked | linked assembly: typed CPU/context storage binding required | U |
-Pushed rules `84dc44052c93`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T235651397622Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `91c220c2cd6a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T001130912630Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation uses U’s refreshed L1 image `1d1d9af62b94`; verdicts/closure pending ([analysis/CSV](../../docs/history/wk-runs/wk-20261011T235356Z.md)). Partial snapshot: 10,099/12,060 observed originals emit; 8,905 unobserved ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-partial-compilation.csv)).
