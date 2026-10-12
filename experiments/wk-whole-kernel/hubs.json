@@ -6,63 +6,56 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "a528cdec4f3e3b5dff21750bcc4813c1a648c773aa6ff86dcffce3bc46b39480",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
-        "failed_subprogram": "_copy_from_user",
+        "errno": 22,
+        "failed_subprogram": null,
         "function": "_copy_from_user",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "e7110c6f0ea91055e30658a5819b2b6a6071e641c46769e65f821342a88cd1f1",
+        "input_ir_hash": "9f146a6cff5795c817fd59e0674658452d6adcdb1ca44e8b744a91d284d6c171",
         "instructions": 37,
-        "load_instructions": 208,
+        "load_instructions": 206,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "pointer_provenance",
-        "load_verifier_instruction": 33,
-        "load_verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
+        "load_verifier_class": "btf_prototype",
+        "load_verifier_instruction": 7,
+        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
         "loaded_global_bodies_not_admitted": [
           "_copy_from_user",
           "rep_movs_alternative"
         ],
-        "normalized_cause": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",
-        "own_body_evidence": {
-          "function": "_copy_from_user",
-          "instruction": 33,
-          "load_id": 15345,
-          "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
-          "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
-          "subprogram": 1,
-          "verdict": "rejected"
-        },
-        "own_body_verdict": "rejected",
-        "rc": -13,
+        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
+        "own_body_verdict": "not_checked",
+        "preparation_cache_key": "d89e81ccc9cbcef012bb6310f6d84cf451d424873e12d1973f860c8310c13172",
+        "preparation_cached": true,
+        "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [
-          {
-            "function": "_copy_from_user",
-            "instruction": 33,
-            "message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first",
-            "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
-            "subprogram": 1,
-            "verdict": "rejected"
-          }
-        ],
-        "verdict_cache_key": "22b23125b3a1fabc42e4245a649f73e7784384073a4f87d113b164bb5cc2ed0e",
-        "verification": "verifier_failure",
-        "verifier_class": "pointer_provenance",
-        "verifier_instruction": 33,
-        "verifier_log_bytes": 28692,
+        "subprogram_verdicts": [],
+        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 15345,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
+        "verification": "not_checked",
+        "verifier_class": "load_entry",
+        "verifier_instruction": null,
+        "verifier_log_bytes": 21465,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "not checked",
       "owner": "P",
-      "reason": "pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
     },
     {
       "compiled": true,
@@ -70,64 +63,57 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "f7afe2e2d494995f339c86700cb3c66c0571358b29248d5fc8d15c800f566698",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T101926493947Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 13,
-        "failed_subprogram": "copy_from_kernel_nofault",
+        "errno": 22,
+        "failed_subprogram": null,
         "function": "copy_from_kernel_nofault",
         "global_functions": 0,
         "global_root_verified": false,
         "id": 11038,
-        "input_ir_hash": "e4539f70106f59b1eefffdd91e42fd2470b13e5a3fe5b098385885040e9598ac",
+        "input_ir_hash": "25aed0f46811a1c8942cf865bcfd820ca7a4643fccdd11abcef5d57813783bf8",
         "instructions": 91,
-        "load_instructions": 126,
+        "load_instructions": 125,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "field_authority",
-        "load_verifier_instruction": 25,
-        "load_verifier_message": "pointer store: field authority missing for func#1 type=45204 off=2028 size=4",
+        "load_verifier_class": "btf_prototype",
+        "load_verifier_instruction": 7,
+        "load_verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22",
         "loaded_global_bodies_not_admitted": [
           "copy_from_kernel_nofault",
           "copy_from_kernel_nofault_allowed",
           "do_no_restart_syscall"
         ],
-        "normalized_cause": "field_authority: pointer store: field authority missing for func## type=# off=# size=#",
-        "own_body_evidence": {
-          "function": "copy_from_kernel_nofault",
-          "instruction": 25,
-          "load_id": 11038,
-          "message": "pointer store: field authority missing for func#1 type=45204 off=2028 size=4",
-          "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-          "subprogram": 1,
-          "verdict": "rejected"
-        },
-        "own_body_verdict": "rejected",
-        "rc": -13,
+        "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
+        "own_body_verdict": "not_checked",
+        "preparation_cache_key": "8b9f16adea832c492240ab8a085676d2b56cc7f3ed7f362ebf838dfb6a875017",
+        "preparation_cached": true,
+        "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
-        "subprogram_verdicts": [
-          {
-            "function": "copy_from_kernel_nofault",
-            "instruction": 25,
-            "message": "pointer store: field authority missing for func#1 type=45204 off=2028 size=4",
-            "raw_function": "__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74",
-            "subprogram": 1,
-            "verdict": "rejected"
-          }
-        ],
-        "verdict_cache_key": "9cee056ddc0217159d48aaa1830c8fefa48524b619c2bd52bcbba1937fde69b3",
-        "verification": "verifier_failure",
-        "verifier_class": "field_authority",
-        "verifier_instruction": 25,
-        "verifier_log_bytes": 19223,
+        "subprogram_verdicts": [],
+        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11038,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
+        "verification": "not_checked",
+        "verifier_class": "load_entry",
+        "verifier_instruction": null,
+        "verifier_log_bytes": 16044,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "pointer store: field authority missing for func#1 type=45204 off=2028 size=4"
+        "verifier_message": "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "not checked",
       "owner": "V (U storage)",
-      "reason": "field_authority: pointer store: field authority missing for func## type=# off=# size=#"
+      "reason": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#"
     },
     {
       "binding": {
@@ -339,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T100549790333Z",
-  "note": "Pushed rules `f7b211e648a8`; verifier image `b08eed32ca0a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T100549790333Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T102134564262Z",
+  "note": "Pushed rules `1d1e92e29693`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T102134564262Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 2 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
