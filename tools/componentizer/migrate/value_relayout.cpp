@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Recompile pointer-owned integer records and equal-extent local samples.
+// Recompile pointer-owned integer records and statically allocated local samples.
 // Packed loads/stores keep their widths; only their register representation
 // changes when retained fields move inside a machine word.
 #include "value_layout.h"
@@ -83,7 +83,8 @@ int main(int argc,char **argv) {
    for(auto &instruction:instructions(function))if(auto *debug=dyn_cast<DbgDeclareInst>(&instruction)) {
     auto found=ids.find(strip(debug->getVariable()->getType()));if(found==ids.end())continue;
     auto *allocation=dyn_cast<AllocaInst>(debug->getAddress());
-    if(!allocation || !allocation->isStaticAlloca() || old.size(found->second)!=next.size(plan.records.at(found->second)) ||
+    if(!allocation || !allocation->isStaticAlloca() || !isa<ConstantInt>(allocation->getArraySize()) ||
+       cast<ConstantInt>(allocation->getArraySize())->getZExtValue()!=1 ||
        dl.getTypeAllocSize(allocation->getAllocatedType()).getFixedValue()*8!=uint64_t(old.size(found->second)*8))
      throw std::runtime_error("local requires allocation relayout");
     roots.push_back({&function,allocation,found->second,plan.records.at(found->second),"local"});
@@ -95,6 +96,27 @@ int main(int argc,char **argv) {
   for(auto &global:module->globals()) {
    SmallVector<DIGlobalVariableExpression *,2> variables;global.getDebugInfo(variables);
    if(!variables.empty())throw std::runtime_error("global producer requires another relayout policy");
+  }
+  json::Array allocations;
+  for(auto &root:roots)if(root.kind=="local") {
+   auto *before=cast<AllocaInst>(root.value);unsigned lifetimes=0;
+   // Lifetime sizes are capacities of this complete local object, not field
+   // accesses. Unknown sizes cannot establish the allocation being changed.
+   for(auto *user:before->users())if(auto *intrinsic=dyn_cast<IntrinsicInst>(user))
+    if(intrinsic->getIntrinsicID()==Intrinsic::lifetime_start || intrinsic->getIntrinsicID()==Intrinsic::lifetime_end) {
+     auto *extent=dyn_cast<ConstantInt>(intrinsic->getArgOperand(0));
+     if(!extent || extent->getZExtValue()!=uint64_t(old.size(root.oldId)))throw std::runtime_error("unknown local lifetime extent");
+     intrinsic->setArgOperand(0,ConstantInt::get(extent->getType(),next.size(root.newId)));++lifetimes;
+    }
+   auto alignment=before->getAlign();
+   if(old.size(root.oldId)!=next.size(root.newId)) {
+    IRBuilder<> builder(before);
+    auto *after=builder.CreateAlloca(ArrayType::get(builder.getInt8Ty(),next.size(root.newId)),nullptr,before->getName()+".layout");
+    after->setAlignment(alignment);after->setDebugLoc(before->getDebugLoc());
+    before->replaceAllUsesWith(after);root.value=after;before->eraseFromParent();
+   }
+   allocations.push_back(json::Object{{"function",root.function->getName()},{"old_size",old.size(root.oldId)},
+    {"new_size",next.size(root.newId)},{"alignment",alignment.value()},{"lifetimes",lifetimes}});
   }
   json::Array accesses;unsigned packed=0;
   for(auto &root:roots) {
@@ -203,7 +225,7 @@ int main(int argc,char **argv) {
   if(verifyModule(*module,&errs()))throw std::runtime_error("invalid value-relayout IR");
   std::error_code error;raw_fd_ostream output(argv[6],error,sys::fs::OF_None);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
   e2::writeJson(argv[7],json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
-   {"from",a.version},{"to",z.version},{"roots",roots.size()},{"memory_accesses",accesses.size()},{"packed_permutations",packed},{"debug_fragments",fragments},{"accesses",std::move(accesses)}});
+   {"from",a.version},{"to",z.version},{"roots",roots.size()},{"memory_accesses",accesses.size()},{"packed_permutations",packed},{"debug_fragments",fragments},{"accesses",std::move(accesses)},{"allocations",std::move(allocations)}});
   return 0;
  }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
 }

@@ -142,3 +142,11 @@ interfaces keep the handover entry independent of the engine's owned layout.
 Eight resident-graph publications and 104 source calls match separate native
 KVM. This replaces the migration portion of the runtime with unchanged runtime
 layouts; replacing the remaining runtime or reclaiming code stays open.
+
+The [min/max sample-growth differential](../experiments/rt-component-runtime/growth-analysis.md)
+uses the same compiled migration transaction for unequal sample extents and
+array strides. The source compiler grows both local sample constructions and
+lifetimes before admission; generated typed migration transfers retained fields
+and zeroes destination padding. Complete storage and cancellation histories
+compare against separate native KVM. General object/reference discovery remains
+outside this private domain.

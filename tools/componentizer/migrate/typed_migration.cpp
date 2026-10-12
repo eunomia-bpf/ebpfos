@@ -49,16 +49,16 @@ int main(int argc,char **argv) {
       (field.size<64 && defaultValue>=(1ULL<<field.size)))throw std::runtime_error("default outside plain unsigned field");
     added=&field;continue;
    }
-   if(found->width || found->bits%8 || found->bits+found->size>a.size*8 || found->size!=field.size)
+   if(found->width || found->bits%8 || found->bits+found->size>a.size*8)
     throw std::runtime_error("retained field needs another conversion policy");
    valueType(old,found->id);valueType(next,field.id);
-   if(found->type==field.type)copies.push_back({*found,field});
+   if(found->type==field.type && found->size==field.size)copies.push_back({*found,field});
    else {
     auto plan=value_layout::make(old,found->id,next,field.id);
     for(auto &leaf:plan.leaves){leaf.path="."+field.name+leaf.path;leaf.before+=found->bits/8;leaf.after+=field.bits/8;converted.push_back(leaf);}
    }
   }
-  if(!added || copies.size()+std::count_if(z.fields.begin(),z.fields.end(),[&](auto &f){return std::any_of(a.fields.begin(),a.fields.end(),[&](auto &af){return af.name==f.name && af.type!=f.type;});})!=a.fields.size() || a.version==z.version)throw std::runtime_error("incomplete changed-layout correspondence");
+  if(!added || copies.size()+std::count_if(z.fields.begin(),z.fields.end(),[&](auto &f){return std::any_of(a.fields.begin(),a.fields.end(),[&](auto &af){return af.name==f.name && (af.type!=f.type || af.size!=f.size);});})!=a.fields.size() || a.version==z.version)throw std::runtime_error("incomplete changed-layout correspondence");
   // Reject overlapping fields in both directions before emitting any store.
   for(auto *layout:{&a,&z})for(unsigned i=0;i<layout->fields.size();++i)for(unsigned j=0;j<i;++j) {
    auto &x=layout->fields[i];auto &y=layout->fields[j];

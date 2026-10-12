@@ -23,12 +23,13 @@ def main():
     parser.add_argument('--recovery',choices=('counterexample','fixed','journal-counterexample','journal-fixed'))
     parser.add_argument('--prefix-layout',action='store_true')
     parser.add_argument('--reorder-layout',action='store_true')
+    parser.add_argument('--grow-samples',action='store_true')
     parser.add_argument('--runtime-handover',action='store_true')
     parser.add_argument('--global-import-controls',action='store_true')
     parser.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
     parser.add_argument('--source-run',type=Path,default=ROOT/'results/rt-packed-reorder-20261012-03')
     parser.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
-    args=parser.parse_args();args.prefix_layout |= args.reorder_layout;out=args.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+    args=parser.parse_args();args.reorder_layout |= args.grow_samples;args.prefix_layout |= args.reorder_layout;out=args.out.resolve();out.mkdir();work=out/'work';work.mkdir()
     link=ROOT/'tools/componentizer/component_link';migrate=ROOT/'tools/componentizer/migrate'
     units=('execution','drain','link','effects','execution_effects')+(() if args.runtime_handover else ('migration',))
     try:
@@ -48,6 +49,7 @@ def main():
         includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];library=args.kernel_build.parent/'source/tools/lib/bpf/libbpf.a'
         layout_flags=['-DRT_LAYOUT_PREFIX'] if args.prefix_layout else []
         if args.reorder_layout:layout_flags.append('-DRT_LAYOUT_REORDER')
+        if args.grow_samples:layout_flags.append('-DRT_LAYOUT_GROW')
         if args.runtime_handover:layout_flags.append('-DRT_LAYOUT_HANDOVER')
         transform='value-relayout' if args.reorder_layout else 'append-layout'
         transform_extra=['reserved'] if args.reorder_layout else []
@@ -172,7 +174,7 @@ def main():
         command(out,['clang-18','--version'],'compiler-version');image=args.kernel_build/'arch/x86/boot/bzImage'
         packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
             compiler=record['compiler'],stages=record['lowering_stages'],source_run=str(args.source_run),
-            runtime_handover=args.runtime_handover, recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
+            runtime_handover=args.runtime_handover, recovery=args.recovery, prefix_layout=args.prefix_layout, reorder_layout=args.reorder_layout, grow_samples=args.grow_samples, native_oracle='original selected Linux record/algorithm with native-only member copying' if args.prefix_layout else 'separately compiled layout graph', scope='Three private min/max objects, two resident typed graphs, BTF '+('prefix' if args.prefix_layout else 'tail')+' addition, generated forward/checked inverse and compiled journal publication.'),indent=2).encode())
         path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes())
         spec=importlib.util.spec_from_file_location('layout_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
         for mode in ('native','compiled'):

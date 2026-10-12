@@ -5,7 +5,13 @@
 /* The new field defaults to zero; reverse migration refuses another value.
  * Prefix placement also moves every retained sample by eight bytes. */
 #ifdef RT_LAYOUT_REORDER
-struct minmax_sample_v2 { unsigned int v,t; };
+struct minmax_sample_v2 {
+ unsigned int v,t;
+#ifdef RT_LAYOUT_GROW
+ /* Reserve trailing storage without adding a source-visible value. */
+ unsigned long long :64;
+#endif
+};
 struct minmax_v2 { unsigned long long reserved; struct minmax_sample_v2 s[3]; };
 #elif defined(RT_LAYOUT_PREFIX)
 struct minmax_v2 { unsigned long long reserved; struct minmax_sample s[3]; };

@@ -12,7 +12,7 @@ must supply the argument-owned typed closure; this is not general origin or
 kernel-wide layout-user discovery. Both member order and offsets follow new BTF.
 `typed_migration.cpp` generates C with actual record parameters and member
 selectors from BTF for pointer-free retained values and one explicitly defaulted
-addition. Retained arrays/records with changed field order are matched recursively
+addition. Retained arrays/records with changed field order or extents are matched recursively
 and emitted as named integer-leaf assignments with offset assertions; unchanged
 representations keep whole-member copies. Its reverse checks the current added field against the declared
 default before any target write. Caller-owned storage must be disjoint and
@@ -193,7 +193,7 @@ preserve abstract state. No source admission or component-switching credit.
 
 
 `value_relayout.cpp` handles named pointer-owned integer records/arrays and
-same-size local record allocations. `value_layout.h` derives recursive retained
+complete static local record allocations, including changed extents. `value_layout.h` derives recursive retained
 leaf correspondence from BTF; signedness/width, array counts and member identity
 must match. The caller declares one new unsigned field by name. Constant memory
 accesses must cover complete leaves which still occupy one contiguous group of
@@ -202,8 +202,8 @@ packed register bits, rather than splitting wide accesses. It updates local
 construction, formal types, member order/offsets and debug fragments together.
 Direct calls pass the unchanged complete object base to changed formals.
 Globals, escapes, dynamic addresses, pointer-valued accesses, by-value signatures
-and local allocation growth are refused. This is a little-endian, supplied typed
-closure; it is not arbitrary producer/user discovery or allocation relayout.
+and dynamic or multi-object local allocations are refused. This is a little-endian,
+supplied typed closure; it is not arbitrary producer/user discovery.
 
 [RT's packed-field KVM differential](../../../experiments/rt-component-runtime/packed-analysis.md)
 swaps Linux min/max sample fields with 51 original memory accesses, including
@@ -211,3 +211,16 @@ swaps Linux min/max sample fields with 51 original memory accesses, including
 unmodified native algorithm. Prefix/tail regressions also pass. The actual source
 IR retains every original access width; execution and host checks remain bounded
 evidence, not a general proof over all layouts or concurrent atomic operations.
+
+
+[RT's sample-growth differential](../../../experiments/rt-component-runtime/growth-analysis.md)
+grows sample storage and array stride from 8 to 16 bytes. The parent grows from
+24 to 56 bytes, including the existing added field and reordered sample members.
+BTF supplies separate source/destination strides for six retained integer leaves.
+The source pass grows both complete static local sample allocations, keeps their
+alignment, and changes exact lifetime start/end extents with their capacity.
+Unknown lifetime sizes refuse. Original memory access widths remain unchanged;
+trailing padding has no source-visible value in this closure. Forward migration
+zeros destination padding, and reverse migration checks the added field before
+writing. Escaped references, general allocators and by-value ABI changes remain
+outside this supplied closure.

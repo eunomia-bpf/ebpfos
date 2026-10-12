@@ -143,3 +143,20 @@ reordered member names. Four syscall roots admit and execute against that one
 storage domain. Runtime publication compares the actual migration entry's BTF,
 including the owned domain version, as well as typed caller links. This is scoped
 to the supported source descriptions, not discovery of arbitrary global users.
+
+
+## Changed sample capacity and construction, October 12
+
+[RT's sample growth](../../experiments/rt-component-runtime/growth-analysis.md)
+changes array stride as well as member offsets. Retained fields can occupy
+unequal container extents: recursively matching their names and integer types
+uses each layout's stride, while a whole-field byte copy requires equal size
+and representation. The two source local samples also need new capacity and
+matching lifetime extents. Rewriting only their field addresses would leave
+construction and debug descriptions inconsistent with the changed helper type.
+The pass keeps complete object bases and original memory widths, grows each
+single static allocation, and changes its exact lifetime sizes. Unknown extents
+or unsupported users refuse. Trailing padding carries no named source value;
+the source closure does not observe it. This handles these private construction
+sites, not escaping objects, general allocators or the full type-user census.
+The design and switching obligations remain the rule location.

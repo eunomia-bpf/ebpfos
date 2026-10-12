@@ -290,3 +290,20 @@ python3 experiments/rt-component-runtime/extract_handover.py \
 The handover runner also checks real external-data ELF imports: a matching
 record binds; an equal-size reordered record refuses before loading. Canonical
 inputs remain in place and the two runtime variants use the same actual storage.
+
+
+The [sample-growth measurement](growth-analysis.md) grows each sample's storage
+and array stride to 16 bytes. Both Linux local sample allocations and their
+lifetimes change with the parent; all 51 original memory widths remain. Six
+retained fields migrate by BTF correspondence into a 56-byte parent. The normal
+and cancellation histories compare complete storage against separate native
+KVM using the original Linux algorithm. This closes these private construction
+sites; arbitrary allocators and escaped references remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --out results/rt-sample-growth-NEW
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery fixed --out results/rt-sample-growth-recovery-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --out results/rt-sample-growth-regression-NEW
+python3 experiments/rt-component-runtime/extract_growth.py --run results/rt-sample-growth-NEW \
+  --recovery results/rt-sample-growth-recovery-NEW --regression results/rt-sample-growth-regression-NEW
+```
