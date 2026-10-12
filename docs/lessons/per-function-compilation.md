@@ -219,3 +219,7 @@ input before source-write analysis had supplied it; that assertion was removed,
 while controls with actual declarations still check their preservation. Raw
 `results/v-linked-call-abi-20261011.tar.gz` retains the failed host assertion.
 WK alone supplies the subsequent whole-image admission delta.
+
+## Optional preparation receipts in completed readbacks, 2026-10-12
+
+The [closed-root failed-load readback/CSV](../history/wk-runs/wk-20261011T210138Z-closed-failed-load-readback.md) retains an actual host `KeyError`: a completed table row need not carry the optional terminal preparation cache key. The first control recovered seven exact objects before indexing that absent field. The corrected control recovers 12/13 objects, recomputes their actual full verdict keys, and finds named admissions for all 20 loaded global-body instances despite later load failures. It records the remaining row as unavailable for this ELF check; no fabricated helper success or verdict/count change follows. Failure, correction and all outcomes remain compressed in the cited raw directory.

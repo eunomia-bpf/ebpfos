@@ -1,0 +1,14 @@
+function,own_body,closure_complete,load_verification,readback_status,loaded_global_body_instances,unchecked_global_instances,exact_verdict_key,compiler_calls,kvm_calls,raw_source
+copy_bootdata,admitted,True,verifier_failure,exact ELF globals admitted,2,0,True,0,0,closed-failed-load-readback/result.json.gz
+ioperm_get,admitted,True,verifier_failure,exact ELF globals admitted,3,0,True,0,0,closed-failed-load-readback/result.json.gz
+topology_reset_possible_cpus_up,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+intel_detect_tlb,admitted,True,verifier_failure,exact ELF globals admitted,2,0,True,0,0,closed-failed-load-readback/result.json.gz
+get_MP_intsrc_index,admitted,True,verifier_failure,exact ELF globals admitted,4,0,True,0,0,closed-failed-load-readback/result.json.gz
+find_irq_entry,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+scale64_check_overflow,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+reg_bounds_sync,admitted,True,verifier_failure,optional terminal preparation key absent,,,,0,0,closed-failed-load-readback/result.json.gz
+tnum_sbin,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+__initstub__kmod_trampoline__545_1424_init_trampolines7,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+calculate_normal_threshold,admitted,True,verifier_failure,exact ELF globals admitted,2,0,True,0,0,closed-failed-load-readback/result.json.gz
+conv_uni_to_8bit,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
+ucs_get_fallback,admitted,True,verifier_failure,exact ELF globals admitted,1,0,True,0,0,closed-failed-load-readback/result.json.gz
