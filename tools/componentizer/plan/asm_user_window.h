@@ -4,6 +4,7 @@
 #include "asm_user_window_opcode.h"
 #include "asm_object_assembler.h"
 #include "koperation_emitter.h"
+#include "llvm/IR/Dominators.h"
 
 namespace asm_lifter {
 // Decode the configured alternative, including empty originals. Template
@@ -63,41 +64,94 @@ inline bool userWindowStackRegister(const CallBase &call) {
 
 // The token means only that a matching CLAC is owed. It does not save entry
 // flags, assert ambient AC=1, or turn any address into ordinary kernel memory.
-// Keep the initial implementation local: one nonnested source basic block,
-// no real C call or escaping path. Other forms retain their source assembly.
+// One opener must dominate the entire region and every close. A source loop
+// may carry the same token, but no exit, nested opener or ordinary C call may
+// escape its matching cleanup. Closed incoming paths cannot share that token.
 inline unsigned liftUserWindows(Function &function,const MachineFeatures *features) {
   unsigned openId=koperation_data::descriptorId(*function.getParent(),"user_access_open");
   unsigned closeId=koperation_data::descriptorId(*function.getParent(),"user_access_close");
   if (!openId || !closeId) return 0;
-  SmallVector<std::pair<CallBase *,CallBase *>> pairs;
-  for (auto &block:function) {
-    CallBase *open=nullptr;
-    bool nested=false;
-    for (auto &instruction:block) {
-      auto *call=dyn_cast<CallBase>(&instruction);
-      if (!call) continue;
+  if (function.isDeclaration()) return 0;
+  DominatorTree dominance(function);
+  DenseMap<CallBase *,std::string> transitions;
+  SmallVector<CallBase *> opens;
+  for (auto &block:function) for (auto &instruction:block)
+    if (auto *call=dyn_cast<CallBase>(&instruction)) {
       std::string opcode=userWindowOpcode(*call,features);
-      if (opcode=="STAC") {
-        if (open) nested=true;
-        else open=call;
-      } else if (opcode=="CLAC") {
-        if (open && !nested) pairs.emplace_back(open,call);
-        open=nullptr;nested=false;
-      } else if (open && !call->isInlineAsm() && !isa<DbgInfoIntrinsic>(call) &&
-          !userWindowStackRegister(*call)) {
-        // No assumption that an ordinary source C ABI preserves AC.
-        open=nullptr;nested=true;
-      }
+      if (!opcode.empty()) transitions[call]=opcode;
+      if (opcode=="STAC") opens.push_back(call);
     }
+  struct Region {CallBase *open;SmallVector<CallBase *> closes;};
+  SmallVector<Region> regions;
+  for (auto *open:opens) {
+    // A matching pair inside an unmatched outer window is still nested.
+    // Inspect every incoming path back to its latest transition or entry.
+    SmallVector<std::pair<BasicBlock *,Instruction *>> incoming{
+        {open->getParent(),open->getPrevNode()}};
+    SmallPtrSet<Instruction *,32> beforeSeen;
+    bool valid=true;
+    while (!incoming.empty() && valid) {
+      auto [block,begin]=incoming.pop_back_val();
+      if (begin && !beforeSeen.insert(begin).second) continue;
+      bool closed=false;
+      for (auto *instruction=begin;instruction;instruction=instruction->getPrevNode())
+        if (auto *call=dyn_cast<CallBase>(instruction)) {
+          auto transition=transitions.find(call);
+          if (transition==transitions.end()) continue;
+          if (transition->second=="STAC") {valid=false;break;}
+          closed=true;break;
+        }
+      if (valid && !closed)
+        for (auto *previous:predecessors(block))
+          incoming.push_back({previous,previous->getTerminator()});
+    }
+    if (!valid) continue;
+    Region region{open,{}};
+    SmallVector<Instruction *> work{open->getNextNode()};
+    SmallPtrSet<Instruction *,32> seen;
+    while (!work.empty() && valid) {
+      Instruction *begin=work.pop_back_val();
+      if (!begin || !seen.insert(begin).second) continue;
+      // Also exclude an edge that re-enters the opener's block before it.
+      if (!dominance.dominates(open,begin)) {valid=false;break;}
+      bool closed=false;
+      for (Instruction *instruction=begin;instruction;instruction=instruction->getNextNode()) {
+        auto *call=dyn_cast<CallBase>(instruction);
+        if (call) {
+          auto transition=transitions.find(call);
+          StringRef opcode=transition==transitions.end()?StringRef{}:transition->second;
+          if (opcode=="STAC") {valid=false;break;}
+          if (opcode=="CLAC") {
+            if (!dominance.dominates(open,call)) {valid=false;break;}
+            region.closes.push_back(call);closed=true;break;
+          }
+          if (!call->isInlineAsm() && !isa<DbgInfoIntrinsic>(call) &&
+              !userWindowStackRegister(*call)) {valid=false;break;}
+        }
+      }
+      if (!valid || closed) continue;
+      auto *terminator=begin->getParent()->getTerminator();
+      // Only explicit source branch/switch edges carry the token. Return,
+      // unreachable and EH exits retain their original unlowered window.
+      if (!isa<BranchInst>(terminator) && !isa<SwitchInst>(terminator) &&
+          !isa<CallBrInst>(terminator)) {valid=false;break;}
+      for (auto *next:successors(begin->getParent())) work.push_back(&next->front());
+    }
+    if (valid && !region.closes.empty()) regions.push_back(std::move(region));
   }
-  for (auto [open,close]:pairs) {
+  unsigned pairs=0;
+  for (auto &region:regions) {
+    auto *open=region.open;
     IRBuilder<> begin(open);begin.SetCurrentDebugLocation(open->getDebugLoc());
     Value *word=koperation_data::emitKoperation(begin,openId,openId,{},64,true);
     Value *token=begin.CreateIntToPtr(word,begin.getPtrTy(),"user.window.owed");
-    IRBuilder<> end(close);end.SetCurrentDebugLocation(close->getDebugLoc());
-    koperation_data::emitKoperation(end,closeId,closeId,{token},64,true);
-    open->eraseFromParent();close->eraseFromParent();
+    for (auto *close:region.closes) {
+      IRBuilder<> end(close);end.SetCurrentDebugLocation(close->getDebugLoc());
+      koperation_data::emitKoperation(end,closeId,closeId,{token},64,true);
+      close->eraseFromParent();++pairs;
+    }
+    open->eraseFromParent();
   }
-  return pairs.size();
+  return pairs;
 }
 } // namespace asm_lifter

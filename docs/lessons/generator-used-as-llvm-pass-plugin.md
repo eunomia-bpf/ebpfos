@@ -37,6 +37,14 @@ The [repository evidence rule](../../AGENTS.md) separates host preparation from 
 
 ## Notice it early
 
+The [October 12 CFG window family](../../experiments/p-asm-files/user-window-cfg-20261012.md)
+repeated this packaging trap with `asm-files-final.so`: it was the standalone
+file-lifter interface, built without `EBPFOS_ASM_BATCH_PLUGIN`, and opt reported
+`Plugin entry point not found` before any guest. Selecting the existing
+`asm-files-pass.so`, which exports `llvmGetPassPluginInfo`, lets the same
+family proceed. Raw `results/p-user-window-cfg-20261012.tar.gz` preserves the
+first attempt separately; a `.so` suffix does not establish the plugin role.
+
 Read the actual source interface and first failed command before replacing
 link flags or attributing failure to an instruction family. A generator's
 `main` and the missing plugin entry point describe different roles; a PIC

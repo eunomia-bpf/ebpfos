@@ -1,0 +1,84 @@
+scope,arm,subject,verdict,count_or_instructions,sha256,same_wk_input,executed_cases,key_data,raw_member_or_input
+original,before,__x64_sys_waitid,assembly-requirements,,6081f98d53192acce6e456d7390cd6de08e42986d8c0b432daf356fdfb15aaae,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in __x64_sys_waitid,originals/before/2947
+original,before,x64_setup_rt_frame,assembly-requirements,,2564be2f4748f19059e99a0d1fb748600c6df877da6a6ca3d6df578c8f9cae3c,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in x64_setup_rt_frame,originals/before/757
+original,before,get_futex_key,assembly-requirements,,5fb787eed5eddc98b8302ed12027d2d6bb1c956d716ebeae917d1852dde8ffcf,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in get_futex_key,originals/before/6639
+original,before,futex_lock_pi_atomic,assembly-requirements,,6199180d6f7762c15190fd868ebdf43e755faf8339e48c7596666c1982cbf568,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in futex_lock_pi_atomic,originals/before/6679
+original,before,handle_exit_race,assembly-requirements,,89a42203ea8e8e80763e5a21958f1a484f1b67aa51303a48e75f5a5bb08e46de,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in handle_exit_race,originals/before/6681
+original,before,fixup_pi_owner,assembly-requirements,,24ecdfba2cb3c71a2d6fb816e5fdbe4bd945042c4624bad3bf4ba73387c1e441,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in fixup_pi_owner,originals/before/6683
+original,before,futex_lock_pi,assembly-requirements,,f6975f4d863dcae881882ad4abd504e6ecfae6ad649fe788c76b1ec3a5c3f2a2,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in futex_lock_pi,originals/before/6684
+original,before,futex_wait_multiple_setup,assembly-requirements,,32484ae2931a20aa19a6f8200da37ee94f4bc5e0d53c42256f36bb2eb61b970e,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in futex_wait_multiple_setup,originals/before/6695
+original,before,fault_in_writeable,assembly-requirements,,c0711ffb63434b9243f48022b37519689f24aee0583afab91e9b7363774472b3,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in fault_in_writeable,originals/before/11895
+original,before,fault_in_readable,assembly-requirements,,69481472368bc12b0878c44c3ade57eb7665aa16861fecf082d797b48ce7a327,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in fault_in_readable,originals/before/11898
+original,before,futex_wait_setup,assembly-requirements,,09fbfd0e5aa24996158951ff006bcad2a3e767be083a38877432353be57638ca,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in futex_wait_setup,originals/before/6697
+original,before,fillonedir,assembly-requirements,,c794bd8a0254caa7e10f80979e1cb26feaee56b415e79b58f96beb069b6f938b,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in fillonedir,originals/before/13288
+original,before,filldir,assembly-requirements,,c8e1c884fe5a1e35a9ecee16118c4e2f0c1f0b17cc86db1b576c1df88df95fe5,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in filldir,originals/before/13290
+original,before,filldir64,assembly-requirements,,6353691d516947cacc8445599bfcde63cab323429e53c832496029e724ac85cf,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in filldir64,originals/before/13292
+original,before,__x64_sys_pselect6,assembly-requirements,,05e502af35cf359038bb50e4b5db36774c56b568ccd0fc5eca5f96d596210f35,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in __x64_sys_pselect6,originals/before/13304
+original,before,copy_compat_iovec_from_user,assembly-requirements,,1c3f98dd5e8b8cc3ac47c00ca5a240f9885940d86ce0894b43a4916151441170,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in copy_compat_iovec_from_user,originals/before/15218
+original,before,copy_iovec_from_user,assembly-requirements,,952f25a2013577fda7760f8d3d12ffef822dc5d3250e2b3edf1d296bec82bc6c,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in copy_iovec_from_user,originals/before/15219
+original,before,check_zeroed_user,assembly-requirements,,ff97744af6745a12687d17f08ee49567424b77d3d66a811502b9887ee44dedee,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in check_zeroed_user,originals/before/15343
+original,before,_copy_from_iter_nocache,assembly-requirements,,a59b6ffd3c72ca32c66ba9ccf460e87c8ef0740b85ae6d3ffe11ce1f7b243349,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_iter_nocache,originals/before/15231
+original,before,strncpy_from_user,assembly-requirements,,6e0dde8ca18324945573ec05be8de1bd435361ce3395d8e89c0c6af90aac184f,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in strncpy_from_user,originals/before/15759
+original,before,strnlen_user,assembly-requirements,,6fd11a373e4edc71b064322d6d37e994d4904fd0e2b8f8e76adf8dfa1707aaf6,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in strnlen_user,originals/before/15760
+original,before,csum_and_copy_from_user,assembly-requirements,,76b97ff5babeaec554aa1ca61201682b609be57ea78f2034cca580f014743f2a,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in csum_and_copy_from_user,originals/before/20888
+original,before,csum_and_copy_to_user,assembly-requirements,,476c3419e74feb9ab4af4bb0526d8e7ad131ae2fc2a4612a9433cf3d0d35fd07,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in csum_and_copy_to_user,originals/before/20889
+original,before,copy_user_flushcache,assembly-requirements,,2090a6dd077b23170d3a0a25df7dcf6d456b25ccbf6e67f2d01b88e17d15ab48,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in copy_user_flushcache,originals/before/20947
+original,after,__x64_sys_waitid,assembly-requirements,,6081f98d53192acce6e456d7390cd6de08e42986d8c0b432daf356fdfb15aaae,True,0,"error: unlowered x86 assembly: opcode=MOV32mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 13 in __x64_sys_waitid at line 2161216493",originals/after/2947
+original,after,x64_setup_rt_frame,assembly-requirements,,2564be2f4748f19059e99a0d1fb748600c6df877da6a6ca3d6df578c8f9cae3c,True,0,"error: unlowered x86 assembly: opcode=MOV16mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 12 in x64_setup_rt_frame",originals/after/757
+original,after,get_futex_key,assembly-requirements,,5fb787eed5eddc98b8302ed12027d2d6bb1c956d716ebeae917d1852dde8ffcf,True,0,"error: unlowered x86 assembly: opcode=MOV32mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 13 in get_futex_key",originals/after/6639
+original,after,futex_lock_pi_atomic,compiled,321,6199180d6f7762c15190fd868ebdf43e755faf8339e48c7596666c1982cbf568,True,0,,originals/after/6679
+original,after,handle_exit_race,compiled,54,89a42203ea8e8e80763e5a21958f1a484f1b67aa51303a48e75f5a5bb08e46de,True,0,,originals/after/6681
+original,after,fixup_pi_owner,assembly-requirements,,24ecdfba2cb3c71a2d6fb816e5fdbe4bd945042c4624bad3bf4ba73387c1e441,True,0,"error: unlowered x86 assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5 in fixup_pi_owner at line 6975154",originals/after/6683
+original,after,futex_lock_pi,codegen,,f6975f4d863dcae881882ad4abd504e6ecfae6ad649fe788c76b1ec3a5c3f2a2,True,0,"error: kernel-src/kernel/futex/pi.c:943:6: in function futex_lock_pi i32 (ptr, i32, ptr, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",originals/after/6684
+original,after,futex_wait_multiple_setup,codegen,,32484ae2931a20aa19a6f8200da37ee94f4bc5e0d53c42256f36bb2eb61b970e,True,0,"error: kernel-src/kernel/futex/waitwake.c:486:8: in function futex_wait_multiple_setup i32 (ptr, i32, ptr): only small returns supported",originals/after/6695
+original,after,fault_in_writeable,assembly-requirements,,c0711ffb63434b9243f48022b37519689f24aee0583afab91e9b7363774472b3,True,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in fault_in_writeable at line 2158065872",originals/after/11895
+original,after,fault_in_readable,compiled,54,69481472368bc12b0878c44c3ade57eb7665aa16861fecf082d797b48ce7a327,True,0,,originals/after/11898
+original,after,fillonedir,assembly-requirements,,c794bd8a0254caa7e10f80979e1cb26feaee56b415e79b58f96beb069b6f938b,True,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in fillonedir at line 2157952234",originals/after/13288
+original,after,futex_wait_setup,codegen,,09fbfd0e5aa24996158951ff006bcad2a3e767be083a38877432353be57638ca,True,0,"error: kernel-src/kernel/futex/waitwake.c:634:10: in function futex_wait_setup i32 (ptr, ptr, ptr, i32, ptr): only small returns supported",originals/after/6697
+original,after,filldir,assembly-requirements,,c8e1c884fe5a1e35a9ecee16118c4e2f0c1f0b17cc86db1b576c1df88df95fe5,True,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in filldir at line 2158012018",originals/after/13290
+original,after,filldir64,assembly-requirements,,6353691d516947cacc8445599bfcde63cab323429e53c832496029e724ac85cf,True,0,"error: unlowered x86 assembly: opcode=MOV8mi; exception recovery required at offset 0: type/data 3, fixup section .text offset 10 in filldir64 at line 2158076322",originals/after/13292
+original,after,__x64_sys_pselect6,compiled,105,05e502af35cf359038bb50e4b5db36774c56b568ccd0fc5eca5f96d596210f35,True,0,,originals/after/13304
+original,after,copy_compat_iovec_from_user,compiled,64,1c3f98dd5e8b8cc3ac47c00ca5a240f9885940d86ce0894b43a4916151441170,True,0,,originals/after/15218
+original,after,copy_iovec_from_user,compiled,55,952f25a2013577fda7760f8d3d12ffef822dc5d3250e2b3edf1d296bec82bc6c,True,0,,originals/after/15219
+original,after,_copy_from_iter_nocache,assembly-requirements,,a59b6ffd3c72ca32c66ba9ccf460e87c8ef0740b85ae6d3ffe11ce1f7b243349,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_iter_nocache,originals/after/15231
+original,after,check_zeroed_user,compiled,76,ff97744af6745a12687d17f08ee49567424b77d3d66a811502b9887ee44dedee,True,0,,originals/after/15343
+original,after,strncpy_from_user,compiled,140,6e0dde8ca18324945573ec05be8de1bd435361ce3395d8e89c0c6af90aac184f,True,0,,originals/after/15759
+original,after,strnlen_user,compiled,129,6fd11a373e4edc71b064322d6d37e994d4904fd0e2b8f8e76adf8dfa1707aaf6,True,0,,originals/after/15760
+original,after,csum_and_copy_from_user,assembly-requirements,,76b97ff5babeaec554aa1ca61201682b609be57ea78f2034cca580f014743f2a,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in csum_and_copy_from_user,originals/after/20888
+original,after,csum_and_copy_to_user,assembly-requirements,,476c3419e74feb9ab4af4bb0526d8e7ad131ae2fc2a4612a9433cf3d0d35fd07,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in csum_and_copy_to_user,originals/after/20889
+original,after,copy_user_flushcache,assembly-requirements,,2090a6dd077b23170d3a0a25df7dcf6d456b25ccbf6e67f2d01b88e17d15ab48,True,0,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in copy_user_flushcache,originals/after/20947
+host,after,balanced,pass,2,,,0,closes=1; requirements_rc=0,host-controls/balanced.log.gz
+host,after,sequential,pass,4,,,0,closes=2; requirements_rc=0,host-controls/sequential.log.gz
+host,after,unclosed,pass,0,,,0,closes=0; requirements_rc=1,host-controls/unclosed.log.gz
+host,after,close_only,pass,0,,,0,closes=0; requirements_rc=1,host-controls/close_only.log.gz
+host,after,nested,pass,0,,,0,closes=0; requirements_rc=1,host-controls/nested.log.gz
+host,after,real_call,pass,0,,,0,closes=0; requirements_rc=1,host-controls/real_call.log.gz
+host,after,prefixed_open,pass,0,,,0,closes=0; requirements_rc=1,host-controls/prefixed_open.log.gz
+host,after,prefixed_close,pass,0,,,0,closes=0; requirements_rc=1,host-controls/prefixed_close.log.gz
+host,after,source_ret,pass,0,,,0,closes=0; requirements_rc=1,host-controls/source_ret.log.gz
+host,after,separate_blocks,pass,2,,,0,closes=1; requirements_rc=0,host-controls/separate_blocks.log.gz
+host,after,source_rsp,pass,2,,,0,closes=1; requirements_rc=0,host-controls/source_rsp.log.gz
+host,after,flags_register,pass,0,,,0,closes=0; requirements_rc=1,host-controls/flags_register.log.gz
+host,after,other_register,pass,0,,,0,closes=0; requirements_rc=1,host-controls/other_register.log.gz
+host,after,two_closes,pass,3,,,0,"closes=[1, 2]; requirements_rc=0",host-controls/two_closes.log.gz
+host,after,open_loop,pass,2,,,0,closes=1; requirements_rc=0,host-controls/open_loop.log.gz
+host,after,unclosed_arm,pass,0,,,0,closes=0; requirements_rc=1,host-controls/unclosed_arm.log.gz
+host,after,closed_join,pass,0,,,0,closes=0; requirements_rc=1,host-controls/closed_join.log.gz
+host,after,shared_close,pass,0,,,0,closes=0; requirements_rc=1,host-controls/shared_close.log.gz
+host,after,call_arm,pass,0,,,0,closes=0; requirements_rc=1,host-controls/call_arm.log.gz
+host,after,nested_blocks,pass,0,,,0,closes=0; requirements_rc=1,host-controls/nested_blocks.log.gz
+host,after,reopen_loop,pass,0,,,0,closes=0; requirements_rc=1,host-controls/reopen_loop.log.gz
+host,after,closed_loop,pass,2,,,0,closes=1; requirements_rc=0,host-controls/closed_loop.log.gz
+differential,after,window family,match,1024,,,1024,differences=0; AC/scalar/data only; no user-memory accesses,family/summary.json
+execution,native,cleanup arm 0,pass,512,,,512,result/guard failures=0; loop iterations=1..8,family/native-execution.log
+execution,native,cleanup arm 1,pass,512,,,512,result/guard failures=0; loop iterations=1..8,family/native-execution.log
+execution,bpf,cleanup arm 0,pass,512,,,512,result/guard failures=0; loop iterations=1..8,family/bpf-execution.log
+execution,bpf,cleanup arm 1,pass,512,,,512,result/guard failures=0; loop iterations=1..8,family/bpf-execution.log
+admission,after,window family,admitted,165,,,1024,jited_bytes=492,family/bpf-verifier.log
+host,before,window family,STAC refused,0,,,0,1 STAC and 2 CLAC remain; zero guest executions,family-driver-baseline-requirements.log
+packaging,first attempt,standalone file lifter,plugin registration failed,0,,,0,Plugin entry point not found; no guest ran,family-plugin-failure/lift-functions.log
+identity,,L1 image,read in place,,551ad07b790edd39b12ba5de8b87ef17b563cf0694a710fe1eadad9046d25f4c,,0,no canonical IR/BTF/image copied,original-context.json
+identity,,L1 BTF,read in place,,45cd5494ca8c0240adbac13779bf16a1c4526be79fad02b30fe15edc47805ca9,,0,no canonical IR/BTF/image copied,original-context.json
+identity,,native image,read in place,,71ad765fa82a7b3dfe62825cfef155cfc918b06a58c10c0ae3a1999ab7688153,,0,no canonical IR/BTF/image copied,native-build-command.json
+identity,,native BTF,read in place,,e638bec1ed841fe5c049be2599ffbf20cc29b4edbf5ee2f9e56453a86cdee7ba,,0,no canonical IR/BTF/image copied,native-build-command.json
+identity,,native config,read in place,,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,,0,no canonical IR/BTF/image copied,native-build-command.json

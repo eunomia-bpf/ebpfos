@@ -63,6 +63,17 @@ rejects token byte writes, forged close arguments, double close and leaked
 references. The original copy still needs a sound user-address consumer;
 formal `__user` spelling does not supply that kfunc argument mode.
 
+The [October 12 CFG window result/CSV](../../experiments/p-asm-files/user-window-cfg-20261012.md)
+extends that owed-CLAC reference through source loops and alternative cleanup
+arms. A single opener dominates the whole region and every close; backward
+incoming-path checks exclude a pair nested inside an unmatched outer window.
+Closed-path joins, ordinary C calls and unmatched exits retain their source
+refusal. Twenty-two host controls pass, nine original bodies newly compile,
+and 1,024 separate-native/L1 AC/scalar/data pairs match. This supplies no user
+memory authority or saved exception-frame IRQ token; original admission still
+belongs to WK. Raw `results/p-user-window-cfg-20261012.tar.gz` retains both
+compiler arms and the family run.
+
 The [IRQ KOperation step/CSV](../../experiments/p-asm-files/irq-koperations-20261012.md)
 finds that local-region lowering itself introduced calls to the real
 `bpf_local_irq_save/restore` definitions. Those half-regions do not form

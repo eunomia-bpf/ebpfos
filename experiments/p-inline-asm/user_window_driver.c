@@ -39,7 +39,20 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  READ_FLAGS(before);
  asm volatile("stac" : : : "memory");
  READ_FLAGS(opened);
+#ifdef FILE_USER_WINDOW_DRIVER
+ /* Carry the same owed cleanup through a bounded loop and two exits. */
+ for (unsigned remaining=(seed&7)+1;remaining;--remaining)
+  asm volatile("" : : : "memory");
+ if (choose) {
+  asm volatile("stc" : : : "memory");
+  asm volatile("clac" : : : "memory");
+ } else {
+  asm volatile("clc" : : : "memory");
+  asm volatile("clac" : : : "memory");
+ }
+#else
  asm volatile("clac" : : : "memory");
+#endif
 #ifdef FILE_USER_WINDOW_DRIVER
  file_result=file_user_window(a,choose);
 #endif
