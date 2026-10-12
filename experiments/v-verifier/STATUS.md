@@ -1,15 +1,13 @@
 # Verifier lane status
 
-Current phase: whole-image compiler rules; [WHOLE-IMAGE.md](WHOLE-IMAGE.md) summarizes queued rules and differential controls. Admission counts come from [WK](../wk-whole-kernel/STATUS.md), not the historical per-closure pilots.
+Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). [Latest type readback/CSV](WK-TYPE-READBACK-20261012.md) uses completed `210138`; active `235356` has no final verifier delta.
 
-| Result | Functions newly admitted | Differential test |
-|---|---|---|
-| Regression recovery through completed WK batches | Seven repaired bodies confirmed; all four original V losses recovered | Rule-specific controls retained in history |
-| WK `181325` mixed compiler changes | +75 own-body admissions (82 gained, seven lost); no per-rule attribution | No whole-image differential execution claimed |
-| Latest packed-reader checkpoint | 0 claimed; candidate deferred for U's memory-model control | Not run; focused LLVM check only |
+| Rule / result | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Historical V regression repairs | Four original losses remain admitted; later `is_x86_event` PMU phase failure stays open | Existing rule-specific controls |
+| [Literal index-table arguments](CONSTANT-INDEX-ARGUMENTS-20261011.md) | 0 across four callers in containing WK `210138` | 8,192 pairs, zero differences |
+| [Numeric scalar-reader indices](NUMERIC-INDEX-READERS-20261011.md) | Pending containing full run | 8,192 pairs, zero differences |
+| [Native inputs / kfunc return ABI](DEFINITION-PARAMETERS-20261012.md) | Pending containing full run | 8,192 pairs, zero differences |
+| Largest memory-null type cluster | No new rule; sampled source/L1 layouts differ | Source diagnostics only |
 
-Open: queued-rule admission awaits WK, four later V driver failures, pointer/write authority and unsupported source interfaces. The old native-storage and pointer-field consumers gained zero admissions; their composed/native-route results are historical and do not count toward the end state.
-
-Raw: [results/v-packed-read-checkpoint-20261010.tar.gz](../../results/v-packed-read-checkpoint-20261010.tar.gz), [results/v-frozen-pointer-reads-20261010.tar.gz](../../results/v-frozen-pointer-reads-20261010.tar.gz); historical zero-gain controls: [results/v-btf-storage-reads-20261006.tar.gz](../../results/v-btf-storage-reads-20261006.tar.gz), [results/v-btf-pointer-reads-20261006.tar.gz](../../results/v-btf-pointer-reads-20261006.tar.gz). Complete technical details and earlier results are preserved below.
-
-[Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#status).
+Priority remains [core nofault copy](NOFAULT-HUB-20261011.md): R8 binding emits; U-owned CPU/context storage and source/destination typing remain open. No new pointer/write contract or per-CPU change. [Historical technical record](../../docs/history/2026-10-10-v-verifier-rounds.md#status).

@@ -1,0 +1,136 @@
+kind,name,metric,value,evidence
+20261011T175901Z,rb_erase_cached,id,5081,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,rb_erase_cached,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,rb_erase_cached,own_body_verdict,rejected,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,rb_erase_cached,verifier_class,pointer_provenance,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,rb_erase_cached,verifier_message,R2 invalid mem access 'mem_or_null',results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,vmstat_show,id,11557,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,vmstat_show,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,vmstat_show,own_body_verdict,not_checked,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,vmstat_show,verifier_class,load_entry,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,vmstat_show,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,bad_inode_rename2,id,13542,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,bad_inode_rename2,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,bad_inode_rename2,own_body_verdict,admitted,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,bad_inode_rename2,verifier_class,,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,bad_inode_rename2,verifier_message,,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,uuid_parse,id,15174,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,uuid_parse,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,uuid_parse,own_body_verdict,rejected,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,uuid_parse,verifier_class,memory_bounds,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,uuid_parse,verifier_message,"invalid access to memory, mem_size=16 off=0 size=256",results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,guid_parse,id,15178,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,guid_parse,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,guid_parse,own_body_verdict,rejected,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,guid_parse,verifier_class,memory_bounds,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,guid_parse,verifier_message,"invalid access to memory, mem_size=16 off=0 size=256",results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_run_osc,id,16057,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_run_osc,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_run_osc,own_body_verdict,not_checked,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_run_osc,verifier_class,unresolved_symbol,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_run_osc,verifier_message,libbpf: failed to find BTF for extern '__uuid_parse' [27] section: -2,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_osc_handshake,id,16092,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_osc_handshake,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_osc_handshake,own_body_verdict,not_checked,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_osc_handshake,verifier_class,unresolved_symbol,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_osc_handshake,verifier_message,libbpf: failed to find BTF for extern '__uuid_parse' [26] section: -2,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_pmtmr_register_suspend_resume_callback,id,20253,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_pmtmr_register_suspend_resume_callback,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_pmtmr_register_suspend_resume_callback,own_body_verdict,not_checked,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_pmtmr_register_suspend_resume_callback,verifier_class,load_entry,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_pmtmr_register_suspend_resume_callback,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,mas_state_walk,id,20621,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,mas_state_walk,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,mas_state_walk,own_body_verdict,rejected,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,mas_state_walk,verifier_class,pointer_provenance,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,mas_state_walk,verifier_message,R1 invalid mem access 'mem_or_null',results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T210138Z,rb_erase_cached,id,5081,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,rb_erase_cached,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,rb_erase_cached,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,rb_erase_cached,verifier_class,pointer_provenance,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,rb_erase_cached,verifier_message,R2 invalid mem access 'mem_or_null',results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,vmstat_show,id,11557,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,vmstat_show,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,vmstat_show,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,vmstat_show,verifier_class,load_entry,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,vmstat_show,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,bad_inode_rename2,id,13542,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,bad_inode_rename2,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,bad_inode_rename2,own_body_verdict,admitted,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,bad_inode_rename2,verifier_class,,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,bad_inode_rename2,verifier_message,,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,uuid_parse,id,15174,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,uuid_parse,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,uuid_parse,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,uuid_parse,verifier_class,btf_prototype,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,uuid_parse,verifier_message,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'),results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,guid_parse,id,15178,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,guid_parse,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,guid_parse,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,guid_parse,verifier_class,btf_prototype,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,guid_parse,verifier_message,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'),results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_run_osc,id,16057,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_run_osc,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_run_osc,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_run_osc,verifier_class,unresolved_symbol,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_run_osc,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_constant_args___uuid_parse_2_0' [27] section: -2,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_osc_handshake,id,16092,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_osc_handshake,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_osc_handshake,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_osc_handshake,verifier_class,unresolved_symbol,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_osc_handshake,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_constant_args___uuid_parse_2_0' [26] section: -2,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_pmtmr_register_suspend_resume_callback,id,20253,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_pmtmr_register_suspend_resume_callback,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_pmtmr_register_suspend_resume_callback,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_pmtmr_register_suspend_resume_callback,verifier_class,load_entry,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_pmtmr_register_suspend_resume_callback,verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,mas_state_walk,id,20621,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,mas_state_walk,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,mas_state_walk,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,mas_state_walk,verifier_class,pointer_provenance,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,mas_state_walk,verifier_message,R1 invalid mem access 'mem_or_null',results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T175901Z,acpi_get_resource_memory,id,16144,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_get_resource_memory,compiled,True,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_get_resource_memory,own_body_verdict,not_checked,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_get_resource_memory,verifier_class,load_entry,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T175901Z,acpi_get_resource_memory,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T175901Z/per-function.jsonl.gz
+20261011T210138Z,acpi_get_resource_memory,id,16144,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_get_resource_memory,compiled,True,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_get_resource_memory,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_get_resource_memory,verifier_class,load_entry,results/wk-20261011T210138Z/per-function.jsonl.gz
+20261011T210138Z,acpi_get_resource_memory,verifier_message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261011T210138Z/per-function.jsonl.gz
+source-screen,mem_or_null,wk_functions,340,results/wk-20261011T210138Z/per-function.jsonl.gz
+source-screen,mem_or_null,queried_pointer_formals,568,results/v-type-readback-20261012/raw.tar.gz: layout-query-final.log
+source-screen,mem_or_null,formals_matching_full_graph,227,results/v-type-readback-20261012/raw.tar.gz: layout-query-final.log
+descriptor-query,collect_event.arg0,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,collect_event.arg1,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,set_task_stack_end_magic.arg0,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,execdomains_proc_show.arg0,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,execdomains_proc_show.arg1,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,param_set_uint_minmax.arg0,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,param_set_uint_minmax.arg1,canonical_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-canonical-btf.log
+descriptor-query,collect_event.arg0,old-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,collect_event.arg1,old-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,set_task_stack_end_magic.arg0,old-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,execdomains_proc_show.arg0,old-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,execdomains_proc_show.arg1,old-L1_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,param_set_uint_minmax.arg0,old-L1_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,param_set_uint_minmax.arg1,old-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+descriptor-query,collect_event.arg0,refreshed-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,collect_event.arg1,refreshed-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,set_task_stack_end_magic.arg0,refreshed-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,execdomains_proc_show.arg0,refreshed-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,execdomains_proc_show.arg1,refreshed-L1_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,param_set_uint_minmax.arg0,refreshed-L1_matches,True,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor-query,param_set_uint_minmax.arg1,refreshed-L1_matches,False,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+layout,file,source_bytes,168,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+layout,file,old_L1_bytes,160,results/v-type-readback-20261012/raw.tar.gz: trace-query-final.log
+layout,file,refreshed_L1_bytes,160,results/v-type-readback-20261012/raw.tar.gz: trace-query-refreshed-btf.log
+descriptor,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+descriptor,.build/wk-typed-store-3fde97bea/image/vmlinux,sha256,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,.build/wk-typed-store-3fde97bea/image/vmlinux
+descriptor,.build/u-cpu-image-172/fixture-free-image/vmlinux,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc,.build/u-cpu-image-172/fixture-free-image/vmlinux
+scope,this-turn,compiler_rule_shipped,False,source queries only
+scope,this-turn,new_KVM_executions,0,source queries only
+archive,results/v-type-readback-20261012/raw.tar.gz,sha256,6f6ac9f593b6ef3f05b07eb36458157d2f852d0775763f52ed9aba1b00108130,results/v-type-readback-20261012/raw.tar.gz
+archive,results/v-type-readback-20261012/raw.tar.gz,bytes,2176884,results/v-type-readback-20261012/raw.tar.gz
+archive,results/v-type-readback-20261012/raw.tar.gz,files,823,results/v-type-readback-20261012/raw.tar.gz

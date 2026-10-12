@@ -42,3 +42,13 @@ Compare configuration and relevant BTF fields before blaming a missing type or o
 ## Related lessons
 
 [changed vmlinux](changed-vmlinux.md), [measurement identity drift](measurement-identity-drift.md), [debug type recovery](debug-type-recovery.md).
+
+The 2026-10-12 [V type readback/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md)
+finds a nested `file` size mismatch in four sampled core input graphs:
+source 168 bytes, old and refreshed L1 BTF 160. All seven queried formals
+match canonical BTF; five fail the L1 graph comparison. This diagnoses
+actual layout disagreement without attributing it to configuration alone.
+The initial diagnostic stopped on recursive backedges; tracing the existing
+matcher's real failure identifies the size check instead. Source queries
+remain in `results/v-type-readback-20261012/raw.tar.gz`; no KVM, layout
+relaxation or new pointer contract is claimed.

@@ -214,3 +214,15 @@ __ebpfos_constant_args___uuid_parse_2_1,WK_210138_callees,,compiler graph,result
 __ebpfos_constant_args___uuid_parse_2_1,WK_210138_types_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21360/types.gz
 __ebpfos_constant_args___uuid_parse_2_1,WK_210138_codegen_rc,0,compiler only,results/wk-20261011T210138Z/compile.zip!21360/codegen.gz
 __ebpfos_constant_args___uuid_parse_2_1,WK_210138_admission,pending,unmeasured,results/wk-20261011T210138Z/
+completed WK210138,uuid_parse,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,uuid_parse,verifier_class,btf_prototype,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,uuid_parse,verifier_message,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'),results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,guid_parse,own_body_verdict,rejected,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,guid_parse,verifier_class,btf_prototype,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,guid_parse,verifier_message,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'),results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_run_osc,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_run_osc,verifier_class,unresolved_symbol,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_run_osc,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_constant_args___uuid_parse_2_0' [27] section: -2,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_osc_handshake,own_body_verdict,not_checked,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_osc_handshake,verifier_class,unresolved_symbol,results/wk-20261011T210138Z/per-function.jsonl.gz
+completed WK210138,acpi_osc_handshake,verifier_message,libbpf: failed to find BTF for extern '__ebpfos_constant_args___uuid_parse_2_0' [26] section: -2,results/wk-20261011T210138Z/per-function.jsonl.gz
