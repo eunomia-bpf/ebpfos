@@ -323,10 +323,16 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
   auto sourceIdentity=[&](DISubprogram *source,DISubprogram *reference) {
     auto *a=source->getFile(),*b=reference->getFile();
     auto *at=resultType(source),*bt=resultType(reference);
+    bool sameResult=at && bt && at->getSizeInBits()==bt->getSizeInBits() && at->getEncoding()==bt->getEncoding();
+    auto voidResult=[](DISubprogram *scope) {
+      return scope && scope->getType() && scope->getType()->getTypeArray().size()==1 &&
+          !scope->getType()->getTypeArray()[0];
+    };
+    sameResult |= voidResult(source) && voidResult(reference);
     return a && b && a->getChecksum() && b->getChecksum() &&
         *a->getChecksum()==*b->getChecksum() && source->getName()==reference->getName() &&
         source->getLine()==reference->getLine() && source->getScopeLine()==reference->getScopeLine() &&
-        at && bt && at->getSizeInBits()==bt->getSizeInBits() && at->getEncoding()==bt->getEncoding();
+        sameResult;
   };
   unsigned sourceLocationKind=module.getContext().getMDKindID("srcloc");
   auto semanticMetadata=[&](Instruction *instruction) {
@@ -346,23 +352,28 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
         if(reference)fail("ambiguous original retained body");reference=&candidate;
       }
     if(!reference || !reference->arg_empty() || reference->isVarArg() || reference->size()!=1 ||
-        !reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64 ||
+        (!reference->getReturnType()->isVoidTy() &&
+         (!reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64)) ||
         reference->getAddressSpace()!=0 ||
         (reference->getCallingConv()!=CallingConv::C && reference->getCallingConv()!=CallingConv::Fast))
-      fail("original body is not a single zero-argument scalar boundary");
+      fail("original body is not a single zero-argument scalar or void boundary");
+    bool isVoid=reference->getReturnType()->isVoidTy();
     auto *debugResult=resultType(reference->getSubprogram());
-    if(!debugResult)fail("original body is missing its source scalar type");
-    if(debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth() ||
+    if(!reference->getSubprogram()->getType())fail("original body is missing its source signature");
+    auto signature=reference->getSubprogram()->getType()->getTypeArray();
+    if(isVoid && (signature.size()!=1 || signature[0]))fail("original void body has an incompatible source type");
+    if(!isVoid && !debugResult)fail("original body is missing its source scalar type");
+    if(!isVoid && (debugResult->getSizeInBits()!=reference->getReturnType()->getIntegerBitWidth() ||
         (debugResult->getEncoding()!=dwarf::DW_ATE_signed && debugResult->getEncoding()!=dwarf::DW_ATE_unsigned &&
-         debugResult->getEncoding()!=dwarf::DW_ATE_boolean))fail("unsupported source scalar result");
+         debugResult->getEncoding()!=dwarf::DW_ATE_boolean)))fail("unsupported source scalar result");
     auto ids=types.image.find(BTF_KIND_FUNC,list.sources.at(name.str()));
     auto *proto=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
     if(!proto || !btf_is_func_proto(proto) || !matches(types,*reference,proto))
       fail("retained body ABI differs from matching-image FUNC_PROTO");
     auto *nativeResult=types.image.type(types.image.strip(proto->type));
-    if(!nativeResult || !btf_is_int(nativeResult) ||
+    if(!isVoid && (!nativeResult || !btf_is_int(nativeResult) ||
         ((btf_int_encoding(nativeResult)&BTF_INT_SIGNED)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_signed) ||
-        ((btf_int_encoding(nativeResult)&BTF_INT_BOOL)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_boolean))
+        ((btf_int_encoding(nativeResult)&BTF_INT_BOOL)!=0)!=(debugResult->getEncoding()==dwarf::DW_ATE_boolean)))
       fail("source scalar encoding differs from matching-image result");
     if(auto *existing=module.getFunction(name);existing &&
         (existing->getFunctionType()!=reference->getFunctionType() || existing->getAddressSpace()!=0 ||
@@ -378,7 +389,10 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     }
     auto *returned=dyn_cast<ReturnInst>(reference->getEntryBlock().getTerminator());
     auto *output=returned ? dyn_cast_or_null<Instruction>(returned->getReturnValue()) : nullptr;
-    if(body.empty() || !output || !is_contained(body,output))fail("retained scalar result is not produced by the frame");
+    if(body.empty() || !returned || (!isVoid && (!output || !is_contained(body,output))))
+      fail("retained result is not produced by the frame");
+    if(isVoid && !llvm::any_of(body,[](Instruction *instruction){return instruction->mayHaveSideEffects();}))
+      fail("retained void frame has no observable effects");
     auto inspect=[&]() -> std::optional<Plan> {
     auto refuse=[&](StringRef reason) -> std::optional<Plan> {
       errs()<<"native inline "<<name<<" in "<<frame.caller->getName()<<": refused frame: "<<reason<<"\n";
@@ -412,7 +426,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       comparison->deleteValue();if(!same)return refuse("inline instruction graph differs from original retained body");
       values[expected]=actual;
     }
-    auto *result=cast<Instruction>(values.lookup(output));
+    auto *result=isVoid ? nullptr : cast<Instruction>(values.lookup(output));
     SmallPtrSet<Instruction *,8> members(executable.begin(),executable.end());
     bool escaped=false;
     for(auto *instruction:executable)for(User *user:instruction->users()) {
@@ -421,7 +435,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       if(instruction!=result)return refuse("intermediate inline value escapes the frame");
       escaped=true;
     }
-    if(!escaped)return refuse("inline scalar boundary has no external result use");
+    if(!isVoid && !escaped)return refuse("inline scalar boundary has no external result use");
     return Plan{&frame,reference,result,executable};
     };
     if(auto plan=inspect())plans.push_back(*plan);
@@ -437,7 +451,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     auto *call=builder.CreateCall(callee);call->setCallingConv(callee->getCallingConv());
     call->setAttributes(plan.reference->getAttributes().removeFnAttributes(module.getContext()));
     call->setDebugLoc(plan.frame->key.second);
-    plan.result->replaceAllUsesWith(call);
+    if(plan.result)plan.result->replaceAllUsesWith(call);
     for(auto *instruction:plan.frame->instructions)if(isa<DbgInfoIntrinsic>(instruction))instruction->eraseFromParent();
     for(auto *instruction:reverse(plan.executable)) {
       instruction->dropDroppableUses();

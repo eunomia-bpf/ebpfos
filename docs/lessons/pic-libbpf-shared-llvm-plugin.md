@@ -12,6 +12,12 @@ The older [C++ caller-context retry](../history/data/lk-caller-context-cpp-20261
 
 ## Root cause
 
+The [October 12 void-boundary checks/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+repeat the earlier default-library lookup failure: `-lbpf` alone cannot find
+the workspace's shared build. Adding its explicit library directory and runtime
+path repairs preparation. Raw `results/sc-native-void-20261012/build-initial-failure.log.gz`
+retains the failed command outcome separately from the 56 passing host groups.
+
 The library objects did not satisfy the shared consumer's position-independent link requirements. This is a host build mismatch, not evidence of a Linux, BTF or verifier defect. [Recorded prerequisite](../../tests/typed-pointer-stores/README.md). The October 5 fixture likewise produced source bitcode without `-fPIC`; applying that option only to the later shared-library command did not supply suitable input relocation assumptions. The [whole historical fixture at 22e36a0b9](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9f2d9724b518547e69d4ffc8531f0faa/tools/componentizer/component_link/test-caller-context.py) and [failed host command](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv) establish this preparation error separately from its BPF backend and guest tests.
 
 ## Options and trade-offs

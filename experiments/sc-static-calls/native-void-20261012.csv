@@ -1,0 +1,21 @@
+record,scope,value
+rule,complete zero-argument void inline frames,"exact source checksum, void ABI, instruction graph, effects and nonescape"
+host,current compiler groups,56
+host,prior scalar-only compiler,refuses complete void template
+new_original_admissions,host step,0; scoped KVM pending
+native_registrations,host step,none committed in this step
+identity,types.so,010a87def8f4127b5de152eacf5708e7e34296f9926c28476fb28e53cad5594b
+identity,frozen compiler source,e5a2c084152386c478c8ac181b712ca397af8b63efd3185ce7a632dd5b6eef05
+identity,test source,c44e96e3b068f857a5b89176b5fcc0ccf8b17f5d4f2f03c183dcc8647c38f154
+identity,prior types.so,7f8f0c84f505dc411c41a72be8fb9e204fb9c84806966854136e95efe8d499e2
+diagnostic,initial plugin link,cannot find -lbpf; explicit shared library directory repairs host build
+diagnostic,initial refused-frame comparison,different bitcode module identifiers; identical normalized LLVM IR
+kernel image,separate source registration build,in progress; existing queued images unchanged
+host control,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence,pass
+host control,native_void_inline_effect_refusal,pass
+host control,native_void_inline_memory_clobber_refusal,pass
+host control,native_void_inline_checksum_refusal,pass
+host control,native_void_inline_incomplete_refusal,pass
+host control,native_void_inline_intermediate_escape_refusal,pass
+host control,native_void_inline_foreign_instruction_refusal,pass
+host control,native_void_inline_split_frame_refusal,pass
