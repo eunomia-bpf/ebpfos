@@ -1,0 +1,246 @@
+member,line_in_preview,record,key,value
+u-indexed-gs-stores-20261012/native-executor-immediate.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DINDEXED_STORE_CONTROL"", ""-DINDEXED_IMMEDIATE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate-native.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/immediate-native""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/native-executor-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/fields-register.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/fields"", ""--report"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/load/facts""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/fields-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv.length,16
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[1],-enable-kvm
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[2],-cpu
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[3],host
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[4],-smp
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[5],4
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[6],-m
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[7],1024
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[8],-kernel
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-compare/private-image/arch/x86/boot/bzImage
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[10],-initrd
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-indexed-gs-stores/indexed-gs-source-initramfs.gz
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[12],-append
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[14],-nographic
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,argv[15],-no-reboot
+u-indexed-gs-stores-20261012/indexed-gs-source-command.json.gz,0,json,image_sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-indexed-gs-stores-20261012/repair-build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/kop-bindings.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/repair-build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/repair-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/core-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/after/types.bc"", ""--entry"", ""__bpf_local_storage_insert_cache"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/load/source.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/core-driver.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/types.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/repair-build-types.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/repair-build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/initial-bpf-immediate.log.gz,11,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-indexed-gs-stores-20261012/initial-bpf-immediate.log.gz,12,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-indexed-gs-stores-20261012/initial-bpf-immediate.log.gz,13,observation,text,libbpf: failed to load object '/immediate.o'
+u-indexed-gs-stores-20261012/initial-bpf-executor-immediate.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DINDEXED_STORE_CONTROL"", ""-DINDEXED_IMMEDIATE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/immediate-bpf""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/initial-bpf-executor-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/pointer-stores.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_pointer_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/pointer-stores""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/pointer-stores.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,rc,-13
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,errno,13
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,stage,load
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,load_instructions,127
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,global_functions,0
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,verifier_log_capacity,8388608
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,verifier_log_bytes,25631
+u-indexed-gs-stores-20261012/refusal-missing-authority.json.gz,0,json,verifier_log_full,false
+u-indexed-gs-stores-20261012/source-promote-immediate.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/source-promote-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/source-promote-immediate.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-indexed-gs-stores-20261012/native-executor-register.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DINDEXED_STORE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register-native.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/register-native""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/native-executor-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/native-source-immediate.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-g"", ""-DINDEXED_STORE_CONTROL"", ""-DINDEXED_IMMEDIATE_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate-native.o""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/native-source-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv.length,16
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[2],-cpu
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[3],host
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[4],-smp
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[5],4
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[6],-m
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[7],1024
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[8],-kernel
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[10],-initrd
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-indexed-gs-stores/indexed-gs-native-initramfs.gz
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[12],-append
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[14],-nographic
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,argv[15],-no-reboot
+u-indexed-gs-stores-20261012/indexed-gs-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,rc,-13
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,errno,13
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,stage,load
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,load_instructions,138
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,global_functions,0
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,verifier_log_capacity,8388608
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,verifier_log_bytes,31847
+u-indexed-gs-stores-20261012/refusal-unchecked.json.gz,0,json,verifier_log_full,false
+u-indexed-gs-stores-20261012/bpf-executor-register.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DINDEXED_STORE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/register-bpf""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/bpf-executor-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-products/types.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/before-build-types.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/before-build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/initial-bpf-executor-register.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DINDEXED_STORE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/register-bpf""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/initial-bpf-executor-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/driver-register.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/driver.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/driver-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/assembly.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/repair-build-assembly.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/repair-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/repair-build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/repair-build-field-tool.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/repair-build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/repair-build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/context-register.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/driver.bc"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register/after/context.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/context-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/load/fields"", ""--report"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/load/sites""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/unchecked-fields.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_STORE_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked.c"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked-raw.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/unchecked-source.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-products/kop-bindings.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/before-build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/before-build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/driver-immediate.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/driver.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/driver-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,.length,2
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[0].function,__bpf_local_storage_insert_cache
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[0].arm,before
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[0].stage,assembly-requirements
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+"
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[1].function,__bpf_local_storage_insert_cache
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[1].arm,after
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[1].stage,compiled
+u-indexed-gs-stores-20261012/core-compile.json.gz,0,json,[1].diagnostic,
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,.length,2
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[0].mode,register
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[0].records,1024
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[0].differences,0
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[0].native_object_unchanged_from_first_run,true
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[1].mode,immediate
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[1].records,1024
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[1].differences,0
+u-indexed-gs-stores-20261012/differential.json.gz,0,json,[1].native_object_unchanged_from_first_run,true
+u-indexed-gs-stores-20261012/fields-immediate.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/fields"", ""--report"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/sites"", ""--pointer-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/pointers"", ""--nullability"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/load/facts""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/fields-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,rc,-2
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,errno,2
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,stage,open
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,load_instructions,0
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,global_functions,0
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,verifier_log_capacity,8388608
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,verifier_log_bytes,0
+u-indexed-gs-stores-20261012/refusal-core.json.gz,0,json,verifier_log_full,false
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core.length,6
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[0].function,cache
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[0].arm,before
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[0].stage,assembly-requirements
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+"
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[1].function,cache
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[1].arm,after
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[1].stage,compiled
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[1].diagnostic,
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[2].function,zone
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[2].arm,before
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[2].stage,compiled
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[2].diagnostic,
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[3].function,zone
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[3].arm,after
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[3].stage,compiled
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[3].diagnostic,
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[4].function,ring
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[4].arm,before
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[4].stage,compiled
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[4].diagnostic,
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[5].function,ring
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[5].arm,after
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[5].stage,compiled
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,core[5].diagnostic,
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,zone_ring_objects_equal,true
+u-indexed-gs-stores-20261012/normalized.json.gz,0,json,unrelated_headers_identical,true
+u-indexed-gs-stores-20261012/source-register.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_STORE_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register-raw.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/source-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-products/field-tool""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/before-build-field-tool.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/before-build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/bpf-executor-immediate.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DINDEXED_STORE_CONTROL"", ""-DINDEXED_IMMEDIATE_CONTROL"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/executors/immediate-bpf""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/bpf-executor-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-types.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/types.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/build-types.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/build-types.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/build-field-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/build-field-tool.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/build-field-tool.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/indexed-after.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_indexed_percpu_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/host-after""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/indexed-after.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/source-immediate.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_STORE_CONTROL"", ""-DINDEXED_IMMEDIATE_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate-raw.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/source-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/driver.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/unchecked-driver.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/source-promote-register.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/source-promote-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/source-promote-register.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-indexed-gs-stores-20261012/build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/assembly.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/build-assembly.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/initial-bpf-register.log.gz,11,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-indexed-gs-stores-20261012/initial-bpf-register.log.gz,12,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-indexed-gs-stores-20261012/initial-bpf-register.log.gz,13,observation,text,libbpf: failed to load object '/register.o'
+u-indexed-gs-stores-20261012/before-build-assembly.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/baseline-products/assembly.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/before-build-assembly.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/before-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/before-build-assembly.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/context-immediate.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/driver.bc"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/immediate/after/context.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/context-immediate.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/core-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-indexed-gs-stores/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/load/fields"", ""--report"", ""/workspaces/repository/.build/u-indexed-gs-stores/core/load/sites""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/core-fields.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-kop-bindings.so.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/products/kop-bindings.so""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/build-kop-bindings.so.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/build-kop-bindings.so.log.gz,1,field,std,"c++17"","
+u-indexed-gs-stores-20261012/snapshot.json.gz,0,json,parent_base,3a3f57725ecfc79943985b350183b0d98e1038a4
+u-indexed-gs-stores-20261012/snapshot.json.gz,0,json,kernel_base,e538a77cc8a35f90582decefc2301e79445fe9a1
+u-indexed-gs-stores-20261012/snapshot.json.gz,0,json,image_kernel,c7ce3bb8073413eef1c6b35caf1d8918bc3becdf
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv.length,16
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[1],-enable-kvm
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[2],-cpu
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[3],host
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[4],-smp
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[5],4
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[6],-m
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[7],1024
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[8],-kernel
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-compare/private-image/arch/x86/boot/bzImage
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[10],-initrd
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-indexed-gs-stores/indexed-gs-refusals-initramfs.gz
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[12],-append
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[14],-nographic
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,argv[15],-no-reboot
+u-indexed-gs-stores-20261012/indexed-gs-refusals-command.json.gz,0,json,image_sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-indexed-gs-stores-20261012/native-source-register.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-g"", ""-DINDEXED_STORE_CONTROL"", ""-c"", ""/workspaces/repository/.build/u-indexed-gs-stores/snapshot/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/register-native.o""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/native-source-register.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/driver.bc"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked/context.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/unchecked-context.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-promote.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-indexed-gs-stores/differential/unchecked.bc""], ""rc"": 0}"
+u-indexed-gs-stores-20261012/unchecked-promote.log.gz,1,json_log_field,rc,0
+u-indexed-gs-stores-20261012/unchecked-promote.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-indexed-gs-stores-20261012/indexed-before.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_indexed_percpu_stores.py"", ""--bindings"", ""/workspaces/repository/.build/u-gs-compare/products/kop-bindings.so"", ""--assembly"", ""/workspaces/repository/.build/u-gs-compare/products/assembly.so"", ""--field-tool"", ""/workspaces/repository/.build/u-gs-compare/products/field-tool"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-indexed-gs-stores/host-before""], ""rc"": 1}"
+u-indexed-gs-stores-20261012/indexed-before.log.gz,1,json_log_field,rc,1
+u-indexed-gs-stores-20261012/indexed-before.log.gz,6,observation,text,"AssertionError: ('reg8', 'i64 noundef %0, i8 noundef zeroext %1) local_unnamed_addr #0 !dbg !241 {\n  tail call void @llvm.dbg.value(metadata i64 %0, metadata !245, metadata !DIExpression()), !dbg !247\n  tail call void @llvm.dbg.value(metadata i8 %1, metadata !246, metadata !DIExpression()), !dbg !247\n  %3 = getelementptr inbounds i8, ptr getelementptr inbounds (%struct.ebpfos_percpu_store_sample, ptr @ebpfos_percpu_store_sample, i64 0, i32 1), i64 %0, !dbg !248\n  tail call void asm sideeffect ""movb $1,%gs:$0"", ""=*m,r,~{memory},~{dirflag},~{fpsr},~{flags}""(ptr nonnull elementtype(i8) %3, i8 %1) #2, !dbg !249, !srcloc !250, !ebpfos.asm.mc-refusal !251\n  ret void, !dbg !252')"
+u-indexed-gs-stores-20261012.tar.gz:artifact-counts,0,json,regular_files,214
+u-indexed-gs-stores-20261012.tar.gz:artifact-counts,0,json,member_bytes,42099799
+u-indexed-gs-stores-20261012.tar.gz:artifact-counts,0,json,extensions..gz,214

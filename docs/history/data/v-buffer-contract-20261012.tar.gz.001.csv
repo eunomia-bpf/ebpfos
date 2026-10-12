@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+v-buffer-contract-20261012/driver-environment-host-final.log.gz,3,observation,text,Ran 20 tests in 0.127s
+v-buffer-contract-20261012/driver-environment-host-final.log.gz,5,observation,text,OK
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_patch,e538a77cc8a35f90582decefc2301e79445fe9a1
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.base_pin,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.previous_base_pin,3efbed3925c0b34c5802984f8b7364749a10d6c2
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.committed_refresh_paths.length,1
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.committed_refresh_paths[0],kernel/ebpfos/percpu_xadd.c
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays.length,5
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays[0],include/linux/bpf_verifier.h
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays[1],kernel/bpf/btf.c
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays[2],kernel/bpf/states.c
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays[3],kernel/bpf/verifier.c
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.owned_overlays[4],kernel/ebpfos/fault_rep.c
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.canonical_assets_copied,false
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.configuration_copied,true
+v-buffer-contract-20261012/identity.json.gz,0,json,kernel_build_base.design,opaque unchanged count forwarding; no affine pointer/count analysis
+v-buffer-contract-20261012/identity.json.gz,0,json,image_sha256,8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f
+v-buffer-contract-20261012/identity.json.gz,0,json,btf_sha256,97a43208edbe08c8e2e2cab4ca44669c34a39466f2ccb19c72213bd121073869
+v-buffer-contract-20261012/identity.json.gz,0,json,evidence_sha256,e6d88a39c259c5cedad0cf7e53461457a6232a9c47d95c914d2f24c64cbe04a8
+v-buffer-contract-20261012/identity.json.gz,0,json,canonical_assets_copied,false
+v-buffer-contract-20261012/hub-snapshot-repair.log.gz,3,observation,text,Ran 7 tests in 0.149s
+v-buffer-contract-20261012/hub-snapshot-repair.log.gz,5,observation,text,OK
+v-buffer-contract-20261012/hub-comparison-host.json.gz,0,json,partial_previous_hubs,2
+v-buffer-contract-20261012/hub-comparison-host.json.gz,0,json,full_current_hubs,6
+v-buffer-contract-20261012/hub-comparison-host.json.gz,0,json,compared_hubs,2
+v-buffer-contract-20261012/hub-comparison-host.json.gz,0,json,omitted_prior_rows_not_counted,true
+v-buffer-contract-20261012/hub-comparison-host.json.gz,0,json,execution,false
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,baseline_committed_source,fe4640aced1f81fc53d95a448a6f3b82c161c5fc
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,baseline_batch_driver_matches_current_committed_source,true
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,actual_image_btf_sha256,97a43208edbe08c8e2e2cab4ca44669c34a39466f2ccb19c72213bd121073869
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,baseline_driver_sha256,7d69fc19ef13263c7b68cc797535547a64649a0a38d81ed82bb4ac76a3cc9f1e
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,candidate_driver_sha256,e976230278f4d4035f7f01b7d1c313346d1c86db2cf05d2c8151d08407065a67
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,candidate_type_plugin_sha256,9b36677d578414a12469d219155c3ac33b38bb5d6b13e75bc8e8e999d5a0fdf7
+v-buffer-contract-20261012/driver-contract-host-identity.json.gz,0,json,host_only,true
+v-buffer-contract-20261012/driver-environment-host.log.gz,3,observation,text,Ran 20 tests in 0.139s
+v-buffer-contract-20261012/driver-environment-host.log.gz,5,observation,text,OK
+v-buffer-contract-20261012.tar.gz:artifact-counts,0,json,regular_files,11
+v-buffer-contract-20261012.tar.gz:artifact-counts,0,json,member_bytes,25999355
+v-buffer-contract-20261012.tar.gz:artifact-counts,0,json,extensions..gz,11

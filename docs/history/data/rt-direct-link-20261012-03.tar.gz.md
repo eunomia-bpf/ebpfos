@@ -1,0 +1,50 @@
+# rt-direct-link-20261012-03.tar.gz
+
+Recorded 2026-10-10 from `results/rt-direct-link-20261012-03.tar.gz`. Run date 2026-10-12 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is rt direct link 20261012 03. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `rt-direct-link-20261012-03/compiled/kernel.log.gz`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026
+- `rt-direct-link-20261012-03/native/kernel.log.gz`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `rt-direct-link-20261012-03/compiled/kernel.log.gz`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
+- `rt-direct-link-20261012-03/compiled/kernel.log.gz`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `rt-direct-link-20261012-03/compiled/component-rt_caller_min-verifier.log.gz`: processed 213 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
+- `rt-direct-link-20261012-03/caller-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-direct-link-20261012-03/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-direct-link-20261012-01/work/assembly-requirements.bc", "-o", "/workspaces/repository/results/rt-direct-link-20261012-03/work/caller.bc"], "rc": 0}
+- `rt-direct-link-20261012-03/native/kernel.log.gz`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
+- `rt-direct-link-20261012-03/native/kernel.log.gz`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 59 regular files and read 43 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- rt-direct-link-20261012-03/compiled/state-layout.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/compiled/runtime-admission.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/compiled/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/compiled/roles.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/compiled/verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/compiled/component-admission.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/native/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-direct-link-20261012-03/native/roles.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+
+9 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [rt-direct-link-20261012-03.tar.gz.001.csv](rt-direct-link-20261012-03.tar.gz.001.csv).
