@@ -58,3 +58,7 @@ failed host,typed annotation iterator,compile,asserted,raw operands corrected,SI
 failed build,live Kbuild on archived base,build,missing percpu_cmpxchg.o,archive base plus new object,2,kernel-build.log
 failed preparation,retired WK plugin,differential,before KVM,retained small plugin and actual hash,1,differential-run.log
 host,original copy hub count proof,unknown call result,not selected,no unsigned subextent proof supplied,0,hubs-final.log
+wk-scoped,_copy_from_user,measured,rejected,two actual hub bodies,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-hubs-20261012T100549790333Z/result.json.gz
+wk-scoped,copy_from_kernel_nofault,measured,rejected,two actual hub bodies,pointer store: field authority missing for func#1 type=45204 off=2028 size=4,results/wk-hubs-20261012T100549790333Z/result.json.gz
+wk-scoped,hub admission delta,measured,0,two matched hubs,five required units emit; two existing dependencies admit,results/wk-hubs-20261012T100549790333Z/hub-comparison.json.gz
+controller,retention import,completed verdict publication,cleanup ImportError,after KVM and audited publication,older frozen retention lacks newer retire_published_payload,results/v-buffer-stos-20261012/wk-scoped-controller.log.gz
