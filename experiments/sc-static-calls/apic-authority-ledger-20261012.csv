@@ -1,0 +1,15 @@
+kind,record,field,btf_id,offset,size,writer,count,value,detail
+authority,apic,read,27245,24,8,restore_override_callbacks,1,,exact native field grant; not all-channel exclusion
+authority,apic,write,27245,16,8,restore_override_callbacks,1,,exact native field grant; not all-channel exclusion
+authority,apic_override,read,27266,24,8,,0,,exact native field grant; not all-channel exclusion
+authority,apic_override,write,27266,16,8,,0,,exact native field grant; not all-channel exclusion
+authority,static_call_key,func,44713,0,8,__static_call_update,1,,exact native field grant; not all-channel exclusion
+authority,tracepoint,static_call_key,46812,16,8,,0,,exact native field grant; not all-channel exclusion
+authority,bpf_dispatcher,sc_key,28038,1440,8,,0,,exact native field grant; not all-channel exclusion
+population,,authority_rows,,,,,133587,,results/wk-20261012T115821Z
+population,,authority_functions,,,,,5823,,results/wk-20261012T115821Z
+input,,,,,,,,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c,.build/wk-typed-store-e538a77cc/image/vmlinux
+input,,,,,,,,bc1d56467d06b098ebb74620fc0af5222b7da0edab7d50451c00f85918ebc71c,results/wk-20261012T115821Z/identity.json.gz
+input,,,,,,,,98ef3f914790c16521116aba173609fe646bc25300166a9295ce0f11f6fc5723,results/wk-20261012T115821Z/field-authority.tsv.gz
+input,,,,,,,,3d2bab064ef799a5b47e46166b9de0f5ecf06c8ec0c41d0423856776f826e09e,results/wk-20261012T115821Z/write-sites.tsv.gz
+input,,,,,,,,71942fc19891ce02ce4baa0b44a7ddb452f79908601755b9cebde55622313c26,.build/sc-key-fragments/btf-fields

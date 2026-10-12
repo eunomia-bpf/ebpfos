@@ -56,6 +56,15 @@ Kernel `7939ca97abd7` is pushed; the verified generic image is offered to WK
 at its normal boundary. Raw/map coverage and the setter's unresolved key
 domains remain; no APIC closure or original admission gain is claimed.
 
+[Full saved authority readback/CSV](APIC-AUTHORITY-LEDGER-20261012.md) confirms
+the same two writers across WK `115821`'s 133,587 grants / 5,823 functions:
+`restore_override_callbacks` owns APIC read/write; `__static_call_update` owns
+the shared key function field. No grants name the override read/write or
+tracepoint/dispatcher key-pointer fields. These absences remain conditional
+on write-path coverage; the query neither suppresses unknown effects nor
+closes the setter's key domain. Native IDs were resolved from this run's ELF,
+not carried from the older scoped image. No compiler, guest or gain.
+
 Unknown source writers also need attribution before these binding sets can
 close. Rank their own source reach, rather than their number of stores:
 

@@ -4,6 +4,17 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+SC's [October 12 full authority readback/CSV](../../experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md)
+initially queried the newer saved table with the older image's native IDs:
+APIC 27238 and static-call key 44651 returned no rows. WK's matching ELF has
+27245 and 44713. Resolving record members from that ELF before joining recovers
+the two actual writers across 133,587 grants; seven selected field joins pass.
+An empty stale-ID query cannot establish absent authority. Raw corrected
+member dump, query and input hashes are compressed under
+`results/sc-apic-authority-ledger-20261012/`; no compiler or KVM ran and no
+admission or binding closure is claimed. This is a recurrence of image-local
+identity drift, not a new memory or verifier rule.
+
 The [October 11 WK verifier-label control/CSV](../history/wk-runs/wk-20261011T210138Z-verifier-label.md)
 finds the same reporting recurrence in the generic evidence template: completed
 L1 `145603Z` and `175901Z` analyses say “stock KVM” despite their actual
