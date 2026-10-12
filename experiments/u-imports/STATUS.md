@@ -8,6 +8,12 @@ loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture
 image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance
 pending; construction, linked/deleted phase and caller proofs remain open.
 
+[Actual constructor calls/CSV](construction-calls-20261012.md) now resolve
+sequential field values using distinct caller stack/static objects. The real
+ring's three fields remain unresolved at offsets 8/16/56. 55 helper / 8 product /
+25 constructor / 31 field controls and 2,048 fresh separate-native records pass;
+default tables stay exact, read promotions 0, annotations +0, original gains 0.
+
 Latest completed WK `082200Z`: **17,932 compiled / 3,176 own-body admitted /
 2,866 closure-complete**; +101/+0/+0 versus `032234Z`, with zero named admission or closure losses on the same IR/BTF/guest image. The following selected-body readback retains the earlier `032234Z` context.
 [Named U readback/CSV](wk-032234-readback-20261012.md) retains 23 selected

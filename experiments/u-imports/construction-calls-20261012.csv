@@ -1,0 +1,14 @@
+scope,item,value,detail
+host,helper_cases,55,input IR unchanged
+host,product_cases,8,16 rows; option independent of postconditions
+host,postcondition_cases,25,existing controls pass
+host,field_cases,31,existing controls pass
+compatibility,default_tables,unchanged,prior published U producer comparison
+kvm_differential,records,2048,fresh guests; private representation only; separate native
+originals,admission_gains,0,WK acceptance pending
+annotations,added,0,U total1
+original_source,prb_init->setup_log_buf:8,unresolved,actual_storage=1;normal_returns=1;read_promotion=0
+original_source,prb_init->setup_log_buf:16,unresolved,actual_storage=1;normal_returns=1;read_promotion=0
+original_source,prb_init->setup_log_buf:56,unresolved,actual_storage=1;normal_returns=1;read_promotion=0
+representative_source,construct->constructor_writer:0,integer_address,actual_storage=1;normal_returns=1;read_promotion=0
+representative_source,construct->constructor_writer:16,null,actual_storage=1;normal_returns=1;read_promotion=0

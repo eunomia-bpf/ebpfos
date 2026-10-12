@@ -285,3 +285,13 @@ field read promotion or write permission follows. Forty-seven argument,
 separate-native source observations pass. Ring construction and zone/copy
 caller closure remain open; annotations added 0, total 1. WK containing
 acceptance remains pending.
+
+[Actual constructor calls/CSV](../../experiments/u-imports/construction-calls-20261012.md)
+instantiate exact normal-return field values using defined caller storage and
+complete checked write footprints. Unknown/crossing writes and opaque
+allocations remain possible clobbers. The real ring's descriptor/info/data
+fields remain unresolved; no construction, linked/deleted phase, lifetime,
+publication or reader fact follows from a sequential value alone. Fifty-five
+helper, eight product, 25 constructor and 31 field controls pass with unchanged
+default tables; 2,048 fresh separate-native private observations match.
+Annotations added 0, total 1; no original gain, WK acceptance pending.

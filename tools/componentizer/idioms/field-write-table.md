@@ -119,3 +119,12 @@ These are sequential construction obligations, conditional on exclusive object
 access; all callers, writers, publication/escape and lifetime still need checks.
 The existing authority/nullability tables stay unchanged, and `read_promotion`
 is always zero. [Core results and CSV](../../../experiments/u-imports/constructor-postconditions-20261012.md).
+
+`--construction-calls FILE` instantiates those values at actual direct calls,
+independently of `--postconditions`. Caller BasicAA distinguishes fixed stack
+allocations and defined static objects when callee formals alone may alias.
+Rows retain both source/canonical field identities, caller/location, known
+storage, normal returns and source/NULL/integer/unknown value classes. Opaque
+allocations and loaded roots remain unresolved. The input IR and default
+tables remain unchanged; no row supplies a pointee, publication, lifetime,
+concurrent stability or reader fact. [Rule, core counterexample and CSV](../../../experiments/u-imports/construction-calls-20261012.md).
