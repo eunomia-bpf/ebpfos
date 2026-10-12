@@ -1,0 +1,18 @@
+kind,name,compiled,own_body_admitted,closure_complete,instructions,calls,differences,controller_rc,detail
+wk,__text_poke,False,False,False,,,,,error: unlowered x86 assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required in __text_poke
+wk,bpf_arch_text_poke,True,False,False,50,,,,libbpf: failed to find BTF for extern '_stext' [20] section: -2
+wk,bpf_int_jit_compile,False,False,False,,,,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+wk,__schedule,False,False,False,,,,,LLVM ERROR: unresolved indirect call target set before BPF code generation
+wk,synchronize_rcu,True,False,False,49,,,,libbpf: failed to find BTF for extern 'synchronize_rcu_expedited' [4] section: -2
+wk,bpf_prog_load,True,False,False,565,,,,libbpf: failed to find BTF for extern 'memchr_inv' [79] section: -2
+wk,bpf_check,False,False,False,,,,,"error: unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in bpf_check at line 5116026"
+wk,minmax_running_min,True,True,True,34,,,,
+wk,minmax_subwin_update,True,True,True,86,,,,
+wk,minmax_running_max,True,True,True,34,,,,
+attempt,01/native,,,,,32768,,0,completed
+attempt,01/compiled,,,,,0,,8,repeat unsupported; API errno not captured
+attempt,02/native,,,,,32768,,0,completed
+attempt,02/compiled,,,,,32768,,0,completed
+differential,min,,,,,16384,0,0,512 histories; 32 updates; return and all six state fields
+differential,max,,,,,16384,0,0,512 histories; 32 updates; return and all six state fields
+load,02/compiled,True,,,235,,,0,388 processed instructions; 1055 JIT bytes; 6 functions

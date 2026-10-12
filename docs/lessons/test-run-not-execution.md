@@ -62,6 +62,18 @@ Require completed body observations, not only LOAD_RESULT. Keep admission, invoc
 
 [global verification attribution](global-verification-attribution.md), [measurement identity drift](measurement-identity-drift.md), [guest output attribution](interleaved-serial-records.md).
 
+## RT tracker controller recurrence, 2026-10-12
+
+The [first runtime target](../../experiments/rt-component-runtime/selection-analysis.md)
+admits its identical 235-instruction object in both attempts. In
+`results/rt-minmax-20261012-01/` the compiled controller sets `repeat=1`
+and exits 8 without an update; its API errno was not captured. The configured
+syscall test implementation refuses that option, so the errno diagnosis is
+source-based. Removing the field in `rt-minmax-20261012-02/` completes 32,768
+compiled updates, matching every return and all six fields against a separate
+native guest. No verifier limit or source function changes. The corrected
+controller also records API error, errno and retval on future failures.
+
 ## Core mask unfolding reproduced the configured-API boundary
 
 The [2026-10-11 finite-mask prototype](../../experiments/proto/core-mask-unfold/analysis.md)

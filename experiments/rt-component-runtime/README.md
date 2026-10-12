@@ -1,0 +1,39 @@
+# Component runtime lane
+
+The first component is Linux's windowed min/max tracker:
+`minmax_running_min`, `minmax_running_max`, and `minmax_subwin_update`.
+The two public functions are Linux exports. They maintain the three samples
+in `struct minmax`; the private helper advances the time windows.
+
+All three are closure-complete in WK `20261011T235356Z`. This group has
+state that survives calls, bounded scalar updates, and no allocation,
+pointer topology, waits, or registration dependencies. Linux TCP and RxRPC
+call these exports. Those callers are absent from the NET-disabled canonical
+configuration; this first test exercises the unchanged functions from a
+compiled test entry, rather than claiming admission of those callers.
+FIFO mutation/allocation and list/tree mutation are still incomplete in
+WK, so they would make this lane depend on remaining compiler work.
+
+Step 1 is measured in [the selection analysis](selection-analysis.md) and
+[CSV](selection.csv): 32,768 separate-native/compiled calls, with complete
+state snapshots after every update. The source bodies are selected from the
+canonical IR by the project's C++ component linker and lowered using the
+retained WK passes. The controller uses libbpf only for the test bootstrap
+and observation. It is not an OS runtime.
+
+Reproduce from the repository root:
+
+```sh
+python3 experiments/rt-component-runtime/run_minmax.py --out results/rt-minmax-NEW
+```
+
+`--compiler-run` selects a retained WK compiler; `--kernel-build` selects
+the L1 image and descriptor BTF. Canonical IR, BTF and images are read in
+place. All raw outputs are compressed. Python only orchestrates and reports;
+the fixture is C and the loader/controller is C++ using libbpf's C API.
+
+Next are compiled loading/linking, whole-call switching, registration
+inverses, and joint layout migration/rollback, in that order. The old
+pthread model under `runtime/` is not their implementation. The
+[frozen obligations](../../docs/idioms/component-switching.md) still apply;
+per-process views remain deferred.
