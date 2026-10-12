@@ -12,7 +12,7 @@
 Pushed rules `e72c16204ddc`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T233222414892Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested.
+Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation uses U’s refreshed L1 image `1d1d9af62b94`; verdicts/closure pending ([analysis/CSV](../../docs/history/wk-runs/wk-20261011T235356Z.md)).
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +5 (5 gained/0 lost); own-body admitted -10 (6 gained/16 lost); closure-complete -8 (5 gained/13 lost). No per-rule attribution.
 
