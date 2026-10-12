@@ -1,0 +1,103 @@
+member,line_in_preview,record,key,value
+proto-fdtable-size-20261012-03/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-fdtable-size-20261012-03/work/retry.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-fdtable-size-20261012-03/work/retry""], ""rc"": 0}"
+proto-fdtable-size-20261012-03/control-build.log.gz,1,json_log_field,rc,0
+proto-fdtable-size-20261012-03/compiled-host-guest.json.gz,0,json,returncode,0
+proto-fdtable-size-20261012-03/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv.length,16
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[3],host
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[4],-smp
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[5],4
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[6],-m
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[7],1024
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-fdtable-size-20261012-03/work/compiled-guest/initramfs.gz
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[12],-append
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-fdtable-size-20261012-03/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[3],3451936
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-fdtable-size-20261012-03/work/compiled-guest/initramfs.gz
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-fdtable-size-20261012-03/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-fdtable-size-20261012-03/context.json.gz,0,json,original_run,results/proto-fdtable-size-20261012-02
+proto-fdtable-size-20261012-03/context.json.gz,0,json,scope,same exact two admitted objects; named global loads only; no BPF execution
+proto-fdtable-size-20261012-03/context.json.gz,0,json,log_level,6
+proto-fdtable-size-20261012-03/context.json.gz,0,json,log_capacity,67108864
+proto-fdtable-size-20261012-03/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-fdtable-size-20261012-03/compiled-serial.log.gz,1615,observation,text,PROTO_RESULTS_END
+proto-fdtable-size-20261012-03/compiled/1-verifier.log.gz,11266,observation,text,stack depth 0+0+0+0
+proto-fdtable-size-20261012-03/compiled/1-verifier.log.gz,11267,observation,text,processed 1811 insns (limit 1000000) max_states_per_insn 8 total_states 176 peak_states 118 mark_read 0
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,344,observation,text,[    1.537217] kwatchdog (69) used greatest stack depth: 15160 bytes left
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,351,observation,text,"[    1.803314] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,358,observation,text,[    1.816415] busybox (70) used greatest stack depth: 13848 bytes left
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,359,observation,text,[    1.820744] busybox (71) used greatest stack depth: 13840 bytes left
+proto-fdtable-size-20261012-03/compiled/kernel.log.gz,361,observation,text,[    3.651305] control (75) used greatest stack depth: 13008 bytes left
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,rows,3
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns.length,5
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,preface.length,0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,schema_known,false
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0].length,5
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1].length,5
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][3],364
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[1][4],1783
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2].length,5
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2][0],16
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2][3],427
+proto-fdtable-size-20261012-03/compiled/admission.csv.gz,0,json,small_rows[2][4],2068
+proto-fdtable-size-20261012-03/compiled/16-verifier.log.gz,11604,observation,text,stack depth 0+0+0+0+0
+proto-fdtable-size-20261012-03/compiled/16-verifier.log.gz,11605,observation,text,processed 1874 insns (limit 1000000) max_states_per_insn 8 total_states 184 peak_states 126 mark_read 0
+proto-fdtable-size-20261012-03:artifact-counts,0,json,regular_files,21
+proto-fdtable-size-20261012-03:artifact-counts,0,json,member_bytes,5271094
+proto-fdtable-size-20261012-03:artifact-counts,0,json,extensions..gz,21

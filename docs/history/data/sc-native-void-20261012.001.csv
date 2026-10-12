@@ -1,0 +1,540 @@
+member,line_in_preview,record,key,value
+sc-native-void-20261012/guest-controller.log,1,observation,text,/play_dead_common.o FAIL rc=-13 stage=load executed=false
+sc-native-void-20261012/guest-controller.log,1,field,rc,-13
+sc-native-void-20261012/guest-controller.log,1,field,stage,load
+sc-native-void-20261012/guest-controller.log,1,field,executed,false
+sc-native-void-20261012/guest-controller.log,2,observation,text,/_raw_spin_lock_irq.o FAIL rc=-2 stage=open executed=false
+sc-native-void-20261012/guest-controller.log,2,field,rc,-2
+sc-native-void-20261012/guest-controller.log,2,field,stage,open
+sc-native-void-20261012/guest-controller.log,2,field,executed,false
+sc-native-void-20261012/guest-controller.log,3,observation,text,/_raw_read_lock_irq.o FAIL rc=-2 stage=open executed=false
+sc-native-void-20261012/guest-controller.log,3,field,rc,-2
+sc-native-void-20261012/guest-controller.log,3,field,stage,open
+sc-native-void-20261012/guest-controller.log,3,field,executed,false
+sc-native-void-20261012/guest-controller.log,4,observation,text,/irq_disable.o PASS rc=0 stage=load executed=false
+sc-native-void-20261012/guest-controller.log,4,field,rc,0
+sc-native-void-20261012/guest-controller.log,4,field,stage,load
+sc-native-void-20261012/guest-controller.log,4,field,executed,false
+sc-native-void-20261012/guest-controller.log,5,observation,text,/irq_disable_no_boot.o PASS rc=-13 stage=load executed=false
+sc-native-void-20261012/guest-controller.log,5,field,rc,-13
+sc-native-void-20261012/guest-controller.log,5,field,stage,load
+sc-native-void-20261012/guest-controller.log,5,field,executed,false
+sc-native-void-20261012/guest-controller.log,6,observation,text,/irq_disable_ordinary_import_filtered.o PASS rc=-13 stage=load executed=false
+sc-native-void-20261012/guest-controller.log,6,field,rc,-13
+sc-native-void-20261012/guest-controller.log,6,field,stage,load
+sc-native-void-20261012/guest-controller.log,6,field,executed,false
+sc-native-void-20261012/guest-controller.log,7,observation,text,NATIVE_CONTROL_FAILURES=3
+sc-native-void-20261012/guest-controller.log,7,field,NATIVE_CONTROL_FAILURES,3
+sc-native-void-20261012/guest-controller.log,11,observation,text,incomplete or failed scoped load controls; compressed evidence retained
+sc-native-void-20261012/kernel-source.json.gz,0,json,base,6c3903a85613ff0ad3c057ce9dc32f10688b5176
+sc-native-void-20261012/kernel-source.json.gz,0,json,owned_change,"include/linux/ebpfos_native_set.def: original native_irq_disable, KF_DESTRUCTIVE"
+sc-native-void-20261012/kernel-source.json.gz,0,json,queued_images_unmodified,true
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv.length,16
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[0],qemu-system-x86_64
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[1],-enable-kvm
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[2],-cpu
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[3],host
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[4],-smp
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[5],4
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[6],-m
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[7],1024
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[8],-kernel
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[9],/var/tmp/sc-native-void-20261012/image/arch/x86/boot/bzImage
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[10],-initrd
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[11],/workspaces/repository/.build/sc-native-void-20261012/original-load/registered-void.initramfs.gz
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[12],-append
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[14],-nographic
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,argv[15],-no-reboot
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,image_sha256,dc5a222794d4a56cd1b1068072ace4f8266ff9572e98974f02568d460adfcaf5
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,loader_sha256,f5974bcba8ab4fac6857dfafb7900243099c8acf6bb38af54be3f55d2665d254
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects.play_dead_common,f17e3ebd1f76357dbea7b3f092b4cb90cf2d7f34442c600f952c26df49325e8e
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects._raw_spin_lock_irq,583f5b46e7e779c5905569f871fc579abcaaf81cfb22498cf049b54b0be1bcf4
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects._raw_read_lock_irq,211594fbc1ccbc4fe335b7855944478363a596d70777bbe36e6f86b423aeb888
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects.irq_disable,ec75b0e9adb5a831d9d562d32e40654bd43ebc965296672fbbc82bb4ab7df37b
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects.irq_disable_no_boot,ec75b0e9adb5a831d9d562d32e40654bd43ebc965296672fbbc82bb4ab7df37b
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,objects.irq_disable_ordinary_import_filtered,ec75b0e9adb5a831d9d562d32e40654bd43ebc965296672fbbc82bb4ab7df37b
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,elapsed_seconds,8.042504475452006
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,complete,true
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,guest_rc,0
+sc-native-void-20261012/registered-void.identity.json.gz,0,json,executed,false
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv.length,10
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[0],make
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[1],-C
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[2],/var/tmp/sc-native-void-20261012/source
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[3],O=/var/tmp/sc-native-void-20261012/image
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[4],LLVM=-18
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[5],LD=ld.lld-18 --threads=1
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[6],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[7],-j4
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[8],olddefconfig
+sc-native-void-20261012/image-build-command.json.gz,0,json,argv[9],bzImage
+sc-native-void-20261012/callers-progress.log,1,observation,text,"{'function': 'default_idle', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-progress.log,2,observation,text,"{'function': 'default_idle', 'stage': 'lower-after', 'status': 'assembly-requirements', 'object': '', 'summary': 'error: unlowered x86 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm in default_idle\nunlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in default_idle at line 1184299\n'}"
+sc-native-void-20261012/callers-progress.log,2,field,opcode,VERWm;
+sc-native-void-20261012/callers-progress.log,2,field,opcode,STI;
+sc-native-void-20261012/callers-progress.log,3,observation,text,"{'function': 'mwait_idle', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-progress.log,4,observation,text,"{'function': 'mwait_idle', 'stage': 'lower-after', 'status': 'assembly-requirements', 'object': '', 'summary': 'error: unlowered x86 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm in mwait_idle\nunlowered x86 assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr in mwait_idle\nunlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in mwait_idle at line 1184299\n'}"
+sc-native-void-20261012/callers-progress.log,4,field,opcode,VERWm;
+sc-native-void-20261012/callers-progress.log,4,field,opcode,MONITOR64rrr;
+sc-native-void-20261012/callers-progress.log,4,field,opcode,STI;
+sc-native-void-20261012/callers-progress.log,5,observation,text,"{'function': 'native_machine_halt', 'stage': 'native-after', 'rc': 0, 'summary': ''}"
+sc-native-void-20261012/callers-progress.log,6,observation,text,"{'function': 'native_machine_halt', 'stage': 'lower-after', 'status': 'types', 'object': '', 'summary': 'bpf_full_fences lowered=0 functions=0 scratch_bytes=0\nADDRESS_VALUE_ARGUMENTS stop_this_cpu arguments=1 unused=1 read=0\nSCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1\nunresolved indirect call in native_machine_halt: void () struct machine_ops.shutdown unattributed_memory_writes line=778\nLLVM ERROR: unresolved indirect call target set before BPF code generation\n{""functions"":0,""wide_products"":0,""wide_shifts"":0}\n{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}\n'}"
+sc-native-void-20261012/callers-progress.log,6,field,lowered,0
+sc-native-void-20261012/callers-progress.log,6,field,functions,0
+sc-native-void-20261012/callers-progress.log,6,field,scratch_bytes,0\nADDRESS_VALUE_ARGUMENTS
+sc-native-void-20261012/callers-progress.log,6,field,arguments,1
+sc-native-void-20261012/callers-progress.log,6,field,unused,1
+sc-native-void-20261012/callers-progress.log,6,field,read,0\nSCALAR_ARG_PACKETS
+sc-native-void-20261012/callers-progress.log,6,field,functions,0
+sc-native-void-20261012/callers-progress.log,6,field,calls,0
+sc-native-void-20261012/callers-progress.log,6,field,parameter_projections,0
+sc-native-void-20261012/callers-progress.log,6,field,address_values,1\nunresolved
+sc-native-void-20261012/callers-progress.log,6,field,line,778\nLLVM
+sc-native-void-20261012/callers-progress.log,7,observation,text,"{'function': 'play_dead_common', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-progress.log,8,observation,text,"{'function': 'play_dead_common', 'stage': 'lower-after', 'status': 'compiled', 'object': '/workspaces/repository/.build/sc-native-void-20261012/play_dead_common/program.o', 'summary': ''}"
+sc-native-void-20261012/callers-progress.log,9,observation,text,"{'function': '_raw_spin_lock_irq', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-progress.log,10,observation,text,"{'function': '_raw_spin_lock_irq', 'stage': 'lower-after', 'status': 'compiled', 'object': '/workspaces/repository/.build/sc-native-void-20261012/_raw_spin_lock_irq/program.o', 'summary': ''}"
+sc-native-void-20261012/callers-progress.log,11,observation,text,"{'function': '_raw_read_lock_irq', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-progress.log,12,observation,text,"{'function': '_raw_read_lock_irq', 'stage': 'lower-after', 'status': 'compiled', 'object': '/workspaces/repository/.build/sc-native-void-20261012/_raw_read_lock_irq/program.o', 'summary': ''}"
+sc-native-void-20261012/host-initial-failure.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-native-void-20261012/host-initial-failure.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,6,observation,text,native_inline_tail_kind_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-native-void-20261012/host-initial-failure.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-native-void-20261012/host-initial-failure.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-native-void-20261012/host-initial-failure.log.gz,26,observation,text,AssertionError: effect
+sc-native-void-20261012/host-before.log.gz,1,observation,text,LLVM ERROR: native inline native_void_frame: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/host-before.log.gz,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /tmp/tmpdelggc68/void-inline-source.bc -o /tmp/tmpdelggc68/void-inline-import.bc"
+sc-native-void-20261012/host-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/host-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/host-before.log.gz,13,observation,text,"#8 0x000072b06f17fae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/host-before.log.gz,14,observation,text,"#9 0x000072b06f178f12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/host-before.log.gz,15,observation,text,"#10 0x000072b06f178d1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/host-before.log.gz,23,observation,text,prior compiler refuses complete void boundary PASS
+sc-native-void-20261012/build-initial-failure.log.gz,2,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+sc-native-void-20261012/play_dead_common-before.log.gz,1,observation,text,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/play_dead_common-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-native-void-20261012/original/1946.bc -o /workspaces/repository/.build/sc-native-void-20261012/play_dead_common/before.bc"
+sc-native-void-20261012/play_dead_common-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/play_dead_common-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/play_dead_common-before.log.gz,13,observation,text,"#8 0x00007408107c6ae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/play_dead_common-before.log.gz,14,observation,text,"#9 0x00007408107bff12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/play_dead_common-before.log.gz,15,observation,text,"#10 0x00007408107bfd1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/original-callers.json.gz,0,json,.length,12
+sc-native-void-20261012/original-callers.json.gz,0,json,[0].function,default_idle
+sc-native-void-20261012/original-callers.json.gz,0,json,[0].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[0].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[0].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers.json.gz,0,json,[1].function,default_idle
+sc-native-void-20261012/original-callers.json.gz,0,json,[1].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[1].status,assembly-requirements
+sc-native-void-20261012/original-callers.json.gz,0,json,[1].object,
+sc-native-void-20261012/original-callers.json.gz,0,json,[1].summary,"error: unlowered x86 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm in default_idle
+unlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in default_idle at line 1184299
+"
+sc-native-void-20261012/original-callers.json.gz,0,json,[2].function,mwait_idle
+sc-native-void-20261012/original-callers.json.gz,0,json,[2].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[2].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[2].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers.json.gz,0,json,[3].function,mwait_idle
+sc-native-void-20261012/original-callers.json.gz,0,json,[3].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[3].status,assembly-requirements
+sc-native-void-20261012/original-callers.json.gz,0,json,[3].object,
+sc-native-void-20261012/original-callers.json.gz,0,json,[3].summary,"error: unlowered x86 assembly: opcode=VERWm; memory instruction requires its lowering: VERWm in mwait_idle
+unlowered x86 assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr in mwait_idle
+unlowered x86 assembly: opcode=STI; effect instruction requires its lowering: STI in mwait_idle at line 1184299
+"
+sc-native-void-20261012/original-callers.json.gz,0,json,[4].function,native_machine_halt
+sc-native-void-20261012/original-callers.json.gz,0,json,[4].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[4].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[4].summary,
+sc-native-void-20261012/original-callers.json.gz,0,json,[5].function,native_machine_halt
+sc-native-void-20261012/original-callers.json.gz,0,json,[5].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[5].status,types
+sc-native-void-20261012/original-callers.json.gz,0,json,[5].object,
+sc-native-void-20261012/original-callers.json.gz,0,json,[5].summary,"bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+ADDRESS_VALUE_ARGUMENTS stop_this_cpu arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+unresolved indirect call in native_machine_halt: void () struct machine_ops.shutdown unattributed_memory_writes line=778
+LLVM ERROR: unresolved indirect call target set before BPF code generation
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":4,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+sc-native-void-20261012/original-callers.json.gz,0,json,[6].function,play_dead_common
+sc-native-void-20261012/original-callers.json.gz,0,json,[6].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[6].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[6].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers.json.gz,0,json,[7].function,play_dead_common
+sc-native-void-20261012/original-callers.json.gz,0,json,[7].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[7].status,compiled
+sc-native-void-20261012/original-callers.json.gz,0,json,[7].object,/workspaces/repository/.build/sc-native-void-20261012/play_dead_common/program.o
+sc-native-void-20261012/original-callers.json.gz,0,json,[7].summary,
+sc-native-void-20261012/original-callers.json.gz,0,json,[8].function,_raw_spin_lock_irq
+sc-native-void-20261012/original-callers.json.gz,0,json,[8].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[8].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[8].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers.json.gz,0,json,[9].function,_raw_spin_lock_irq
+sc-native-void-20261012/original-callers.json.gz,0,json,[9].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[9].status,compiled
+sc-native-void-20261012/original-callers.json.gz,0,json,[9].object,/workspaces/repository/.build/sc-native-void-20261012/_raw_spin_lock_irq/program.o
+sc-native-void-20261012/original-callers.json.gz,0,json,[9].summary,
+sc-native-void-20261012/original-callers.json.gz,0,json,[10].function,_raw_read_lock_irq
+sc-native-void-20261012/original-callers.json.gz,0,json,[10].stage,native-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[10].rc,0
+sc-native-void-20261012/original-callers.json.gz,0,json,[10].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers.json.gz,0,json,[11].function,_raw_read_lock_irq
+sc-native-void-20261012/original-callers.json.gz,0,json,[11].stage,lower-after
+sc-native-void-20261012/original-callers.json.gz,0,json,[11].status,compiled
+sc-native-void-20261012/original-callers.json.gz,0,json,[11].object,/workspaces/repository/.build/sc-native-void-20261012/_raw_read_lock_irq/program.o
+sc-native-void-20261012/original-callers.json.gz,0,json,[11].summary,
+sc-native-void-20261012/host-identities.json.gz,0,json,.length,20
+sc-native-void-20261012/host-identities.json.gz,0,json,[0].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[0][0],rule
+sc-native-void-20261012/host-identities.json.gz,0,json,[0][1],complete zero-argument void inline frames
+sc-native-void-20261012/host-identities.json.gz,0,json,[0][2],"exact source checksum, void ABI, instruction graph, effects and nonescape"
+sc-native-void-20261012/host-identities.json.gz,0,json,[1].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[1][0],host
+sc-native-void-20261012/host-identities.json.gz,0,json,[1][1],current compiler groups
+sc-native-void-20261012/host-identities.json.gz,0,json,[1][2],56
+sc-native-void-20261012/host-identities.json.gz,0,json,[2].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[2][0],host
+sc-native-void-20261012/host-identities.json.gz,0,json,[2][1],prior scalar-only compiler
+sc-native-void-20261012/host-identities.json.gz,0,json,[2][2],refuses complete void template
+sc-native-void-20261012/host-identities.json.gz,0,json,[3].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[3][0],new_original_admissions
+sc-native-void-20261012/host-identities.json.gz,0,json,[3][1],host step
+sc-native-void-20261012/host-identities.json.gz,0,json,[3][2],0; scoped KVM pending
+sc-native-void-20261012/host-identities.json.gz,0,json,[4].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[4][0],native_registrations
+sc-native-void-20261012/host-identities.json.gz,0,json,[4][1],host step
+sc-native-void-20261012/host-identities.json.gz,0,json,[4][2],none committed in this step
+sc-native-void-20261012/host-identities.json.gz,0,json,[5].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[5][0],identity
+sc-native-void-20261012/host-identities.json.gz,0,json,[5][1],types.so
+sc-native-void-20261012/host-identities.json.gz,0,json,[5][2],010a87def8f4127b5de152eacf5708e7e34296f9926c28476fb28e53cad5594b
+sc-native-void-20261012/host-identities.json.gz,0,json,[6].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[6][0],identity
+sc-native-void-20261012/host-identities.json.gz,0,json,[6][1],frozen compiler source
+sc-native-void-20261012/host-identities.json.gz,0,json,[6][2],e5a2c084152386c478c8ac181b712ca397af8b63efd3185ce7a632dd5b6eef05
+sc-native-void-20261012/host-identities.json.gz,0,json,[7].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[7][0],identity
+sc-native-void-20261012/host-identities.json.gz,0,json,[7][1],test source
+sc-native-void-20261012/host-identities.json.gz,0,json,[7][2],c44e96e3b068f857a5b89176b5fcc0ccf8b17f5d4f2f03c183dcc8647c38f154
+sc-native-void-20261012/host-identities.json.gz,0,json,[8].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[8][0],identity
+sc-native-void-20261012/host-identities.json.gz,0,json,[8][1],prior types.so
+sc-native-void-20261012/host-identities.json.gz,0,json,[8][2],7f8f0c84f505dc411c41a72be8fb9e204fb9c84806966854136e95efe8d499e2
+sc-native-void-20261012/host-identities.json.gz,0,json,[9].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[9][0],diagnostic
+sc-native-void-20261012/host-identities.json.gz,0,json,[9][1],initial plugin link
+sc-native-void-20261012/host-identities.json.gz,0,json,[9][2],cannot find -lbpf; explicit shared library directory repairs host build
+sc-native-void-20261012/host-identities.json.gz,0,json,[10].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[10][0],diagnostic
+sc-native-void-20261012/host-identities.json.gz,0,json,[10][1],initial refused-frame comparison
+sc-native-void-20261012/host-identities.json.gz,0,json,[10][2],different bitcode module identifiers; identical normalized LLVM IR
+sc-native-void-20261012/host-identities.json.gz,0,json,[11].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[11][0],kernel image
+sc-native-void-20261012/host-identities.json.gz,0,json,[11][1],separate source registration build
+sc-native-void-20261012/host-identities.json.gz,0,json,[11][2],in progress; existing queued images unchanged
+sc-native-void-20261012/host-identities.json.gz,0,json,[12].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[12][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[12][1],native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence
+sc-native-void-20261012/host-identities.json.gz,0,json,[12][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[13].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[13][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[13][1],native_void_inline_effect_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[13][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[14].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[14][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[14][1],native_void_inline_memory_clobber_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[14][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[15].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[15][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[15][1],native_void_inline_checksum_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[15][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[16].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[16][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[16][1],native_void_inline_incomplete_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[16][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[17].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[17][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[17][1],native_void_inline_intermediate_escape_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[17][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[18].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[18][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[18][1],native_void_inline_foreign_instruction_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[18][2],pass
+sc-native-void-20261012/host-identities.json.gz,0,json,[19].length,3
+sc-native-void-20261012/host-identities.json.gz,0,json,[19][0],host control
+sc-native-void-20261012/host-identities.json.gz,0,json,[19][1],native_void_inline_split_frame_refusal
+sc-native-void-20261012/host-identities.json.gz,0,json,[19][2],pass
+sc-native-void-20261012/mwait_idle-before.log.gz,1,observation,text,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/mwait_idle-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-native-void-20261012/original/1316.bc -o /workspaces/repository/.build/sc-native-void-20261012/mwait_idle/before.bc"
+sc-native-void-20261012/mwait_idle-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/mwait_idle-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/mwait_idle-before.log.gz,13,observation,text,"#8 0x00007c36799f8ae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/mwait_idle-before.log.gz,14,observation,text,"#9 0x00007c36799f1f12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/mwait_idle-before.log.gz,15,observation,text,"#10 0x00007c36799f1d1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/callers-initial-failure.log,12,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,.length,18
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[0].function,default_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[0].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[0].rc,-6
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[0].summary,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[1].function,default_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[1].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[1].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[1].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[2].function,default_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[2].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[2].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[2].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[2].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[3].function,mwait_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[3].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[3].rc,-6
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[3].summary,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[4].function,mwait_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[4].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[4].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[4].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[5].function,mwait_idle
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[5].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[5].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[5].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[5].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[6].function,native_machine_halt
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[6].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[6].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[6].summary,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[7].function,native_machine_halt
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[7].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[7].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[7].summary,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[8].function,native_machine_halt
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[8].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[8].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[8].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[8].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[9].function,play_dead_common
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[9].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[9].rc,-6
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[9].summary,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[10].function,play_dead_common
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[10].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[10].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[10].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[11].function,play_dead_common
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[11].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[11].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[11].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[11].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[12].function,_raw_spin_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[12].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[12].rc,-6
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[12].summary,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[13].function,_raw_spin_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[13].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[13].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[13].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[14].function,_raw_spin_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[14].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[14].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[14].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[14].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[15].function,_raw_read_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[15].stage,native-before
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[15].rc,-6
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[15].summary,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[16].function,_raw_read_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[16].stage,native-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[16].rc,0
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[16].summary,"{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}"
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[17].function,_raw_read_lock_irq
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[17].stage,lower-after
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[17].status,idioms
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[17].object,
+sc-native-void-20261012/original-callers-stage-mismatch.json.gz,0,json,[17].summary,"opt-18: unknown pass name 'ebpfos-source-loop-progress'
+"
+sc-native-void-20261012/host.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+sc-native-void-20261012/host.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+sc-native-void-20261012/host.log.gz,3,observation,text,native_inline_constant_refusal PASS
+sc-native-void-20261012/host.log.gz,4,observation,text,native_inline_flags_refusal PASS
+sc-native-void-20261012/host.log.gz,5,observation,text,native_inline_effect_refusal PASS
+sc-native-void-20261012/host.log.gz,6,observation,text,native_inline_tail_kind_refusal PASS
+sc-native-void-20261012/host.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+sc-native-void-20261012/host.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+sc-native-void-20261012/host.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+sc-native-void-20261012/host.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+sc-native-void-20261012/host.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+sc-native-void-20261012/host.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+sc-native-void-20261012/host.log.gz,13,observation,text,native_inline_missing_result_use_refusal PASS
+sc-native-void-20261012/host.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+sc-native-void-20261012/host.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+sc-native-void-20261012/host.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+sc-native-void-20261012/host.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+sc-native-void-20261012/host.log.gz,18,observation,text,native_void_inline_effect_refusal PASS
+sc-native-void-20261012/host.log.gz,19,observation,text,native_void_inline_memory_clobber_refusal PASS
+sc-native-void-20261012/host.log.gz,20,observation,text,native_void_inline_checksum_refusal PASS
+sc-native-void-20261012/host.log.gz,21,observation,text,native_void_inline_incomplete_refusal PASS
+sc-native-void-20261012/host.log.gz,22,observation,text,native_void_inline_intermediate_escape_refusal PASS
+sc-native-void-20261012/host.log.gz,23,observation,text,native_void_inline_foreign_instruction_refusal PASS
+sc-native-void-20261012/host.log.gz,24,observation,text,native_void_inline_split_frame_refusal PASS
+sc-native-void-20261012/host.log.gz,25,observation,text,native_static_call_data_initializer_refusal PASS
+sc-native-void-20261012/host.log.gz,26,observation,text,native_static_call_lower_preserves_calls_references_candidates_relocations PASS
+sc-native-void-20261012/host.log.gz,27,observation,text,unmarked_static_call_lower_default PASS
+sc-native-void-20261012/host.log.gz,28,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+sc-native-void-20261012/host.log.gz,29,observation,text,disabled_noop PASS
+sc-native-void-20261012/host.log.gz,30,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+sc-native-void-20261012/host.log.gz,30,field,positives,3
+sc-native-void-20261012/host.log.gz,30,field,excluded,15
+sc-native-void-20261012/host.log.gz,31,observation,text,static_call_schema PASS
+sc-native-void-20261012/host.log.gz,32,observation,text,renamed_mapping_existing_native_definition PASS
+sc-native-void-20261012/host.log.gz,33,observation,text,no_debug_input_extern_btf PASS
+sc-native-void-20261012/host.log.gz,34,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+sc-native-void-20261012/host.log.gz,35,observation,text,width_refusal PASS
+sc-native-void-20261012/host.log.gz,36,observation,text,space_refusal PASS
+sc-native-void-20261012/host.log.gz,37,observation,text,aggregate_refusal PASS
+sc-native-void-20261012/host.log.gz,38,observation,text,variadic_refusal PASS
+sc-native-void-20261012/host.log.gz,39,observation,text,callsite_abi_refusal PASS
+sc-native-void-20261012/host.log.gz,40,observation,text,native_initializer_pointer_refusal PASS
+sc-native-void-20261012/host.log.gz,41,observation,text,native_initializer_aggregate_refusal PASS
+sc-native-void-20261012/host.log.gz,42,observation,text,native_initializer_integer_refusal PASS
+sc-native-void-20261012/host.log.gz,43,observation,text,native_initializer_llvm.used_retention PASS
+sc-native-void-20261012/host.log.gz,44,observation,text,native_initializer_llvm.compiler.used_retention PASS
+sc-native-void-20261012/host.log.gz,45,observation,text,fastcc_width_refusal PASS
+sc-native-void-20261012/host.log.gz,46,observation,text,target_convention_refusal PASS
+sc-native-void-20261012/host.log.gz,47,observation,text,fastcc_byval_refusal PASS
+sc-native-void-20261012/host.log.gz,48,observation,text,fastcc_inreg_refusal PASS
+sc-native-void-20261012/host.log.gz,49,observation,text,fastcc_address_refusal PASS
+sc-native-void-20261012/host.log.gz,50,observation,text,fastcc_musttail_refusal PASS
+sc-native-void-20261012/host.log.gz,51,observation,text,fastcc_call_convention_refusal PASS
+sc-native-void-20261012/host.log.gz,52,observation,text,missing_tag_refusal PASS
+sc-native-void-20261012/host.log.gz,53,observation,text,missing_user_refusal PASS
+sc-native-void-20261012/host.log.gz,54,observation,text,sentinel_refusal PASS
+sc-native-void-20261012/host.log.gz,55,observation,text,missing_function_refusal PASS
+sc-native-void-20261012/host.log.gz,56,observation,text,grammar_refusal PASS
+sc-native-void-20261012/image-build.log.gz,4873,repeated_observation,occurrences,32
+sc-native-void-20261012/image-build.log.gz,4873,repeated_observation,last_source_line,8457
+sc-native-void-20261012/image-build.log.gz,6034,repeated_observation,occurrences,2
+sc-native-void-20261012/image-build.log.gz,6034,repeated_observation,last_source_line,6175
+sc-native-void-20261012/image-build.log.gz,4577,observation,text,CC      arch/x86/boot/compressed/error.o
+sc-native-void-20261012/image-build.log.gz,4873,observation,text,In file included from /var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c:7:
+sc-native-void-20261012/image-build.log.gz,5027,observation,text,In file included from /var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c/var/tmp/sc-native-void-20261012/source/arch/x86/include/asm/fsgsbase.h::97:
+sc-native-void-20261012/image-build.log.gz,5098,observation,text,In file included from 594 | /var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.cD:E7C:
+sc-native-void-20261012/image-build.log.gz,5257,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acIn file included from q/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c:uir7e:"
+sc-native-void-20261012/image-build.log.gz,5449,observation,text,"26 | #define CONCATENATE(a, b) __CONCATIn file included from (/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c:a7:"
+sc-native-void-20261012/image-build.log.gz,5518,observation,text,301 | #define __acquires(...)         __acquires_ctx_lock(__VAIn file included from _A/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.cR:GS7_:
+sc-native-void-20261012/image-build.log.gz,5703,observation,text,In file included from /var/tmp/sc-native-void-20261012/source/include/linux/compiler-context-analysis.h/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c::168:357::
+sc-native-void-20261012/image-build.log.gz,6034,observation,text,<scratch space>/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c:7:
+sc-native-void-20261012/image-build.log.gz,6090,observation,text,/var/tmp/sc-native-void-20261012/source/include/linux/compiler-context-analysis.h/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c::3017::
+sc-native-void-20261012/image-build.log.gz,7020,observation,text,500 | static __always_inline class_In file included from ##/var/tmp/sc-native-void-20261012/source/arch/x86/boot/compressed/error.c_n:am7e#:
+sc-native-void-20261012/image-build.log.gz,15020,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#7)
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/image/arch/x86/boot/bzImage,dc5a222794d4a56cd1b1068072ace4f8266ff9572e98974f02568d460adfcaf5
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/image/vmlinux,0b39b1bd39353eeb6d2653b27d84d6c92a0ea5ba86efa1021cc5dd430a0fd2ac
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/image/kernel/ebpfos/native_inline.o,9dc89e5601dc7d1dbe2db6aba3e3332bb67235cfd82bf0681f97b9ce8dce47ea
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+sc-native-void-20261012/image-identities.json.gz,0,json,artifacts./var/tmp/sc-native-void-20261012/source/include/linux/ebpfos_native_set.def,ecd9fdc65f877c94dedfdcbc76d86f890bb28e2837f64ec83358bac6da09c03c
+sc-native-void-20261012/image-identities.json.gz,0,json,registration_count,15
+sc-native-void-20261012/default_idle-before.log.gz,1,observation,text,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/default_idle-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-native-void-20261012/original/1310.bc -o /workspaces/repository/.build/sc-native-void-20261012/default_idle/before.bc"
+sc-native-void-20261012/default_idle-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/default_idle-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/default_idle-before.log.gz,13,observation,text,"#8 0x0000764408b46ae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/default_idle-before.log.gz,14,observation,text,"#9 0x0000764408b3ff12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/default_idle-before.log.gz,15,observation,text,"#10 0x0000764408b3fd1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/registered-void.serial.log.gz,25,repeated_observation,occurrences,2
+sc-native-void-20261012/registered-void.serial.log.gz,25,repeated_observation,last_source_line,29
+sc-native-void-20261012/registered-void.serial.log.gz,26,repeated_observation,occurrences,2
+sc-native-void-20261012/registered-void.serial.log.gz,26,repeated_observation,last_source_line,30
+sc-native-void-20261012/registered-void.serial.log.gz,12,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+sc-native-void-20261012/registered-void.serial.log.gz,13,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+sc-native-void-20261012/registered-void.serial.log.gz,14,observation,text,libbpf: failed to load object '/play_dead_common.o'
+sc-native-void-20261012/registered-void.serial.log.gz,15,observation,text,/play_dead_common.o FAIL rc=-13 stage=load executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,15,field,rc,-13
+sc-native-void-20261012/registered-void.serial.log.gz,15,field,stage,load
+sc-native-void-20261012/registered-void.serial.log.gz,15,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,18,observation,text,libbpf: failed to find BTF for extern 'queued_spin_lock_slowpath' [40] section: -2
+sc-native-void-20261012/registered-void.serial.log.gz,19,observation,text,/_raw_spin_lock_irq.o FAIL rc=-2 stage=open executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,19,field,rc,-2
+sc-native-void-20261012/registered-void.serial.log.gz,19,field,stage,open
+sc-native-void-20261012/registered-void.serial.log.gz,19,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,22,observation,text,libbpf: failed to find BTF for extern 'queued_read_lock_slowpath' [48] section: -2
+sc-native-void-20261012/registered-void.serial.log.gz,23,observation,text,/_raw_read_lock_irq.o FAIL rc=-2 stage=open executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,23,field,rc,-2
+sc-native-void-20261012/registered-void.serial.log.gz,23,field,stage,open
+sc-native-void-20261012/registered-void.serial.log.gz,23,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,24,observation,text,/irq_disable.o PASS rc=0 stage=load executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,24,field,rc,0
+sc-native-void-20261012/registered-void.serial.log.gz,24,field,stage,load
+sc-native-void-20261012/registered-void.serial.log.gz,24,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,25,observation,text,libbpf: prog 'native_control': BPF program load failed: -EACCES
+sc-native-void-20261012/registered-void.serial.log.gz,26,observation,text,libbpf: prog 'native_control': failed to load: -EACCES
+sc-native-void-20261012/registered-void.serial.log.gz,27,observation,text,libbpf: failed to load object '/irq_disable_no_boot.o'
+sc-native-void-20261012/registered-void.serial.log.gz,28,observation,text,/irq_disable_no_boot.o PASS rc=-13 stage=load executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,28,field,rc,-13
+sc-native-void-20261012/registered-void.serial.log.gz,28,field,stage,load
+sc-native-void-20261012/registered-void.serial.log.gz,28,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,31,observation,text,libbpf: failed to load object '/irq_disable_ordinary_import_filtered.o'
+sc-native-void-20261012/registered-void.serial.log.gz,32,observation,text,/irq_disable_ordinary_import_filtered.o PASS rc=-13 stage=load executed=false
+sc-native-void-20261012/registered-void.serial.log.gz,32,field,rc,-13
+sc-native-void-20261012/registered-void.serial.log.gz,32,field,stage,load
+sc-native-void-20261012/registered-void.serial.log.gz,32,field,executed,false
+sc-native-void-20261012/registered-void.serial.log.gz,33,observation,text,NATIVE_CONTROL_FAILURES=3
+sc-native-void-20261012/registered-void.serial.log.gz,33,field,NATIVE_CONTROL_FAILURES,3
+sc-native-void-20261012/registered-void.serial.log.gz,65,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3523917 (timeout)
+sc-native-void-20261012/image-build-result.json.gz,0,json,rc,0
+sc-native-void-20261012/image-build-result.json.gz,0,json,elapsed_seconds,162.92785179801285
+sc-native-void-20261012/callers-stage-mismatch.log,1,observation,text,"{'function': 'default_idle', 'stage': 'native-before', 'rc': -6, 'summary': 'LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary'}"
+sc-native-void-20261012/callers-stage-mismatch.log,2,observation,text,"{'function': 'default_idle', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-stage-mismatch.log,3,observation,text,"{'function': 'default_idle', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/callers-stage-mismatch.log,4,observation,text,"{'function': 'mwait_idle', 'stage': 'native-before', 'rc': -6, 'summary': 'LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary'}"
+sc-native-void-20261012/callers-stage-mismatch.log,5,observation,text,"{'function': 'mwait_idle', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-stage-mismatch.log,6,observation,text,"{'function': 'mwait_idle', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/callers-stage-mismatch.log,7,observation,text,"{'function': 'native_machine_halt', 'stage': 'native-before', 'rc': 0, 'summary': ''}"
+sc-native-void-20261012/callers-stage-mismatch.log,8,observation,text,"{'function': 'native_machine_halt', 'stage': 'native-after', 'rc': 0, 'summary': ''}"
+sc-native-void-20261012/callers-stage-mismatch.log,9,observation,text,"{'function': 'native_machine_halt', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/callers-stage-mismatch.log,10,observation,text,"{'function': 'play_dead_common', 'stage': 'native-before', 'rc': -6, 'summary': 'LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary'}"
+sc-native-void-20261012/callers-stage-mismatch.log,11,observation,text,"{'function': 'play_dead_common', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-stage-mismatch.log,12,observation,text,"{'function': 'play_dead_common', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/callers-stage-mismatch.log,13,observation,text,"{'function': '_raw_spin_lock_irq', 'stage': 'native-before', 'rc': -6, 'summary': 'LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary'}"
+sc-native-void-20261012/callers-stage-mismatch.log,14,observation,text,"{'function': '_raw_spin_lock_irq', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-stage-mismatch.log,15,observation,text,"{'function': '_raw_spin_lock_irq', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/callers-stage-mismatch.log,16,observation,text,"{'function': '_raw_read_lock_irq', 'stage': 'native-before', 'rc': -6, 'summary': 'LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary'}"
+sc-native-void-20261012/callers-stage-mismatch.log,17,observation,text,"{'function': '_raw_read_lock_irq', 'stage': 'native-after', 'rc': 0, 'summary': '{""native_entries"":1,""native_bodies"":0,""native_calls"":1,""forwarded_user_addresses"":0,""native_inline_frames"":1,""native_inline_refusals"":0}'}"
+sc-native-void-20261012/callers-stage-mismatch.log,18,observation,text,"{'function': '_raw_read_lock_irq', 'stage': 'lower-after', 'status': 'idioms', 'object': '', 'summary': ""opt-18: unknown pass name 'ebpfos-source-loop-progress'\n""}"
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,1,observation,text,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-native-void-20261012/original/5048.bc -o /workspaces/repository/.build/sc-native-void-20261012/_raw_spin_lock_irq/before.bc"
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,13,observation,text,"#8 0x0000752f886eeae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,14,observation,text,"#9 0x0000752f886e7f12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/_raw_spin_lock_irq-before.log.gz,15,observation,text,"#10 0x0000752f886e7d1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,1,observation,text,LLVM ERROR: native inline native_irq_disable: original body is not a single zero-argument scalar boundary
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/tmp/native-set-compiler/btf-inline-types.so -passes=ebpfos-native-set,verify /workspaces/repository/.build/sc-native-void-20261012/original/5057.bc -o /workspaces/repository/.build/sc-native-void-20261012/_raw_read_lock_irq/before.bc"
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,4,field,load-pass-plugin,/tmp/native-set-compiler/btf-inline-types.so
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,4,field,passes,"ebpfos-native-set,verify"
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,13,observation,text,"#8 0x0000719472372ae8 (anonymous namespace)::restoreNativeInlineFrames(llvm::Module&, ebpfos::ImageTypes&, ebpfos::native_set::List const&, unsigned int&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,14,observation,text,"#9 0x000071947236bf12 (anonymous namespace)::NativeSet::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012/_raw_read_lock_irq-before.log.gz,15,observation,text,"#10 0x000071947236bd1c llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NativeSet, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+sc-native-void-20261012:artifact-counts,0,json,regular_files,79
+sc-native-void-20261012:artifact-counts,0,json,member_bytes,92361
+sc-native-void-20261012:artifact-counts,0,json,extensions..gz,74
+sc-native-void-20261012:artifact-counts,0,json,extensions..log,5

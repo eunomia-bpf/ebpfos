@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/ktime-expiry-verified-steps/shape.cpp"", ""-o"", ""results/proto-ktime-expiry-20261012-preflight/work/shape""], ""rc"": 0}"
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,1,json_log_field,rc,0
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,2,observation,text,In file included from experiments/proto/ktime-expiry-verified-steps/shape.cpp:3:
+proto-ktime-expiry-20261012-preflight/shape-build.log.gz,3,observation,text,experiments/proto/ktime-expiry-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-ktime-expiry-20261012-preflight/layout.log.gz,1,observation,text,"{""argv"": [""results/proto-ktime-expiry-20261012-preflight/work/shape"", ""results/proto-ktime-expiry-20261012-preflight/work/source.bc"", ""native"", ""0"", ""results/proto-ktime-expiry-20261012-preflight/work/native.bc""], ""rc"": 0}"
+proto-ktime-expiry-20261012-preflight/layout.log.gz,1,json_log_field,rc,0
+proto-ktime-expiry-20261012-preflight/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=ktime_expiry_to_cycles"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-ktime-expiry-20261012-preflight/source.bc""], ""rc"": 0}"
+proto-ktime-expiry-20261012-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-ktime-expiry-20261012-preflight/extract.log.gz,1,field,func,"ktime_expiry_to_cycles"","
+proto-ktime-expiry-20261012-preflight:artifact-counts,0,json,regular_files,7
+proto-ktime-expiry-20261012-preflight:artifact-counts,0,json,member_bytes,15490887
+proto-ktime-expiry-20261012-preflight:artifact-counts,0,json,extensions..gz,7
