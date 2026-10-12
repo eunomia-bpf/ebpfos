@@ -293,3 +293,9 @@ The [copy-register follow-up/CSV](../../experiments/v-verifier/REGISTER-COPY-202
 The [copy-nullability scope/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) correctly stages only V’s row, then `git commit -- <paths>` reloads the shared document from the worktree and includes U’s unstaged row. The unpublished commit is corrected by reversing only U’s index delta and amending from the verified index, leaving U’s worktree edit intact. An explicit commit pathspec does not preserve partial staging; use the inspected index for shared-file hunks and verify the resulting commit before pushing. `publication-readback.json.gz` retains both actual commit diffs and the restored unstaged U row.
 
 The [hardware-boundary selection/CSV](../history/wk-runs/wk-native-boundary-selection-20261012.md) stops a partial shared-file patch before staging: the local variable still holds STATUS rather than the native-set document. The assertion protects the pending SC contract paragraph. Read the intended shared document explicitly when building its owned index delta; the repaired patch contains WK’s Entries only and leaves SC’s worktree paragraph untouched.
+
+The [native-window publication/CSVs](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+again stops on default CSV CRLF at the staged check. Normalizing both extracts
+preserves every parsed value; the differential writer now requests LF.
+`results/sc-native-user-window-20261012/first-parent-staged-check.log.gz`
+retains the failed check, whose dependent commit did not run.

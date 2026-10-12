@@ -457,3 +457,12 @@ Strict source comparison refuses these actual descriptions. Config first and
 `-funsigned-char` preserve the source contract; complete preprocessed kernel
 declarations stay compressed with the experiment. No source annotation is
 discarded to force compatibility.
+
+The October 12 [native-window differential/CSVs](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+builds its external oracle module against isolated original source and
+generated headers. The first host attempt still lacks
+`tools/objtool/objtool` and exits 2 before any guest. Referencing the existing
+matching build tool repairs the module build without changing either image
+or configuration. Failed and successful build logs remain compressed under
+`results/sc-native-user-window-20261012/`; a generated-header snapshot alone
+is not a complete external-module build environment.

@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Diagnostic adapter only: the three complete Linux bodies remain original.
+#include <linux/fs.h>
+#include <linux/miscdevice.h>
+#include <linux/module.h>
+#include <linux/uaccess.h>
+#include "user_window_api.h"
+
+static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+{
+	struct user_window_ioctl data;
+	const void __user *source;
+	long count;
+
+	(void)file;
+	if (cmd != USER_WINDOW_IOCTL)
+		return -ENOTTY;
+	if (copy_from_user(&data, (void __user *)arg, sizeof(data)))
+		return -EFAULT;
+	count = data.request.count;
+	if (count > USER_WINDOW_BYTES ||
+	    (count < 0 && data.request.operation != USER_WINDOW_LENGTH))
+		return -EINVAL;
+	source = (const void __user *)data.request.address;
+	data.observation.guard_before = USER_WINDOW_GUARD;
+	data.observation.guard_after = USER_WINDOW_GUARD;
+	memset(data.observation.destination, 0xa5, USER_WINDOW_BYTES);
+	switch (data.request.operation) {
+	case USER_WINDOW_COPY:
+		data.observation.returned = strncpy_from_user((char *)data.observation.destination, source, count);
+		break;
+	case USER_WINDOW_LENGTH:
+		data.observation.returned = strnlen_user(source, count);
+		break;
+	case USER_WINDOW_ZERO:
+		data.observation.returned = check_zeroed_user(source, count);
+		break;
+	default:
+		return -EINVAL;
+	}
+	return copy_to_user((void __user *)arg, &data, sizeof(data)) ? -EFAULT : 0;
+}
+
+static const struct file_operations user_window_ops = {
+	.owner = THIS_MODULE,
+	.unlocked_ioctl = user_window_ioctl,
+};
+static struct miscdevice user_window_device = {
+	.minor = MISC_DYNAMIC_MINOR,
+	.name = "sc_user_window",
+	.fops = &user_window_ops,
+	.mode = 0600,
+};
+static int __init user_window_start(void) { return misc_register(&user_window_device); }
+static void __exit user_window_stop(void) { misc_deregister(&user_window_device); }
+module_init(user_window_start);
+module_exit(user_window_stop);
+MODULE_LICENSE("GPL");

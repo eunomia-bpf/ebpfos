@@ -9,6 +9,9 @@ struct printk_record;
 enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
 extern unsigned long _copy_from_user(void *, const void *, unsigned long);
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long);
+extern long strncpy_from_user(char *, const char *, long);
+extern long strnlen_user(const char *, long);
+extern int check_zeroed_user(const void *, unsigned long);
 extern void __mod_zone_page_state(struct zone *, enum zone_stat_item, long);
 extern _Bool _prb_read_valid(struct printk_ringbuffer *, u64 *,
 			    struct printk_record *, unsigned int *);
@@ -62,6 +65,29 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	// Optional diagnostic: the tested kernel BTF omits this native symbol.
 	// It does not establish a trusted producer or a verifier rejection.
 	_prb_read_valid(&printk_rb_static, &seq, (void *)0, (void *)0);
+#elif CONTROL_CASE == 18
+	strncpy_from_user((char *)destination, (const char *)0x1234UL, 16);
+#elif CONTROL_CASE == 19
+	strncpy_from_user((char *)destination, (const char *)0x1234UL, 17);
+#elif CONTROL_CASE == 20
+	strncpy_from_user((char *)destination, (const char *)0x1234UL, -1);
+#elif CONTROL_CASE == 21
+	strncpy_from_user((char *)destination, (const char *)source, 16);
+#elif CONTROL_CASE == 22
+	strnlen_user((const char *)0x1234UL, 16);
+#elif CONTROL_CASE == 23
+	strnlen_user((const char *)source, 16);
+#elif CONTROL_CASE == 24
+	check_zeroed_user((const void *)0x1234UL, 16);
+#elif CONTROL_CASE == 25
+	check_zeroed_user(source, 16);
+#elif CONTROL_CASE == 26
+	strncpy_from_user((char *)destination, (const char *)0x1234UL, *(long *)ctx);
+#elif CONTROL_CASE == 27
+	long count = *(long *)ctx;
+	if (count < 0 || count > 16)
+		return 0;
+	strncpy_from_user((char *)destination, (const char *)0x1234UL, count);
 #else
 #error unknown CONTROL_CASE
 #endif

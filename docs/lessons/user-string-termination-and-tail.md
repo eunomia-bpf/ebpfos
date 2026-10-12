@@ -98,3 +98,13 @@ from successful-tail behavior and from source-length claims.
 [user-memory residency and sleeping](user-memory-residency-and-sleeping.md),
 [fault semantics](fault-semantics.md),
 [store events versus final values](store-event-versus-final-value.md).
+
+The October 12 [native-window selection/CSV](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+checks the stock alternatives before registration. `bpf_copy_from_user_str`
+copies at most `dst__sz-1`, forces NUL and returns length including NUL;
+the original `strncpy_from_user` returns length excluding NUL or the full
+count on truncation. The probe-string helper also changes fault handling.
+The declared native stage therefore retains the complete original window,
+with an initialized destination covering its checked nonnegative count.
+Neither a similar name nor optional zero padding establishes equivalent
+partial-copy semantics.

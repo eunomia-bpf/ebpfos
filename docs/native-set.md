@@ -253,6 +253,42 @@ Four original callers load in scoped KVM checks; the zone and ringbuffer
 boundaries retain their trusted-pointer obligations. WK's full-run admission
 and closure-complete counts remain pending.
 
+## Existing-interface choices
+
+The executable list's entries were checked against the pinned kernel's stock
+helpers and kfuncs before registration. Reuse requires identical returns,
+partial writes, faults and execution context. The remaining declared source
+boundaries await their own interface and context selection.
+
+| Declared entry | Stock interface considered | Choice and semantic reason |
+|---|---|---|
+| `_copy_from_user` | `bpf_copy_from_user`, user-copy dynptr kfuncs | Register original: uncopied count and retained prefix differ from whole-buffer clearing / errno. |
+| `copy_from_kernel_nofault` | `bpf_probe_read_kernel`, kernel-read dynptr kfunc | Register original: a failed copy retains completed destination writes; helper clears them. |
+| `__mod_zone_page_state` | Stock helper/kfunc registry | Register original: no interface with this zone accounting operation; retain trusted zone and bounded enum. |
+| `_prb_read_valid` | BPF ringbuf helpers | Register original: printk ringbuffer reader, cursor, record and line-count semantics differ. |
+| APIC read binding | Kernel-read helper | Register original dispatch: selected APIC driver semantics are not a generic memory read. |
+| APIC write binding | Stock helper/kfunc registry | Register original dispatch: no interface with the selected APIC driver's write operation. |
+| `__const_udelay` | Stock helper/kfunc registry | Register original: no calibrated CPU-delay interface with this loop-count scaling and selected delay implementation. |
+| `strncpy_from_user` | `bpf_copy_from_user_str`, `bpf_probe_read_user_str` | Register original: length excludes NUL, truncation preserves count bytes without forcing NUL, faults retain partial writes. |
+| `strnlen_user` | User-string copy kfunc/helper, `bpf_strlen` | Register original: length includes NUL, overlong result exceeds count, faults return zero; no destination copy. |
+| `check_zeroed_user` | User-copy helper/kfunc | Register original: returns 1/0/`-EFAULT` while checking the complete native access window without copying. |
+
+Source evidence: [user-copy helper](../kernel/kernel/bpf/helpers.c),
+[kernel-read helper](../kernel/include/linux/bpf.h),
+[user-string helpers](../kernel/kernel/trace/bpf_trace.c),
+[original user copy](../kernel/include/linux/uaccess.h),
+[original nofault copy](../kernel/mm/maccess.c),
+[original string copy](../kernel/lib/strncpy_from_user.c),
+[original length](../kernel/lib/strnlen_user.c), and
+[original zero check](../kernel/lib/usercopy.c).
+
+The [hardware-window implementation/CSVs](../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+extends the executable list to ten entries with the original calibrated delay
+and three complete user-access windows. Two original delay callers newly load
+in scoped KVM; the three user-path callers retain their recorded barriers.
+All 58 separate-native/eBPF diagnostic observations match. WK's full-run
+admission and closure-complete counts remain pending.
+
 The [memory boundary correction/CSV](../experiments/p-asm-files/native-memory-selection-20261012.md)
 consolidates five entries under the original public `memcpy`, `memmove` and
 `memset` boundaries, giving **169 functions currently declared**. Their

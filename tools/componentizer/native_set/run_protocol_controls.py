@@ -27,6 +27,17 @@ CASES = [
     (14, "zone_null", "reject", "Possibly NULL pointer passed"),
     (16, "ringbuffer_null", "reject", "Possibly NULL pointer passed"),
     (10, "ordinary_import_filtered", "reject", "calling kernel function"),
+    (18, "strncpy_exact", "accept", ""),
+    (19, "strncpy_short_destination", "reject", "invalid"),
+    (20, "strncpy_negative_count", "reject", "min value is negative"),
+    (21, "strncpy_kernel_address", "reject", "address has incompatible address space"),
+    (22, "strnlen_user_address", "accept", ""),
+    (23, "strnlen_kernel_address", "reject", "address has incompatible address space"),
+    (24, "check_zeroed_user_address", "accept", ""),
+    (25, "check_zeroed_kernel_address", "reject", "address has incompatible address space"),
+    (18, "strncpy_ordinary_import_filtered", "reject", "calling kernel function"),
+    (26, "strncpy_unknown_signed_count", "reject", "min value is negative"),
+    (27, "strncpy_bounded_signed_count", "accept", ""),
 ]
 
 def command(argv, **kwargs):
@@ -39,9 +50,14 @@ def main():
     parser.add_argument("--vmlinux", type=Path, default=ROOT / ".build/sc-native-set/image/vmlinux")
     parser.add_argument("--plugin", type=Path, default=Path("/tmp/native-set-compiler/btf-types.so"))
     parser.add_argument("--native-list", type=Path, default=ROOT / "kernel/include/linux/ebpfos_native_set.def")
+    parser.add_argument("--case", action="append", help="Build only this named scoped control; repeat to select several")
     parser.add_argument("--libbpf-build", type=Path, default=ROOT / ".build/sc-fixed-memory/image/tools/bpf/resolve_btfids/libbpf")
     parser.add_argument("--run", action="store_true", help="Load all objects here; only use inside the coordinated KVM guest")
     args = parser.parse_args()
+    selected = set(args.case or ())
+    unknown = selected - {case[1] for case in CASES}
+    if unknown:
+        parser.error("unknown control: " + ", ".join(sorted(unknown)))
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
     if not args.run:
@@ -54,6 +70,8 @@ def main():
                  "-lelf", "-lz", "-lzstd", "-o", work / "protocol_load"])
         manifest = []
         for ident, name, expected, diagnostic in CASES:
+            if selected and name not in selected:
+                continue
             raw = work / (name + ".raw.bc")
             imported = work / (name + ".bc")
             command(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c", "-DCONTROL_CASE=" + str(ident),
@@ -66,7 +84,7 @@ def main():
                      "-o", work / (name + ".o")])
             with (work / (name + ".relocations")).open("w") as log:
                 command(["llvm-readelf", "-r", work / (name + ".o")], stdout=log)
-            mode = "ordinary" if name == "ordinary_import_filtered" else "component"
+            mode = "ordinary" if name.endswith("ordinary_import_filtered") else "component"
             manifest.append(dict(name=name, expected=expected, diagnostic=diagnostic, mode=mode))
         (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         shell = ["#!/bin/sh", 'work=${1:?controls directory required}',

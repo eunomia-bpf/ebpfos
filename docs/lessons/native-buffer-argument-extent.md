@@ -31,3 +31,16 @@ The October 12 [buffer suffix control/CSV](../../experiments/v-verifier/BUFFER-S
 The same consumer audit finds that `size-left` alone permits a valid signed write before an interior base: `size=1,left=2` can write two bytes at offset -1 inside a larger object. A generic unsigned subextent proof or dominating unsigned condition must establish `left<=size` before choosing the window opcode. The corrected host control excludes the unguarded signed input and admits its source-guarded counterpart. LLVM 18’s ScalarEvolution query also fails to establish `n/3<=n`; exact unsigned nonexpanding operations supplement that query. Unknown call results remain unmatched, including the current copy-hub suffix; instruction safety does not supply source equivalence.
 
 The [unsigned result-bound step/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) proves every reachable return of the actual translated REP body is at most its count input. Modular pointer/count conservation alone cannot prove this: guarded decrements need no-underflow and edge-checked PHI positivity; qword reconstruction needs the exact quotient, tail and REP residue. Twenty-nine host cases include five refused mutations of the real body. The consumer follows the real protected target and both aggregate-result arms; changed inputs, overwritten counts and an unknown target refuse. A parameter attribute carries the numeric fact through extraction and ordinary dead-argument removal, without supplying a verifier range, pointer extent or termination proof.
+
+The October 12 [native-window check/CSV](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+finds a second consumer of the same extent: kfunc stack liveness treated
+`strncpy_from_user`'s destination as one character while admission used
+`arg:sz:2`. A count already narrowed to 0–16 then rejected because the upper
+initialized stack slot was poisoned by dead-code elimination. The liveness
+reader now uses admission's count-index parser, retaining exact constant
+spans or the existing conservative stack span for unknown counts. The
+unchanged object admits at 14 processed instructions; negative and unknown
+signed counts still reject at eight. No initialization, bounds, provenance
+or budget check is removed. Both KVM attempts remain compressed under
+`results/sc-native-user-window-20261012/`; this diagnostic is not a source
+caller or whole-image admission gain.
