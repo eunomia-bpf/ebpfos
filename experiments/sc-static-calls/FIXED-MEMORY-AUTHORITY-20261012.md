@@ -31,5 +31,6 @@ interrupted BTF construction, kfunc primitive-type refusal before memory
 checking, a corrected bounds expectation, an interrupted host build with
 unknown cause, and a push using the parent's absent kernel `main` ref.
 The corrected push uses the submodule's existing upstream ref before the
-parent gitlink. The verified fixture-free image is offered to WK's normal
-refresh boundary; handoff receipt remains with the raw evidence.
+parent gitlink. The verified fixture-free image `9534c876d19e` is queued for
+WK's normal refresh boundary, with its matching committed-source libbpf.
+No additional full controller starts; the handoff CSV/receipt records the request.
