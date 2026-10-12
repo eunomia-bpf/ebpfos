@@ -17,6 +17,15 @@ and2048 separate-native ordered results/five packet guards pass. Source
 arithmetic and authority stay unchanged; no pointer, array or phase permission
 follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
 
+[Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
+initial/backedge word/index pair and exposes32/64 finite visits. Original
+hrtimer_bases_first now admits on the same L1 image: before rejects at186,
+after named body and real read helpers pass at81269 processed; one focused
+original gain, next WK acceptance pending.22 word controls,21 cursor controls
+and2048 separate-native ordered results/five packet guards pass. Source
+arithmetic and authority stay unchanged; no pointer, array or phase permission
+follows. Annotations+0/total1 and new KOperations0; zone/ring proofs stay open.
+
 [Selected source pointers/CSV](selected-pointer-20261012.md) uses the source
 selector's NULL implication for its exact value arm; every alternative still
 needs proof. Caller candidates1206 to1213, no losses; one additional store

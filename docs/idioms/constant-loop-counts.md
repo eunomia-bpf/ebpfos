@@ -55,3 +55,24 @@ while AND 7 can wrap it to zero and is refused. An unrestricted 64-bit word
 still requires retaining 64. This refines the scalar progress proof and
 grants no memory, phase or pointer fact. [CPU-scan regression pair and
 separate-native control](../../experiments/u-imports/bitmap-cpu-regressions-20261012.md).
+
+For a carried bitmap, `bitmap_word_progress.h` proves progress by the number
+of set bits. The source must check the initial word is nonzero and take the
+backedge only when the updated word is nonzero. The update must clear one
+bit selected by the exact word's low-bit scan. A carried index must match
+its word on both the initial and backedge inputs. The rule recognizes the
+zero-count intrinsic or the complete scalar/vector binary-search arithmetic:
+each successive low-bit zero test chooses the shifted or unchanged word,
+and distinct power-of-two terms encode those choices without carries.
+Unresolved index/word relations, stale scans and malformed terms refuse.
+Literal undefined or poisoned initial words also refuse.
+
+For a nonzero word this scan returns one of its set-bit positions. Clearing
+that bit preserves every other bit and decreases the number of set bits by
+exactly one. A32- or64-bit word therefore permits at most32 or64 visits.
+The compiler retains the source branch and adds a redundant iteration
+predicate at the latch. Source exits, accesses and effects remain; the rule
+changes no verifier limit and proves no valid array access, pointer, publication
+state or lifetime. The arithmetic recognition does not rewrite the scan.
+[Timer core and separate-native control](../../experiments/u-imports/bitmap-word-20261012.md)
+records one focused original admission, with next WK acceptance pending.

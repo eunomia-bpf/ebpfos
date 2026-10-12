@@ -1,0 +1,32 @@
+scope,item,value,detail
+KVM,before_rc,-22,same image/source/authority/frozen consumers; original never executed
+KVM,before_processed,186,unchanged1000000 work limit
+KVM,before_instructions,160,loader instruction count; program information queried only on successful load
+KVM,before_log_capacity,8388608,diagnostic bytes; no budget change
+KVM,after_rc,0,same image/source/authority/frozen consumers; original never executed
+KVM,after_processed,81269,unchanged1000000 work limit
+KVM,after_instructions,165,loader instruction count; program information queried only on successful load
+KVM,after_log_capacity,67108864,diagnostic bytes; no budget change
+KVM,after_total_states,3001,actual complete trace
+KVM,after_peak_states,170,actual complete trace
+KVM,after_max_states_per_insn,37,actual complete trace
+KVM,after_log_bytes,38816939,complete level2 log
+focused_original,new_own_body_admissions,1,hrtimer_bases_first; next containing WK acceptance pending
+host,word_controls,22,source effects retained; negative relations refuse; repeated pass stable
+host,cursor_controls,21,source effects retained; negative relations refuse; repeated pass stable
+differential,records,2048,separate KVM/native; expected ordered result independently checked
+differential,packet_guards,5,source input and four neighboring words unchanged
+differential,zero_masks,1,source exit retained; high input bits ignored by unsigned32 source conversion
+source,word_width,32,canonical carried bitmap; source count limit32;64-bit host controls also pass
+authority,tables_identical,1,exact before/after field authority; no permission granted
+annotations,added,0,manual U total1; no new fixture role tag
+operations,new_KOperation_descriptors,0,existing arithmetic lifting; zero new descriptors
+identity,source_unit,2a8dace8eddbcab373b8f4f283b901b9a1180d22719e088e25abf672011f22fd,SHA-256; canonical assets reused in place
+identity,before_object,a721d8f729a3d681f1ca3b801dcf8965e4a27ca36698dfeb9ef76a8d2d24a7f5,SHA-256; canonical assets reused in place
+identity,after_object,df923a0978c103d86dc6861a819ac208fdad191d938f4445bfaa02c1f29e34d5,SHA-256; canonical assets reused in place
+identity,baseline_plugin,e3950e017f93219f81f0bbe4feb374d2b9e3a3873a989673c54efc73896f2b19,SHA-256; canonical assets reused in place
+identity,candidate_plugin,8ae58347457a55ef3bf97c12b5bb6a9509ec3ce5e71c9f2a6c31963fb6cc6efa,SHA-256; canonical assets reused in place
+identity,loader,dbcfb5068bb10025f69c3a027d95b5ae638e8b4b5292c6127634f3c75546cb80,SHA-256; canonical assets reused in place
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256; canonical assets reused in place
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256; canonical assets reused in place
+identity,differential_object,7e28828fcd4ab025c2b8a1a905a80420cf6fc7a50ceae2c14505ae69dd334161,SHA-256; canonical assets reused in place

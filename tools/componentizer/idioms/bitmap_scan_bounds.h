@@ -9,12 +9,13 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Support/KnownBits.h"
+#include "bitmap_word_progress.h"
 
 namespace ebpfos {
 inline unsigned boundBitmapScans(llvm::Function &function) {
   using namespace llvm;
+  unsigned changed=boundClearedBitmapWords(function);
   DominatorTree dominance(function);LoopInfo loops(dominance);
-  unsigned changed=0;
   for (auto *loop:loops.getLoopsInPreorder()) {
     auto *outside=loop->getLoopPredecessor(),*latch=loop->getLoopLatch();
     if (!outside || !latch || !loop->getSubLoops().empty())continue;

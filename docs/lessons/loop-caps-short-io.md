@@ -226,3 +226,15 @@ matches2048 separate-native ordered traces and packet guards. The verbose
 load still fails ENOSPC despite a named success; an identical-object quiet
 replay returns0. A full diagnostic buffer is not a successful load, and a
 proved scalar loop bound supplies no array or pointer fact.
+
+[Carried bitmap progress/CSV](../../experiments/u-imports/bitmap-word-20261012.md)
+supplies a different source rank: each visit clears one selected set bit of
+the exact carried word. Both initial and backedge index/word pairs must match;
+word width alone cannot justify progress with an unrelated or stale index.
+The complete scalar/vector scan arithmetic is checked, then the source's
+32-visit bound admits the timer core at81,269 processed instructions on the
+same image.22 source controls and21 cursor compatibility cases pass;
+2048 ordered scalar results and five packet guards match separate native
+Linux. Literal undefined/poisoned initial words refuse. Every source exit
+and effect remains; no array, pointer, publication or retry-termination
+permission follows. One focused original gain, next WK acceptance pending.
