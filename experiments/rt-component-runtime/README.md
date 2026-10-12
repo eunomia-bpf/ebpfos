@@ -327,3 +327,24 @@ python3 experiments/rt-component-runtime/extract_tokens.py --before results/rt-t
 The before run retains its original runtime/fixture snapshots. The runner's
 `counterexample` mode expects the old acceptance and diagnoses a failure if run
 against the repaired runtime; it does not select an unsafe product implementation.
+
+The [registration-reuse measurement](registrations-analysis.md) retains an old
+committed export ledger, replaces min/max and publishes that same compiled
+version again. Before repair, delayed removal deleted both fresh exports and
+cleared their entry binding. Registration incarnations from the existing writer
+now distinguish those publications. Held source calls drain before migration;
+eight delayed removals preserve sixteen publications and 128 Linux calls.
+Matching current removal still unregisters both entries while closed. Rollback
+and migration-runtime handover run again against the expanded runtime records.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --registration-reuse fixed --out results/rt-registration-NEW
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-registration-rollback-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-registration-handover-NEW
+python3 experiments/rt-component-runtime/extract_registrations.py --before results/rt-registration-reuse-20261012-01 \
+  --pilot results/rt-registration-reuse-20261012-02 --run results/rt-registration-NEW \
+  --rollback results/rt-registration-rollback-NEW --handover results/rt-registration-handover-NEW
+```
+
+The before run retains its original runtime/fixture snapshots; `counterexample`
+mode expects the old loss and fails diagnostically against the repaired runtime.

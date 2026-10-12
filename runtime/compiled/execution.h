@@ -8,7 +8,7 @@ struct ebpfos_execution_slot {
  ebpfos_u64 incarnation;
 };
 struct ebpfos_entry_binding {
- ebpfos_u64 code_version, closed;
+ ebpfos_u64 code_version, closed, incarnation;
 };
 /* Boundary operations, not ordinary component-call instrumentation. The
  * inventory and its slots have stable membership/lifetime supplied by their

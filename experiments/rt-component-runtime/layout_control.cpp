@@ -19,14 +19,36 @@ extern "C" struct rt_layout_control_data native_layout_control_data;
 extern "C" rt_layout_old_storage native_layout_old;
 extern "C" rt_layout_new_storage native_layout_new;
 static bool pin(unsigned cpu) {cpu_set_t set;CPU_ZERO(&set);CPU_SET(cpu,&set);return !sched_setaffinity(0,sizeof(set),&set);}
+static ebpfos_u64 identity(const ebpfos_effect_ledger &ledger) {
+#ifdef EBPFOS_EFFECT_IDENTITIES
+ return ledger.incarnation;
+#else
+ (void)ledger;return 0;
+#endif
+}
+static ebpfos_u64 identity(const ebpfos_effect_cell &cell) {
+#ifdef EBPFOS_EFFECT_IDENTITIES
+ return cell.incarnation;
+#else
+ (void)cell;return 0;
+#endif
+}
+static ebpfos_u64 identity(const ebpfos_entry_binding &binding) {
+#ifdef EBPFOS_EFFECT_IDENTITIES
+ return binding.incarnation;
+#else
+ (void)binding;return 0;
+#endif
+}
 static bool retained_equal(const minmax &before,const minmax_v2 &after)
 { for(unsigned int i=0;i<3;++i)if(before.s[i].t!=after.s[i].t || before.s[i].v!=after.s[i].v)return false;return true; }
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
+ bool registrations=argc==3 && (!strcmp(argv[2],"registration-counterexample") || !strcmp(argv[2],"registration-fixed"));
  bool tokens=argc==3 && (!strcmp(argv[2],"token-counterexample") || !strcmp(argv[2],"token-fixed"));
- bool recovery=argc==3 && !tokens, unrelated=recovery && !strncmp(argv[2],"journal-",8);
- bool counterexample=(tokens && !strcmp(argv[2],"token-counterexample")) || (recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample")));
+ bool recovery=argc==3 && !tokens && !registrations, unrelated=recovery && !strncmp(argv[2],"journal-",8);
+ bool counterexample=(registrations && !strcmp(argv[2],"registration-counterexample")) || (tokens && !strcmp(argv[2],"token-counterexample")) || (recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample")));
  if(recovery && !counterexample && strcmp(argv[2],"fixed") && strcmp(argv[2],"journal-fixed"))return 2;
  bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  if(!pin(0))return 3;
@@ -106,6 +128,65 @@ int main(int argc,char **argv)
  };
  for(unsigned op:{6U,1U,7U})failures+=invoke(false,op)!=0;
  if(!observe(8,"initial_old_exports",0,1,0))return 7;
+ if(registrations){
+  unsigned removed=0,lost=0,current_removed=0,trials=counterexample?1:8;
+  std::ofstream registrations_file("/output/registrations.csv");registrations_file<<"trial,stage,old_identity,current_identity,binding_identity,cell0_identity,cell1_identity,old_state,current_state,cell0_owner,cell1_owner\n";
+  std::ofstream times("/output/timings.csv");times<<"trial,delayed_removal_ns\n";
+  for(unsigned trial=0;trial<trials;++trial){
+   auto report=[&](const char *stage,int result,unsigned binding,unsigned closed,bool coherent=true){
+    if(!observe(trial,stage,result,binding,closed,coherent))return false;
+    registrations_file<<trial<<','<<stage<<','<<identity(data.unrelated)<<','<<identity(data.ledgers[0])<<','<<identity(data.binding)<<','<<identity(data.domain.exports.cells[0])<<','<<identity(data.domain.exports.cells[1])<<','<<data.unrelated.state<<','<<data.ledgers[0].state<<','<<version(data.domain.exports.cells[0].owner)<<','<<version(data.domain.exports.cells[1].owner)<<'\n';return true;
+   };
+   int results[2]={-999,-999};std::thread actors[2];
+   for(unsigned slot=0;slot<2;++slot)actors[slot]=std::thread([&,slot]{if(!pin(slot+1)){results[slot]=-998;return;}results[slot]=invoke(true,0,slot,trial*17+slot,slot);});
+   auto started=std::chrono::steady_clock::now();
+   for(;;){unsigned waiting;if(compiled){if(!read())return 7;waiting=data.waiting;}else waiting=__sync_val_compare_and_swap(&native_layout_control_data.waiting,0,0);
+    if(waiting==3)break;if(std::chrono::steady_clock::now()-started>std::chrono::seconds(10)){invoke(false,0,0);invoke(false,0,1);for(auto &a:actors)a.join();return 8;}std::this_thread::yield();}
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=-16;
+   if(!report("held_calls_precede_registration_reuse",-16,1,1))return 7;
+   for(unsigned slot=0;slot<2;++slot){failures+=invoke(false,0,slot)!=0;actors[slot].join();failures+=results[slot]!=0;source_calls+=2;}
+   failures+=invoke(false,1)!=0;failures+=invoke(false,34,0)!=0;
+   if(!report("old_committed_registration_saved_after_drain",0,1,1))return 7;
+   failures+=invoke(false,6,1)!=0;int result=invoke(false,26,1);failures+=result!=0;publications+=result==0;
+   if(!report("replacement_version_published",result,2,0))return 7;
+   for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+3,slot==1)!=0;source_calls+=2;}
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=0;failures+=invoke(false,9,0)!=0;
+   failures+=invoke(false,6,0)!=0;failures+=invoke(false,1)!=0;result=invoke(false,26,0);failures+=result!=0;publications+=result==0;
+   for(unsigned slot=0;slot<3;++slot)failures+=!retained_equal(old.objects[slot],next.objects[slot]);
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=0;
+   if(!report("same_compiled_version_published_with_fresh_registrations",0,1,1))return 7;
+   auto a=old;auto z=next;auto exports=data.domain.exports;auto binding=data.binding;
+   auto start=std::chrono::steady_clock::now();result=invoke(false,35);
+   auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+   failures+=result!=0;removed+=result==0;
+   if(!report("delayed_old_registration_removed",result,counterexample?0:1,1,!counterexample))return 7;
+   failures+=memcmp(&a,&old,sizeof(old)) || memcmp(&z,&next,sizeof(next));
+   failures+=data.unrelated.state!=EBPFOS_EFFECT_REMOVED;
+   if(counterexample){
+    for(unsigned i=0;i<2;++i){lost+=!data.domain.exports.cells[i].owner && !data.domain.exports.cells[i].target;}
+    failures+=lost!=2 || data.binding.code_version!=0;failures+=invoke(false,4,0)!=-116;
+    failures+=invoke(true,11,2,trial)!=-11;++denials;
+    if(!report("new_entries_lost_old_version_cannot_reopen",-116,0,1,false))return 7;
+   }else{
+    failures+=memcmp(&exports,&data.domain.exports,sizeof(exports)) || memcmp(&binding,&data.binding,sizeof(binding));
+    failures+=!identity(data.unrelated) || identity(data.unrelated)>=identity(data.ledgers[0]);
+    failures+=invoke(false,4,0)!=0;
+    for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;}
+    if(!report("fresh_min_and_max_still_execute",0,1,0))return 7;
+    failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=0;failures+=invoke(false,9,1)!=0;
+    if(trial+1==trials){
+     failures+=invoke(false,1)!=0;result=invoke(false,9,0);failures+=result!=0;current_removed+=result==0;
+     if(!report("current_registration_removed_and_admission_stays_closed",result,0,1,false))return 7;
+     for(unsigned i=0;i<2;++i)failures+=data.domain.exports.cells[i].owner || data.domain.exports.cells[i].target || identity(data.domain.exports.cells[i]);
+     failures+=identity(data.binding)!=0;failures+=invoke(false,4,0)!=-116;failures+=invoke(true,11,2,trial)!=-11;++denials;
+    }else failures+=invoke(false,4,0)!=0;
+    failures+=invoke(false,25)!=0;
+   }
+   times<<trial<<','<<elapsed<<'\n';
+  }
+  std::ofstream("/output/verdict.csv")<<"trials,publications,delayed_removals,lost_registrations,current_removals,observations,source_calls,denials,failures\n"<<trials<<','<<publications<<','<<removed<<','<<lost<<','<<current_removed<<','<<observations<<','<<source_calls<<','<<denials<<','<<failures<<'\n';
+  if(object)bpf_object__close(object);return failures?10:0;
+ }
  if(tokens){
   unsigned stale_cancellations=0,stale_publications=0,refusals=0,cancellations=0;
   std::ofstream commands("/output/tokens.csv");commands<<"trial,operation,saved,current_before,current_after,result,mutated\n";

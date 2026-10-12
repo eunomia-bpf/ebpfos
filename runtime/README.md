@@ -159,3 +159,13 @@ publication four; both refuse a mismatch before changing the journal, bindings
 or writer. The compiled runtime caller retains its token across a held frame.
 Separate KVM reproduces the previous acceptance and verifies unchanged storage
 on stale refusal, matching-token progress, rollback and runtime handover.
+
+[Registration reuse](../experiments/rt-component-runtime/registrations-analysis.md)
+separates a compiled version from each publication of its exports. Cells,
+published ledgers and entry bindings retain the positive token of their owning
+writer as their registration incarnation. Replacing and republishing the same
+code cannot make a delayed old removal own the fresh cells or entry binding.
+Partial rollback compares and restores the complete owner/target/incarnation;
+current removal clears only its matching publication and keeps admission closed.
+The existing writer refuses generation overflow, so this adds no counter to
+ordinary Linux calls. All affected runtime layouts and callers compile together.

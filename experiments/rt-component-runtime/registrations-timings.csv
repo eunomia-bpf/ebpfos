@@ -1,0 +1,17 @@
+mode,trial,delayed_removal_ns
+native,0,230
+native,1,260
+native,2,110
+native,3,120
+native,4,110
+native,5,110
+native,6,260
+native,7,110
+compiled,0,540
+compiled,1,530
+compiled,2,450
+compiled,3,510
+compiled,4,420
+compiled,5,480
+compiled,6,1570
+compiled,7,500

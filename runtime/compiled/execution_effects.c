@@ -18,7 +18,7 @@ int ebpfos_execution_publish_effects(struct ebpfos_execution_inventory *inventor
   else if (ledger->owner!=selection->selected) error=-ESTALE;
  }
  if (!error) {
-  error=ebpfos_effect_apply(ledger,registry);
+  error=ebpfos_effect_apply(ledger,registry,generation+1);
   if (!error) error=ebpfos_effect_commit(ledger);
   if (error) {
    int rollback=ebpfos_effect_rollback(ledger,registry);
@@ -27,6 +27,7 @@ int ebpfos_execution_publish_effects(struct ebpfos_execution_inventory *inventor
    if (rollback) error=rollback;
   } else {
    binding->code_version=selection->selected;
+   binding->incarnation=generation+1;
    __sync_val_compare_and_swap(&binding->closed,1,0);
   }
  }
@@ -43,7 +44,9 @@ int ebpfos_execution_remove_effects(struct ebpfos_execution_inventory *inventory
  if (error) return error;
  error=drained(binding,drain,generation);
  if (!error) error=ebpfos_effect_remove(ledger,registry);
- if (!error && binding->code_version==ledger->owner) binding->code_version=0;
+ if (!error && binding->code_version==ledger->owner && binding->incarnation==ledger->incarnation) {
+  binding->code_version=0;binding->incarnation=0;
+ }
  release(inventory,generation);
  return error;
 }

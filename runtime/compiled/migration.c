@@ -76,10 +76,11 @@ int ebpfos_migration_publish(struct ebpfos_execution_inventory *inventory, struc
  int error=owned(inventory,binding,cursor,token);
  if (error) return error;
  if (!cursor->expected || cursor->completed!=cursor->expected) return -EAGAIN;
- error=ebpfos_effect_apply(ledger,&domain->exports);
+ error=ebpfos_effect_apply(ledger,&domain->exports,token);
  if (!error) error=ebpfos_effect_commit(ledger);
  if (error) return ebpfos_migration_abort(inventory,binding,domain,token,error);
  binding->code_version=cursor->selected_version;
+ binding->incarnation=token;
  cursor->phase=EBPFOS_MIGRATION_PUBLISHED;cursor->error=0;
  __sync_val_compare_and_swap(&binding->closed,1,0);
  release(inventory,cursor->token-1);

@@ -8,7 +8,8 @@
  * targets name already admitted entries; they grant no executable authority.
  */
 #define EBPFOS_EFFECT_CAPACITY 8
-struct ebpfos_effect_cell { ebpfos_u64 owner, target; };
+#define EBPFOS_EFFECT_IDENTITIES 1
+struct ebpfos_effect_cell { ebpfos_u64 owner, target, incarnation; };
 struct ebpfos_effect_registry { struct ebpfos_effect_cell cells[EBPFOS_EFFECT_CAPACITY]; };
 enum ebpfos_effect_state { EBPFOS_EFFECT_EMPTY, EBPFOS_EFFECT_PREPARED,
  EBPFOS_EFFECT_PUBLISHED, EBPFOS_EFFECT_ROLLED_BACK, EBPFOS_EFFECT_REMOVED };
@@ -20,10 +21,10 @@ struct ebpfos_effect_record {
 };
 struct ebpfos_effect_ledger {
  struct ebpfos_effect_record records[EBPFOS_EFFECT_CAPACITY];
- ebpfos_u64 owner;
+ ebpfos_u64 owner, incarnation;
  unsigned int expected, recorded, applied, state;
 };
-/* One journal per registering version. Its owner serializes preparation and
+/* One journal per publication of a registering version. Its owner serializes preparation and
  * supplies typed target completeness and executable references. Registry
  * mutation, including abort and removal, requires the same inventory writer
  * as entry admission and a closed, drained affected domain. No ordinary call
@@ -33,7 +34,10 @@ struct ebpfos_effect_ledger {
 int ebpfos_effect_begin(struct ebpfos_effect_ledger *, ebpfos_u64 owner, unsigned int count);
 int ebpfos_effect_record(struct ebpfos_effect_ledger *, const struct ebpfos_effect_registry *,
                           unsigned int slot, ebpfos_u64 target);
-int ebpfos_effect_apply(struct ebpfos_effect_ledger *, struct ebpfos_effect_registry *);
+/* Apply supplies the positive writer token owned by this publication. The
+ * owner retains the published ledger until its matching registrations are
+ * removed; republishing the same code creates distinct registration identities. */
+int ebpfos_effect_apply(struct ebpfos_effect_ledger *, struct ebpfos_effect_registry *, ebpfos_u64 incarnation);
 int ebpfos_effect_rollback(struct ebpfos_effect_ledger *, struct ebpfos_effect_registry *);
 int ebpfos_effect_commit(struct ebpfos_effect_ledger *);
 int ebpfos_effect_remove(struct ebpfos_effect_ledger *, struct ebpfos_effect_registry *);

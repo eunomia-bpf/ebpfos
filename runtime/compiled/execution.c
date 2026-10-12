@@ -112,6 +112,7 @@ int ebpfos_execution_publish(struct ebpfos_execution_inventory *inventory,
  else if (selection->selected == binding->code_version) error = -EALREADY;
  else {
   binding->code_version = selection->selected;
+  binding->incarnation = generation+1;
   __sync_val_compare_and_swap(&binding->closed, 1, 0);
  }
  release(inventory, generation);

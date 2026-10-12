@@ -209,3 +209,23 @@ do not show the returned drain function executing. Raw
 [24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
 retain all timer firings, waits, drain effects, task observations and exact
 clock notices. This recurrence adds no new gate or general liveness proof.
+
+## An old export ledger removed a fresh publication of the same code, October 12
+
+[RT's registration-reuse differential](../../experiments/rt-component-runtime/registrations-analysis.md)
+retains a published min/max ledger, replaces that version, removes its original
+registrations, then republishes the same admitted code and exports. Delayed
+removal of the retained ledger succeeds in both KVM guests but deletes both
+fresh cells and clears the fresh entry binding: code owner and target match.
+Source state stays intact, but the new entries cannot reopen.
+
+The runtime now names the publication with its positive inventory writer token.
+Cells, ledger after-images and entry bindings carry this registration incarnation.
+Removal compares owner and incarnation before touching a cell or clearing the
+binding; rollback compares and restores the full predecessor tuple. The writer
+already refuses generation overflow. Eight delayed removals preserve the fresh
+registrations; matching current removal still clears both while admission stays
+closed. No ordinary-call counter is added. This is export-registration lifetime
+within one inventoried domain, not code reclamation, arbitrary source callback
+pairs, queued work or producer shutdown. The design and frozen switching
+obligations remain the rule location.
