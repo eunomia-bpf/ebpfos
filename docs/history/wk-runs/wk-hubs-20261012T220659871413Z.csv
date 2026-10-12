@@ -1,14 +1,88 @@
 scope,function,metric,value
-scoped context,,revision,
-scoped context,,parent,
-scoped context,,required_real_units,
-scoped context,,compiled,
-scoped context,,admitted,
-scoped context,,closure_complete,
-scoped context,,closed_names,
-scoped context,,image,
-scoped context,,btf,
-scoped context,,loader,
-scoped context,,protocol,
-scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+hub,_copy_from_user,compiled,False
+hub,_copy_from_user,own_body_verdict,native
+hub,_copy_from_user,reason,original native kfunc: _copy_from_user; caller prototype checks pending
+hub,_copy_from_user,owner,P
+hub,copy_from_kernel_nofault,compiled,False
+hub,copy_from_kernel_nofault,own_body_verdict,native
+hub,copy_from_kernel_nofault,reason,original native kfunc: copy_from_kernel_nofault; caller prototype checks pending
+hub,copy_from_kernel_nofault,owner,V (U storage)
+hub,__ebpfos_bound_apic_call_read,compiled,False
+hub,__ebpfos_bound_apic_call_read,own_body_verdict,native
+hub,__ebpfos_bound_apic_call_read,reason,original native kfunc: __SCT__apic_call_read; caller prototype checks pending
+hub,__ebpfos_bound_apic_call_read,owner,SC
+hub,__ebpfos_bound_apic_call_write,compiled,False
+hub,__ebpfos_bound_apic_call_write,own_body_verdict,native
+hub,__ebpfos_bound_apic_call_write,reason,original native kfunc: __SCT__apic_call_write; caller prototype checks pending
+hub,__ebpfos_bound_apic_call_write,owner,SC
+hub,__mod_zone_page_state,compiled,False
+hub,__mod_zone_page_state,own_body_verdict,native
+hub,__mod_zone_page_state,reason,original native kfunc: __mod_zone_page_state; caller prototype checks pending
+hub,__mod_zone_page_state,owner,U
+hub,_prb_read_valid,compiled,False
+hub,_prb_read_valid,own_body_verdict,native
+hub,_prb_read_valid,reason,original native kfunc: _prb_read_valid; caller prototype checks pending
+hub,_prb_read_valid,owner,U
+P9 operations,,blob_decode_executed,45
+P9 operations,,build/abi.so_reused,1
+P9 operations,,build/arg-packets.so_reused,1
+P9 operations,,build/asm-files.so_reused,1
+P9 operations,,build/assembly.so_reused,1
+P9 operations,,build/bindings.so_reused,1
+P9 operations,,build/bounds.so_reused,1
+P9 operations,,build/clamp.so_reused,1
+P9 operations,,build/compiled-calls_reused,1
+P9 operations,,build/cttz.so_reused,1
+P9 operations,,build/driver_reused,1
+P9 operations,,build/fences.so_reused,1
+P9 operations,,build/field-tool_reused,1
+P9 operations,,build/field_authority_load_reused,1
+P9 operations,,build/field_authority_reused,1
+P9 operations,,build/identities.so_reused,1
+P9 operations,,build/induction.so_reused,1
+P9 operations,,build/kop-bindings.so_reused,1
+P9 operations,,build/linker_reused,1
+P9 operations,,build/loader_executed,1
+P9 operations,,build/loop-counts.so_reused,1
+P9 operations,,build/memory.so_reused,1
+P9 operations,,build/offsets.so_reused,1
+P9 operations,,build/result-codec_reused,1
+P9 operations,,build/returns.so_reused,1
+P9 operations,,build/rounded.so_reused,1
+P9 operations,,build/roundtrips.so_reused,1
+P9 operations,,build/scalar-switches.so_reused,1
+P9 operations,,build/scaled.so_reused,1
+P9 operations,,build/sections.so_reused,1
+P9 operations,,build/subprograms.so_reused,1
+P9 operations,,build/tables.so_reused,1
+P9 operations,,build/types.so_reused,1
+P9 operations,,build/units_reused,1
+P9 operations,,build/wide-integers.so_reused,1
+P9 operations,,image/assembly_reused,1
+P9 operations,,image/bindings_reused,1
+P9 operations,,image/compiled-calls_reused,1
+P9 operations,,image/field-authority_reused,1
+P9 operations,,image/native-set_reused,1
+P9 operations,,image/prepare_reused,1
+P9 operations,,image/prepared-inventory_reused,1
+P9 operations,,image/source-names_reused,1
+scoped context,,revision,e039dfcce7ed90669d6bab9baab9970bf78b8731
+scoped context,,parent,results/wk-20261012T212637Z
+scoped context,,required_real_units,6
+scoped context,,compiled,0
+scoped context,,admitted,0
+scoped context,,closure_complete,0
+scoped context,,closed_names,[]
+scoped context,,image,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+scoped context,,btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+scoped context,,loader,0c5933987d8d370068577f889a2f61dfb60fc0743062b658c8adeeb13423392f
+scoped context,,protocol,"{'field_authority_sha256': 'ca68b97df03e3d74dd17cfe7ba2b16da3937b58c3ca99bfc548ab8ab95cef6cd', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'guest_sysfs': 'mounted before loading', 'section_layout': 'ordinary BPF sections', 'verifier_log_level': 2}"
+scoped context,,entries_executed,False
+fixed selected-hub delta,,previous_raw,results/wk-hubs-20261012T220550781900Z
+fixed selected-hub delta,,comparison_context,same image/BTF and hub population
+fixed selected-hub delta,,previous_image,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+fixed selected-hub delta,,previous_btf,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+fixed selected-hub delta,,matched_hubs,"['__ebpfos_bound_apic_call_read', '__ebpfos_bound_apic_call_write', '__mod_zone_page_state', '_copy_from_user', '_prb_read_valid', 'copy_from_kernel_nofault']"
+fixed selected-hub delta,,compiled,0
+fixed selected-hub delta,,own_body_admitted,0
+fixed selected-hub delta,,closure_complete,0
