@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,pending_with_output,reads,maximum_reads,global_reads,output_reads,output_writes,errors,rejection,raw
+0,-22,0,0,0,64,0,2,2,0,112,1000000,11,11,0,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 17,results/proto-coarse-clock-verified-steps-20261012-01
+1,0,300,1660,199808,168,13,2,0,2,436,1000000,37,37,3,1,0,294,38244,39126,31692,45330,4491,42840,588,1902,0,,results/proto-coarse-clock-verified-steps-20261012-01
+16,0,363,1945,199808,168,13,2,0,2,501,1000000,46,46,2,1,1,294,2382,3264,1974,45330,4491,42840,588,1902,0,,results/proto-coarse-clock-verified-steps-20261012-01

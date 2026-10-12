@@ -296,8 +296,18 @@ at 111/174 processed instructions; unsplit rejects for an infinite loop.
 Typed string lifetime, typed result transport and compiled re-entry remain open.
 Rank twelve's source-bound question is already measured by
 [core-mask-unfold](../experiments/proto/core-mask-unfold/README.md).
-Next unmeasured ranked question: `ktime_get_coarse_real_ts64_mg`
-(12,265 overlapping compiled callers in the priority table).
+The [coarse-clock returning steps](../experiments/proto/coarse-clock-verified-steps/README.md)
+cut both `ktime_get_coarse_real_ts64_mg` retry loops into a 168-byte record.
+All 588 JIT completions preserve 90,660 native observation events and the
+timestamp result, zero errors; 588 original Linux stable-snapshot controls
+match their arithmetic models. The floor sampled before retries stays saved:
+sixty fresh original calls observe a newer floor and differ. Timestamp writes
+precede validation, including 33,666 pending returns with changed output.
+Primitive and sixteen-call group verify independently at 436/501 processed
+instructions, limits unchanged; unsplit rejects for an infinite loop.
+Concurrent ordering, typed clock storage/caller output authority, contexts
+and compiled re-entry remain open. Next unmeasured ranked question:
+`pcpu_chunk_refresh_hint` (12,264 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

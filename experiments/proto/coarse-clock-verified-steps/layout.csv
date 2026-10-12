@@ -1,0 +1,8 @@
+global_name,offset,width
+mg_floor,0,8
+timekeeper_data,64,4
+timekeeper_data,64,4
+timekeeper_data,128,8
+timekeeper_data,184,4
+timekeeper_data,160,8
+timekeeper_data,64,4
