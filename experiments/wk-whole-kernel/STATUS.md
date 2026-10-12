@@ -12,7 +12,7 @@
 Pushed rules `bc323ee90b4c`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17650/20,965**; own-body admitted **3015/20,965**; closure-complete **2782/20,965**. All-eBPF boot/BusyBox untested.
+Last completed run: compiled **17650/20,965**; own-body admitted **3015/20,965**; closure-complete **2782/20,965**. All-eBPF boot/BusyBox untested. Active `032234` uses refreshed fixture-free descriptors `2038aa1b6991` ([refresh CSV](../../docs/history/wk-runs/wk-20261012T030425Z-guest-refresh.csv)); new compilation/verdicts pending.
 
 Compiler/image-context delta versus `wk-20261011T210138Z`: compiled +7 (7 gained/0 lost); own-body admitted +13 (13 gained/0 lost); closure-complete +6 (6 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
 

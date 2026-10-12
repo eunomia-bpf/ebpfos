@@ -1,0 +1,18 @@
+scope,metric,value
+superseded preparation,run,results/wk-20261012T030425Z
+superseded preparation,compiled_rows,0
+superseded preparation,kvm_started,False
+fresh reader,run,results/wk-20261012T032234Z
+fresh reader,kernel_build,/workspaces/repository/.build/p-l1-image-852c2c8c4/image
+fresh reader,image_sha256,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f
+fresh reader,configuration_delta,{}
+fresh reader,pid,1592685
+library,archive,/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a
+library,sha256,bd1b278d27565f990873cd5c819d992f60d41cec43df3f3b8a587128d29a8bba
+library source match,libbpf.c,True
+library source match,libbpf.h,True
+library source match,bpf.c,True
+library source match,bpf.h,True
+library source match,btf.c,True
+library source match,btf.h,True
+library source match,libbpf_internal.h,True

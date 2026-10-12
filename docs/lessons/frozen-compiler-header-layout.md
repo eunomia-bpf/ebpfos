@@ -335,3 +335,7 @@ restored checks are retained in `results/v-definition-parameters-20261012/raw.ta
 [analysis/CSV](../../experiments/v-verifier/DEFINITION-PARAMETERS-20261012.md).
 Shared temporary paths are disposable; completed raw compiler snapshots
 supply the scoped diagnostic's dependencies.
+
+## Moved image without its library companion, 2026-10-12
+
+The [WK descriptor refresh/CSV](../history/wk-runs/wk-20261012T030425Z-guest-refresh.md) first stops before a new run because the published image has no sibling `source/tools/lib/bpf/libbpf.a`. The existing refresh helper validates configuration and selects the image, but the source-key reader still needs that L1 field-access library. The known L1 archive’s seven checked source/header files match the new pin, which changes no libbpf files. Linking this actual archive at the companion path repairs both full and scoped readers without copying canonical inputs; the actual archive remains in the loader’s hashed recipe. Initial failure, stopped old preparation and fresh descriptor identity are retained. A moved image alone does not carry all compiler/loader dependencies.
