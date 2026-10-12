@@ -1,0 +1,27 @@
+metric,function,before,after,previous_cause
+compiled,event_filter_pid_sched_switch_probe_post,False,True,assembly: typed CPU/context storage binding required
+compiled,event_filter_pid_sched_switch_probe_pre,False,True,assembly: typed CPU/context storage binding required
+compiled,event_filter_pid_sched_wakeup_probe_post,False,True,assembly: typed CPU/context storage binding required
+compiled,event_filter_pid_sched_wakeup_probe_pre,False,True,assembly: typed CPU/context storage binding required
+compiled,ftrace_filter_pid_sched_switch_probe,False,True,assembly: typed CPU/context storage binding required
+compiled,ignore_task_cpu,False,True,assembly: typed CPU/context storage binding required
+compiled,ignore_task_cpu.8189,False,True,assembly: typed CPU/context storage binding required
+admitted,ZSTD_checkContinuity,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+admitted,ZSTD_insertBlock,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+admitted,acpi_get_resource_memory,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+admitted,cppc_perf_ctrs_in_pcc,False,True,loop_bound: infinite loop detected at insn #
+admitted,eprobe_dyn_event_match,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,get_total_entries,False,True,loop_bound: infinite loop detected at insn #
+admitted,llc_count_cores,False,True,loop_bound: infinite loop detected at insn #
+admitted,match_hex,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,match_int,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,match_octal,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,match_u64,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,match_uint,False,True,pointer_provenance: # invalid mem access 'mem_or_null'
+admitted,perf_output_sample_regs,False,True,loop_bound: infinite loop detected at insn #
+closure_complete,ZSTD_checkContinuity,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+closure_complete,ZSTD_insertBlock,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+closure_complete,acpi_get_resource_memory,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+closure_complete,get_total_entries,False,True,loop_bound: infinite loop detected at insn #
+closure_complete,llc_count_cores,False,True,loop_bound: infinite loop detected at insn #
+closure_complete,trace_total_entries,False,True,own body admitted; closure was blocked
