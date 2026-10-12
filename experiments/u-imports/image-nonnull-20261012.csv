@@ -57,3 +57,6 @@ original_source,_prb_read_valid:argument3,0,direct_callers=31;unproved-caller
 original_source,__mod_zone_page_state:argument0,0,direct_callers=60;open-physical-callers
 original_source,_copy_from_user:argument0,0,direct_callers=184;open-physical-callers
 original_source,_copy_from_user:argument1,0,direct_callers=184;open-physical-callers
+wk_containing,revision,2c5dca0c4b13,contains d78022c12; predates 30b892cc6
+wk_containing,selected_hub_delta,0/0/0,same population and old image; no isolated attribution
+wk_containing,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b,does not measure new untrusted/nonnull kernel contract

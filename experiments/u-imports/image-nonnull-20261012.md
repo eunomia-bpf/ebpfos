@@ -93,3 +93,12 @@ wrong program setup. The final matrix uses a real typed field guard, the stock
 callback diagnostic and an EXT program with valid flags. No failed check is
 counted as a passing contract check. Native execution is reused unchanged after
 the candidate-only repair; final candidate observations still match exactly.
+
+[Containing WK check `2c5dca0c4b13`](../../docs/history/wk-runs/wk-hubs-20261012T151902434017Z.md)
+contains compiler commit `d78022c12` and reports selected-hub **+0/+0/+0** with
+unchanged zone/ring refusals. It still uses image `5685a9928bbe`, which lacks the
+new untrusted/non-null argument contract. It therefore supplies containing
+compiler feedback, not acceptance of kernel `c51102437` or its candidate image.
+The copy hub has an earlier runtime-constant binding stop, owned by P; nofault
+retains `no_diagnostic`, owned by V. No admission gain or isolated attribution
+is claimed. Construction-call commit `30b892cc6` is later than this measurement.

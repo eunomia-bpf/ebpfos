@@ -7,6 +7,8 @@ fields remain unresolved. 47 argument / 29 MC / 13 emitter controls, 31 real KVM
 loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture-free
 image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance
 pending; construction, linked/deleted phase and caller proofs remain open.
+Containing WK `2c5dca0c4b13` reports six-hub 0/0/0 on its old `5685a9928bbe`
+image, with unchanged zone/ring refusals; candidate-kernel acceptance is pending.
 
 [Actual constructor calls/CSV](construction-calls-20261012.md) now resolve
 sequential field values using distinct caller stack/static objects. The real
