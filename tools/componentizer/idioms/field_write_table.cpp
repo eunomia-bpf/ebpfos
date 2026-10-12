@@ -124,6 +124,49 @@ struct Binding {
 // BTF and the compiler's physical storage matcher (including real padding).
 static ebpfos::ImageTypes *StorageTypes;
 static DenseMap<GlobalVariable *,ebpfos::Address> OriginalStorageRoots;
+// Optimization can remove a pointer cell's native VAR while retaining its
+// complete debug declaration. Identify its storage type from that declaration,
+// including the pointee's fields and tags; an initializer is not a pointee
+// contract. Forward, conflicting or same-sized different records refuse.
+static unsigned debugPointerCell(GlobalVariable &global) {
+  if (!StorageTypes || !global.getValueType()->isPointerTy() ||
+      global.getValueType()->getPointerAddressSpace())return 0;
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;
+  ebpfos::sourceGlobalDebug(global,descriptions);
+  unsigned result=0;
+  if (descriptions.empty())return 0;
+  for (auto *expression:descriptions) {
+    if (expression->getExpression()->getNumElements())return 0;
+    auto *source=expression->getVariable()->getType();
+    while (auto *qualifier=dyn_cast_or_null<DIDerivedType>(source)) {
+      unsigned tag=qualifier->getTag();
+      if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      source=qualifier->getBaseType();
+    }
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+    if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type)return 0;
+    unsigned record=StorageTypes->debugStorageRecord(pointer->getBaseType());
+    if (!record)return 0;
+    unsigned candidate=0;
+    for (unsigned id:StorageTypes->recordPointers[record]) {
+      std::set<std::pair<unsigned,DIType *>> seen;
+      if (!StorageTypes->describes(id,source,seen,true,true))continue;
+      if (candidate) {
+        std::set<std::pair<unsigned,unsigned>> same;
+        if (!StorageTypes->sameStorage(candidate,id,same))return 0;
+      }
+      candidate=id;
+    }
+    if (!candidate)return 0;
+    if (result) {
+      std::set<std::pair<unsigned,unsigned>> same;
+      if (!StorageTypes->sameStorage(result,candidate,same))return 0;
+    }
+    result=candidate;
+  }
+  return result;
+}
 // Native optimization can remove a VAR without removing the source object.
 // The shared matcher requires its complete debug declaration (including
 // pointees/tags) and physical layout. This identifies storage only: no
@@ -140,7 +183,7 @@ static unsigned originalGlobalType(GlobalVariable &global,const ebpfos::BTF &ima
   // An ambiguous existing VAR is not a missing VAR.
   if (!ids.empty())return 0;
   auto found=OriginalStorageRoots.find(&global);
-  return found==OriginalStorageRoots.end()?0:image.strip(found->second.object);
+  return found==OriginalStorageRoots.end()?debugPointerCell(global):image.strip(found->second.object);
 }
 // Follow source pointer cells, not erased integer addresses or an assumed
 // allocation. This selects only a layout; it adds no pointer trust/lifetime.

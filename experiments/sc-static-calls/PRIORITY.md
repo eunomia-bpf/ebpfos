@@ -40,6 +40,15 @@ read. WK's **compiled** blocker counts are APIC read **12,807**,
 source table. APIC's boot targets are present; unknown updates/writes and NULL
 remain. Firmware, PMU and generated BPF-program callable fields stay open.
 
+[APIC authority repair/CSV](APIC-WRITER-AUTHORITY-20261012.md) recovers 15
+missing declarations through optimized pointer cell `apic`. The remaining
+scoped writers are `restore_override_callbacks` for read/write and
+`__static_call_update` for the shared key function field. Raw/map/fixed-memory
+paths still need enforced coverage before authority absence excludes them;
+the setter's authority cannot close unresolved key-object domains. WK `082200`
+completed at 17,932 compiled / 3,176 admitted / 2,866 closed, with no new
+admission losses; read/write now block 12,896 / 12,877 compiled closures.
+
 Unknown source writers also need attribution before these binding sets can
 close. Rank their own source reach, rather than their number of stores:
 

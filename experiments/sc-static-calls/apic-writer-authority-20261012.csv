@@ -1,0 +1,76 @@
+kind,image,function,site,before_btf_id,after_btf_id,native_type_or_field,offset,size,count,detail
+destination,authority,__static_call_update,59,44651,44651,static_call_key,0,8,0,
+destination,authority,__static_call_update,80,0,0,,0,8,0,unknown_pointer
+destination,authority,__static_call_update,83,0,0,,0,8,0,unknown_pointer
+destination,authority,apic_install_driver,14,27238,27238,apic,8,8,0,
+destination,authority,apic_install_driver,24,0,0,,0,8,0,unknown_pointer
+destination,authority,apic_install_driver,26,0,0,,8,8,0,unknown_pointer
+destination,authority,apic_install_driver,28,0,0,,0,4,0,unknown_pointer
+destination,authority,apic_install_driver,30,0,0,,4,4,0,unknown_pointer
+destination,authority,apic_install_driver,32,0,0,,8,8,0,unknown_pointer
+destination,authority,apic_install_driver,34,0,0,,16,8,0,unknown_pointer
+destination,authority,apic_install_driver,8,0,4214,,0,8,1,
+destination,authority,apic_setup_apic_calls,13,0,0,,0,8,0,unknown_pointer
+destination,authority,apic_setup_apic_calls,15,0,0,,0,4,0,unknown_pointer
+destination,authority,apic_setup_apic_calls,17,0,0,,4,4,0,unknown_pointer
+destination,authority,apic_setup_apic_calls,19,0,0,,8,8,0,unknown_pointer
+destination,authority,apic_setup_apic_calls,21,0,0,,16,8,0,unknown_pointer
+destination,authority,apic_setup_apic_calls,7,0,27238,apic,8,8,1,
+destination,authority,restore_override_callbacks,12,0,27238,apic,8,8,1,
+destination,authority,restore_override_callbacks,19,0,27238,apic,16,8,1,
+destination,authority,restore_override_callbacks,26,0,27238,apic,24,8,1,
+destination,authority,restore_override_callbacks,33,0,27238,apic,48,8,1,
+destination,authority,restore_override_callbacks,40,0,27238,apic,56,8,1,
+destination,authority,restore_override_callbacks,47,0,27238,apic,64,8,1,
+destination,authority,restore_override_callbacks,5,0,27238,apic,0,8,1,
+destination,authority,restore_override_callbacks,54,0,27238,apic,72,8,1,
+destination,authority,restore_override_callbacks,61,0,27238,apic,80,8,1,
+destination,authority,restore_override_callbacks,68,0,27238,apic,88,8,1,
+destination,authority,restore_override_callbacks,75,0,27238,apic,112,8,1,
+destination,authority,restore_override_callbacks,82,0,27238,apic,120,8,1,
+destination,authority,restore_override_callbacks,89,0,27238,apic,192,8,1,
+destination,authority,restore_override_callbacks,96,0,27238,apic,200,8,1,
+saved-authority,authority,(none),0,27238,27238,apic.write,16,8,0,table rows; absence is not a raw/map exclusion
+scoped-authority,authority,restore_override_callbacks,0,27238,27238,apic.write,16,8,1,exact source destinations; no admission/value proof
+saved-authority,authority,(none),0,27238,27238,apic.read,24,8,0,table rows; absence is not a raw/map exclusion
+scoped-authority,authority,restore_override_callbacks,0,27238,27238,apic.read,24,8,1,exact source destinations; no admission/value proof
+saved-authority,authority,(none),0,27259,27259,apic_override.write,16,8,0,table rows; absence is not a raw/map exclusion
+scoped-authority,authority,(none),0,27259,27259,apic_override.write,16,8,0,exact source destinations; no admission/value proof
+saved-authority,authority,(none),0,27259,27259,apic_override.read,24,8,0,table rows; absence is not a raw/map exclusion
+scoped-authority,authority,(none),0,27259,27259,apic_override.read,24,8,0,exact source destinations; no admission/value proof
+saved-authority,authority,__static_call_update,0,44651,44651,static_call_key.func,0,8,1,table rows; absence is not a raw/map exclusion
+scoped-authority,authority,__static_call_update,0,44651,44651,static_call_key.func,0,8,1,exact source destinations; no admission/value proof
+destination,source,__static_call_update,59,53711,53711,static_call_key,0,8,0,
+destination,source,__static_call_update,80,0,0,,0,8,0,unknown_pointer
+destination,source,__static_call_update,83,0,0,,0,8,0,unknown_pointer
+destination,source,apic_install_driver,14,31953,31953,apic,8,8,0,
+destination,source,apic_install_driver,24,0,0,,0,8,0,unknown_pointer
+destination,source,apic_install_driver,26,0,0,,8,8,0,unknown_pointer
+destination,source,apic_install_driver,28,0,0,,0,4,0,unknown_pointer
+destination,source,apic_install_driver,30,0,0,,4,4,0,unknown_pointer
+destination,source,apic_install_driver,32,0,0,,8,8,0,unknown_pointer
+destination,source,apic_install_driver,34,0,0,,16,8,0,unknown_pointer
+destination,source,apic_install_driver,8,4226,4226,,0,8,0,
+destination,source,apic_setup_apic_calls,13,0,0,,0,8,0,unknown_pointer
+destination,source,apic_setup_apic_calls,15,0,0,,0,4,0,unknown_pointer
+destination,source,apic_setup_apic_calls,17,0,0,,4,4,0,unknown_pointer
+destination,source,apic_setup_apic_calls,19,0,0,,8,8,0,unknown_pointer
+destination,source,apic_setup_apic_calls,21,0,0,,16,8,0,unknown_pointer
+destination,source,apic_setup_apic_calls,7,31953,31953,apic,8,8,0,
+destination,source,restore_override_callbacks,12,31953,31953,apic,8,8,0,
+destination,source,restore_override_callbacks,19,31953,31953,apic,16,8,0,
+destination,source,restore_override_callbacks,26,31953,31953,apic,24,8,0,
+destination,source,restore_override_callbacks,33,31953,31953,apic,48,8,0,
+destination,source,restore_override_callbacks,40,31953,31953,apic,56,8,0,
+destination,source,restore_override_callbacks,47,31953,31953,apic,64,8,0,
+destination,source,restore_override_callbacks,5,31953,31953,apic,0,8,0,
+destination,source,restore_override_callbacks,54,31953,31953,apic,72,8,0,
+destination,source,restore_override_callbacks,61,31953,31953,apic,80,8,0,
+destination,source,restore_override_callbacks,68,31953,31953,apic,88,8,0,
+destination,source,restore_override_callbacks,75,31953,31953,apic,112,8,0,
+destination,source,restore_override_callbacks,82,31953,31953,apic,120,8,0,
+destination,source,restore_override_callbacks,89,31953,31953,apic,192,8,0,
+destination,source,restore_override_callbacks,96,31953,31953,apic,200,8,0,
+control,host,stale-label,0,0,0,,0,0,1,36 final controls; no guest
+control,host,old-positive,0,0,0,,0,0,1,36 final controls; no guest
+control,host,new-controls,0,0,0,,0,0,0,36 final controls; no guest

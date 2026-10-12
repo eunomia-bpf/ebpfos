@@ -98,7 +98,7 @@ def main():
     for name,reason in {'pointer_write':'non_scalar_or_intrinsic','union_write':'union',
                        'padding_write':'padding_or_crosses_member','outside_write':'outside_type',
                        'negative_write':'negative_offset','dynamic_write':'dynamic_offset',
-                       'wide_write':'crosses_element','pointer_bits':'pointer_field','erased_write':'unknown_pointer',
+                       'wide_write':'crosses_element','pointer_bits':'pointer_field','erased_write':'unproved_instruction_pointer',
                        'global_external':'missing_or_external_global',
                        'signed_shape':'missing_or_changed_prototype','missing':'missing_or_changed_prototype'}.items():
         assert byname[name][0]['status']=='unresolved' and byname[name][0]['field_or_reason']==reason,(name,byname[name])
@@ -151,7 +151,38 @@ void fresh_null(void){fresh_owner.data=0;}
             facts=[r for r in facts if r['type']=='owner']
             assert len(facts)==1 and facts[0]['initializers']=='1' and facts[0]['nulls']=='2'
             assert facts[0]['effective_nullable']=='1' and facts[0]['candidate_nonnull']=='0'
-    summary={'controls':30,'field_declarations':len(table),'source_unchanged':True,
+    # A missing native VAR for a pointer cell must retain its fully described
+    # pointee, independently of the cell's initial value. Unsupported or
+    # conflicting declarations cannot gain another record's fields.
+    pointer_cell='''struct state *fresh_pointer=&global;
+void fresh_loaded(unsigned long x){fresh_pointer->value=x;}
+'''
+    pointer_variants={
+        'pointer-cell':(PREFIX+pointer_cell,True,True),
+        'pointer-no-debug':(PREFIX+pointer_cell,False,False),
+        'pointer-external':(PREFIX+pointer_cell.replace('struct state *fresh_pointer=&global;',
+            'extern struct state *fresh_pointer;'),True,False),
+        'pointer-renamed':((PREFIX+pointer_cell).replace('unsigned long value;',
+            'unsigned long renamed;').replace('->value','->renamed'),True,False),
+        'pointer-overlay':(PREFIX.replace('unsigned long value;', 'void *value;')+
+            pointer_cell.replace('fresh_pointer->value=x','*(unsigned long *)&fresh_pointer->value=x'),True,False),
+        'pointer-forward':('struct state; struct state *fresh_pointer;\n'
+            'void fresh_loaded(unsigned long x){*(unsigned long *)fresh_pointer=x;}\n',True,False),
+    }
+    for label,(code,debug,accepted) in pointer_variants.items():
+        (out/(label+'.c')).write_text(code)
+        command(label+'-ir',['clang-18','-O1',*(['-g'] if debug else []),'-emit-llvm','-c',
+            out/(label+'.c'),'-o',out/(label+'.bc')])
+        before=hashlib.sha256((out/(label+'.bc')).read_bytes()).hexdigest()
+        command(label,[args.tool.resolve(),'--input',out/(label+'.bc'),'--btf',out/'reference.o',
+            '--table',out/(label+'-table.tsv'),'--report',out/(label+'-writes.tsv'),
+            '--load-table',out/(label+'-load.tsv')])
+        grants=list(csv.DictReader((out/(label+'-load.tsv')).open(),delimiter='\t'))
+        assert bool(grants)==accepted,(label,grants)
+        if accepted:
+            assert [(r['function'],r['offset'],r['size']) for r in grants]==[('fresh_loaded','0','8')],grants
+        assert hashlib.sha256((out/(label+'.bc')).read_bytes()).hexdigest()==before
+    summary={'controls':36,'field_declarations':len(table),'source_unchanged':True,
              'deterministic':True,'stock_admission_claim':False}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))

@@ -159,3 +159,19 @@ no annotation or original admission gain, containing WK check pending. Raw:
 pointer lifetime, destination non-nullness or any other function's write set.
 
 The [next WK check/CSV](../history/wk-runs/wk-hubs-20261012T095558618097Z.md) contains that change with six-hub delta 0/0/0, but original assembly still lacks the emitted return description when WK extracts writes. The [source-analysis follow-up/CSV](../../experiments/u-imports/source-instruction-writers-20261012.md) shares the existing GS decoder and checked slot/initializer binding between analysis and lowering. Source-extracted tables now clear the actual nofault store stop; 59 host controls, unchanged paired compiler output and 1,024 fresh separate-native records pass. Missing/other-owner authority still rejects, fields remain nullable, and original admissions remain zero. Fix both the source-table and emitted-instruction stages when a typed result changes LLVM spelling; an after-lowering control alone cannot validate the earlier table.
+
+## Optimized pointer cells, 2026-10-12
+
+The [APIC authority repair/CSV](../../experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md)
+finds fifteen real field stores omitted when the verifier BTF removes VAR
+`apic`: the existing debug fallback recognizes records but rejects pointer
+cells. Complete debug pointees and native pointer wrappers recover the rows;
+the old tool fails the new positive control and the final 36 host controls
+pass. Forward, renamed, overlaid, external and missing-debug cases refuse.
+The existing erased-address control first stopped at an obsolete diagnostic
+label; its corrected expectation preserves rejection and zero authority.
+An absent row is not proof that an opaque/map/helper path is forbidden:
+the actual typed enforcement path must cover that access. Shared field
+authority also does not prove the pointed-to object's finite identity set.
+No KVM or APIC closure gain is claimed. Failed attempts, scoped bodies and
+exact retired-table cache recovery: `results/sc-apic-authority-20261012T113508Z.tar.gz`.
