@@ -440,3 +440,10 @@ it reads the selected source as a small retained member. The retry completes
 separate native/eBPF KVM with the same recorded compiler and pinned image.
 The failed host attempt remains distinct from execution. No canonical input
 or whole work tree is restored.
+
+RT's [kfunc publication comparison/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
+initially used host UAPI headers for its controller and failed to compile the
+L1 component flag (`rt-kfunc-link-20261012-01`, no guest). The corrected include
+path uses the project UAPI. The later ABI override is rebuilt from committed
+`f24fac1f7` with its relative include tree, preserving real kfunc pointer
+returns; the remaining compiler tools are streamed from the retained archive.

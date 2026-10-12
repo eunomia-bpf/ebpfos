@@ -81,3 +81,11 @@ shared writable map, then userspace updating a successfully owned map refuses.
 The diagnostic now gives each loaded program its own map and generates its
 inputs inside that owner. No kernel ownership rule changes. Both failures
 and the final 2,048 separate-native store comparisons remain compressed.
+
+RT's [October 12 publication differential/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
+repeats the optional-mapping failure in raw runs `04` and `05`. Assigning the
+map to its exclusive entry alone still returns `EBUSY`. Clearing only the
+internal map's `BPF_F_MMAPABLE` request admits the same component in run `06`
+and preserves ownership checks. Run `07` then matches 16,384 complete min/max
+observations with separate native execution; the intervening SYSCALL
+`repeat=1` diagnostic admits code but executes no compiled call.

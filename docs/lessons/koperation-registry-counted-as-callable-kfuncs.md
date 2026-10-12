@@ -15,3 +15,10 @@ The focused ordinary-call-to-KOperation negative control rejects with EACCES.
 Raw initial boot/load failures and repaired guest controls are retained under
 `results/p-user-window-20261011/`. This is substrate registration, not a
 whole-image admission gain or a reason to raise verifier budgets.
+
+RT's October 12 [publication control/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
+repeats the ordinary-call distinction: raw `rt-kfunc-link-20261012-02` refuses
+the load descriptor with `KOperation btf_id 28087 cannot be called as a kernel
+function`, before processing instructions. Leaving a `.ksyms` relocation
+intact supplies neither its instruction proof nor emission. The corrected
+publication test uses stock registered numeric-iterator kfuncs instead.

@@ -61,3 +61,13 @@ Compare the actual admitted IDs and next diagnostics when changing native availa
 ## Related lessons
 
 [per function compilation](per-function-compilation.md), [global verification attribution](global-verification-attribution.md), [transitional removal](transitional-removal.md).
+
+The operator's October 12 [declared native-set stage](../native-set.md) is a
+later, explicit exception to the historical decision above. RT's
+[publication differential/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
+retains `.ksyms` imports for libbpf/L1 while ordinary component imports still
+need compatible compiled bodies. Its 16,384 separate-native/eBPF observations
+use the selected Linux min/max component and stock numeric iterator kfuncs;
+they measure no native-set hub or expanded WK admission. The archived ABI
+pass first erased the iterator's pointer-result prototype; committed
+`f24fac1f7` repairs it without weakening kernel argument/state checks.

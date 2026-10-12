@@ -1,0 +1,32 @@
+run,case,rc,admitted,error,calls,diagnostic
+rt-kfunc-link-20261012-01,preparation,1,,,0,controller lacks L1 component flag header
+rt-kfunc-link-20261012-02,native,0,,,16384,
+rt-kfunc-link-20261012-02,matching,6,0,-13,0,KOperation btf_id 28087 cannot be called as a kernel function
+rt-kfunc-link-20261012-02,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_ebpfos_kop_load32': func_proto [30] incompatible with vmlinux [14802]
+rt-kfunc-link-20261012-02,short,0,0,-13,0,KOperation btf_id 28087 cannot be called as a kernel function
+rt-kfunc-link-20261012-02,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_ebpfos_missing_load32': not found in kernel or module BTFs
+rt-kfunc-link-20261012-03,native,0,,,16384,
+rt-kfunc-link-20261012-03,matching,6,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_next': func_proto [37] incompatible with vmlinux [14940]
+rt-kfunc-link-20261012-03,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_new': func_proto [30] incompatible with vmlinux [14939]
+rt-kfunc-link-20261012-03,short,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_next': func_proto [37] incompatible with vmlinux [14940]
+rt-kfunc-link-20261012-03,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_next': func_proto [36] incompatible with vmlinux [14940]
+rt-kfunc-link-20261012-04,native,0,,,16384,
+rt-kfunc-link-20261012-04,matching,6,0,-16,0,map is exclusively owned by another BPF program
+rt-kfunc-link-20261012-04,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_new': func_proto [30] incompatible with vmlinux [14939]
+rt-kfunc-link-20261012-04,short,0,0,-16,0,map is exclusively owned by another BPF program
+rt-kfunc-link-20261012-04,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_missing_iter_num_new': not found in kernel or module BTFs
+rt-kfunc-link-20261012-05,native,0,,,16384,
+rt-kfunc-link-20261012-05,matching,6,0,-16,0,map is exclusively owned by another BPF program
+rt-kfunc-link-20261012-05,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_new': func_proto [30] incompatible with vmlinux [14939]
+rt-kfunc-link-20261012-05,short,0,0,-16,0,map is exclusively owned by another BPF program
+rt-kfunc-link-20261012-05,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_missing_iter_num_new': not found in kernel or module BTFs
+rt-kfunc-link-20261012-06,native,0,,,16384,
+rt-kfunc-link-20261012-06,matching,8,1,0,0,
+rt-kfunc-link-20261012-06,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_new': func_proto [30] incompatible with vmlinux [14939]
+rt-kfunc-link-20261012-06,short,0,0,-22,0,topo_order[0] = __ebpfos_read_64_a4
+rt-kfunc-link-20261012-06,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_missing_iter_num_new': not found in kernel or module BTFs
+rt-kfunc-link-20261012-07,native,0,,,16384,
+rt-kfunc-link-20261012-07,matching,0,1,0,16384,
+rt-kfunc-link-20261012-07,scalar,0,0,-22,0,libbpf: extern (func ksym) 'bpf_iter_num_new': func_proto [30] incompatible with vmlinux [14939]
+rt-kfunc-link-20261012-07,short,0,0,-22,0,topo_order[0] = __ebpfos_read_64_a4
+rt-kfunc-link-20261012-07,missing,0,0,-22,0,libbpf: extern (func ksym) 'bpf_missing_iter_num_new': not found in kernel or module BTFs

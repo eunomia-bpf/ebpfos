@@ -1,0 +1,57 @@
+run,case,rc,message
+rt-kfunc-link-20261012-01,old-refusal,1,missing or ambiguous compiled export: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-01,matching-linked,0,
+rt-kfunc-link-20261012-01,scalar-linked,0,
+rt-kfunc-link-20261012-01,short-linked,0,
+rt-kfunc-link-20261012-01,missing-linked,0,
+rt-kfunc-link-20261012-01,ordinary-linked,1,missing or ambiguous compiled export: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-01,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-01,collision,1,kernel import also has a compiled definition: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-02,old-refusal,1,missing or ambiguous compiled export: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-02,matching-linked,0,
+rt-kfunc-link-20261012-02,scalar-linked,0,
+rt-kfunc-link-20261012-02,short-linked,0,
+rt-kfunc-link-20261012-02,missing-linked,0,
+rt-kfunc-link-20261012-02,ordinary-linked,1,missing or ambiguous compiled export: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-02,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-02,collision,1,kernel import also has a compiled definition: bpf_ebpfos_kop_load32
+rt-kfunc-link-20261012-03,old-refusal,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-03,matching-linked,0,
+rt-kfunc-link-20261012-03,scalar-linked,0,
+rt-kfunc-link-20261012-03,short-linked,0,
+rt-kfunc-link-20261012-03,missing-linked,0,
+rt-kfunc-link-20261012-03,ordinary-linked,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-03,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-03,collision,1,kernel import also has a compiled definition: bpf_iter_num_new
+rt-kfunc-link-20261012-04,old-refusal,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-04,matching-linked,0,
+rt-kfunc-link-20261012-04,scalar-linked,0,
+rt-kfunc-link-20261012-04,short-linked,0,
+rt-kfunc-link-20261012-04,missing-linked,0,
+rt-kfunc-link-20261012-04,ordinary-linked,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-04,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-04,collision,1,kernel import also has a compiled definition: bpf_iter_num_new
+rt-kfunc-link-20261012-05,old-refusal,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-05,matching-linked,0,
+rt-kfunc-link-20261012-05,scalar-linked,0,
+rt-kfunc-link-20261012-05,short-linked,0,
+rt-kfunc-link-20261012-05,missing-linked,0,
+rt-kfunc-link-20261012-05,ordinary-linked,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-05,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-05,collision,1,kernel import also has a compiled definition: bpf_iter_num_new
+rt-kfunc-link-20261012-06,old-refusal,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-06,matching-linked,0,
+rt-kfunc-link-20261012-06,scalar-linked,0,
+rt-kfunc-link-20261012-06,short-linked,0,
+rt-kfunc-link-20261012-06,missing-linked,0,
+rt-kfunc-link-20261012-06,ordinary-linked,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-06,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-06,collision,1,kernel import also has a compiled definition: bpf_iter_num_new
+rt-kfunc-link-20261012-07,old-refusal,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-07,matching-linked,0,
+rt-kfunc-link-20261012-07,scalar-linked,0,
+rt-kfunc-link-20261012-07,short-linked,0,
+rt-kfunc-link-20261012-07,missing-linked,0,
+rt-kfunc-link-20261012-07,ordinary-linked,1,missing or ambiguous compiled export: bpf_iter_num_new
+rt-kfunc-link-20261012-07,missing-component,1,missing or ambiguous compiled export: minmax_running_max
+rt-kfunc-link-20261012-07,collision,1,kernel import also has a compiled definition: bpf_iter_num_new

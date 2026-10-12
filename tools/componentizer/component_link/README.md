@@ -106,3 +106,14 @@ retired `runtime/unified_cohort.py`. Current regressions build compiled
 providers directly with this C++ linker.
 Historical native substitution reports are in
 [history](../../../docs/history/toolchain-before-end-state/component_link/README.md).
+
+For the operator's [current native-set stage](../../../docs/native-set.md),
+`elf-link` retains external BTF functions declared in `.ksyms` for libbpf's
+kernel-symbol resolution and the kernel's registered kfunc contracts. Ordinary
+component imports still require one compatible compiled definition. A kernel
+import cannot also bind to a compiled definition. This adds no native address
+lookup or fallback; registration and prototype checking remain with L1/libbpf.
+The ABI pass must preserve kfunc pointer returns (`f24fac1f7`). The
+[focused KVM differential](../../../experiments/rt-component-runtime/kfunc-analysis.md)
+uses the selected Linux min/max component and stock numeric iterator kfuncs;
+it does not measure the native-set hubs or WK's expanded dependent population.

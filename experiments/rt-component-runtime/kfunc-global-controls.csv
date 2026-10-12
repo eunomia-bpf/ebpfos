@@ -1,0 +1,3 @@
+case,rc,message
+matching,0,
+reordered,1,libbpf: global 'shared_cell': incompatible field #0 names 'first' and 'second'

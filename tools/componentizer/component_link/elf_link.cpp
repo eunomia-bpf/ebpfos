@@ -4,6 +4,7 @@
 #include "../../ownership/btf_model.h"
 #include <cstdio>
 #include <memory>
+#include <set>
 #include <vector>
 
 // Match the source callable contract before ordinary ELF relocation. libbpf
@@ -15,13 +16,32 @@ static std::string checkImports(int count, char **paths)
  std::map<std::string, std::vector<Definition>> definitions;
  struct Import { std::string symbol, contract; };
  std::vector<Import> imports;
+ std::set<std::string> kernelImports;
  for (int object = 0; object < count; ++object) {
   inputs.emplace_back(std::make_unique<e2::BtfModel>(paths[object]));
   auto &model = *inputs.back();
+  // Clang records __ksym functions as extern FUNC entries in .ksyms.
+  // Leave these relocations for libbpf and the kernel's kfunc contracts;
+  // an ordinary unresolved component import must still have a provider.
+  std::set<unsigned> kernelFunctions;
+  for (unsigned id = 1; id < model.typeCount(); ++id) {
+   auto *type = model.type(id);
+   if (!btf_is_datasec(type) || model.name(id) != ".ksyms") continue;
+   auto *entries = btf_var_secinfos(type);
+   for (unsigned i = 0; i < btf_vlen(type); ++i) {
+    auto *function = model.type(entries[i].type);
+    if (btf_is_func(function) && btf_vlen(function) == BTF_FUNC_EXTERN)
+     kernelFunctions.insert(entries[i].type);
+   }
+  }
   for (unsigned id = 1; id < model.typeCount(); ++id) {
    auto *type = model.type(id);
    if (!btf_is_func(type) || btf_vlen(type) == BTF_FUNC_STATIC) continue;
    std::string symbol = model.name(id), contract;
+   if (kernelFunctions.count(id)) {
+    kernelImports.insert(symbol);
+    continue;
+   }
    for (const auto &record : model.functions.at(symbol)) {
     auto prototype = record.getString("canonical_prototype");
     auto *versions = record.getObject("type_versions");
@@ -44,6 +64,9 @@ static std::string checkImports(int count, char **paths)
    }
   }
  }
+ for (const auto &symbol : kernelImports)
+  if (definitions.count(symbol))
+   return "kernel import also has a compiled definition: "+symbol;
  for (auto &required : imports) {
   auto &exports = definitions[required.symbol];
   if (exports.size() != 1)

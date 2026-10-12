@@ -369,3 +369,25 @@ python3 experiments/rt-component-runtime/extract_reactivation.py --before result
 The retained before run expects unavailable reactivation against the original
 runtime. Its snapshots preserve that API; the repaired runtime has no mode
 that selects the former behavior.
+
+The next loading step follows the operator's [current native-set plan](../../docs/native-set.md).
+The C++ ELF linker now leaves `.ksyms` function imports for libbpf/L1 while
+binding ordinary component imports to compatible compiled bodies. The selected
+Linux min/max provider and caller are separate BPF objects; the caller uses
+Linux's registered numeric-iterator kfuncs to return the computed value.
+[Analysis and CSVs](kfunc-analysis.md) retain the original linker refusal,
+pointer-return ABI mismatch, optional-map-mapping ownership failure, preparation
+errors and final separate-native/eBPF KVM comparison. All 16,384 complete source
+observations match. Scalar prototypes, four-byte iterator storage, missing kfuncs,
+missing compiled providers and conflicting definitions refuse. Shared-state
+matching/reordered-layout controls pass. Native-set hub execution and its
+dependent-function admission counts remain with WK.
+
+```sh
+python3 experiments/rt-component-runtime/run_kfunc.py --out results/rt-kfunc-link-NEW
+python3 experiments/rt-component-runtime/extract_kfunc.py
+```
+
+The runner restores only the selected component and compiler tools, then builds
+the ABI pass from committed `f24fac1f7` with its include tree. The extractor's
+seven retained run paths document this particular comparison.
