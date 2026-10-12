@@ -1,0 +1,54 @@
+scope,function,metric,value,raw_source
+prepared inventory,,busybox_direct_native_callers,21,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,busybox_direct_native_edges,22,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,busybox_functions,1012,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,completed_kvm_verdicts,False,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,distinct_caller_callee_edges,393,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,native_callers,344,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,native_entries,11,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,native_original_bodies,9,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,native_original_callers,342,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,original_functions,20965,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,prepared_functions,21598,functions.tsv.gz / native-preparation-readback.json.gz
+prepared inventory,,retained_original_functions,20965,functions.tsv.gz / native-preparation-readback.json.gz
+direct native edges,_copy_from_user,distinct_callers,150,functions.tsv.gz
+direct native edges,__const_udelay,distinct_callers,50,functions.tsv.gz
+direct native edges,copy_from_kernel_nofault,distinct_callers,39,functions.tsv.gz
+direct native edges,__SCT__apic_call_read,distinct_callers,32,functions.tsv.gz
+direct native edges,__SCT__apic_call_write,distinct_callers,29,functions.tsv.gz
+direct native edges,_prb_read_valid,distinct_callers,22,functions.tsv.gz
+direct native edges,__mod_zone_page_state,distinct_callers,20,functions.tsv.gz
+direct native edges,strncpy_from_user,distinct_callers,17,functions.tsv.gz
+direct native edges,check_zeroed_user,distinct_callers,14,functions.tsv.gz
+direct native edges,ktime_get_with_offset,distinct_callers,13,functions.tsv.gz
+direct native edges,strnlen_user,distinct_callers,7,functions.tsv.gz
+original native body,__const_udelay,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,__mod_zone_page_state,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,_copy_from_user,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,_prb_read_valid,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,check_zeroed_user,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,copy_from_kernel_nofault,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,ktime_get_with_offset,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,strncpy_from_user,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+original native body,strnlen_user,ebpf_own_body_admission_claimed,False,functions.tsv.gz
+BusyBox direct native caller,__i8042_command,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__page_cache_release,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_fcntl,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_mount,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_prctl,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_prlimit64,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_rt_sigaction,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_rt_sigreturn,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,__x64_sys_sendfile64,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,copy_process,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,copy_strings,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,create_elf_tables,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,do_getname,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,get_page_from_freelist,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,i8042_wait_write,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,lru_activate,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,lru_add,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,memdup_user,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,prepend,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,restore_altstack,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
+BusyBox direct native caller,strndup_user,admission_pending,True,functions.tsv.gz / canonical-executed.tsv
