@@ -1,0 +1,16 @@
+run,mode,control_rc,loads,refused_btf,refused_logs,source_calls,retained_old_references,closed_references,failures,diagnostic
+rt-compiled-load-20261012-01,host,,,,,,,,,host C++ record name hidden by global
+rt-compiled-load-20261012-02,native,9,,,,,,,,missing sleepable flag
+rt-compiled-load-20261012-02,compiled,,,,,,,,,not run
+rt-compiled-load-20261012-03,native,9,,,,,,,,public flags accessor omits section load callback
+rt-compiled-load-20261012-03,compiled,,,,,,,,,not run
+rt-compiled-load-20261012-04,native,12,8,8,,128,7,8,7,closed-FD observation uses wrong errno
+rt-compiled-load-20261012-04,compiled,,,,,,,,,not run
+rt-compiled-load-20261012-05,native,12,8,8,,128,7,8,7,closed-FD observation still expects EBADF
+rt-compiled-load-20261012-05,compiled,,,,,,,,,not run
+rt-compiled-load-20261012-06,native,12,8,8,,128,7,8,7,closed-FD EBADFD; compiled child EFAULT before log
+rt-compiled-load-20261012-06,compiled,9,,,,,,,,closed-FD EBADFD; compiled child EFAULT before log
+rt-compiled-load-20261012-07,native,0,8,8,,128,7,8,0,user-address log and F_GETFD correction
+rt-compiled-load-20261012-07,compiled,0,8,8,,128,7,8,0,user-address log and F_GETFD correction
+rt-compiled-load-20261012-08,native,0,8,8,8,128,14,8,0,invalid-user-log refusal and final close regression
+rt-compiled-load-20261012-08,compiled,0,8,8,8,128,14,8,0,invalid-user-log refusal and final close regression

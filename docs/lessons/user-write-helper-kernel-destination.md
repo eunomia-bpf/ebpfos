@@ -32,6 +32,25 @@ Linux's helper contract remains in [bpf_trace.c](../../kernel/kernel/trace/bpf_t
 
 Compare actual destination bytes and return statuses after an admitted helper call, in both task and real interrupt contexts. Keep the address space and operation contract explicit. Pair helper results with a direct typed-store negative rather than assuming readable pointers are writable.
 
+## Compiled program loading retains a userspace log address, October 12
+
+[RT's loading analysis and CSVs](../../experiments/rt-component-runtime/load-analysis.md)
+retain the inverse address-space mistake in `rt-compiled-load-20261012-06`.
+The compiled C loader itself admits, but its first nested program load returns
+EFAULT before any child verifier text or execution. The stock `bpf_sys_bpf`
+helper reads attributes, instructions and function descriptions from kernel
+memory; `bpf_check` nevertheless passes `log_buf` to its log writer as a
+userspace address. A map's kernel address cannot be used for that destination.
+
+The product description now carries an optional userspace log address as a
+scalar, without compiled dereference. Its invoking process retains the buffer
+through the syscall. Runs 07/08 load and execute eight independent components
+with complete child logs and 128 allocator calls matching separate native KVM.
+Run 08 additionally rejects eight invalid user log addresses, preserving all
+previous program references. No pointer authority, verifier rule or budget
+changes; this is the actual helper's mixed address-space contract, not generic
+permission to use a user-copy helper for kernel stores.
+
 ## Related lessons
 
 [Store prefixes](nofault-store-prefix-effects.md), [typed memory model](typed-memory-model.md), [copy-prefix effects](kernel-nofault-copy-prefix.md), [test-run versus execution](test-run-not-execution.md).

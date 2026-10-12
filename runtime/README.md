@@ -203,3 +203,16 @@ reproduce an index-only delayed dispatch claiming a recycled operation in
 both KVM guests, then verify seven stale refusals and the default arrival
 regression. Code/context/storage association remains the entry owner's duty;
 this is not general scheduler or executable-reference integration.
+
+`compiled/load.c` submits a prepared component image to the stock
+`bpf_sys_bpf` helper and closes owned descriptors through `bpf_sys_close`.
+The caller retains the instruction/function buffers and BTF reference through
+load, supplies effective flags, and owns any optional userspace verifier-log
+buffer. A log address is passed as a scalar because the stock verifier keeps
+that address in userspace even when load attributes are in kernel memory.
+[Loading analysis/CSVs](../experiments/rt-component-runtime/load-analysis.md)
+record eight independently loaded allocator programs, 128 source calls matching
+separate native KVM, invalid BTF/log refusal and checked descriptor release.
+This primitive does not drain users or publish code. Complete ELF/BTF
+preparation after handoff, concurrent publication with executable references,
+cross-program direct calls and live BusyBox routing remain open.

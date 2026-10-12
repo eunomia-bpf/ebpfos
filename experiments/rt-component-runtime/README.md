@@ -478,3 +478,15 @@ matches all source, input and journal state. Live replacement remains zero.
 python3 experiments/rt-component-runtime/run_pcpu.py --arrivals --out results/rt-pcpu-arrivals-NEW
 python3 experiments/rt-component-runtime/rerun_pcpu.py --arrivals --from-run results/rt-pcpu-arrivals-NEW --out results/rt-pcpu-arrivals-REPEAT
 ```
+
+[Compiled component loading and descriptor release](load-analysis.md) adds
+product C that invokes the stock program-load and close helpers. The compiled
+loader creates eight independent allocator programs; their 128 source calls
+match separate native KVM. Bad BTF descriptors and bad userspace log addresses
+refuse while preserving the previous reference. ELF/BTF preparation remains
+bootstrap work; integration with concurrent publication and live BusyBox
+objects remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --out results/rt-compiled-load-NEW
+```
