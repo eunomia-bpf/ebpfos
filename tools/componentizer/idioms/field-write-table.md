@@ -67,6 +67,10 @@ Per-CPU initializers include the source constants retained when templates become
 external symbols. Both original and exposed templates contribute at the matching
 native CPU-area field offset, as GS stores do; this source accounting allocates
 no storage and supplies no publication or non-null proof.
+Data used only as retained initializer evidence keeps its definition with LLVM
+`available_externally` linkage and source debug metadata. The field reader uses
+those declarations too; avoiding an emitted allocation must not discard NULL,
+poison, pointee or phase obligations.
 Nullability is keyed by the BTF struct that declares the pointer member, not
 by a writer's enclosing object view. Embedded structs and arrays of those
 structs contribute to that same member; all elements of a pointer array

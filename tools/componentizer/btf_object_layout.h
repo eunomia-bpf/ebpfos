@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "btf_image_types.h"
+#include "idioms/source_initializer_witnesses.h"
 namespace ebpfos {
 // Embedded objects carry layout; pointer members carry nominal target types.
 // The use walk below checks each loaded object's layout before it is accessed.

@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_object_layout.h"
 #include "percpu_area_types.h"
+#include "source_initializer_witnesses.h"
 #include "llvm/IR/Operator.h"
 
 namespace x86_effects {
@@ -59,7 +60,7 @@ inline void bindCpuSymbols(Module &module, const char *path) {
             !matchesStorage(types,target->getValueType(),pointer->type)) {
           offset.reset();break;
         }
-        SmallVector<DIGlobalVariableExpression *,2> descriptions;target->getDebugInfo(descriptions);
+        SmallVector<DIGlobalVariableExpression *,2> descriptions;ebpfos::sourceGlobalDebug(*target,descriptions);
         if (descriptions.empty()) { offset.reset();break; }
         for (auto *description:descriptions)
           if (!ebpfos::objectParameterLayout(types,pointer->type,description->getVariable()->getType()))

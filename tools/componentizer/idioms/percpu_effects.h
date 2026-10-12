@@ -114,6 +114,7 @@ inline unsigned exposeCpuTemplateAddresses(Module &module) {
     source->replaceNonMetadataUsesWith(address);
     ++changed;
   }
+  changed+=ebpfos::preserveInitializerWitnesses(module);
   return changed;
 }
 

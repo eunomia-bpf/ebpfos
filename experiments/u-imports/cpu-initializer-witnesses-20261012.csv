@@ -1,0 +1,48 @@
+scope,name,metric,value
+original,baseline,rc,-2
+original,baseline,errno,2
+original,baseline,stage,open
+original,baseline,load_instructions,0
+original,baseline,global_functions,0
+original,baseline,verifier_log_capacity,8388608
+original,baseline,verifier_log_bytes,0
+original,baseline,verifier_log_full,False
+original,rule,rc,-22
+original,rule,errno,22
+original,rule,stage,load
+original,rule,load_instructions,125
+original,rule,global_functions,0
+original,rule,verifier_log_capacity,8388608
+original,rule,verifier_log_bytes,16044
+original,rule,verifier_log_full,False
+original,baseline,failure,libbpf: failed to find BTF for extern 'init_stack' [253] section: -2
+original,rule,failure,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+original,rule,processed_instructions,5
+original,rule,own_body_verdict,not_checked
+paired tables,scalar,byte_identical,True
+paired tables,fields,byte_identical,True
+paired tables,sites,byte_identical,True
+paired tables,pointers,byte_identical,True
+paired tables,facts,byte_identical,True
+differential,GS read,records,1024
+differential,GS read,cpus,4
+differential,GS read,differences,0
+differential,GS read,packet_guards,5
+differential,GS read,unchanged_object,True
+differential,GS read,original_nofault_executed,False
+differential,GS read,annotations_added,0
+identity,image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,BTF,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+identity,baseline_object,sha256,6a1d024aacddbfa828eb79cb2725fa53fa8bd1ed059715b317436a2e02cfa219
+identity,rule_object,sha256,9ad857226c2b0de0fc93132fdfee94c1820d282c0e73728f262204cb984a8868
+identity,baseline_assembly,sha256,19d5043f53b2e6d8307e106d8a05b23114e1e00121e8e4c67611c47cb02d3f90
+identity,rule_assembly,sha256,38606d32ee952a55e9d04eaf71db7fb4c30ab38ab98d4b4186bd1d4426e72fa1
+identity,rule_bindings,sha256,8e70ad88083329be151bf69e946123ce923796bf06f447729ea5eae9ababb3cc
+identity,rule_types,sha256,df9df05b4fd12c2354a880b24f34815c4dcd426618a7abdf3fb86156f2407cf3
+identity,rule_fields,sha256,87b809d0c2b7fd34c05a3755a049287d3512a7b072e4804c0fbee7c405daea80
+host,witness cases,cases,13
+host,witness checks,passed,134
+host,GS store compatibility,passed,18
+host,CPU initializer accounting,passed,8
+scope,annotations,added,0
+scope,admission,gains,0

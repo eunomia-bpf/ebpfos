@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "source_initializer_witnesses.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/Instructions.h"
@@ -45,9 +46,19 @@ inline void retainCpuInitializer(llvm::GlobalVariable &symbol) {
   // address-taking/liveness of its referenced symbols when storage vanishes.
   SmallVector<Constant *,16> pending{symbol.getInitializer()};
   SmallPtrSet<Constant *,32> seen;SmallVector<GlobalValue *,8> referenced;
+  SmallPtrSet<GlobalValue *,16> retained;
+  if(auto *used=symbol.getParent()->getGlobalVariable("llvm.compiler.used"))
+    if(used->hasInitializer())
+      for(auto &operand:used->getInitializer()->operands())
+        if(auto *value=dyn_cast<GlobalValue>(operand->stripPointerCasts()))retained.insert(value);
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if (!seen.insert(value).second)continue;
-    if (auto *global=dyn_cast<GlobalValue>(value))referenced.push_back(global);
+    if (auto *global=dyn_cast<GlobalValue>(value)) {
+      referenced.push_back(global);
+      if(auto *data=dyn_cast<GlobalVariable>(global))
+        if(initializerWitnessEligible(*data) && !retained.contains(data))
+          recordInitializerWitness(*data,true);
+    }
     else for (auto &operand:value->operands())
       if (auto *constant=dyn_cast<Constant>(operand.get()))pending.push_back(constant);
   }

@@ -133,7 +133,7 @@ static unsigned sourceStorageRoots(Module &module,ImageTypes &types,
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
     if (ids.size()!=1) {
       if(!debugRecords)continue;
-      SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;ebpfos::sourceGlobalDebug(global,descriptions);
       unsigned id=0;bool matched=!descriptions.empty();
       for(auto *expression:descriptions) {
         unsigned candidate=types.debugStorageRecord(expression->getVariable()->getType());
@@ -152,7 +152,7 @@ static unsigned sourceStorageRoots(Module &module,ImageTypes &types,
     auto *native=types.image.type(types.image.strip(id));
     if (!native || !(btf_is_array(native) || btf_is_struct(native) || btf_is_union(native)) ||
         !matchesStorage(types,global.getValueType(),id))continue;
-    SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+    SmallVector<DIGlobalVariableExpression *,2> descriptions;ebpfos::sourceGlobalDebug(global,descriptions);
     bool matches=!descriptions.empty();
     for (auto *expression:descriptions)
       matches &= expression->getExpression()->getNumElements()==0 &&

@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[Source-only CPU initializers/CSV](cpu-initializer-witnesses-20261012.md) retain
+definitions and debug evidence without emitting copied data. Thirteen source-use
+cases pass 134 assertions, plus 26 compatibility cases; all paired facts and
+authority tables remain identical. Real nofault-copy now opens and loads BTF;
+KVM stops before its body on an unsized first argument at five instructions.
+**Zero admission gains**, containing WK check pending. Fresh four-CPU GS
+differential: **1,024/1,024** separate-native matches. Annotations +0 / total 1.
+
 [CPU initializer accounting/CSV](cpu-initializers-20261012.md) includes retained
 template constants under the same original field as GS stores. **51 host
 controls pass**; authority tables and input IR stay unchanged, all fields

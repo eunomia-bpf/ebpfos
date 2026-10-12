@@ -23,6 +23,17 @@ source clears its GS stop, but KVM cannot open its object because retained
 `results/u-cpu-initializers-20261012/` retains that new storage failure;
 no admission or general initializer/publication proof follows.
 
+[U's source-only initializer repair/CSV](../../experiments/u-imports/cpu-initializer-witnesses-20261012.md)
+retains that evidence without emitting copied `init_task` storage. LLVM
+`available_externally` definitions and preserved source debug declarations keep
+all paired initializer facts and authority tables identical. Ordinary uses and
+source retention keep storage live; restored uses restore the original linkage
+and debug. Linkage alone exposed orphan BTF extern variables, and debug deferral
+initially hid facts from a reader; both counterexamples are repaired in the
+final form. KVM now opens the actual nofault-copy object, but its first argument
+is unsized and verification stops before the body at five instructions. Raw
+`results/u-cpu-witnesses-20261012/`; zero admission gains, annotations +0.
+
 A compiler transformation can preserve a global's name and C type while discarding the storage-class fact needed by a later machine operation. Renaming the object into an import section does not erase the source's per-CPU semantics.
 
 ## What happened
