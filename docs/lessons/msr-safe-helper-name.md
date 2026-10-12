@@ -25,3 +25,9 @@ Resolve native-oracle declarations in the configured headers before constructing
 ## Related lessons
 
 [msr safe fault status](msr-safe-fault-status.md), [px1 module compiler](px1-module-compiler.md).
+
+The [type-8 WRMSR step/CSV](../../experiments/p-asm-files/wrmsr-unchecked-20261012.md)
+recurred on a declaration boundary: the native oracle included `linux/preempt.h`,
+but `migrate_disable/enable` are declared in configured `linux/sched.h`.
+The initial build failed before execution; replacing the include repaired it.
+Both build logs remain in `results/p-wrmsr-unchecked-20261012.tar.gz`.

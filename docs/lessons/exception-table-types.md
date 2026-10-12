@@ -56,3 +56,11 @@ A private typed status selects compiled recovery without assigning a source
 error register; balanced native stack packing avoids SHL/OR flag clobbers.
 Five type-9 and the existing type-1/11 compiler methods pass. Native/JIT
 fault-frame addresses remain distinct; a compiled handler closure is open.
+
+The [type-8 WRMSR step/CSV](../../experiments/p-asm-files/wrmsr-unchecked-20261012.md)
+keeps `EX_TYPE_WRMSR=8`: unlike type 9, it leaves full AX/DX unchanged;
+unlike safe type 10, it assigns no source error register and retains the
+shared once-warning/stack handler. Private fault status selects the original
+continuation. MOVs through a balanced native stack slot split the full input
+without SHR flag changes. The family uses unchanged-value EFER writes and
+invalid-index requests, avoiding transient TSC_AUX or GS state.

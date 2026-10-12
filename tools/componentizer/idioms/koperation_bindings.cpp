@@ -154,6 +154,7 @@ struct Bind : PassInfoMixin<Bind> {
     abis.emplace("rdmsr","u64(u32,u32*)");
     abis.emplace("rdmsr_unchecked","u64(u32,u32*)");
     abis.emplace("wrmsr","u32(u32,u64)");
+    abis.emplace("wrmsr_unchecked","u32(u32,u64)");
     abis.emplace("sfence","u64()");
     for (unsigned width:{8U,16U,32U,64U})
       abis.emplace("percpu_read"+std::to_string(width),"u64(void*)");

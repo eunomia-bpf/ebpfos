@@ -359,11 +359,12 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
           record.replacement.offset==record.original.offset+instruction->size;
       // The default handler changes only IP; its fixup remains decoded code.
       // Safe MSR types pack the error register in bits 8..11. Linux writes
-      // -EIO to it on fault. Both RDMSR types zero full AX/DX; type 9
-      // additionally retains Linux's shared once-warning and stack handler.
+      // -EIO to it on fault. Safe/unchecked RDMSR zero full AX/DX; unchecked
+      // WRMSR preserves them. Types 8/9 retain Linux's shared warning/stack.
       // Flags/immediates and execution-stack outputs need separate semantics.
       bool recoverableMsr=(opcode=="RDMSR" || opcode=="WRMSR") && !instruction->inst.getFlags() &&
           (record.data==1 || (opcode=="RDMSR" && record.data==9) ||
+          (opcode=="WRMSR" && record.data==8) ||
           ((record.data&255)==(opcode=="RDMSR"?11:10) &&
           !(record.data&0xfffff000U) && ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5));
       bool scalarStore=false,scalarLoad=false;
@@ -935,9 +936,10 @@ public:
         if (item.recovery && (opcode=="RDMSR" || opcode=="WRMSR")) {
           bool writing=opcode=="WRMSR";
           bool defaultRecovery=item.exceptionData==1;
-          bool uncheckedRecovery=!writing && item.exceptionData==9;
+          bool uncheckedRecovery=item.exceptionData==(writing?8:9);
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
-              writing?"wrmsr":uncheckedRecovery?"rdmsr_unchecked":"rdmsr");
+              writing?(uncheckedRecovery?"wrmsr_unchecked":"wrmsr"):
+                  uncheckedRecovery?"rdmsr_unchecked":"rdmsr");
           if (!descriptor) return fail(Twine(uncheckedRecovery?"unchecked ":"safe ")+opcode+" requires its image descriptor");
           if (inst.getNumOperands() || (!defaultRecovery && !uncheckedRecovery &&
               ((item.exceptionData&255)!=(writing?10:11) || (item.exceptionData&0xfffff000U) ||
@@ -980,8 +982,9 @@ public:
           // EX_TYPE_DEFAULT changes only IP. The faulting opcode has not
           // written any source register; the original fixup supplies its
           // own error assignment, including that instruction's width.
-          // Type 9 has no source error-register assignment. Its descriptor
-          // preserves the original unchecked handler, including its logging.
+          // Types 8/9 have no source error-register assignment. Their
+          // descriptors retain the original unchecked handler and logging;
+          // WRMSR leaves full source AX/DX unchanged on either successor.
           // The exception handler preserves source arithmetic flags. The
           // success path still executes the original XOR/error-clear code.
           builder.CreateBr(blocks[*item.recovery]);break;
