@@ -17,3 +17,9 @@ The later [nofault checkpoint](NOFAULT-HUB-20261011.md) reaches the unsized dest
 | Readers in writing bodies: 59 nominal argument matches | Withheld; argument `readonly` does not close loaded integer-address writes or called effects | Not run |
 
 These are host source queries using the refreshed `2038aa1b6991` image's BTF, not a preparation or load round. `nvl_latency_data` needs an enclosing hybrid-PMU proof; its indexed constant table is unrelated. `buffer_pipe_buf_get` reconstructs `buffer_ref *` from an integer field and writes through it despite its outer formal's `readonly`. No guard, extent, pointer contract or per-CPU lowering changed. Raw queries, selected WK rows and retained tools: `results/v-type-readback-20261012/reader-screen-20261012.tar.gz`; data is appended to the existing CSV. An initial query launch preceded tool-build completion; the successful retry supplies the results.
+
+| Rule / screen | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Opaque native-reader follow-up: 113 unsized-prototype bodies, 22 local record views, one compatible reader | No rule shipped; `task_storage_ptr` returns an interior pointer, leaving its result contract unresolved | Not run |
+
+The query checks only the affected source bodies. `task_storage_ptr` returns `&task->bpf_storage`; an input description alone does not verify that export. Raw query and corrected stdin-based IR dump: `results/v-type-readback-20261012/opaque-readers-20261012.tar.gz`; the existing CSV retains all 22 views. No preparation, loads or guest run.
