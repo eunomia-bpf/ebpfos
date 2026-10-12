@@ -1,0 +1,822 @@
+member,line_in_preview,record,key,value
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,rows,3
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns.length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows.length,3
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][1],control_build_rc
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][2],native_rc
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][3],compiled_rc
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][4],diagnostic
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[0][5],raw
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][0],1
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][3],0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][4],real closure and existing TZCNT/cttz lowering; compact logs; both returning forms execute
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[1][5],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][0],2
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][2],unrun
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][3],0
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][4],"full logs name step and group; same exact two objects and image, no source entry executes"
+proto-percpu-populated-fit-verified-steps-20261012-01/attempts.csv.gz,0,json,small_rows[2][5],results/proto-percpu-populated-fit-verified-steps-20261012-02
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-percpu-populated-fit-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.o
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,rows,5
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns.length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[6],column_7
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[7],column_8
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[8],column_9
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,columns[9],column_10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows.length,5
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0].length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][0],model_exit
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][1],cases
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][2],negative_results
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][3],reads
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][4],population_word_reads
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][5],window_rejections
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][6],outer_backedges
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][7],crosses_population_word
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][8],largest_trace
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[0][9],raw
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1].length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][0],global_hint_refuses
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][1],1302
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][2],1302
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][3],2604
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][4],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][5],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][6],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][7],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][8],2
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[1][9],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2].length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][0],search_exhausted
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][1],268
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][2],268
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][3],116471
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][4],13501
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][5],11375
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][6],11107
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][7],56
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][8],7111
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[2][9],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3].length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][0],population_check_skipped
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][1],693
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][3],9828
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][4],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][5],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][6],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][7],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][8],36
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[3][9],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4].length,10
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][0],populated_window_found
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][1],425
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][3],47116
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][4],5634
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][5],4673
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][6],4673
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][7],22
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][8],582
+proto-percpu-populated-fit-verified-steps-20261012-01/coverage.csv.gz,0,json,small_rows[4][9],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,rows,4
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns.length,27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[6],column_7
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[7],column_8
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[8],column_9
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[9],column_10
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[10],column_11
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[11],column_12
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[12],column_13
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[13],column_14
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[14],column_15
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[15],column_16
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[16],column_17
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[17],column_18
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[18],column_19
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[19],column_20
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[20],column_21
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[21],column_22
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[22],column_23
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[23],column_24
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[24],column_25
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[25],column_26
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,columns[26],column_27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows.length,4
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0].length,27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][8],remaining_loops
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][9],cuts
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][10],processed
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][11],limit
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][12],total_states
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][13],peak_states
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][14],max_states_per_insn
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][15],independently_verified_step
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][16],independently_verified_group
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][17],cases
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][18],reads
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][19],calls
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][20],pending
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][21],maximum_pending
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][22],errors
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][23],rejection
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][24],log_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][25],raw
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[0][26],execution_raw
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1].length,27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][0],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][3],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][4],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][5],48
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][6],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][7],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][8],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][9],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][10],520
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][11],1000000
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][12],43
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][13],43
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][14],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][15],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][16],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][17],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][18],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][19],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][20],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][21],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][22],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][23],infinite loop detected at insn 266
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][24],1541
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][25],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[1][26],unrun
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2].length,27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][0],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][2],1064
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][3],5533
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][4],218144
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][5],1216
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][6],146
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][7],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][8],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][9],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][10],1584
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][11],1000000
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][12],92
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][13],92
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][14],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][15],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][16],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][17],2688
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][18],176019
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][19],34233
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][20],26169
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][21],2028
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][22],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][23],
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][24],279877
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][25],results/proto-percpu-populated-fit-verified-steps-20261012-02
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[2][26],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3].length,27
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][0],16
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][2],1127
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][3],5818
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][4],218144
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][5],1216
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][6],146
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][7],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][8],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][9],5
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][10],1647
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][11],1000000
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][12],100
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][13],100
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][14],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][15],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][16],1
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][17],2688
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][18],176019
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][19],9517
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][20],1453
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][21],126
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][22],0
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][23],
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][24],291295
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][25],results/proto-percpu-populated-fit-verified-steps-20261012-02
+proto-percpu-populated-fit-verified-steps-20261012-01/measurements.csv.gz,0,json,small_rows[3][26],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/control""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,rows,5377
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns.length,23
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[6],column_7
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[7],column_8
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[8],column_9
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[9],column_10
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[10],column_11
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[11],column_12
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[12],column_13
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[13],column_14
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[14],column_15
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[15],column_16
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[16],column_17
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[17],column_18
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[18],column_19
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[19],column_20
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[20],column_21
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[21],column_22
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,columns[22],column_23
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,284,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1673,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1852,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1853,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1856,observation,text,"!6 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e3b85759610fadce0d4dcd54d0a1def0"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1861,observation,text,"!11 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1885,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1887,observation,text,"!37 = distinct !DICompileUnit(language: DW_LANG_C11, file: !38, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1890,observation,text,"!40 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,1894,observation,text,"!44 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,2244,observation,text,"!394 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !395}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3045,observation,text,"!1195 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1196}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3141,observation,text,"!1291 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1292}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3159,observation,text,"!1309 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1310}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3273,observation,text,"!1423 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3540,observation,text,"!1690 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3572,observation,text,"!1722 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,3578,observation,text,"!1728 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-16.log.gz,7472,observation,text,"!5622 = !{i32 0, i32 4133, !""struct rc.error"", !1753}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,284,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1673,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1725,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1726,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1729,observation,text,"!6 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e3b85759610fadce0d4dcd54d0a1def0"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1734,observation,text,"!11 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1758,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1760,observation,text,"!37 = distinct !DICompileUnit(language: DW_LANG_C11, file: !38, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1763,observation,text,"!40 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,1766,observation,text,"!43 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,2116,observation,text,"!393 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !394}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,2917,observation,text,"!1194 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1195}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3013,observation,text,"!1290 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1291}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3031,observation,text,"!1308 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1309}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3145,observation,text,"!1422 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3412,observation,text,"!1689 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3444,observation,text,"!1721 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,3450,observation,text,"!1727 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-1.log.gz,7344,observation,text,"!5621 = !{i32 0, i32 4133, !""struct rc.error"", !1752}"
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.o
+proto-percpu-populated-fit-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/compiled-guest/initramfs.gz
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,rows,2688
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns.length,17
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[0],id
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[1],blocks
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[2],pattern
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[3],pop_pattern
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[4],request
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[5],alignment
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[6],pop_only
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[7],result
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[8],traced
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[9],expected
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[10],rejected
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[11],outer_edges
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[12],windows
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[13],reason
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[14],reads
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[15],input_errors
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,columns[16],errors
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,header_recognized,true
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,schema_known,true
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,schema_source,named header
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.-1,1570
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.0,359
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.5,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.996,236
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.470,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.17,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.24,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1024,112
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1029,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1027,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1494,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1041,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.1048,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.7638,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.2048,4
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.64512,31
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.62464,21
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.64517,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.62469,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.64515,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.62467,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.66006,24
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.64529,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.64536,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.62481,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.62488,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.65536,12
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.130518,22
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.result.523734,22
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.reason.0,1302
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.reason.2,693
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.reason.3,425
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,counts.reason.1,268
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,outcomes.length,2688
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,outcomes.counts.reason.0,1302
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,outcomes.counts.reason.2,693
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,outcomes.counts.reason.3,425
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,outcomes.counts.reason.1,268
+proto-percpu-populated-fit-verified-steps-20261012-01/native.csv.gz,0,json,small_rows.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,5,observation,text,result after inlining its real fit and bitmap helpers?
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,15,observation,text,**Result.** Unsplit code rejects an infinite loop at instruction 266 after
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,16,observation,text,"520 processed instructions. Both returning forms verify independently, with"
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,19,observation,text,| Calls per entry | Processed instructions / states | BPF slots / JIT bytes | Pending returns |
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,25,observation,text,"**352,038 ordered reads**, zero errors. This includes 3,140 negative-result"
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,26,observation,text,comparisons across the full saved result. Pending prefixes and the distinct
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,27,observation,text,result sentinel match; completed/invalid-state controls leave memory unchanged.
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,43,observation,text,"the model's next-window count, case by case. A rejected window must restart"
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,52,observation,text,`results/proto-percpu-populated-fit-verified-steps-20261012-01/` and `-02/`.
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,54,observation,text,"only the exact two admitted objects with full logs, executing no source entry;"
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,73,observation,text,python3 experiments/proto/percpu-populated-fit-verified-steps/run.py --out results/<fresh-run>
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,74,observation,text,python3 experiments/proto/percpu-populated-fit-verified-steps/retry.py \
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,76,observation,text,python3 experiments/proto/percpu-populated-fit-verified-steps/extract.py \
+proto-percpu-populated-fit-verified-steps-20261012-01/README.md.gz,81,observation,text,pass `--selected <derived-unit-path>`. The runner uses the recorded WK compiler
+proto-percpu-populated-fit-verified-steps-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,127,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !7878"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,698,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,704,observation,text,"switch i64 %383, label %invalid ["
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,740,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,741,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,744,observation,text,"!6 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""e3b85759610fadce0d4dcd54d0a1def0"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,749,observation,text,"!11 = !DIFile(filename: ""results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""38cb3f0bd8064c9590c5e44eadb79335"")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,773,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !36, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,775,observation,text,"!37 = distinct !DICompileUnit(language: DW_LANG_C11, file: !38, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,778,observation,text,"!40 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,781,observation,text,"!43 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,1131,observation,text,"!393 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !394}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,1932,observation,text,"!1194 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1195}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2028,observation,text,"!1290 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1291}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2046,observation,text,"!1308 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1309}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2160,observation,text,"!1422 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2427,observation,text,"!1689 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2459,observation,text,"!1721 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,2465,observation,text,"!1727 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/ir-0.log.gz,6359,observation,text,"!5621 = !{i32 0, i32 4133, !""struct rc.error"", !1752}"
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-percpu-populated-fit-verified-steps-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-percpu-populated-fit-verified-steps-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,function,pcpu_find_block_fit
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,native_set_wk_measurement,pending
+proto-percpu-populated-fit-verified-steps-20261012-01/context.json.gz,0,json,scope,Selected populated-page rejection and restart; real helpers; no native-set registration or full batch
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,rows,5
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns.length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[0],phase
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[1],source_loop
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[2],header
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[3],original_loop_depth
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[4],executed_backedges
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[5],cases
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,columns[6],raw
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,header_recognized,true
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,schema_known,true
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,schema_source,named header
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows.length,5
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0].length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][1],initial_fit_scan
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][2],pcpu_next_fit_region.bb.2.i4
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][3],1
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][4],980
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][5],294
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[0][6],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1].length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][1],population_retry
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][2],pcpu_find_block_fit.bb.7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][3],1
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][4],15780
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][5],303
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[1][6],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2].length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][1],find_zero_page
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][2],_find_next_zero_bit.bb.3.i
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][3],2
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][4],8
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][5],8
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[2][6],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3].length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][0],4
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][1],find_populated_page
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][2],_find_next_bit.bb.3.i
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][3],2
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][4],8
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][5],2
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[3][6],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4].length,7
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][0],5
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][1],resumed_fit_scan
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][2],pcpu_next_fit_region.bb.2.i
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][3],2
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][4],9393
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][5],85
+proto-percpu-populated-fit-verified-steps-20261012-01/boundaries.csv.gz,0,json,small_rows[4][6],results/proto-percpu-populated-fit-verified-steps-20261012-01
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/native-guest/initramfs.gz
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-percpu-populated-fit-verified-steps-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/assembly.so"", ""-passes=p-x86-lower,verify"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/asm.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-assembly.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/assembly.so"","
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-assembly.log.gz,1,field,passes,"p-x86-lower,verify"","
+proto-percpu-populated-fit-verified-steps-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/lowered.bc"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,537,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,539,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,542,observation,text,"!5 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,902,observation,text,"!365 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !366}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1703,observation,text,"!1166 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1167}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1799,observation,text,"!1262 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1263}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1817,observation,text,"!1280 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1281}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,1931,observation,text,"!1394 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,2198,observation,text,"!1661 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,2230,observation,text,"!1693 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,2236,observation,text,"!1699 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-ir.log.gz,6130,observation,text,"!5593 = !{i32 0, i32 4133, !""struct rc.error"", !1724}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/shape.cpp:3:
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/sources/percpu-populated-fit-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-percpu-populated-fit-verified-steps-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-percpu-populated-fit-verified-steps-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-percpu-populated-fit-verified-steps-20261012-01/native-serial.log.gz,3757,observation,text,PROTO_RESULTS_END
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled-serial.log.gz,617,observation,text,PROTO_RESULTS_END
+proto-percpu-populated-fit-verified-steps-20261012-01/lowering.json.gz,0,json,compiler,/workspaces/repository/results/wk-20261012T163930Z/compiler
+proto-percpu-populated-fit-verified-steps-20261012-01/lowering.json.gz,0,json,passes.length,2
+proto-percpu-populated-fit-verified-steps-20261012-01/lowering.json.gz,0,json,passes[0],p-x86-lower
+proto-percpu-populated-fit-verified-steps-20261012-01/lowering.json.gz,0,json,passes[1],ebpfos-lower-cttz
+proto-percpu-populated-fit-verified-steps-20261012-01/lowering.json.gz,0,json,scope,reuse landed TZCNT lowering; no new KOperation
+proto-percpu-populated-fit-verified-steps-20261012-01/source-loop-analysis.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""-disable-output"", ""/tmp/tmp8b3x8p61.bc""], ""rc"": 0, ""scope"": ""read-only LoopInfo on the retained derived unrestricted unit""}"
+proto-percpu-populated-fit-verified-steps-20261012-01/source-loop-analysis.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/source-loop-analysis.log.gz,1,json_log_field,scope,read-only LoopInfo on the retained derived unrestricted unit
+proto-percpu-populated-fit-verified-steps-20261012-01/source-loop-analysis.log.gz,1,field,passes,"print<loops>"","
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,selected,/tmp/proto-pcpu-find-fit-selected.bc
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,original_input,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,function,pcpu_find_block_fit
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,command.length,4
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,command[0],llvm-extract-18
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,command[1],--recursive
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,command[2],--func=pcpu_find_block_fit
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,command[3],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-percpu-populated-fit-verified-steps-20261012-01/selection.json.gz,0,json,kind,"one derived function, not canonical IR"
+proto-percpu-populated-fit-verified-steps-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-cttz.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/asm.bc"", ""-o"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/lowered.bc""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-cttz.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-cttz.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/cttz.so"","
+proto-percpu-populated-fit-verified-steps-20261012-01/existing-cttz.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-percpu-populated-fit-verified-steps-20261012-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-percpu-populated-fit-verified-steps-20261012-01/work/1.o
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,3,observation,text,Raw: `results/proto-percpu-populated-fit-verified-steps-20261012-01/` and `-02/`.
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,28,observation,text,Unsplit code rejects an infinite loop at instruction 266 after 520 processed
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,34,observation,text,storage encoding is refined. The signed 32-bit source result is sign-extended
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,35,observation,text,into the diagnostic result cell; its pending sentinel differs from `-1`.
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,48,observation,text,"the full saved result and complete ordered trace: 352,038 reads, zero errors."
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,49,observation,text,"The 1,570 native failures produce 3,140 full-width negative-result comparisons."
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,57,observation,text,"case's caller-edge count equals the independent model. The 16,048 rejected"
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,62,observation,text,"untouched. Completed and invalid control positions preserve source bytes,"
+proto-percpu-populated-fit-verified-steps-20261012-01/analysis.md.gz,77,observation,text,"rule, full-image batch, timing or isolated whole-kernel result is established."
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/1-verifier.log.gz,2,observation,text,stack depth 0+8+0+0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/1-verifier.log.gz,3,observation,text,processed 1584 insns (limit 1000000) max_states_per_insn 1 total_states 92 peak_states 92 mark_read 0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 266
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+96+0+0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/0-verifier.log.gz,7,observation,text,processed 520 insns (limit 1000000) max_states_per_insn 1 total_states 43 peak_states 43 mark_read 0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,rows,5377
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns.length,23
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/kernel.log.gz,349,observation,text,"[    1.504253] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/kernel.log.gz,356,observation,text,[    1.520923] busybox (69) used greatest stack depth: 13848 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/kernel.log.gz,357,observation,text,[    1.524973] busybox (70) used greatest stack depth: 13840 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/kernel.log.gz,359,observation,text,[    6.402362] control (74) used greatest stack depth: 13000 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],1064
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],5533
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],218144
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],1127
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],5818
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],218144
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],5376
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,79,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,120,observation,text,libbpf: prog 'find_fit_entry': BPF program load failed: -EINVAL
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,121,observation,text,libbpf: prog 'find_fit_entry': failed to load: -EINVAL
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,122,observation,text,libbpf: failed to load object '/0.o'
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,201,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/control.log.gz,337,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/16-verifier.log.gz,2,observation,text,stack depth 0+0+8+0+0
+proto-percpu-populated-fit-verified-steps-20261012-01/compiled/16-verifier.log.gz,3,observation,text,processed 1647 insns (limit 1000000) max_states_per_insn 1 total_states 100 peak_states 100 mark_read 0
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,rows,2688
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns.length,17
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[1],blocks
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[2],pattern
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[3],pop_pattern
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[4],request
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[5],alignment
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[6],pop_only
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[7],result
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[8],traced
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[9],expected
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[10],rejected
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[11],outer_edges
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[12],windows
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[13],reason
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[14],reads
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[15],input_errors
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[16],errors
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.-1,1570
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.0,359
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.5,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.996,236
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.470,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.17,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.24,59
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1024,112
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1029,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1027,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1494,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1041,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.1048,5
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.7638,18
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.2048,4
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64512,31
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62464,21
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64517,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62469,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64515,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62467,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.66006,24
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64529,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64536,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62481,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.62488,3
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.65536,12
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.130518,22
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.523734,22
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.reason.0,1302
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.reason.2,693
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.reason.3,425
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.reason.1,268
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.length,2688
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.counts.reason.0,1302
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.counts.reason.2,693
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.counts.reason.3,425
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.counts.reason.1,268
+proto-percpu-populated-fit-verified-steps-20261012-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-percpu-populated-fit-verified-steps-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-percpu-populated-fit-verified-steps-20261012-01/native/kernel.log.gz,349,observation,text,"[    1.320814] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-percpu-populated-fit-verified-steps-20261012-01/native/kernel.log.gz,356,observation,text,[    1.336797] busybox (68) used greatest stack depth: 13848 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01/native/kernel.log.gz,357,observation,text,[    1.341609] busybox (69) used greatest stack depth: 13840 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01/native/kernel.log.gz,359,observation,text,[    2.101612] control (73) used greatest stack depth: 13680 bytes left
+proto-percpu-populated-fit-verified-steps-20261012-01:artifact-counts,0,json,regular_files,87
+proto-percpu-populated-fit-verified-steps-20261012-01:artifact-counts,0,json,member_bytes,4872027
+proto-percpu-populated-fit-verified-steps-20261012-01:artifact-counts,0,json,extensions..gz,87

@@ -1,0 +1,100 @@
+member,line_in_preview,record,key,value
+p-guest-legacy-20261012/audit-after.json.gz,0,json,.length,289
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.tests/percpu-section-base/run.py,180
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.experiments/m2-busybox-set/load-closure.py,120
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.experiments/m2-busybox-set/run-source-closure.py,180
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.experiments/m2-busybox-set/run-migration-closure.py,180
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.experiments/u-imports/test-descriptor-bindings.py,180
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,python.experiments/u-imports/atomic-retry-20261011.py,300
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/component-runtime-replace/run-kvm.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/component-runtime/run-kvm.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/component-multimap-lease/run-kvm.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/component-closure-entrypoints/run-dispatch-kvm.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/component-call-execution/run-kvm.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/may-goto-loop-bound/run.sh,ROOT
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tests/arena-pointer-storage/run.sh,ROOT
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.tools/componentizer/sections/capture-features.sh,repo
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.experiments/m2-busybox-set/run.sh,root
+p-guest-legacy-20261012/repair-paths.json.gz,0,json,shell.experiments/m2-busybox-set/trace-slice.sh,root
+p-guest-legacy-20261012/initial-repair-stop.json.gz,0,json,path,experiments/u-imports/atomic-retry-20261011.py
+p-guest-legacy-20261012/initial-repair-stop.json.gz,0,json,reason,different existing init-loop spelling; automated edit stopped before writing this file
+p-guest-legacy-20261012/initial-repair-stop.json.gz,0,json,corrected,explicit patch preserving literal newline strings
+p-guest-legacy-20261012/completion.log.gz,4,observation,text,Ran 1 test in 0.021s
+p-guest-legacy-20261012/completion.log.gz,6,observation,text,OK
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,.length,16
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[0].path,tests/percpu-section-base/run.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[0].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[0].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[0].timeout,180
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[0].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[1].path,experiments/m2-busybox-set/load-closure.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[1].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[1].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[1].timeout,120
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[1].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[2].path,experiments/m2-busybox-set/run-source-closure.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[2].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[2].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[2].timeout,180
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[2].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[3].path,experiments/m2-busybox-set/run-migration-closure.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[3].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[3].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[3].timeout,180
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[3].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[4].path,experiments/u-imports/test-descriptor-bindings.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[4].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[4].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[4].timeout,180
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[4].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[5].path,experiments/u-imports/atomic-retry-20261011.py
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[5].kind,python
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[5].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[5].timeout,300
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[5].guest_shutdown,poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[6].path,tests/component-runtime-replace/run-kvm.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[6].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[6].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[6].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[7].path,tests/component-runtime/run-kvm.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[7].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[7].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[7].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[8].path,tests/component-multimap-lease/run-kvm.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[8].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[8].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[8].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[9].path,tests/component-closure-entrypoints/run-dispatch-kvm.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[9].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[9].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[9].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[10].path,tests/component-call-execution/run-kvm.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[10].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[10].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[10].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[11].path,tests/may-goto-loop-bound/run.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[11].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[11].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[11].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[12].path,tests/arena-pointer-storage/run.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[12].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[12].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[12].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[13].path,tools/componentizer/sections/capture-features.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[13].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[13].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[13].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[14].path,experiments/m2-busybox-set/run.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[14].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[14].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[14].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[15].path,experiments/m2-busybox-set/trace-slice.sh
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[15].kind,shell
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[15].pass_,true
+p-guest-legacy-20261012/consumer-checks.json.gz,0,json,[15].guest_shutdown,existing debug-exit/reboot/poweroff
+p-guest-legacy-20261012/lifecycle.log.gz,11,observation,text,Ran 8 tests in 6.582s
+p-guest-legacy-20261012/lifecycle.log.gz,13,observation,text,OK
+p-guest-legacy-20261012/audit-before.json.gz,0,json,.length,289
+p-guest-legacy-20261012:artifact-counts,0,json,regular_files,43
+p-guest-legacy-20261012:artifact-counts,0,json,member_bytes,91767
+p-guest-legacy-20261012:artifact-counts,0,json,extensions..gz,43

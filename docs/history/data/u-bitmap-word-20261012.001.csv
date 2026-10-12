@@ -1,0 +1,169 @@
+member,line_in_preview,record,key,value
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,rc,-28
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,errno,28
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,stage,load
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,load_instructions,165
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,global_functions,0
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_capacity,33554432
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_bytes,33554431
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_full,true
+u-bitmap-word-20261012/core-after.log-33554432.json.gz,0,json,verifier_log_level,2
+u-bitmap-word-20261012/core-before.json.gz,0,json,rc,-22
+u-bitmap-word-20261012/core-before.json.gz,0,json,errno,22
+u-bitmap-word-20261012/core-before.json.gz,0,json,stage,load
+u-bitmap-word-20261012/core-before.json.gz,0,json,load_instructions,160
+u-bitmap-word-20261012/core-before.json.gz,0,json,global_functions,0
+u-bitmap-word-20261012/core-before.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-word-20261012/core-before.json.gz,0,json,verifier_log_bytes,69767
+u-bitmap-word-20261012/core-before.json.gz,0,json,verifier_log_full,false
+u-bitmap-word-20261012/core-before.json.gz,0,json,verifier_log_level,2
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv.length,16
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[3],host
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[4],-smp
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[5],4
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[6],-m
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[7],1024
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-word/guests/bitmap-word-native-initramfs.gz
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[12],-append
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-word-20261012/bitmap-word-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-bitmap-word-20261012/plugin-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", "".build/u-bitmap-word/snapshot/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", "".build/u-bitmap-word/cttz.so""], ""rc"": 0}"
+u-bitmap-word-20261012/plugin-build.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-word-20261012/plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-word-20261012/plugin-build.log.gz,1,field,std,"c++17"","
+u-bitmap-word-20261012/diff-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O1"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_word_source.c"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/differential/source.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-source.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/final-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-word/core-final/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/core-final/driver.o""], ""rc"": 0}"
+u-bitmap-word-20261012/final-object.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/final-object.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-word-20261012/final-object.log.gz,1,field,mcpu,"v3"","
+u-bitmap-word-20261012/final-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-word-20261012/final-object-equality.json.gz,0,json,core,df923a0978c103d86dc6861a819ac208fdad191d938f4445bfaa02c1f29e34d5
+u-bitmap-word-20261012/final-object-equality.json.gz,0,json,fixture,7e28828fcd4ab025c2b8a1a905a80420cf6fc7a50ceae2c14505ae69dd334161
+u-bitmap-word-20261012/final-object-equality.json.gz,0,json,identical_after_undef_refusal,true
+u-bitmap-word-20261012/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-bitmap-word/core-after/driver.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-bitmap-word/core-after/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-bitmap-word/core-after/fields"", ""--report"", ""/workspaces/repository/.build/u-bitmap-word/core-after/sites""], ""rc"": 0}"
+u-bitmap-word-20261012/fields.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/core-after.json.gz,0,json,rc,0
+u-bitmap-word-20261012/core-after.json.gz,0,json,errno,0
+u-bitmap-word-20261012/core-after.json.gz,0,json,stage,load
+u-bitmap-word-20261012/core-after.json.gz,0,json,load_instructions,165
+u-bitmap-word-20261012/core-after.json.gz,0,json,global_functions,4
+u-bitmap-word-20261012/core-after.json.gz,0,json,verifier_log_capacity,67108864
+u-bitmap-word-20261012/core-after.json.gz,0,json,verifier_log_bytes,38816939
+u-bitmap-word-20261012/core-after.json.gz,0,json,verifier_log_full,false
+u-bitmap-word-20261012/core-after.json.gz,0,json,verifier_log_level,2
+u-bitmap-word-20261012/plugin-final-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-shared"", ""-fPIC"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/.build/u-bitmap-word/snapshot/tools/componentizer/whole_kernel/lower_cttz.cpp"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/cttz.so""], ""rc"": 0}"
+u-bitmap-word-20261012/plugin-final-build.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/plugin-final-build.log.gz,1,field,std,"c++17"","
+u-bitmap-word-20261012/plugin-final-build.log.gz,1,field,std,"c++17"","
+u-bitmap-word-20261012/scope-check.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/u-bitmap-word/cttz.so"", ""-passes=ebpfos-lower-cttz,verify"", "".build/u-cleared-bitmap/actual-wk-unit.bc"", ""-o"", "".build/u-bitmap-word/scope-check.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/scope-check.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/scope-check.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/u-bitmap-word/cttz.so"","
+u-bitmap-word-20261012/scope-check.log.gz,1,field,passes,"ebpfos-lower-cttz,verify"","
+u-bitmap-word-20261012/core-load.log.gz,3,repeated_observation,occurrences,3
+u-bitmap-word-20261012/core-load.log.gz,3,repeated_observation,last_source_line,13
+u-bitmap-word-20261012/core-load.log.gz,4,repeated_observation,occurrences,3
+u-bitmap-word-20261012/core-load.log.gz,4,repeated_observation,last_source_line,14
+u-bitmap-word-20261012/core-load.log.gz,5,repeated_observation,occurrences,3
+u-bitmap-word-20261012/core-load.log.gz,5,repeated_observation,last_source_line,15
+u-bitmap-word-20261012/core-load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+u-bitmap-word-20261012/core-load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+u-bitmap-word-20261012/core-load.log.gz,5,observation,text,libbpf: failed to load object '/after.o'
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv.length,16
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[3],host
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[4],-smp
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[5],4
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[6],-m
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[7],1024
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-word/guests/bitmap-word-bpf-initramfs.gz
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[12],-append
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-word-20261012/bitmap-word-bpf-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,rc,-28
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,errno,28
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,stage,load
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,load_instructions,165
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,global_functions,0
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_capacity,16777216
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_bytes,16777215
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_full,true
+u-bitmap-word-20261012/core-after.log-16777216.json.gz,0,json,verifier_log_level,2
+u-bitmap-word-20261012/differential.json.gz,0,json,records,2048
+u-bitmap-word-20261012/differential.json.gz,0,json,differences,0
+u-bitmap-word-20261012/differential.json.gz,0,json,independent_expected,true
+u-bitmap-word-20261012/differential.json.gz,0,json,packet_guards,5
+u-bitmap-word-20261012/differential.json.gz,0,json,source_zero_exits,1
+u-bitmap-word-20261012/differential.json.gz,0,json,source_full_masks,1
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv.length,16
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[2],-cpu
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[3],host
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[4],-smp
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[5],4
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[6],-m
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[7],1024
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[8],-kernel
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[10],-initrd
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-bitmap-word/core-guests/bitmap-word-core-after-initramfs.gz
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[12],-append
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[14],-nographic
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,argv[15],-no-reboot
+u-bitmap-word-20261012/bitmap-word-core-after-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-bitmap-word-20261012/cursor-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/u-bitmap-word/snapshot/tools/componentizer/idioms/test_bitmap_scan_bounds.py"", ""--plugin"", ""/workspaces/repository/.build/u-bitmap-word/cttz.so"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/cursor-controls""], ""rc"": 0}"
+u-bitmap-word-20261012/cursor-controls.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/diff-bpf-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-word/differential/source.bc"", ""--entry"", ""bitmap_word_scan"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/differential/bpf-source.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-bpf-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,rc,-28
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,errno,28
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,stage,load
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,load_instructions,165
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,global_functions,0
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_capacity,8388608
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_bytes,8388607
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_full,true
+u-bitmap-word-20261012/core-after.log-8388608.json.gz,0,json,verifier_log_level,2
+u-bitmap-word-20261012/diff-native-entry.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-radix-shifts/scalar-driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-word/differential/source.bc"", ""--entry"", ""bitmap_word_scan"", ""--native"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/differential/native-source.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-native-entry.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/diff-bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/differential/bpf""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-bpf-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-word/core-after/driver.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/core-after/driver.o""], ""rc"": 0}"
+u-bitmap-word-20261012/object.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/object.log.gz,1,field,mtriple,"bpf"","
+u-bitmap-word-20261012/object.log.gz,1,field,mcpu,"v3"","
+u-bitmap-word-20261012/object.log.gz,1,field,filetype,"obj"","
+u-bitmap-word-20261012/diff-native-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-relocation-model=pic"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/.build/u-bitmap-word/differential/native-source.bc"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/differential/native.o""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-native-object.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/diff-native-object.log.gz,1,field,relocation-model,"pic"","
+u-bitmap-word-20261012/diff-native-object.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+u-bitmap-word-20261012/diff-native-object.log.gz,1,field,filetype,"obj"","
+u-bitmap-word-20261012/word-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/.build/u-bitmap-word/snapshot/tools/componentizer/idioms/test_bitmap_word_progress.py"", ""--plugin"", ""/workspaces/repository/.build/u-bitmap-word/cttz.so"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/word-controls""], ""rc"": 0}"
+u-bitmap-word-20261012/word-controls.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-word/core-after/types.bc"", ""--entry"", ""hrtimer_bases_first"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/core-after/driver.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/driver.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/diff-native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bitmap_scan_execute.cpp"", ""/workspaces/repository/.build/u-bitmap-word/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-bitmap-word/differential/native""], ""rc"": 0}"
+u-bitmap-word-20261012/diff-native-executor.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012/final-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-bitmap-word/products/driver"", ""--input"", ""/workspaces/repository/.build/u-bitmap-word/core-final/types.bc"", ""--entry"", ""hrtimer_bases_first"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-bitmap-word/core-final/driver.bc""], ""rc"": 0}"
+u-bitmap-word-20261012/final-driver.log.gz,1,json_log_field,rc,0
+u-bitmap-word-20261012:artifact-counts,0,json,regular_files,71
+u-bitmap-word-20261012:artifact-counts,0,json,member_bytes,13422742
+u-bitmap-word-20261012:artifact-counts,0,json,extensions..gz,71
