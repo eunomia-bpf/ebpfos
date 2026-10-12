@@ -4,9 +4,11 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Support/KnownBits.h"
 
 namespace ebpfos {
 inline unsigned boundBitmapScans(llvm::Function &function) {
@@ -44,9 +46,13 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
         next=join->getIncomingValue(progressing);
       }
       // A source truncation mask may retain the cursor's original C width.
+      // Check it against the filtered word's maximum possible set bit below,
+      // rather than requiring it to retain every bit of the machine width.
+      ConstantInt *cursorMask=nullptr;
       if (auto *mask=dyn_cast<BinaryOperator>(next);mask && mask->getOpcode()==Instruction::And) {
         auto *constant=dyn_cast<ConstantInt>(mask->getOperand(1));
-        if (!constant || !constant->getValue().isMask() || constant->getValue().countTrailingOnes()<7)continue;
+        if (!constant || !constant->getValue().isMask())continue;
+        cursorMask=constant;
         next=mask->getOperand(0);
       }
       auto *add=dyn_cast<BinaryOperator>(next);
@@ -58,6 +64,12 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       if (bits>64 || !bound || bound>bits)continue;
       auto *filtered=dyn_cast<BinaryOperator>(scan->getArgOperand(0));
       if (!filtered || filtered->getOpcode()!=Instruction::And)continue;
+      // For a nonzero word, cttz(word)+1 is at most the position of its
+      // highest possible bit plus one. For example, AND 255 limits that sum
+      // to eight, so AND 15 preserves it; AND 7 would wrap eight to zero.
+      auto known=computeKnownBits(filtered,function.getParent()->getDataLayout());
+      unsigned maximumNext=bits-known.Zero.countLeadingOnes();
+      if (!maximumNext || (cursorMask && cursorMask->getValue().getZExtValue()<maximumNext))continue;
       BinaryOperator *shift=nullptr;
       SmallVector<Value *,16> operands{filtered};
       SmallPtrSet<Value *,16> seen;

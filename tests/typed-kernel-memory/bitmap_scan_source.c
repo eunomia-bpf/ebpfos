@@ -10,6 +10,11 @@ __attribute__((noinline)) unsigned long bitmap_scan(unsigned long word) {
     unsigned long bit=__builtin_ctzl(remaining);
     trace=trace*9+bit+1;
     cursor=bit+1;
+#ifdef NARROW_BITMAP_CURSOR
+    // Mirrors the source's narrowed cursor without changing its valid range:
+    // the filtered word limits bit+1 to eight, which four bits retain.
+    cursor&=15;
+#endif
   } while(cursor<8);
   return trace;
 }

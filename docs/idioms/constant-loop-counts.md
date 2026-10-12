@@ -44,3 +44,11 @@ redundant iteration test exposes that bound while retaining source exits and
 effects. A merged cursor is accepted only when source zero checks prove its
 progressing input reaches the backedge. The rule grants no memory fact.
 [Core regression and separate-native control](../../experiments/u-imports/bitmap-scan-regression-20261011.md).
+
+The source may mask its cursor after adding one. That mask must retain the
+largest possible `cttz(filtered_word)+1`, derived from the filtered word's
+known high zero bits. AND 255 bounds that sum by eight: AND 15 preserves it,
+while AND 7 can wrap it to zero and is refused. An unrestricted 64-bit word
+still requires retaining 64. This refines the scalar progress proof and
+grants no memory, phase or pointer fact. [CPU-scan regression pair and
+separate-native control](../../experiments/u-imports/bitmap-cpu-regressions-20261012.md).

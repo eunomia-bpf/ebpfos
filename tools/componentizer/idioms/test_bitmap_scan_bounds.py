@@ -38,6 +38,12 @@ exit:
   ' %done = icmp ugt i64 %next, 7\n',
   ' br label %merge\nempty:\n br label %merge\nmerge:\n %progress = phi i64 [%next, %body], [%cursor, %empty]\n br i1 %zero, label %exit, label %latch\nlatch:\n %done = icmp ugt i64 %progress, 7\n')
  cases.extend([('joined-zero-exit',joined,1),('joined-without-exit-proof',joined.replace('br i1 %zero, label %exit, label %latch','br label %latch'),0)])
+ cases.extend([
+  ('eight-bit-filter-narrow-cursor',source.replace('4294967295','15'),1),
+  ('eight-bit-filter-wrapping-cursor',source.replace('4294967295','7'),0),
+  ('wide-filter-wrapping-cursor',source.replace('and i64 %shift, 255','and i64 %shift, -1').replace('4294967295','63'),0),
+  ('wide-filter-preserved-cursor',source.replace('and i64 %shift, 255','and i64 %shift, -1').replace('4294967295','127'),1),
+ ])
  rows=[]
  for name,text,wanted in cases:
   before=a.out/(name+'.ll');after=a.out/(name+'-lower.bc');before.write_text(text)

@@ -1,5 +1,16 @@
 # U — generic effect compiler rules
 
+Latest completed WK `210138Z`: **17,643 compiled / 3,002 own-body admitted /
+2,776 closure-complete**; sixteen own-body losses versus `175901Z`, without
+per-rule attribution. Regressions take priority. [Cursor-mask repair/CSV](bitmap-cpu-regressions-20261012.md)
+newly admits ten original CPU-scan bodies in a focused same-image KVM pair;
+full loads improve 2 to 12 of 14, and 2,048 separate-native traces match.
+DMA's real-callee complexity and `lcm`'s unmeasured context remain open.
+The earlier core-count repair and two other bitmap roots already admit in
+this focused context. Next containing full WK measurement pending; active
+`235356Z` adopted the fixture-free image before this new patch. Annotation
+total 1, added 0. Historical `175901Z` results below retain their original scope.
+
 WK alone runs the whole image. Completed `175901Z`: **17,638 compiled /
 3,012 own-body admitted / 2,784 closure-complete** of 20,965, with no losses.
 [Completed U readback/CSV](wk-175901-readback-20261011.md): four halving searches,
