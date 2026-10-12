@@ -89,3 +89,18 @@ closure and an actual concurrent version switch remain open.
 python3 experiments/rt-component-runtime/run_drain.py --out results/rt-drain-NEW
 python3 experiments/rt-component-runtime/extract_drain.py --run results/rt-drain-NEW
 ```
+
+The [boundary producer measurement](boundary-analysis.md), with
+[key CSV](boundary.csv), [all records/state](boundary-cases.csv) and
+[test drain timings](boundary-timings.csv), adds compiled C execution-record
+production. Three actual BPF task entries stay in flight while the compiled
+scanner sees their records; joining each leaves three→two→one→zero blockers.
+Separate native/compiled KVM guests match 8 trials, 117 snapshots and 48
+original Linux min calls. The output-alias counterexample is corrected by
+scalar-return APIs. This is task-entry production, not all-context frame
+discovery or a second-version publication.
+
+```sh
+python3 experiments/rt-component-runtime/run_boundary.py --out results/rt-boundary-NEW
+python3 experiments/rt-component-runtime/extract_boundary.py --run results/rt-boundary-NEW
+```

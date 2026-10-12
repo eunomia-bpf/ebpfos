@@ -25,3 +25,22 @@ Inspect the declaration and definition before packing, then compare their retain
 ## Related lessons
 
 [Debug type recovery](debug-type-recovery.md), [variadic register pressure](variadic-state-register-pressure.md), [generated call declarations](generated-call-btf-declarations.md).
+
+## RT scalar-reader packages, October 12
+
+[RT's boundary producer](../../experiments/rt-component-runtime/boundary-analysis.md)
+recurs on the distinction between logical type and verifier ABI. In attempts
+`rt-boundary-records-20261012-01` and `-02`, the reader definition emits `void *`
+while its separately emitted declaration retains the logical `const record *`.
+The source type remains in `ebpfos.source.value-abi` LLVM metadata, but the
+typed ELF matcher sees different prototypes and layout dictionaries and
+refuses. Both compiler paths refuse; neither attempt runs KVM. The retained
+contract reports establish the actual disagreement, rather than assuming an
+untyped frontend was its sole cause.
+
+The following known-closure test assembles source units before lowering,
+preserves actual source calls and stock-admits the complete result. Final
+task-entry production matches 117 complete native/compiled snapshots and
+48 original Linux calls; it does not repair general separate ELF packaging.
+That packaging still needs both retained logical compatibility and an agreed
+actual verifier ABI. No signature/layout check is weakened to admit it.

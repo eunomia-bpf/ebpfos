@@ -76,6 +76,27 @@ The admitted scanner does not implement that producer, the actual drain,
 direct-call switching or retirement. It adds no ordinary-call bookkeeping;
 neither switch latency nor ordinary-call overhead is measured.
 
+## Actual compiled boundary producers, October 12
+
+[RT's next measurement](../../experiments/rt-component-runtime/boundary-analysis.md)
+replaces supplied holder records with its compiled boundary producer in three
+actual task entries held before their second original Linux call. The compiled
+scanner sees three blockers while held and three→two→one→zero as actors return
+and are joined. Seven stale-incarnation completions refuse while their slots
+hold new segments of the same code version. Separate KVM guests match eight
+trials, 117 full record/state snapshots and 48 source calls, with checked
+locals and zero failures. The stock callback loop is test delay, not native
+runtime policy. Source min/max calls themselves gain no record operations.
+
+An old output-pointer API also admits a legal alias with the writer generation:
+a host counterexample returns success but leaves generation one odd instead
+of publishing generation four. Scalar-return APIs remove that alias rather
+than checking addresses at run time; final KVM repeats the complete schedule.
+Actual admission closure, all-context inventory discovery, nested-context
+progress, suspended-frame handover and a code switch remain unestablished.
+The reported release/join/inspection samples do not price ordinary calls or
+constitute switch latency.
+
 ## A pre-permit owner can write after a zero-count copy, October 11
 
 The [owned-counter write control](../../experiments/proto/entry-object-write/analysis.md)

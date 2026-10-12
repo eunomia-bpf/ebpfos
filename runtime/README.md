@@ -28,6 +28,16 @@ scheduling code must still produce the complete records and exclude their
 mutation through publication; the scan does not grant publication or supply
 that missing compiled integration. Ordinary component calls do not use it.
 
+`compiled/execution.c` produces those records at segment boundaries and
+retains a unique incarnation until completion. Odd inventory generations
+expose a writer in progress; ordered completion publishes its record stores.
+Scalar return values avoid output-pointer aliases with that writer state.
+[KVM analysis/CSVs](../experiments/rt-component-runtime/boundary-analysis.md)
+exercise three held compiled task entries, real source updates, drain after
+return and stale completion refusal. This still needs compiled hardware and
+scheduling integration, stable complete inventories, entry closure and code
+references; it supplies neither all-context discovery nor code replacement.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference
