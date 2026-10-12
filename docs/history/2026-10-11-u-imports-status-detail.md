@@ -95,3 +95,51 @@ Bitmap regression remains admitted and 2,048 separate-native traces match;
 both cores retain their recorded dynamic-address/nullable-descriptor failures.
 Eight narrow descriptors present, private storage absent, configuration
 unchanged. No new canonical gain; WK containing measurement pending.
+
+## Archived narrative (before the 2026-10-12 second condense)
+
+[Later assembly restoration/CSV](late-asm-witnesses-20261012.md) fixes an
+initializer-rule regression: newly introduced opaque assembly restores retired
+data and debug throughout the dependency graph. **194 checks / 16 cases**,
+26 compatibility cases, native KVM restored-word control and **1,024/1,024**
+separate-native GS records pass. Real nofault-copy and all tables stay identical;
+its argument contract still stops admission. New correction WK check pending;
+annotations +0 / total 1.
+
+[Bounded pointer writers/CSV](bounded-pointer-writers-20261012.md) include
+LLVM-bounded array NULL/poison stores in the shared field fact, once per source
+store. **34 host cases pass**, and **2,048/2,048** separate-native KVM records
+match. All loading permissions remain unchanged; five constructor queries
+and two core loads retain their old facts/refusals. **Zero admission gains**,
+[WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md) confirms six-hub delta 0/0/0. Annotations +0 / total 1.
+
+[Source-only CPU initializers/CSV](cpu-initializer-witnesses-20261012.md) retain
+definitions and debug evidence without emitting copied data. Thirteen source-use
+cases pass 134 assertions, plus 26 compatibility cases; all paired facts and
+authority tables remain identical. Real nofault-copy now opens and loads BTF;
+KVM stops before its body on an unsized first argument at five instructions.
+**Zero admission gains**; [WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T030809365904Z.md) confirms the copied-data stop disappears, six-hub delta 0/0/0. Fresh four-CPU GS
+differential: **1,024/1,024** separate-native matches. Annotations +0 / total 1.
+
+[CPU initializer accounting/CSV](cpu-initializers-20261012.md) includes retained
+template constants under the same original field as GS stores. **51 host
+controls pass**; authority tables and input IR stay unchanged, all fields
+remain effectively nullable. Real nofault-copy also clears the GS stop but
+KVM open fails on `init_stack`'s missing BTF binding; no verifier verdict or
+admission gain. Annotations +0 / total 1; publication proof remains open.
+
+[CPU linked-source repair/CSV](cpu-link-preparation-20261012.md) preserves the
+native per-CPU section that the load driver erased before GS lowering.
+Real `_prb_read_valid` and all six real callees now prepare; KVM reaches its
+unchecked nullable descriptor and rejects at 32 processed instructions.
+**Zero admission gains**; [WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T013553593767Z.md) confirms both CPU preparation stops disappear, six-hub delta 0/0/0. Full-image measurement remains pending. Read-only GS
+execution matches **1,024/1,024** separate-native records across four CPUs.
+Zone's dynamic index/live CPU producer remains open. Annotations +0 / total 1.
+
+[Complete verifier logs/CSV](verifier-log-capacity-20261012.md) recover `lcm`
+in focused KVM: the identical object and real GCD/helpers admit when the
+8.85-MiB trace fits. Generic loader retries retain every full ENOSPC attempt,
+without changing proof budgets; DMA still rejects at 8,193 jumps with its
+complete trace. 4,466 separate-native LCM records and guards match. DMA's
+sentinel-array extent/publication remains the outstanding measured regression;
+next containing WK measurement pending, annotations +0 / total 1.
