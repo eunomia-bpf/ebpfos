@@ -717,3 +717,18 @@ product, native registration or KOperation changes. WK's completed native-set
 admission effect remains pending at selection. Next distinct candidate:
 `perf_event_groups_next`'s successor traversal and CPU/PMU match boundary,
 subject to WK re-ranking. Typed lifetime and compiled re-entry remain open.
+
+The [next perf-group prototype/CSVs](../experiments/proto/perf-group-next-verified-steps/README.md)
+preserves successor descent, masked parent climbs and the immediate CPU/PMU
+match boundary with the unchanged generic cut. All 4,374 separate native/eBPF
+KVM comparisons match the next event or NULL and 37,998 ordered reads, zero
+errors. Both cuts execute: 2,184 descent and 1,764 parent continuations;
+pending result sentinels and every trace prefix match. Three unlinked controls
+return after one self-parent read; 56 CPU and 1,160 PMU mismatches terminate
+without another traversal. Step/group admit independently at 355/417 processed
+instructions, limits unchanged; unsplit rejects an infinite loop. The first
+host CSV-format failure and successful retry remain recorded. No record
+encoding, product, native registration or KOperation changes. Full-run WK
+native-set results remain pending at selection. Next distinct candidate:
+`folio_pte_batch`'s caller-supplied extent and page-table boundary, subject to
+WK re-ranking. Typed lifetime and compiled re-entry remain open.

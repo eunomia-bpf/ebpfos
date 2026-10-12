@@ -1,0 +1,7 @@
+exit,cases,matches,reads,pmu_context_reads,raw
+unlinked,3,0,3,0,results/proto-perf-group-next-verified-steps-20261012-02
+exhausted,504,0,4872,0,results/proto-perf-group-next-verified-steps-20261012-02
+cpu_boundary,56,0,308,0,results/proto-perf-group-next-verified-steps-20261012-02
+pmu_boundary,1160,0,10200,1160,results/proto-perf-group-next-verified-steps-20261012-02
+wildcard_match,232,232,1576,0,results/proto-perf-group-next-verified-steps-20261012-02
+explicit_match,232,232,2040,232,results/proto-perf-group-next-verified-steps-20261012-02

@@ -1,0 +1,3 @@
+attempt,host_shape_rc,host_control_rc,native_rc,compiled_rc,diagnostic,raw
+1,0,1,unrun,unrun,extra CSV format field rejected by -Werror before either guest; corrected,results/proto-perf-group-next-verified-steps-20261012-01
+2,0,0,0,0,"both successor loops, unlinked guard and CPU/PMU boundaries retained; expected unsplit refusal",results/proto-perf-group-next-verified-steps-20261012-02
