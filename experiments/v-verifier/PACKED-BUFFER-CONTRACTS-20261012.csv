@@ -1,0 +1,33 @@
+scope,function,metric,value,detail,raw_source
+WK 115821,special_hex_number,own body,rejected,invalid call into number; later number tag points at format flags,results/wk-20261012T115821Z/per-function.jsonl.gz
+WK 163930,number,size tag,arg:sz:2,physical arg 2 is format flags; numeric input is in scalar_tail,wk-20772.bc.gz
+host,moved,count mapping,1 -> 3,pointers 4/5 -> 0/1; readonly/nonnull preserved,host/summary.json.gz
+host,unmoved,count mapping,2 -> 3,destination remains physical arg 0; size index still remapped,host/summary.json.gz
+host,packet_count,packing,refused,count is not a physical integer parameter,host/summary.json.gz
+host,invalid,packing,refused,out-of-range size index remains in original ABI,host/summary.json.gz
+existing ABI controls,,mixed_width_tail,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,nullable_packet_guard,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,late_pointers_retained_in_registers,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,idempotent,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,unsupported_shapes_unchanged,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,native_unchanged,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,declaration_debug_scope,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,public_empty_record,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,incomplete_public_bindings_refused,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,typed_linker_refuses_tail_width_and_extension_mismatches,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,sequential_and_nested_packets_fit_stock_stack,True,host diagnostic,abi-host/summary.json.gz
+existing ABI controls,,stock_admission_claim,False,host diagnostic,abi-host/summary.json.gz
+old packing,packed_span,verdict,rejected,arg#0 byte count must be an unsigned 64-bit integer,previous-differential/stock-verifier.log.gz
+direct-access attempt,packed_span,verdict,rejected,R2 invalid mem access rdonly_mem_or_null; no BPF execution,initial/stock-verifier.log.gz
+candidate KVM,__wk_btf_636f70795f66697865645f7769647468,own body,admitted,independently checked global body,differential-forward/stock-verifier.log.gz
+candidate KVM,__wk_btf_7061636b65645f7370616e,own body,admitted,independently checked global body,differential-forward/stock-verifier.log.gz
+candidate KVM,,processed instructions,1689,limit unchanged: 1000000,differential-forward/stock-verifier.log.gz
+differential,packed_span,paired_cases,2048,separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,differences,0,separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,vcpus,4,separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,first_argument_range,"[0, 64]",separate native Linux,differential-forward/comparison.json.gz
+differential,packed_span,distinct complete observations,2048,complete destination hash and scalar result,differential-forward/comparison.json.gz
+compiler,,instructions identical,True,llvm-diff old/new exits zero,instructions.log.gz
+WK full,,new original admissions,pending,no whole-image run launched,experiments/wk-whole-kernel/STATUS.md

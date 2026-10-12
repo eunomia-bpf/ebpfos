@@ -5,6 +5,7 @@
 #include "address_value_arguments.h"
 #include "scalar_index_arguments.h"
 #include "scalar_source_bits.h"
+#include "buffer_size_arguments.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -164,14 +165,37 @@ void describePacket(Function &function, FunctionType *original, const Shape &pla
     if (variable->getScope() != scope || !variable->getArg()) return variable;
     auto position = llvm::find(plan.registers, variable->getArg() - 1);
     unsigned argument = position == plan.registers.end() ? 0 : position - plan.registers.begin() + 1;
-    if (argument == variable->getArg()) return variable;
+    SmallVector<Metadata *, 4> annotations;
+    bool changed = argument != variable->getArg();
+    if (auto *tags = variable->getAnnotations().get())
+      for (const MDOperand &operand : tags->operands()) {
+        auto *tag = dyn_cast_or_null<MDNode>(operand.get());
+        auto *kind = tag && tag->getNumOperands() == 2 ?
+            dyn_cast<MDString>(tag->getOperand(0)) : nullptr;
+        auto *value = kind ? dyn_cast<MDString>(tag->getOperand(1)) : nullptr;
+        unsigned count;
+        StringRef text = value ? value->getString() : StringRef();
+        if (kind && kind->getString() == "btf_decl_tag" &&
+            text.consume_front("arg:sz:") && !text.getAsInteger(10, count)) {
+          auto slot = llvm::find(plan.registers, count);
+          // Selection already rejects a count stored in the scalar packet.
+          if (slot == plan.registers.end())
+            report_fatal_error("byte-count contract cannot name scalar packet storage");
+          unsigned physical = slot - plan.registers.begin();
+          annotations.push_back(MDTuple::get(function.getContext(), {
+              kind, MDString::get(function.getContext(), "arg:sz:" + std::to_string(physical))}));
+          changed |= physical != count;
+        } else annotations.push_back(operand.get());
+      }
+    if (!changed) return variable;
     auto found = variables.find(variable);
     if (found != variables.end()) return found->second;
     // Tail formals are now source locals loaded from the ABI packet, not
     // parameters of the emitted function prototype.
     auto *local = DILocalVariable::get(function.getContext(), scope,
         variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
-        argument, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
+        argument, variable->getFlags(), variable->getAlignInBits(),
+        MDTuple::get(function.getContext(), annotations));
     variables[variable] = local;
     return local;
   };
@@ -211,6 +235,20 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         excluded.insert(f.getFunctionType());
       bool bad = scope && (!scope->getType() ||
           scope->getType()->getTypeArray().size() != f.arg_size() + 1);
+      auto sizes = ebpfos::bufferSizeArguments(f);
+      if (!sizes.empty()) {
+        auto plan = shape(f.getFunctionType(), f.getAttributes());
+        // A BTF byte-count relation must name a physical integer formal.
+        // Packet fields cannot supply this caller-checked relation. Keep an
+        // unsupported source ABI intact instead of rebinding or dropping it.
+        bad |= f.isDeclaration();
+        for (auto pair : sizes)
+          bad |= pair.first >= f.arg_size() || pair.second >= f.arg_size() ||
+              !f.getArg(pair.first)->getType()->isPointerTy() ||
+              !f.getArg(pair.second)->getType()->isIntegerTy(64) ||
+              !is_contained(plan.registers, pair.first) ||
+              !is_contained(plan.registers, pair.second);
+      }
       if (eligible(f.getFunctionType(), f.getAttributes()) && scope && scope->getType() &&
           scope->getType()->getTypeArray().size() == f.arg_size() + 1) {
         // Register types also reach the emitted BTF prototype. A failed

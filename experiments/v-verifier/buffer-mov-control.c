@@ -20,6 +20,23 @@ typedef unsigned char byte;
 #ifndef BUFFER_NUMERIC_OUTPUT
 #define BUFFER_NUMERIC_OUTPUT 0
 #endif
+#ifndef BUFFER_PACKED_SPAN
+#define BUFFER_PACKED_SPAN 0
+#endif
+#if BUFFER_PACKED_SPAN
+word copy_fixed_width(void *, const void *, word);
+// The late pointers move ahead of the count in the physical five-slot ABI.
+// These source preconditions must retain their relation after that move.
+__attribute__((noinline)) word packed_span(unsigned salt, word count,
+    unsigned mode, unsigned padding,
+    void *destination __attribute__((btf_decl_tag("arg:sz:1"))),
+    const void *source __attribute__((btf_decl_tag("arg:sz:1"),
+                                     btf_decl_tag("arg:readonly"))))
+{
+ if (count > 8) return ~0UL;
+ return copy_fixed_width(destination, source, count) + count + salt + mode + padding;
+}
+#endif
 #if BUFFER_NUMERIC_OUTPUT
 __attribute__((noinline)) word numeric_output(void *destination, const void *source,
                                            word number)
@@ -107,6 +124,12 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  // NULL operands; the non-null set uses the same private object addresses.
  word empty = BUFFER_NONNULL_CALLERS ? copy_fixed_width(destination, source, 0) :
      copy_fixed_width((void *)0, (const void *)0, 0);
+#if BUFFER_PACKED_SPAN
+ word span = packed_span((unsigned)r->argument[1], size & 7,
+     (unsigned)r->argument[2], (unsigned)r->argument[3], destination + 3, source + 1);
+ span ^= packed_span(7, 0, 11, 13, (void *)0, (const void *)0);
+ result ^= span;
+#endif
 #if BUFFER_COMPARE_READERS
  // Counted readers retain probe-only contracts, independently of copy spans.
  // Exercise equal, unequal and zero-length NULL inputs in the same control.
