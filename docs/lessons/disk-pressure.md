@@ -97,3 +97,7 @@ removed only after the analysis and extract are pushed. Random member seeks
 also repeatedly decompress a gzip stream; a single streaming pass checks the
 same hashes. Raw `results/sc-pointer-freeze-20261011.tar.gz` retains the
 failure account and `verify_archive.py`.
+
+## Inactive scoped intermediates, 2026-10-12
+
+The [old hub-build inventory/CSV](../history/wk-runs/wk-20261012T032234Z-old-hub-build-retention.md) finds eight disposable directories from one completed scope and one abandoned receipt-failure scope, totaling 1,033,089,024 allocated file bytes. Their analyses/CSVs and compressed per-function tables are already published, but expanded derived modules and tools remain. Preserve the small tools/source snapshots (20,808,107 compressed bytes), without following kernel symlinks or copying canonical inputs; verify the archives and inactivity before retirement after publication. Keep the failed scope’s failure status and raw triplets. A published result or failure alone does not establish that its cleanup completed; this is disk retention, with zero new compiler or KVM calls.

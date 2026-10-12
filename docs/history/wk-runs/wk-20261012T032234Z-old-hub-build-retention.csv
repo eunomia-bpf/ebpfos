@@ -1,0 +1,11 @@
+path,files,bytes,allocated_bytes,retired,state
+.build/wk-hub-checks/20261012T005948538885Z,534,514279600,515530752,False,completed scope
+results/wk-hubs-20261012T005948538885Z/objects,10,107975,126976,False,completed scope
+results/wk-hubs-20261012T005948538885Z/units,10,727887,745472,False,completed scope
+results/wk-hubs-20261012T005948538885Z/load-objects,8,43064,53248,False,completed scope
+.build/wk-hub-checks/20261012T011453314549Z,534,514408227,515702784,False,abandoned receipt-failure scope
+results/wk-hubs-20261012T011453314549Z/objects,10,107975,126976,False,abandoned receipt-failure scope
+results/wk-hubs-20261012T011453314549Z/units,10,727887,745472,False,abandoned receipt-failure scope
+results/wk-hubs-20261012T011453314549Z/load-objects,8,45205,57344,False,abandoned receipt-failure scope
+results/wk-hubs-20261012T005948538885Z/retired-build-tools.tar.gz,527,10383008,,False,compressed tools/sources retained
+results/wk-hubs-20261012T011453314549Z/retired-build-tools.tar.gz,527,10425099,,False,compressed tools/sources retained
