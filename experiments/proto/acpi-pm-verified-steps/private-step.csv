@@ -1,0 +1,6 @@
+quantum,kind,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,port_reads,global_reads,pending,calls,maximum_retries,errors,rejection,raw
+0,none,-22,0,0,0,48,1,1,0,0,57,1000000,6,6,1,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 19,results/proto-acpi-pm-verified-steps-20261012-02
+1,hardware,0,162,822,296008,88,1,0,1,5,202,1000000,17,17,1,0,0,128,384,384,0,384,0,0,,results/proto-acpi-pm-verified-steps-20261012-02
+1,scripted,0,162,822,296008,88,1,0,1,5,202,1000000,17,17,1,0,0,846,201744,201744,66402,68940,1024,0,,results/proto-acpi-pm-verified-steps-20261012-02
+16,hardware,0,225,1107,296008,88,1,0,1,5,2060,1000000,198,198,7,0,1,128,384,384,0,384,0,0,,results/proto-acpi-pm-verified-steps-20261012-02
+16,scripted,0,225,1107,296008,88,1,0,1,5,2060,1000000,198,198,7,0,1,846,201744,201744,4068,6606,1024,0,,results/proto-acpi-pm-verified-steps-20261012-02

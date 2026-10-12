@@ -1,0 +1,4 @@
+port_site,opcode,uses,defines
+0,IN32rr,DX,EAX
+1,IN32rr,DX,EAX
+2,IN32rr,DX,EAX

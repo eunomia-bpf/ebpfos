@@ -1,0 +1,4 @@
+attempt,controller_build_rc,native_rc,compiled_rc,diagnostic,raw
+1,1,,,controller port variable defined twice and loop indentation rejected; no guest ran,results/proto-acpi-pm-verified-steps-20261012-01
+2,0,0,0,separate native/JIT guests pass; hidden step is checked in caller context,results/proto-acpi-pm-verified-steps-20261012-02
+3,0,0,0,selected build and separate native/JIT guests complete,results/proto-acpi-pm-verified-steps-20261012-03

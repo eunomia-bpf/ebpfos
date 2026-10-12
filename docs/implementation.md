@@ -337,7 +337,19 @@ result untouched through 23,098 pending returns. Step and sixteen-call group
 verify independently at 268/400 processed instructions, limits unchanged;
 unsplit rejects for an infinite loop. One missing-header controller build is
 retained. Typed mount lifetime, authority, RCU ordering and compiled re-entry
-remain open. Next unmeasured ranked question: `acpi_pm_read_verified`
+remain open.
+The [PM-timer retry steps](../experiments/proto/acpi-pm-verified-steps/README.md)
+retain `acpi_pm_read_verified`'s three samples, masks and retry predicate.
+The native guest runs the original leaf and records 128 real emulated-port
+streams; 846 scripted streams cover ties, wraparound and 1,024 retries.
+All 1,948 final native/sample-replay JIT comparisons preserve 808,512 ordered
+global/sample events, zero errors. An 88-byte record keeps its result untouched
+through 70,470 pending returns. Restoring the generated step's public
+visibility preserves instruction bytes and reduces sixteen-call work from
+2,060 to 271; step/group verify independently with unchanged limits. The
+earlier caller-checked run and first host build failure are retained. Live
+BPF port operations, device authority, timing and compiled re-entry remain
+open. Next unmeasured ranked question: `native_sched_clock`
 (12,263 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
