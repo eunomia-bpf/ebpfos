@@ -12,11 +12,11 @@
 Pushed rules `2f4447144e1d`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T162536424299Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **18287/20,965**; own-body admitted **3179/20,965**; closure-complete **2873/20,965**. All-eBPF boot/BusyBox untested. Compiler/image-context delta versus `wk-20261012T082200Z`: compiled +355 (356 gained/1 lost); own-body admitted +3 (29 gained/26 lost); closure-complete +7 (7 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
+Last completed run: compiled **18287/20,965**; own-body admitted **3179/20,965**; closure-complete **2873/20,965**. All-eBPF boot/BusyBox untested. Compiler/image-context delta versus `wk-20261012T082200Z`: compiled +355 (356 gained/1 lost); own-body admitted +3 (29 gained/26 lost); closure-complete +7 (7 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.md): admission losses retain 24 rejected / 2 not checked; compilation gains retain 15 admitted / 30 rejected / 311 not checked.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `5685a9928bbe` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 16291.0s before reporting/audit; 13 reused load operations, 18791 executed load operations (including retries/recovery). Cached raw logs undergo the same named-body/closure audit.
+Audit passes: 18,804 unique complete loads, 13 exact cached / 18,791 fresh; nine initial partial records completed by individual retries. It verifies named failures, cause/blocker ranks and six closure rounds; 284 failed loads retain named global successes. Pre-report clock 16,291.0s; no isolated-rule timing claim.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -37,4 +37,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/wk-20261012T115821Z.tar.gz`; actual compiler/KVM payloads remain in compressed P9 records. After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-e538a77cc/image`.
+Active sole wave `wk-20261012T163930Z` selects the queued SC image `9534c876d19e` (pin `7939ca97a`, matching libbpf), unchanged configuration and four CPUs/4096 MiB; compilation is running, full verdicts pending. [Handoff/CSV](../../docs/history/wk-runs/wk-20261012T115821Z-fixed-memory-handoff.md). P9 remains enabled; published unused raw, load objects and intermediate units retired. One WK image tree remains; disk measured 82.54% after retention.

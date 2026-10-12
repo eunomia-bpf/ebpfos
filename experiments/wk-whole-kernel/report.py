@@ -691,8 +691,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         phase='Content-addressed rerun' if any(value and name.startswith('lower/') and name.endswith('_reused')
             for name,value in operations.items()) else 'Initial compile-cache population'
         header += (f'{phase}: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
-            f'{operations.get("stock_load_reused",0)} reused load operations, '
-            f'{operations.get("stock_load_executed",0)} executed load operations (including retries/recovery). '
+            f'cache load lookups: {operations.get("stock_load_reused",0)} hits / '
+            f'{operations.get("stock_load_executed",0)} misses. '
+            'Recovery can repeat lookups; guest retries reuse their selected inputs. '
             'Cached raw logs undergo the same named-body/closure audit.')
         timing=ROOT/'results/wk-cache/single-pass-timing.json.gz'
         if timing.exists():
