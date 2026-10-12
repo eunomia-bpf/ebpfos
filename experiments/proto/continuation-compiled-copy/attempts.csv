@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,native_cases,bpf_comparisons,copy_submitted,diagnostic,raw
+1,0,4,1961,0,0,"libbpf refused unrecognized tc/copy section; step admitted, copy unsubmitted",results/proto-continuation-compiled-copy-20261012-01
+2,0,0,1961,7844,1,standard tc section; independent copy admitted and executed; zero differences,results/proto-continuation-compiled-copy-20261012-02

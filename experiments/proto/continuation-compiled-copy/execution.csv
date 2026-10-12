@@ -1,0 +1,5 @@
+variant,quantum,copy,cases,record_bytes,reads,input_reads,accept_reads,calls,pending,relocations,address_checks,inactive_checks,copy_calls,copy_checks,host_copy_calls,bytes_copied,errors,raw
+601,1,native,1961,80,463570,43082,420488,464308,458425,458425,462347,464308,0,458425,458425,36674000,0,results/proto-continuation-compiled-copy-20261012-02
+601,1,bpf,1961,80,463570,43082,420488,464308,458425,458425,462347,464308,458425,458425,0,36674000,0,results/proto-continuation-compiled-copy-20261012-02
+616,16,native,1961,80,463570,43082,420488,34219,28336,28336,32258,34219,0,28336,28336,2266880,0,results/proto-continuation-compiled-copy-20261012-02
+616,16,bpf,1961,80,463570,43082,420488,34219,28336,28336,32258,34219,28336,28336,0,2266880,0,results/proto-continuation-compiled-copy-20261012-02

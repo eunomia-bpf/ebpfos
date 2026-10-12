@@ -447,8 +447,15 @@ separate native pointers, 1,854,280 ordered reads and both arrays, zero errors.
 Step/reader/groups verify independently at 256/319 processed instructions,
 limits unchanged. Source objects stay fixed; native controller copy/re-entry
 establishes no typed source lifetime, CPU/context retention or compiled runtime.
-Next compiler question: copy the packed record between these maps in an
-independently verified BPF function, retaining pointers and read order.
+The [compiled record copy](../experiments/proto/continuation-compiled-copy/README.md)
+verifies independently with two 80-byte bounds, ten word loads/stores and no
+loop/stack use: 91 loaded BPF slots, 432 JIT bytes, 78 processed instructions,
+limits unchanged. All 486,761 BPF copies and paired native copies preserve all
+80 bytes, source pointers, both arrays and 1,854,280 ordered reads across 7,844
+comparisons, zero errors. Native code still invokes copy, invalidates the old
+record and re-enters. The unrecognized-section attempt is retained.
+Next compiler question: combine pending step, copy and old-record invalidation
+in one compiled entry before yielding, preserving pointers and read order.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
