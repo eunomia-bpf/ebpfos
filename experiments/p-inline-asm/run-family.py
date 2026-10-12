@@ -22,6 +22,7 @@ parser.add_argument('--kop-bindings-plugin',type=Path)
 parser.add_argument('--units-tool',type=Path,help='normal WK module preparation for module-assembly tests')
 parser.add_argument('--subprogram-plugin',type=Path,help='normal component subprogram finalization for outlined computational opcodes')
 parser.add_argument('--import-subprogram-plugin',type=Path,help='normal source text-section and global-call preparation')
+parser.add_argument('--gdtr-read',action='store_true',help='idtr family: read GDTR with SGDT instead of IDTR transfers')
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--load-only',action='store_true',help='load the family on its declared image without executing cases')
 parser.add_argument('--admission-define',action='append',default=[],help='compile a declared source control for a load-only check')
@@ -68,6 +69,8 @@ if args.file_user_windows and args.family!='user-windows':
     parser.error('--file-user-windows requires user-windows')
 if args.irq_exports and args.family!='irq-regions':
     parser.error('--irq-exports requires irq-regions')
+if args.gdtr_read and args.family!='idtr':
+    parser.error('--gdtr-read requires idtr')
 if args.narrow_exchanges and (args.family!='memory-exchange' or args.exchange_descriptor):
     parser.error('--narrow-exchanges requires memory-exchange without wide-word alignment controls')
 if args.family in ('runtime-capture','idtr','control-writes','cache-control','selector-read','user-windows','rdmsr-unchecked','wrmsr-unchecked','irq-regions') and not args.native_image:
@@ -182,7 +185,7 @@ def file_control(name,define,rejection_fragment):
 
 def inline_control(name,define,rejection_fragment,plugin=None,expect_rejected=True):
     command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',
-        '-D'+define,*(['-DIRQ_EXPORT_DRIVER'] if args.irq_exports else []),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+        '-D'+define,*(['-DIRQ_EXPORT_DRIVER'] if args.irq_exports else []),*(['-DGDTR_READ'] if args.gdtr_read else []),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
     command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str((plugin or args.plugin).resolve()),
         '-passes='+binding_pass+'p-x86-lower,default<O2>,verify',
         build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],
@@ -213,6 +216,7 @@ try:
         if args.family!='memory-logical' or not args.kop_bindings_plugin:raise ValueError('--locked-xor requires memory-logical and instruction bindings')
         source=HERE/'locked_xor_driver.c'
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.gdtr_read:defines+=['-DGDTR_READ']
     defines+=['-D'+control for control in args.admission_define]
     if args.unused_goto_results:
         if args.family!='branches':raise ValueError('--unused-goto-results requires branches')
@@ -417,13 +421,16 @@ try:
     # both images match and no alternate execution-BTF compilation was used.
     if args.test_btf or args.test_image.resolve()!=admission_image.resolve():
         guest('admission',admission_image)
-    if args.family=='idtr':
+    if args.family=='idtr' and not args.gdtr_read:
         inline_control('idtr-short','IDTR_SHORT','invalid access')
         inline_control('idtr-null','IDTR_NULL','Possibly NULL pointer')
         # CAP_PERFMON permits ordinary uninitialized stack reads. These are
         # load-only observations, never executions or initialization proofs.
         inline_control('idtr-uninitialized','IDTR_UNINITIALIZED','',expect_rejected=False)
         inline_control('idtr-partial','IDTR_PARTIAL','',expect_rejected=False)
+    if args.gdtr_read:
+        inline_control('gdtr-short','IDTR_SHORT','outside of the allowed memory range')
+        inline_control('gdtr-null','IDTR_NULL','NULL')
     if args.narrow_exchanges:
         inline_control('short-span','NARROW_XCHG_SHORT_SPAN','outside of the allowed memory range')
         inline_control('unmarked-raw','NARROW_XCHG_UNMARKED_RAW','not registered as a KOperation')
@@ -595,7 +602,7 @@ try:
             'fences':['LFENCE','RDTSC'],
             'cache':['CLFLUSH','CLFLUSHOPT','CLWB','PREFETCHT0','PREFETCHW','MOV64rm','MOV64mr'],
             'runtime-capture':['MOV64ri','SHR32ri'],
-            'idtr':['SIDT64m','LIDT64m','CMP64rr','STC'],
+            'idtr':['SGDT64m','CMP64rr','STC'] if args.gdtr_read else ['SIDT64m','LIDT64m','CMP64rr','STC'],
             'control-writes':['MOV64rc','MOV64cr','CMP64rr','STC'],
             'combined-cr3':['MOV64rc','MOV64cr'],
             'cache-control':['WBINVD','WBNOINVD','CMP64rr'],

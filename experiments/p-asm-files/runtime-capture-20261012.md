@@ -1,6 +1,6 @@
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Capture runtime-constant groups at their original boot patch point; bind exact MOV64/SHR32 immediate fields to those cells | WK pending. `_copy_from_user` again compiles, **36 instructions**; the canonical source reproduces the withdrawn unbound-site refusal. | **1,024 native/L1 KVM pairs**, zero differences or invariant failures; pure and shared-MC consumers, mutable-source changes, byte counts 255/256, full register results and carry. |
+| Capture runtime-constant groups at their original boot patch point; bind exact MOV64/SHR32 immediate fields to those cells | **0** new admissions. WK confirms `_copy_from_user` compiles again; it now rejects nullable-pointer arithmetic. Scoped compilation: **36 instructions**. | **1,024 native/L1 KVM pairs**, zero differences or invariant failures; pure and shared-MC consumers, mutable-source changes, byte counts 255/256, full register results and carry. |
 
 Final catalog: all **120** eligible bodies attempted, **46** lifted / **47**
 aliases / **27** unavailable, five caller variants. Seven original init groups
@@ -21,4 +21,8 @@ host builds, plugin registration, obsolete unit selection and recovered
 first-source snapshots remain recorded. Guests were bounded, parent-owned
 and powered off. Canonical assets stayed in place.
 
-Raw: `results/p-runtime-capture-20261012/`; [key CSV](runtime-capture-20261012.csv).
+WK [containing scope/CSV](../../docs/history/wk-runs/wk-hubs-20261012T163236428240Z.md)
+records +1 compiled / +0 own-body admitted / +0 closed on its matched hub
+population. V continues the nullable-buffer contract.
+
+Raw: `results/p-runtime-capture-20261012.tar.gz`; [key CSV](runtime-capture-20261012.csv).

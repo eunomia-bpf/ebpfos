@@ -21,6 +21,11 @@ def main():
              ('nonvolatile', 'lidt $0', False, False, True, False),
              ('lock', '.byte 0xf0;lidt $0', False, True, True, False),
              ('address-size', '.byte 0x67;sidt $0', True, True, True, False)]
+    cases += [('gdtr-store', 'sgdt $0', True, True, True, True),
+              ('gdtr-prefix', '.byte 0x66;sgdt $0', True, True, True, True),
+              ('gdtr-missing', 'sgdt $0', True, True, False, False),
+              ('gdtr-lock', '.byte 0xf0;sgdt $0', True, True, True, False),
+              ('gdtr-address-size', '.byte 0x67;sgdt $0', True, True, True, False)]
     for name, body, storing, sideeffect, binding, expected in cases:
         source = f'''target triple="x86_64-pc-linux-gnu"
 define void @probe(ptr %p) {{
@@ -30,7 +35,7 @@ define void @probe(ptr %p) {{
 }}
 '''
         if binding:
-            source += '!ebpfos.koperation.bindings=!{!0,!1}\n!0=!{!"lidt64",i32 101}\n!1=!{!"sidt64",i32 102}\n'
+            source += '!ebpfos.koperation.bindings=!{!0,!1,!2}\n!0=!{!"lidt64",i32 101}\n!1=!{!"sidt64",i32 102}\n!2=!{!"sgdt64",i32 103}\n'
         inp = out / (name + '.ll'); lowered = out / (name + '.out.ll'); inp.write_text(source)
         argv = ['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=p-x86-lower,verify', '-S', str(inp), '-o', str(lowered)]
@@ -50,7 +55,7 @@ define void @probe(ptr %p) {{
             assert body in text and 'exc_general_protection' not in text, text
         rows.append(dict(control=name, lowered=actual, expected=expected, writes_memory=storing))
     (out / 'rows.json').write_text(json.dumps(rows, indent=2) + '\n')
-    print('PASS eight IDTR MC/span/event controls; placeholder descriptors never loaded')
+    print('PASS',len(rows),'descriptor MC/span/event controls; placeholder descriptors never loaded')
 
 
 if __name__ == '__main__':

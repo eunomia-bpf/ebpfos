@@ -16,6 +16,11 @@ _Static_assert(sizeof(struct table_descriptor)==10,"64-bit descriptor operand");
 struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[4]; };
 struct answer closure_answer SEC(".bss.answer");
+#ifdef GDTR_READ
+#define READ_TABLE "sgdt "
+#else
+#define READ_TABLE "sidt "
+#endif
 static struct guarded_descriptor first SEC(".bss.first"),second SEC(".bss.second");
 #ifdef IDTR_SHORT
 static unsigned char short_operand[9] SEC(".bss.short");
@@ -23,10 +28,10 @@ static unsigned char short_operand[9] SEC(".bss.short");
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
 #if defined(IDTR_SHORT)
- asm volatile("sidt %0":"=m"(*(struct table_descriptor *)short_operand));
+ asm volatile(READ_TABLE "%0":"=m"(*(struct table_descriptor *)short_operand));
  return 0;
 #elif defined(IDTR_NULL)
- asm volatile("sidt %0":"=m"(*(struct table_descriptor *)0));
+ asm volatile(READ_TABLE "%0":"=m"(*(struct table_descriptor *)0));
  return 0;
 #elif defined(IDTR_UNINITIALIZED)
  struct table_descriptor uninitialized;
@@ -42,23 +47,32 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  unsigned long b=seed&1?a:a^0x8000000000000000UL;
  volatile unsigned char *one=(volatile unsigned char *)&first,*two=(volatile unsigned char *)&second;
  for(unsigned i=0;i<16;++i) {one[i]=(seed+i*17)&255;two[i]=(seed+i*31)&255;}
- if(seed&4) asm volatile(".byte 0x66;sidt %0":"=m"(first.table));
- else asm volatile("sidt %0":"=m"(first.table));
+ if(seed&4) asm volatile(".byte 0x66;" READ_TABLE "%0":"=m"(first.table));
+ else asm volatile(READ_TABLE "%0":"=m"(first.table));
+#ifndef GDTR_READ
  if(seed&8) {
   struct table_descriptor local={0};
   asm volatile("sidt %0":"=m"(local));
   asm volatile("lidt %0"::"m"(local):"memory");
  }
+#endif
  unsigned char carry,zero,sign,overflow,parity;
 #define FLAGS "=@ccc"(carry),"=@ccz"(zero),"=@ccs"(sign),"=@cco"(overflow),"=@ccp"(parity)
  if(request->function&1) {
+#ifdef GDTR_READ
+  if(seed&2) asm volatile("cmpq %[b],%[a];stc;sgdt %[table]":FLAGS,[table]"=m"(second.table)
+    :[a]"r"(a),[b]"r"(b):"memory");
+  else asm volatile("cmpq %[b],%[a];stc;.byte 0x66;sgdt %[table]":FLAGS,[table]"=m"(second.table)
+    :[a]"r"(a),[b]"r"(b):"memory");
+#else
   if(seed&2) asm volatile("cmpq %[b],%[a];stc;lidt %[table]":FLAGS
     :[a]"r"(a),[b]"r"(b),[table]"m"(first.table):"memory");
   else asm volatile("cmpq %[b],%[a];stc;.byte 0x66;lidt %[table]":FLAGS
     :[a]"r"(a),[b]"r"(b),[table]"m"(first.table):"memory");
+#endif
  } else asm volatile("cmpq %[b],%[a];stc":FLAGS:[a]"r"(a),[b]"r"(b));
 #undef FLAGS
- asm volatile("sidt %0":"=m"(second.table));
+ asm volatile(READ_TABLE "%0":"=m"(second.table));
  unsigned bad=carry!=1 || zero!=(a==b),changed=0;
  for(unsigned i=0;i<16;++i) {
   if(i<3 || i>=13)bad|=one[i]!=((seed+i*17)&255) || two[i]!=((seed+i*31)&255);

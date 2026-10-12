@@ -2,6 +2,16 @@
 
 Canonical compiler and execution inputs cannot depend on temporary storage that disappears during a Workspace restart or cleanup.
 
+The [P SGDT check/CSV](../../experiments/p-asm-files/sgdt-20261012.md) encountered
+retirement of WK `115821Z`'s table and prepared module, then read the new
+`163930Z/bindings.bc` while its producer still held an empty output. Selection
+returned zero definitions; the expected four-function check rejected that
+diagnostic. The completed prepared input is held through an inherited open
+descriptor while the scoped extractor reads it, without copying the module.
+The before/after arms use the same extracted units from the new cohort; they
+are not compared numerically with the retired cohort. Raw
+`results/p-sgdt-20261012/` preserves extraction logs and the cohort record.
+
 ## What happened
 
 The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-closure-cut.md) says `677feac1` stopped after 800 compiler cases and before KVM when `/tmp` inputs vanished; two rebuilds differed from the manifest. [The 999-cohort archive](../history/m2-busybox-set-999-cohort.md) preserves the surviving exact image and missing original linked IR. [Two-pipeline recipes](../history/m2-busybox-two-pipeline-recipes.md) separately record an earlier raw trace lost on restart. Later pins live under `/workspaces/canonical/`.

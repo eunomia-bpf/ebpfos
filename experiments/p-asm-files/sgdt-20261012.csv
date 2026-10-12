@@ -1,0 +1,59 @@
+scope,function_or_metric,value,evidence
+before,insn_get_seg_base compiled,False,original-rows.json
+before,insn_get_seg_base instructions,,original-rows.json
+before,insn_get_seg_base message,error: unlowered x86 assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m in insn_get_seg_base at line 8048098,original-rows.json
+before,insn_get_seg_base source_sha256,984804bea2e69a68c9e4e4588957281801650dc5b1e91d5562b1b969fbb3e51b,original-rows.json
+before,cpu_init_exception_handling compiled,False,original-rows.json
+before,cpu_init_exception_handling instructions,,original-rows.json
+before,cpu_init_exception_handling message,error: unlowered x86 assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m in cpu_init_exception_handling,original-rows.json
+before,cpu_init_exception_handling source_sha256,81a1a825a6b03938b891814b1938a2907ab3daea4ecd8ae17b567e45e914e26f,original-rows.json
+before,insn_get_code_seg_params compiled,False,original-rows.json
+before,insn_get_code_seg_params instructions,,original-rows.json
+before,insn_get_code_seg_params message,error: unlowered x86 assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m in insn_get_code_seg_params at line 8048098,original-rows.json
+before,insn_get_code_seg_params source_sha256,9a41339b5b87fc358eb9f672cfce73cdbf44e829815014a4140f0fa7890743c2,original-rows.json
+before,get_seg_base_limit compiled,False,original-rows.json
+before,get_seg_base_limit instructions,,original-rows.json
+before,get_seg_base_limit message,error: unlowered x86 assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m in get_seg_base_limit at line 8048098,original-rows.json
+before,get_seg_base_limit source_sha256,d000955a2c29846d95c7411459963f522317887622fec9ec189cc95e3e0deb26,original-rows.json
+sgdt,insn_get_seg_base compiled,True,original-rows.json
+sgdt,insn_get_seg_base instructions,130,original-rows.json
+sgdt,insn_get_seg_base message,,original-rows.json
+sgdt,insn_get_seg_base source_sha256,984804bea2e69a68c9e4e4588957281801650dc5b1e91d5562b1b969fbb3e51b,original-rows.json
+sgdt,cpu_init_exception_handling compiled,False,original-rows.json
+sgdt,cpu_init_exception_handling instructions,,original-rows.json
+sgdt,cpu_init_exception_handling message,error: unlowered x86 assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m in cpu_init_exception_handling,original-rows.json
+sgdt,cpu_init_exception_handling source_sha256,81a1a825a6b03938b891814b1938a2907ab3daea4ecd8ae17b567e45e914e26f,original-rows.json
+sgdt,insn_get_code_seg_params compiled,True,original-rows.json
+sgdt,insn_get_code_seg_params instructions,69,original-rows.json
+sgdt,insn_get_code_seg_params message,,original-rows.json
+sgdt,insn_get_code_seg_params source_sha256,9a41339b5b87fc358eb9f672cfce73cdbf44e829815014a4140f0fa7890743c2,original-rows.json
+sgdt,get_seg_base_limit compiled,True,original-rows.json
+sgdt,get_seg_base_limit instructions,235,original-rows.json
+sgdt,get_seg_base_limit message,,original-rows.json
+sgdt,get_seg_base_limit source_sha256,d000955a2c29846d95c7411459963f522317887622fec9ec189cc95e3e0deb26,original-rows.json
+assembly catalog,selected,120,all-assembly-report.json
+assembly catalog,lifted,46,all-assembly-report.json
+assembly catalog,assembly_aliases,47,all-assembly-report.json
+assembly catalog,unavailable,27,all-assembly-report.json
+assembly catalog,caller_variants,5,all-assembly-report.json
+KVM,native cases,1024,differential-v1/native-execution.log
+KVM,native independent data/flags failures,0,differential-v1/native-execution.log
+KVM,bpf cases,1024,differential-v1/bpf-execution.log
+KVM,bpf independent data/flags failures,0,differential-v1/bpf-execution.log
+KVM,different pairs,0,differential-v1/summary.json
+KVM,processed instructions,806,differential-v1/bpf-verifier.log
+KVM,JIT bytes,902,differential-v1/bpf-execution.log
+KVM,null destination,reject: Possibly NULL pointer,differential-v1/admission-gdtr-null-verifier.log
+KVM,nine-byte destination,reject: outside allowed memory,differential-v1/admission-gdtr-short-verifier.log
+KVM,fixture-free rebind,admitted; zero executed,pure-load/summary.json
+host,descriptor controls,13,host-controls/rows.json
+original admissions,new bodies,WK pending,not measured by P
+native-build-v1,image_sha256,11c421c7a38397472f3009f62fbc54ace7e550c3eaac333b9490c770887abb1b,native-build-v1-command.json
+native-build-v1,btf_sha256,7c66972cd6ddffb1e31c9b0726eb9e2a53c7da7919d459847f8c6ce65d77723a,native-build-v1-command.json
+native-build-v1,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,native-build-v1-command.json
+pure-build-v1,image_sha256,bfb78169b59ec11016e3a92487747795dd05d359690d88a35634908be4752ab2,pure-build-v1-command.json
+pure-build-v1,btf_sha256,fb12dcff1b85b624a887c23cec3b7b801196c054fa3fc41cc73978f901d278f8,pure-build-v1-command.json
+pure-build-v1,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,pure-build-v1-command.json
+setup,older WK table,retired; source comparison uses 163930Z,extraction-source-change.json
+setup,in-flight bindings input,zero selected; rejected by expected-function count,extract-originals-current.log
+setup,assembly input,retired during extraction; retried completed stage through open descriptor,extract-originals-assembly.log

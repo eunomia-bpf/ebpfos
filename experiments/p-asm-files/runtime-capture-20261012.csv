@@ -17,7 +17,7 @@ before,_copy_from_user message,error: unlowered x86 assembly: opcode=MOV64ri; ru
 captured,_copy_from_user compiled,True,copy-final-rows.json
 captured,_copy_from_user instructions,36,copy-final-rows.json
 captured,_copy_from_user message,,copy-final-rows.json
-admission,original body gains,WK pending,none measured
+admission,original body gains,0 measured in containing WK scope,none measured
 host,capture controls,15,controls-published/rows.json
 host,old runtime-site controls,15,old-runtime-sites.log
 KVM v1,native cases,1024,differential-v1/native-execution.log
@@ -44,3 +44,7 @@ identity,native BTF,933f2d5485772e797d12e6ea55b524158f68d1a15650434e1981236a3a86
 setup,native source recovery,v1/v2 recovered and verified against recorded hashes,source-recovery.json
 setup,standalone artifact,first catalog attempt lacked plugin entry; registration macro corrected,all-assembly.log
 setup,retired unit index,15372 was derived index; original extracted by name,check-copy.log
+WK containing scope,_copy_from_user compiled,True,docs/history/wk-runs/wk-hubs-20261012T163236428240Z.csv
+WK containing scope,fixed selected-hub compiled delta,1,docs/history/wk-runs/wk-hubs-20261012T163236428240Z.csv
+WK containing scope,fixed selected-hub own-body/closed delta,0/0,docs/history/wk-runs/wk-hubs-20261012T163236428240Z.csv
+WK containing scope,_copy_from_user rejection,pointer arithmetic on mem_or_null,docs/history/wk-runs/wk-hubs-20261012T163236428240Z.csv
