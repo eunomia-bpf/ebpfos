@@ -1,0 +1,218 @@
+kind,function,parameter,baseline,candidate,value,source,notes
+union_argument,LZ4_setStreamDecode,0,,,32,query.tsv,; kernel-src/lib/lz4/lz4_decompress.c
+union_argument,LZ4_decompress_safe_continue,0,,,32,query.tsv,; kernel-src/lib/lz4/lz4_decompress.c
+union_argument,LZ4_decompress_fast_continue,0,,,32,query.tsv,; kernel-src/lib/lz4/lz4_decompress.c
+union_argument,acpi_ex_unlink_mutex,0,,,72,query.tsv,acpi_operand_object; kernel-src/drivers/acpi/acpica/exmutex.c
+union_argument,acpi_ps_init_op,0,,,224,query.tsv,acpi_parse_object; kernel-src/drivers/acpi/acpica/psutils.c
+union_argument,acpi_ps_set_name,0,,,224,query.tsv,acpi_parse_object; kernel-src/drivers/acpi/acpica/psutils.c
+union_argument,acpi_rs_set_resource_length,1,,,56,query.tsv,aml_resource; kernel-src/drivers/acpi/acpica/rsutils.c
+union_argument,acpi_rs_set_resource_header,2,,,56,query.tsv,aml_resource; kernel-src/drivers/acpi/acpica/rsutils.c
+union_argument,acpi_rs_get_resource_source,3,,,56,query.tsv,aml_resource; kernel-src/drivers/acpi/acpica/rsutils.c
+union_argument,acpi_rs_set_resource_source,0,,,56,query.tsv,aml_resource; kernel-src/drivers/acpi/acpica/rsutils.c
+union_argument,acpi_ut_push_generic_state,1,,,80,query.tsv,acpi_generic_state; kernel-src/drivers/acpi/acpica/utstate.c
+union_argument,extract_package,1,,,24,query.tsv,acpi_object; kernel-src/drivers/acpi/battery.c
+union_argument,power_supply_battery_info_get_prop,2,,,8,query.tsv,power_supply_propval; kernel-src/drivers/power/supply/power_supply_core.c
+scoped_parameter_tags,LZ4_setStreamDecode,,[],"[[""arg:nonnull"", 0]]",,scoped-tags.json,
+executable_sections_equal,LZ4_setStreamDecode,,,,true,LZ4_setStreamDecode-isolated/candidate/program.o,
+original_instruction_slots,LZ4_setStreamDecode,,15,,,LZ4_setStreamDecode-isolated/baseline/program.o,
+original_instruction_slots,LZ4_setStreamDecode,,,15,,LZ4_setStreamDecode-isolated/candidate/program.o,
+scoped_parameter_tags,LZ4_decompress_safe_continue,,[],[],,scoped-tags.json,
+executable_sections_equal,LZ4_decompress_safe_continue,,,,true,LZ4_decompress_safe_continue-isolated/candidate/program.o,
+original_instruction_slots,LZ4_decompress_safe_continue,,681,,,LZ4_decompress_safe_continue-isolated/baseline/program.o,
+original_instruction_slots,LZ4_decompress_safe_continue,,,681,,LZ4_decompress_safe_continue-isolated/candidate/program.o,
+scoped_parameter_tags,LZ4_decompress_fast_continue,,[],[],,scoped-tags.json,
+executable_sections_equal,LZ4_decompress_fast_continue,,,,true,LZ4_decompress_fast_continue-isolated/candidate/program.o,
+original_instruction_slots,LZ4_decompress_fast_continue,,606,,,LZ4_decompress_fast_continue-isolated/baseline/program.o,
+original_instruction_slots,LZ4_decompress_fast_continue,,,606,,LZ4_decompress_fast_continue-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_ex_unlink_mutex,,[],[],,scoped-tags.json,
+executable_sections_equal,acpi_ex_unlink_mutex,,,,true,acpi_ex_unlink_mutex-isolated/candidate/program.o,
+original_instruction_slots,acpi_ex_unlink_mutex,,16,,,acpi_ex_unlink_mutex-isolated/baseline/program.o,
+original_instruction_slots,acpi_ex_unlink_mutex,,,16,,acpi_ex_unlink_mutex-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_ps_init_op,,[],[],,scoped-tags.json,
+executable_sections_equal,acpi_ps_init_op,,,,true,acpi_ps_init_op-isolated/candidate/program.o,
+original_instruction_slots,acpi_ps_init_op,,291,,,acpi_ps_init_op-isolated/baseline/program.o,
+original_instruction_slots,acpi_ps_init_op,,,291,,acpi_ps_init_op-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_ps_set_name,,[],"[[""arg:nonnull"", 0]]",,scoped-tags.json,
+executable_sections_equal,acpi_ps_set_name,,,,true,acpi_ps_set_name-isolated/candidate/program.o,
+original_instruction_slots,acpi_ps_set_name,,5,,,acpi_ps_set_name-isolated/baseline/program.o,
+original_instruction_slots,acpi_ps_set_name,,,5,,acpi_ps_set_name-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_rs_set_resource_length,,[],"[[""arg:nonnull"", 1]]",,scoped-tags.json,
+executable_sections_equal,acpi_rs_set_resource_length,,,,true,acpi_rs_set_resource_length-isolated/candidate/program.o,
+original_instruction_slots,acpi_rs_set_resource_length,,44,,,acpi_rs_set_resource_length-isolated/baseline/program.o,
+original_instruction_slots,acpi_rs_set_resource_length,,,44,,acpi_rs_set_resource_length-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_rs_set_resource_header,,[],[],,scoped-tags.json,
+executable_sections_equal,acpi_rs_set_resource_header,,,,true,acpi_rs_set_resource_header-isolated/candidate/program.o,
+original_instruction_slots,acpi_rs_set_resource_header,,22,,,acpi_rs_set_resource_header-isolated/baseline/program.o,
+original_instruction_slots,acpi_rs_set_resource_header,,,22,,acpi_rs_set_resource_header-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_rs_get_resource_source,,"[[""arg:untrusted"", 0]]","[[""arg:untrusted"", 0]]",,scoped-tags.json,
+executable_sections_equal,acpi_rs_get_resource_source,,,,true,acpi_rs_get_resource_source-isolated/candidate/program.o,
+original_instruction_slots,acpi_rs_get_resource_source,,181,,,acpi_rs_get_resource_source-isolated/baseline/program.o,
+original_instruction_slots,acpi_rs_get_resource_source,,,181,,acpi_rs_get_resource_source-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_rs_set_resource_source,,[],[],,scoped-tags.json,
+executable_sections_equal,acpi_rs_set_resource_source,,,,true,acpi_rs_set_resource_source-isolated/candidate/program.o,
+original_instruction_slots,acpi_rs_set_resource_source,,68,,,acpi_rs_set_resource_source-isolated/baseline/program.o,
+original_instruction_slots,acpi_rs_set_resource_source,,,68,,acpi_rs_set_resource_source-isolated/candidate/program.o,
+scoped_parameter_tags,acpi_ut_push_generic_state,,[],[],,scoped-tags.json,
+executable_sections_equal,acpi_ut_push_generic_state,,,,true,acpi_ut_push_generic_state-isolated/candidate/program.o,
+original_instruction_slots,acpi_ut_push_generic_state,,21,,,acpi_ut_push_generic_state-isolated/baseline/program.o,
+original_instruction_slots,acpi_ut_push_generic_state,,,21,,acpi_ut_push_generic_state-isolated/candidate/program.o,
+scoped_parameter_tags,extract_package,,[],[],,scoped-tags.json,
+executable_sections_equal,extract_package,,,,true,extract_package-isolated/candidate/program.o,
+original_instruction_slots,extract_package,,78,,,extract_package-isolated/baseline/program.o,
+original_instruction_slots,extract_package,,,78,,extract_package-isolated/candidate/program.o,
+scoped_parameter_tags,power_supply_battery_info_get_prop,,"[[""arg:untrusted"", 0]]","[[""arg:nonnull"", 2], [""arg:untrusted"", 0]]",,scoped-tags.json,
+executable_sections_equal,power_supply_battery_info_get_prop,,,,true,power_supply_battery_info_get_prop-isolated/candidate/program.o,
+original_instruction_slots,power_supply_battery_info_get_prop,,74,,,power_supply_battery_info_get_prop-isolated/baseline/program.o,
+original_instruction_slots,power_supply_battery_info_get_prop,,,74,,power_supply_battery_info_get_prop-isolated/candidate/program.o,
+completed_WK,LZ4_setStreamDecode,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 invalid mem access 'mem_or_null'
+completed_WK,LZ4_decompress_safe_continue,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R6 invalid mem access 'mem_or_null'
+completed_WK,LZ4_decompress_fast_continue,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R8 invalid mem access 'mem_or_null'
+completed_WK,acpi_ex_unlink_mutex,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 invalid mem access 'mem_or_null'
+completed_WK,acpi_ps_init_op,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R6 invalid mem access 'mem_or_null'
+completed_WK,acpi_ps_set_name,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 invalid mem access 'mem_or_null'
+completed_WK,acpi_rs_set_resource_length,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R2 invalid mem access 'mem_or_null'
+completed_WK,acpi_rs_set_resource_header,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R3 invalid mem access 'mem_or_null'
+completed_WK,acpi_rs_get_resource_source,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 pointer arithmetic with >>= operator prohibited
+completed_WK,acpi_rs_set_resource_source,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+completed_WK,acpi_ut_push_generic_state,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R1 invalid mem access 'mem_or_null'
+completed_WK,extract_package,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R7 invalid mem access 'mem_or_null'
+completed_WK,power_supply_battery_info_get_prop,,rejected,,,results/wk-20261011T210138Z/per-function.jsonl.gz,R6 invalid mem access 'mem_or_null'
+host_control,common_word,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,common_half,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,common_atomic,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,common_volatile,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,nested_word,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,bitfield_alt,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,pointer_bytes,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_view,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_pointer_tail,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_const_tail,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_owned_tail,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,different_alt,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,atomic_address,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,volatile_address,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,partial_address,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,partial_atomic,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,partial_volatile,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_pointer_crossing,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,short_const_touched,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,alias_write,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,alias_atomic,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,alias_volatile,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,alias_clear,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,alias_enum,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_common,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_numeric,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_bitfield,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_atomic,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_volatile,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_read_alias,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,root_forward,0,,true,,root-controls-volatile/typed.o,accepted
+host_control,crossing,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,frozen_alt,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,owned_alt,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,float_alt,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,optional,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,const_root,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,short_owned_touched,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,short_one_past,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,beyond_numeric,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,partial_owned,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,partial_tagged,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,partial_rcu,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,partial_dereferenced,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,owned_pointer_alias,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,tagged_pointer_alias,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,rcu_pointer_alias,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,dereferenced_address,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_only,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_const_union,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_const_root,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_pointer,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_owned,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,alias_outside,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_owned,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_tagged,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_float,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_const,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_optional,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_escape,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_unknown,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_beyond,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_opaque,0,,false,,root-controls-volatile/typed.o,excluded
+host_control,root_dereference,0,,false,,root-controls-volatile/typed.o,excluded
+host_summary,common_union_writers,,,,31,root-controls-volatile/summary.json,
+host_summary,excluded_views,,,,33,root-controls-volatile/summary.json,
+host_summary,identical_executable_bytes,,,,True,root-controls-volatile/summary.json,
+host_summary,atomic_and_volatile_preserved,,,,True,root-controls-volatile/summary.json,
+host_summary,idempotent,,,,True,root-controls-volatile/summary.json,
+host_summary,llvm_nonnull_added,,,,False,root-controls-volatile/summary.json,
+host_summary,stock_admission_claim,,,,False,root-controls-volatile/summary.json,
+host_summary,kvm_execution_claim,,,,False,root-controls-volatile/summary.json,
+host_control,copy_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,volatile_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,incoming,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,nested_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,incoming_followed,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,followed_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,returned_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,selected_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,null_selected,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,joined_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,loop_joined,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,union_bits,1,,true,,pointer-controls-final/typed.o,accepted
+host_control,incoming_owned,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,incoming_type_owned,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,type_owned_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,incoming_returned,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,incoming_escaped,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,incoming_unknown,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,owned_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,outside_owned_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,rcu_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,rcu_null,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,frozen_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,float_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,undeclared_pointer,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,const_record,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,partial_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,optional_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,dereferenced_write,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,escaped_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,unknown_bits,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,mixed_incoming,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,mixed_literal,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,selected_owned,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,selected_write,1,,false,,pointer-controls-final/typed.o,excluded
+host_control,selected_escaped,1,,false,,pointer-controls-final/typed.o,excluded
+host_summary,output_contracts,,,,12,pointer-controls-final/summary.json,
+host_summary,excluded_output_views,,,,24,pointer-controls-final/summary.json,
+host_summary,excluded_atomic_copies,,,,3,pointer-controls-final/summary.json,
+host_summary,volatile_operations_retained,,,,True,pointer-controls-final/summary.json,
+host_summary,idempotent,,,,True,pointer-controls-final/summary.json,
+host_summary,llvm_nonnull_added,,,,False,pointer-controls-final/summary.json,
+host_summary,stock_admission_claim,,,,False,pointer-controls-final/summary.json,
+host_summary,kvm_execution_claim,,,,False,pointer-controls-final/summary.json,
+differential,paired_cases,,,,8192,differential/comparison.json,
+differential,differences,,,,0,differential/comparison.json,
+differential,vcpus,,,,4,differential/comparison.json,
+differential,image_sha256,,,,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,differential/comparison.json,
+differential,native_image_sha256,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json,
+differential,plugin_sha256,,,,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,differential/comparison.json,
+differential,verifier_entry,,,,__wk_btf_7570646174655f756e696f6e,differential/comparison.json,
+differential,distinct_integer_results,,,,52,differential/comparison.json,
+generic_global_admission,update_union,,,admitted,,differential/stock-verifier.log,
+generic_verifier,processed,,,,36,differential/stock-verifier.log,
+generic_verifier,unchanged_budget,,,,1000000,differential/stock-verifier.log,
+guest_completion,native,,,,0,differential/native-kvm.log,
+guest_completion,bpf,,,,0,differential/bpf-kvm.log,
+scope,,,,,617 saved pointer failures queried; 13 union-root originals compiled; no original-body loads,,
+acceptance,,,,pending next containing WK full run,,,Four ABI changes are not four admissions
+initial_failure,baseline_library_pending,,,,,initial-baseline-not-built.log,Scoped compilation started before baseline build completed; corrected only after successful build
+initial_failure,incomplete_union_fixture,,,,,root-controls/source.log,Negative source used an undefined union type; no semantic control reached
+initial_failure,forwarded_numeric_store,,,,,root-controls-final/source.bc,LLVM forwards the stored integer into the separate dereference; the complete union output requirement itself is valid. Final negative retains a volatile pointer reload.
+initial_failure,stale_root_union_expectation,,,,,pointer-controls/typed.o; snapshot/tools/componentizer/idioms/test_union_pointer_slots.py,Existing union_bits test expected the old root exclusion; corrected to the same unowned representation requirement as nested unions
+raw_archive,archive_bytes,,,,20767153,results/v-union-root-20261012/archive.json,
+raw_archive,files,,,,2315,results/v-union-root-20261012/archive.json,
+raw_archive,expanded_bytes,,,,52432672,results/v-union-root-20261012/archive.json,
+raw_archive,sha256,,,,b3f71222bbce8bcbdd93708740778a65a0a5924284b9b9e2c4127263ae224d4d,results/v-union-root-20261012/archive.json,

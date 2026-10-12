@@ -86,6 +86,37 @@ void short_pointer_crossing(struct short_pointer *p) { *(word *)((char *)&p->dat
 void short_one_past(struct short_pointer *p) { p->data.wide.words[2]=1; }
 void optional(struct record *p) { if(p)p->data.left.flags=1; }
 void const_root(const struct record *p) { ((struct record *)p)->data.left.flags=1; }
+union root_numeric { word value; unsigned halves[2]; };
+union root_bits { word value; struct { word low:3, rest:61; } bits; };
+union root_owned { word value; void *pointer __attribute__((btf_decl_tag("owner"))); };
+union root_tagged { word value; void __attribute__((btf_type_tag("kptr"))) *pointer; };
+union root_float { word value; double number; };
+union root_alias { const unsigned reader; unsigned writer; };
+union root_pointer { word integer; void *begin; };
+union opaque;
+extern void unavailable(union root_numeric *);
+union root_numeric *saved_root;
+word root_common(union common *p,word n) { p->left.flags+=n;return p->left.flags; }
+word root_numeric(union root_numeric *p,word n) { p->value^=n;return p->value; }
+word root_bitfield(union root_bits *p,word n) { p->bits.low=n;return p->bits.rest; }
+word root_atomic(union root_numeric *p,word n) { return __atomic_fetch_add(&p->value,n,__ATOMIC_SEQ_CST); }
+word root_volatile(volatile union root_numeric *p,word n) { p->value=n;return p->value; }
+unsigned root_read_alias(union root_alias *p,unsigned n) { p->writer=n;return p->reader; }
+void root_forward(union root_numeric *p,word n) { root_numeric(p,n); }
+void root_owned(union root_owned *p,word n) { p->value=n; }
+void root_tagged(union root_tagged *p,word n) { p->value=n; }
+void root_float(union root_float *p,word n) { p->value=n; }
+void root_const(const union root_numeric *p,word n) { ((union root_numeric *)p)->value=n; }
+void root_optional(union root_numeric *p,word n) { if(p)p->value=n; }
+void root_escape(union root_numeric *p,word n) { p->value=n;saved_root=p; }
+void root_unknown(union root_numeric *p,word n) { p->value=n;unavailable(p); }
+void root_beyond(union root_numeric *p,word n) { ((word *)p)[1]=n; }
+void root_opaque(union opaque *p,word n) { *(word *)p=n; }
+void root_dereference(union root_pointer *p,word n) {
+ p->integer=n;
+ // Retain the pointer reload: forwarding n would test a different address graph.
+ *(word *volatile)*(void *volatile *)&p->begin=1;
+}
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
@@ -103,12 +134,16 @@ def main():
            'pointer_bytes','short_view','short_pointer_tail','short_const_tail','short_owned_tail',
            'different_alt','atomic_address','volatile_address','partial_address',
            'partial_atomic','partial_volatile','short_pointer_crossing',
-           'short_const_touched','alias_write','alias_atomic','alias_volatile','alias_clear','alias_enum')
+           'short_const_touched','alias_write','alias_atomic','alias_volatile','alias_clear','alias_enum',
+           'root_common','root_numeric','root_bitfield','root_atomic','root_volatile',
+           'root_read_alias','root_forward')
  excluded=('crossing','frozen_alt','owned_alt','float_alt',
            'optional','const_root','short_owned_touched',
            'short_one_past','beyond_numeric','partial_owned','partial_tagged','partial_rcu','partial_dereferenced',
            'owned_pointer_alias','tagged_pointer_alias','rcu_pointer_alias','dereferenced_address',
-           'alias_only','alias_const_union','alias_const_root','alias_pointer','alias_owned','alias_outside')
+           'alias_only','alias_const_union','alias_const_root','alias_pointer','alias_owned','alias_outside',
+           'root_owned','root_tagged','root_float','root_const','root_optional','root_escape',
+           'root_unknown','root_beyond','root_opaque','root_dereference')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  before=sections((a.out/'source.o').read_bytes())[1]

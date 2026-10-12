@@ -23,3 +23,11 @@ The September 19 record diagnosed the shape assertion; the [September 20 patch](
 ## Notice it early
 
 When optimization changes a test’s call/body shape, inspect the forbidden effect in both negative and positive cases before classifying the failure. Keep LLVM validity, semantic discrimination and stock admission separate.
+
+The [October 12 root-union controls/CSV](../../experiments/v-verifier/UNION-ROOT-20261012.md)
+initially store an integer then dereference its pointer alias. LLVM forwards
+the integer into that separate dereference, so the root argument's bounded
+output requirement is valid even though the other address remains unproved.
+The corrected negative retains a volatile pointer reload from the union.
+Both source/IR variants and the failed assertion remain in
+`results/v-union-root-20261012/raw.tar.gz`; no unsafe program was executed.

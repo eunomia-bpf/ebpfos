@@ -29,3 +29,9 @@ Identify the producer's last action before choosing a completion signal. Read ev
 ## Related lessons
 
 [Failed producer artifacts](failed-producer-object-retention.md), [generated-cache damage](damaged-generated-cache-output.md), [eager image reads](eager-image-reading-for-selected-functions.md), [materializer name lookup](materializer-method-hid-body-helper.md).
+
+The [October 12 union ABI check/CSV](../../experiments/v-verifier/UNION-ROOT-20261012.md)
+started scoped compilation while its baseline library was still building.
+The missing-library failure precedes the type check. Waiting for successful
+build completion repairs that sequencing error; the initial log and final
+frozen-baseline checks remain in `results/v-union-root-20261012/raw.tar.gz`.

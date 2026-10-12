@@ -200,7 +200,10 @@ inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
       pointer->getSizeInBits()!=argument.getParent()->getParent()->getDataLayout().getPointerSizeInBits(0))return nullptr;
   auto *record=dyn_cast_or_null<DICompositeType>(mutableStorageType(pointer->getBaseType()));
-  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+  // Structs and unions use the same complete-object ABI. The access walk
+  // still checks every intersecting union alternative and source qualifier.
+  if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
+      record->getTag()!=dwarf::DW_TAG_union_type) || record->isForwardDecl() ||
       !record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
   return record;
 }

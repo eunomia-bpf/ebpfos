@@ -92,8 +92,8 @@ def main():
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
     # Closed reads and returned representation bits are supported by the
     # existing saved-cursor ABI; they grant no authority through the output.
-    accepted=('copy_bits','volatile_bits','incoming','nested_bits','incoming_followed','followed_bits','returned_bits','selected_bits','null_selected','joined_bits','loop_joined')
-    excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','outside_owned_bits','rcu_bits','rcu_null','frozen_bits','float_bits','undeclared_pointer','const_record','union_bits','partial_bits','optional_bits','dereferenced_write','escaped_bits','unknown_bits','mixed_incoming','mixed_literal','selected_owned','selected_write','selected_escaped')
+    accepted=('copy_bits','volatile_bits','incoming','nested_bits','incoming_followed','followed_bits','returned_bits','selected_bits','null_selected','joined_bits','loop_joined','union_bits')
+    excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','outside_owned_bits','rcu_bits','rcu_null','frozen_bits','float_bits','undeclared_pointer','const_record','partial_bits','optional_bits','dereferenced_write','escaped_bits','unknown_bits','mixed_incoming','mixed_literal','selected_owned','selected_write','selected_escaped')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name
     ir=run('typed-ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])

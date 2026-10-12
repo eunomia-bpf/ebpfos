@@ -79,6 +79,14 @@ one classifier's negative cannot stand in for every consumer's exclusion.
 - [BPF call ABI](bpf-call-abi.md).
 - [Debug type recovery](debug-type-recovery.md).
 
+The [October 12 root-union writer check/CSV](../../experiments/v-verifier/UNION-ROOT-20261012.md)
+finds a different disagreement between root eligibility and recursive record
+checks: the root accepts only structs while the storage-view proofs already
+cover unions. Sharing those existing proofs restores four output qualifiers;
+all 13 scoped bodies keep identical executable bytes. Root and nested tests
+retain qualifier, ownership, pointer-use and bounds exclusions. WK admission
+is pending; exact tools and failures remain in `results/v-union-root-20261012/raw.tar.gz`.
+
 ## Stored-address ABI recurrence, 2026-10-11
 
 The [stored-address analysis/CSV](../../experiments/v-verifier/STORED-ADDRESS-ABI-20261011.md)
