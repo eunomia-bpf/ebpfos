@@ -490,3 +490,14 @@ objects remains open.
 ```sh
 python3 experiments/rt-component-runtime/run_load.py --out results/rt-compiled-load-NEW
 ```
+
+[Loaded references through quiescence](reference-analysis.md) connects compiled
+loading to the compiled entry publisher and descriptor retirement. Old allocator
+syscalls remain in flight during replacement loading; publication waits for
+their complete drain. Nine loads, eight publications and 272 Linux source calls
+match separate native KVM, with one retained private owned record. Delayed release
+commands refuse after numeric descriptor reuse. Live BusyBox routing remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --references --out results/rt-program-references-NEW
+```

@@ -1,0 +1,13 @@
+run,mode,control_rc,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,diagnostic
+rt-program-references-20261012-01,native,3,,,,,,,,,,shared-map name lookup
+rt-program-references-20261012-01,compiled,,,,,,,,,,,not run
+rt-program-references-20261012-02,native,3,,,,,,,,,,shared-map name lookup
+rt-program-references-20261012-02,compiled,,,,,,,,,,,not run
+rt-program-references-20261012-03,native,0,9,8,272,9,7,7,16,,0,held reference protocol
+rt-program-references-20261012-03,compiled,0,9,8,272,9,7,7,16,,0,held reference protocol
+rt-program-references-20261012-04,native,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression
+rt-program-references-20261012-04,compiled,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression
+rt-program-references-20261012-05,native,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression
+rt-program-references-20261012-05,compiled,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression
+rt-program-references-20261012-06,native,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression
+rt-program-references-20261012-06,compiled,0,9,8,272,9,7,7,16,9,0,failed-load and in-flight regression

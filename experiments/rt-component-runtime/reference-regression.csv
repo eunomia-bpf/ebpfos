@@ -1,0 +1,3 @@
+run,mode,loads,refused_btf,refused_logs,source_calls,retained_old_references,closed_references,failures
+rt-compiled-load-20261012-09,native,8,8,8,128,14,8,0
+rt-compiled-load-20261012-09,compiled,8,8,8,128,14,8,0

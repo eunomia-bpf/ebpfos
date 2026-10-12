@@ -216,3 +216,18 @@ separate native KVM, invalid BTF/log refusal and checked descriptor release.
 This primitive does not drain users or publish code. Complete ELF/BTF
 preparation after handoff, concurrent publication with executable references,
 cross-program direct calls and live BusyBox routing remain open.
+
+`compiled/program.c` retains each loaded descriptor under a distinct load handle.
+Only that prepared reference can be published through the execution writer.
+Detached published references require a complete fresh zero scan of their own
+handle before descriptor release; a current bound reference refuses release.
+Closed, drained removal clears the current entry and closes its descriptor in
+one writer. Delayed management commands retain the handle, so descriptor reuse
+cannot make them own another program. A single cold owner serializes these
+operations and supplies complete membership and external-producer closure.
+[Reference analysis/CSVs](../experiments/rt-component-runtime/reference-analysis.md)
+exercise actual old BPF syscalls during new-code loading, shared private allocator
+state, publication refusal/retry, retirement with a new pending entry and final
+removal. These operations add no instrumentation to ordinary source calls.
+Physical reclamation, complete discovery, independent direct-call patching,
+layout-migration integration and live BusyBox routing remain open.

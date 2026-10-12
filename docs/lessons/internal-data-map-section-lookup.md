@@ -19,6 +19,20 @@ libbpf source and the actual linked-library KVM run.
 
 ## Root cause
 
+The [October 12 RT reference test](../../experiments/rt-component-runtime/reference-analysis.md)
+retains another lookup failure in `results/rt-program-references-20261012-01/`
+and `-02/`. The initial allocator component admits, but preparation of its
+replacement leaves the controller's name-based map search with fd −1 even
+though BTF finds the requested variable. The linked libbpf's `reuse_fd` can
+adopt the kernel map-info display name. The corrected controller retains the
+source map object selected before reuse and reads its actual descriptor after
+preparation; it locates fields through that object's BTF section. Exact old/new
+display names were not captured, so name truncation is not a separately measured
+cause. Run 06 also keeps the diagnostic control in its own data section so a
+whole control-map update never copies the allocator's live source state.
+Separate native/eBPF KVM then matches nine loads, eight publications and 272
+source calls, including held old entries. No map lease or verifier rule changes.
+
 The controller guessed the generated prefix instead of using the API's internal-section lookup. The actual admitted map name was shorter than the guessed name; successful loading did not repair that host lookup.
 
 ## Options and trade-offs
