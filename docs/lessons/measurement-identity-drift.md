@@ -4,6 +4,14 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+SC's [regular clock family check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
+initially used the prepared source inventory as its original denominator:
+21,598 rows include compiler auxiliaries. Rejoining the pre-preparation
+inventory restores exactly 20,965 originals and 1,924 frozen CORE matches.
+The corrected `rank.json.gz` and `rank-scope-correction.json.gz` retain both
+scopes. Reach counts rank work; they do not predict admission or sum across
+the overlapping clock dependencies.
+
 WK's [fifteen-import safe-MSR handoff/CSV](../history/wk-runs/wk-native-msr-handoff-20261012.md)
 finds the same source/image distinction: the pushed pin contains sixteen
 registrations, while P's verified frozen image excludes concurrent CLI and

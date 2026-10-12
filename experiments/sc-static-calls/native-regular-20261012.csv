@@ -1,0 +1,138 @@
+section,item,variant,value,unit,evidence,detail
+identity,kernel_source_base,measured,f48f3ed6b,value,identity.json.gz,
+identity,registration_commit,measured,36c6e2e7763066276fa6fd40bd99b781b2fdfe80,value,identity.json.gz,
+identity,native_entries,measured,18,value,identity.json.gz,
+identity,excluded_from_frozen_image,measured,"[""native_read_msr_safe"", ""__rdmsr (concurrent uncommitted)""]",value,identity.json.gz,
+identity,compiler,measured,LLVM 18.1.3,value,identity.json.gz,
+identity,canonical_ir_sha256,measured,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,value,identity.json.gz,
+identity,image_sha256,measured,8655aaeb5158b11bd9c787576da34db133b3d572538baa046039c664aa438aec,value,identity.json.gz,
+identity,vmlinux_sha256,measured,c90ce33b17f036e1be441d9e5d976d298665fdaa79cf3dba6572538ad53e0cf7,value,identity.json.gz,
+identity,config_sha256,measured,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,value,identity.json.gz,
+identity,native_list_sha256,measured,69388f848c6cdf62297acaa3cfadf1158717d883bac2f50f611bf5dc76cf3a91,value,identity.json.gz,
+identity,original_timekeeping_object_sha256,measured,6a8bcc21ecd9282c21bb324fcc988192efc4749b4e75f23bc8ac5fcf4bbed86f,value,identity.json.gz,
+identity,loader_sha256,measured,ca2f27a557fd37d90d55abf1558523f3edceaafb8a8b03c5759e788daefa809a,value,identity.json.gz,
+identity,wk_stages_source,measured,results/wk-20261012T212637Z/identity.json.gz,value,identity.json.gz,
+identity,kernel_config_change,measured,false,value,identity.json.gz,
+identity,compiler_rules_changed,measured,false,value,identity.json.gz,
+identity,hardware_or_bpf_executed,measured,false,value,identity.json.gz,
+identity,scoped_kvm_cpus,measured,4,value,identity.json.gz,
+identity,scoped_kvm_memory_mb,measured,1024,value,identity.json.gz,
+identity,clamp.so,frozen,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,sha256,identity.json.gz,
+identity,roundtrips.so,frozen,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,sha256,identity.json.gz,
+identity,tables.so,frozen,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,sha256,identity.json.gz,
+identity,types.so,frozen,010a87def8f4127b5de152eacf5708e7e34296f9926c28476fb28e53cad5594b,sha256,identity.json.gz,
+identity,memory.so,frozen,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6,sha256,identity.json.gz,
+identity,returns.so,frozen,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b,sha256,identity.json.gz,
+identity,scalar-switches.so,frozen,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,sha256,identity.json.gz,
+identity,fences.so,frozen,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,sha256,identity.json.gz,
+identity,kop-bindings.so,frozen,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569,sha256,identity.json.gz,
+identity,asm-files.so,frozen,8c88541e10f3ec005c933d7589c6d0a4f790016cd3f01f4380c7a57b6b293afe,sha256,identity.json.gz,
+identity,wide-integers.so,frozen,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,sha256,identity.json.gz,
+identity,loop-counts.so,frozen,dccc8bfa7ffc75148cb36b5b9cc9aff5d62161eae1f0456162e9e9bd02275947,sha256,identity.json.gz,
+identity,cttz.so,frozen,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce,sha256,identity.json.gz,
+identity,bindings.so,frozen,7714b123eb24914beab2565ada0d76dc1db783e02025b7c0fd77543f8dae8bf6,sha256,identity.json.gz,
+identity,arg-packets.so,frozen,e2e7abec795be5dd22d70dfb52ef41e72f0af68d071d3985986962cfac3329f4,sha256,identity.json.gz,
+identity,subprograms.so,frozen,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,sha256,identity.json.gz,
+identity,offsets.so,frozen,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,sha256,identity.json.gz,
+identity,abi.so,frozen,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c,sha256,identity.json.gz,
+identity,induction.so,frozen,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,sha256,identity.json.gz,
+identity,rounded.so,frozen,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,sha256,identity.json.gz,
+identity,bounds.so,frozen,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,sha256,identity.json.gz,
+identity,assembly.so,frozen,f706062809b8fd5206cef49d74ec7adc4f570f3eb4e85342a83d3e233dbe898d,sha256,identity.json.gz,
+identity,identities.so,frozen,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,sha256,identity.json.gz,
+identity,sections.so,frozen,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,sha256,identity.json.gz,
+identity,scaled.so,frozen,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,sha256,identity.json.gz,
+rank scope,core_total,WK212637,1928,functions,rank.json.gz,
+rank scope,core_matched,WK212637,1924,functions,rank.json.gz,
+rank scope,original_total,WK212637,20965,functions,rank.json.gz,
+rank scope,busybox_total,WK212637,1012,functions,rank.json.gz,
+reach,fwnode_property_read_int_array,core_roots,1584,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,fwnode_property_read_int_array,original_roots,14978,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,fwnode_property_read_int_array,busybox_roots,843,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+WK blocker,fwnode_property_read_int_array,compiled roots,12871,functions,results/wk-20261012T212637Z/compiler-checkpoint.json.gz,
+reach,ktime_get_real_ts64,core_roots,1586,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get_real_ts64,original_roots,14974,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get_real_ts64,busybox_roots,845,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+WK blocker,ktime_get_real_ts64,compiled roots,12867,functions,results/wk-20261012T212637Z/compiler-checkpoint.json.gz,
+reach,ktime_get,core_roots,1586,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get,original_roots,14972,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get,busybox_roots,844,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+WK blocker,ktime_get,compiled roots,12866,functions,results/wk-20261012T212637Z/compiler-checkpoint.json.gz,
+reach,ktime_get_ts64,core_roots,1584,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get_ts64,original_roots,14972,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+reach,ktime_get_ts64,busybox_roots,843,functions,rank.json.gz,Overlapping literal graph; no gain predicted
+WK blocker,ktime_get_ts64,compiled roots,12866,functions,results/wk-20261012T212637Z/compiler-checkpoint.json.gz,
+source compiler,__sched_clock_gtod_offset,before,compiled,stage,callers.json.gz,
+source compiler,__sched_clock_gtod_offset,after,compiled,stage,callers.json.gz,
+source compiler,__x64_sys_gettimeofday,before,assembly-requirements,stage,callers.json.gz,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_gettimeofday
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_gettimeofday
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in __x64_sys_gettimeofday at line 2158097468
+"
+source compiler,__x64_sys_gettimeofday,after,assembly-requirements,stage,callers.json.gz,"error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in __x64_sys_gettimeofday
+unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_gettimeofday
+unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in __x64_sys_gettimeofday at line 2158097468
+"
+source compiler,__hrtimer_cb_get_time,before,compiled,stage,callers.json.gz,
+source compiler,__hrtimer_cb_get_time,after,compiled,stage,callers.json.gz,
+source compiler,ktime_get_clock_ts64,before,compiled,stage,callers.json.gz,
+source compiler,ktime_get_clock_ts64,after,compiled,stage,callers.json.gz,
+source compiler,poll_select_set_timeout,before,compiled,stage,callers.json.gz,
+source compiler,poll_select_set_timeout,after,compiled,stage,callers.json.gz,
+source compiler,input_get_timestamp,before,compiled,stage,callers.json.gz,
+source compiler,input_get_timestamp,after,compiled,stage,callers.json.gz,
+KVM,ktime_real_ts64_exact,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,ktime_real_ts64_exact,contracts,8,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_real_ts64_null,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_real_ts64_null,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_real_ts64_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_real_ts64_ordinary_import_filtered,contracts,6,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_real_ts64_readonly,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_real_ts64_readonly,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_real_ts64_short,contracts,-22,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier work,ktime_real_ts64_short,contracts,6,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_regular,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,ktime_regular,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_regular_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_regular_ordinary_import_filtered,contracts,1,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_ts64_exact,contracts,0,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,ktime_ts64_exact,contracts,8,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_ts64_null,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_ts64_null,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_ts64_ordinary_import_filtered,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_ts64_ordinary_import_filtered,contracts,6,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_ts64_readonly,contracts,-13,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,ktime_ts64_readonly,contracts,2,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,ktime_ts64_short,contracts,-22,errno,contracts.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+verifier work,ktime_ts64_short,contracts,6,instructions,contracts.verifiers.tar.gz,unchanged limit 1000000
+KVM,__hrtimer_cb_get_time_after,originals-new,0,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,__hrtimer_cb_get_time_after,originals-new,27,instructions,originals-new.verifiers.tar.gz,unchanged limit 1000000
+KVM,__hrtimer_cb_get_time_before,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,__sched_clock_gtod_offset_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,__sched_clock_gtod_offset_before,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,input_get_timestamp_after,originals-new,-16,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 16, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -16, ""stage"": ""load""}"
+verifier work,input_get_timestamp_after,originals-new,0,instructions,originals-new.verifiers.tar.gz,unchanged limit 1000000
+KVM,input_get_timestamp_before,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,ktime_get_clock_ts64_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,ktime_get_clock_ts64_before,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,poll_select_set_timeout_after,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,poll_select_set_timeout_before,originals-new,-2,errno,originals-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 2, ""executed"": false, ""expected"": ""accept"", ""pass"": false, ""rc"": -2, ""stage"": ""open""}"
+KVM,__hrtimer_cb_get_time,matched-old,-13,errno,matched-old.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+verifier work,__hrtimer_cb_get_time,matched-old,9,instructions,matched-old.verifiers.tar.gz,unchanged limit 1000000
+KVM,__hrtimer_cb_get_time,matched-new,0,errno,matched-new.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+verifier work,__hrtimer_cb_get_time,matched-new,27,instructions,matched-new.verifiers.tar.gz,unchanged limit 1000000
+negative diagnostic,ktime_ts64_null,contracts,True,matched,contract-diagnostics.json.gz,Possibly NULL pointer passed
+negative diagnostic,ktime_ts64_readonly,contracts,True,matched,contract-diagnostics.json.gz,write into map forbidden
+negative diagnostic,ktime_real_ts64_null,contracts,True,matched,contract-diagnostics.json.gz,Possibly NULL pointer passed
+negative diagnostic,ktime_real_ts64_readonly,contracts,True,matched,contract-diagnostics.json.gz,write into map forbidden
+KVM,ktime_real_ts64_exact,contracts-final,0,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+KVM,ktime_real_ts64_null,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_real_ts64_ordinary_import_filtered,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_real_ts64_readonly,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_real_ts64_short,contracts-final,-22,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"
+KVM,ktime_regular,contracts-final,0,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+KVM,ktime_regular_ordinary_import_filtered,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_ts64_exact,contracts-final,0,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 0, ""executed"": false, ""expected"": ""accept"", ""pass"": true, ""rc"": 0, ""stage"": ""load""}"
+KVM,ktime_ts64_null,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_ts64_ordinary_import_filtered,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_ts64_readonly,contracts-final,-13,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 13, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -13, ""stage"": ""load""}"
+KVM,ktime_ts64_short,contracts-final,-22,errno,contracts-final.verifiers.tar.gz,"{""diagnostic_matched"": true, ""errno"": 22, ""executed"": false, ""expected"": ""reject"", ""pass"": true, ""rc"": -22, ""stage"": ""load""}"

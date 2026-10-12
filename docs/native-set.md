@@ -273,6 +273,9 @@ boundaries await their own interface and context selection.
 | APIC write binding | Stock helper/kfunc registry | Register original dispatch: no interface with the selected APIC driver's write operation. |
 | `__const_udelay` | Stock helper/kfunc registry | Register original: no calibrated CPU-delay interface with this loop-count scaling and selected delay implementation. |
 | `ktime_get_with_offset` | `bpf_ktime_get_ns`, `bpf_ktime_get_boot_ns`, `bpf_ktime_get_tai_ns`, coarse clock helper | Register original: normal seqcount-consistent REAL/BOOT/TAI snapshot differs from fast/coarse reads. Actual enum bounds restrict the offset to 0–2. |
+| `ktime_get` | `bpf_ktime_get_ns` | Register original: regular seqcount-consistent monotonic read and suspended-clock warning differ from the helper's NMI-safe fast reader. |
+| `ktime_get_ts64` | Monotonic and coarse clock helpers | Register original: complete normalized monotonic timespec snapshot; scalar-only BTF requires a writable, nonnull 16-byte output. Fast/coarse values do not preserve this snapshot. |
+| `ktime_get_real_ts64` | Boot/TAI/coarse clock helpers | Register original: complete regular realtime snapshot, not another clock domain or a fast/coarse sample; actual BTF requires a writable, nonnull 16-byte output. |
 | `native_read_cr4` | Kernel-read helper / CPU-state kfuncs | Retain and register the original inline body: a memory or shadow-state read does not read the current CPU's CR4. Restore only an exact original source frame. |
 | `native_write_cr4` | Stock helper/kfunc registry | Register the unchanged original envelope, preserving pinned-bit repair/retry/warning; no equivalent CR4 writer. Stock `KF_DESTRUCTIVE` requires `CAP_SYS_BOOT`; original caller CPU/IRQ/shadow obligations remain. |
 | `native_irq_disable` | `bpf_local_irq_save`, `bpf_res_spin_lock_irqsave` | Register the unchanged zero-argument CLI body: stock APIs also write a flags buffer and track saved IRQ state or acquire a lock. Keep `KF_DESTRUCTIVE` and the original caller CPU/IRQ protocol; no IRQ transition is executed in the scoped checks. |
@@ -338,3 +341,11 @@ finds that importing a native function does not materialize its address in
 global data: libbpf skips the emitted data relocation. Emission now refuses
 remaining native data addresses after callback lowering; retention lists remain valid.
 No delay registration or original admission is added by this check.
+
+The [regular clock family check/CSV](../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
+registers these three already-declared readers at `36c6e2e77`, through the
+shared list and unchanged original timekeeping object. The identical original
+hrtimer dispatcher rejects on the fifteen-entry image and loads on the scoped
+eighteen-entry image; twelve output/import controls pass. The source pin also
+contains the previously landed safe-MSR entry, excluded from this frozen image.
+No function execution or WK whole-image gain is claimed.

@@ -53,6 +53,18 @@ CASES = [
     (37, "irq_disable", "accept", ""),
     (37, "irq_disable_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
     (37, "irq_disable_ordinary_import_filtered", "reject", "calling kernel function"),
+    (38, "ktime_regular", "accept", ""),
+    (38, "ktime_regular_ordinary_import_filtered", "reject", "calling kernel function"),
+    (39, "ktime_ts64_exact", "accept", ""),
+    (40, "ktime_ts64_short", "reject", "invalid"),
+    (41, "ktime_ts64_null", "reject", "Possibly NULL pointer passed"),
+    (42, "ktime_ts64_readonly", "reject", "write into map forbidden"),
+    (39, "ktime_ts64_ordinary_import_filtered", "reject", "calling kernel function"),
+    (43, "ktime_real_ts64_exact", "accept", ""),
+    (44, "ktime_real_ts64_short", "reject", "invalid"),
+    (45, "ktime_real_ts64_null", "reject", "Possibly NULL pointer passed"),
+    (46, "ktime_real_ts64_readonly", "reject", "write into map forbidden"),
+    (43, "ktime_real_ts64_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
 def command(argv, **kwargs):

@@ -8,6 +8,17 @@ is created or switched; the failed push log remains in the raw evidence.
 
 A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
 
+SC's [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
+encounters staged U implementation/status changes and uncommitted P prose in
+`native-set.md`. A temporary commit index contains only the owned frozen
+hunks; while holding the shared index lock, its final index preserves every
+foreign entry. The main-branch commit and index comparison are retained in
+`results/sc-native-regular-20261012/parent-publication.json.gz`. No branch,
+worktree or foreign worktree edit is used.
+For new report paths, `update-index --cacheinfo` also needs `--add`; the first
+attempt omits it and stops before committing or installing the shared index.
+`index-add-retry.json.gz` retains that failure and the correction.
+
 ## What happened
 
 WK's [October 12 shared publication repair/CSV](../history/wk-runs/wk-publication-batching-20261012.md)

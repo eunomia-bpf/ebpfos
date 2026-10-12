@@ -9,6 +9,11 @@ struct printk_record;
 enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
 enum tk_offsets { TK_OFFS_REAL, TK_OFFS_BOOT, TK_OFFS_TAI, TK_OFFS_MAX };
 extern long long ktime_get_with_offset(enum tk_offsets);
+struct timespec64 { long long tv_sec; long tv_nsec; };
+extern long long ktime_get(void);
+extern void ktime_get_ts64(struct timespec64 *);
+extern void ktime_get_real_ts64(struct timespec64 *);
+static const struct timespec64 readonly_time = {};
 extern unsigned long native_read_cr4(void);
 extern void native_write_cr4(unsigned long);
 extern void native_irq_disable(void);
@@ -116,6 +121,24 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	native_write_cr4(native_read_cr4());
 #elif CONTROL_CASE == 37
 	native_irq_disable();
+#elif CONTROL_CASE == 38
+	return (int)ktime_get();
+#elif CONTROL_CASE == 39
+	ktime_get_ts64((struct timespec64 *)destination);
+#elif CONTROL_CASE == 40
+	ktime_get_ts64((struct timespec64 *)(destination + 8));
+#elif CONTROL_CASE == 41
+	ktime_get_ts64((struct timespec64 *)0);
+#elif CONTROL_CASE == 42
+	ktime_get_ts64((struct timespec64 *)&readonly_time);
+#elif CONTROL_CASE == 43
+	ktime_get_real_ts64((struct timespec64 *)destination);
+#elif CONTROL_CASE == 44
+	ktime_get_real_ts64((struct timespec64 *)(destination + 8));
+#elif CONTROL_CASE == 45
+	ktime_get_real_ts64((struct timespec64 *)0);
+#elif CONTROL_CASE == 46
+	ktime_get_real_ts64((struct timespec64 *)&readonly_time);
 #else
 #error unknown CONTROL_CASE
 #endif
