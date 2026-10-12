@@ -200,3 +200,13 @@ The proposed boundary is the original complete body behind the user-typed
 fixups and CLAC. Page helpers, user scalar accesses and special context entries
 are separately marked for their real call-site ABI. This is a source review,
 not a new registration, KOperation or KVM result.
+
+The [P BusyBox boundary review/CSV](../../experiments/p-asm-files/native-priority-20261012.md)
+extends that source finding: `__rdgsbase_inactive` is deliberately `noinstr`
+with IRQs disabled while GS is swapped (`process_64.c:157–204`), and
+`hlt_play_dead` is `__noreturn` (`smpboot.c:1478–1485`). A scalar/void BTF
+prototype alone cannot express those entry and continuation requirements.
+Keep the whole original GS window and the terminal CPU-offline context;
+do not register separated SWAPGS calls or add a reachable return after offline
+halt. Source review only; neither interface was newly registered or
+executed.

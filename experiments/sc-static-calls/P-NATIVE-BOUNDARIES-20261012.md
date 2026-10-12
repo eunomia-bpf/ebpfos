@@ -1,5 +1,12 @@
 # P to SC/WK: native assembly boundaries
 
+[BusyBox priority and typed CSV](../p-asm-files/native-priority-20261012.md)
+maps all ten ranked P entries to exact prototypes and smaller original leaves.
+Prioritize pathname/exec user strings. The CSV records closed access/fault
+windows, output spans, saved IRQ state, GS `noinstr` restrictions and the
+nonreturning offline halt. Leaf proposals leave system logic in eBPF; changing
+the current declared entry still requires SC lowering and WK registration.
+
 [Boundary table and source CSV](../p-asm-files/native-boundaries-20261012.md)
 cover hardware and computational assembly under the current
 [native-set stage](../../docs/native-set.md). Use original C prototypes and
