@@ -34,9 +34,9 @@ module assembly until its source effects are indexed; extraction’s later
 deletion is not a proof.
 
 Then APIC read/write under the coordinator's assignment, followed by clock
-read. WK's **compiled** blocker counts are APIC read **12,807**,
-`__const_udelay` **12,803**, APIC write **12,788**, and
-`ktime_get_with_offset` **12,778**. These overlapping counts differ from the
+read. Last completed WK's **compiled** blocker counts are APIC read **12,896**,
+`__const_udelay` **12,892**, APIC write **12,877**, and
+`ktime_get_with_offset` **12,867**. These overlapping counts differ from the
 source table. APIC's boot targets are present; unknown updates/writes and NULL
 remain. Firmware, PMU and generated BPF-program callable fields stay open.
 
@@ -64,6 +64,12 @@ tracepoint/dispatcher key-pointer fields. These absences remain conditional
 on write-path coverage; the query neither suppresses unknown effects nor
 closes the setter's key domain. Native IDs were resolved from this run's ELF,
 not carried from the older scoped image. No compiler, guest or gain.
+
+[Binding-body evidence repair/CSV](BINDING-BODY-EVIDENCE-20261012.md) corrects
+M2's false qualification of declarations and unverified binding helpers.
+Candidate edges remain; a real entry body and same-program auxiliary admission
+receipts are required. Host controls pass, no original admissions or APIC
+closure are claimed. WK remains the sole full-run authority.
 
 Unknown source writers also need attribution before these binding sets can
 close. Rank their own source reach, rather than their number of stores:

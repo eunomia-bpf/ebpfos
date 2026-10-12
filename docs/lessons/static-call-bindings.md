@@ -4,6 +4,17 @@ Linux static-call trampolines are small assembly stubs whose targets change at r
 
 ## What happened
 
+The [October 12 binding-body control/CSV](../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
+finds a reporting error at the same boundary: the census marked a binding
+declaration as defined, and M2 omitted binding helpers from body obligations.
+Three host controls accepted a caller with no entry body or no helper admission
+receipt. Literal declaration status and separate actual auxiliary receipts
+remove those false acceptances while retaining all candidate edges. Forty-three
+Python controls and the existing static-call suite pass; source IR is unchanged.
+Raw: `results/sc-binding-body-evidence-20261012/`. No KVM or original admission
+gain is claimed. A closed target list establishes dependencies, not executable
+entry code or its verifier admission.
+
 On 2026-09-21 [ddecc546](https://github.com/eunomia-bpf/ebpfos/commit/ddecc5465665afc9115630e26d9610cdd8c8d50a) removed the old successor linker's projection of each static call to its currently configured target. Calls stayed routed through the mutable trampoline, so later updates were not frozen out. The patch also distinguished a function slot within a configuration object from a pointer to such an object; its host fixtures covered direct-slot resolution and refusal of opaque addressing. [e671d1a8](https://github.com/eunomia-bpf/ebpfos/commit/e671d1a8786a0a1ad7947a1f61ee44f58988df47) added a non-call address-reference control for `__static_call_update`, keeping it out of call-site discovery. These are committed source/host controls, with no new guest result or raw run named by either commit. The typed native portal and Python runtime generator used then are retired. Today the same Linux mutability is represented by compiled, BTF-typed runtime bindings whose updates republish the verified targets; initial-value projection still fails to preserve the update flow. [Current binding rule](../design.md).
 
 The [SC archive](../history/2026-10-10-sc-static-calls-rounds.md) records 374 static-call entries among unavailable bodies and initializers, update sites and tracepoint registrations. [3ccb12e3](https://github.com/eunomia-bpf/ebpfos/commit/3ccb12e3), 2026-10-07, made static calls runtime bindings. [e9099476](https://github.com/eunomia-bpf/ebpfos/commit/e9099476) corrected dependency claims after typed field targets were traced; [M2 closure history](../history/m2-closure-measurement-rounds.md) retains that correction.

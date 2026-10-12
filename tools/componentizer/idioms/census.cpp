@@ -351,7 +351,9 @@ struct Census : PassInfoMixin<Census> {
         indirect += !ebpfos::bindingComplete(*binding);
       }
       graph.push_back(json::Object{{"function", f.getName()},
-          {"declaration", f.isDeclaration() && !binding}, {"binding", binding != nullptr}, {"callees", strings(direct)},
+          // A closed candidate set is not an executable entry. Publication
+          // must provide the body, and its admission needs its own evidence.
+          {"declaration", f.isDeclaration()}, {"binding", binding != nullptr}, {"callees", strings(direct)},
           {"intrinsics", strings(intrinsic)}, {"indirect_sites", indirect},
           {"assembly_sites", assembly}});
       if (!selected.count(f.getName().str()) && !(wholeKernel && !f.isDeclaration())) continue;

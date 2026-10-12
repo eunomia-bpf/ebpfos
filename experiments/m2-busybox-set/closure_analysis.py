@@ -46,22 +46,28 @@ def historical_status(name, outcomes):
 
 
 def admitted_closures(graph, measurements):
-    """Count source bodies, not probe admissions or independently loaded roots.
+    """Qualify source and generated bodies; source counts use image membership.
 
     Each input is a completed component admission result from stock KVM.
     The producer records which source bodies occur in its verified program;
     the report checks that no original direct dependency was omitted.
     """
     accepted = set()
+    auxiliary = {n for n, row in graph.items()
+                 if row.get('binding') or row.get('compiler_generated')}
     for result in measurements:
         if result['external_native_dependencies'] or result['unresolved_indirect_calls']:
             continue
-        compiled = set(result['compiled_source_functions'])
-        verified = set(result['admitted_source_functions'])
+        # Generated code has the same body obligation as source code. Only
+        # exact auxiliary receipts can qualify compiler-generated graph nodes;
+        # they cannot promote a probe-only original into a source admission.
+        compiled = set(result['compiled_source_functions']) | (
+            set(result.get('compiled_auxiliary_functions', ())) & auxiliary)
+        verified = set(result['admitted_source_functions']) | (
+            set(result.get('admitted_auxiliary_functions', ())) & auxiliary)
         for name in compiled & verified:
             members = closure(graph, name)
-            bodies = {n for n in members if not graph.get(n, {}).get('binding', False)}
-            if not bodies <= compiled & verified:
+            if not members <= compiled & verified:
                 continue
             if any(n not in graph or graph[n]['declaration'] or graph[n]['indirect_sites']
                    for n in members):
@@ -85,7 +91,7 @@ def configured_small_closures(graph,records,image,qualified):
             seen.add(name)
             node=graph.get(name)
             if not node or node['declaration'] or node['indirect_sites']: break
-            if name not in qualified and not node.get('binding', False): missing.add(name)
+            if name not in qualified: missing.add(name)
             if len(missing)>2: break
             work.extend(node['callees'])
         else:
@@ -186,8 +192,7 @@ def analyze(census, roots, outcomes, closure_measurements=()):
                'cycle_or_cycle_dependent': residual,
                'observed_idioms_covered': not requirements and not unavailable and not indirect,
                'closure_compiled_admitted': True if root in qualified else None,
-               'missing_function_proofs': sorted(n for n in members - qualified
-                                                if not graph.get(n, {}).get('binding', False)),
+               'missing_function_proofs': sorted(members - qualified),
                'historical_callees': {n: historical_status(n, outcomes)
                                      for n in sorted(graph.get(root, {}).get('callees', []))}}
         rows.append(row)

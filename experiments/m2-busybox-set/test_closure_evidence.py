@@ -31,6 +31,21 @@ class Evidence(unittest.TestCase):
         result=join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
         self.assertEqual(result[0]['admitted_source_functions'],['leaf','root'])
 
+    def test_generated_helper_receipt_is_separate_from_source_and_probe(self):
+        final=FINAL.replace('root\tleaf\tdirect\n',
+            'root\tgenerated\tdirect\ngenerated\t\tdefinition\ngenerated\tleaf\tdirect\n')
+        result=join(SOURCE,final,{'entry':['entry','root','generated','leaf']},LOG,LOG,SUMMARY)
+        self.assertEqual(result[0]['compiled_source_functions'],['leaf','root'])
+        self.assertEqual(result[0]['admitted_source_functions'],['leaf','root'])
+        self.assertEqual(result[0]['compiled_auxiliary_functions'],['generated'])
+        self.assertEqual(result[0]['admitted_auxiliary_functions'],['generated'])
+        nodes=[{'function':name,'callees':callees,'declaration':False,'indirect_sites':0,
+                'compiler_generated':name=='generated'} for name,callees in
+               [('root',['generated']),('generated',['leaf']),('leaf',[])]]
+        measured=analyze({'call_graph':nodes,'functions':nodes,'image_functions':['root','leaf']},
+                         ['root','leaf'],{},result)
+        self.assertEqual(measured['confirmed_closure_complete'],2)
+
     def test_inlined_source_requires_surviving_instructions_in_verified_owner(self):
         summary={**SUMMARY,'functions':['root'],'compiled':1,'admitted':1,'running':1}
         final=FINAL.replace('root\tleaf\tdirect\n','').replace('leaf\t\tdefinition\n','')

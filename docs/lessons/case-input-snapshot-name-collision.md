@@ -11,6 +11,15 @@ are recurrences; both original records, failures and trade-offs are retained.
 
 ## What happened
 
+SC's [October 12 binding-body control/CSV](../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
+repeats the flat-name collision for files: the census wrote `before-census.json`,
+then the command logger overwrote it with argv/return-code metadata. Reading
+`call_graph` failed with `KeyError`. The failed reader and runner remain in
+`results/sc-binding-body-evidence-20261012/failed-first/`; command records now
+use `.command.json`, preserving the tool's report. The corrected comparison
+passes without changing the source transform or any verifier rule. Distinct
+artifact roles need distinct names, just as input and snapshot fields do.
+
 On 2026-10-10 [81edbafc](https://github.com/eunomia-bpf/ebpfos/commit/81edbafce69de7bb09b1d7f15fd296c1cc198a4c)
 published the two runs below. The data correction was published in
 [2824b61c](https://github.com/eunomia-bpf/ebpfos/commit/2824b61cff8e917f436f808eca759d1fe79bd69b),

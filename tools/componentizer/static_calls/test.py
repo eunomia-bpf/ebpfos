@@ -120,7 +120,7 @@ def main():
         records = graph(out/'lowered.bc')
         assert records['caller']['callees'] == ['__ebpfos_bound_sample']
         entry = records['__ebpfos_bound_sample']
-        assert not entry['declaration'] and not entry['indirect_sites']
+        assert entry['declaration'] and not entry['indirect_sites']
         assert entry['callees'] == ['target_add', 'target_xor']
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'experiments/m2-busybox-set'))
@@ -128,12 +128,13 @@ def main():
         pilot = {'compiled_source_functions': ['caller', 'target_add', 'target_xor'],
                  'admitted_source_functions': ['caller', 'target_add', 'target_xor'],
                  'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
-        assert 'caller' in admitted_closures(records, [pilot])
+        # Candidate bodies do not prove a binding declaration's missing body.
+        assert 'caller' not in admitted_closures(records, [pilot])
         pilot['admitted_source_functions'].remove('target_xor')
         assert 'caller' not in admitted_closures(records, [pilot])
         assert configured_barriers(records, ['caller', 'open_caller']) == {
-            'caller': 'closed_direct_graph_unverified',
-            'open_caller': 'closure_reaches_unresolved_indirect_call'}
+            'caller': 'closure_reaches_unavailable_body',
+            'open_caller': 'closure_reaches_unavailable_body'}
         assert records['__ebpfos_bound_open']['indirect_sites'] == 1
         if args.splitter:
             run([args.splitter.resolve(), '--input', out/'lowered.bc', '--out', out/'units', '--closure'])
@@ -155,6 +156,11 @@ def main():
     assert 'call i64 @target_xor(' in body(bound,'__ebpfos_bound_same')
     assert 'ptr @__ebpfos_bound_same' in bound
     assert 'ptr @__SCT__same' not in bound
+    if args.census:
+        published=graph(out/'bound.bc')
+        assert not published['__ebpfos_bound_sample']['declaration']
+        published_proof={**pilot,'admitted_source_functions':pilot['compiled_source_functions']}
+        assert 'caller' in admitted_closures(published,[published_proof])
     # An indirect analysis after lowering recovers the entry's source BTF
     # contract, rather than looking for a generated FUNC in native BTF.
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),

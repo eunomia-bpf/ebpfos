@@ -139,8 +139,13 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
             raise ValueError('source body absent from verified program (probe-only or omitted dependency)')
         if any(not reachable(source_edges,n)<=present for n in present):
             raise ValueError('source closure omitted')
+        # The complete loaded program also proves actual generated helpers.
+        # Keep them separate so a probe wrapper cannot become a source body.
+        auxiliary = members - source - {entry}
         accepted.append({'compiled_source_functions':sorted(present),
             'admitted_source_functions':sorted(present),
+            'compiled_auxiliary_functions':sorted(auxiliary),
+            'admitted_auxiliary_functions':sorted(auxiliary),
             'external_native_dependencies':[], 'unresolved_indirect_calls':0,
             'entry':entry,'verified_program_functions':sorted(verified),
             'inlined_source_functions':sorted(source & embedded),

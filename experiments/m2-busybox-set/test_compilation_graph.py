@@ -1,7 +1,7 @@
 import copy
 import unittest
 from compilation_graph import combine
-from closure_analysis import admitted_closures, configured_barriers, analyze
+from closure_analysis import admitted_closures, configured_barriers, analyze, configured_small_closures
 
 
 def node(name, callees=(), declaration=False, **extra):
@@ -78,6 +78,33 @@ class GraphJoin(unittest.TestCase):
         self.assertEqual(measured['configured_first_structural_barrier'],
             {'closure_reaches_unavailable_body':1,'no_root_ir_body':1,
              'closed_direct_graph_unverified':1})
+
+    def test_defined_binding_requires_its_actual_body_receipt(self):
+        graph={r['function']:r for r in [node('caller',['binding']),
+            node('binding',['assembly'],binding=True),node('assembly')]}
+        proof={'compiled_source_functions':['caller','assembly'],
+               'admitted_source_functions':['caller','assembly'],
+               'external_native_dependencies':[],'unresolved_indirect_calls':0}
+        self.assertNotIn('caller',admitted_closures(graph,[proof]))
+        compiled={**proof,'compiled_auxiliary_functions':['binding']}
+        self.assertNotIn('caller',admitted_closures(graph,[compiled]))
+        complete={**compiled,'admitted_auxiliary_functions':['binding']}
+        self.assertEqual(admitted_closures(graph,[complete]),{'caller','binding','assembly'})
+        graph['binding']['declaration']=True
+        self.assertNotIn('caller',admitted_closures(graph,[complete]))
+
+    def test_auxiliary_receipts_cannot_qualify_probe_only_source_names(self):
+        graph={r['function']:r for r in [node('caller',['assembly']),node('assembly')]}
+        proof={'compiled_source_functions':['caller'],'admitted_source_functions':['caller'],
+               'compiled_auxiliary_functions':['assembly'],'admitted_auxiliary_functions':['assembly'],
+               'external_native_dependencies':[],'unresolved_indirect_calls':0}
+        self.assertEqual(admitted_closures(graph,[proof]),set())
+
+    def test_missing_binding_body_stays_in_proof_deficits(self):
+        graph={r['function']:r for r in [node('caller',['binding']),
+            node('binding',['assembly'],binding=True),node('assembly')]}
+        rows=configured_small_closures(graph,{},['caller'],{'assembly'})
+        self.assertEqual(rows[0]['missing_function_proofs'],['binding','caller'])
 
 
 if __name__=='__main__':unittest.main()

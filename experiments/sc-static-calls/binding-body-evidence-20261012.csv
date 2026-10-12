@@ -1,0 +1,19 @@
+check,phase,value,detail
+unpublished_entry_false_closure,before,True,existing static-call fixture; diagnostic receipts only
+binding_declaration,before,False,__ebpfos_bound_sample
+defined_binding_missing_receipt,before,True,defined-helper graph control without body receipts
+defined_binding_unverified_receipt,before,True,compiled helper without admission receipt
+defined_binding_complete_receipt,before,True,same-program diagnostic source and auxiliary receipts
+candidate_edges,before,"{""assembly_sites"": 0, ""callees"": [""target_add"", ""target_xor""], ""indirect_sites"": 0}",no target or unknown edge removed
+unpublished_entry_false_closure,after,False,existing static-call fixture; diagnostic receipts only
+binding_declaration,after,True,__ebpfos_bound_sample
+defined_binding_missing_receipt,after,False,defined-helper graph control without body receipts
+defined_binding_unverified_receipt,after,False,compiled helper without admission receipt
+defined_binding_complete_receipt,after,True,same-program diagnostic source and auxiliary receipts
+candidate_edges,after,"{""assembly_sites"": 0, ""callees"": [""target_add"", ""target_xor""], ""indirect_sites"": 0}",no target or unknown edge removed
+published_body,after,True,defined entry remains distinct from candidate metadata
+python_controls,after,43,"all pass; host reporter controls, no KVM"
+input_sha256,bindings,027d9f418043296d6646a23b71b2d7cb3ef713e8f3cc6b67097dcd3e6791d9c6,.build/sc-binding-body-evidence/bindings.so
+input_sha256,before-census,52e4347d6928d4abfa1bca9f32cbf1091194910f863c2555bc741a6071a51e3b,.build/sc-binding-body-evidence/before-census.so
+input_sha256,after-census,d767ef01e76a19425351d9e9bf9d229ce78cbf9ebe16247f1db2a829198f1cb2,.build/sc-binding-body-evidence/after-census.so
+static_call_suite,after,0,existing generic compiler suite exits successfully; no KVM
