@@ -83,7 +83,10 @@ reading input. Three extraction tests, including eight rejection combinations,
 pass. Corrected extraction selects only the actual zone/ring definitions,
 retaining their real calls and original assembly. Those two small units are
 saved separately; no original admission or execution is inferred. The full
-temporary transformed module retires after this analysis and CSV are pushed.
+temporary transformed module and its raw copy retired after analysis/CSV commit
+`2f4447144` was pushed, reclaiming 208,547,701 bytes. The two selected units,
+command logs, counts and hashes remain; `full-preparation-retirement.json.gz`
+records the exact retired paths.
 
 Containing WK `a50c7c3eedf0` precedes this step, with unchanged zone/ring
 nullable-pointer refusals on image `5685a9928bbe`. The next containing WK check

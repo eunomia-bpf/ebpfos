@@ -25,3 +25,4 @@ annotations,added,0,U total1
 identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
 identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
 identity,fixture,d5b2c9559bc15539f6023916243071385b80c5eedd4317b2228b842d2ed390d2,SHA-256
+disk,retired_preparation_bytes,208547701,"full transformed module and its raw copy; after2f4447144 push"
