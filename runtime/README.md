@@ -131,3 +131,14 @@ version, copy count and journal under the same writer reservation. Preparing
 another journal cannot redirect cancellation. The owner archives the finished
 journal with its version before starting another migration; object/reference
 discovery and retirement remain open.
+
+The [migration-runtime handover differential](../experiments/rt-component-runtime/handover-analysis.md)
+replaces the compiled migration engine, generated migrators and their caller
+while preserving its live cursor, journal and three min/max objects. Independent
+compiled execution/drain/link code closes runtime admission. Held calls and
+explicit saved continuations retain the old graph until completion or abort;
+continuations finish while admission is closed. Scalar operation/disposition
+interfaces keep the handover entry independent of the engine's owned layout.
+Eight resident-graph publications and 104 source calls match separate native
+KVM. This replaces the migration portion of the runtime with unchanged runtime
+layouts; replacing the remaining runtime or reclaiming code stays open.

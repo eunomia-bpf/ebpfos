@@ -1,0 +1,107 @@
+run,phase,metric,subject,value,unit,raw
+rt-runtime-handover-20261012-08,runtime_handover,trials,compiled_policy,8,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,runtime_publications,compiled_policy,8,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,source_calls,compiled_policy,104,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,migration_cancellations,compiled_policy,12,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,denials,compiled_policy,128,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,observations,compiled_policy,81,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,failures,compiled_policy,0,count,results/rt-runtime-handover-20261012-08/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,error,admission,0,,results/rt-runtime-handover-20261012-08/compiled/admission.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,programs,admission,4,,results/rt-runtime-handover-20261012-08/compiled/admission.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,log_level,admission,4,,results/rt-runtime-handover-20261012-08/compiled/admission.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,log_capacity,admission,8388608,,results/rt-runtime-handover-20261012-08/compiled/admission.csv.gz
+rt-runtime-handover-20261012-08,runtime_handover,processed_instructions,rt_handover_manager-verifier.log.gz,949,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_handover_manager-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,instruction_limit,rt_handover_manager-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_handover_manager-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,processed_instructions,rt_handover_worker-verifier.log.gz,32595,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_handover_worker-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,instruction_limit,rt_handover_worker-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_handover_worker-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,processed_instructions,rt_layout_manager-verifier.log.gz,3399,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_layout_manager-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,instruction_limit,rt_layout_manager-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_layout_manager-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,processed_instructions,rt_layout_worker-verifier.log.gz,5766,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_layout_worker-verifier.log.gz
+rt-runtime-handover-20261012-08,runtime_handover,instruction_limit,rt_layout_worker-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-08/compiled/rt_layout_worker-verifier.log.gz
+rt-runtime-handover-20261012-07,layout_regression,trials,compiled_policy,8,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,publications,compiled_policy,8,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,observations,compiled_policy,97,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,source_calls,compiled_policy,112,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,copy_and_publication_aborts,compiled_policy,16,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,inverse_refusals,compiled_policy,4,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,denials,compiled_policy,256,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,failures,compiled_policy,0,count,results/rt-runtime-handover-20261012-07/compiled/verdict.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,error,admission,0,,results/rt-runtime-handover-20261012-07/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,programs,admission,2,,results/rt-runtime-handover-20261012-07/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,log_level,admission,4,,results/rt-runtime-handover-20261012-07/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,log_capacity,admission,8388608,,results/rt-runtime-handover-20261012-07/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,layout_regression,processed_instructions,rt_layout_manager-verifier.log.gz,7880,instructions,results/rt-runtime-handover-20261012-07/compiled/rt_layout_manager-verifier.log.gz
+rt-runtime-handover-20261012-07,layout_regression,instruction_limit,rt_layout_manager-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-07/compiled/rt_layout_manager-verifier.log.gz
+rt-runtime-handover-20261012-07,layout_regression,processed_instructions,rt_layout_worker-verifier.log.gz,5766,instructions,results/rt-runtime-handover-20261012-07/compiled/rt_layout_worker-verifier.log.gz
+rt-runtime-handover-20261012-07,layout_regression,instruction_limit,rt_layout_worker-verifier.log.gz,1000000,instructions,results/rt-runtime-handover-20261012-07/compiled/rt_layout_worker-verifier.log.gz
+rt-runtime-handover-20261012-08,closure,independent_manager_functions,lowered_handover,6,functions,results/rt-runtime-handover-20261012-08/caller.ll.gz
+rt-runtime-handover-20261012-08,closure,changing_implementation_calls,handover_manager,0,calls,results/rt-runtime-handover-20261012-08/caller.ll.gz
+rt-runtime-handover-20261012-08,typed_link,owned_domain_version,migration_domain,2230cb4899c3305f8fa4a2f95d3f937c090e2c0cdf2f7f9c77bb4db0b90d2b2d,sha256,results/rt-runtime-handover-20261012-08/contract-rt1.json.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,min:1,5,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,min:1,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,min:1,10,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,min:1,16,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,min:1,1573,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,min:1,6954,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,min:1,20,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,max:1,5,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,max:1,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,max:1,17,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,max:1,4,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,max:1,1573,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,max:1,6954,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,max:1,20,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,min:2,5,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,min:2,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,min:2,31,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,min:2,18,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,min:2,1573,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,min:2,6954,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,min:2,20,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,max:2,5,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,max:2,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,max:2,37,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,max:2,11,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,max:2,1573,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,max:2,6954,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,max:2,20,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,runtime:1,7,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,runtime:1,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,runtime:1,154,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,runtime:1,5,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,runtime:1,5426,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,runtime:1,36489,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,runtime:1,26,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,program_id,runtime:2,7,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,btf_id,runtime:2,13,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_btf_id,runtime:2,155,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,function_index,runtime:2,19,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,instructions,runtime:2,5426,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_bytes,runtime:2,36489,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,resident_code,jit_functions,runtime:2,26,count,results/rt-runtime-handover-20261012-08/compiled/export.csv.gz
+rt-runtime-handover-20261012-08,timing,min,native:publication_ns,60,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,median,native:publication_ns,65.0,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,max,native:publication_ns,90,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,min,native:close_to_publication_ns,258707,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,median,native:close_to_publication_ns,426162.0,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,max,native:close_to_publication_ns,611120,ns,results/rt-runtime-handover-20261012-08/native/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,min,compiled:publication_ns,300,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,median,compiled:publication_ns,310.0,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,max,compiled:publication_ns,350,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,min,compiled:close_to_publication_ns,269835,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,median,compiled:close_to_publication_ns,410363.0,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-08,timing,max,compiled:close_to_publication_ns,545661,ns,results/rt-runtime-handover-20261012-08/compiled/timings.csv.gz
+rt-runtime-handover-20261012-01,attempt,failure,runner,RuntimeError: typed-elf-link: incompatible prototype or type version: rt1_rt_runtime_driver,,results/rt-runtime-handover-20261012-01/failure.log.gz
+rt-runtime-handover-20261012-01,attempt,failure,typed-elf-link,incompatible prototype or type version: rt1_rt_runtime_driver,,results/rt-runtime-handover-20261012-01/typed-elf-link.log.gz
+rt-runtime-handover-20261012-02,attempt,failure,runner,RuntimeError: typed-elf-link: incompatible prototype or type version: rt1_rt_runtime_driver,,results/rt-runtime-handover-20261012-02/failure.log.gz
+rt-runtime-handover-20261012-02,attempt,failure,typed-elf-link,incompatible prototype or type version: rt1_rt_runtime_driver,,results/rt-runtime-handover-20261012-02/typed-elf-link.log.gz
+rt-runtime-handover-20261012-03,attempt,failure,runner,RuntimeError: typed-elf-link: incompatible prototype or type version: rt_migrate_forward,,results/rt-runtime-handover-20261012-03/failure.log.gz
+rt-runtime-handover-20261012-03,attempt,failure,typed-elf-link,incompatible prototype or type version: rt_migrate_forward,,results/rt-runtime-handover-20261012-03/typed-elf-link.log.gz
+rt-runtime-handover-20261012-04,attempt,failure,runner,RuntimeError: typed-elf-link: libbpf: failed to find BTF info for global/extern symbol 'rt_handover_data',,results/rt-runtime-handover-20261012-04/failure.log.gz
+rt-runtime-handover-20261012-04,attempt,failure,typed-elf-link,libbpf: failed to find BTF info for global/extern symbol 'rt_handover_data',,results/rt-runtime-handover-20261012-04/typed-elf-link.log.gz
+rt-runtime-handover-20261012-05,attempt,failure,runner,RuntimeError: native controller failed,,results/rt-runtime-handover-20261012-05/failure.log.gz
+rt-runtime-handover-20261012-06,attempt,load_result,admission,0,errno,results/rt-runtime-handover-20261012-06/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,attempt,load_result,admission,0,errno,results/rt-runtime-handover-20261012-07/compiled/admission.csv.gz
+rt-runtime-handover-20261012-07,global_binding,link_result,matching,0,status,results/rt-runtime-handover-20261012-07/global-controls.json.gz
+rt-runtime-handover-20261012-07,global_binding,link_result,reordered,1,status,results/rt-runtime-handover-20261012-07/global-controls.json.gz
+rt-runtime-handover-20261012-08,context,image_sha256,l1,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,sha256,results/rt-runtime-handover-20261012-08/context.json.gz

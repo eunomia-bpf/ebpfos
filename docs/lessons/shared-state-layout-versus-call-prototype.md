@@ -123,3 +123,23 @@ to the contract tool. Both failures are retained and repaired before guest claim
 This covers named integer fields and equal-size local construction, not arbitrary
 allocation changes, escaped references, concurrent atomic transformations or a
 complete type-user census. Existing design/switching obligations own the rule.
+
+
+## Component data declarations were absent from BTF, October 12
+
+[RT's separately emitted migration variants](../../experiments/rt-component-runtime/handover-analysis.md)
+first refused callable linking: the read-only request definition used a byte
+memory ABI while the external declaration retained a record pointer. A scalar
+operation interface carries exactly the value that caller needs. Generated
+migrators join the engine/caller closure so their physical memory ABI is prepared
+together. This does not change any ordinary Linux function interface.
+
+Linking then reached an actual shared global but refused because its external
+symbol had no BTF variable record. The C++ ELF preparation pass now emits the
+external variable from a retained complete source record whose by-value layout
+matches the IR. It creates no definition or private storage. Standard libbpf
+binds the matching actual global and refuses an equal-size declaration with
+reordered member names. Four syscall roots admit and execute against that one
+storage domain. Runtime publication compares the actual migration entry's BTF,
+including the owned domain version, as well as typed caller links. This is scoped
+to the supported source descriptions, not discovery of arbitrary global users.

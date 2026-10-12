@@ -265,3 +265,28 @@ python3 experiments/rt-component-runtime/extract_owned_journal.py \
 repaired runtime. Its actual source and compiler inputs are retained in run 03.
 The runner defaults now use the retained packed-reorder compiler and selected
 IR because the earlier boundary/compiler directories were archived.
+
+
+The [migration-runtime handover measurement](handover-analysis.md) replaces the
+already admitted migration engine and its complete generated-migrator/caller
+closure. Its cursor, journal and source objects remain live across the update.
+Independent compiled entry/drain/link code accounts for held calls and explicit
+saved migration continuations; both block replacement, and continuations finish
+or cancel through their original graph while admission stays closed. New entries
+reach the replacement graph. Eight publications, 81 complete observations and
+104 Linux calls match in separate native/eBPF KVM guests. The runtime layouts
+stay unchanged; other runtime dependencies and code retirement remain open.
+[Key data](handover.csv) and [all storage](handover-storage.csv) retain the result.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --runtime-handover \
+  --reorder-layout --out results/rt-handover-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout \
+  --global-import-controls --out results/rt-handover-regression-NEW
+python3 experiments/rt-component-runtime/extract_handover.py \
+  --run results/rt-handover-NEW --regression results/rt-handover-regression-NEW
+```
+
+The handover runner also checks real external-data ELF imports: a matching
+record binds; an equal-size reordered record refuses before loading. Canonical
+inputs remain in place and the two runtime variants use the same actual storage.

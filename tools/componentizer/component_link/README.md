@@ -26,6 +26,16 @@ and publication linker. After lowering, `ebpfos-component-elf` makes callable
 BTF names agree with ELF symbols while preserving types, annotations and
 debug scopes. On BPF targets it removes the native unwind-table attribute,
 whose `.eh_frame` section the standard BPF linker cannot relocate.
+For used external record globals lacking a debug variable, the pass now emits
+an external BTF variable from the retained complete source declaration. The
+record's by-value integer/array layout must match the IR; absent or unsupported
+descriptions remain unbound. Clang's `-fno-eliminate-unused-debug-types` retains
+these declarations when compiling component providers. Storage stays in its
+single actual definition. Standard libbpf linking checks the imported record;
+an equal-size declaration with reordered members refuses. The
+[runtime handover differential](../../../experiments/rt-component-runtime/handover-analysis.md)
+records the missing-variable failure, actual shared-state execution and the
+matching/reordered shared-data controls.
 `elf-link OUTPUT.o INPUT.o INPUT.o ...` matches every external function to
 one compiled global definition using this project's canonical BTF prototype
 and interface type versions, then calls libbpf's ordinary ELF linker. The

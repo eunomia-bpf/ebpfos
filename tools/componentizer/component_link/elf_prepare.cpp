@@ -2,12 +2,87 @@
 // Prepare BPF objects for libbpf's ordinary ELF linker.
 #include "../debug_linkage.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugInfo.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/Support/ErrorHandling.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 namespace {
+// Clang can omit debug variables for external globals even when their source
+// record types are retained. libbpf requires an actual BTF extern VAR to bind
+// shared storage. Reuse the declaration's complete source type, after checking
+// its by-value layout against the IR; never infer member names from addresses.
+static llvm::DIType *unqualified(llvm::DIType *type) {
+ while (auto *derived=llvm::dyn_cast_or_null<llvm::DIDerivedType>(type)) {
+  unsigned tag=derived->getTag();
+  if(tag!=llvm::dwarf::DW_TAG_typedef && tag!=llvm::dwarf::DW_TAG_const_type &&
+     tag!=llvm::dwarf::DW_TAG_volatile_type && tag!=llvm::dwarf::DW_TAG_restrict_type)break;
+  type=derived->getBaseType();
+ }
+ return type;
+}
+static bool matches(llvm::Type *ir,llvm::DIType *description,const llvm::DataLayout &layout) {
+ auto *type=unqualified(description);
+ if(!type || !ir->isSized() || type->getSizeInBits()!=layout.getTypeAllocSizeInBits(ir))return false;
+ if(auto *integer=llvm::dyn_cast<llvm::IntegerType>(ir)) {
+  auto *basic=llvm::dyn_cast<llvm::DIBasicType>(type);
+  return basic && integer->getBitWidth()==basic->getSizeInBits() &&
+   (basic->getEncoding()==llvm::dwarf::DW_ATE_signed || basic->getEncoding()==llvm::dwarf::DW_ATE_unsigned ||
+    basic->getEncoding()==llvm::dwarf::DW_ATE_signed_char || basic->getEncoding()==llvm::dwarf::DW_ATE_unsigned_char);
+ }
+ auto *record=llvm::dyn_cast<llvm::DICompositeType>(type);if(!record || record->isForwardDecl())return false;
+ if(auto *array=llvm::dyn_cast<llvm::ArrayType>(ir))
+  return record->getTag()==llvm::dwarf::DW_TAG_array_type && matches(array->getElementType(),record->getBaseType(),layout);
+ auto *structure=llvm::dyn_cast<llvm::StructType>(ir);
+ if(!structure || record->getTag()!=llvm::dwarf::DW_TAG_structure_type)return false;
+ auto *shape=layout.getStructLayout(structure);unsigned index=0;
+ for(auto *node:record->getElements()) {
+  auto *member=llvm::dyn_cast<llvm::DIDerivedType>(node);
+  if(!member || member->getTag()!=llvm::dwarf::DW_TAG_member || index>=structure->getNumElements() ||
+     member->isBitField() || member->getOffsetInBits()!=shape->getElementOffsetInBits(index) ||
+     !matches(structure->getElementType(index),member->getBaseType(),layout))return false;
+  ++index;
+ }
+ return index==structure->getNumElements();
+}
+static unsigned externalGlobals(llvm::Module &module) {
+ llvm::DebugInfoFinder finder;finder.processModule(module);
+ if(finder.compile_unit_count()==0)return 0;
+ llvm::DIBuilder debug(module,true);auto *unit=*finder.compile_units().begin();unsigned count=0;
+ for(auto &global:module.globals()) {
+  llvm::SmallVector<llvm::DIGlobalVariableExpression *,1> descriptions;global.getDebugInfo(descriptions);
+  if(!global.isDeclaration() || global.use_empty() || !descriptions.empty())continue;
+  auto *storage=llvm::dyn_cast<llvm::StructType>(global.getValueType());
+  if(!storage || !storage->hasName())continue;
+  auto name=storage->getName();if(!name.consume_front("struct."))continue;
+  llvm::DICompositeType *selected=nullptr;
+  for(auto *candidate:finder.types()) {
+   auto *record=llvm::dyn_cast<llvm::DICompositeType>(candidate);
+   if(!record || record->getName()!=name || !matches(storage,record,module.getDataLayout()))continue;
+   // Repeated CUs may describe one declaration. Do not silently choose between
+   // declarations with different source member names at the same offsets.
+   if(selected && selected!=record) {
+    auto a=selected->getElements(),b=record->getElements();
+    if(a.size()!=b.size())llvm::report_fatal_error("ambiguous external data declaration");
+    for(unsigned i=0;i<a.size();++i) {
+     auto *left=llvm::cast<llvm::DIDerivedType>(a[i]),*right=llvm::cast<llvm::DIDerivedType>(b[i]);
+     if(left->getName()!=right->getName())llvm::report_fatal_error("ambiguous external data members");
+    }
+   }
+   selected=record;
+  }
+  if(!selected)continue; // Unsupported/missing declarations still refuse linking.
+  auto *variable=debug.createGlobalVariableExpression(unit,global.getName(),global.getName(),selected->getFile(),
+    selected->getLine(),selected,false,false,debug.createExpression(),nullptr,nullptr,
+    global.getAlign().valueOrOne().value()*8);
+  global.addDebugInfo(variable);++count;
+ }
+ debug.finalize();return count;
+}
 struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
-  bool changed = false;
+  bool changed = externalGlobals(module)!=0;
   for (auto &function : module) {
    // Native unwind records describe neither BPF instructions nor JIT frames.
    // libbpf ignores them on load and cannot relocate them during static link.

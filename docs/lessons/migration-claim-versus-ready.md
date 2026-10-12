@@ -1078,3 +1078,23 @@ discipline, generated continuations, actual workqueue drain, whole-call
 quiescence and code retirement remain open. Counts are diagnostic, not a product
 per-call charge. This extends the existing publication/access trap; no compiler,
 kernel or verifier rule changes. Safety remains in design.md.
+
+
+## Replacing a runtime with an unfinished migration, October 12
+
+[RT's migration-runtime handover](../../experiments/rt-component-runtime/handover-analysis.md)
+returns from a compiled prefix after copying one real min/max object. Two more
+copies and publication remain pending. An independent execution record retains
+the selected runtime as a saved continuation. Closing new admission refuses
+replacement while that record remains; resuming it reaches the same compiled
+runtime and finishes the migration without reopening admission for new callers.
+A held whole-call prefix follows the same drain boundary.
+
+Eight resident runtime publications, twelve migration cancellations and 104
+original Linux calls match in separate native/eBPF KVM guests. Cancellation
+retains current source work, and new entry after publication reaches the new
+runtime. Scalar operation/disposition values keep the independent entry code
+from reading the engine's owned layout. The recorded continuation is an explicit
+migration restart point, not a saved arbitrary task stack. Runtime layouts stay
+unchanged; other runtime dependencies, all-context holders and retirement remain
+open. Existing design safety owns these obligations; no new rule is added.

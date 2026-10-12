@@ -64,6 +64,8 @@ SEC("syscall") int rt_layout_worker(const struct rt_layout_request *request)
  ctx.result=-11;fixture_loop(8388608,leave,&ctx,0);
  return ctx.result?ctx.result:result;
 }
+/* Migration callers are replaced by the separately compiled runtime drivers. */
+#ifndef RT_LAYOUT_HANDOVER
 static int archive_journal(int result)
 {
  if(rt_layout_control_data.domain.cursor.phase==EBPFOS_MIGRATION_ABORTED ||
@@ -117,6 +119,7 @@ static int copy_object(unsigned int slot,unsigned int seed)
   if(error)return abort_migration(error);
   return ebpfos_migration_advance(cursor,cursor->token,slot);
 }
+#endif
 SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
 {
  unsigned int operation=request->operation,slot=request->slot,seed=request->seed;
@@ -143,6 +146,7 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
  if(operation==9){if(slot>1)return -22;
   return ebpfos_execution_remove_effects(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,&rt_layout_control_data.scan,
    &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain.exports);}
+ #ifndef RT_LAYOUT_HANDOVER
  if(operation==20)return begin_migration();
  if(operation==21)return copy_object(slot,seed);
  if(operation==22){if(slot>1)return -22;
@@ -183,6 +187,7 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
  }
  if(operation==24)return ebpfos_migration_advance(&rt_layout_control_data.domain.cursor,
   rt_layout_control_data.domain.cursor.token+2,slot);
+ #endif
  if(operation==25){
   __sync_lock_test_and_set(&rt_layout_control_data.waiting,0);
   for(unsigned int i=0;i<3;++i)__sync_lock_test_and_set(&rt_layout_control_data.released[i],0);
