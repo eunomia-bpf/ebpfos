@@ -2489,7 +2489,17 @@ struct Lower:PassInfoMixin<Lower> {
     SmallVector<Constant *> table;
     unsigned lowered=0,blocked=0;json::Array bindingRows;
     SmallVector<std::pair<Function *,Function *>> references;
+    SmallVector<StringRef> metadataKinds;c.getMDKindNames(metadataKinds);
+    unsigned nativeEntryKind=~0U;
+    for(unsigned kind=0;kind<metadataKinds.size();++kind)
+      if(metadataKinds[kind]=="ebpfos.native.entry")nativeEntryKind=kind;
     for(auto &[key,b]:a.bindings) {
+      // A declared native trampoline keeps Linux's original mutable binding
+      // behind its checked kfunc import. Do not recreate a compiled binding
+      // entry over that external call or rewrite its function references.
+      // Numeric lookup leaves modules without the native marker unchanged.
+      if(b.tramp && b.tramp->isDeclaration() && b.tramp->getSection()==".ksyms" &&
+          nativeEntryKind!=~0U && b.tramp->getMetadata(nativeEntryKind))continue;
       if(b.tramp)excluded->addOperand(MDNode::get(c,MDString::get(c,b.tramp->getName())));
       if(!abiPrototype(a,b)){blocked+=b.calls.size();continue;}
       auto *entry=Function::Create(b.tramp->getFunctionType(),GlobalValue::ExternalLinkage,

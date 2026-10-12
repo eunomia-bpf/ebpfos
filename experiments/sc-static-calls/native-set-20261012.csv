@@ -1,0 +1,110 @@
+kind,run,function_or_rule,expected,result,rc,processed,check_pass,wk_115821_admitted,executed,detail,evidence
+KVM load,first,apic_read_aligned,accept,admitted,0,4,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:apic_read_aligned.verifier
+KVM load,first,apic_read_outside_page,reject,rejected,-13,2,True,,False,arg#0 scalar exceeds declared maximum 4092,results/sc-native-set-20261012/first.verifiers.tar.gz:apic_read_outside_page.verifier
+KVM load,first,apic_write_aligned,accept,admitted,0,5,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:apic_write_aligned.verifier
+KVM load,first,apic_write_misaligned,reject,rejected,-13,3,True,,False,arg#0 scalar is not aligned to 16,results/sc-native-set-20261012/first.verifiers.tar.gz:apic_write_misaligned.verifier
+KVM load,first,kernel_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:kernel_empty_null.verifier
+KVM load,first,kernel_exact,accept,admitted,0,13,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:kernel_exact.verifier
+KVM load,first,kernel_nonempty_null,reject,rejected,-13,7,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/first.verifiers.tar.gz:kernel_nonempty_null.verifier
+KVM load,first,kernel_short_destination,reject,rejected,-22,11,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:kernel_short_destination.verifier
+KVM load,first,ordinary_import_filtered,reject,rejected,-13,2,True,,False,calling kernel function __SCT__apic_call_read is not allowed,results/sc-native-set-20261012/first.verifiers.tar.gz:ordinary_import_filtered.verifier
+KVM load,first,original_lapic_get_maxlvt,accept,admitted,0,7,True,False,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:original_lapic_get_maxlvt.verifier
+KVM load,first,original_lapic_next_event,accept,admitted,0,11,True,False,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:original_lapic_next_event.verifier
+KVM load,first,original_prb_read_valid,reject,rejected,-22,11,True,True,False,R1 must be referenced or trusted,results/sc-native-set-20261012/first.verifiers.tar.gz:original_prb_read_valid.verifier
+KVM load,first,ringbuffer_native_global_untrusted,reject,not_checked,-22,,False,,False,libbpf: native BTF VAR absent; trust check not reached,results/sc-native-set-20261012/first.verifiers.tar.gz:ringbuffer_native_global_untrusted.verifier
+KVM load,first,ringbuffer_null,reject,rejected,-13,7,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/first.verifiers.tar.gz:ringbuffer_null.verifier
+KVM load,first,user_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:user_empty_null.verifier
+KVM load,first,user_exact,accept,admitted,0,10,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:user_exact.verifier
+KVM load,first,user_kernel_address,reject,rejected,-13,11,True,,False,arg#1 address has incompatible address space,results/sc-native-set-20261012/first.verifiers.tar.gz:user_kernel_address.verifier
+KVM load,first,user_nonempty_null,reject,rejected,-13,4,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/first.verifiers.tar.gz:user_nonempty_null.verifier
+KVM load,first,user_nonsleepable,reject,not_checked,-22,,False,,False,SYSCALL rejected before kfunc sleepability check,results/sc-native-set-20261012/first.verifiers.tar.gz:user_nonsleepable.verifier
+KVM load,first,user_short_destination,reject,rejected,-22,8,True,,False,,results/sc-native-set-20261012/first.verifiers.tar.gz:user_short_destination.verifier
+KVM load,first,zone_native_global_untrusted,reject,not_checked,-22,,False,,False,libbpf: native BTF VAR absent; trust check not reached,results/sc-native-set-20261012/first.verifiers.tar.gz:zone_native_global_untrusted.verifier
+KVM load,first,zone_null,reject,rejected,-13,4,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/first.verifiers.tar.gz:zone_null.verifier
+KVM load,final,apic_read_aligned,accept,admitted,0,4,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:apic_read_aligned.verifier
+KVM load,final,apic_read_outside_page,reject,rejected,-13,2,True,,False,arg#0 scalar exceeds declared maximum 4092,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:apic_read_outside_page.verifier
+KVM load,final,apic_write_aligned,accept,admitted,0,5,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:apic_write_aligned.verifier
+KVM load,final,apic_write_misaligned,reject,rejected,-13,3,True,,False,arg#0 scalar is not aligned to 16,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:apic_write_misaligned.verifier
+KVM load,final,kernel_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:kernel_empty_null.verifier
+KVM load,final,kernel_exact,accept,admitted,0,13,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:kernel_exact.verifier
+KVM load,final,kernel_nonempty_null,reject,rejected,-13,7,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:kernel_nonempty_null.verifier
+KVM load,final,kernel_short_destination,reject,rejected,-22,11,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:kernel_short_destination.verifier
+KVM load,final,ordinary_import_filtered,reject,rejected,-13,2,True,,False,calling kernel function __SCT__apic_call_read is not allowed,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:ordinary_import_filtered.verifier
+KVM load,final,original_lapic_get_maxlvt,accept,admitted,0,7,True,False,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:original_lapic_get_maxlvt.verifier
+KVM load,final,original_lapic_next_event,accept,admitted,0,11,True,False,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:original_lapic_next_event.verifier
+KVM load,final,original_prb_read_valid,reject,rejected,-22,11,True,True,False,R1 must be referenced or trusted,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:original_prb_read_valid.verifier
+KVM load,final,ringbuffer_null,reject,rejected,-13,7,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:ringbuffer_null.verifier
+KVM load,final,user_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:user_empty_null.verifier
+KVM load,final,user_exact,accept,admitted,0,10,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:user_exact.verifier
+KVM load,final,user_kernel_address,reject,rejected,-13,11,True,,False,arg#1 address has incompatible address space,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:user_kernel_address.verifier
+KVM load,final,user_nonempty_null,reject,rejected,-13,4,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:user_nonempty_null.verifier
+KVM load,final,user_short_destination,reject,rejected,-22,8,True,,False,,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:user_short_destination.verifier
+KVM load,final,zone_null,reject,rejected,-13,4,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/final.verifiers.recovered.tar.gz:zone_null.verifier
+KVM load,original-copy,original_get_timespec64,accept,rejected,-22,3,False,False,False,arg#1 has incompatible address space,results/sc-native-set-20261012/original-copy.verifiers.tar.gz:original_get_timespec64.verifier
+KVM load,original-copy,original_romsignature,accept,admitted,0,26,True,False,False,,results/sc-native-set-20261012/original-copy.verifiers.tar.gz:original_romsignature.verifier
+KVM load,timespec-address,original_get_timespec64,accept,admitted,0,23,True,False,False,,results/sc-native-set-20261012/timespec-address.verifiers.tar.gz:original_get_timespec64.verifier
+KVM load,transport,apic_read_aligned,accept,admitted,0,4,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:apic_read_aligned.verifier
+KVM load,transport,apic_read_outside_page,reject,rejected,-13,2,True,,False,arg#0 scalar exceeds declared maximum 4092,results/sc-native-set-20261012/transport.verifiers.tar.gz:apic_read_outside_page.verifier
+KVM load,transport,apic_write_aligned,accept,admitted,0,5,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:apic_write_aligned.verifier
+KVM load,transport,apic_write_misaligned,reject,rejected,-13,3,True,,False,arg#0 scalar is not aligned to 16,results/sc-native-set-20261012/transport.verifiers.tar.gz:apic_write_misaligned.verifier
+KVM load,transport,kernel_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:kernel_empty_null.verifier
+KVM load,transport,kernel_exact,accept,admitted,0,13,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:kernel_exact.verifier
+KVM load,transport,kernel_nonempty_null,reject,rejected,-13,7,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/transport.verifiers.tar.gz:kernel_nonempty_null.verifier
+KVM load,transport,kernel_short_destination,reject,rejected,-22,11,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:kernel_short_destination.verifier
+KVM load,transport,ordinary_import_filtered,reject,rejected,-13,2,True,,False,calling kernel function __SCT__apic_call_read is not allowed,results/sc-native-set-20261012/transport.verifiers.tar.gz:ordinary_import_filtered.verifier
+KVM load,transport,original_lapic_get_maxlvt,accept,admitted,0,7,True,False,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:original_lapic_get_maxlvt.verifier
+KVM load,transport,original_lapic_next_event,accept,admitted,0,11,True,False,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:original_lapic_next_event.verifier
+KVM load,transport,original_prb_read_valid,reject,rejected,-22,11,True,True,False,R1 must be referenced or trusted,results/sc-native-set-20261012/transport.verifiers.tar.gz:original_prb_read_valid.verifier
+KVM load,transport,ringbuffer_null,reject,rejected,-13,7,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/transport.verifiers.tar.gz:ringbuffer_null.verifier
+KVM load,transport,user_empty_null,accept,admitted,0,6,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:user_empty_null.verifier
+KVM load,transport,user_exact,accept,admitted,0,10,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:user_exact.verifier
+KVM load,transport,user_kernel_address,reject,rejected,-13,11,True,,False,arg#1 address has incompatible address space,results/sc-native-set-20261012/transport.verifiers.tar.gz:user_kernel_address.verifier
+KVM load,transport,user_nonempty_null,reject,rejected,-13,4,True,,False,arg#0 nonzero byte count requires a non-NULL buffer,results/sc-native-set-20261012/transport.verifiers.tar.gz:user_nonempty_null.verifier
+KVM load,transport,user_short_destination,reject,rejected,-22,8,True,,False,,results/sc-native-set-20261012/transport.verifiers.tar.gz:user_short_destination.verifier
+KVM load,transport,zone_null,reject,rejected,-13,4,True,,False,Possibly NULL pointer passed to trusted arg0,results/sc-native-set-20261012/transport.verifiers.tar.gz:zone_null.verifier
+host control,host-native-address-final,native_static_call_lower_preserves_calls_references_candidates_relocations,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,unmarked_static_call_lower_default,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,disabled_noop,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,static_call_schema,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,renamed_mapping_existing_native_definition,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,no_debug_input_extern_btf,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,width_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,space_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,aggregate_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,variadic_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,callsite_abi_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_width_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,target_convention_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_byval_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_inreg_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_address_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_musttail_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,fastcc_call_convention_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,missing_tag_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,missing_user_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,sentinel_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,missing_function_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-native-address-final,grammar_refusal,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-native-address-final.log.gz
+host control,host-marker-final,registration,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,parameter_marker,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,plain,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,marker,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,marker_and_other,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,other,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,host-marker-final,wrong_layout,pass,pass,0,,True,,False,Host diagnostic; no kernel admission,results/sc-native-set-20261012/host-marker-final.log.gz
+host control,buffer-declaration,fresh,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,integer-fresh,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,integer-wrong-seed,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,raw-user,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,stale,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,overwrite,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,zeropad,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,short,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,merged-store,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,declared-contract,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host control,buffer-declaration,imported-contract,pass,pass,0,,True,,False,Body/declaration LLVM check,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host regression,current,guarded_left suffix contract,pass,fail,1,,False,,False,New byte-count inference changed; declaration guard excludes only declarations,results/sc-native-set-20261012/buffer-declaration-host.log.gz
+host regression,frozen,guarded_left suffix contract,pass,pass,0,,True,,False,New byte-count inference changed; declaration guard excludes only declarations,results/sc-native-set-20261012/buffer-declaration-host.log.gz

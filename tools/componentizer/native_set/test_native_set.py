@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Host controls for declared imports, ABI refusals and actual BTF emission."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from test_abi_frame_types import btf_types
+
+
+def run(*args, env=None, good=True):
+    result = subprocess.run(list(map(str, args)), capture_output=True, text=True, env=env)
+    assert (result.returncode == 0) == good, result.stdout + result.stderr
+    return result
+
+
+NATIVE = r'''
+struct item { long value; struct item *next; };
+enum choice { FIRST, LAST, CHOICE_COUNT };
+__attribute__((btf_decl_tag("bpf_kfunc")))
+long native_read(const struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),
+                 enum choice n __attribute__((btf_decl_tag("arg:max:1")))) { return p->value + n; }
+__attribute__((btf_decl_tag("bpf_kfunc")))
+_Bool native_bool(unsigned n) { return n != 0; }
+__attribute__((btf_decl_tag("bpf_kfunc")))
+long native_user(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address")))) { return (long)p; }
+long native_pair(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address"))),
+                 const void __attribute__((btf_type_tag("user"))) *other) { return (long)p + (long)other; }
+'''
+
+SOURCE = r'''
+struct item { long value; struct item *next; };
+enum choice { FIRST, LAST, CHOICE_COUNT };
+extern long source_step(long);
+__attribute__((noinline)) long native_read(const struct item *p, enum choice n) {
+  return source_step(p->value) + n;
+}
+__attribute__((noinline)) long source_alias(const struct item *p, enum choice n) {
+  return source_step(p->value) + n;
+}
+__attribute__((noinline)) _Bool native_bool(unsigned n) { return n != 0; }
+__attribute__((noinline)) long native_user(const void *p) { return (long)p; }
+long unrelated(long n) { return source_step(n); }
+long caller(const struct item *p, enum choice n) {
+  return native_read(p, n) + source_alias(p, n) + native_bool(n) + native_user(p);
+}
+'''
+
+LIST = '''/* one shared grammar, 0-based BTF component indexes */
+NATIVE_FUNCTION(native_read, native_read, KF_TRUSTED_ARGS)
+NATIVE_ARG(native_read, 0, "arg:untrusted")
+NATIVE_ENUM_MAX(native_read, 1, choice, CHOICE_COUNT)
+NATIVE_ALIAS(source_alias, native_read)
+NATIVE_FUNCTION(native_bool, native_bool, 0)
+NATIVE_FUNCTION(native_user, native_user, 0)
+NATIVE_ARG(native_user, 0, "arg:address")
+NATIVE_POINTEE_TAG(native_user, 0, "user")
+NATIVE_FUNCTION(native_pair, native_pair, 0)
+NATIVE_ARG(native_pair, 0, "arg:address")
+'''
+
+
+def forwarded_address_controls(work, plugin, env):
+    source = r'''
+typedef const void __attribute__((btf_type_tag("user"))) *user_address;
+struct detail { long value; };
+extern long native_user(user_address);
+extern long native_pair(user_address, user_address);
+extern long observer(user_address);
+const void *escaped;
+long forward(user_address p) { return native_user(p); }
+long forward_record(const struct detail __attribute__((btf_type_tag("user"))) *p) { return native_user(p); }
+long multiple(user_address p) { return native_user(p) + native_user(p); }
+long unused(user_address p) { return 0; }
+long load(user_address p) { return *(const volatile long *)p + native_user(p); }
+long store(user_address p) { *(volatile long *)p = 1; return native_user(p); }
+long escape(user_address p) { escaped = p; return native_user(p); }
+user_address returned(user_address p) { native_user(p); return p; }
+long arithmetic(user_address p, long n) { return native_user((const char *)p + n); }
+long aggregate(user_address p, user_address other, int condition) { return native_user(condition ? p : other); }
+long integer(user_address p) { return (long)p + native_user(p); }
+long unknown(user_address p) { return observer(p); }
+long mixed(user_address p) { return observer(p) + native_user(p); }
+long uncontracted_slot(user_address p) { return native_pair(0, p); }
+long repeated_slot(user_address p) { return native_pair(p, p); }
+long ordinary(const void *p) { return native_user(p); }
+long qualified(const void __attribute__((btf_type_tag("user"),btf_type_tag("percpu"))) *p) { return native_user(p); }
+long existing_contract(user_address p __attribute__((btf_decl_tag("arg:nonnull")))) { return native_user(p); }
+'''
+    (work / 'forwarded.c').write_text(source)
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'forwarded.c', '-o', work / 'forwarded.bc')
+    before = run('llvm-dis', work / 'forwarded.bc', '-o', '-').stdout
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'forwarded.bc',
+                 '-o', work / 'forwarded-import.bc', env=env)
+    assert '"forwarded_user_addresses":3' in result.stdout, result.stdout
+    after = run('llvm-dis', work / 'forwarded-import.bc', '-o', '-').stdout
+    # Only parameter annotation nodes change. Every body and source signature survives.
+    for match in re.finditer(r'^define ([^\n]*)\{\n(.*?)^}', before, re.M | re.S):
+        name = re.search(r'@([^(]+)\(', match[1])[1]
+        revised = re.search(r'^define ([^\n]*@' + name + r'\([^\n]*)\{\n(.*?)^}', after, re.M | re.S)
+        assert revised, name
+        for original, new in zip(match.groups(), revised.groups()):
+            new = re.sub(r', !ebpfos\.native\.entry !\d+', '', new)
+            original_attributes = dict(re.findall(r'^attributes #(\d+) = (.*)$', before, re.M))
+            new_attributes = dict(re.findall(r'^attributes #(\d+) = (.*)$', after, re.M))
+            original = re.sub(r'#(\d+)', lambda group: original_attributes[group[1]], original)
+            new = re.sub(r'#(\d+)', lambda group: new_attributes[group[1]], new)
+            assert re.sub(r'!\d+', '!slot', original) == re.sub(r'!\d+', '!slot', new), name
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'forwarded-import.bc',
+        '-o', work / 'forwarded-import.o')
+    emitted = btf_types(work / 'forwarded-import.o')
+    positive = {'forward', 'forward_record', 'multiple'}
+    negative = {'unused', 'load', 'store', 'escape', 'returned', 'arithmetic', 'aggregate', 'integer',
+                'unknown', 'mixed', 'uncontracted_slot', 'repeated_slot', 'ordinary', 'qualified', 'existing_contract'}
+    for name in positive | negative:
+        ident, function = next((i, t) for i, t in emitted.items() if t['kind'] == 12 and t['name'] == name)
+        tags = {(t['name'], struct.unpack('<i', t['payload'])[0])
+                for t in emitted.values() if t['kind'] == 17 and t['target'] == ident}
+        assert (('arg:address', 0) in tags) == (name in positive), (name, tags)
+        if name in positive:
+            proto = emitted[function['target']]
+            argument = struct.unpack_from('<II', proto['payload'], 0)[1]
+            while emitted[argument]['kind'] in (8, 9, 10, 11):
+                argument = emitted[argument]['target']
+            assert emitted[argument]['kind'] == 2, (name, emitted[argument])
+            target = emitted[argument]['target']
+            assert emitted[target]['kind'] == 18 and emitted[target]['name'] == 'user', (name, emitted[target])
+    run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'forwarded-import.bc',
+        '-o', work / 'forwarded-twice.bc', env=env)
+    repeated = run('llvm-dis', work / 'forwarded-twice.bc', '-o', '-').stdout
+    assert re.findall(r'!\{!"btf_decl_tag", !"arg:address"\}', repeated) == re.findall(
+        r'!\{!"btf_decl_tag", !"arg:address"\}', after)
+    print('forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS')
+
+
+def static_call_controls(work, plugin, static_plugin):
+    """The native boundary survives later lowering; ordinary bindings still lower."""
+    fixture = Path(__file__).resolve().parents[1] / 'static_calls' / 'fixture.c'
+    source = fixture.read_text()
+    (work / 'static-source.c').write_text(source + '''
+extern long __ebpfos_bound_sample(long);
+long early_bound_caller(long n) { return __ebpfos_bound_sample(n); }
+''')
+    (work / 'static-image.c').write_text(source + '''
+__attribute__((btf_decl_tag("bpf_kfunc")))
+long __SCT__sample(long n) { return n; }
+''')
+    (work / 'static-set.def').write_text('''
+NATIVE_STATIC_CALL(__ebpfos_bound_sample, __SCT__sample, static_call_key, func, 0)
+NATIVE_ALIAS(__SCT__sample, __SCT__sample)
+''')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'static-source.c', '-o', work / 'static-source.bc')
+    run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'static-image.c', '-o', work / 'static-image.o')
+    env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'static-image.o'),
+           'EBPFOS_STATIC_CALL_BTF': str(work / 'static-image.o'),
+           'EBPFOS_NATIVE_SET': str(work / 'static-set.def'),
+           'EBPFOS_STATIC_BINDINGS_OUT': str(work / 'static-bindings.json'),
+           'EBPFOS_STATIC_CALL_OUT': str(work / 'static-discovery.json')}
+    static = '-load-pass-plugin=' + str(static_plugin.resolve())
+    run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'static-source.bc',
+        '-o', work / 'static-native.bc', env=env)
+    before = run('llvm-dis', work / 'static-native.bc', '-o', '-').stdout
+    # Discovery retains the original candidate targets and is read-only.
+    run('opt', '-passes=no-op-module', work / 'static-native.bc', '-o', work / 'static-before.bc')
+    run('opt', static, '-passes=ebpfos-static-call-discovery,verify', work / 'static-native.bc',
+        '-o', work / 'static-discovered.bc', env=env)
+    assert (work / 'static-before.bc').read_bytes() == (work / 'static-discovered.bc').read_bytes()
+    discovered = {row['key']: row for row in json.loads((work / 'static-discovery.json').read_text())['bindings']}
+    assert {row['function'] for row in discovered['__SCK__sample']['known_targets']} == {'target_add', 'target_xor'}
+    run('opt', static, '-passes=ebpfos-static-call-lower,verify', work / 'static-native.bc',
+        '-o', work / 'static-lowered.bc', env=env)
+    after = run('llvm-dis', work / 'static-lowered.bc', '-o', '-').stdout
+    rows = {row['key']: row for row in json.loads((work / 'static-bindings.json').read_text())['bindings']}
+    assert set(rows) == {'__SCK__same', '__SCK__open'}, rows
+    assert re.search(r'declare .*@__SCT__sample\(.*section ".ksyms"', after), after
+    assert '@__ebpfos_bound_sample.' not in after, after
+    assert '@__ebpfos_targets___SCK__sample' not in after, after
+
+    def body(text, name):
+        match = re.search(r'^define [^\n]*@' + name + r'\([^\n]*\{\n(.*?)^}', text, re.M | re.S)
+        assert match, name
+        # Debug node slot numbers can move when unrelated binding rows appear.
+        result = re.sub(r'!\d+', '!slot', match.group(1))
+        attributes = dict(re.findall(r'^attributes #(\d+) = (.*)$', text, re.M))
+        return re.sub(r'#(\d+)', lambda group: attributes[group[1]], result)
+
+    for name in ('caller', 'early_bound_caller', 'reference', 'update'):
+        assert body(before, name) == body(after, name), (name, body(before, name), body(after, name))
+    for line in after.splitlines():
+        if 'call ' in line and '@__SCT__sample(' in line:
+            assert '!ebpfos.native.entry' in line and '!ebpfos.binding ' not in line, line
+    assert 'ptr @__SCT__sample' in after, after  # source update and stored function references survive
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'static-lowered.bc',
+        '-o', work / 'static-lowered.o')
+    relocs = run('llvm-readelf', '-r', work / 'static-lowered.o').stdout
+    assert re.search(r'R_BPF_64_32\s+[^\n]*\b__SCT__sample\b', relocs), relocs
+    emitted = btf_types(work / 'static-lowered.o')
+    assert any(row['kind'] == 12 and row['name'] == '__SCT__sample' and row['count'] == 2
+               for row in emitted.values()), emitted
+    print('native_static_call_lower_preserves_calls_references_candidates_relocations PASS')
+    # .ksyms alone does not opt an ordinary source binding out of lowering.
+    marker_free = re.sub(r', !ebpfos\.native\.entry !\d+', '', before)
+    marker_free = re.sub(r' !ebpfos\.native\.entry !\d+', '', marker_free)
+    (work / 'static-unmarked.ll').write_text(marker_free)
+    run('opt', static, '-passes=ebpfos-static-call-lower,verify', work / 'static-unmarked.ll',
+        '-disable-output', env=env)
+    ordinary = {row['key'] for row in json.loads((work / 'static-bindings.json').read_text())['bindings']}
+    assert ordinary == {'__SCK__sample', '__SCK__same', '__SCK__open'}, ordinary
+    print('unmarked_static_call_lower_default PASS')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plugin', type=Path, required=True)
+    parser.add_argument('--static-plugin', type=Path)
+    args = parser.parse_args()
+    plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
+    with tempfile.TemporaryDirectory(prefix='native-set-controls-') as directory:
+        work = Path(directory)
+        if args.static_plugin:
+            static_call_controls(work, plugin, args.static_plugin)
+        (work / 'native.c').write_text(NATIVE)
+        (work / 'source.c').write_text(SOURCE)
+        (work / 'set.def').write_text(LIST)
+        run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'native.c', '-o', work / 'native.o')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
+        env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'native.o'),
+               'EBPFOS_NATIVE_SET': str(work / 'set.def')}
+        result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
+                     '-o', work / 'imported.bc', env=env)
+        assert '"native_bodies":4' in result.stdout, result.stdout
+        ir = run('llvm-dis', work / 'imported.bc', '-o', '-').stdout
+        for name in ('native_read', 'native_bool', 'native_user'):
+            assert re.search(r'declare .*@' + name + r'\(.*section ".ksyms"', ir), ir
+        assert re.search(r'define .*@unrelated\(', ir), ir
+        assert '!ebpfos.native.source.calls' in ir and '!"source_step"' in ir, ir
+        calls = re.findall(r'call .*@native_read\(([^\n]*)', ir)
+        assert len(calls) == 2 and all('ptr noundef %0, i32 noundef %1' in call for call in calls), calls
+        assert re.search(r'call .*@native_bool\(i32 noundef %1\)', ir), ir
+        assert '!"arg:untrusted"' in ir and '!"user"' in ir, ir
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'imported.bc', '-o', work / 'imported.o')
+        relocs = run('llvm-readelf', '-r', work / 'imported.o').stdout
+        for name in ('native_read', 'native_bool', 'native_user'):
+            assert re.search(r'R_BPF_64_32\s+[^\n]*\b' + name + r'\b', relocs), relocs
+        emitted = btf_types(work / 'imported.o')
+        for name in ('native_read', 'native_bool', 'native_user'):
+            ident, function = next((i, t) for i, t in emitted.items() if t['kind'] == 12 and t['name'] == name)
+            assert function['count'] == 2, function  # BTF_FUNC_EXTERN
+            assert emitted[function['target']]['kind'] == 13
+            tags = {(t['name'], struct.unpack('<i', t['payload'])[0])
+                    for t in emitted.values() if t['kind'] == 17 and t['target'] == ident}
+            expected = {('bpf_kfunc', -1)}
+            if name == 'native_read':
+                expected |= {('arg:untrusted', 0), ('arg:max:1', 1)}
+            if name == 'native_user':
+                expected.add(('arg:address', 0))
+            assert tags == expected, (name, tags)
+        assert any(t['kind'] == 18 and t['name'] == 'user' for t in emitted.values()), emitted
+        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'imported.bc',
+            '-o', work / 'twice.bc', env=env)
+        twice = run('llvm-dis', work / 'twice.bc', '-o', '-').stdout
+        second = re.findall(r'call .*@native_read\([^\n]*!ebpfos.native.entry !(\d+)', twice)[1]
+        assert re.search(r'!' + second + r' = !\{!"source_alias", !"native_read",', twice), twice
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'twice.bc', '-o', work / 'twice.o')
+        print('imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS')
+        # No list means the pass is an exact no-op, including its metadata kinds.
+        no_list = {key: value for key, value in os.environ.items()
+                   if key not in ('EBPFOS_NATIVE_SET', 'EBPFOS_TYPE_BTF')}
+        run('opt', plugin, '-passes=ebpfos-native-set', work / 'source.bc', '-o', work / 'disabled.bc', env=no_list)
+        run('opt', '-passes=no-op-module', work / 'source.bc', '-o', work / 'noop.bc')
+        assert (work / 'disabled.bc').read_bytes() == (work / 'noop.bc').read_bytes()
+        print('disabled_noop PASS')
+        forwarded_address_controls(work, plugin, env)
+        static = LIST.replace('NATIVE_FUNCTION(native_read, native_read, KF_TRUSTED_ARGS)',
+                              'NATIVE_STATIC_CALL(native_read, native_read, item, value, 0)')
+        (work / 'set.def').write_text(static)
+        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
+            '-disable-output', env=env)
+        (work / 'set.def').write_text(LIST)
+        print('static_call_schema PASS')
+        (work / 'set.def').write_text('NATIVE_FUNCTION(source_alias, native_read, 0)\n')
+        renamed = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'source.bc',
+                      '-o', work / 'renamed.bc', env=env)
+        assert '"native_bodies":2' in renamed.stdout, renamed.stdout
+        renamed_ir = run('llvm-dis', work / 'renamed.bc', '-o', '-').stdout
+        assert re.search(r'declare .*@native_read\(.*section ".ksyms"', renamed_ir), renamed_ir
+        assert re.search(r'define .*@native_bool\(', renamed_ir), renamed_ir
+        (work / 'set.def').write_text(LIST)
+        print('renamed_mapping_existing_native_definition PASS')
+        (work / 'no-debug.ll').write_text('''target datalayout = "e-p:64:64"
+declare i1 @native_bool(i32)
+define i64 @caller(i32 %n) {
+  %result = call i1 @native_bool(i32 %n)
+  %wide = zext i1 %result to i64
+  ret i64 %wide
+}
+''')
+        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'no-debug.ll',
+            '-o', work / 'no-debug.bc', env=env)
+        result = run('llc', '-mtriple=bpf', '-filetype=obj', work / 'no-debug.bc',
+                     '-o', work / 'no-debug.o')
+        assert 'ignoring debug info' not in result.stderr, result.stderr
+        plain = btf_types(work / 'no-debug.o')
+        assert any(t['kind'] == 12 and t['name'] == 'native_bool' and t['count'] == 2
+                   for t in plain.values()), plain
+        print('no_debug_input_extern_btf PASS')
+        (work / 'fastcc.ll').write_text('''target datalayout = "e-p:64:64"
+declare fastcc noundef zeroext i1 @native_bool(i32 noundef)
+define fastcc i64 @caller(i32 noundef %n) {
+  %result = call fastcc zeroext i1 @native_bool(i32 noundef %n) nounwind
+  %wide = zext i1 %result to i64
+  ret i64 %wide
+}
+''')
+        run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'fastcc.ll',
+            '-o', work / 'fastcc.bc', env=env)
+        fast = run('llvm-dis', work / 'fastcc.bc', '-o', '-').stdout
+        assert re.search(r'declare .*noundef zeroext i1 @native_bool\(i32 noundef\).*section ".ksyms"', fast), fast
+        assert re.search(r'define fastcc i64 @caller\(i32 noundef %n\)', fast), fast
+        assert re.search(r'%result = call zeroext i1 @native_bool\(i32 noundef %n\) #\d+', fast), fast
+        assert 'nounwind' in fast, fast
+        run('llc', '-mtriple=bpf', '-filetype=obj', work / 'fastcc.bc', '-o', work / 'fastcc.o')
+        fast_relocations = run('llvm-readelf', '-r', work / 'fastcc.o').stdout
+        assert re.search(r'R_BPF_64_32\s+[^\n]*\bnative_bool\b', fast_relocations), fast_relocations
+        assert any(t['kind'] == 12 and t['name'] == 'native_bool' and t['count'] == 2
+                   for t in btf_types(work / 'fastcc.o').values())
+        print('fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS')
+        # Use hand-authored primitive declarations for negative ABI checks;
+        # these controls do not claim source or kernel admission.
+        for name, declaration in [('width', 'declare i64 @native_bool(i64)'),
+                                  ('space', 'declare i64 @native_user(ptr addrspace(1))'),
+                                  ('aggregate', 'declare {i64, i64} @native_read(ptr, i32)'),
+                                  ('variadic', 'declare i64 @native_read(ptr, ...)')]:
+            path = work / (name + '.ll')
+            path.write_text('target datalayout = "e-p:64:64"\n' + declaration + '\n')
+            failed = run('opt', plugin, '-passes=ebpfos-native-set', path, '-disable-output', env=env, good=False)
+            assert 'source ABI differs' in failed.stderr, failed.stderr
+            print(name + '_refusal PASS')
+        (work / 'callsite.ll').write_text('''target datalayout = "e-p:64:64"
+declare i1 @native_bool(i32)
+define i1 @caller(i64 %n) {
+  %result = call i1 @native_bool(i64 %n)
+  ret i1 %result
+}
+''')
+        failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'callsite.ll',
+                     '-disable-output', env=env, good=False)
+        assert 'callsite ABI differs' in failed.stderr, failed.stderr
+        print('callsite_abi_refusal PASS')
+        for name, source, expected in [
+                ('fastcc_width', 'declare fastcc i1 @native_bool(i64)', 'source ABI differs'),
+                ('target_convention', 'declare x86_fastcallcc i1 @native_bool(i32)', 'source ABI differs'),
+                ('fastcc_byval', 'declare fastcc i64 @native_user(ptr byval(i8))', 'source ABI differs'),
+                ('fastcc_inreg', 'declare fastcc i64 @native_user(ptr inreg)', 'source ABI differs'),
+                ('fastcc_address', 'declare fastcc i1 @native_bool(i32)\n@slot = global ptr @native_bool', 'address-taken'),
+                ('fastcc_musttail', '''declare fastcc i1 @native_bool(i32)
+define fastcc i1 @caller(i32 %n) {
+  %result = musttail call fastcc i1 @native_bool(i32 %n)
+  ret i1 %result
+}''', 'callsite ABI differs'),
+                ('fastcc_call_convention', '''declare fastcc i1 @native_bool(i32)
+define i1 @caller(i32 %n) {
+  %result = call i1 @native_bool(i32 %n)
+  ret i1 %result
+}''', 'callsite ABI differs')]:
+            (work / (name + '.ll')).write_text('target datalayout = "e-p:64:64"\n' + source + '\n')
+            failed = run('opt', plugin, '-passes=ebpfos-native-set', work / (name + '.ll'),
+                         '-disable-output', env=env, good=False)
+            assert expected in failed.stderr, failed.stderr
+            print(name + '_refusal PASS')
+        for name, declaration in [('missing_tag', LIST.replace('arg:untrusted', 'arg:nonnull')),
+                                  ('missing_user', LIST.replace('"user"', '"absent"')),
+                                  ('sentinel', LIST.replace('CHOICE_COUNT', 'ABSENT')),
+                                  ('missing_function', LIST.replace('native_bool, native_bool', 'native_bool, absent')),
+                                  ('grammar', LIST + '\nunsupported(native_read)')]:
+            (work / 'set.def').write_text(declaration)
+            failed = run('opt', plugin, '-passes=ebpfos-native-set', work / 'source.bc',
+                         '-disable-output', env=env, good=False)
+            assert 'native set' in failed.stderr or 'native-set' in failed.stderr, failed.stderr
+            print(name + '_refusal PASS')
+
+
+if __name__ == '__main__':
+    main()

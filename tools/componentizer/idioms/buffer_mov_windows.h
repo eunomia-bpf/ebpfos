@@ -114,6 +114,7 @@ inline unsigned lowerBufferMovWindows(llvm::Module &module) {
   };
   unsigned changed=0;
   for (Function &function:module) {
+    if (function.isDeclaration())continue;
     auto sizes=bufferSizeArguments(function);if (sizes.empty())continue;
     changed+=splitBufferResultSelects(function);
     DominatorTree dominators(function);LoopInfo loops(dominators);

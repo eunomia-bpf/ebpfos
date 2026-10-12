@@ -23,3 +23,18 @@ The historical implementation chose the same numeric marker with an explanatory 
 ## Notice it early
 
 Inspect the preprocessed assembly at the failing invocation and follow each macro argument through the assembler's conditionals. Check definitions after the include, including trailing undefinitions, rather than only locating a definition somewhere in the header. Build the object with the intended configuration before interpreting a later missing-symbol or guest failure as the same problem. These are proposed diagnostics; this history audit executed none. [Actual include and macro consumer](https://github.com/eunomia-bpf/ebpfos-linux/blob/f12a42915afc14e393f5f8efa0327e31d865fb76/arch/x86/entry/entry_64.S).
+
+## BTF flag macro recurrence, 2026-10-12
+
+The declared native-set host build reached the native linker and failed with
+`undefined symbol: KF_TRUSTED_ARGS`; evidence is
+`results/sc-native-set-20261012/image-build-first-log.gz`. `BTF_ID_FLAGS` stringifies
+its flags into assembly, so an undefined preprocessor token can survive C
+compilation as a symbol relocation. This pinned kernel no longer defines that
+flag: `check_kfunc_args` requires referenced or trusted `KF_ARG_PTR_TO_BTF_ID`
+arguments independently. The list therefore uses `0` for the zone and printk
+entries and retains the defined `KF_SLEEPABLE` flag for user copy. This fixes
+the registration spelling and removes no supported verifier check. Inspect the
+actual header and verifier before borrowing a historical flag name; a C
+syntax check alone cannot validate an assembly-stringified flag. The failed
+host build establishes no guest execution or admission result.

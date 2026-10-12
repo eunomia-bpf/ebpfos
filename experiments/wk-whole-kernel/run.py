@@ -29,6 +29,7 @@ TOOLS = ROOT / 'tools/componentizer'
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM.
 KERNEL_BUILD = None
+NATIVE_SET = None
 FROZEN_STAGES = None
 CACHE = None
 TOTAL = 20965
@@ -95,17 +96,26 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD
+    global KERNEL_BUILD, NATIVE_SET
     selected = args.kernel_build
     if selected is None:
         selected = identity.get('kernel_build') if identity is not None else DEFAULT_KERNEL_BUILD
     KERNEL_BUILD = Path(selected).resolve() if selected else None
+    native_set = getattr(args, 'native_set', None)
+    if native_set is None and identity is not None:
+        native_set = identity.get('native_set')
+    NATIVE_SET = Path(native_set).resolve() if native_set else None
+    if NATIVE_SET and not KERNEL_BUILD:
+        raise RuntimeError('native-set preparation requires an explicit registered L1 --kernel-build')
     if identity is not None:
         # Numeric KOperation IDs in completed objects belong to this BTF/image.
         # Changing the image requires compilation, not replaying stale objects.
         for name, path in [('vmlinux.btf', image_btf()), ('image.bzImage', image_binary())]:
             if digest(path) != identity['input'][name]:
                 raise RuntimeError('resume requires the recorded descriptor BTF and image; recompile for a different kernel')
+        recorded = identity['input'].get('native-set.def')
+        if (digest(NATIVE_SET) if NATIVE_SET else None) != recorded:
+            raise RuntimeError('resume requires the recorded native-set list; use a fresh preparation for changed native entries')
 
 
 def source_key():
@@ -118,6 +128,8 @@ def source_key():
     for p in sorted(sources):
         h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    if NATIVE_SET:
+        h.update(digest(NATIVE_SET).encode())
     # Assembly input preparation is outside this directory. Its retained
     # source objects restore relocation/constant metadata lost by stripped
     # extents; changed preparation must reach the next image snapshot.
@@ -339,7 +351,10 @@ def build_all(build, run, jobs):
 
 
 def environment():
-    return dict(os.environ, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
+    # Native imports are explicitly selected for one registered L1 image.
+    # An inherited variable must not alter a stock or historical preparation.
+    env = {name:value for name,value in os.environ.items() if name != 'EBPFOS_NATIVE_SET'}
+    return dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
@@ -374,6 +389,28 @@ def assembly_passes():
     return 'ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
 
 
+def prepare_native_set(build, run, source):
+    if not NATIVE_SET:
+        return source
+    declaration = build/'inputs/native-set.def'
+    output = build/'native.bc'
+    env = dict(environment(), EBPFOS_NATIVE_SET=str(declaration))
+    rc, text = cached_command('image/native-set',
+        ['opt-18', '-load-pass-plugin='+str(build/'types.so'),
+         '-passes=ebpfos-native-set,verify', source, '-o', output],
+        run/'native-set.gz', {'unit':source, 'btf':image_btf(), 'native-set':declaration},
+        {'unit':output}, env, timeout=1800)
+    if rc: raise RuntimeError('whole-image native imports: '+text[-2000:])
+    return output
+
+
+def reuse_prepared_snapshot(snapshot, compare_stock=None):
+    reuse = bool(snapshot and not compare_stock)
+    if NATIVE_SET and reuse:
+        raise RuntimeError('native-set requires fresh assembly and call-binding preparation; prepared compiler snapshots are not supported for native imports')
+    return reuse
+
+
 def prepare_call_bindings(build, run):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
@@ -381,11 +418,21 @@ def prepare_call_bindings(build, run):
     env = dict(environment(), EBPFOS_SOURCE_ELF=str(CANONICAL/'vmlinux'),
                EBPFOS_STATIC_BINDINGS_OUT=str(reports['static-bindings']),
                EBPFOS_FIELD_BINDINGS_OUT=str(reports['field-bindings']))
+    inputs = {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}
+    plugins = ['-load-pass-plugin='+str(build/'bindings.so')]
+    passes = 'ebpfos-static-call-lower,ebpfos-indirect-lower,verify'
+    if NATIVE_SET:
+        # Lifting can expose another source alias. Retain the same checked
+        # native boundary before the static pass considers its trampoline.
+        declaration = build/'inputs/native-set.def'
+        env['EBPFOS_NATIVE_SET'] = str(declaration)
+        inputs.update(btf=image_btf(), native_set=declaration)
+        plugins.insert(0, '-load-pass-plugin='+str(build/'types.so'))
+        passes = 'ebpfos-native-set,'+passes.removesuffix(',verify')+',ebpfos-native-set,verify'
     rc, text = cached_command('image/bindings',
-        ['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
-         '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
+        ['opt-18', *plugins, '-passes='+passes,
          build/'assembly.bc', '-o', prepared],
-        run/'bindings.gz', {'unit': build/'assembly.bc', 'source_elf': CANONICAL/'vmlinux'}, {'unit': prepared, **reports},
+        run/'bindings.gz', inputs, {'unit': prepared, **reports},
         env, timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     # These are compiler outputs of this same preparation, including on cache
@@ -1006,9 +1053,17 @@ def run_once(args):
     global FROZEN_STAGES, CACHE
     FROZEN_STAGES = None
     configure_image(args)
+    snapshot = getattr(args,'compiler_snapshot',None)
+    reuse_snapshot = reuse_prepared_snapshot(snapshot, getattr(args,'compare_stock',None))
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
+    native_input = None
+    if NATIVE_SET:
+        native_input = build/'inputs/native-set.def'
+        native_input.parent.mkdir(parents=True)
+        native_input.write_bytes(NATIVE_SET.read_bytes())
+        packed(run/'native-set.def.gz', native_input.read_bytes())
     from cache import Cache
     CACHE = Cache(ROOT/'results/wk-cache',run)
     CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
@@ -1016,7 +1071,8 @@ def run_once(args):
         source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
         libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
-    snapshot = getattr(args,'compiler_snapshot',None)
+    if native_input:
+        CACHE.context['native_set'] = digest(native_input)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
     # A long build/preparation phase already owns a results directory. Give
     # it an explicitly incomplete analysis/extract before producing raw logs.
@@ -1045,6 +1101,8 @@ def run_once(args):
     if linker_map is not None: identities['linker.map'] = digest(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
+    if native_input:
+        identities['native-set.def'] = digest(native_input)
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():
         if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())
@@ -1054,6 +1112,7 @@ def run_once(args):
         configuration_delta = compare_configuration(CANONICAL/'kernel.config',KERNEL_BUILD/'.config')
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
+        native_set=str(NATIVE_SET) if NATIVE_SET else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
         compiler_snapshot=str(snapshot) if snapshot else None,
@@ -1066,13 +1125,14 @@ def run_once(args):
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
-    if snapshot and not getattr(args, 'compare_stock', None):
+    if reuse_snapshot:
         from single_pass_benchmark import restore_prepared
         prepared = restore_prepared(build, run, snapshot, CACHE)
     else:
         rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
             '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
         if rc: raise RuntimeError(text)
+        assembly_source = prepare_native_set(build, run, CANONICAL/'linked-ir.bc')
         # The persistent vmlinux differs from the canonical build. P's existing
         # archive retains that build's original ELF; stream it to LLVM in memory.
         with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
@@ -1082,8 +1142,8 @@ def run_once(args):
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
         rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
             '-load-pass-plugin='+str(build/'asm-files.so'),
-            '-passes='+assembly_passes(), CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
-            run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
+            '-passes='+assembly_passes(), assembly_source, '-o', build/'assembly.bc'],
+            run/'assembly-files.gz', {'image':assembly_source,'catalog':build/'assembly-catalog.json'},
             {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
             assembly_env, timeout=1800, input_bytes=original_image)
         packed(run/'assembly-inputs.json.gz', json.dumps(dict(
@@ -1091,6 +1151,7 @@ def run_once(args):
             elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
         del original_image
         if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
+        if assembly_source != CANONICAL/'linked-ir.bc': assembly_source.unlink()
         packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
         # Call target sets include the calls and stores emitted by source assembly
         # lifting. The assembly batch excludes static-call trampoline definitions;
@@ -1338,6 +1399,7 @@ def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
+    p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')
     p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
@@ -1396,7 +1458,8 @@ def main():
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
-        if args.kernel_build: argv.extend(['--kernel-build', str(args.kernel_build.resolve())])
+        if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
+        if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])
         os.execv(sys.executable, argv)
 
 

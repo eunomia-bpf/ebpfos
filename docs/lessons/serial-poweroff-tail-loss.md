@@ -66,3 +66,17 @@ console when a transport change requires a fresh guest.
 [Interleaved serial records](interleaved-serial-records.md),
 [Exit after success markers](qemu-exit-ignored-after-success-markers.md),
 [Printk-buffer loss](printk-buffer-drops-completed-cases.md).
+
+## Native-set export recurrence, 2026-10-12
+
+The scoped native-set guest completed all 19 load checks, but its power-off
+notice split a base64 line before the export terminator. The default decoder
+accepted letters from `reboot: Power off not available: System halted instead`
+as encoded data; gzip then reported a missing end marker and tar inspection
+lost five verifier members. Removing exactly that observed notice recovered a
+valid gzip CRC and all 38 JSON/log members, without reconstructing missing
+bytes or running another program. The unmodified console and corrupted
+archive remain beside `final.verifiers.recovered.tar.gz` and
+`final.transport-recovery.json.gz` in `results/sc-native-set-20261012/`.
+The runner now delays power-off and checks the complete gzip and member set.
+An exit marker or partial tar scan still cannot establish export completeness.

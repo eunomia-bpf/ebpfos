@@ -237,6 +237,10 @@ The ranked extension contains 44 additional original-source functions: **50 func
 
 The hardware-first extension adds 122 smallest original source boundaries from [P’s per-family handoff](../experiments/p-asm-files/native-boundaries-20261012.md), giving **172 functions total**. [Selection, source contracts and skipped-ABI CSV](history/wk-runs/wk-native-boundary-selection-20261012.md). The six initial hubs remain first; the hardware/low-level boundaries precede broader ranked entries. Registration and matching-image verifier checks remain pending.
 
+The pinned verifier requires referenced or trusted typed struct arguments
+without a separate registration flag. The native set keeps those checks and
+the supported `KF_SLEEPABLE` restriction for `_copy_from_user`.
+
 The [FPU ownership selection/CSV](history/wk-runs/wk-native-fpu-selection-20261012.md) adds the original `kernel_fpu_begin_mask`/`kernel_fpu_end` pair, giving **174 functions total**. The four task/supervisor state boundaries were already declared. Preserve P’s [source contracts](../experiments/p-asm-files/native-fpu-boundaries-20261012.md), dynamic extent, CPU ownership and balanced begin/end context; registration and matching-image admission remain pending.
 
 APIC calls use the original `__SCT__apic_call_read` and
@@ -247,3 +251,9 @@ the 4 KB APIC page and uses the native register stride. These are argument
 checks on the original native API; no driver body or trampoline is wrapped.
 The current validation configuration disables x2APIC; these MMIO bounds do
 not establish the supported MSR register set for an x2APIC configuration.
+
+The [first-six implementation and key data](../experiments/sc-static-calls/NATIVE-SET-20261012.md)
+register the executable list in `kernel/include/linux/ebpfos_native_set.def`.
+Four original callers load in scoped KVM checks; the zone and ringbuffer
+boundaries retain their trusted-pointer obligations. WK's full-run admission
+and closure-complete counts remain pending.

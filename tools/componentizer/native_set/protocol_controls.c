@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Load-only callers of the declared original native bodies. Never execute.
+typedef unsigned long u64;
+typedef unsigned int u32;
+struct zone;
+struct pglist_data;
+struct printk_ringbuffer;
+struct printk_record;
+enum zone_stat_item { CONTROL_FREE_PAGES = 0 };
+extern unsigned long _copy_from_user(void *, const void *, unsigned long);
+extern long copy_from_kernel_nofault(void *, const void *, unsigned long);
+extern void __mod_zone_page_state(struct zone *, enum zone_stat_item, long);
+extern _Bool _prb_read_valid(struct printk_ringbuffer *, u64 *,
+			    struct printk_record *, unsigned int *);
+extern u32 __ebpfos_bound_apic_call_read(u32);
+extern void __ebpfos_bound_apic_call_write(u32, u32);
+extern struct pglist_data contig_page_data __attribute__((section(".ksyms")));
+extern struct printk_ringbuffer printk_rb_static __attribute__((section(".ksyms")));
+
+__attribute__((section("syscall"))) int native_control(void *ctx)
+{
+	unsigned char destination[16] = {};
+	unsigned char source[16] = {};
+	u64 seq = 0;
+	(void)ctx;
+#if CONTROL_CASE == 1
+	_copy_from_user(destination, (const void *)0x1234UL, 16);
+#elif CONTROL_CASE == 2
+	_copy_from_user((void *)0, (const void *)0, 0);
+#elif CONTROL_CASE == 3
+	_copy_from_user(destination, (const void *)0x1234UL, 17);
+#elif CONTROL_CASE == 4
+	_copy_from_user((void *)0, (const void *)0x1234UL, 1);
+#elif CONTROL_CASE == 5
+	_copy_from_user(destination, source, 16);
+#elif CONTROL_CASE == 6
+	copy_from_kernel_nofault(destination, source, 16);
+#elif CONTROL_CASE == 7
+	copy_from_kernel_nofault((void *)0, (const void *)0, 0);
+#elif CONTROL_CASE == 8
+	copy_from_kernel_nofault(destination, source, 17);
+#elif CONTROL_CASE == 9
+	copy_from_kernel_nofault((void *)0, source, 1);
+#elif CONTROL_CASE == 10
+	__ebpfos_bound_apic_call_read(0x30);
+#elif CONTROL_CASE == 11
+	__ebpfos_bound_apic_call_write(0x30, 0);
+#elif CONTROL_CASE == 12
+	__ebpfos_bound_apic_call_read(4096);
+#elif CONTROL_CASE == 13
+	__ebpfos_bound_apic_call_write(0x31, 0);
+#elif CONTROL_CASE == 14
+	__mod_zone_page_state((struct zone *)0, CONTROL_FREE_PAGES, 0);
+#elif CONTROL_CASE == 15
+	// Optional producer diagnostic, excluded from the verdict matrix:
+	// this native symbol is absent from the tested kernel BTF, so libbpf
+	// resolution stopped before verification. No trust verdict was observed.
+	__mod_zone_page_state((struct zone *)&contig_page_data, CONTROL_FREE_PAGES, 0);
+#elif CONTROL_CASE == 16
+	_prb_read_valid((struct printk_ringbuffer *)0, &seq, (void *)0, (void *)0);
+#elif CONTROL_CASE == 17
+	// Optional diagnostic: the tested kernel BTF omits this native symbol.
+	// It does not establish a trusted producer or a verifier rejection.
+	_prb_read_valid(&printk_rb_static, &seq, (void *)0, (void *)0);
+#else
+#error unknown CONTROL_CASE
+#endif
+	return 0;
+}
+char control_license[] __attribute__((section("license"))) = "GPL";

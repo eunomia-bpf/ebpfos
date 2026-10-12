@@ -25,3 +25,35 @@ The historical pass attached `.ksyms` and debug function types before BTF emissi
 ## Notice it early
 
 Inspect generated declarations in final emitted BTF and distinguish unresolved-call linking failure from later verifier refusal. Preserve both attempts, actual guest identities and admitted function names; successful call resolution is no source-body admission. [Retained diagnostics and cohorts](../history/data/p-port-busybox-20261002.tar.gz.md). The [registration lesson](bootstrap-btf-call-registration.md) and [executable-address lesson](btf-did-not-supply-kfunc-address-resolution.md) describe separate prerequisites after type description; neither supplies pointer authority.
+
+## Declared native imports, 2026-10-12
+
+The scoped native-set compiler initially refused `_prb_read_valid` because
+LLVM represented its internal source call as `fastcc`, although all four
+parameters and its boolean result match the actual native FUNC_PROTO. Exact
+direct C/fast calls can normalize the outgoing convention to C while preserving
+the caller, operands and attributes. Address-taken fast calls, required tail
+calls and ABI-changing attributes still refuse. Evidence:
+`results/sc-native-set-20261012/prb-import-first.log.gz` and
+`host-native-final.log.gz`.
+
+Actual native imports also expose valid bodyless declarations with `arg:sz`
+contracts. `lowerBufferMovWindows` attempted CFG analyses on those declarations
+and crashed while compiling the original `get_timespec64` and `romsignature`.
+Skipping declarations before body analysis preserves their BTF contracts and
+repairs both scoped compilation paths. The two added host controls retain
+byte-identical declaration modules; the nine existing body controls remain
+valid. Failed/final evidence is in the same run's `timespec-pipeline*.log.gz`,
+`rom-pipeline*.log.gz` and `buffer-declaration-host.log.gz`. No native source
+body, call argument, memory bound or verifier budget changes for these repairs.
+
+The original `get_timespec64` then rejected at its synthetic caller because
+ordinary map memory was supplied to a user-qualified formal. Its actual body
+only forwards that unchanged address to native `_copy_from_user`'s checked
+`arg:address` parameter. A conservative forwarding proof now carries the
+existing user-address contract onto the global formal without changing its
+type or instructions. Three positive and fifteen excluded host cases cover
+direct forwarding versus dereference, escape and mixed uses. The existing
+driver supplies scalar address bits, and the original global loads in KVM;
+failed/final logs are `original-copy.verifiers.tar.gz` and
+`timespec-address.verifiers.tar.gz` in the same raw run.

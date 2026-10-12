@@ -54,3 +54,18 @@ Compare the same helper as global and static, with its actual unknown arguments 
 Check that a retry changes only eligible private-member linkage, and compare actual guest load records with host planning counts. Keep expected-return inputs and guest exit codes separate from observed comparisons. A Linux cut failing before ELF emission remains a compilation problem even when the analogous fixture loads. [Caller retry](../history/data/lk-caller-context-cpp-20261005.tar.gz.md), [compiled-cut failure](../history/data/lk-compiled-cut-20261005.tar.gz.md).
 
 Inspect parameter tags on both the export and original global after full lowering. Keep read-only write failures and empty/configured-away bodies separate from evidence of useful memory access. [source-global comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-SOURCE-GLOBALS.md).
+
+## Native-set contracts, 2026-10-12
+
+`results/sc-native-set-20261012/final.verifiers.tar.gz` preserves the original
+`prb_read_valid` global calling the registered native `_prb_read_valid`.
+Independent verification supplies `untrusted_ptr_printk_ringbuffer`; the call
+rejects with `R1 must be referenced or trusted` after 11 instructions. Importing
+the actual native prototype resolves the dependency but supplies no trust to
+the caller. Earlier controls naming `contig_page_data` and `printk_rb_static`
+stopped in libbpf because those native BTF VAR records were absent; they do not
+demonstrate a verifier trust verdict (`first.serial.log.gz`). Preserve these
+distinct failures and require an actual initialized, trusted producer before
+claiming those callers load. The list's enum sentinel also describes an index
+boundary, not an argument bound: the native zone update now receives a checked
+maximum of `NR_VM_ZONE_STAT_ITEMS - 1`, resolved from its actual image BTF.

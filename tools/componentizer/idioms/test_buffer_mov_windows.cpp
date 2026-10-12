@@ -6,7 +6,7 @@
 #include "llvm/Passes/PassBuilder.h"
 int main() {
  using namespace llvm;
- for (StringRef mode:{"fresh","integer-fresh","integer-wrong-seed","raw-user","stale","overwrite","zeropad","short","merged-store"}) {
+ for (StringRef mode:{"fresh","integer-fresh","integer-wrong-seed","raw-user","stale","overwrite","zeropad","short","merged-store","declared-contract","imported-contract"}) {
   LLVMContext context;Module module("counterexamples",context);
   module.setDataLayout("e-p:64:64");module.setTargetTriple("x86_64-unknown-linux-gnu");
   auto *i64=Type::getInt64Ty(context),*i32=Type::getInt32Ty(context);
@@ -18,7 +18,7 @@ int main() {
   auto *type=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
   auto *subtype=debug.createSubroutineType(debug.getOrCreateTypeArray({type,type,type,type}));
   auto *scope=debug.createFunction(file,"counterexample","",file,1,subtype,1,
-      DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+      DINode::FlagPrototyped,mode.ends_with("contract") ? DISubprogram::SPFlagOptimized : DISubprogram::SPFlagDefinition);
   function->setSubprogram(scope);
   auto *annotations=MDTuple::get(context,{MDTuple::get(context,{
       MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:sz:1")})});
@@ -31,6 +31,21 @@ int main() {
       {"buffer_store64",203}})
    bindings->addOperand(MDTuple::get(context,{MDString::get(context,name),
        ConstantAsMetadata::get(ConstantInt::get(i32,id))}));
+  if (mode.ends_with("contract")) {
+   if (mode=="imported-contract")function->setSection(".ksyms");
+   auto sizes=ebpfos::bufferSizeArguments(*function);
+   if (!function->isDeclaration() || sizes.size()!=1 || sizes.find(0)==sizes.end() || sizes.at(0)!=1 ||
+       verifyModule(module,&errs()))return 2;
+   std::string before,after;raw_string_ostream first(before),second(after);
+   module.print(first,nullptr);first.flush();
+   unsigned changed=ebpfos::lowerBufferMovWindows(module);
+   module.print(second,nullptr);second.flush();
+   bool passed=!changed && before==after && function->isDeclaration() &&
+       ebpfos::bufferSizeArguments(*function)==sizes && !verifyModule(module,&errs());
+   outs()<<mode<<",0,0,0,"<<passed<<"\n";
+   if (!passed)return 1;
+   continue;
+  }
   IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
   auto *access=BasicBlock::Create(context,"access",function),*empty=BasicBlock::Create(context,"empty",function);
   builder.CreateCondBr(builder.CreateICmpUGE(function->getArg(1),builder.getInt64(mode=="short"?7:8)),access,empty);

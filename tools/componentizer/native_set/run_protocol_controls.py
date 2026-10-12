@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Build native-set load-only protocol callers; optionally run the loader in a guest."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+CASES = [
+    (1, "user_exact", "accept", ""),
+    (2, "user_empty_null", "accept", ""),
+    (3, "user_short_destination", "reject", "invalid"),
+    (4, "user_nonempty_null", "reject", "nonzero byte count requires a non-NULL buffer"),
+    (5, "user_kernel_address", "reject", "address has incompatible address space"),
+    (6, "kernel_exact", "accept", ""),
+    (7, "kernel_empty_null", "accept", ""),
+    (8, "kernel_short_destination", "reject", "invalid"),
+    (9, "kernel_nonempty_null", "reject", "nonzero byte count requires a non-NULL buffer"),
+    (10, "apic_read_aligned", "accept", ""),
+    (11, "apic_write_aligned", "accept", ""),
+    (12, "apic_read_outside_page", "reject", "scalar exceeds declared maximum"),
+    (13, "apic_write_misaligned", "reject", "scalar is not aligned"),
+    (14, "zone_null", "reject", "Possibly NULL pointer passed"),
+    (16, "ringbuffer_null", "reject", "Possibly NULL pointer passed"),
+    (10, "ordinary_import_filtered", "reject", "calling kernel function"),
+]
+
+def command(argv, **kwargs):
+    subprocess.run(list(map(str, argv)), check=True, **kwargs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--vmlinux", type=Path, default=ROOT / ".build/sc-native-set/image/vmlinux")
+    parser.add_argument("--plugin", type=Path, default=Path("/tmp/native-set-compiler/btf-types.so"))
+    parser.add_argument("--native-list", type=Path, default=ROOT / "kernel/include/linux/ebpfos_native_set.def")
+    parser.add_argument("--libbpf-build", type=Path, default=ROOT / ".build/sc-fixed-memory/image/tools/bpf/resolve_btfids/libbpf")
+    parser.add_argument("--run", action="store_true", help="Load all objects here; only use inside the coordinated KVM guest")
+    args = parser.parse_args()
+    work = args.work.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    if not args.run:
+        env = {**os.environ, "EBPFOS_NATIVE_SET": str(args.native_list.resolve()),
+               "EBPFOS_TYPE_BTF": str(args.vmlinux.resolve())}
+        command(["gcc", "-O2", "-Wall", "-Wextra", "-static",
+                 "-I" + str(args.libbpf_build / "include"),
+                 "-I" + str(ROOT / "kernel/tools/include/uapi"),
+                 HERE / "protocol_load.c", args.libbpf_build / "libbpf.a",
+                 "-lelf", "-lz", "-lzstd", "-o", work / "protocol_load"])
+        manifest = []
+        for ident, name, expected, diagnostic in CASES:
+            raw = work / (name + ".raw.bc")
+            imported = work / (name + ".bc")
+            command(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c", "-DCONTROL_CASE=" + str(ident),
+                     HERE / "protocol_controls.c", "-o", raw])
+            with (work / (name + ".compiler.log")).open("w") as log:
+                command(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
+                         "-passes=ebpfos-native-set,verify", raw, "-o", imported],
+                        env=env, stdout=log, stderr=subprocess.STDOUT)
+            command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", imported,
+                     "-o", work / (name + ".o")])
+            with (work / (name + ".relocations")).open("w") as log:
+                command(["llvm-readelf", "-r", work / (name + ".o")], stdout=log)
+            mode = "ordinary" if name == "ordinary_import_filtered" else "component"
+            manifest.append(dict(name=name, expected=expected, diagnostic=diagnostic, mode=mode))
+        (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        shell = ["#!/bin/sh", 'work=${1:?controls directory required}',
+                 'output=${2:-$work}', 'mkdir -p "$output"', "failed=0"]
+        for case in manifest:
+            name = case["name"]
+            shell.append('"$work/protocol_load" "$work/' + name + '.o" "$output/' + name + '" ' +
+                         " ".join(shlex.quote(case[key]) for key in ("expected", "diagnostic", "mode")) +
+                         " || failed=$((failed + 1))")
+        shell += ['echo "NATIVE_PROTOCOL_FAILED=$failed"', 'test "$failed" -eq 0']
+        (work / "guest_load.sh").write_text("\n".join(shell) + "\n")
+        print(f"Prepared {len(manifest)} load-only protocol controls; no BPF load or execution performed.")
+    else:
+        failed = 0
+        for case in json.loads((work / "manifest.json").read_text()):
+            name = case["name"]
+            result = subprocess.run([str(work / "protocol_load"), str(work / (name + ".o")),
+                                     str(work / name), case["expected"], case["diagnostic"], case["mode"]])
+            failed += result.returncode != 0
+        raise SystemExit(bool(failed))
+
+
+if __name__ == "__main__":
+    main()

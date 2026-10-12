@@ -25,6 +25,8 @@
 #include "idioms/pointer_exchange_values.h"
 #include "idioms/user_address_values.h"
 #include "plan/koperation_result.h"
+#include "native_set/declarations.h"
+#include "native_set/forwarded_addresses.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -265,6 +267,222 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
     if (!matches(types,arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;
   return true;
 }
+
+// The operator's declared native stage changes only the callee boundary.
+// Its ABI and debug prototype come from the matching, augmented image FUNC;
+// the list is never a source for a manufactured function signature.
+struct NativeSet : PassInfoMixin<NativeSet> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    const char *listPath=std::getenv("EBPFOS_NATIVE_SET");
+    if (!listPath)return PreservedAnalyses::all();
+    auto list=ebpfos::native_set::read(listPath);
+    // A listed native symbol may already have a definition even when the
+    // source-facing mapping uses another name. Its original body is declared
+    // native too, and must not survive as an executable .ksyms definition.
+    for(auto &entry:list.entries) {
+      auto inserted=list.sources.emplace(entry.first,entry.first);
+      if(!inserted.second && inserted.first->second!=entry.first)
+        report_fatal_error(Twine("native-set native symbol remapped: ")+entry.first);
+    }
+    const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
+    if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
+    ImageTypes types(imagePath,module.getDataLayout());
+    auto &context=module.getContext();DIBuilder debug(module,true);
+    auto *file=debug.createFile("matching-image-btf",".");
+    DebugTypes declarations(types,debug,file,true);
+    struct Import {Function *source;std::string native;unsigned function,prototype;DISubroutineType *signature;};
+    SmallVector<Import,8> imports;
+    auto fail=[](StringRef name,StringRef reason) {
+      report_fatal_error(Twine("native-set ")+name+": "+reason);
+    };
+    auto supportedConvention=[](CallingConv::ID convention) {
+      return convention==CallingConv::C || convention==CallingConv::Fast;
+    };
+    auto nativeAttributes=[](AttributeList attributes) {
+      for(unsigned index:attributes.indexes())for(Attribute attribute:attributes.getAttributes(index))
+        if(attribute.hasAttribute(Attribute::ByVal) || attribute.hasAttribute(Attribute::ByRef) ||
+            attribute.hasAttribute(Attribute::InAlloca) || attribute.hasAttribute(Attribute::Preallocated) ||
+            attribute.hasAttribute(Attribute::StructRet) || attribute.hasAttribute(Attribute::InReg) ||
+            attribute.hasAttribute(Attribute::Nest) || attribute.hasAttribute(Attribute::SwiftSelf) ||
+            attribute.hasAttribute(Attribute::SwiftError))return false;
+      return true;
+    };
+    // Validate each selected source before deleting any bodies. A previous
+    // metadata record does not substitute for the actual image prototype.
+    for(auto &mapping:list.sources) {
+      auto *source=module.getFunction(mapping.first);if(!source)continue;
+      auto ids=types.image.find(BTF_KIND_FUNC,mapping.second);
+      if(ids.size()!=1)fail(mapping.second,"missing or ambiguous matching-image FUNC");
+      auto *native=types.image.type(ids[0]);auto *proto=types.image.type(native->type);
+      if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto) ||
+          source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
+          !nativeAttributes(source->getAttributes()))
+        fail(mapping.first,"source ABI differs from matching-image FUNC_PROTO");
+      // LLVM can assign fastcc to an optimized internal C function. A checked
+      // native import has the original FUNC's C boundary: normalize only its
+      // direct outgoing calls, with unchanged primitive arguments/results.
+      // Indirect uses and mandatory tail transfers need a separate ABI proof.
+      if(source->getCallingConv()==CallingConv::Fast && source->hasAddressTaken())
+        fail(mapping.first,"fastcc import has address-taken uses");
+      auto nativeTags=types.image.storageDeclTags.find(ids[0]);
+      if(nativeTags!=types.image.storageDeclTags.end())for(auto &tag:nativeTags->second)
+        if(std::get<0>(tag) || std::get<1>(tag)<-1 || std::get<1>(tag)>=int32_t(btf_vlen(proto)))
+          fail(mapping.second,"image function DECL_TAG cannot be represented");
+      if(auto *existing=module.getFunction(mapping.second);existing &&
+          (existing->getFunctionType()!=source->getFunctionType() ||
+           !supportedConvention(existing->getCallingConv()) || existing->getAddressSpace()!=0 ||
+           !nativeAttributes(existing->getAttributes())))
+        fail(mapping.second,"native symbol already has an incompatible LLVM ABI");
+      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
+        if(auto *call=dyn_cast<CallBase>(&instruction);call &&
+            call->getCalledOperand()->stripPointerCasts()==source &&
+            (call->getFunctionType()!=source->getFunctionType() ||
+             call->getCallingConv()!=source->getCallingConv() || !nativeAttributes(call->getAttributes()) ||
+             (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall())))
+          fail(mapping.first,"callsite ABI differs from matching-image FUNC_PROTO");
+      for(auto &contract:list.contracts) {
+        auto &args=contract.arguments;if(args[0]!=mapping.second)continue;
+        unsigned index=0;
+        if(StringRef(args[1]).getAsInteger(10,index) || index>=btf_vlen(proto))
+          fail(mapping.second,"contract argument index is invalid");
+        if(contract.macro=="NATIVE_POINTEE_TAG") {
+          auto *pointer=types.image.type(types.image.strip(btf_params(proto)[index].type,false));
+          bool found=false;
+          if(pointer && btf_is_ptr(pointer)) {
+            unsigned next=pointer->type;std::set<unsigned> seen;
+            while(next && seen.insert(next).second) {
+              auto *type=types.image.type(next);if(!type)break;
+              if(btf_is_type_tag(type)) {found |= types.image.name(next)==args[2];next=type->type;}
+              else if(btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type) || btf_is_typedef(type))next=type->type;
+              else break;
+            }
+          }
+          if(!found)fail(mapping.second,"image is missing declared pointee TYPE_TAG");
+          continue;
+        }
+        std::string expected=args[2];
+        if(contract.macro=="NATIVE_ENUM_MAX") {
+          unsigned id=types.image.strip(btf_params(proto)[index].type);
+          auto *enumeration=types.image.type(id);uint64_t bound=0;bool found=false;
+          if(!enumeration || (!btf_is_enum(enumeration) && !btf_is_enum64(enumeration)) ||
+              types.image.name(id)!=args[2])fail(mapping.second,"enum contract differs from image argument");
+          for(unsigned i=0;i<btf_vlen(enumeration);++i) {
+            unsigned offset=btf_is_enum(enumeration) ? btf_enum(enumeration)[i].name_off : btf_enum64(enumeration)[i].name_off;
+            if(StringRef(btf__name_by_offset(types.image.data,offset))!=args[3])continue;
+            if(found)fail(mapping.second,"ambiguous enum sentinel");
+            if(btf_is_enum(enumeration) && btf_kflag(enumeration) && btf_enum(enumeration)[i].val<=0)
+              fail(mapping.second,"enum sentinel must be positive");
+            found=true;bound=btf_is_enum(enumeration) ? uint64_t(uint32_t(btf_enum(enumeration)[i].val)) :
+                uint64_t(btf_enum64(enumeration)[i].val_lo32) | uint64_t(btf_enum64(enumeration)[i].val_hi32)<<32;
+          }
+          if(!found || !bound || bound>INT64_MAX)fail(mapping.second,"missing or invalid enum sentinel");
+          expected="arg:max:"+std::to_string(bound-1);
+        }
+        auto tags=types.image.storageDeclTags.find(ids[0]);bool found=false;
+        if(tags!=types.image.storageDeclTags.end())
+          found=tags->second.count({false,int32_t(index),expected});
+        if(!found)fail(mapping.second,"image is missing declared parameter DECL_TAG");
+      }
+      declarations.supported=true;
+      auto *signature=dyn_cast_or_null<DISubroutineType>(declarations.get(native->type));
+      if(!signature || !declarations.supported)
+        fail(mapping.second,"image prototype cannot be represented as declaration debug types");
+      imports.push_back({source,mapping.second,ids[0],native->type,signature});
+    }
+    if(imports.empty()) {debug.finalize();return PreservedAnalyses::all();}
+    if(!module.getNamedMetadata("llvm.dbg.cu"))
+      debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
+    if(!module.getModuleFlag("Debug Info Version"))
+      module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    auto number=[&](unsigned value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),value));};
+    auto *inventory=module.getOrInsertNamedMetadata("ebpfos.native.entries");
+    auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
+    unsigned bodies=0,calls=0;
+    ebpfos::native_set::NativeAddressParameters addressParameters;
+    for(auto &entry:imports) {
+      auto *source=entry.source;
+      auto *record=MDTuple::get(context,{MDString::get(context,source->getName()),
+          MDString::get(context,entry.native),number(entry.function),number(entry.prototype)});
+      bool present=false;for(auto *old:inventory->operands())present |= old==record;
+      if(!present)inventory->addOperand(record);
+      for(Instruction &instruction:instructions(source))if(auto *call=dyn_cast<CallBase>(&instruction))
+        if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());callee && !callee->isIntrinsic()) {
+          auto *edge=MDTuple::get(context,{MDString::get(context,source->getName()),MDString::get(context,callee->getName())});
+          bool existing=false;for(auto *old:sourceCalls->operands())existing |= old==edge;
+          if(!existing)sourceCalls->addOperand(edge);
+        }
+      for(Function &caller:module)for(Instruction &instruction:instructions(caller))
+        if(auto *call=dyn_cast<CallBase>(&instruction);call && call->getCalledOperand()->stripPointerCasts()==source) {
+          MDNode *callRecord=record;
+          if(auto *old=call->getMetadata("ebpfos.native.entry");old && old->getNumOperands()==4) {
+            auto *oldSource=dyn_cast<MDString>(old->getOperand(0));
+            auto *oldNative=dyn_cast<MDString>(old->getOperand(1));
+            auto mapping=oldSource ? list.sources.find(oldSource->getString().str()) : list.sources.end();
+            if(oldNative && oldNative->getString()==entry.native && mapping!=list.sources.end() && mapping->second==entry.native)
+              callRecord=MDTuple::get(context,{oldSource,MDString::get(context,entry.native),number(entry.function),number(entry.prototype)});
+          }
+          call->setMetadata("ebpfos.native.entry",callRecord);
+          call->setCallingConv(CallingConv::C);
+          call->setMetadata("ebpfos.binding",nullptr);++calls;
+        }
+      SmallVector<std::pair<unsigned,MDNode *>,8> metadata;source->getAllMetadata(metadata);
+      if(!source->isDeclaration()) {source->deleteBody();++bodies;}
+      for(auto &old:metadata)source->setMetadata(old.first,old.second);
+      source->setMetadata("ebpfos.binding",nullptr);
+      auto *target=module.getFunction(entry.native);
+      if(!target) {
+        target=Function::Create(source->getFunctionType(),GlobalValue::ExternalLinkage,entry.native,module);
+        target->setAttributes(source->getAttributes());
+      }
+      // If the alias is encountered first, the native definition is itself
+      // another declared source. Capture/delete it in its own inventory row.
+      if(target!=source) {source->replaceAllUsesWith(target);source->setSubprogram(nullptr);}
+      target->setLinkage(GlobalValue::ExternalLinkage);target->setVisibility(GlobalValue::DefaultVisibility);
+      target->setCallingConv(CallingConv::C);
+      target->setDSOLocal(false);target->setComdat(nullptr);target->setSection(".ksyms");
+      target->setMetadata("ebpfos.binding",nullptr);target->setMetadata("ebpfos.native.entry",record);
+      // Body-derived optimization summaries must not describe an external
+      // declaration. Parameter/return ABI attributes and callsites survive.
+      target->setAttributes(target->getAttributes().removeFnAttributes(context));
+      SmallVector<Metadata *,4> annotations;
+      auto tags=types.image.storageDeclTags.find(entry.function);
+      if(tags!=types.image.storageDeclTags.end())for(auto &tag:tags->second)
+        if(!std::get<0>(tag) && std::get<1>(tag)>=0 && std::get<2>(tag)=="arg:address")
+          addressParameters[target].insert(std::get<1>(tag));
+      if(tags!=types.image.storageDeclTags.end())for(auto &tag:tags->second)
+        if(std::get<1>(tag)==-1) {
+          if(std::get<0>(tag))fail(entry.native,"unsupported image DECL_TAG flag");
+          annotations.push_back(MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,std::get<2>(tag))}));
+        }
+      auto *scope=debug.createFunction(file,entry.native,entry.native,file,0,entry.signature,0,
+          DINode::FlagPrototyped,DISubprogram::SPFlagOptimized,nullptr,nullptr,nullptr,
+          debug.getOrCreateArray(annotations));
+      TrackingMDRef scopeReference(scope);
+      SmallVector<Metadata *,8> parameters;
+      auto *proto=types.image.type(entry.prototype);
+      auto signature=entry.signature->getTypeArray();
+      for(unsigned index=0;index<btf_vlen(proto);++index) {
+        SmallVector<Metadata *,4> argumentTags;
+        if(tags!=types.image.storageDeclTags.end())for(auto &tag:tags->second)
+          if(std::get<1>(tag)==int32_t(index)) {
+            if(std::get<0>(tag))fail(entry.native,"unsupported image parameter DECL_TAG flag");
+            argumentTags.push_back(MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,std::get<2>(tag))}));
+          }
+        StringRef name=btf__name_by_offset(types.image.data,btf_params(proto)[index].name_off);
+        parameters.push_back(debug.createParameterVariable(scope,name,index+1,file,0,cast<DIType>(signature[index+1]),
+            false,DINode::FlagZero,debug.getOrCreateArray(argumentTags)));
+      }
+      scope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
+      target->setSubprogram(cast<DISubprogram>(scopeReference.get()));
+    }
+    unsigned forwardedAddresses=ebpfos::native_set::describeForwardedUserAddresses(module,addressParameters);
+    debug.finalize();
+    if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
+    outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
+          <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses<<"}\n";
+    return PreservedAnalyses::none();
+  }
+};
 // Internal lowering can change the return ABI without changing arguments
 // (for example, adding dispatch status). Keep the native parameter contract
 // independently; an adapter's inherited debug scope does not identify its ABI.
@@ -1844,7 +2062,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
-        if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
+        if (name=="ebpfos-native-set")passes.addPass(NativeSet());
+        else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());

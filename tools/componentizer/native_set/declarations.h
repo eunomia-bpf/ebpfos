@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+// Parse the shared X-macro list as data; do not generate source/prototypes.
+#include "llvm/Support/MemoryBuffer.h"
+#include <cctype>
+#include <map>
+#include <vector>
+namespace ebpfos::native_set {
+struct Row { std::string macro; std::vector<std::string> arguments; };
+struct List {
+  std::map<std::string,std::string> sources;
+  std::map<std::string,Row> entries;
+  std::vector<Row> contracts;
+};
+inline List read(const char *path) {
+  auto input=llvm::MemoryBuffer::getFile(path);
+  if (!input)llvm::report_fatal_error(llvm::Twine("cannot read native set: ")+path);
+  llvm::StringRef text=(*input)->getBuffer();size_t at=0;
+  auto fail=[&]() {llvm::report_fatal_error(llvm::Twine("invalid native set at byte ")+
+      llvm::Twine(at)+" in "+path);};
+  auto space=[&]() {
+    for (;;) {
+      while (at<text.size() && std::isspace(static_cast<unsigned char>(text[at])))++at;
+      if (text.substr(at).starts_with("/*")) {
+        size_t end=text.find("*/",at+2);if (end==llvm::StringRef::npos)fail();at=end+2;
+      } else if (text.substr(at).starts_with("//")) {
+        size_t end=text.find('\n',at+2);at=end==llvm::StringRef::npos ? text.size() : end+1;
+      } else break;
+    }
+  };
+  auto identifier=[&]() {
+    size_t start=at;
+    if (at==text.size() || !(std::isalpha(static_cast<unsigned char>(text[at])) || text[at]=='_'))fail();
+    ++at;while (at<text.size() && (std::isalnum(static_cast<unsigned char>(text[at])) || text[at]=='_'))++at;
+    return text.slice(start,at).str();
+  };
+  List list;
+  while (true) {
+    space();if (at==text.size())break;
+    Row row;row.macro=identifier();space();if (at==text.size() || text[at++]!='(')fail();
+    while (true) {
+      space();std::string value;
+      if (at<text.size() && text[at]=='"') {
+        ++at;bool closed=false;
+        while (at<text.size()) {
+          char c=text[at++];if(c=='"') {closed=true;break;}
+          if(c=='\\') {if(at==text.size())fail();c=text[at++];if(c!='"' && c!='\\')fail();}
+          if(c=='\n' || c=='\r')fail();value.push_back(c);
+        }
+        if(!closed)fail();
+      } else {
+        size_t start=at;
+        while(at<text.size() && text[at]!=',' && text[at]!=')') {
+          char c=text[at];if(!(std::isalnum(static_cast<unsigned char>(c)) || c=='_' || c=='|' || std::isspace(static_cast<unsigned char>(c))))fail();++at;
+        }
+        value=text.slice(start,at).trim().str();if(value.empty())fail();
+      }
+      row.arguments.push_back(value);space();if(at==text.size())fail();
+      char separator=text[at++];if(separator==')')break;if(separator!=',')fail();
+    }
+    unsigned count=row.arguments.size();
+    bool entry=row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_STATIC_CALL";
+    if(entry) {
+      if(count!=(row.macro=="NATIVE_FUNCTION" ? 3u : 5u))fail();
+      if(!list.entries.emplace(row.arguments[1],row).second)fail();
+    } else if(row.macro=="NATIVE_ALIAS") {if(count!=2)fail();}
+    else if(row.macro=="NATIVE_ARG" || row.macro=="NATIVE_POINTEE_TAG" || row.macro=="NATIVE_ENUM_MAX") {
+      if(count!=(row.macro=="NATIVE_ENUM_MAX" ? 4u : 3u))fail();list.contracts.push_back(row);continue;
+    } else fail();
+    auto inserted=list.sources.emplace(row.arguments[0],row.arguments[1]);
+    if(!inserted.second && inserted.first->second!=row.arguments[1])fail();
+  }
+  for(auto &source:list.sources)if(!list.entries.count(source.second))fail();
+  for(auto &contract:list.contracts)if(!list.entries.count(contract.arguments[0]))fail();
+  return list;
+}
+} // namespace ebpfos::native_set
