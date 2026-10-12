@@ -1797,6 +1797,7 @@ struct Analysis {
   struct KeySet {
     std::set<GlobalVariable *> keys;
     std::set<std::string> unknown;
+    std::set<Field> storageFields;
     unsigned visits=0;
   };
   bool privateKeySlot(GlobalVariable *global,std::vector<StoreInst *> &stores) {
@@ -1860,6 +1861,8 @@ struct Analysis {
       if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0 ||
          m.getDataLayout().getTypeStoreSize(load->getType())!=8)out.unknown.insert("partial_key_load");
       else {
+        auto field=addressField(load->getPointerOperand(),0,load);
+        if(field.first)out.storageFields.insert(field);
         int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,m.getDataLayout());
         auto exact=constantAddress(load->getPointerOperand(),context);
         if(exact.first){base=exact.first;offset=exact.second;}
@@ -1882,7 +1885,6 @@ struct Analysis {
         }
         else if(!readonly) {
           out.unknown.insert(object ? "mutable_key_memory" : "key_memory_flow");
-          auto field=addressField(load->getPointerOperand(),0,load);
           if(field.first) {
             if(!object)for(auto [global,at]:initializerObjects(load->getPointerOperand(),field))
               if(auto *initial=initialAt(global,at);initial && initial->getType()==load->getType())follow(initial,context);
@@ -2147,7 +2149,18 @@ struct Analysis {
             if(destination.keys.empty() || !destination.unknown.empty()) {
               auto r=site(c);r["key"]=flowJSON(sourceCallInput(c,0));r["value"]=flowJSON(sourceCallInput(c,2),value);
               std::set<std::string> names;for(auto *key:destination.keys)names.insert(key->getName().str());
-              r["destination"]=json::Object{{"known_keys",strings(names)},{"closed",false},{"unknown",strings(destination.unknown)}};
+              json::Array fields;
+              for(auto [record,offset]:destination.storageFields) {
+                std::set<std::string> members;auto *type=btf.type(record);
+                if(type && (btf_is_struct(type) || btf_is_union(type)))
+                  for(unsigned index=0;index<btf_vlen(type);++index)
+                    if(btf_member_bit_offset(type,index)==offset*8)
+                      members.insert(btf__name_by_offset(btf.data,btf_members(type)[index].name_off));
+                fields.push_back(json::Object{{"record_type",record},{"record_name",btf.name(record)},
+                  {"byte_offset",offset},{"members",strings(members)}});
+              }
+              r["destination"]=json::Object{{"known_keys",strings(names)},{"closed",false},
+                {"unknown",strings(destination.unknown)},{"source_fields",std::move(fields)}};
               unassociated.push_back(std::move(r));
             }
             for(auto &update:updateValues(c,destination,context,loads)) {

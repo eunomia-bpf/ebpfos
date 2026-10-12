@@ -1,0 +1,27 @@
+kind,function,site,before,after,detail
+key_field,tracepoint_probe_unregister,302,unreported,tracepoint.static_call_key,BTF 56702; byte offset 16
+known_keys,tracepoint_probe_unregister,302,310,310,open: key_memory_flow
+key_field,tracepoint_update_call,26,unreported,tracepoint.static_call_key,BTF 56702; byte offset 16
+known_keys,tracepoint_update_call,26,310,310,open: key_memory_flow
+key_field,bpf_dispatcher_change_prog,315,unreported,bpf_dispatcher.sc_key,BTF 32954; byte offset 1440
+known_keys,bpf_dispatcher_change_prog,315,0,0,open: key_memory_flow
+key_field,bpf_dispatcher_change_prog,324,unreported,bpf_dispatcher.sc_key,BTF 32954; byte offset 1440
+known_keys,bpf_dispatcher_change_prog,324,0,0,open: key_memory_flow
+instruction_ir,tracepoint_probe_unregister,,f52a2bac3b53b0bcb4ee8cd115bad540a9375dca5810b2523e0681836dc09fa4,f52a2bac3b53b0bcb4ee8cd115bad540a9375dca5810b2523e0681836dc09fa4,unchanged across diagnostic discovery; LLVM verified
+instruction_ir,tracepoint_update_call,,1c9c4075d348b673edb951f495a7f5daaab7fdbd5d302952dea7c80880767a40,1c9c4075d348b673edb951f495a7f5daaab7fdbd5d302952dea7c80880767a40,unchanged across diagnostic discovery; LLVM verified
+instruction_ir,bpf_dispatcher_change_prog,,ba8a301f1166b643cf58a29dd985f2da4fd53276c93aca524ef3cf99867400ea,ba8a301f1166b643cf58a29dd985f2da4fd53276c93aca524ef3cf99867400ea,unchanged across diagnostic discovery; LLVM verified
+command_exit,after-build-verdict-v1.json,,0,0,host diagnostic only
+command_exit,after-build-verdict-v2.json,,0,0,host diagnostic only
+command_exit,after-build-verdict.json,,0,0,host diagnostic only
+command_exit,after-verdict-v1.json,,-9,-9,signal 9; no query result or verifier verdict
+command_exit,after-verdict.json,,0,0,host diagnostic only
+command_exit,before-build-verdict-v1.json,,0,0,host diagnostic only
+command_exit,before-build-verdict-v2.json,,0,0,host diagnostic only
+command_exit,before-build-verdict.json,,0,0,host diagnostic only
+command_exit,before-verdict-v1.json,,-9,-9,signal 9; no query result or verifier verdict
+command_exit,before-verdict.json,,0,0,host diagnostic only
+admission,all,,0,0,report-only; no target set or decision changes; no KVM or full run
+source,repository,,1be01a247c7096f8a03b74de5c46565b787d9a83,1be01a247c7096f8a03b74de5c46565b787d9a83,frozen compiler headers
+source,kernel,,3efbed3925c0b34c5802984f8b7364749a10d6c2,3efbed3925c0b34c5802984f8b7364749a10d6c2,frozen compiler headers
+input,ir_sha256,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,canonical receipt; read in place
+input,btf_sha256,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,canonical receipt; read in place

@@ -31,6 +31,14 @@ reads `probe_registration_sites`; its failed check and correction remain in
 `results/sc-protected-call-effects-20261012T052111Z.tar.gz`. Reporting mode is
 separate from effect discovery and must be enabled when checking published rows.
 
+The [update-key field recurrence/CSV](../../experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md)
+finds four APIC-blocking updates with the same `key_memory_flow` reason but
+two different native storage fields. The existing key walk now records those
+field identities even in compact reporting mode. The three-body pair preserves
+all key sets, reasons and printed instruction IR; field identity supplies no
+finite value domain or write authority. Raw:
+`results/sc-update-key-fields-20261012T065532Z.tar.gz`.
+
 ## Related lessons
 
 [Cached binding reports](cached-source-binding-reports.md), [static-call bindings](static-call-bindings.md), [cause-first clustering](failure-cause-clustering.md), [source census authority](source-census-authority.md).
