@@ -1,0 +1,34 @@
+scope,metric,value
+differential,paired_cases,4096
+differential,mismatches,0
+differential,successful_reads,2048
+differential,fault_reads,2048
+differential,fault_status,-5
+differential,fault_value,0
+differential,observed_efer_values,3329
+verifier,null_output,rejected
+verifier,four_byte_output,rejected
+verifier,readonly_output,rejected
+host,source_retention_controls,16
+host,unchanged_prior_contracts,14
+host,unchanged_cr4_instruction_bytes,208
+native_image,registered_entries,15
+native_image,bzimage_sha256,63e42c10b9c3db0ceaf04bfc194f79366a679debca6f5a3da366c3fae26823a1
+native_image,elf_sha256,8eb26337b7dfcdd90e41b3b4572ca948b32c2bc58d0b1400e118ed3eacb1192d
+native_image,guest_btf_sha256,cbe9051667612444312b93c5b300b78d90c1abab52feba668f9badb3822949fe
+native_image,uname,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux
+native_image,source_body_bytes,67
+native_image,exception_type,11
+native_image,error_register,BP
+measurement,original_admission_gain,WK pending
+measurement,paired_candidate_output,candidate.output.tar.attempt1.gz
+oracle,admission,WRITE_ADMITTED jited_len=173 subprograms=1
+candidate,admission,WRITE_ADMITTED jited_len=187 subprograms=1
+candidate.guest.json.attempt1.gz,elapsed_seconds,8.537457590922713
+candidate.guest.json.attempt1.gz,host_reclaimed,True
+candidate.guest.json.attempt2.gz,elapsed_seconds,9.570488386787474
+candidate.guest.json.attempt2.gz,host_reclaimed,True
+candidate.guest.json.gz,elapsed_seconds,8.537507518194616
+candidate.guest.json.gz,host_reclaimed,True
+oracle.guest.json.gz,elapsed_seconds,8.036514145322144
+oracle.guest.json.gz,host_reclaimed,True

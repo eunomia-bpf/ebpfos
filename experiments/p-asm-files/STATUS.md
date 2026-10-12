@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Safe MSR boundary/CSVs](native-msr-20261012.md): the original header body is
+registered; 4,096 read/status pairs match and three invalid output contracts
+reject in KVM. Generic source-address retention preserves the call ABI; a shared
+retry-archive path bug is fixed. Four guests reclaimed; WK callers pending.
+
 [IRQ flags differential/CSVs](native-irq-differential-20261012.md): 4,096 complete
 snapshots and IF outputs match in separate four-CPU KVM guests. The shared
 fourteen-entry image reuses existing objects in place and regenerates link

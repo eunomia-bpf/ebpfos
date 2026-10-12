@@ -83,8 +83,7 @@ def guest(raw, work, image, files, launch, label):
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
     archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
                              cwd=fs, input=listing, capture_output=True, check=True)
-    initrd = work / (label + '.initramfs.gz')
-    packed(initrd, archive.stdout)
+    initrd = packed(work / (label + '.initramfs.gz'), archive.stdout)
     argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
             '-m', '1024', '-kernel', str(image), '-initrd', str(initrd),
             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
@@ -117,7 +116,7 @@ def guest(raw, work, image, files, launch, label):
         raise RuntimeError(label + ' guest incomplete; compressed serial retained')
     wire = output.split(b'USER_WINDOW_DATA_BEGIN', 1)[1].split(b'USER_WINDOW_DATA_END', 1)[0]
     payload = base64.b64decode(b''.join(wire.split()), validate=True)
-    (raw / (label + '.output.tar.gz')).write_bytes(payload)
+    packed(raw / (label + '.output.tar.gz'), gzip.decompress(payload))
     result = {}
     with tarfile.open(fileobj=io.BytesIO(gzip.decompress(payload)), mode='r:') as archive:
         for member in archive:

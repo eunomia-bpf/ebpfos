@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Relink native registration/header bodies using retained Linux objects in place.
+
+This is an incremental native-image diagnostic, not a whole-image eBPF batch.
+Linux's link, BTF, initcall, compression and boot-header tools remain in use.
+"""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import struct
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("base", "source", "native-set", "output", "raw", "pahole"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    args = parser.parse_args()
+    base, source = args.base.resolve(), args.source.resolve()
+    output, raw = args.output.resolve(), args.raw.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    raw.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(label, command, env=None, data=None):
+        command = list(map(str, command))
+        result = subprocess.run(command, cwd=output, env=env, input=data,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                timeout=1800)
+        with gzip.open(raw / (label + ".log.gz"), "wb") as stream:
+            stream.write(result.stdout + result.stderr)
+        commands.append(dict(label=label, command=command, cwd=str(output),
+                             rc=result.returncode))
+        with gzip.open(raw / "native-link-commands.json.gz", "wt") as stream:
+            json.dump(commands, stream, indent=2)
+        print(label, result.returncode, flush=True)
+        if result.returncode:
+            raise RuntimeError(result.stderr.decode(errors="replace")[-2000:])
+        return result.stdout
+
+    def saved(path):
+        return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1])
+
+    def dependencies(command):
+        return ["-I" + str(base / item[2:])
+                if item.startswith("-I") and not Path(item[2:]).is_absolute()
+                else item for item in command if not item.startswith("-Wp,-MMD,")]
+
+    for name in ("include", ".config", "scripts", "tools"):
+        (output / name).symlink_to(base / name, target_is_directory=(base / name).is_dir())
+    (output / "init").mkdir()
+    (output / "init/version-timestamp.o").symlink_to(base / "init/version-timestamp.o")
+    (output / ".vmlinux.export.o").symlink_to(base / ".vmlinux.export.o")
+    (output / "vmlinux.lds").symlink_to(base / "arch/x86/kernel/vmlinux.lds")
+    (output / "kernel/ebpfos").mkdir(parents=True)
+    (output / "native-list/linux").mkdir(parents=True)
+    (output / "native-list/linux/ebpfos_native_set.def").write_bytes(args.native_set.read_bytes())
+    for name in ("native_set", "native_inline"):
+        command = dependencies(saved("kernel/ebpfos/." + name + ".o.cmd"))
+        command.insert(1, "-I" + str(output / "native-list"))
+        command[command.index("-o") + 1] = str(output / ("kernel/ebpfos/" + name + ".o"))
+        command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
+        run(name + "-object", command)
+
+    members = subprocess.check_output(["llvm-ar-18", "t", base / "vmlinux.a"], text=True).splitlines()
+    for name in ("native_set", "native_inline"):
+        suffix = "/kernel/ebpfos/" + name + ".o"
+        members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
+    run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
+    initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", "vmlinux.a"],
+                    env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
+    (output / ".tmp_initcalls.lds").write_bytes(initcalls)
+    run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
+                     "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
+                     "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
+                     "--start-group", "--end-group"])
+    run("objtool", [base / "tools/objtool/objtool", "--hacks=jump_label", "--hacks=noinstr",
+                    "--ibt", "--mcount", "--mnop", "--static-call", "--uaccess", "--link", "vmlinux.o"])
+    flags = {}
+    for mode, path in (("c", "kernel/ebpfos/.native_set.o.cmd"), ("asm", "arch/x86/kernel/.head_64.o.cmd")):
+        command = dependencies(saved(path))
+        at = command.index("-o")
+        del command[at:at + 2]
+        command.pop()
+        command.remove("-c")
+        flags[mode] = command
+    (output / "compiler-flags.json").write_text(json.dumps(flags))
+    wrapper = output / "configured-cc.py"
+    wrapper.write_text("""#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+flags = json.loads(Path(__file__).with_name('compiler-flags.json').read_text())
+args = sys.argv[1:]
+raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
+""")
+    wrapper.chmod(0o755)
+    environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
+                   "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",
+                   "OBJCOPY": "llvm-objcopy-18", "PAHOLE": str(args.pahole.resolve()),
+                   "PAHOLE_FLAGS": "-j1 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --lang_exclude=rust",
+                   "RESOLVE_BTFIDS": str(base / "tools/bpf/resolve_btfids/resolve_btfids"), "KBUILD_LDS": "vmlinux.lds"}
+    run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
+                            "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
+                            "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
+    run("linux-vmlinux", ["llvm-objcopy-18", "--set-section-flags", ".modinfo=noload", "vmlinux.unstripped", "vmlinux"])
+    run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "-w", "--strip-unneeded-symbol=__mod_device_table__*", "vmlinux"])
+    boot = output / "arch/x86/boot"
+    compressed = boot / "compressed"
+    compressed.mkdir(parents=True)
+    run("compression-input", ["llvm-objcopy-18", "-R", ".comment", "-S", output / "vmlinux", compressed / "vmlinux.bin"])
+    data = (compressed / "vmlinux.bin").read_bytes()
+    packed = run("linux-xz", ["sh", source / "scripts/xz_wrap.sh"],
+                 env={**os.environ, "XZ": "xz", "SRCARCH": "x86"}, data=data)
+    (compressed / "vmlinux.bin.xz").write_bytes(packed + struct.pack("<I", len(data)))
+    (compressed / "piggy.S").write_bytes(run("linux-mkpiggy", [base / "arch/x86/boot/compressed/mkpiggy", "arch/x86/boot/compressed/vmlinux.bin.xz"]))
+    command = dependencies(saved("arch/x86/boot/compressed/.piggy.o.cmd"))
+    command[command.index("-o") + 1] = str(compressed / "piggy.o")
+    command[-1] = str(compressed / "piggy.S")
+    run("linux-piggy-object", command)
+    for label, path, preserved in (
+        ("linux-boot-link", "arch/x86/boot/compressed/.vmlinux.cmd", {"arch/x86/boot/compressed/piggy.o", "arch/x86/boot/compressed/vmlinux"}),
+        ("linux-setup-link", "arch/x86/boot/.setup.elf.cmd", {"arch/x86/boot/header.o", "arch/x86/boot/setup.elf"}),
+    ):
+        command = [str(base / item) if item.startswith("arch/") and item not in preserved else item for item in saved(path)]
+        if label == "linux-setup-link":
+            symbols = run("linux-zoffset-symbols", ["llvm-nm-18", compressed / "vmlinux"]).decode()
+            offsets = []
+            for line in symbols.splitlines():
+                match = re.fullmatch(r"([0-9a-fA-F]+) [a-zA-Z] (startup_32|efi.._stub_entry|efi(?:32)?_pe_entry|input_data|kernel_info|_end|_ehead|_text|_e?data|_e?sbat|z_.*)", line)
+                if match:
+                    offsets.append("#define ZO_" + match[2] + " 0x" + match[1])
+            (boot / "zoffset.h").write_text("\n".join(offsets) + "\n")
+            header = dependencies(saved("arch/x86/boot/.header.o.cmd"))
+            header.insert(1, "-I" + str(boot))
+            header[header.index("-o") + 1] = str(boot / "header.o")
+            run("linux-header-object", header)
+        run(label, command)
+    run("linux-boot-binary", ["llvm-objcopy-18", "-O", "binary", "-R", ".note", "-R", ".comment", "-S", compressed / "vmlinux", boot / "vmlinux.bin"])
+    run("linux-setup-binary", ["llvm-objcopy-18", "-O", "binary", boot / "setup.elf", boot / "setup.bin"])
+    setup = (boot / "setup.bin").read_bytes()
+    (boot / "bzImage").write_bytes(setup + b"\0" * (-len(setup) % 4096) + (boot / "vmlinux.bin").read_bytes())
+    with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
+        stream.write(Path(__file__).read_bytes())
+
+
+if __name__ == "__main__":
+    main()

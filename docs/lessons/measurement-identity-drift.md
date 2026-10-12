@@ -4,6 +4,17 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [safe MSR boundary/CSVs](../../experiments/p-asm-files/native-msr-20261012.md)
+finds an ignored output-path return in the shared native-family transport.
+Compression preserved a changed retry archive as `.attempt1.gz`, but QEMU
+still booted the original path. Corrected short/read-only objects consequently
+kept reporting their earlier loader stops. Consuming the returned archive path
+boots the updated inputs: both reach the actual eight-byte verifier checks and
+reject. Changed output archives are now also retained per attempt. Compressed
+commands, serial logs and final `candidate.output.tar.attempt1.gz` under
+`results/p-native-msr-20261012/` distinguish the attempts; the first two
+candidate boots supply no short/read-only verifier verdict.
+
 WK's October 12 [six-import handoff/CSV](../history/wk-runs/wk-native-set-handoff-20261012.md) repeats mutable source/image drift. The first private-source equality check stops before writing a guest queue: SC's build source has grown from six native entries to nine while the pushed six-entry image hash stays unchanged. SC's archived `kernel-inputs.tar.gz` matches the pushed kernel pin; freezing that small committed list selects the verified image's six imports and excludes the later draft additions. Image/BTF/library assets stay in place, and WK keeps its full-run CPU/RAM configuration. The queue starts no guest and supplies no native-set admission gain. The later [ten-import handoff/CSV](../history/wk-runs/wk-native-hardware-handoff-20261012.md) observes the same image path rebuilt for SC’s pushed next pin before adoption; WK replaces the unconsumed queue with that verified image’s matching pinned list and library, while its current KVM wave keeps its recorded inputs. The subsequent [queued-image rebuild repair/CSV](../history/wk-runs/wk-queued-image-rebuild-20261012.md) catches another same-path image/BTF replacement before the next parent handoff is pushed. WK disables that obsolete request and adds expected image/descriptor hashes to the existing completion-boundary handoff; twelve host controls retain the request and prior library when either artifact changes. This protects actual queued-input consistency, rather than adding a speculative provenance check.
 
 SC's [October 12 full authority readback/CSV](../../experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md)

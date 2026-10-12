@@ -123,3 +123,15 @@ SC resolves these interfaces and dispatch targets; WK registers the selected
 entries and records measured counts in the declared set. APIC continues through
 the already selected `__SCT__apic_call_read/write` interfaces. No new
 KOperations, lifting, registration or verifier result accompanies this handoff.
+
+## Safe MSR registration follow-up
+
+P's [safe-read report/CSVs](../p-asm-files/native-msr-20261012.md) registers the
+original `int native_read_msr_safe(u32, u64 *)` body, with actual eight-byte
+non-null/writable checks. Source-boundary retention now also preserves its
+typed address against constant-argument ABI specialization. The original safe
+SMP callback imports; argument-bearing inline-frame recovery remains SC work.
+Unsafe APIC reads use `__rdmsr`/`EX_TYPE_RDMSR`, and must retain that separate
+warning/recovery behavior. The frozen fifteen-entry image/list is under
+`.build/p-native-msr-20261012/image`; it excludes concurrent CLI work and does
+not replace WK's queue. One MSR family differential passes all 4,096 pairs.

@@ -9,6 +9,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <cstdlib>
 
 using namespace llvm;
@@ -21,6 +22,10 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
       return PreservedAnalyses::all();
     auto list = ebpfos::native_set::read(path);
     unsigned retained = 0;
+    SmallPtrSet<GlobalValue *, 16> used;
+    SmallVector<GlobalValue *, 16> existing;
+    collectUsedGlobalVariables(module, existing, true);
+    used.insert(existing.begin(), existing.end());
     for (const auto &entry : list.sources) {
       auto *function = module.getFunction(entry.first);
       if (!function || function->isDeclaration())
@@ -29,6 +34,13 @@ struct NativeSourceBoundaries : PassInfoMixin<NativeSourceBoundaries> {
                      !function->hasFnAttribute(Attribute::NoInline);
       function->removeFnAttr(Attribute::AlwaysInline);
       function->addFnAttr(Attribute::NoInline);
+      // noinline alone still permits IPSCCP/DeadArgumentElimination to
+      // specialize a constant call's ABI. Keep the original typed address
+      // observable, just as Linux's native inline-body retention does.
+      if (used.insert(function).second) {
+        appendToCompilerUsed(module, {function});
+        changed = true;
+      }
       retained += changed;
     }
     if (!retained)

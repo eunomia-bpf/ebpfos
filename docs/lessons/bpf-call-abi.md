@@ -4,6 +4,17 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [safe MSR boundary/CSVs](../../experiments/p-asm-files/native-msr-20261012.md)
+finds that `noinline` does not preserve an original source call's ABI: LLVM
+specializes a constant NULL output and deletes its pointer formal. The matching
+BTF importer correctly refuses that one-argument function. Retaining selected
+typed addresses in `llvm.compiler.used` prevents signature specialization;
+the unchanged two-argument call then reaches the verifier and rejects NULL.
+Sixteen O2/Os/LTO host controls cover signature retention, untouched bodies,
+absent selection and idempotence. Raw `unretained-null-import.log.gz` and the
+corrected three KVM output-contract failures remain under
+`results/p-native-msr-20261012/`; no guessed prototype or weaker import follows.
+
 The [October 12 allocator component differential](../../experiments/rt-component-runtime/pcpu-analysis.md)
 finds another public/private boundary: selected Linux `pcpu_block_update` uses
 LLVM `fastcc`, while a C component caller declares the ordinary convention.
