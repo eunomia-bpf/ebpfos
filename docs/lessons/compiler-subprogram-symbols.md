@@ -45,3 +45,20 @@ For an independently checked control, inspect final debug locality and `BTF_FUNC
 The retained [October 2 debug-linkage replay](../history/data/p-ir-debug-linkage-20261002.tar.gz.md) captures the earlier metadata form of this problem: entry-root internalization left a global debug subprogram until LLVM metadata remapping made it local. The saved BTF tables agree with the prior text-edited objects, and retained current/prior code disassemblies compare equal. The timer and xfrm KVM loads nevertheless reject scalar-base access and an infinite source retry loop. Correct LLVM/debug/BTF linkage removes a metadata inconsistency without establishing admission, execution or preservation of all metadata; the historical arena route remains retired. This archive review reran no compiler or guest.
 
 The earlier retained [timer-root comparison](../history/data/p-timer-root-20261002.tar.gz.md) separates the verification consequences of actual global/static BTF linkage. Its global-object guest rejects nullable memory at the first source field; the separately documented static peer accepts that caller map-value access, then rejects the nested pointer as scalar. Saved text-comparison statements describe equal instructions, not a new byte comparison in this data review. Linkage can preserve a caller fact across a call without inventing the stored pointer's type, lifetime or synchronization; no timer body admits or executes. The synthetic arena route remains historical.
+
+## IRQ resources across real helper calls, 2026-10-12
+
+The [IRQ leaf report/CSV](../../experiments/p-asm-files/irq-exports-20261012.md)
+retains `results/p-irq-exports-20261012/`: a three-subprogram KVM family
+admits and matches 1,024 separate native/eBPF IF/data records; missing
+restoration rejects at main exit. Stock `mark_stack_slot_irq_flag` uses
+`bpf_func(env, reg)`, so a static callee can acquire into its caller's actual
+stack slot. The slot becomes opaque `STACK_IRQ_FLAG`; its full word cannot
+be loaded as an ordinary scalar. Independently checked global save/restore
+bodies still need an actual stack-token contract. Keep their source linkage
+and formal interface rather than internalizing public exports for admission.
+Both original exports reach codegen; WK admission remains pending. The CLI
+recipe stores the complete snapshot before CLI, whereas source stores after;
+its stock private, opaque stack-slot restriction keeps that intermediate
+store unobservable. No arbitrary flags-buffer or interrupt-interleaving
+equivalence is claimed.

@@ -31,6 +31,7 @@
 #include "asm_inline_inventory.h"
 #include "asm_direction_flag.h"
 #include "asm_user_window.h"
+#include "asm_irq_exports.h"
 #include "mc_bit_update.h"
 #include "asm_inline_requirements.h"
 #include "mc_locked_bit_update.h"
@@ -1229,6 +1230,11 @@ struct Lower : PassInfoMixin<Lower> {
         if (!function.isDeclaration())
           changed += asm_lifter::liftUserWindows(function,
               machineFeatures?&*machineFeatures:nullptr);
+    if (x86Source)
+      for (Function &function : M)
+        if (!function.isDeclaration())
+          changed += asm_irq_exports::liftEffectLeaf(function,
+              matchPushfPopKoperation, irqOpcode);
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())

@@ -22,6 +22,7 @@ parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
+parser.add_argument('--irq-exports',action='store_true',help='irq-regions: retain real static pointer save/restore calls and check missing cleanup')
 parser.add_argument('--native-image',type=Path,help='kernel with the built-in privileged native instruction-family control')
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--libbpf',type=Path,help='loader archive with feature probes supported by the execution guest')
@@ -53,6 +54,8 @@ parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: or
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('protected-calls','irq-regions','wrmsr-unchecked','rdmsr-unchecked','user-windows','unsigned-multiply','selector-read','fsbase-read','cache-control','combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
+if args.irq_exports and args.family!='irq-regions':
+    parser.error('--irq-exports requires irq-regions')
 if args.narrow_exchanges and (args.family!='memory-exchange' or args.exchange_descriptor):
     parser.error('--narrow-exchanges requires memory-exchange without wide-word alignment controls')
 if args.family in ('cache-control','selector-read','user-windows','rdmsr-unchecked','wrmsr-unchecked','irq-regions') and not args.native_image:
@@ -162,7 +165,7 @@ def file_control(name,define,rejection_fragment):
 
 def inline_control(name,define,rejection_fragment,plugin=None,expect_rejected=True):
     command(name+'-driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',
-        '-D'+define,'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
+        '-D'+define,*(['-DIRQ_EXPORT_DRIVER'] if args.irq_exports else []),'-emit-llvm','-c',source,'-o',build/(name+'.bc')])
     command(name+'-lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str((plugin or args.plugin).resolve()),
         '-passes='+binding_pass+'p-x86-lower,default<O2>,verify',
         build/(name+'.bc'),'-o',build/(name+'-lifted.bc')],
@@ -233,6 +236,7 @@ try:
     if args.atomic_witness:
         if args.family!='narrow-bits':raise ValueError('--atomic-witness requires narrow-bits')
         defines+=['-DNARROW_ATOMIC_WITNESS_DRIVER']
+    if args.irq_exports:defines+=['-DIRQ_EXPORT_DRIVER']
     if args.late_memory:defines+=['-DLATE_MEMORY_DRIVER']
     if args.following_alignment:
         if args.family not in ('memory-exchange','narrow-bits'):raise ValueError('--following-alignment requires memory-exchange or narrow-bits')
@@ -585,9 +589,12 @@ try:
         summary['verifier']='Linux L1';summary['native_oracle']='source RDMSR type-9 family built into native Linux, enabled only in its separate KVM guest'
         summary['observables']='full AX/DX, unchanged error sentinel, virtual source CF/ZF; 256 faults across two source sites; one shared Linux warning/stack per guest; native/JIT addresses differ'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.irq_exports:
+        inline_control('missing-irq-restore','IRQ_EXPORT_MISSING_RESTORE','bpf_local_irq_save-ed region')
     if args.family=='irq-regions':
         summary=json.loads((out/'summary.json').read_text())
-        summary['verifier']='Linux L1';summary['native_oracle']='original local and nested IRQ source family built into separate native Linux guest'
+        summary['verifier']='Linux L1';summary['irq_exports']=args.irq_exports
+        summary['native_oracle']='original local and nested IRQ source family built into separate native Linux guest'
         summary['observables']='IF before/disabled/restored; unchanged outer entry IF; complete XOR data; 512 initially enabled and 512 nested initially disabled regions; arithmetic flags are caller-clobbered'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='wrmsr-unchecked':

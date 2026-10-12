@@ -15,6 +15,37 @@ volatile unsigned long irq_region_word SEC(".bss.irq_word");
 #define SAVE_FLAGS(word) asm volatile("# irq-token-save\n pushfq; popq %0" : "=r"(word) : : "memory")
 #define DISABLE() asm volatile("cli" : : : "memory")
 #define ENABLE() asm volatile("sti" : : : "memory")
+#ifdef IRQ_EXPORT_DRIVER
+#if defined(IRQ_EXPORT_MISSING_RESTORE) && defined(NATIVE_KERNEL_BUILTIN)
+#error "Missing-restore control is compile/load only; never execute it natively"
+#endif
+/* Actual noinline pointer exports retain source store/load and private flags,
+ * matching the ordinary accesses in Linux's IRQ save/restore exports.
+ */
+static __attribute__((__noinline__)) void saveflags(unsigned long *flags)
+{
+ unsigned long saved;
+ SAVE_FLAGS(saved);DISABLE();
+ *flags=saved;
+}
+static __attribute__((__noinline__)) void restoreflags(unsigned long *flags)
+{
+ unsigned long saved=*flags;
+ if(saved&512UL) ENABLE();
+}
+#ifdef IRQ_EXPORT_MISSING_RESTORE
+#define RESTORE_EXPORT(flags) do { } while(0)
+#else
+#define RESTORE_EXPORT(flags) restoreflags(flags)
+#endif
+#define REGION() do { \
+ unsigned long saved; \
+ READ_FLAGS(before);saveflags(&saved);READ_FLAGS(during); \
+ irq_region_word=irq_region_word^delta; \
+ RESTORE_EXPORT(&saved); \
+ READ_FLAGS(after); \
+} while(0)
+#else
 #define REGION() do { \
  unsigned long saved; \
  READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); READ_FLAGS(during); \
@@ -22,6 +53,7 @@ volatile unsigned long irq_region_word SEC(".bss.irq_word");
  if(saved&512UL) ENABLE(); \
  READ_FLAGS(after); \
 } while(0)
+#endif
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
  unsigned seed=request->seed&511;
@@ -30,10 +62,17 @@ SEC("syscall") int write_closure_driver(const struct request *request)
  irq_region_word=initial;
  READ_FLAGS(entry);
  if(request->function) {
+#ifdef IRQ_EXPORT_DRIVER
+  unsigned long outer;
+  saveflags(&outer);
+  REGION();
+  RESTORE_EXPORT(&outer);
+#else
   unsigned long outer;
   SAVE_FLAGS(outer);DISABLE();
   REGION();
   if(outer&512UL) ENABLE();
+#endif
  } else { REGION(); }
  READ_FLAGS(finished);
  closure_answer.result=0;
