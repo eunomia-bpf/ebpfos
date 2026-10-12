@@ -18,7 +18,7 @@ The chosen component remains the three original Linux min/max members from
 [the selection table](selection-analysis.md). Its selected source bitcode is
 restored from the compressed `rt-packed-reorder-20261012-03` artifacts, without
 copying canonical image IR or BTF. The provider and caller are emitted as separate
-BPF objects through the project's captured 23-stage compiler pipeline. The
+BPF objects through the project's captured compiler pipeline. The
 caller updates live min/max state, then passes its result through the stock
 numeric iterator's `new`, `next` and `destroy` kfuncs. Its source checks the
 nullable `next` result and destroys the iterator before return. The original
