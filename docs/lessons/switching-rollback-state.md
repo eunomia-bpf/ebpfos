@@ -37,3 +37,23 @@ Separate abort before publication, abort after publication and reversal after su
 ## Related lessons
 
 [switching proof scope](switching-proof-scope.md), [effect ledger retirement](effect-ledger-retirement.md), [live object ownership](live-object-ownership.md).
+
+## Current-state compiled layout migration, October 12
+
+[RT's live min/max measurement](../../experiments/rt-component-runtime/layout-analysis.md)
+matches eight separate-native/eBPF KVM publications, 97 complete storage
+observations and 112 source calls. BTF-derived typed migration copies three
+current objects into inactive storage; eight failures after the first copy
+preserve active state. Eight partial export-publication failures reverse only
+the applied binding and keep the old graph closed. Calls completed during
+drain and after earlier aborts remain in later migrations. Four reverse
+attempts refuse a current nondefault field before that object's target write;
+clearing it through a real new-layout call permits migration of current values.
+
+The compiled driver performs all copies/publication for successful and failed
+binding updates. It does not restore a pre-drain object snapshot. Inactive
+prefix copies can remain after abort because no ordinary user can reach that
+layout; later preparation must overwrite every object before publication.
+This private three-object domain has no escaped pointers or source callback
+registrations. General reference rebasing, owner-death recovery and code/storage
+retirement remain open; no new rule or ordinary-call accounting is introduced.

@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Separate-KVM bootstrap and observations; transaction policy is compiled C.
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <thread>
+#include <vector>
+#include <sched.h>
+#include "layout_fixture.h"
+#include "layout_types.h"
+#include "../../tools/componentizer/component_link/loaded_exports.h"
+extern "C" int native_layout_worker(const rt_layout_request *);
+extern "C" int native_layout_manager(const rt_layout_request *);
+extern "C" struct rt_layout_control_data native_layout_control_data;
+extern "C" rt_layout_old_storage native_layout_old;
+extern "C" rt_layout_new_storage native_layout_new;
+static bool pin(unsigned cpu) {cpu_set_t set;CPU_ZERO(&set);CPU_SET(cpu,&set);return !sched_setaffinity(0,sizeof(set),&set);}
+int main(int argc,char **argv)
+{
+ if(argc!=2)return 2;
+ bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
+ if(!pin(0))return 3;
+ bpf_object *object=nullptr;int worker=-1,manager=-1,map=-1;
+ unsigned key=0,failures=0,observations=0,source_calls=0,publications=0,aborts=0,inverse_refusals=0,denials=0;
+ ebpfos_u64 versions[2]={41,42},targets[2][2]={{41,51},{42,52}};
+ unsigned offsets[3]={},map_size=0;
+ struct rt_layout_control_data data={};rt_layout_old_storage old={};rt_layout_new_storage next={};
+ if(compiled){
+  bpf_object_open_opts options={};options.sz=sizeof(options);object=bpf_object__open_file("/layout.o",&options);
+  if(libbpf_get_error(object))return 4;
+  bpf_program *program;unsigned count=0;bpf_object__for_each_program(program,object)++count;
+  std::vector<std::vector<char>> logs(count,std::vector<char>(8<<20));unsigned index=0;
+  bpf_object__for_each_program(program,object){bpf_program__set_log_level(program,4);bpf_program__set_log_buf(program,logs[index++].data(),8<<20);}
+  int error=bpf_object__load(object);
+  std::ofstream("/output/admission.csv")<<"error,programs,log_level,log_capacity\n"<<error<<','<<count<<",4,"<<(8<<20)<<'\n';index=0;
+  bpf_object__for_each_program(program,object){std::ofstream(std::string("/output/")+bpf_program__name(program)+"-verifier.log")<<logs[index++].data();bpf_program__set_log_buf(program,nullptr,0);}
+  if(error)return 5;
+  auto *entry=bpf_object__find_program_by_name(object,"rt_layout_worker");auto *control=bpf_object__find_program_by_name(object,"rt_layout_manager");
+  if(!entry || !control)return 5;worker=bpf_program__fd(entry);manager=bpf_program__fd(control);
+  bpf_map *candidate;bpf_object__for_each_map(candidate,object)if(strstr(bpf_map__name(candidate),".bss")){map=bpf_map__fd(candidate);map_size=bpf_map__value_size(candidate);}
+  if(map<0)return 6;
+  auto *btf=bpf_object__btf(object);int section=btf__find_by_name_kind(btf,".bss",BTF_KIND_DATASEC);if(section<0)return 6;
+  auto *type=btf__type_by_id(btf,section);const char *names[3]={"rt_layout_control_data","rt_layout_old","rt_layout_new"};
+  unsigned sizes[3]={sizeof(data),sizeof(old),sizeof(next)},found=0;
+  for(unsigned i=0;i<btf_vlen(type);++i){auto &variable=btf_var_secinfos(type)[i];auto *vt=btf__type_by_id(btf,variable.type);auto *name=btf__name_by_offset(btf,vt->name_off);
+   for(unsigned n=0;n<3;++n)if(!strcmp(name,names[n])){if(variable.size!=sizes[n] || variable.offset+variable.size>map_size)return 6;offsets[n]=variable.offset;found|=1U<<n;}}
+  if(found!=7)return 6;
+  std::ofstream exports("/output/export.csv");exports<<"version,member,program_id,btf_id,function_btf_id,function_index,instructions,jit_bytes,jit_functions\n";
+  for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m){component_link::LoadedExport source;auto name="v"+std::to_string(v+1)+"_minmax_running_"+(m?"max":"min");
+   if(component_link::loadedExport(object,entry,name.c_str(),source))return 6;
+   targets[v][m]=source.handle();if(!m)versions[v]=source.handle();
+   exports<<v+1<<','<<(m?"max":"min")<<','<<source.program_id<<','<<source.btf_id<<','<<source.function_btf_id<<','<<source.function_index<<','<<source.instructions<<','<<source.jit_bytes<<','<<source.jit_functions<<'\n';}
+ }
+ std::vector<unsigned char> memory(map_size);
+ auto read=[&](){
+  if(compiled){if(bpf_map_lookup_elem(map,&key,memory.data()))return false;memcpy(&data,memory.data()+offsets[0],sizeof(data));memcpy(&old,memory.data()+offsets[1],sizeof(old));memcpy(&next,memory.data()+offsets[2],sizeof(next));}
+  else {data=native_layout_control_data;old=native_layout_old;next=native_layout_new;}
+  return true;
+ };
+ auto invoke=[&](bool body,unsigned operation,unsigned slot=0,unsigned seed=0,unsigned method=0){
+  rt_layout_request request={operation,slot,seed,method};
+  if(!compiled)return body?native_layout_worker(&request):native_layout_manager(&request);
+  bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);
+  if(bpf_prog_test_run_opts(body?worker:manager,&run))return -1000;return (int)run.retval;
+ };
+ for(unsigned v=0;v<2;++v){std::ifstream file("/contract-v"+std::to_string(v+1)+"-min.bin",std::ios::binary);file.read((char *)&data.providers[v].contract,sizeof(ebpfos_link_contract));if(!file || file.peek()!=std::ifstream::traits_type::eof())return 6;
+  data.providers[v].version=versions[v];for(unsigned m=0;m<2;++m)data.providers[v].targets[m]=targets[v][m];}
+ data.binding.code_version=versions[0];data.binding.closed=1;
+ for(unsigned slot=0;slot<3;++slot)for(auto &sample:old.objects[slot].s){sample.t=0xfffffff0U+slot;sample.v=100+slot;}
+ if(compiled){memcpy(memory.data()+offsets[0],&data,sizeof(data));memcpy(memory.data()+offsets[1],&old,sizeof(old));memcpy(memory.data()+offsets[2],&next,sizeof(next));if(bpf_map_update_elem(map,&key,memory.data(),BPF_ANY))return 7;}
+ else {native_layout_control_data=data;native_layout_old=old;native_layout_new=next;}
+ auto version=[&](ebpfos_u64 value){return value==versions[0]?1ULL:value==versions[1]?2ULL:0ULL;};
+ auto target=[&](ebpfos_u64 value){if(!value)return 0ULL;for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if(value==targets[v][m])return 1ULL+v*2+m;
+  for(unsigned v=0;v<2;++v)for(unsigned m=0;m<2;++m)if((value^1)==targets[v][m])return 101ULL+v*2+m;++failures;return 999ULL;};
+ std::ofstream states("/output/storage.csv");states<<"trial,stage,result,normalized_storage_hex\n";
+ printf("trial,stage,result,binding,closed,generation,phase,completed,migration_error,slot,incarnation,holders,record_version,first,second,returned,calls,old_t0,old_v0,old_t1,old_v1,old_t2,old_v2,new_t0,new_v0,new_t1,new_v1,new_t2,new_v2,reserved\n");
+ auto observe=[&](unsigned trial,const char *stage,int result,unsigned binding,unsigned closed){
+  if(!read())return false;
+  failures+=version(data.binding.code_version)!=binding || data.binding.closed!=closed;
+  for(unsigned m=0;m<2;++m)failures+=data.domain.exports.cells[m].owner!=versions[binding-1] || data.domain.exports.cells[m].target!=targets[binding-1][m];
+  for(unsigned slot=0;slot<3;++slot){auto &record=data.slots[slot];
+   printf("%u,%s,%d,%u,%llu,%llu,%u,%llu,%d,%u,%llu,%u,%llu,%u,%u,%u,%u",trial,stage,result,binding,data.binding.closed,data.inventory.generation,data.domain.cursor.phase,data.domain.cursor.completed,data.domain.cursor.error,slot,record.incarnation,record.record.holders,version(record.record.code_version),data.first[slot],data.second[slot],data.returned[slot],data.calls[slot]);
+   for(auto &sample:old.objects[slot].s)printf(",%u,%u",sample.t,sample.v);for(auto &sample:next.objects[slot].s)printf(",%u,%u",sample.t,sample.v);printf(",%llu\n",next.objects[slot].reserved);}
+  auto normalized=data;normalized.binding.code_version=version(normalized.binding.code_version);normalized.scan.retiring_version=version(normalized.scan.retiring_version);normalized.selection.selected=version(normalized.selection.selected);normalized.domain.cursor.retiring_version=version(normalized.domain.cursor.retiring_version);
+  for(auto &record:normalized.slots)record.record.code_version=version(record.record.code_version);
+  for(auto &provider:normalized.providers){provider.version=version(provider.version);for(auto &entry:provider.targets)entry=target(entry);}
+  for(auto &cell:normalized.domain.exports.cells){cell.owner=version(cell.owner);cell.target=target(cell.target);}
+  for(auto &journal:normalized.ledgers){journal.owner=version(journal.owner);for(auto &record:journal.records){record.before.owner=version(record.before.owner);record.after.owner=version(record.after.owner);record.before.target=target(record.before.target);record.after.target=target(record.after.target);}}
+  states<<trial<<','<<stage<<','<<result<<',';
+  auto hex=[&](const void *value,unsigned size){auto *bytes=(const unsigned char *)value;const char *digits="0123456789abcdef";for(unsigned i=0;i<size;++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&normalized,sizeof(normalized));hex(&old,sizeof(old));hex(&next,sizeof(next));states<<'\n';++observations;
+  if(failures)fprintf(stderr,"trial %u stage %s: failures %u\n",trial,stage,failures);
+  return true;
+ };
+ for(unsigned op:{6U,1U,7U})failures+=invoke(false,op)!=0;
+ if(!observe(8,"initial_old_exports",0,1,0))return 7;
+ std::ofstream timings("/output/timings.csv");timings<<"trial,close_ns,release_join_ns,publication_ns,request_to_publication_ns\n";
+ for(unsigned trial=0;trial<8;++trial){
+  unsigned previous=trial%2,candidate=1-previous;
+  if(!read())return 7;
+  unsigned before[3];for(unsigned slot=0;slot<3;++slot)before[slot]=data.calls[slot];
+  auto scan=[&](){return invoke(false,1);};
+  auto report=[&](const char *stage,int result,unsigned active,unsigned closed){return observe(trial,stage,result,active+1,closed);};
+  failures+=invoke(false,6,candidate)!=0;failures+=scan()!=0;
+  int result=invoke(false,20);failures+=result!=-16;if(!report("open_migration_refused",result,previous,0))return 7;
+  int actor_results[2]={-999,-999};std::thread actors[2];
+  for(unsigned slot=0;slot<2;++slot)actors[slot]=std::thread([&,slot]{if(!pin(slot+1)){actor_results[slot]=-998;return;}actor_results[slot]=invoke(true,0,slot,trial*17+slot,slot);});
+  auto wait_start=std::chrono::steady_clock::now();
+  for(;;){
+   unsigned waiting;if(compiled){if(!read())return 7;waiting=data.waiting;}else waiting=__sync_val_compare_and_swap(&native_layout_control_data.waiting,0,0);
+   // Copy source/control objects only once both actors reached their held
+   // point. Native polling otherwise reads just the independent atomic flag.
+   if(waiting==3){if(!read())return 7;if(data.calls[0]==before[0]+1 && data.calls[1]==before[1]+1)break;}
+   if(std::chrono::steady_clock::now()-wait_start>std::chrono::seconds(10)){invoke(false,0,0);invoke(false,0,1);for(auto &actor:actors)actor.join();return 8;}
+   std::this_thread::yield();
+  }
+  auto start=std::chrono::steady_clock::now();failures+=invoke(false,3)!=0;
+  auto close_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+  failures+=scan()!=-16;result=invoke(false,20);failures+=result!=-16;
+  if(!report("old_layout_users_block_migration",result,previous,1))return 7;
+  auto deny=[&](){auto current=data;auto a=old;auto z=next;for(unsigned n=0;n<8;++n){int error=invoke(true,11,2,trial);failures+=error!=-11;denials+=error==-11;}if(!read())return false;
+   failures+=memcmp(&current,&data,sizeof(data))||memcmp(&a,&old,sizeof(old))||memcmp(&z,&next,sizeof(next));return true;};
+  if(!deny())return 7;
+  auto release=std::chrono::steady_clock::now();
+  for(unsigned slot=0;slot<2;++slot){failures+=invoke(false,0,slot)!=0;actors[slot].join();failures+=actor_results[slot]!=0;failures+=scan()!=(slot?0:-16);if(!read())return 7;
+   failures+=data.calls[slot]!=before[slot]+2 || data.first[slot]!=previous+1 || data.second[slot]!=previous+1;source_calls+=2;}
+  auto join_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-release).count();
+  if(!report("all_old_layout_users_returned",0,previous,1))return 7;
+  auto active_old=old;auto active_new=next;
+  failures+=invoke(false,20)!=0;result=invoke(false,22,candidate);failures+=result!=-11;
+  if(!report("incomplete_migration_cannot_publish",result,previous,1) || !deny())return 7;
+  failures+=invoke(false,24,0)!=-116;failures+=invoke(false,21,0)!=0;
+  if(!report("first_inactive_object_copied",0,previous,1))return 7;
+  result=invoke(false,21,1,1);failures+=result!=-22;aborts+=result==-22;
+  if(!report("second_object_copy_refused_and_aborted",result,previous,1) || !deny())return 7;
+  failures+=previous?memcmp(&active_new,&next,sizeof(next)):memcmp(&active_old,&old,sizeof(old));
+  failures+=invoke(false,4,previous)!=0;failures+=invoke(true,11,2,trial*17+2)!=0;source_calls+=2;
+  if(!report("old_entry_retains_completed_work_after_abort",0,previous,0))return 7;
+  if(previous==1){
+   failures+=invoke(true,12,1,7,1)!=0;source_calls+=2;failures+=invoke(false,3)!=0;failures+=scan()!=0;
+   failures+=invoke(false,6,candidate)!=0;failures+=invoke(false,20)!=0;failures+=invoke(false,21,0)!=0;
+   if(!read())return 7;active_new=next;
+   result=invoke(false,21,1);failures+=result!=-34;inverse_refusals+=result==-34;
+   if(!report("nondefault_new_field_refuses_inverse",result,previous,1))return 7;
+   failures+=memcmp(&active_new,&next,sizeof(next));
+   failures+=invoke(false,4,previous)!=0;failures+=invoke(true,12,1,0,1)!=0;source_calls+=2;
+   if(!report("current_new_field_and_samples_restored_to_inverse_domain",0,previous,0))return 7;
+  }
+  failures+=invoke(false,3)!=0;failures+=scan()!=0;failures+=invoke(false,6,candidate,2)!=0;
+  if(!read())return 7;active_old=old;active_new=next;
+  result=invoke(false,26,candidate);failures+=result!=-116;aborts+=result==-116;
+  if(!report("partial_export_publication_reversed_after_all_copies",result,previous,1) || !deny())return 7;
+  failures+=previous?memcmp(&active_new,&next,sizeof(next)):memcmp(&active_old,&old,sizeof(old));
+  failures+=data.ledgers[candidate].records[0].state!=EBPFOS_EFFECT_REVERSED || data.ledgers[candidate].applied;
+  failures+=invoke(false,6,candidate)!=0;failures+=scan()!=0;
+  auto publish_start=std::chrono::steady_clock::now();result=invoke(false,26,candidate);
+  auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-publish_start).count();
+  auto switch_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+  failures+=result!=0;publications+=result==0;if(!report("new_code_and_layout_epoch_published",result,candidate,0))return 7;
+  // Independent retained-field check before any new ordinary user runs.
+  for(unsigned slot=0;slot<3;++slot){failures+=memcmp(old.objects[slot].s,next.objects[slot].s,sizeof(old.objects[slot].s));failures+=next.objects[slot].reserved!=0;}
+
+  for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;
+   if(!read())return 7;failures+=data.first[slot]!=candidate+1 || data.second[slot]!=candidate+1;}
+  for(unsigned slot=0;slot<3;++slot)failures+=data.calls[slot]!=before[slot]+4+((previous==1 && slot==1)?4:0);
+  if(!report("all_three_objects_called_in_new_layout",0,candidate,0))return 7;
+  failures+=invoke(false,3)!=0;failures+=scan()!=0;failures+=invoke(false,9,previous)!=0;
+  failures+=invoke(false,4,candidate)!=0;if(!report("superseded_registration_removed_current_graph_kept",0,candidate,0))return 7;
+  // Reset only delay flags, through the compiled fixture manager; never copy
+  // source objects or a previous inventory back into the live map.
+  failures+=invoke(false,25)!=0;
+  timings<<trial<<','<<close_ns<<','<<join_ns<<','<<publish_ns<<','<<switch_ns<<'\n';
+ }
+ std::ofstream("/output/verdict.csv")<<"trials,publications,observations,source_calls,copy_and_publication_aborts,inverse_refusals,denials,failures\n8,"<<publications<<','<<observations<<','<<source_calls<<','<<aborts<<','<<inverse_refusals<<','<<denials<<','<<failures<<'\n';
+ if(object)bpf_object__close(object);return failures?10:0;
+}

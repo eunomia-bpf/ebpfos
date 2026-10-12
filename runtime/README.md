@@ -70,6 +70,17 @@ removal. This covers runtime export publication; source callback/timer/work
 register/unregister idioms and code reclamation remain open. Targets require
 owner-supplied admitted executable references and complete typed target sets.
 
+`compiled/migration.c` reserves the same closed, drained inventory writer
+through an object migration cursor, refuses incomplete publication, and uses
+the export journal for joint code/type publication or rollback. Begin returns
+a scalar token; active source state is never restored from an old snapshot.
+[KVM analysis/CSVs](../experiments/rt-component-runtime/layout-analysis.md)
+exercise three current min/max objects across a BTF-generated 24→32-byte
+layout change and checked reverse, partial copy/publication failure, and one
+compiled driver for successful and failing publication. The owner supplies
+complete objects/users, disjoint inactive storage and admitted migrators.
+General alias rebasing, all-context integration and reclamation remain open.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

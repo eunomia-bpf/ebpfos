@@ -161,3 +161,19 @@ python3 experiments/rt-component-runtime/run_switch.py --out results/rt-effects-
 python3 experiments/rt-component-runtime/extract_switch.py --effects --run results/rt-effects-NEW \
   --regression results/rt-effects-regression-NEW
 ```
+
+The [live layout measurement](layout-analysis.md), with [key CSV](layout.csv),
+[object state](layout-cases.csv) and [complete storage](layout-storage.csv),
+changes the owned min/max type from 24 to 32 bytes. C++ LLVM/BTF tools evolve
+the source type and generate typed C migration and a checked inverse. The
+compiled runtime quiesces known users and publishes all three migrated objects
+and both exports in one epoch. Separate KVM guests match eight publications,
+97 complete observations and 112 source calls, with 16 copy/publication aborts
+and four inverse refusals preserving current active state. A stale layout
+caller refuses typed linking. Both code/storage allocations remain resident;
+general object/reference discovery and retirement remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --out results/rt-layout-NEW
+python3 experiments/rt-component-runtime/extract_layout.py --run results/rt-layout-NEW
+```

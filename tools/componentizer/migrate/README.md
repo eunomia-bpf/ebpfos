@@ -1,5 +1,23 @@
 # BTF migration compiler
 
+`append_layout.cpp` handles an argument-owned record with one unsigned tail
+addition. It checks old/new BTF and source debug members, preserves retained
+offsets/types and LLVM memory operations, and evolves the source's complete
+record type. Allocated/by-value/embedded users requiring relayout refuse.
+`typed_migration.cpp` generates C with actual record parameters and member
+selectors from BTF for pointer-free retained values and one explicitly defaulted
+addition. Its reverse checks the current added field against the declared
+default before any target write. Caller-owned storage must be disjoint and
+stable. This is a supported narrow conversion, not arbitrary source relayout
+or object/reference discovery.
+
+[RT's KVM analysis/CSVs](../../../experiments/rt-component-runtime/layout-analysis.md)
+compile both tools' output through the project pipeline and execute live
+min/max migration, checked inverse and rollback in separate native/eBPF guests.
+The source algorithms retain their original LLVM memory operations; actual
+old/new BTF calls and storage strides differ. The existing LLVM emitter below
+is unchanged. Host output alone remains insufficient evidence of execution.
+
 `version_pass.cpp` reads old/new BTF through libbpf and emits
 `gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
 fields at their declared destination offsets and initializes added fields. Pure
