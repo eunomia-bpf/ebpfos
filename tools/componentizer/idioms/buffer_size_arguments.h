@@ -110,7 +110,9 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
     Argument *count=nullptr;bool ambiguous=false;
     SmallVector<std::tuple<Argument *,bool,bool>,4> buffers;
     for(Argument &argument:function.args()) {
-      auto *source=scalarArgumentSource(argument);
+      // A checked non-null precondition is independent of byte extent.
+      // Preserve U's contract rather than excluding its source pointer.
+      auto *source=scalarArgumentSource(argument,false,argument.getType()->isPointerTy());
       if(argument.getType()->isIntegerTy(64)) {
         while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
           if(!derived->getAnnotations().empty() || derived->getTag()!=dwarf::DW_TAG_typedef) {
@@ -200,12 +202,27 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
     DenseMap<DILocalVariable *,DILocalVariable *> replacements;
     auto replace=[&](DILocalVariable *variable) {
       auto found=descriptions.find(variable->getArg());
-      if(variable->getScope()!=scope || found==descriptions.end() ||
-          !variable->getAnnotations().empty())return variable;
+      if(variable->getScope()!=scope || found==descriptions.end())return variable;
+      SmallVector<Metadata *,4> annotations;
+      if(auto *existing=variable->getAnnotations().get())
+        for(const MDOperand &operand:existing->operands()) {
+          auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+          auto *kind=pair && pair->getNumOperands()==2?dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+          auto *value=kind?dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+          if(!kind || !value || kind->getString()!="btf_decl_tag" ||
+              value->getString()!="arg:nonnull")return variable;
+          // Scalar user addresses intentionally carry no pointer precondition.
+          if(llvm::any_of(found->second,[](Metadata *entry) {
+            auto *pair=cast<MDNode>(entry);
+            return cast<MDString>(pair->getOperand(1))->getString()=="arg:address";
+          }))return variable;
+          annotations.push_back(operand.get());
+        }
+      annotations.append(found->second.begin(),found->second.end());
       auto [entry,inserted]=replacements.try_emplace(variable,nullptr);
       if(inserted)entry->second=DILocalVariable::get(context,scope,variable->getName(),
           variable->getFile(),variable->getLine(),variable->getType(),variable->getArg(),
-          variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,found->second));
+          variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,annotations));
       return entry->second;
     };
     SmallVector<Metadata *,8> retained;

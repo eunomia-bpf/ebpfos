@@ -25,3 +25,5 @@ The historical recipe completed BTF after dispatch without changing instructions
 ## Notice it early
 
 Exercise discovery, early recovery, pruning, dispatch reconstruction and final BTF emission in normal order. Pair a registration-only positive with unknown parameter-contract and wrong-ABI negatives; inspect final binary BTF and retain downstream rejection. [I Step 45](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+The [October 12 copy-contract application/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) recurs on blanket annotation exclusion: a source parameter already carrying U’s checked `arg:nonnull` lost size discovery, and the register-role adapter refused it as unknown. The adapter now retains this compatible precondition alongside the original size/read-only contract, using U’s analysis rather than a second inference. Nullable and non-null variants remain distinct; unknown/domain-conflicting tags still refuse. Twenty-six role controls, the original user-copy call and two complete-source caller sets pass; 2,048 separate-native copy pairs match, with no original admission credited before WK measures.

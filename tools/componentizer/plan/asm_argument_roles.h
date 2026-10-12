@@ -5,6 +5,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "asm_register_results.h"
 #include "../idioms/buffer_size_arguments.h"
+#include "../idioms/image_nonnull_arguments.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <optional>
@@ -16,6 +17,7 @@ struct AsmArgumentRole {
   enum Kind { Scalar, UserAddress, KernelBuffer } kind=Scalar;
   int sizeArgument=-1;
   bool readonly=false;
+  bool nonnull=false;
 };
 
 class AsmArgumentRoleSpecializer {
@@ -25,7 +27,7 @@ class AsmArgumentRoleSpecializer {
     bool readonly=false;
   };
   struct Tags {
-    bool address=false,readonly=false,conflict=false;
+    bool address=false,readonly=false,nonnull=false,conflict=false;
     std::optional<unsigned> size;
   };
   llvm::Module &module;
@@ -66,12 +68,13 @@ class AsmArgumentRoleSpecializer {
           StringRef text=value->getString();unsigned size;
           if (text=="arg:address")result.address=true;
           else if (text=="arg:readonly")result.readonly=true;
+          else if (text=="arg:nonnull")result.nonnull=true;
           else if (text.consume_front("arg:sz:")) {
             if (text.getAsInteger(10,size) || (result.size && *result.size!=size))result.conflict=true;
             else result.size=size;
           } else if (text.starts_with("arg:"))result.conflict=true;
         }
-    result.conflict|=result.address && bool(result.size);
+    result.conflict|=result.address && (bool(result.size) || result.nonnull);
     return result;
   }
   static Fact merge(Fact a,Fact b) {
@@ -94,7 +97,7 @@ class AsmArgumentRoleSpecializer {
       if (variable->getType()!=source)return {Fact::Conflict};
     bool byte=ebpfos::byteBufferSource(source,readonly,user);
     bool logicalUser=ebpfos::userAddressType(source)!=nullptr;
-    if (description.conflict || (logicalUser && description.size))return {Fact::Conflict};
+    if (description.conflict || (logicalUser && (description.size || description.nonnull)))return {Fact::Conflict};
     if (logicalUser || description.address) return {Fact::User,nullptr,description.readonly || readonly};
     auto sizes=ebpfos::bufferSizeArguments(owner);
     auto found=sizes.find(argument.getArgNo());
@@ -247,6 +250,7 @@ class AsmArgumentRoleSpecializer {
       if (role.kind==AsmArgumentRole::KernelBuffer) {
         tag("arg:sz:"+std::to_string(role.sizeArgument));
         if (role.readonly)tag("arg:readonly");
+        if (role.nonnull && !tags(source,index).nonnull)tag("arg:nonnull");
       }
       auto *type=dyn_cast_or_null<DIType>(types[index+1]);
       auto *parameter=debug.createParameterVariable(scope,argument.getName(),index+1,old->getFile(),
@@ -281,6 +285,13 @@ public:
     }
     if (actual.size()!=callee.arg_size()) {fail("reduced argument count mismatch");return std::nullopt;}
     std::vector<AsmArgumentRole> roles(actual.size());bool user=false;
+    DominatorTree dominance(*call.getFunction());
+    SmallPtrSet<const Argument *,8> noNewInference;
+    ebpfos::ImageNonnullOptions nonnullOptions;
+    nonnullOptions.checkedNonnull=[](const Argument &argument) {
+      return argument.getParent()->getAttributes().hasParamAttr(
+          argument.getArgNo(),ebpfos::InferredNonnullAttribute);
+    };
     for (unsigned i=0;i<actual.size();++i) {
       if (actual[i]->getType()!=callee.getFunctionType()->getParamType(i)) {
         fail("role specialization preserves physical prototype");return std::nullopt;
@@ -293,6 +304,7 @@ public:
         fail("conflicting source argument roles");return std::nullopt;
       }
       if (role.kind==Fact::User) {
+        if (original.nonnull) {fail("user address cannot inherit a pointer nonnull contract");return std::nullopt;}
         if (!userDomain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i+1]))) {
           fail("user role cannot erase imported domain or lifetime type");return std::nullopt;
         }
@@ -305,7 +317,9 @@ public:
           count=j;
         }
         if (count<0) {fail("kernel span count not forwarded unchanged");return std::nullopt;}
-        roles[i]={AsmArgumentRole::KernelBuffer,count,role.readonly || original.readonly || formalReadonly};
+        roles[i]={AsmArgumentRole::KernelBuffer,count,role.readonly || original.readonly || formalReadonly,
+            original.nonnull || ebpfos::sourceNonnullAt(actual[i],call,dominance,
+                noNewInference,nonnullOptions)};
       } else if (actual[i]->getType()->isPointerTy() || original.address) {
         fail("unknown pointer role");return std::nullopt;
       }
@@ -321,7 +335,8 @@ public:
       if (role.kind==AsmArgumentRole::Scalar)key+="s_";
       if (role.kind==AsmArgumentRole::UserAddress)key+="u_";
       if (role.kind==AsmArgumentRole::KernelBuffer)
-        key+=(role.readonly?"kr":"kw")+std::to_string(role.sizeArgument)+"_";
+        key+=(role.readonly?"kr":"kw")+std::to_string(role.sizeArgument)+
+            (role.nonnull?"n_":"_");
     }
     auto identity=std::make_pair(&callee,key);
     if (auto found=variants.find(identity);found!=variants.end())return found->second;

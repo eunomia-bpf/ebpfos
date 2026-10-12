@@ -8,6 +8,9 @@ typedef unsigned char byte;
 #ifndef BUFFER_INTEGER_CURSOR
 #define BUFFER_INTEGER_CURSOR 0
 #endif
+#ifndef BUFFER_NONNULL_CALLERS
+#define BUFFER_NONNULL_CALLERS 0
+#endif
 #if BUFFER_INTEGER_CURSOR
 typedef word cursor;
 #define CURSOR(value) ((word)(value))
@@ -53,7 +56,10 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  else if (r->argument[3] & 1)
   result = copy_fixed_width(destination + 3, source + 1, size);
  else result = copy_fixed_width(destination, source, size);
- word empty = copy_fixed_width((void *)0, (const void *)0, 0);
+ // Both caller sets keep the zero-size path. The original set also retains
+ // NULL operands; the non-null set uses the same private object addresses.
+ word empty = BUFFER_NONNULL_CALLERS ? copy_fixed_width(destination, source, 0) :
+     copy_fixed_width((void *)0, (const void *)0, 0);
  word complete = 0;
 #pragma clang loop unroll(disable)
  for (unsigned i = 0; i < 80; ++i) complete = (complete * 131) ^ destination[i];

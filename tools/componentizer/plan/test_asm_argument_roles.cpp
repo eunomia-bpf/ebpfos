@@ -71,12 +71,16 @@ static bool synthetic(StringRef mode) {
       debug.getOrCreateArray({tag(context,"btf_type_tag","rcu")}));
   if (mode=="formal-typedef")calleeTypes[3]=debug.createTypedef(plain,"source_word",file,1,file);
   std::map<unsigned,SmallVector<Metadata *,2>> calleeAnnotations;
+  if (mode=="formal-nonnull")calleeAnnotations[1].push_back(tag(context,"btf_decl_tag","arg:nonnull"));
+  if (mode=="user-formal-nonnull")calleeAnnotations[2].push_back(tag(context,"btf_decl_tag","arg:nonnull"));
   if (mode=="retained")calleeAnnotations[2].push_back(tag(context,"note","retained"));
   auto *originalScope=debugFunction(debug,*callee,file,calleeTypes,calleeAnnotations);
   SmallVector<Metadata *,5> callerTypes{integer,integer,
       reverse?user:mode=="readonly-destination"?constant:plain,reverse?constant:user};
   if (alternate)callerTypes.push_back(integer);
   std::map<unsigned,SmallVector<Metadata *,2>> annotations;
+  if (mode=="checked-nonnull")annotations[1].push_back(tag(context,"btf_decl_tag","arg:nonnull"));
+  if (mode=="user-nonnull")annotations[2].push_back(tag(context,"btf_decl_tag","arg:nonnull"));
   if (mode=="conflicting-tags") {
     annotations[1].push_back(tag(context,"btf_decl_tag","arg:address"));
     annotations[1].push_back(tag(context,"btf_decl_tag","arg:sz:0"));
@@ -84,7 +88,14 @@ static bool synthetic(StringRef mode) {
   if (mode=="typed-tags-conflict")annotations[2].push_back(tag(context,"btf_decl_tag","arg:sz:0"));
   if (alternate)annotations[1].push_back(tag(context,"btf_decl_tag","arg:sz:3"));
   auto *scope=debugFunction(debug,*caller,file,callerTypes,annotations);
+  if (mode=="inferred-nonnull")caller->addParamAttr(1,Attribute::get(context,ebpfos::InferredNonnullAttribute));
+  if (mode=="optimizer-nonnull")caller->addParamAttr(1,Attribute::NonNull);
   Value *source=caller->getArg(2),*destination=caller->getArg(1),*count=caller->getArg(0);
+  if (mode=="guarded-nonnull") {
+    auto *yes=BasicBlock::Create(context,"nonnull",caller),*no=BasicBlock::Create(context,"null",caller);
+    builder.CreateCondBr(builder.CreateICmpNE(destination,ConstantPointerNull::get(pointer)),yes,no);
+    builder.SetInsertPoint(no);builder.CreateRet(count);builder.SetInsertPoint(yes);
+  }
   if (mode=="cast")source=builder.CreateIntToPtr(builder.CreatePtrToInt(source,word),pointer);
   if (mode=="kernel-offset")destination=builder.CreateGEP(builder.getInt8Ty(),destination,builder.getInt64(1));
   if (mode=="count-changed")count=builder.CreateSub(count,builder.getInt64(1));
@@ -123,7 +134,9 @@ static bool synthetic(StringRef mode) {
   unsigned oldSize=bodyInstructions(*callee);
   Function *selected=specializer.select(*call,*callee,projection);
   bool expected=mode=="forward" || mode=="reverse" || mode=="cast" || mode=="user-phi" ||
-      mode=="clamp-debug" || mode=="readonly-destination" || mode=="retained" || mode=="formal-typedef" || alternate;
+      mode=="clamp-debug" || mode=="readonly-destination" || mode=="retained" || mode=="formal-typedef" ||
+      mode=="checked-nonnull" || mode=="inferred-nonnull" || mode=="optimizer-nonnull" ||
+      mode=="guarded-nonnull" || mode=="formal-nonnull" || alternate;
   bool passed=(selected!=callee)==expected;
   if (expected) {
     passed&=specializer.select(*call,*callee,projection)==selected &&
@@ -145,6 +158,15 @@ static bool synthetic(StringRef mode) {
     if (reverse || mode=="readonly-destination")passed&=hasTag(*selected,reverse?2:1,"arg:readonly");
     if (mode=="readonly-destination")passed&=!selected->getArg(1)->hasAttribute(Attribute::ReadOnly);
     if (mode=="retained")passed&=hasTag(*selected,2,"retained");
+    bool nonnull=mode=="checked-nonnull" || mode=="inferred-nonnull" ||
+        mode=="guarded-nonnull" || mode=="formal-nonnull";
+    passed&=hasTag(*selected,reverse?2:1,"arg:nonnull")==nonnull;
+    if (mode=="checked-nonnull")passed&=hasTag(*caller,1,"arg:nonnull") && hasTag(*caller,1,"arg:sz:0");
+    if (mode=="inferred-nonnull") {
+      caller->removeParamAttr(1,ebpfos::InferredNonnullAttribute);
+      auto *nullable=specializer.select(*call,*callee,projection);
+      passed&=nullable!=callee && nullable!=selected && !hasTag(*nullable,1,"arg:nonnull");
+    }
   }
   passed&=!verifyModule(module,&errs());
   outs()<<mode<<","<<(selected!=callee?"specialized":"original")<<","<<passed<<","<<specializer.reason()<<"\n";
@@ -183,7 +205,8 @@ int main(int argc,char **argv) {
   bool passed=true;
   for (StringRef mode:{"forward","reverse","cast","user-phi","clamp-debug","readonly-destination",
       "retained","other-count","mixed-phi","unknown-phi","count-changed","kernel-offset",
-      "conflicting-tags","typed-tags-conflict","nonempty-debug","missing-map","formal-user-conflict","formal-domain-conflict","formal-typedef"})
+      "conflicting-tags","typed-tags-conflict","nonempty-debug","missing-map","formal-user-conflict","formal-domain-conflict","formal-typedef",
+      "checked-nonnull","inferred-nonnull","optimizer-nonnull","guarded-nonnull","formal-nonnull","user-nonnull","user-formal-nonnull"})
     passed=synthetic(mode) && passed;
   return passed?0:1;
 }
