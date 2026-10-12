@@ -6,9 +6,6 @@
       "measurement": {
         "admitted": true,
         "blocking_callees": [],
-        "compilation_cache_key": "d7aae914f6b17c139d47e9bb235a9d9e07bae3fc5256811ce94b1dc148449832",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T205524393348Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -37,8 +34,6 @@
           "verdict": "admitted"
         },
         "own_body_verdict": "admitted",
-        "preparation_cache_key": "508ec47f2f76a44dd5a0c696bfde6ab7e4cdfb9b40ced4921f7d5f7a8f91922c",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -85,9 +80,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "c5de21296ea11fe548077efea5e80d4c4f91f4ded377eb05d8c4909261e245ea",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T205524393348Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -111,8 +103,6 @@
         ],
         "normalized_cause": "verifier_limit: The sequence of # jumps is too complex.",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "1ca0ad58a9ef8814230a0983d7b90efa0833c5326a5ce68d2335ef39e3466b91",
-        "preparation_cached": true,
         "rc": -28,
         "shared_state_external": true,
         "stage": "load",
@@ -630,9 +620,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "a60a008ecb1c1468663ec2d69287f5c745bed8bcca5958d04ad718f46acabe35",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T205524393348Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -705,9 +692,6 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "071bf91dec6bcbeb7b37e32f9b6e72fa24c67d6765dccfaa4355c4ab994eabd1",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T205524393348Z",
-        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -750,8 +734,6 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "e1831d45369b24957c65ec415e07d098964bc7775afd07d07943fe07ede49c3c",
-        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -787,6 +769,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T211615552984Z",
-  "note": "Pushed rules `5e20afee8260`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T211615552984Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T211636481003Z",
+  "note": "Pushed rules `fe82d1da299d`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T211636481003Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
