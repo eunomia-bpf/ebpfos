@@ -37,7 +37,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/wk-20261012T115821Z.tar.gz`; actual compiler/KVM payloads remain in compressed P9 records. After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.
 
-Declared native set: **50 functions**; [plan/Entries](../../docs/native-set.md). SC’s registered imports and matching-image admission effect remain pending; this wave predates native lowering.
+Declared native set: **172 functions**, hardware boundaries first; [plan/Entries](../../docs/native-set.md). SC’s registered imports and matching-image admission effect remain pending; this wave predates native lowering.
 
 
 Active sole wave `wk-20261012T163930Z`: SC image `9534c876d19e`, pin `7939ca97a`, matching libbpf; configuration, four CPUs/4096 MiB and limits unchanged. Joined compilation emits 18,309/20,965 originals (+22); load preparation continues, admission/closure pending. [Handoff/CSV](../../docs/history/wk-runs/wk-20261012T115821Z-fixed-memory-handoff.md). P9 remains enabled; unused published raw and intermediates retire. One WK image tree remains; disk measured 80.41%. [Verified 6.33 GB cache sharing/CSV](../../docs/history/wk-runs/wk-20261012T163930Z-terminal-input-links.md).

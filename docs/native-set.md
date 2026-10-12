@@ -62,6 +62,128 @@ as a satisfied dependency.
 | `__mod_zone_page_state` | maybe-NULL memory access | U |
 | `_prb_read_valid` | maybe-NULL pointer arithmetic | U |
 | APIC read/write binding targets | target set not closed | SC |
+| `native_save_fl` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_irq_disable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_irq_enable` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_local_irq_restore` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_safe_halt` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_halt` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_cr0` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_cr2` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_write_cr2` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__native_read_cr3` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_write_cr3` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_cr4` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `rdpkru` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `wrpkru` | Control registers and PKRU: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_write_cr0` | Control registers and PKRU: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_load_gdt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_load_idt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_store_gdt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `store_idt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_load_tr_desc` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_set_ldt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__rdmsr` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__wrmsrq` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_msr_safe` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_write_msr_safe` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_read_pmc` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `rdmsr_safe_regs` | MSR and performance counters: existing .S function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `wrmsr_safe_regs` | MSR and performance counters: existing .S function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__inb` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__outb` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `insb` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `outsb` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__inw` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__outw` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `insw` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `outsw` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__inl` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__outl` | Scalar port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `insl` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `outsl` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
+| `raw_copy_from_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `raw_copy_to_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__clear_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_flush_tlb_global` | TLB maintenance: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `clflush` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `clflushopt` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `clwb` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `wbinvd` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `wbnoinvd` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `serialize` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__mb` | Hardware memory fences: original barrier macro; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__rmb` | Hardware memory fences: original barrier macro; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__wmb` | Hardware memory fences: original barrier macro; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__loadsegment_fs` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_load_gs_index` | Segment selectors: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_fsbase_read_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_fsbase_write_cpu` | FS/GS bases: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_gsbase_read_cpu_inactive` | FS/GS bases: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_gsbase_write_cpu_inactive` | FS/GS bases: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `native_cpuid` | CPU queries: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `rdtsc` | CPU timestamps: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `rdtsc_ordered` | CPU timestamps: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_get_random_longs` | Hardware entropy: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_get_random_seed_longs` | Hardware entropy: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memset16` | Typed string stores: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memset32` | Typed string stores: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memset64` | Typed string stores: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `variable__ffs` | Integer scans: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__fls` | Integer scans: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `variable_ffs` | Integer scans: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `fls` | Integer scans: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `fls64` | Integer scans: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__arch_hweight32` | Population count: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__arch_hweight64` | Population count: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_add` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_sub` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_inc` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_dec` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_fetch_add` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_cmpxchg` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_atomic_xchg` | Atomic integer arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_set_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_clear_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch___set_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch___clear_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch___change_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_test_and_set_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `arch_test_and_clear_bit` | Bit updates: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `csum_fold` | Checksum carry arithmetic: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `copy_mc_enhanced_fast_string` | Machine-check copy: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `blake2s_compress` | BLAKE2 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `copy_to_nontemporal` | Non-temporal copy: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `csum_partial_copy_generic` | Checksum copy: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__memcpy` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `copy_page` | Page copy/clear: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `sha256_finup_2x_arch` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `sha256_blocks_ni` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `sha256_blocks_avx` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `sha256_blocks_avx2` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `sha256_blocks_ssse3` | SHA256 SIMD compression: original C SIMD envelope; source boundary/registration pending | P (SC prototype/dispatch) |
+| `write_ibpb` | Branch prediction barriers: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__memmove` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__memset` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `clear_bhb_loop` | Branch prediction barriers: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memcpy` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memcpy_orig` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memmove` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memset` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `memset_orig` | Memory copy/move/set: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `nop_func` | Native no-op leaf: existing .S C-callable leaf; SC prototype check pending; source boundary/registration pending | P (SC prototype/dispatch) |
+| `save_fpregs_to_fpstate` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `restore_fpregs_from_fpstate` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `xsaves` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `xrstors` | FPU state save/restore: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__monitor` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__monitorx` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__mwait` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__mwaitx` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `text_poke` | Instruction patching: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__sti_mwait` | CPU monitor/wait: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `x86_idle_clear_cpu_buffers` | CPU buffer clearing: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `__const_udelay` | 13,230 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `ktime_get_with_offset` | 13,206 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
 | `fwnode_property_read_int_array` | 13,205 compiled roots blocked: types: LLVM ERROR: unresolved indirect call target set before BPF code generation | SC |
@@ -109,7 +231,9 @@ as a satisfied dependency.
 
 WK extends this table from its ranking, staying within the 200-function target.
 
-The ranked extension contains 44 additional original-source functions: **50 functions total**, including the first six. Counts are overlapping compiled roots blocked in completed `wk-20261012T115821Z`; every added entry has no admitted eBPF form in that cohort. [Ranking/CSV and accounting evidence](history/wk-runs/wk-native-set-accounting-20261012.md). Native registration and admission gains remain pending; these counts are not projected gains.
+The ranked extension contains 44 additional original-source functions: **50 functions in the initial ranked extension**, including the first six. Counts are overlapping compiled roots blocked in completed `wk-20261012T115821Z`; every added entry has no admitted eBPF form in that cohort. [Ranking/CSV and accounting evidence](history/wk-runs/wk-native-set-accounting-20261012.md). Native registration and admission gains remain pending; these counts are not projected gains.
+
+The hardware-first extension adds 122 smallest original source boundaries from [P’s per-family handoff](../experiments/p-asm-files/native-boundaries-20261012.md), giving **172 functions total**. [Selection, source contracts and skipped-ABI CSV](history/wk-runs/wk-native-boundary-selection-20261012.md). The six initial hubs remain first; the hardware/low-level boundaries precede broader ranked entries. Registration and matching-image verifier checks remain pending.
 
 APIC calls use the original `__SCT__apic_call_read` and
 `__SCT__apic_call_write` dispatch entries, with BTF prototypes preserved from

@@ -1,0 +1,15 @@
+# Hardware-first original native-boundary selection
+
+Raw: `results/wk-native-boundary-selection-20261012/`. [CSV extract](wk-native-boundary-selection-20261012.csv).
+
+The operator's current-stage [plan](../../native-set.md) builds no new KOperations. P's [boundary handoff](../../../experiments/p-asm-files/native-boundaries-20261012.md) provides 181 source records across 50 families; SC owns original prototype/dispatch resolution. WK selects 122 additional distinct smallest original boundaries, placing them immediately after the operator's six hubs and before the initial broader 44 ranked candidates. The declared table now contains **172 functions**, within the 200-function target.
+
+Hardware boundaries come first: IRQ/HLT, CR/PKRU, descriptor state, MSR/PMC, ports, user access, TLB/cache/fences, segment/base access, CPU queries, timestamps and entropy. Other low-level leaves include exact-width stores, atomics/bits, copies and the original SIMD FPU envelope. The `copy_user_generic` proposal selects the original `raw_copy_from_user` and `raw_copy_to_user` C interfaces, preserving the register ABI inside their source bodies. Repeated aliases/implementations of one boundary count once. Argument, span, CPU/context, FPU, lifetime and recovery obligations are retained in the CSV; no prototype or body is invented.
+
+Already admitted original forms (`flush_tlb_one_user`, `flush_tlb_local`, `BUG_func`) are not added. Special stack/architectural/boot/tracing ABIs, unresolved wide returns and unnamed source-site/width specializations remain unselected until SC resolves the original interface. They are listed as skipped, not silently given ordinary C prototypes. Macro boundaries are explicitly labelled for original source extraction, rather than claimed registered functions.
+
+This is declared-set maintenance, with no new compiler/KVM run, KOperation, native registration or admission gain. Each added boundary is pending source-interface emission/registration and matching-image verification. Current whole-image and BusyBox counts remain the saved measured counts; declaration alone satisfies no old call. The live batch continues separately.
+
+The later [P BusyBox-priority handoff](../../../experiments/p-asm-files/native-priority-20261012.md) keeps pathname/exec user-string windows first and maps current idle/logging parents to the original IRQ, halt, buffer-clear and monitor/wait leaves. The selected extension includes those named small leaves; current higher-level declared bodies remain until SC lowering and WK verification support the smaller boundary. Its historical reach counts and this declaration selection are not new execution or admission.
+
+Shared-file ownership control: the first patch-generation assertion stopped before staging/commit because a reused local variable held STATUS text instead of the native-set document. Rebuilding from the document explicitly preserves SC’s pending contract paragraph; `ownership-patch-control.json.gz` records the stopped attempt and corrected scope.
