@@ -247,6 +247,16 @@ adding native symbols cannot change already-inlined canonical callers. The
 initial diagnostic also confused BTF Boolean byte storage with LLVM's logical
 `i1`; respecting BOOL encoding fixes that comparison, not the source body.
 
+The [remaining private/macro emission control/CSV](../../experiments/p-asm-files/native-private-20261012.md)
+covers the last five source selections. The SHA FUNC and retained address VAR
+have distinct prototype IDs (803/688) because parameter names differ; an
+initial ID-equality check failed while source qualifiers, widths and register
+shapes agree. Compare actual types, not prototype IDs. Private-unit inclusion
+is diagnostic: production retention must use the original TU and static state,
+not a second linked copy. Macro fence functions retain the original sequence
+in `noinstr` text; their macro names are not original callable FUNCs. Six SHA
+arguments remain a physical-call constraint even after its body is emitted.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate

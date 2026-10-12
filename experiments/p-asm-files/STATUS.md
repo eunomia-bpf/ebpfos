@@ -4,11 +4,18 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Remaining source emission/CSV](native-private-20261012.md) covers three fence
+macros and private TLB/SHA functions in one configured build. All five bodies
+and prototypes emit; 46 scoped host checks pass. Together with the prior 86,
+the 91-name source-emission cohort is covered. Caller imports before inlining,
+single original-unit state, context contracts and SHA's six-argument ABI remain
+SC work. No new registration, KVM execution or WK admission is claimed.
+
 [Original inline-body emission/CSV](native-bodies-20261012.md) emits all 86
 selected header functions across 21 source families in one configured object,
 with native bodies and BTF prototypes. No source body or assembly is rewritten.
 Caller imports before inlining, actual-image contracts/registration and WK
-measurement remain pending; five macro/private-source selections stay open.
+measurement remain pending; macro/private-source emission is covered above.
 
 [Original declaration capture/CSV](native-prototypes-20261012.md) supplies 15
 source prototypes for 12 distinct native boundaries plus three memory aliases

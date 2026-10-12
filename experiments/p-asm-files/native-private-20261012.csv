@@ -1,0 +1,61 @@
+kind,function,emitted_symbol,family,source,source_line,body_bytes,arguments,return_register,argument_registers,parameters,metric,value,status
+body,native_flush_tlb_global,native_flush_tlb_global,TLB maintenance,kernel/arch/x86/mm/tlb.c,1636,104,0,void,,[],,,host emission passed; not linked or registered
+body,sha256_finup_2x_arch,sha256_finup_2x_arch,SHA SIMD envelope,kernel/lib/crypto/x86/sha256.h,70,126,6,i1,ptr;ptr;ptr;i64;ptr;ptr,"[{""chain"":[{""id"":689,""kind"":2,""name"":""""},{""id"":690,""kind"":10,""name"":""""},{""id"":691,""kind"":4,""name"":""__sha256_ctx""}],""id"":689,""leaf_kind"":4,""name"":""ctx"",""static_size_bytes"":104},{""chain"":[{""id"":580,""kind"":2,""name"":""""},{""id"":581,""kind"":10,""name"":""""},{""id"":35,""kind"":8,""name"":""u8""},{""id"":36,""kind"":8,""name"":""__u8""},{""id"":37,""kind"":1,""name"":""unsigned char""}],""id"":580,""integer_bits"":8,""integer_encoding"":0,""leaf_kind"":1,""name"":""data1"",""static_size_bytes"":1},{""chain"":[{""id"":580,""kind"":2,""name"":""""},{""id"":581,""kind"":10,""name"":""""},{""id"":35,""kind"":8,""name"":""u8""},{""id"":36,""kind"":8,""name"":""__u8""},{""id"":37,""kind"":1,""name"":""unsigned char""}],""id"":580,""integer_bits"":8,""integer_encoding"":0,""leaf_kind"":1,""name"":""data2"",""static_size_bytes"":1},{""chain"":[{""id"":80,""kind"":8,""name"":""size_t""},{""id"":81,""kind"":8,""name"":""__kernel_size_t""},{""id"":82,""kind"":8,""name"":""__kernel_ulong_t""},{""id"":4,""kind"":1,""name"":""unsigned long""}],""id"":80,""integer_bits"":64,""integer_encoding"":0,""leaf_kind"":1,""name"":""len"",""static_size_bytes"":8},{""chain"":[{""id"":695,""kind"":2,""name"":""""},{""id"":35,""kind"":8,""name"":""u8""},{""id"":36,""kind"":8,""name"":""__u8""},{""id"":37,""kind"":1,""name"":""unsigned char""}],""id"":695,""integer_bits"":8,""integer_encoding"":0,""leaf_kind"":1,""name"":""out1"",""static_size_bytes"":1},{""chain"":[{""id"":695,""kind"":2,""name"":""""},{""id"":35,""kind"":8,""name"":""u8""},{""id"":36,""kind"":8,""name"":""__u8""},{""id"":37,""kind"":1,""name"":""unsigned char""}],""id"":695,""integer_bits"":8,""integer_encoding"":0,""leaf_kind"":1,""name"":""out2"",""static_size_bytes"":1}]",,,host emission passed; not linked or registered
+body,__mb,ebpfos_native___mb,Hardware memory fences,kernel/arch/x86/include/asm/barrier.h,22,8,0,void,,[],,,host emission passed; not linked or registered
+body,__rmb,ebpfos_native___rmb,Hardware memory fences,kernel/arch/x86/include/asm/barrier.h,23,8,0,void,,[],,,host emission passed; not linked or registered
+body,__wmb,ebpfos_native___wmb,Hardware memory fences,kernel/arch/x86/include/asm/barrier.h,24,8,0,void,,[],,,host emission passed; not linked or registered
+metric,tlb,,,,,,,,,,ignored context attribute warnings,43,not recovered context authority
+metric,sha,,,,,,,,,,ignored context attribute warnings,42,not recovered context authority
+metric,fences,,,,,,,,,,ignored context attribute warnings,0,not recovered context authority
+metric,,,,,,,,,,,selected source gaps emitted,5,pass
+metric,,,,,,,,,,,header + private/macro emitted cohort,91,86 previously + 5 this step
+metric,,,,,,,,,,,native registrations added,0,SC pending
+metric,,,,,,,,,,,new original bodies admitted,0,WK pending
+metric,,,,,,,,,,,KVM executions this step,0,host diagnostic only
+initial failure,sha256_finup_2x_arch,,,,,,,,,,FUNC/VAR numeric prototype ID equality,0,FUNC 803 vs VAR 688; parameter names differ; source types agree
+check,,,,,,,,,,,native_flush_tlb_global: function + typed address,1,
+check,,,,,,,,,,,native_flush_tlb_global: actual FUNC/VAR kinds,1,
+check,,,,,,,,,,,native_flush_tlb_global: FUNC/VAR source types,1,
+check,,,,,,,,,,,native_flush_tlb_global: executable ELF extent,1,
+check,,,,,,,,,,,native_flush_tlb_global: ordinary C ABI,1,
+check,,,,,,,,,,,native_flush_tlb_global: BTF/LLVM registers,1,define hidden void @native_flush_tlb_global() #3 align 16 !dbg !4889 {
+check,,,,,,,,,,,native_flush_tlb_global: original definition line,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: function + typed address,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: actual FUNC/VAR kinds,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: FUNC/VAR source types,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: executable ELF extent,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: ordinary C ABI,1,
+check,,,,,,,,,,,sha256_finup_2x_arch: BTF/LLVM registers,1,"define hidden noundef zeroext i1 @sha256_finup_2x_arch(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, ptr noundef %5) #0 align 16 !dbg !120 {"
+check,,,,,,,,,,,sha256_finup_2x_arch: original definition line,1,
+check,,,,,,,,,,,__mb: function + typed address,1,
+check,,,,,,,,,,,__mb: actual FUNC/VAR kinds,1,
+check,,,,,,,,,,,__mb: FUNC/VAR source types,1,
+check,,,,,,,,,,,__mb: executable ELF extent,1,
+check,,,,,,,,,,,__mb: ordinary C ABI,1,
+check,,,,,,,,,,,__mb: BTF/LLVM registers,1,"define hidden void @ebpfos_native___mb() #0 section "".noinstr.text"" align 16 !dbg !11 {"
+check,,,,,,,,,,,__rmb: function + typed address,1,
+check,,,,,,,,,,,__rmb: actual FUNC/VAR kinds,1,
+check,,,,,,,,,,,__rmb: FUNC/VAR source types,1,
+check,,,,,,,,,,,__rmb: executable ELF extent,1,
+check,,,,,,,,,,,__rmb: ordinary C ABI,1,
+check,,,,,,,,,,,__rmb: BTF/LLVM registers,1,"define hidden void @ebpfos_native___rmb() #0 section "".noinstr.text"" align 16 !dbg !17 {"
+check,,,,,,,,,,,__wmb: function + typed address,1,
+check,,,,,,,,,,,__wmb: actual FUNC/VAR kinds,1,
+check,,,,,,,,,,,__wmb: FUNC/VAR source types,1,
+check,,,,,,,,,,,__wmb: executable ELF extent,1,
+check,,,,,,,,,,,__wmb: ordinary C ABI,1,
+check,,,,,,,,,,,__wmb: BTF/LLVM registers,1,"define hidden void @ebpfos_native___wmb() #0 section "".noinstr.text"" align 16 !dbg !20 {"
+check,,,,,,,,,,,__mb: original fence/no instrumentation,1,f30f1efa0faef0c3
+check,,,,,,,,,,,__rmb: original fence/no instrumentation,1,f30f1efa0faee8c3
+check,,,,,,,,,,,__wmb: original fence/no instrumentation,1,f30f1efa0faef8c3
+check,,,,,,,,,,,TLB: configured alternatives + complete IRQ window,1,
+check,,,,,,,,,,,TLB: original alternative sections,1,
+check,,,,,,,,,,,SHA: original FPU scope,1,
+check,,,,,,,,,,,SHA: original six-argument ABI,1,
+check,,,,,,,,,,,original source matches arch/x86/mm/tlb.c,1,24318374a2f29045eca04635b652f405e186331b1963f844c7e68887f4e41792
+check,,,,,,,,,,,original source matches lib/crypto/sha256.c,1,e141acbe308c5cf6b5f568e64d6d563e5a0c41e8d875fd3259ae16ace419a658
+check,,,,,,,,,,,original source matches lib/crypto/x86/sha256.h,1,99b5b761017532f16c82d7369b94713145b99b91c7660d227f4b240d3ff1d677
+check,,,,,,,,,,,original source matches arch/x86/include/asm/barrier.h,1,6665bb567ad0247c0247efa8473844fe68f5e720c946e8c5b99a36c1db8efa57
+check,,,,,,,,,,,tlb: warnings classified,1,
+check,,,,,,,,,,,sha: warnings classified,1,
+check,,,,,,,,,,,fences: warnings classified,1,

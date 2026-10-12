@@ -1,5 +1,16 @@
 # P to SC/WK: native assembly boundaries
 
+[Remaining five source boundaries/CSV](../p-asm-files/native-private-20261012.md)
+emit all three original fence macros and both private TLB/SHA bodies, completing
+the 91-name source-emission cohort. Objects are under
+`.build/p-native-private-20261012/`; use the generic original-unit retainer in
+the actual original TU, never link a duplicate TLB/SHA unit or SHA static key.
+Fence macros map to emitted `ebpfos_native___mb/rmb/wmb` functions; there is no
+original callable macro FUNC. Caller imports must precede inlining. Keep TLB's
+CPU alternative/IRQ window and SHA's length/FPU checks; six SHA arguments and
+32-byte output spans remain unresolved for physical kfunc calls. All 46 host
+checks pass; no registration, KVM differential or WK admission is added.
+
 [Original header-body emission/CSV](../p-asm-files/native-bodies-20261012.md)
 supplies 86 bodies with FUNC/VAR prototypes from original headers in one
 configured build, including complete user windows and MSR recovery. The object
@@ -10,8 +21,8 @@ original alternative/exception sections survive. The current SC image and
 saved WK graph have none of these standalone names: import their original
 callers before source inlining, rather than treating an emitted object as a
 changed canonical caller. Resolve span, return, CPU/context and actual-image
-contracts before registration. Three macro and two private-source entries
-remain; the SHA envelope has six arguments and retains its FPU scope.
+contracts before registration. The macro/private-source emission is now
+covered above; the SHA envelope retains its six arguments and FPU scope.
 
 [Original declaration capture/CSV](../p-asm-files/native-prototypes-20261012.md)
 provides all 15 ordinary C declaration types from the remaining body-only
