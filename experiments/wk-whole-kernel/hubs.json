@@ -34,6 +34,12 @@
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
         "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 15345,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -81,6 +87,12 @@
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
         "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 11038,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
@@ -228,6 +240,12 @@
           }
         ],
         "verdict_cache_key": "e1c5d91f5cf4dcb30503e9fb44f5722bdebf49f7c4f2efa1d5c203ac1fd5229a",
+        "verdict_cache_origin": {
+          "archive": "0.tar.gz",
+          "load_id": 5300,
+          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+        },
+        "verdict_cached": true,
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
@@ -241,6 +259,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T034214844337Z",
-  "note": "Pushed rules `98fbbb456027`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T034214844337Z.md). Fixed six-hub compiled/own-body/closure delta +1/+0/+0; 1 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T034721939692Z",
+  "note": "Pushed rules `083ecd480222`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T034721939692Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
