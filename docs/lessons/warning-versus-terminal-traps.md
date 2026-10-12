@@ -41,3 +41,25 @@ Check source recovery and emitted verifier CFG independently: full local reachab
 ## Related lessons
 
 [exception table types](exception-table-types.md), [configured BUG records](bug-table-rule-without-configured-records.md), [exact text assembly](exact-text-assembly.md), [zero gain probes](zero-gain-probes.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
+
+## Configured terminal UD2 and the L1 terminal protocol, 2026-10-12
+
+The [terminal step/CSV](../../experiments/p-asm-files/terminal-trap-20261012.md)
+finds 317 current WK TRAP refusals. Canonical `kernel.config` disables BUG;
+scoped `BUG_func` and `repair_env_string` contain naked UD2 followed by an
+original LLVM `unreachable`. That source contract permits exact UD2 emission,
+without treating returning warnings as terminal or substituting EXIT/PAUSE.
+The compiler retains hardware-entry and compiled-handler dependencies.
+
+The first KVM load rejected a CALL-ended no-return proof before processing
+instructions: L1 requires its final terminal proof instruction to be
+non-branch. The existing scalar marker with KF_NORETURN is the conforming
+form; the verifier, resource checks and normal TEST_RUN prohibition stay
+unchanged. Six trap and nine dependency test methods pass; sixteen family
+pairs include eight actual SIGSEGV deaths per guest. The diagnostic ioctl
+entry invokes the stock-loaded program because ordinary test-run returns
+EPERM; it is not a compiled hardware-entry implementation. The initial
+returning run-context wrapper was removed before execution because fatal
+termination cannot run its cleanup. Raw retains that construction correction,
+the rejected proof and both guest fault frames. Source/JIT PCs and physical
+register allocation differ; compiled exception delivery remains open.

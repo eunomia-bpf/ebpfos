@@ -13,6 +13,7 @@
 #include "koperation_binding.h"
 #include "koperation_emitter.h"
 #include "asm_file_user_window.h"
+#include "asm_terminal_trap.h"
 
 namespace asm_lifter {
 inline unsigned registerPortWidth(StringRef opcode) {
@@ -730,8 +731,13 @@ public:
       const auto &item=instructions[i];indices[item.offset]=i;
       current=&item;
       auto &desc=decoder.opcodes->get(item.inst.getOpcode());
-      if (decoder.opcodes->getName(item.inst.getOpcode())=="TRAP")
-        return fail(trapContextRequirement(object));
+      if (decoder.opcodes->getName(item.inst.getOpcode())=="TRAP") {
+        if (!function.hasFnAttribute(Attribute::NoReturn) ||
+            !exactTerminalTrap(item) || !terminalTrapObject(object))
+          return fail(trapContextRequirement(object));
+        if (!koperation_data::descriptorId(*function.getParent(),"ud2_terminal"))
+          return fail("terminal UD2 requires its no-BUG/no-CFI image descriptor");
+      }
       if (item.branch) boundaries.insert(*item.branch);
       if (item.recovery) {
         boundaries.insert(*item.recovery);
@@ -890,6 +896,7 @@ public:
         if (opcode=="POP64r") --depth;
         if (depth<0 || depth>64) return fail("unsupported save-stack extent");
         if (desc.isReturn()) {if (depth) return fail("unbalanced save stack");break;}
+        if (opcode=="TRAP") break; // The source no-return contract was checked above.
         if (item.recovery) {
           successors.push_back(*item.recovery);
           successors.push_back(instructions[i+1].offset);
@@ -934,6 +941,10 @@ public:
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore || stringPortWidth(opcode)) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        if (opcode=="TRAP") {
+          emitTerminalTrap(builder,koperation_data::descriptorId(*function.getParent(),"ud2_terminal"));
+          builder.CreateUnreachable();break;
+        }
         if (opcode=="STAC") {
           Value *word=koperation_data::emitKoperation(builder,userOpenId,userOpenId,{},64,true);
           builder.CreateStore(builder.CreateIntToPtr(word,builder.getPtrTy()),userWindow);

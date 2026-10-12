@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Retain real direct-call dependencies introduced after source extraction.
+// Retain direct-call and hardware-event dependencies introduced by compilation.
 #include <elf.h>
 #include <gelf.h>
 #include <libelf.h>
@@ -28,10 +28,30 @@ static std::set<std::string> calls(const std::string &path) {
   if(!gelf_getehdr(elf,&header) || header.e_machine!=EM_BPF || header.e_type!=ET_REL)
     throw std::runtime_error("expected relocatable BPF object: "+path);
   std::set<std::string> targets;
+  size_t names;
+  if(elf_getshdrstrndx(elf,&names))throw std::runtime_error("invalid section names");
   Elf_Scn *section=nullptr;
   while((section=elf_nextscn(elf,section))) {
     GElf_Shdr relocation;
     if(!gelf_getshdr(section,&relocation))throw std::runtime_error("invalid ELF section");
+    auto *sectionName=elf_strptr(elf,names,relocation.sh_name);
+    if(sectionName && !std::strcmp(sectionName,".ebpfos.exceptions")) {
+      // Instruction lowering adds event-entry dependencies, rather than a
+      // direct BPF call. Their code still belongs in the measured closure.
+      auto *data=elf_getdata(section,nullptr);
+      if(!data || !data->d_size)throw std::runtime_error("empty exception entries");
+      std::string entries(static_cast<char *>(data->d_buf),data->d_size);
+      if(entries.back()!='\0')throw std::runtime_error("unterminated exception entries");
+      entries.pop_back();
+      size_t begin=0,end;
+      while((end=entries.find('\n',begin))!=std::string::npos) {
+        auto name=entries.substr(begin,end-begin);
+        if(name.empty() || name.find_first_of("\t\r,\0",0,4)!=std::string::npos)
+          throw std::runtime_error("invalid exception entry name");
+        targets.insert(name);begin=end+1;
+      }
+      if(begin!=entries.size())throw std::runtime_error("partial exception entry");
+    }
     if(relocation.sh_type!=SHT_REL && relocation.sh_type!=SHT_RELA)continue;
     auto *codeSection=elf_getscn(elf,relocation.sh_info);
     auto *symbolSection=elf_getscn(elf,relocation.sh_link);

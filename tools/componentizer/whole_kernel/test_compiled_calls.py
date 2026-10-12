@@ -101,6 +101,19 @@ define i64 @caller(i64 %x) {
             result, _ = self.query(path)
             self.assertNotEqual(result.returncode, 0)
 
+    def test_exception_entries_remain_real_closure_dependencies(self):
+        source=self.base/'exceptions.ll'
+        source.write_text('''target triple="bpf"
+@entries=private constant [35 x i8] c"asm_exc_invalid_op\\0Aexc_invalid_op\\0A\\00", section ".ebpfos.exceptions"
+@llvm.compiler.used=appending global [1 x ptr] [ptr @entries], section "llvm.metadata"
+define i64 @caller() { ret i64 0 }
+''')
+        obj=self.base/'exceptions.o'
+        subprocess.run(['llc-18','-filetype=obj',source,'-o',obj],check=True)
+        result,table=self.query(obj)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(table.read_text(),'id\tcallees\n1\tasm_exc_invalid_op,exc_invalid_op\n')
+
     def test_union_retains_source_binding_and_unknown_target_obligations(self):
         with patch.object(run, 'CACHE', None):
             joined = self.retain()
