@@ -216,3 +216,11 @@ fails `py_compile`, but the enclosing shell continues into publication
 `84dc44052`. A forward fix preserves the actual KVM evidence, passes parsing
 and executes the exact warning assertion on both saved logs. Raw failure and
 correction checks remain under `results/p-rdmsr-unchecked-20261011/`.
+
+On October 12, the [strncasecmp prototype](../../experiments/proto/strncasecmp-verified-steps/analysis.md)
+ownership check stopped before staging when U added a second implementation-plan
+hunk. The prototype staged its own hunk, then declined U's remaining hunk in
+an explicit-path patch commit. The audited `cd38a80cc` contains only the
+prototype's twelve paths and plan paragraph; U's work stayed in the checkout.
+Raw `results/proto-strncasecmp-verified-steps-20261012-01/publication.json.gz`
+and `publication-commit.diff.gz` retain the refusal summary and committed scope.
