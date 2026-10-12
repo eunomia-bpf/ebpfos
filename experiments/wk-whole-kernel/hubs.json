@@ -59,19 +59,14 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "da792d277245f45e3605942975b9767c2d4c17282237537a23de4b14220e25e2",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 15345,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T171327389732Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "9a027bd947148d50beef01d2d08862ce92260fe898d394adb888919e90a3ce60",
         "verification": "admitted",
         "verifier_class": null,
         "verifier_instruction": null,
         "verifier_log_bytes": 40420,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
+        "verifier_log_level": 2,
         "verifier_message": ""
       },
       "own_body_verdict": "admitted",
@@ -117,20 +112,14 @@
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "4319f4c976754f1e7cb2900a0bd341a352e05277da6ac9dfaea44d050d89272b",
-        "verdict_cache_measurement_limit": "verifier log capacity (ENOSPC)",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 11038,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T171327389732Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "033fa32f65d638dc16181389c49cad38412252f51ec31a7ef7550fe7a167257b",
         "verification": "not_checked",
         "verifier_class": "load_entry",
         "verifier_instruction": null,
-        "verifier_log_bytes": 67108863,
-        "verifier_log_capacity": 67108864,
+        "verifier_log_bytes": 8388607,
+        "verifier_log_capacity": 8388608,
         "verifier_log_full": true,
+        "verifier_log_level": 1,
         "verifier_message": "The sequence of 8193 jumps is too complex."
       },
       "own_body_verdict": "not checked",
@@ -677,19 +666,14 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "1552eba1f7f89ff1d4f839fba60de92d6c196f7ae66f22c977070d1085731b3d",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 11514,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T171327389732Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "4748c076849f9fe8c79a91d16076d0eca8a6da3154c04d454377f4e965100108",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 14,
         "verifier_log_bytes": 6926,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
+        "verifier_log_level": 2,
         "verifier_message": "R1 invalid mem access 'mem_or_null'"
       },
       "own_body_verdict": "rejected",
@@ -763,19 +747,14 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "cacaffe0e97f226d7cf28aee3560048f92988c3265e14553775e0bdd517ff70d",
-        "verdict_cache_origin": {
-          "archive": "0.tar.gz",
-          "load_id": 5300,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T171327389732Z"
-        },
-        "verdict_cached": true,
+        "verdict_cache_key": "0aafc290518215314ed38ed2fafe8955e7dadad6a3bfc821f3628d236afc684c",
         "verification": "verifier_failure",
         "verifier_class": "pointer_provenance",
         "verifier_instruction": 35,
         "verifier_log_bytes": 224785,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
+        "verifier_log_level": 2,
         "verifier_message": "R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
       },
       "own_body_verdict": "rejected",
@@ -783,6 +762,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T211350903413Z",
-  "note": "Pushed rules `a65f79ffa9df`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T211350903413Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T211417746475Z",
+  "note": "Pushed rules `ae9cbd8e4b70`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T211417746475Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
