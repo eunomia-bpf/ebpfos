@@ -319,3 +319,10 @@ The [matching hub baseline controls/CSV](../history/wk-runs/wk-20261012T115821Z-
 The [fixed-memory image handoff readback/CSV](../history/wk-runs/wk-20261012T115821Z-fixed-memory-handoff.md) verifies the queued SC image and its matching source libbpf without changing the active full guest. An initial observer assumes the archive lies in the Kbuild image tree and gets `FileNotFoundError`; the actual runner selects `source/tools/lib/bpf/libbpf.a`. Follow that selector and retain the failed observer instead of declaring the handoff incomplete or inferring a load failure. The corrected hashes/configuration match the pushed record; this is host readback, with no fresh compiler/KVM verdict or whole-image gain.
 
 The [compactor process-boundary readback/CSV](../history/wk-runs/wk-20261012T115821Z-mandatory-cluster-display.md) corrects a scope inference: the sole watcher and guest refresh keep a PID through `os.execv`, which starts fresh Python state. A stable PID therefore does not establish a retained module from the preceding round. The 50-test stale-compactor counterexample concerns repeated in-process publication; its refresh remains useful there, while no old-module state is claimed for the active full wave. The observer reads source only and restarts no compiler or guest.
+
+The [fourteen-entry IRQ guest handoff/CSV](../history/wk-runs/wk-native-irq-handoff-20261012.md)
+retains an initial host diagnostic: `configuration_delta` returns an empty
+mapping for equal configurations, so comparing it with an empty list falsely
+rejects the handoff. Use the actual empty delta, and keep that failed diagnostic
+before updating the queued image. Artifact identities, companion inputs and
+configuration stay distinct from the incremental image's inherited uname.

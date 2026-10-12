@@ -1,0 +1,29 @@
+scope,metric,value,raw_source
+verified host handoff,active_image_unchanged,True,handoff.json.gz
+verified host handoff,active_wave,wk-20261012T212637Z,handoff.json.gz
+verified host handoff,base_kernel_pin,4de928bd548e37a3f39e7240e53c028b940b8f86,handoff.json.gz
+verified host handoff,batch_size,128,handoff.json.gz
+verified host handoff,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,handoff.json.gz
+verified host handoff,configuration_delta,{},handoff.json.gz
+verified host handoff,entries_executed,False,handoff.json.gz
+verified host handoff,guest_cpus,4,handoff.json.gz
+verified host handoff,guest_memory_mb,4096,handoff.json.gz
+verified host handoff,jobs,4,handoff.json.gz
+verified host handoff,kvm_calls,0,handoff.json.gz
+verified host handoff,libbpf_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,handoff.json.gz
+verified host handoff,load_jobs,6,handoff.json.gz
+verified host handoff,native_entries,14,handoff.json.gz
+verified host handoff,native_inline_sha256,4811cf2c121414b7540481aa48f9d18f93f6df292377ff9eff648eb4b87c7ecf,handoff.json.gz
+verified host handoff,native_list_sha256,ffd7c20648a871ce3065cc827219f4d3007f0a09581ddaaad878a034410917e9,handoff.json.gz
+previous_request,btf_sha256,39c1de67d65c10bf456bf5238732da7f94e58cbcba0ac37693d43e11463960fe,handoff.json.gz
+previous_request,image_sha256,191122ef5d684c123d55d9e6650117c95764f3ce496f010b1aa6d2588538c3b2,handoff.json.gz
+previous_request,kernel_build,/var/tmp/sc-native-inline-cr4-20261012/image,handoff.json.gz
+previous_request,libbpf_archive,/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,handoff.json.gz
+previous_request,native_set,/workspaces/repository/.build/wk-whole-kernel/native-set-4de928bd5.def,handoff.json.gz
+verified host handoff,registration_pin,6c3903a85613ff0ad3c057ce9dc32f10688b5176,handoff.json.gz
+request,btf_sha256,acae195d187fd9a4b4546798754ed3b9302f3bbdaa2c36e7bfae89fce1f9ee6e,handoff.json.gz
+request,image_sha256,4066bb1a67feb29104eceb236f87af4399144c9ed5c9f0b1d1dea339673832d3,handoff.json.gz
+request,kernel_build,/workspaces/repository/.build/p-native-irq-image-20261012/image,handoff.json.gz
+request,libbpf_archive,/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,handoff.json.gz
+request,native_set,/workspaces/repository/.build/wk-whole-kernel/native-set-6c3903a85.def,handoff.json.gz
+failed host diagnostic,expected_empty_list_instead_of_mapping,1,first-comparison-failure.json.gz
