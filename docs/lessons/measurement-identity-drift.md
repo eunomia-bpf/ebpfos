@@ -4,6 +4,17 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+WK's [fifteen-import safe-MSR handoff/CSV](../history/wk-runs/wk-native-msr-handoff-20261012.md)
+finds the same source/image distinction: the pushed pin contains sixteen
+registrations, while P's verified frozen image excludes concurrent CLI and
+contains fifteen. Removing that one block reproduces the image list exactly.
+The first original-CR4 template comparison also stops before queue mutation:
+adding another function renumbers LLVM debug metadata and attribute groups.
+Complete instructions and resolved attribute contents agree after excluding
+debug records/source locations; those local numbers are not operation changes.
+The failed comparison and both scripts are compressed in the cited raw; the
+handoff supplies no new KVM result or admission gain.
+
 The [safe MSR boundary/CSVs](../../experiments/p-asm-files/native-msr-20261012.md)
 finds an ignored output-path return in the shared native-family transport.
 Compression preserved a changed retry archive as `.attempt1.gz`, but QEMU
