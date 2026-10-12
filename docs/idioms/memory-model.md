@@ -310,4 +310,5 @@ scalar pointer bits acquire no verifier pointer type. Fifty-six cell and nine
 integrated controls plus 2,048 separate-native checked returns pass. Real `prb`
 machine writers and the zone's unchecked nullable CPU allocation remain open;
 no field promotion, phase/lifetime grant or annotation follows. Original gains
-0, next containing WK acceptance pending.
+0. Containing WK `2f4447144e1d` reports0/0/0 and no diagnostic changes on
+its older image; the new kernel pair remains separately measured.

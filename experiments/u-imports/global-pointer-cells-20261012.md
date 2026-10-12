@@ -88,6 +88,12 @@ temporary transformed module and its raw copy retired after analysis/CSV commit
 command logs, counts and hashes remain; `full-preparation-retirement.json.gz`
 records the exact retired paths.
 
-Containing WK `a50c7c3eedf0` precedes this step, with unchanged zone/ring
-nullable-pointer refusals on image `5685a9928bbe`. The next containing WK check
-is required for acceptance. **Original gains 0; annotations added 0 / U total 1.**
+[Containing WK `2f4447144e1d`](../../docs/history/wk-runs/wk-hubs-20261012T162536424299Z.md)
+completes thirteen real required units: twelve emit and four callee bodies
+admit/close. Selected-hub delta **0/0/0**, with **zero diagnostic changes**,
+on the same older image/BTF `5685a9928bbe`. Zone and ring retain their nullable
+pointer refusals. This supplies containing non-regression feedback, without
+isolated attribution or a hub gain. The new kernel's untrusted/non-null pair
+remains separately measured by the actual source fixture above; this older
+image does not establish its original-kernel rollout.
+**Original gains 0; annotations added 0 / U total 1.**
