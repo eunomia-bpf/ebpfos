@@ -17,6 +17,7 @@
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
+#include "idioms/inlined_scalar_outputs.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
@@ -1393,7 +1394,7 @@ static unsigned byteWriterParameters(Function &function) {
 }
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
-    auto &context=module.getContext();unsigned tagged=0;
+    auto &context=module.getContext();unsigned tagged=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=byteWriterParameters(function);
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into

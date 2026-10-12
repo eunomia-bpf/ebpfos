@@ -15,11 +15,9 @@ namespace ebpfos {
 // prove the complete writable extent and non-nullness under the stock ABI.
 // Conditional stores still require that object at entry. Source NULL guards
 // are excluded; no property of a dereference is promoted to an LLVM fact.
-inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *source) {
+inline uint64_t writableScalarSourceExtent(llvm::DIType *source,
+                                            const llvm::DataLayout &layout) {
   using namespace llvm;
-  const auto &layout=argument.getParent()->getParent()->getDataLayout();
-  if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
-      argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return false;
   auto strip=[](DIType *type) {
     while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
       if(!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
@@ -44,6 +42,11 @@ inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *sou
   uint64_t bits=scalar->getSizeInBits();
   if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return false;
   return bits/8;
+}
+inline uint64_t writableScalarExtent(llvm::Argument &argument, llvm::DIType *source) {
+  if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+      argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return 0;
+  return writableScalarSourceExtent(source,argument.getParent()->getParent()->getDataLayout());
 }
 inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
                                         bool untrustedRead = false,
@@ -79,18 +82,12 @@ inline llvm::DIType *scalarArgumentSource(llvm::Argument &argument,
   }
   return described && !conflict ? source : nullptr;
 }
-inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *source) {
+inline bool writableScalarView(llvm::Value &root, llvm::Function &function,
+                               uint64_t bytes) {
   using namespace llvm;
-  uint64_t bytes=writableScalarExtent(argument,source);
-  if(!bytes)return false;
-  // Whole-image extraction preserves this required ABI after callee bodies
-  // become declarations. It is not an LLVM nonnull/dereferenceable fact;
-  // stock verification still checks the actual body and every incoming call.
-  auto contract=argument.getParent()->getAttributes().getParamAttr(
-      argument.getArgNo(),"ebpfos.scalar.writer.extent");
-  if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
-  const auto &layout=argument.getParent()->getParent()->getDataLayout();
-  SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
+  if(!bytes || !root.getType()->isPointerTy() || root.getType()->getPointerAddressSpace())return false;
+  const auto &layout=function.getParent()->getDataLayout();
+  SmallVector<std::pair<Value *,int64_t>,16> pending{{&root,0}};
   DenseMap<Value *,int64_t> seen;bool written=false;
   while(!pending.empty()) {
     auto [value,offset]=pending.pop_back_val();
@@ -155,6 +152,16 @@ inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *sourc
     }
   }
   return written;
+}
+inline bool writableScalarArgument(llvm::Argument &argument, llvm::DIType *source) {
+  using namespace llvm;
+  uint64_t bytes=writableScalarExtent(argument,source);
+  if(!bytes)return false;
+  // Whole-image extraction preserves the existing required output ABI.
+  auto contract=argument.getParent()->getAttributes().getParamAttr(
+      argument.getArgNo(),"ebpfos.scalar.writer.extent");
+  if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
+  return writableScalarView(argument,*argument.getParent(),bytes);
 }
 inline unsigned markScalarWriterContracts(llvm::Module &module) {
   llvm::SmallVector<std::pair<llvm::Argument *,uint64_t>,16> writers;

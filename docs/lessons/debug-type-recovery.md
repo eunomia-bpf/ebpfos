@@ -126,3 +126,5 @@ that assertion tests the wrong pass boundary. The metadata-only ABI control
 uses `ebpfos-btf-call-types`; the two actual Linux checks retain WK's complete
 production stages. Both initial logs remain in
 `results/v-record-byte-forward-20261012/raw.tar.gz`.
+
+The October 12 [register output ABI/CSV](../../experiments/v-verifier/REGISTER-OUTPUT-ABI-20261012.md) recovers a complete scalar pointer parameter behind an integer-register adapter only from an exact whole-value cast binding in an inlined source parameter. Debug bindings refer through metadata, so scanning `Value::users()` alone missed all twelve candidate views; scanning instruction debug records found four bounded output functions. The existing scalar writer walk supplies a required caller object, not pointer trust or an LLVM nonnull inference. Executable bytes and register signatures stay identical; the original integer source prototype remains in `source.value-abi`. KVM accepts the valid eight-byte output and rejects NULL/scalar callers; 8,192 separate-native records match. Original-function gains await WK. Raw: `results/v-register-output-20261012/raw.tar.gz`.

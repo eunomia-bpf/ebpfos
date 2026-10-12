@@ -1,0 +1,119 @@
+scope,function,metric,value,raw_source
+scoped original,get_func_arg,argument,2,abi-delta.json
+scoped original,get_func_arg,executable_bytes_identical,True,abi-delta.json
+scoped original,get_func_arg,slots,28,abi-delta.json
+scoped original,get_func_arg,baseline_btf_argument_kind,8,abi-delta.json
+scoped original,get_func_arg,baseline_btf_tags,,abi-delta.json
+scoped original,get_func_arg,candidate_btf_argument_kind,2,abi-delta.json
+scoped original,get_func_arg,candidate_btf_tags,arg:nonnull,abi-delta.json
+scoped original,get_func_ret,argument,1,abi-delta.json
+scoped original,get_func_ret,executable_bytes_identical,True,abi-delta.json
+scoped original,get_func_ret,slots,22,abi-delta.json
+scoped original,get_func_ret,baseline_btf_argument_kind,8,abi-delta.json
+scoped original,get_func_ret,baseline_btf_tags,,abi-delta.json
+scoped original,get_func_ret,candidate_btf_argument_kind,2,abi-delta.json
+scoped original,get_func_ret,candidate_btf_tags,arg:nonnull,abi-delta.json
+scoped original,bpf_strtol,argument,3,abi-delta.json
+scoped original,bpf_strtol,executable_bytes_identical,True,abi-delta.json
+scoped original,bpf_strtol,slots,28,abi-delta.json
+scoped original,bpf_strtol,baseline_btf_argument_kind,8,abi-delta.json
+scoped original,bpf_strtol,baseline_btf_tags,,abi-delta.json
+scoped original,bpf_strtol,candidate_btf_argument_kind,2,abi-delta.json
+scoped original,bpf_strtol,candidate_btf_tags,arg:nonnull,abi-delta.json
+scoped original,bpf_strtoul,argument,3,abi-delta.json
+scoped original,bpf_strtoul,executable_bytes_identical,True,abi-delta.json
+scoped original,bpf_strtoul,slots,24,abi-delta.json
+scoped original,bpf_strtoul,baseline_btf_argument_kind,8,abi-delta.json
+scoped original,bpf_strtoul,baseline_btf_tags,,abi-delta.json
+scoped original,bpf_strtoul,candidate_btf_argument_kind,2,abi-delta.json
+scoped original,bpf_strtoul,candidate_btf_tags,arg:nonnull,abi-delta.json
+host control,word8,view,recovered,controls/summary.json
+host control,word16,view,recovered,controls/summary.json
+host control,word32,view,recovered,controls/summary.json
+host control,word64,view,recovered,controls/summary.json
+host control,enumerated,view,recovered,controls/summary.json
+host control,volatile_output,view,recovered,controls/summary.json
+host control,atomic_output,view,recovered,controls/summary.json
+host control,conditional_output,view,recovered,controls/summary.json
+host control,nullable,view,retained,controls/summary.json
+host control,const_output,view,retained,controls/summary.json
+host control,floating,view,retained,controls/summary.json
+host control,opaque,view,retained,controls/summary.json
+host control,overrun,view,retained,controls/summary.json
+host control,unknown_output,view,retained,controls/summary.json
+host control,escape,view,retained,controls/summary.json
+host control,pointer_output,view,retained,controls/summary.json
+host control,tagged,view,retained,controls/summary.json
+host control,local_cast,view,retained,controls/summary.json
+host control,integer_observation,view,retained,controls/summary.json
+host control,shifted,view,retained,controls/summary.json
+host control,raw_guard,view,retained,controls/summary.json
+host control,conflicting,view,retained,controls/summary.json
+host matrix,scalar outputs,accepted,8,controls/summary.json
+host matrix,scalar outputs,excluded,14,controls/summary.json
+host matrix,scalar outputs,instructions_identical,True,controls/summary.json
+host matrix,scalar outputs,executable_sections_identical,True,controls/summary.json
+host matrix,scalar outputs,idempotent,True,controls/summary.json
+host matrix,scalar outputs,llvm_nonnull_added,False,controls/summary.json
+separate KVM,register_output,paired_cases,8192,differential/comparison.json
+separate KVM,register_output,differences,0,differential/comparison.json
+separate KVM,register_output,vcpus,4,differential/comparison.json
+separate KVM,register_output,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08,differential/comparison.json
+separate KVM,register_output,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+separate KVM,register_output,verifier_entry,__wk_btf_72656769737465725f6f7574707574,differential/comparison.json
+separate KVM,register_output,distinct_scalar_returns,7744,differential/comparison.json
+separate KVM,register_output,independently_safe,True,differential/stock-verifier.log
+separate KVM,register_output,processed_instructions,23,differential/stock-verifier.log
+separate KVM,register_output,instruction_limit,1000000,differential/stock-verifier.log
+separate KVM,register_output,baseline_candidate_executable_bytes_identical,True,identity.json
+KVM load only,baseline,rc,-22,callers/baseline.json;callers/baseline.verifier
+KVM load only,baseline,errno,22,callers/baseline.json;callers/baseline.verifier
+KVM load only,baseline,stage,load,callers/baseline.json;callers/baseline.verifier
+KVM load only,baseline,load_instructions,24,callers/baseline.json;callers/baseline.verifier
+KVM load only,baseline,global_functions,0,callers/baseline.json;callers/baseline.verifier
+KVM load only,baseline,processed,8,callers/baseline.json;callers/baseline.verifier
+KVM load only,null,rc,-22,callers/null.json;callers/null.verifier
+KVM load only,null,errno,22,callers/null.json;callers/null.verifier
+KVM load only,null,stage,load,callers/null.json;callers/null.verifier
+KVM load only,null,load_instructions,20,callers/null.json;callers/null.verifier
+KVM load only,null,global_functions,0,callers/null.json;callers/null.verifier
+KVM load only,null,processed,6,callers/null.json;callers/null.verifier
+KVM load only,scalar,rc,-22,callers/scalar.json;callers/scalar.verifier
+KVM load only,scalar,errno,22,callers/scalar.json;callers/scalar.verifier
+KVM load only,scalar,stage,load,callers/scalar.json;callers/scalar.verifier
+KVM load only,scalar,load_instructions,20,callers/scalar.json;callers/scalar.verifier
+KVM load only,scalar,global_functions,0,callers/scalar.json;callers/scalar.verifier
+KVM load only,scalar,processed,5,callers/scalar.json;callers/scalar.verifier
+KVM load only,baseline,failure,R1 is not a scalar,callers/baseline.verifier
+KVM load only,null,failure,arg#0 is expected to be non-NULL,callers/null.verifier
+KVM load only,scalar,failure,R1 type=scalar expected=fp,callers/scalar.verifier
+scoped production stages,get_func_arg,baseline_codegen_rc,0,scoped-summary.json
+scoped production stages,get_func_arg,candidate_codegen_rc,0,scoped-summary.json
+scoped production stages,get_func_ret,baseline_codegen_rc,0,scoped-summary.json
+scoped production stages,get_func_ret,candidate_codegen_rc,0,scoped-summary.json
+scoped production stages,bpf_strtol,baseline_codegen_rc,0,scoped-summary.json
+scoped production stages,bpf_strtol,candidate_codegen_rc,0,scoped-summary.json
+scoped production stages,bpf_strtoul,baseline_codegen_rc,0,scoped-summary.json
+scoped production stages,bpf_strtoul,candidate_codegen_rc,0,scoped-summary.json
+existing scalar/read ABI controls,matrix,readonly_primitive_inputs,6,readonly-control.log
+existing scalar/read ABI controls,matrix,writable_scalar_outputs,15,readonly-control.log
+existing scalar/read ABI controls,matrix,idempotent,True,readonly-control.log
+existing scalar/read ABI controls,matrix,atomic_operations_and_ordering_preserved,True,readonly-control.log
+existing scalar/read ABI controls,matrix,no_IR_nonnull_inference,True,readonly-control.log
+WK source screen,scalar cluster 210138,functions,128,results/wk-20261011T210138Z/per-function.jsonl.gz
+WK source screen,scalar cluster 210138,inlined_pointer_views,12,candidates.txt
+WK source screen,scalar cluster 210138,scalar_output_functions,4,abi-delta.json
+WK235356 baseline,get_func_arg,own_body_verdict,rejected; R6 invalid mem access scalar,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 baseline,get_func_ret,own_body_verdict,rejected; R6 invalid mem access scalar,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 baseline,bpf_strtol,own_body_verdict,rejected; R6 invalid mem access scalar,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 baseline,bpf_strtoul,own_body_verdict,rejected; R6 invalid mem access scalar,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 regression,regsafe,own_body_admitted,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 regression,regs_exact,own_body_admitted,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 regression,init_scattered_cpuid_features,own_body_admitted,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+WK235356 regression,inat_get_avx_attribute,own_body_admitted,True,results/wk-20261011T235356Z/per-function.jsonl.gz
+acceptance,whole image,newly_admitted,pending next containing WK full run,experiments/wk-whole-kernel/STATUS.md
+transport,first caller controls,verdicts,unmeasured; tar could not execute gzip,callers-attempt1/kvm.log
+retained archive,raw.tar.gz,files,1936,results/v-register-output-20261012/raw.tar.gz
+retained archive,raw.tar.gz,expanded_bytes,56580471,results/v-register-output-20261012/raw.tar.gz
+retained archive,raw.tar.gz,archive_bytes,27652924,results/v-register-output-20261012/raw.tar.gz
+retained archive,raw.tar.gz,sha256,7b077c3f4b715dff8567c1f459bfa242f7cfd9d24025b638f237820ca9ab6d7f,results/v-register-output-20261012/raw.tar.gz

@@ -37,3 +37,5 @@ Run startup commands before and after applet installation in a small guest fixtu
 ## Related lessons
 
 [Unused pointer control](unused-pointer-prototype-checks.md), [compressed derived inputs](derived-unit-compression-format.md), [guest output attribution](interleaved-serial-records.md), [empty workload oracle](empty-workload-oracle.md).
+
+The October 12 [register-output control/CSV](../../experiments/v-verifier/REGISTER-OUTPUT-ABI-20261012.md) repeats the transport trap: directly invoking BusyBox tar with `-z` still makes tar search PATH for gzip. The failed `callers-attempt1/kvm.log` retains `tar: can't execute 'gzip'`; its verdicts are unmeasured because transport failed. An explicit `busybox tar | busybox gzip | busybox base64` pipeline exports the complete load-only records on retry. Raw: `results/v-register-output-20261012/raw.tar.gz`; no invalid control is executed.
