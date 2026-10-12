@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "450259a3a886038c557629965a816c99cbc339092d828972bc2eea100b420161",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T072802902757Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -28,6 +31,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "414e9cc7013c688f87c709b328fadd12f5c108b4230a5b0914b68ce1adee4a97",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -58,6 +63,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "aae8e740537fd6dd6431024584a750a29d2663f85e25a73b4936be86e996774e",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T072802902757Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -81,6 +89,8 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "56d45c214e8547129b60114cb742805b124621bdec3635f3cde0ef00f8602fda",
+        "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
@@ -160,6 +170,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "9cbfb8b617c2905a3ae34d57d0760eb3e46262e06377cfccb077c45987b5f815",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T072802902757Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -231,6 +244,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "03deea21ad760d91d977bca838a63abd583997d7df28cb66dadb784269943846",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T072802902757Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -273,6 +289,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "908e7768bf13b178ccab3cc00e4d13fa0c2ea4e20a3f86b64b2360b373d53be4",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -307,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T082415614464Z",
-  "note": "Pushed rules `e9978c3d13dc`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T082415614464Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T082539127894Z",
+  "note": "Pushed rules `042e730b04de`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T082539127894Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
