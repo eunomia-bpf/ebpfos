@@ -412,3 +412,5 @@ memory plugin alone selects eight, as do both plugins rebuilt from the same
 headers; 8,192 separate-native KVM pairs match. Retain the binding trace in
 `results/v-copy-roles-20261012/integer-cursors.tar.gz`; plugin load success does
 not establish that its newly built helper executed.
+
+The [October 12 scoped header readback/CSV](../history/wk-runs/wk-20261012T115821Z-hub-build-header-readback.md) repeats the dependency trap at a published commit boundary: `5edbfcd28` consumes `asm_runtime_sites.h` before that header is committed. The exact committed snapshot correctly fails Clang dependency scanning; later `57a8cdd98` supplies the header. Preserve the incomplete measurement and test the later revision separately, rather than borrowing an uncommitted or later file into an earlier identity. The raw host scan retains the missing-file diagnostic; no code generation or KVM verdict follows.

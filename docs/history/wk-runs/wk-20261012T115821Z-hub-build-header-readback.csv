@@ -1,0 +1,9 @@
+scope,metric,value
+host dependency readback,later_header_blob,c6be82c24be1640b5141c960435a52411e6e92ad
+host dependency readback,later_revision,57a8cdd9889156187a330de206e7bcea2546c75c
+host dependency readback,missing_header,tools/componentizer/plan/asm_runtime_sites.h
+host dependency readback,rc,1
+host dependency readback,revision,5edbfcd28044fd60120ebb6ccec903527e2b8d8d
+host dependency readback,scope,host dependency scan; no compiler code generation or KVM
+host dependency readback,compiler_codegen_calls,0
+host dependency readback,kvm_calls,0
