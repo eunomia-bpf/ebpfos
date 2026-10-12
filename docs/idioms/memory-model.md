@@ -258,6 +258,8 @@ checks, is generic and upstreamable, and changes no verifier budget.
 
 [Copy register contracts/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md) follow exact integral cursor/count conservation without promoting integer addresses to kernel pointers. Imported register-ABI bodies keep separate caller-derived user/kernel argument roles: each kernel span forwards its original count unchanged, while a user address carries no readable or writable span. Directional variants retain the complete compiled body and source prototype; unknown or conflicting contexts keep the original callee. This supplies neither a user limit nor a faulting-access contract. User instructions and the source runtime-constant binding remain separate obligations; WK owns admission measurement.
 
+[Copy register contracts/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md) follow exact integral cursor/count conservation without promoting integer addresses to kernel pointers. Imported register-ABI bodies keep separate caller-derived user/kernel argument roles: each kernel span forwards its original count unchanged, while a user address carries no readable or writable span. Directional variants retain the complete compiled body and source prototype; unknown or conflicting contexts keep the original callee. This supplies neither a user limit nor a faulting-access contract. User instructions and the source runtime-constant binding remain separate obligations; WK owns admission measurement.
+
 [Constructor field postconditions/CSV](../../experiments/u-imports/constructor-postconditions-20261012.md)
 add the compiler's sequential normal-return value analysis as an input to
 construction/publication proof. It reports exact instances, source values and

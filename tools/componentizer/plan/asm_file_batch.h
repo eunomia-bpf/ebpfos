@@ -5,6 +5,7 @@
 #include "asm_register_results.h"
 #include "asm_caller_registers.h"
 #include "asm_protected_call.h"
+#include "asm_argument_roles.h"
 #include "../idioms/unsigned_result_bounds.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Analysis/TargetLibraryInfo.h"
@@ -498,6 +499,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   result.nativeInlineRegisterSites=nativeInlineRegisterSites;
   result.nativeInlineRegisterOwners=std::move(nativeInlineRegisterOwners);
   std::set<std::string> reboundOwners;
+  std::unique_ptr<AsmArgumentRoleSpecializer> argumentRoles;
   std::map<std::string,size_t> reportSlots;
   auto record=[&](const std::string &name,json::Object outcome) {
     auto [it,inserted]=reportSlots.emplace(name,result.functions.size());
@@ -789,10 +791,20 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         result.definitions.push_back(binding.function);
         changedBindings=true;
         unsigned protectedBindings=0;
+        std::set<std::string> roleVariants;
         for (auto *call:binding.calls) {
+          Function *selected=binding.function;
+          if (binding.function->hasFnAttribute("ebpfos.asm.register-abi")) {
+            if (!argumentRoles)argumentRoles=std::make_unique<AsmArgumentRoleSpecializer>(module);
+            selected=argumentRoles->select(*call,*binding.function,projection);
+            if (selected!=binding.function) {
+              roleVariants.insert(selected->getName().str());
+              if (!llvm::is_contained(result.definitions,selected))result.definitions.push_back(selected);
+            }
+          }
           if (index.protectedCalls.count(call)) {
             std::string owner=call->getFunction()->getName().str();
-            if (rebindProtectedCall(*call,*binding.function,projection,
+            if (rebindProtectedCall(*call,*selected,projection,
                     koperation_data::descriptorId(module,"fault_call"),&features)) {
               ++protectedBindings;++reboundCalls;
               reboundOwners.insert(std::move(owner));
@@ -805,13 +817,17 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           SmallVector<Value *> arguments;
           if (projection.inputs.empty()) arguments.append(call->arg_begin(),call->arg_end());
           else for (unsigned original:projection.arguments) arguments.push_back(call->getArgOperand(original));
-          auto *direct=builder.CreateCall(binding.function,arguments);
+          auto *direct=builder.CreateCall(selected,arguments);
           direct->setDebugLoc(call->getDebugLoc());
           call->replaceAllUsesWith(projection.reconstruct(builder,*call,direct));call->eraseFromParent();
           ++reboundCalls;
           if (stack.first) {stack.second->eraseFromParent();if (stack.first->use_empty()) stack.first->eraseFromParent();}
         }
         if (protectedBindings) outcome["rebound_protected_call_sites"]=protectedBindings;
+        if (!roleVariants.empty()) {
+          json::Array names;for (auto &variant:roleVariants)names.push_back(variant);
+          outcome["argument_role_variants"]=std::move(names);
+        }
         outcome["unresolved_inline_call_sites"]=binding.unresolved;
         if (!projection.inputs.empty()) {
           json::Array identity;
