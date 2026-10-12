@@ -13,3 +13,12 @@ observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T1525361
 observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152716554589Z.md
 observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152823555537Z.md
 observed historical retry,analysis,docs/history/wk-runs/wk-hubs-20261012T152930627973Z.md
+live watcher adoption,old_watcher_pid,2353127
+live watcher adoption,new_watcher_pid,2765875
+live watcher adoption,active_scope_children_at_restart,0
+live watcher adoption,older_retries_retired,['5edbfcd28044fd60120ebb6ccec903527e2b8d8d']
+live watcher adoption,last_completed_unchanged,247a802af5d46300c09d661c5907882c6a15983d
+live watcher adoption,full_controller_pid,1990491
+live watcher adoption,full_controller_argv_unchanged,True
+live watcher adoption,compiler_codegen_calls,0
+live watcher adoption,kvm_calls,0
