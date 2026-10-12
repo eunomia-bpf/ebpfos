@@ -43,3 +43,7 @@ round 3 outcome,after_used_percent,82.88807531965243
 three disjoint subsets,selected_rows,13438
 three disjoint subsets,linked_inputs,26876
 three disjoint subsets,net_reclaimed_bytes,5171585024
+round 4 inventory,selected_rows,2332
+round 4 inventory,candidate_files,4664
+round 4 inventory,candidate_allocated_bytes,506765312
+round 4 inventory,linking,pending publication
