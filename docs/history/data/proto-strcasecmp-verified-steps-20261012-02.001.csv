@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+proto-strcasecmp-verified-steps-20261012-02:artifact-counts,0,json,regular_files,2
+proto-strcasecmp-verified-steps-20261012-02:artifact-counts,0,json,member_bytes,56743879
+proto-strcasecmp-verified-steps-20261012-02:artifact-counts,0,json,extensions..bc,1
+proto-strcasecmp-verified-steps-20261012-02:artifact-counts,0,json,extensions..ll,1
