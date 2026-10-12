@@ -302,6 +302,7 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
     unavailable_assembly = {r['function']:r for r in assembly
                             if r.get('status') == 'unavailable' and not r.get('lifted')}
     groups = defaultdict(set)
+    reach = None
     for row in rows:
         if root_names is not None and row['function'] not in root_names: continue
         row.pop('dependency_status', None)
@@ -315,8 +316,10 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
         blockers = row.get('blocking_callees')
         if blockers is None:
             # Older batches recorded the graph but not the missing closure.
-            from run import reachable
-            members, external, _ = reachable(row['function'], graph)
+            if reach is None:
+                from reachability import Reachability
+                reach = Reachability(graph)
+            members, external, _ = reach(row['function'])
             blockers = sorted(n for n in members if n in by_name and not by_name[n]['compiled']) + sorted(external)
             row['blocking_callees'] = blockers
         missing = sorted({n for n in [*blockers, *symbols]
@@ -686,8 +689,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         phase='Content-addressed rerun' if any(value and name.startswith('lower/') and name.endswith('_reused')
             for name,value in operations.items()) else 'Initial compile-cache population'
         header += (f'{phase}: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
-            f'{operations.get("stock_load_reused",0)} reused stock loads, '
-            f'{operations.get("stock_load_executed",0)} new KVM loads. '
+            f'{operations.get("stock_load_reused",0)} reused load operations, '
+            f'{operations.get("stock_load_executed",0)} executed load operations (including retries/recovery). '
             'Cached raw logs undergo the same named-body/closure audit.')
         timing=ROOT/'results/wk-cache/single-pass-timing.json.gz'
         if timing.exists():
@@ -719,7 +722,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'per-function table and subprogram verdicts alongside compressed KVM logs. '
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
         'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
-        f'Rerun: `{rerun_command(identity)}` (all cores).')
+        f'Rerun: `{rerun_command(identity)}`.')
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'
     header += '\n'

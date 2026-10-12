@@ -99,3 +99,7 @@ Compare consecutive-clock controls with the measured interval and record the act
 ## Related lessons
 
 [measurement identity drift](measurement-identity-drift.md), [workload oracle boundaries](workload-oracle-boundaries.md), [px2 native tailcall comparison](px2-native-tailcall-comparison.md).
+
+## Recovery operations versus unique loads, 2026-10-12
+
+The [WK resumed-report control/CSV](../history/wk-runs/wk-20261012T032234Z-report-reach-control.md) compares actual cumulative recovery metrics with the completed raw audit: 29,694 executed and 11,556 reused load operations represent 18,331 unique complete records, twelve cached. Label operations as including retries/recovery rather than new or reused functions. The pre-report clock accumulates active attempt windows and is not an uninterrupted incremental latency measurement. The report's default rerun example also cannot establish the running controller's four-worker schedule. This is reporting scope, with unchanged raw metrics, guest configuration and verifier limits.

@@ -1,0 +1,11 @@
+# Resumed-report shared graph control
+
+Raw: `results/wk-20261012T032234Z/report-reach-control/`. [Key CSV](wk-20261012T032234Z-report-reach-control.csv).
+
+Resumed compilation rows do not retain load-preparation blocker lists. The reporter therefore reconstructs reachable missing bodies for each root. Its old fallback traverses the same recursive graph separately for each root; preparation and compiler checkpoints already use shared recursive-component reachability. The reporter now lazily uses that existing implementation when a missing list requires reconstruction. Recorded lists, raw verifier evidence, cause classification and closure semantics are unchanged. During this control, the full controller remains uninterrupted and retains its already imported reporter; it subsequently passes its independent audit and advances to the next cache-backed wave.
+
+The host observer uses the actual 21,566-body saved inventory and compiled flags, while deliberately assigning unresolved-symbol/not-checked states to its selected roots to exercise the fallback. These states are diagnostics, not measured body verdicts. All 531 selected-root rows and 1,545 overlapping blocker records are identical before/after. Host elapsed time is 28.428s before and 2.411s after, including shared-graph initialization. The retained smaller 35-root observation takes 0.967s before and 1.416s after: setup costs more than it saves there. Neither comparison measures full incremental latency or kernel performance.
+
+Ten host tests pass, including recursive/external/indirect edges, a graph deeper than Python recursion limits, and identical resumed-versus-recorded blocker rows and ranks. Zero compiler and KVM calls occur. Sources, both arm outputs, executed observer, smaller cohort and test logs remain compressed under the cited raw path.
+
+The completed audit records 18,331 unique loads and 12 cached records. Recovery metrics instead accumulate 29,694 executed and 11,556 reused load operations across attempts; the page now labels these as operations including retries/recovery. They are not unique function counts. Its rerun example also stops claiming all-core scheduling when the active controller uses four host workers. These are wording repairs, with unchanged metrics and no new KVM calls.
