@@ -1,0 +1,19 @@
+scope,metric,value
+host controls,tests,39
+host controls,failures,0
+host readback,current_raw,results/wk-hubs-20261012T123017258180Z
+host readback,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+host readback,cached_verdicts,13
+host readback,cached_limited_receipts,1
+recorded context transition,previous_raw,results/wk-hubs-20261012T121823070440Z
+recorded context transition,matched_hubs,"[""_copy_from_user"", ""copy_from_kernel_nofault""]"
+recorded context transition,closure_complete,0
+recorded context transition,compiled,1
+recorded context transition,own_body_admitted,0
+recorded context transition,diagnostic_changes,2
+same image/BTF and population,previous_raw,results/wk-hubs-20261012T121333212466Z
+same image/BTF and population,matched_hubs,"[""__ebpfos_bound_apic_call_read"", ""__ebpfos_bound_apic_call_write"", ""__mod_zone_page_state"", ""_copy_from_user"", ""_prb_read_valid"", ""copy_from_kernel_nofault""]"
+same image/BTF and population,compiled,0
+same image/BTF and population,own_body_admitted,0
+same image/BTF and population,closure_complete,0
+same image/BTF and population,diagnostic_changes,0

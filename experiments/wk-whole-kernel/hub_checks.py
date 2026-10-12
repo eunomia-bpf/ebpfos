@@ -366,6 +366,23 @@ def previous_hub_result():
     return (reference,read(path)) if path.is_file() else (None,None)
 
 
+def comparison_baseline(current, raw):
+    """Prefer the same measured hub population and verifier image/BTF."""
+    context=(current.get('image'),current.get('btf'))
+    names={row['function'] for row in current['rows']}
+    if all(context):
+        for candidate in sorted((ROOT/'results').glob('wk-hubs-*'),reverse=True):
+            if candidate.name>=raw.name:continue
+            path=candidate/'result.json.gz'
+            try:previous=read(path)
+            except (OSError,EOFError,ValueError):continue
+            if ((previous.get('image'),previous.get('btf'))==context and
+                {row['function'] for row in previous.get('rows',[])}==names):
+                return str(candidate.relative_to(ROOT)),previous,'same image/BTF and hub population'
+    reference,previous=previous_hub_result()
+    return reference,previous,'context or population transition'
+
+
 def publish(raw, revision, error=None, pending=False):
     stem=raw.name;history=ROOT/'docs/history/wk-runs';md=history/(stem+'.md');extract=history/(stem+'.csv')
     result=read(raw/'result.json.gz') if (raw/'result.json.gz').exists() else {}
@@ -374,10 +391,13 @@ def publish(raw, revision, error=None, pending=False):
         saved=raw/'hub-comparison.json.gz'
         if saved.is_file():comparison=read(saved)
         else:
-            reference,previous=previous_hub_result()
+            reference,previous,context=comparison_baseline(result,raw)
             comparison=hub_comparison(previous,result)
             if comparison is not None:
                 comparison['previous_raw']=reference
+                comparison['comparison_context']=context
+                comparison['previous_image']=previous.get('image')
+                comparison['previous_btf']=previous.get('btf')
                 packed(saved,comparison)
     buffer=io.StringIO();writer=csv.writer(buffer,lineterminator='\n');writer.writerow(['scope','function','metric','value'])
     for row in result.get('rows',[]):
@@ -386,6 +406,8 @@ def publish(raw, revision, error=None, pending=False):
     for key in ('revision','parent','required_real_units','compiled','admitted','closure_complete','closed_names','image','btf','loader','protocol','entries_executed'):writer.writerow(['scoped context','',key,result.get(key)])
     if comparison is not None:
         writer.writerow(['fixed selected-hub delta','','previous_raw',comparison['previous_raw']])
+        for key in ('comparison_context','previous_image','previous_btf'):
+            writer.writerow(['fixed selected-hub delta','',key,comparison.get(key)])
         writer.writerow(['fixed selected-hub delta','','matched_hubs',comparison['matched_hubs']])
         for key,value in comparison['delta'].items():writer.writerow(['fixed selected-hub delta','',key,value])
         for name,change in comparison['diagnostic_changes'].items():
@@ -404,7 +426,8 @@ def publish(raw, revision, error=None, pending=False):
     delta_note=''
     if comparison is not None:
         delta='/'.join(f'{comparison["delta"][key]:+d}' for key in ('compiled','own_body_admitted','closure_complete'))
-        delta_note=f'Fixed selected-hub compiled/own-body/closure delta {delta}; {len(comparison["diagnostic_changes"])} diagnostic changes. '
+        context=comparison.get('comparison_context','recorded prior scope; image/population may differ')
+        delta_note=f'Fixed selected-hub compiled/own-body/closure delta {delta} ({context}); {len(comparison["diagnostic_changes"])} diagnostic changes. '
         summary+=delta_note+'The callee set may grow; these deltas count only hubs present in both measurements. `hub-comparison.json.gz` retains the prior raw reference and states. No isolated-rule attribution. '
     md.write_text(f'# Scoped hub check {revision[:12]}\n\nRaw: `results/{stem}/`. [CSV extract]({stem}.csv).\n\n'+summary+'Only the selected board hubs and their actual source/emitted-call dependencies are compiled; source assembly/binding producers consume the real module and census. Canonical IR/BTF/images stay in place. Compiler sources come from the pushed commit; real reached-input P9 recipes and full-ELF/image/BTF/actual-loader/protocol verdict receipts remain in use. Entries are never executed. This is scoped feedback, not full-image admission or closure completion.\n\n'+(f'Actual failure: `{error}`. The board retains its last completed measurement.\n\n' if error else 'Checks are running; the board retains its last completed measurement.\n\n' if pending else 'Named own-body verdicts, preparation refusals and dependency-not-compiled states remain distinct in the consumed result and compressed P9 receipts. Real compiled callees remain global; no placeholders. The saved audit re-parses actual triplets and exact cache receipts; unmatched loaded-helper refusals also prevent closure completion.\n\n')+'Full watcher continues separately. After this analysis and CSV are pushed, unused raw and private build/source snapshots retire; board comparison results and legacy guest commands remain.\n')
     paths=[str(md.relative_to(ROOT)),str(extract.relative_to(ROOT))]

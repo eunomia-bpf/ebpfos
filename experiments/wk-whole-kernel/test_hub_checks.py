@@ -7,6 +7,33 @@ import json,gzip
 
 
 class HubChecks(unittest.TestCase):
+    def test_comparison_prefers_matching_guest_and_population_over_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'results/wk-hubs-20261012T000005Z'
+            rows=[dict(function=name,compiled=True,own_body_verdict='rejected',reason='barrier')
+                  for name in list(hub_checks.HUBS)[:2]]
+            current=dict(image='full',btf='full-btf',rows=rows,closed_names=[])
+            same=root/'results/wk-hubs-20261012T000001Z'
+            hub_checks.packed(same/'result.json.gz',current)
+            candidate=dict(current,image='candidate',rows=[dict(rows[0]),dict(rows[1],compiled=False)])
+            for name,result in [('000002',candidate),('000003',dict(current,btf='different-btf')),
+                                ('000004',dict(current,rows=rows[:1])),('000006',current)]:
+                hub_checks.packed(root/('results/wk-hubs-20261012T'+name+'Z/result.json.gz'),result)
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'previous_hub_result',return_value=('candidate',candidate)):
+                reference,previous,context=hub_checks.comparison_baseline(current,raw)
+            self.assertEqual(reference,str(same.relative_to(root)))
+            self.assertEqual(context,'same image/BTF and hub population')
+            self.assertEqual(hub_checks.hub_comparison(previous,current)['delta']['compiled'],0)
+            self.assertEqual(hub_checks.hub_comparison(candidate,current)['delta']['compiled'],1)
+
+    def test_missing_matching_baseline_preserves_labelled_transition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'results/wk-hubs-20261012T000005Z'
+            prior=dict(image='old',btf='old-btf',rows=[])
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'previous_hub_result',return_value=('old',prior)):
+                self.assertEqual(hub_checks.comparison_baseline(dict(image='new',btf='new-btf',rows=[]),raw),
+                                 ('old',prior,'context or population transition'))
+
     def test_scope_cleanup_uses_live_policy_after_frozen_imports(self):
         import sys,types
         with tempfile.TemporaryDirectory() as tmp:
