@@ -23,3 +23,10 @@ These are host source queries using the refreshed `2038aa1b6991` image's BTF, no
 | Opaque native-reader follow-up: 113 unsized-prototype bodies, 22 local record views, one compatible reader | No rule shipped; `task_storage_ptr` returns an interior pointer, leaving its result contract unresolved | Not run |
 
 The query checks only the affected source bodies. `task_storage_ptr` returns `&task->bpf_storage`; an input description alone does not verify that export. Raw query and corrected stdin-based IR dump: `results/v-type-readback-20261012/opaque-readers-20261012.tar.gz`; the existing CSV retains all 22 views. No preparation, loads or guest run.
+
+| Completed 115821 and native-set queue | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Unsized arguments: 126 stops, 124 own bodies unchecked / two rejected | No new rule; six user-address descriptions already pushed | Existing 2,048-pair differential, zero differences |
+| Opaque callbacks with pointer storage: five scoped bodies | Withheld; scalar-writer recovery cannot discharge typed stores, reloads or construction | Not run |
+
+The CSV retains every unsized verdict and all 26 admission losses (24 rejected / two unchecked), plus pointer-access counts from the five saved units. Regression repairs remain WK-pending. The sole active full wave predates them and native lowering; its queued native-set successor has no admission table yet. No new preparation, load, KOperation or results directory.

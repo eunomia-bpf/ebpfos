@@ -671,3 +671,165 @@ opaque_native_reader_screen,summary,loads,0,results/v-type-readback-20261012/opa
 opaque_native_reader_screen,summary,guests,0,results/v-type-readback-20261012/opaque-readers-20261012.tar.gz
 opaque_native_reader_screen,summary,archive_sha256,23d9e3590b6967b86f5093bf8d1cce1d82c8a34a537942b2d84a1b9603636ab8,results/v-type-readback-20261012/opaque-readers-20261012.tar.gz
 opaque_native_reader_screen,task_storage_ptr,remaining_obligation,interior pointer result contract,results/v-type-readback-20261012/opaque-readers-20261012.tar.gz
+115821 unsized,idt_install_sysvec,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,text_poke_memset,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__copy_xstate_to_uabi_buf,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,copy_xstate_to_uabi_buf,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,copy_uabi_from_kernel_to_xstate,own_body_verdict,rejected,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,copy_uabi_to_xstate,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,copy_sigframe_from_user_to_xstate,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,clflush_cache_range,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,arch_invalidate_pmem,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,sighand_ctor,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,syscall_user_dispatch_get_config,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,syscall_user_dispatch_set_config,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,stack_trace_consume_entry,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,put_old_timespec32,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,get_old_timespec32,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ftrace_filter_pid_sched_switch_probe,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__g_next,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,event_filter_pid_sched_switch_probe_pre,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,event_filter_pid_sched_switch_probe_post,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,event_filter_pid_sched_wakeup_probe_pre,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,event_filter_pid_sched_wakeup_probe_post,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_probe_read_kernel_str,own_body_verdict,rejected,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,store_trace_entry_data,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,copy_map_value,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,check_and_init_map_value,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_refcount_acquire,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_refcount_acquire_impl,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,init_seq_pidns,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,pcpu_freelist_populate,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_lru_populate,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_prog_update_insn_ptrs,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,task_storage_ptr,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,btf_show_start_type,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_mem_alloc_set_dtor,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,apply_range_clear_cb,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_struct_ops_get,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_ebpfos_effect_atomic_and8,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_ebpfos_effect_atomic_or16,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,bpf_ebpfos_effect_atomic_or8,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,uprobe_copy_from_page,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,strncpy_from_kernel_nofault,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,shmem_init_inode,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,anon_vma_ctor,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kmem_obj_info,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,exact_lock,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,path_check_mount,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,find_submount,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,init_once,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,simple_write_to_buffer,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,simple_read_from_buffer,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,memory_read_from_buffer,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,init_once.15498,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,init_once.16116,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,prandom_bytes_state,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,import_ubuf,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_to_user_r,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,kfifo_copy_to_user,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_to_user,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_out_r,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,kfifo_out_copy_r,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_out_peek_r,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_out_peek,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_out,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_from_user_r,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,kfifo_copy_from_user,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__kfifo_from_user,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,memcpy_and_pad,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,iowrite8,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,iowrite32be,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,iowrite32,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,iowrite16be,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,iowrite16,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ioread8,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ioread32be,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ioread32,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ioread16be,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ioread16,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__iowrite64be_lo_hi,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__iowrite64be_hi_lo,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__iowrite64_lo_hi,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__iowrite64_hi_lo,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__ioread64be_lo_hi,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__ioread64be_hi_lo,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__ioread64_lo_hi,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__ioread64_hi_lo,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,zstd_init_dstream,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,zstd_init_dctx,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress1X2_usingDTable_internal,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress1X2_usingDTable_internal_bmi2,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress1X1_usingDTable_internal,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress1X1_usingDTable_internal_bmi2,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress1X_usingDTable,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress4X1_usingDTable_internal,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress4X1_usingDTable_internal_bmi2,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,BIT_initDStream,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress4X1_usingDTable_internal_fast,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_DecompressFastArgs_init,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,HUF_decompress4X2_usingDTable_internal_bmi2,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ZSTD_initStaticDCtx,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ZSTD_readSkippableFrame,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ZSTD_initStaticDStream,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ZSTD_buildFSETable,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ZSTD_buildFSETable_body_bmi2,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,FSE_buildDTable_wksp,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,FSE_buildDTable_internal,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,BIT_initDStream.16695,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__wrmsr_safe_regs_on_cpu,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__rdmsr_safe_regs_on_cpu,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,memset_io,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,get_acpi_device,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,stop_on_next,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,acpi_ev_get_gpe_device,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,acpi_rs_move_data,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,pnpacpi_type_resources,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,vc_uniscr_copy_line,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,mc146818_get_time_callback,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,acpi_pmtmr_register_suspend_resume_callback,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,radix_tree_node_ctor,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__siphash_unaligned,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,__hsiphash_unaligned,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,default_pointer,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,ip_compute_csum,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,csum_partial,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,csum_partial_copy_nocheck,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,insn_decode,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 unsized,arch_wb_cache_pmem,own_body_verdict,not_checked,results/wk-20261012T115821Z/per-function.jsonl.gz
+115821 admission loss,LZ4_decompress_fast_usingDict,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,LZ4_decompress_safe_usingDict,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,__control_devkmsg,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,acpi_get_subtable_type,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,acpi_tb_get_rsdp_length,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,acpi_tb_validate_rsdp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bcmp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strcasecmp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strcasestr,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strcmp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strncasecmp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strncasestr,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strncmp,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strnstr,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,bpf_strstr,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,check_attach_modify_return,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,cpufreq_parse_policy,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,eprobe_dyn_event_match,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,pnpacpi_setup,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,probe_sched_switch,own_body_verdict,not_checked,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,regex_match_front,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,regex_match_full,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,serial_base_match,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,special_hex_number,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,tracing_record_tgid,own_body_verdict,not_checked,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+115821 admission loss,trackpoint_is_dt_capable,own_body_verdict,rejected,docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv
+scoped callback,sighand_ctor,pointer_loads,0,results/wk-20261012T163930Z/units/2775.bc.gz
+scoped callback,sighand_ctor,pointer_stores,2,results/wk-20261012T163930Z/units/2775.bc.gz
+scoped callback,stack_trace_consume_entry,pointer_loads,1,results/wk-20261012T163930Z/units/6191.bc.gz
+scoped callback,stack_trace_consume_entry,pointer_stores,0,results/wk-20261012T163930Z/units/6191.bc.gz
+scoped callback,find_submount,pointer_loads,0,results/wk-20261012T163930Z/units/13372.bc.gz
+scoped callback,find_submount,pointer_stores,1,results/wk-20261012T163930Z/units/13372.bc.gz
+scoped callback,stop_on_next,pointer_loads,1,results/wk-20261012T163930Z/units/16393.bc.gz
+scoped callback,stop_on_next,pointer_stores,1,results/wk-20261012T163930Z/units/16393.bc.gz
+scoped callback,init_once.15498,pointer_loads,0,results/wk-20261012T163930Z/units/14489.bc.gz
+scoped callback,init_once.15498,pointer_stores,12,results/wk-20261012T163930Z/units/14489.bc.gz
