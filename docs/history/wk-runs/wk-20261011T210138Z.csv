@@ -110,3 +110,5 @@ cache operation,leaf_symbols_executed,191,operations,summary.json.gz
 cache operation,stock_load_executed,17810,operations,summary.json.gz
 cache operation,stock_load_reused,13,operations,summary.json.gz
 before report/audit,elapsed,9965.40639466513,seconds,summary.json.gz
+completed batch cache clock,elapsed,10332.438427124172,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz
