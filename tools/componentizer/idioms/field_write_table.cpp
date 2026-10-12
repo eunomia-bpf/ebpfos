@@ -161,6 +161,28 @@ static unsigned originalCpuType(GlobalVariable &global,const ebpfos::BTF &image)
   }
   return 0;
 }
+// KOperations describe r0 with the native FUNC return type. A lossless LLVM
+// integer spelling of that register does not erase its source object layout.
+// This identifies a write destination only: the proof and verifier still
+// establish the actual pointer, address space, bounds and modeled lifetime.
+static unsigned instructionPointerType(Value *value,const ebpfos::BTF &image,
+                                       const DataLayout &layout) {
+  auto *instruction=dyn_cast<Instruction>(value);
+  if (!instruction || !value->getType()->isIntegerTy(layout.getPointerSizeInBits(0)))return 0;
+  unsigned id=ebpfos::koperationFunction(*instruction);
+  auto *native=image.type(id);
+  auto *signature=native && btf_is_func(native) ? image.type(native->type):nullptr;
+  auto *call=dyn_cast<CallInst>(instruction);
+  if (auto *extract=dyn_cast<ExtractValueInst>(instruction))
+    call=dyn_cast<CallInst>(extract->getAggregateOperand());
+  if (!signature || !btf_is_func_proto(signature) || !call ||
+      call->arg_size()!=btf_vlen(signature))return 0;
+  for (unsigned i=0;i<call->arg_size();++i)
+    if (!scalarIR(call->getArgOperand(i)->getType(),image,btf_params(signature)[i].type))return 0;
+  auto *result=signature && btf_is_func_proto(signature) ?
+      image.type(image.strip(signature->type,false)):nullptr;
+  return result && btf_is_ptr(result) ? image.strip(result->type):0;
+}
 static Binding pointerBinding(Value *pointer,Function &function,const btf_type *signature,
     const ebpfos::BTF &image,SmallPtrSetImpl<Value *> &active) {
   Binding result;
@@ -203,6 +225,12 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
         result.origin="percpu_object";result.reason="";
       }
     }
+  } else if (auto *cast=dyn_cast<Operator>(base);
+             cast && cast->getOpcode()==Instruction::IntToPtr &&
+             !layout.isNonIntegralAddressSpace(0)) {
+    result.root=instructionPointerType(cast->getOperand(0),image,layout);
+    result.origin="instruction_result";
+    result.reason=result.root?"":"unproved_instruction_pointer";
   } else if (auto *load=dyn_cast<LoadInst>(base)) {
     if (!load->getType()->isPointerTy()) result.reason="erased_pointer";
     else {

@@ -1,0 +1,25 @@
+scope,case,count,verdict,processed,detail
+host,scalar_r0,1,pass,,destination only; source unchanged; effective nullable
+host,aggregate_r0,1,pass,,destination only; source unchanged; effective nullable
+host,pointer_null,1,pass,,destination only; source unchanged; effective nullable
+host,wrong_slot,1,pass,,destination only; source unchanged; effective nullable
+host,missing_tag,1,pass,,destination only; source unchanged; effective nullable
+host,scalar_return,1,pass,,destination only; source unchanged; effective nullable
+host,not_sideeffect,1,pass,,destination only; source unchanged; effective nullable
+host,ordinary_call,1,pass,,destination only; source unchanged; effective nullable
+host,narrow,1,pass,,destination only; source unchanged; effective nullable
+host,arithmetic,1,pass,,destination only; source unchanged; effective nullable
+host,wrong_arguments,1,pass,,destination only; source unchanged; effective nullable
+host,partial_pointer,1,pass,,destination only; source unchanged; effective nullable
+host,outside,1,pass,,destination only; source unchanged; effective nullable
+host,negative,1,pass,,destination only; source unchanged; effective nullable
+host,address_space,1,pass,,destination only; source unchanged; effective nullable
+host,pointer-field compatibility,31,pass,,deterministic; source unchanged; zero read promotions
+KVM load only,copy_from_kernel_nofault before,1,reject,23,field authority missing
+KVM load only,copy_from_kernel_nofault after,1,reject,34,Possibly NULL pointer passed to trusted arg0
+KVM load only,producer fixture before,1,reject,46,field authority missing
+KVM load only,producer fixture after,1,admit,86,global body independently admitted
+KVM load only,producer fixture wrong owner,1,reject,46,field authority missing
+KVM differential,balanced current-task scalar update,1024,match,,separate native Linux private GS area; BPF actual task; restored 0
+host source tables,zone,1,unchanged,,same source/image; scalar fields pointer fields and facts unchanged
+host source tables,ring,1,unchanged,,same source/image; scalar fields pointer fields and facts unchanged

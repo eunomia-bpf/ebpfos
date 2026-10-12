@@ -134,3 +134,26 @@ The canonical prebuilt libbpf archive accepted the callback structure but omitte
 The [WK loader repair/CSV](../../experiments/u-imports/percpu-xadd-loader-20261011.md) builds/selects the committed image-source archive for L1 refresh. Four focused host tests retain canonical stock and explicit overrides while forbidding silent stock-library fallback when the L1 library is missing. The fixture-free 3fde97bea archive carries the same field-access transport already exercised in KVM. This changes loader metadata delivery, not verifier authority.
 
 The [WK frozen-loader readback/CSV](../history/wk-runs/wk-20261011T145603Z-loader-library-readback.md) confirms the active `145603Z` loader still links that exact canonical archive: actual loader/library hashes match its saved identity/context, both lack the field-access export, and the queued matching archive has it. Host symbol inspection is not a runtime transport test; the exact archive joins the earlier U KVM control. The batch now carries an image-bound reporting limitation before verdicts finish, so its forthcoming counts cannot be described as matching-library field-authority measurement. No hot reload, new load or cache-key change occurs; the queued normal boundary remains the repair adoption point.
+
+## Integer register spelling loses a typed instruction result, 2026-10-12
+
+WK's [copy-hub check/CSV](../history/wk-runs/wk-hubs-20261012T084209029686Z.md)
+reached the actual current-task counter increment, then rejected its missing
+four-byte field authority. The emitted single-instruction operation already
+returned a typed task pointer; LLVM spelled r0 as i64 followed by inttoptr, so
+the write-table pass lost the destination layout. The [generic recovery and
+CSV](../../experiments/u-imports/instruction-pointer-writers-20261012.md)
+follow that lossless result using its native FUNC pointer return and matching
+arguments. Other output registers, scalar results, narrowed/arithmetic values,
+partial pointer fields and other address spaces remain unresolved.
+
+This adds source destination identity only, before loading. In a same-object
+KVM pair the original nofault store stop disappears (23 to 34 processed),
+then its nullable fault-read argument rejects. A balanced actual-task counter
+fixture independently admits at 86; missing authority or authority assigned
+only to its caller still rejects at 46. All 1,024 records match separate native
+Linux/private-GS execution, with the counter restored. Forty-six host controls
+pass. Effective field nullability and both priority core tables are unchanged;
+no annotation or original admission gain, containing WK check pending. Raw:
+`results/u-instruction-writers-20261012/`. A producer's layout does not establish
+pointer lifetime, destination non-nullness or any other function's write set.

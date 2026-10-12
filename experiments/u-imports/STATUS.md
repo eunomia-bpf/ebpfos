@@ -13,7 +13,7 @@ at unresolved externs, requiring the call-binding repairs; no new own-body
 rejections are recorded for the named U successes. Zone is uncompiled in the
 older frozen full cohort, but later scoped checks confirm compilation and
 nullable formal rejection; ring remains nullable. New GS compare/store rules
-await containing measurements. Annotations added 0, total 1.
+await containing measurements. [Instruction-result writer repair/CSV](instruction-pointer-writers-20261012.md) clears the actual nofault task-counter store in a same-object KVM pair; its first fault read then rejects a nullable trusted input. Forty-six host controls and 1,024 separate-native counter records pass; no original admission gain, containing WK check pending. Annotations added 0, total 1.
 
 The current U failure counts in that cohort are 196 loop bounds, 183 verifier
 complexity and 94 typed CPU/context bindings. Original-source producers,
@@ -42,8 +42,11 @@ regressions remain open. All-eBPF boot/BusyBox untested.
 
 WK's matching image is [built](../../docs/history/wk-runs/wk-typed-store-image-3fde97bea.md).
 The current [whole-image ranking](../wk-whole-kernel/STATUS.md)
-exposes `__mod_zone_page_state` (12,625 overlapping blocked roots): its
-dynamic per-CPU object producer is required before its GS byte accesses.
+exposes `__mod_zone_page_state` (12,625 overlapping blocked roots). Later
+scoped checks compile its GS byte accesses and reject its nullable formal
+before the CPU reload. `_prb_read_valid` compiles and rejects its nullable
+descriptor; both retain unchanged field tables after the instruction-result
+writer repair. CPU producers and checked publication phases remain required.
 Stock `per_cpu_ptr` remains nullable and scalar storage read-only; neither
 historical offset regression is credited as recovered.
 
