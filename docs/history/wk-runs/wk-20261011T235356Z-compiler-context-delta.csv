@@ -1,0 +1,19 @@
+scope,metric,value,unit,raw_source
+original compilation across compiler/guest context,current,17650,functions,compiler-context-delta/result.json.gz
+original compilation across compiler/guest context,previous,17643,functions,compiler-context-delta/result.json.gz
+completed compilation only,net,7,functions,compiler-context-delta/result.json.gz
+completed compilation only,gained,7,functions,compiler-context-delta/result.json.gz
+completed compilation only,lost,0,functions,compiler-context-delta/result.json.gz
+completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_auxiliary,484,functions,compiler-checkpoint.json.gz
+completed compilation only,auxiliary_total,560,functions,compiler-checkpoint.json.gz
+completed compilation only,source_roots_with_uncompiled_callees,12522,functions,compiler-checkpoint.json.gz
+original emission gained,event_filter_pid_sched_switch_probe_post,1,function,compiler-context-delta/result.json.gz
+original emission gained,event_filter_pid_sched_switch_probe_pre,1,function,compiler-context-delta/result.json.gz
+original emission gained,event_filter_pid_sched_wakeup_probe_post,1,function,compiler-context-delta/result.json.gz
+original emission gained,event_filter_pid_sched_wakeup_probe_pre,1,function,compiler-context-delta/result.json.gz
+original emission gained,ftrace_filter_pid_sched_switch_probe,1,function,compiler-context-delta/result.json.gz
+original emission gained,ignore_task_cpu,1,function,compiler-context-delta/result.json.gz
+original emission gained,ignore_task_cpu.8189,1,function,compiler-context-delta/result.json.gz
+readback observer,observer_compiler_calls,0,calls,compiler-context-delta/result.json.gz
+readback observer,observer_kvm_calls,0,calls,compiler-context-delta/result.json.gz

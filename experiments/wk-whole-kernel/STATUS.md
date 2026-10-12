@@ -12,7 +12,7 @@
 Pushed rules `1a5acc105789`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T004257742890Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation uses U’s refreshed L1 image `1d1d9af62b94`; verdicts/closure pending ([analysis/CSV](../../docs/history/wk-runs/wk-20261011T235356Z.md)). Partial snapshot: 10,099/12,060 observed originals emit; 8,905 unobserved ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-partial-compilation.csv)).
+Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation completed: **17,650/20,965 originals**, **484 auxiliaries**, original delta **+7/−0** across compiler/guest context ([CSV](../../docs/history/wk-runs/wk-20261011T235356Z-compiler-context-delta.csv)); named verdicts/closure pending on U’s refreshed L1 image `1d1d9af62b94`.
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +5 (5 gained/0 lost); own-body admitted -10 (6 gained/16 lost); closure-complete -8 (5 gained/13 lost). No per-rule attribution.
 

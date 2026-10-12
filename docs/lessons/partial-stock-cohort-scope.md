@@ -272,3 +272,7 @@ Read the selection and denominator before reporting a gain. Keep measured reject
 ## Related lessons
 
 [Measurement identity drift](measurement-identity-drift.md), [own-body attribution](global-verification-attribution.md), [log capacity](px2-verifier-log-capacity.md), [missing load-group bodies](missing-load-group-bodies.md).
+
+## Completed compilation is still a pending verifier run, 2026-10-12
+
+The [refreshed-guest compiler context comparison/CSV](../history/wk-runs/wk-20261011T235356Z-compiler-context-delta.md) observes complete original/auxiliary compilation: 17,650/20,965 original emissions and 484/560 auxiliary emissions. Seven originals gain emission, none lose, while compiler and descriptor guest/BTF context change together. The exact-context checkpoint has no prior matching guest baseline; the separate source-name comparison explicitly labels the joint context. Named KVM verdicts, closure and complete incremental timing remain pending; the 12,522 source-only dependency blockers are not a verifier result or projected gain. No additional rule or cache-key change follows.
