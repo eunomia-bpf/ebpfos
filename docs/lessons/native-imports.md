@@ -80,3 +80,5 @@ actual BTF sentinel supplies a required 0–2 argument bound. Same-object KVM
 loads move three original callers from rejection to admission; four valid
 controls admit and four invalid/ordinary-import controls reject. None execute,
 and WK whole-image counts remain pending. Raw: `results/sc-native-clock-20261012/`.
+
+The [completed October 12 WK delta and rerun control/CSV](../history/wk-runs/wk-20261012T163930Z-completed-name-delta.md) catches a reporting-mode loss under the approved declared-set stage: the generated command includes the registered image but omits its recorded frozen native list. Preserve the explicit `--native-set` path in the rerun command, including shell quoting, so a reproduction keeps actual marked-call dependency accounting. Two host controls leave legacy/non-native runs unchanged. This repairs the requested preparation mode, not a measured native admission; the current native-aware full wave remains pending.

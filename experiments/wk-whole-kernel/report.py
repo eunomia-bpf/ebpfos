@@ -41,6 +41,8 @@ def rerun_command(identity):
     argv = ['python3', 'experiments/wk-whole-kernel/run.py', '--watch']
     if identity.get('kernel_build'):
         argv.extend(['--kernel-build', str(identity['kernel_build'])])
+    if identity.get('native_set'):
+        argv.extend(['--native-set', str(identity['native_set'])])
     return shlex.join(argv)
 
 

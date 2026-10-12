@@ -1,0 +1,42 @@
+scope,function,metric,before,after,own_body_verdict,current_stop
+gained,ZSTD_buildSeqTable,compiled,False,True,not_checked,recursive call from __wk_btf_4653455f726561644e436f756e745f626d6932() to __wk_btf_4653455f726561644e436f756e745f626d6932()
+gained,__x64_sys_pselect6,compiled,False,True,not_checked,libbpf: failed to find BTF for extern '_copy_from_user' [12] section: -2
+gained,__x64_sys_waitid,compiled,False,True,not_checked,libbpf: failed to find BTF for extern 'kernel_waitid_prepare' [29] section: -2
+gained,acpi_eval_osc,compiled,False,True,not_checked,libbpf: failed to find BTF for extern 'acpi_evaluate_object' [54] section: -2
+gained,cache_disable,compiled,False,True,not_checked,libbpf: failed to find BTF for extern '_raw_spin_lock': -2
+gained,cache_enable,compiled,False,True,not_checked,libbpf: failed to find BTF for extern 'native_write_cr4' [6] section: -2
+gained,check_zeroed_user,compiled,False,True,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+gained,copy_compat_iovec_from_user,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_636f70795f636f6d7061745f696f7665635f66726f6d5f75736572')
+gained,copy_iovec_from_user,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_636f70795f696f7665635f66726f6d5f75736572')
+gained,fault_in_readable,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6661756c745f696e5f7265616461626c65')
+gained,fault_in_writeable,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_6661756c745f696e5f777269746561626c65')
+gained,filldir,compiled,False,True,rejected,pointer store: destination is not writable
+gained,filldir64,compiled,False,True,rejected,pointer store: destination is not writable
+gained,fillonedir,compiled,False,True,rejected,access beyond struct dir_context at off 32 size 4
+gained,futex_lock_pi_atomic,compiled,False,True,not_checked,libbpf: failed to find BTF for extern '__task_pid_nr_ns' [350] section: -2
+gained,get_futex_key,compiled,False,True,not_checked,libbpf: failed to find BTF for extern 'gup_fast_fallback' [55] section: -2
+gained,handle_exit_race,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_68616e646c655f657869745f72616365')
+gained,native_write_cr0,compiled,False,True,admitted,
+gained,native_write_cr4,compiled,False,True,rejected,The sequence of 8193 jumps is too complex.
+gained,strncpy_from_user,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_7374726e6370795f66726f6d5f75736572')
+gained,strnlen_user,compiled,False,True,not_checked,Caller passes invalid args into func#1 ('__wk_btf_7374726e6c656e5f75736572')
+gained,write_cr0,compiled,False,True,admitted,
+gained,__x64_sys_getcpu,admitted,False,True,admitted,
+gained,_copy_from_user,admitted,False,True,admitted,
+gained,_copy_to_user,admitted,False,True,admitted,
+gained,get_tsc_mode,admitted,False,True,admitted,
+gained,native_write_cr0,admitted,False,True,admitted,
+gained,write_cr0,admitted,False,True,admitted,
+lost,tk_xtime_add,admitted,True,False,rejected,infinite loop detected at insn 34
+lost,tk_xtime_add,closure_complete,True,False,rejected,infinite loop detected at insn 34
+audited full run,,original,,20965,,
+audited full run,,compiled,,18309,,
+audited full run,,own_body_admitted,,3184,,
+audited full run,,closure_complete,,2872,,
+audited full run,,kvm_archives,,156,,
+audited full run,,kvm_loads,,18842,,
+audited full run,,failed_body_evidence,,1640,,
+audited full run,,failed_loads_retaining_global_success,,288,,
+audited full run,,closure_fixed_point_rounds,,6,,
+host reporting control,,rerun_keeps_frozen_native_list,False,True,,
+host reporting control,,tests_passed,,2,,
