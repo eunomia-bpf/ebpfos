@@ -31,3 +31,5 @@ Adding an exit is cheap but cannot supply bounds, lifetime or write authority an
 ## Notice it early
 
 Compare the printed endpoint with the actual program and search for the explicit verifier diagnostic. Retain errno, stage and raw text. Use a deliberate missing-exit control and distinguish projections from rebuilt cohorts.
+
+The [copy nullability readback/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) recurs on the nofault first load: a complete 20,094-byte real-KVM log ends with `Possibly NULL pointer passed to trusted arg0`, but the parser omitted that wording and reported `no_diagnostic`. Recognizing the explicit terminal message changes only cause attribution to pointer provenance at instruction 36. The previous warning/continued-instruction and genuinely silent-store controls stay distinct. No fresh load or changed admission; the older nullable-source receipt and newer checked-window jump-limit receipt are different images.

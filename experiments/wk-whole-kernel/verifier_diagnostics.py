@@ -32,7 +32,7 @@ def classify(text):
     for pattern, category in [
         ('map is exclusively owned by another BPF program', 'map_ownership'),
         (r'\bR\d+ !read_ok\b', 'register_initialization'),
-        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
+        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited|Possibly NULL pointer passed to trusted arg\\d+', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|too complex|complexity|processed.*limit', 'verifier_limit'),
@@ -66,7 +66,7 @@ def verifier_failure(text):
         r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
-        r"pointer store:|misaligned access|map is exclusively owned by another BPF program|"
+        r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
@@ -79,4 +79,3 @@ def verifier_failure(text):
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
         return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
     return message(text), None
-

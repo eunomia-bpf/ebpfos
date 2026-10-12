@@ -403,6 +403,26 @@ processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
             self.assertEqual(verifier_failure(raw),(text,4))
             self.assertEqual(classify(text),category)
 
+    def test_nullable_trusted_argument_has_a_terminal_diagnostic(self):
+        # Retained real nofault receipt: wk-hubs-20261012T121333212466Z,
+        # load 11038, instruction 36. Its message follows the kfunc call.
+        for index in (0, 3):
+            text = f'Possibly NULL pointer passed to trusted arg{index}'
+            raw = ('Validating source() func#1...\n'
+                   '35: (bf) r2 = r3\n36: (85) call fault_load#28283\n' +
+                   text + '\nprocessed 34 insns (limit 1000000)\n')
+            self.assertEqual(verifier_failure(raw), (text, 36))
+            self.assertEqual(classify(text), 'pointer_provenance')
+            row = dict(function='source', id=0, compiled=True)
+            apply_verdict(row, dict(rc=-13), raw, '')
+            self.assertEqual(row['own_body_verdict'], 'rejected')
+            self.assertEqual(row['verifier_message'], text)
+            self.assertEqual(row['verifier_class'], 'pointer_provenance')
+            # A prior note is not terminal if instruction analysis continues.
+            self.assertEqual(verifier_failure(raw + '37: (95) exit\n')[1], 37)
+            self.assertEqual(classify(verifier_failure(raw + '37: (95) exit\n')[0]),
+                             'no_diagnostic')
+
     def test_unregistered_koperation_is_not_a_budget_or_body_rejection(self):
         # Actual wk-20261011T081925Z loads 1256/1309/1606/1611.
         diagnostic = 'kfunc btf_id 28090 is not registered as a KOperation'

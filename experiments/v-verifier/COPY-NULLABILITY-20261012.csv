@@ -1,0 +1,12 @@
+kind,function,key,value,evidence
+receipt,copy_from_kernel_nofault,message,Possibly NULL pointer passed to trusted arg0,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,instruction,36,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,category,pointer_provenance,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,rc,-13,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,log_bytes,20094,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,log_capacity,8388608,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,log_full,False,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,fresh_loads,0,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,admission_gain,0,receipt-readback.json.gz
+receipt,copy_from_kernel_nofault,verdict_cache_key,11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17,receipt-readback.json.gz
+host,diagnostic_parser,controls,2,diagnostic-controls.log.gz
