@@ -44,15 +44,20 @@ run("driver", ["clang-18", "-target", "x86_64-linux-gnu", "-O2", "-g",
 run("assemble", ["llvm-mc-18", "-triple=x86_64-pc-linux-gnu", "-filetype=obj",
                  ROOT / "tools/componentizer/plan/fixtures/asm_protected_calls.S",
                  "-o", out / "calls.o"])
+run("native", ["clang-18", "-O2", "-g", "-static", "-mno-red-zone",
+    "-fuse-ld=lld-18", "-Wl,-Map="+str(out/"native.map"), "-DNATIVE_ORACLE",
+    ROOT/"experiments/p-inline-asm/protected_call_driver.c", out/"calls.o",
+    "-o", out/"native.elf"])
 catalog = dict(functions=[dict(function="protected_call_leaf" + str(i), size=1,
     source_candidates=[dict(object=str(out / "calls.o"), nonrelocated_bytes_match=True)])
     for i in range(2)])
+catalog["linker_map"]=str(out/"native.map")
 (out / "catalog.json").write_text(json.dumps(catalog))
 (out / "features.tsv").write_text("7 0\n")
 env = dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf),
            EBPFOS_ASM_FILES_CATALOG=str(out / "catalog.json"),
            EBPFOS_ASM_FILES_FEATURES=str(out / "features.tsv"),
-           EBPFOS_ASM_FILES_IMAGE="none")
+           EBPFOS_ASM_FILES_IMAGE=str(out/"native.elf"))
 run("bindings", ["opt-18", "-load-pass-plugin=" + str(args.bindings_plugin),
                  "-passes=ebpfos-koperation-bindings,verify", "-S", out / "driver.bc",
                  "-o", out / "bound.ll"], env)
@@ -62,8 +67,8 @@ assert descriptor, "Matching image BTF must contain the real fault_call descript
 aggregate = "{ i64, ptr, ptr, i64 }"
 merged = re.search(r"^  (%\S+) = phi \{ i64, ptr, ptr, i64 \}.*$", source, re.M)
 assert merged, "Family must retain Clang's shared RSP read and merged result"
-assert len(re.findall(r"\bcall i64 @llvm\.read_register\.i64\(metadata", source)) == 1
-assert len(re.findall(r"\bcall void @llvm\.write_register\.i64\(metadata", source)) == 1
+assert len(re.findall(r"\bcall i64 @llvm\.read_register\.i64\(metadata", source)) == 2
+assert len(re.findall(r"\bcall void @llvm\.write_register\.i64\(metadata", source)) == 2
 
 
 def inject_after_merge(text, instructions, global_declaration):
@@ -113,26 +118,26 @@ for name, (text, accepted) in cases.items():
     result = (out / (name + ".out.ll")).read_text()
     report = json.loads((out / (name + ".report.json")).read_text())
     rebounds = sum(row.get("rebound_protected_call_sites", 0) for row in report["functions"])
-    assert rebounds == (2 if accepted else 0), (name, report)
+    assert rebounds == (3 if accepted else 0), (name, report)
     if accepted:
-        assert result.count("callbr i64 asm sideeffect") == 2
-        assert result.count("!ebpfos.asm.protected-call") == 2
+        assert result.count("callbr i64 asm sideeffect") == 3
+        assert result.count("!ebpfos.asm.protected-call") == 3
         assert "@llvm.read_register" not in result and "@llvm.write_register" not in result
         assert "1: call protected_call_leaf" not in result
         run(name + "-codegen", ["llc-18", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             out / (name + ".out.ll"), "-o", out / (name + ".o")])
         disassembly = run(name + "-relocations", ["llvm-objdump-18", "-dr", out / (name + ".o")])
         (out / (name + ".disassembly")).write_text(disassembly)
-        assert len(re.findall(r"85 10 00 00", disassembly)) == 2, disassembly
-        assert disassembly.count("R_BPF_64_32") >= 2, disassembly
+        assert len(re.findall(r"85 10 00 00", disassembly)) == 3, disassembly
+        assert disassembly.count("R_BPF_64_32") >= 3, disassembly
         # LLVM may merge the two fault blocks and put one before its CALL.
         # Every protected bundle must still target its local forward stub.
         recovery_offsets = re.findall(
             r"\be5 00 ([0-9a-f]{2}) ([0-9a-f]{2}) 00 00 00 00\b", disassembly)
-        assert len(recovery_offsets) == 2, disassembly
+        assert len(recovery_offsets) == 3, disassembly
         assert all(int(high + low, 16) == 2 for low, high in recovery_offsets), disassembly
     else:
-        assert result.count("1: call protected_call_leaf") == 2, (name, result)
+        assert result.count("1: call protected_call_leaf") == 3, (name, result)
         assert "!ebpfos.asm.protected-call" not in result
     run(name + "-requirements", ["opt-18", "-load-pass-plugin=" + str(args.lower_plugin),
         "-passes=p-x86-require-lowered,verify", out / (name + ".out.ll"), "-disable-output"],

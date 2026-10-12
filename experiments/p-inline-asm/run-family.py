@@ -272,12 +272,13 @@ try:
         catalog=dict(functions=[dict(function=name,size=1,
             source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
             for name in names])
-        if args.family in ('caller-registers','c-caller-registers','configured-cfg'):
+        if args.family in ('caller-registers','c-caller-registers','configured-cfg','protected-calls'):
             # Retain the actual linked native instruction stream. The
             # caller-register family either keeps original NOPs (297 absent)
             # or selects equivalent inline arithmetic (112 set). The CFG
             # family selects an equivalent JMP (112 set).
             command('native',['clang-18','-O2','-g','-static','-fuse-ld=lld-18',
+                *(['-mno-red-zone'] if args.family=='protected-calls' else []),
                 '-Wl,-Map='+str(build/'native.map'),'-DNATIVE_ORACLE',*defines,source,build/'calls.o','-o',build/'oracle'])
             native_built=True;caller_image=str(build/'oracle')
             catalog['linker_map']=str(build/'native.map')

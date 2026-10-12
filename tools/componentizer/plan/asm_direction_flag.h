@@ -135,7 +135,8 @@ inline DirectionFlag controlFlowDirection(CallBase &call,StringRef text,Directio
   if (!exits) return DirectionFlag::Unknown;
   for (auto symbol:object.symbols()) if (cantFail(symbol.getName())=="__df_body") {
     uint64_t exitsOffset=*exits-cantFail(symbol.getAddress());
-    auto decoded=decodeObjectFunction(object,symbol,decoder,features);
+    auto decoded=decodeObjectFunction(object,symbol,decoder,features,nullptr,
+        ObjectDecodePurpose::DirectionFlags);
     if (!decoded) {consumeError(decoded.takeError());return DirectionFlag::Unknown;}
     for (const auto &item:*decoded) {
       const auto &desc=decoder.opcodes->get(item.inst.getOpcode());

@@ -256,10 +256,12 @@ inline Expected<std::vector<FunctionInstruction>> decodeConfiguredExtent(
 }
 
 // Both relocatable symbols and linked-image extents use Linux's section records.
+enum class ObjectDecodePurpose { Execution, DirectionFlags };
 inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     const object::ObjectFile &object,SectionLocation start,uint64_t length,
     ObjectDecoder &decoder,const MachineFeatures *features=nullptr,
-    bool sharedRecovery=true,InstructionRefusal *refusal=nullptr) {
+    bool sharedRecovery=true,InstructionRefusal *refusal=nullptr,
+    ObjectDecodePurpose purpose=ObjectDecodePurpose::Execution) {
   if (refusal) *refusal={};
   auto records=readLinuxSections(object);if (!records) return records.takeError();
   auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,features);
@@ -359,6 +361,13 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
           record.data==1 && record.replacement.section==record.original.section &&
           record.replacement.offset==record.original.offset+instruction->size;
+      // EX_TYPE_UACCESS preserves registers/DF and changes IP. A direction-only
+      // analysis may inspect the original recovery CFG for a direct CALL;
+      // execution lowering still requires its separate protected-call rule.
+      bool directionCall=purpose==ObjectDecodePurpose::DirectionFlags &&
+          opcode=="CALL64pcrel32" && instruction->size==5 &&
+          !instruction->inst.getFlags() && !instruction->externalFunction.empty() &&
+          record.data==3;
       // The default handler changes only IP; its fixup remains decoded code.
       // Safe MSR types pack the error register in bits 8..11. Linux writes
       // -EIO to it on fault. Safe/unchecked RDMSR zero full AX/DX; unchecked
@@ -390,7 +399,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       // the explicit register transfer above. All other faulting
       // opcodes and handler data retain their explicit requirements.
       if (instruction==instructions.end() || instruction->recovery ||
-          (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr)) {
+          (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr && !directionCall)) {
         // Alternatives may replace the original exception instruction. Keep
         // the configured opcode, rather than diagnosing the unpatched bytes.
         if (refusal && instruction!=instructions.end())
@@ -428,13 +437,14 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
 
 inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
     const object::ObjectFile &object,object::SymbolRef symbol,ObjectDecoder &decoder,
-    const MachineFeatures *features=nullptr,InstructionRefusal *refusal=nullptr) {
+    const MachineFeatures *features=nullptr,InstructionRefusal *refusal=nullptr,
+    ObjectDecodePurpose purpose=ObjectDecodePurpose::Execution) {
   auto section=symbol.getSection();if (!section) return section.takeError();
   if (*section==object.section_end())
     return createStringError(inconvertibleErrorCode(),"undefined object symbol");
   return decodeObjectExtent(object,
       {**section,cantFail(symbol.getAddress())-(*section)->getAddress()},
-      object::ELFSymbolRef(symbol).getSize(),decoder,features,true,refusal);
+      object::ELFSymbolRef(symbol).getSize(),decoder,features,true,refusal,purpose);
 }
 
 struct MachineRegister {unsigned index=0,bits=0,shift=0;};

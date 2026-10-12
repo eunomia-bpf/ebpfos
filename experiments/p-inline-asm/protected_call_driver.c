@@ -50,11 +50,18 @@ SEC("syscall") int write_closure_driver(const struct request *request)
                  CALL_STACK_CONSTRAINT
                : : "rax","rdx","r8","r9","r10","r11","memory","cc");
  }
+ // A second protected CALL needs the DF fact from both first-call outcomes.
+ destination=destination_bytes+(seed&15);
+ source=source_bytes+((seed>>4)&15);
+ asm volatile("1: call protected_call_leaf0\n2:\n" CALL_EXCEPTION
+              : "+c"(remaining), "+D"(destination), "+S"(source),
+                CALL_STACK_CONSTRAINT
+              : : "rax","rdx","r8","r9","r10","r11","memory","cc");
  closure_answer.result=0;
  closure_answer.untouched=0;
  closure_answer.values[0]=remaining;
  closure_answer.values[1]=value;
- closure_answer.values[2]=function?(value^0x12345UL):(value+7UL);
+ closure_answer.values[2]=function?((value^0x12345UL)+7UL):(value+14UL);
  closure_answer.values[3]=0;
  return 0;
 }

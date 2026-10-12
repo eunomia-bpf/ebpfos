@@ -64,3 +64,18 @@ shared once-warning/stack handler. Private fault status selects the original
 continuation. MOVs through a balanced native stack slot split the full input
 without SHR flag changes. The family uses unchanged-value EFER writes and
 invalid-index requests, avoiding transient TSC_AUX or GS state.
+
+## A recovery refusal also erased a DF fact, 2026-10-12
+
+The [protected-CALL DF step/CSV](../../experiments/p-asm-files/protected-call-df-20261012.md)
+finds that execution decoding's type-3 CALL refusal made the direction
+analysis forget DF after an otherwise proved call. Direction-only decoding
+now inspects the original CALL/fixup while execution decoding retains the
+separate lowering requirement. The configured header identifies type 3 as
+UACCESS; FAULT is type 2. A draft comment confusing those names was corrected.
+Serial source controls also need real linked callee summaries: an image-free
+fixture supplies none, and observed changed pointer results still refuse.
+Seven controls and 1,024 separate-native KVM pairs pass; actual CALL faults
+remain untested. Thirty-three paired original-body diagnostics emit nineteen
+more bodies, with original admission left to WK. Raw retains the initial
+RSP-count, pointer-observation and missing-summary constructions.
