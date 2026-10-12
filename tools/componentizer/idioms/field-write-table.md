@@ -78,6 +78,13 @@ contribute to its containing member's single fact. The pointer-authority table
 keeps the original destination type/offset and adds `field_btf_id`,
 `field_offset` and `canonical_field` to identify the shared fact. Scalar and
 load-authority output retains the original object view.
+Bounded array writers also contribute their stored value to that shared fact.
+The compiler must prove every signed index lies in its source array; an
+`inbounds` GEP alone is insufficient. One source instruction contributes once
+per declaring field, while the diagnostic pointer table retains each possible
+destination span. Unknown indices and partial pointer writes remain unknown
+writers. Scalar/loading permissions and executable instructions are unchanged.
+[Bounded-writer controls and CSV](../../../experiments/u-imports/bounded-pointer-writers-20261012.md).
 `integer_addresses` counts resolved integer-origin writes/initializers,
 including mixed pointer joins and GEP/freeze propagation. Nonzero metadata on
 an unproved load or call supplies no source-pointee candidate. The emitted

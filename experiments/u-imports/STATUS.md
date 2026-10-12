@@ -1,5 +1,12 @@
 # U — generic effect compiler rules
 
+[Bounded pointer writers/CSV](bounded-pointer-writers-20261012.md) include
+LLVM-bounded array NULL/poison stores in the shared field fact, once per source
+store. **34 host cases pass**, and **2,048/2,048** separate-native KVM records
+match. All loading permissions remain unchanged; five constructor queries
+and two core loads retain their old facts/refusals. **Zero admission gains**,
+containing WK check pending. Annotations +0 / total 1.
+
 [Source-only CPU initializers/CSV](cpu-initializer-witnesses-20261012.md) retain
 definitions and debug evidence without emitting copied data. Thirteen source-use
 cases pass 134 assertions, plus 26 compatibility cases; all paired facts and

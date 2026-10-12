@@ -6,6 +6,7 @@
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
@@ -14,6 +15,7 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/KnownBits.h"
 #include <map>
 #include <set>
 #include <tuple>
@@ -229,7 +231,7 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
 // extents and unknown scalar stepping grant nothing. Optimized scalar GEPs
 // may also join explicit source constants in a PHI/select; retain that set.
 static std::vector<Binding> loadingBindings(Value *destination, Function &function,
-    const btf_type *signature, const ebpfos::BTF &image) {
+    const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
   SmallPtrSet<Value *,32> active;
   auto exact=pointerBinding(destination,function,signature,image,active);
   if (exact.root)return {exact};
@@ -284,6 +286,18 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
       if (constant) {
         if (!constant->getValue().isIntN(64) || constant->getZExtValue()>=count)return {};
         begin=constant->getZExtValue();end=begin+1;
+      } else if (bounded) {
+        // All-writer facts may identify a field only when the complete
+        // signed GEP index range fits this source array. An inbounds GEP
+        // alone supplies no range proof. Leave escaped indices unknown.
+        auto range=computeConstantRange(index,true).intersectWith(
+            ConstantRange::fromKnownBits(computeKnownBits(index,layout),true),
+            ConstantRange::Signed);
+        if (range.isEmptySet() || range.getSignedMin().isNegative() ||
+            range.getSignedMax().getActiveBits()>64 ||
+            range.getSignedMax().getZExtValue()>=count)return {};
+        begin=range.getSignedMin().getZExtValue();
+        end=range.getSignedMax().getZExtValue()+1;
       }
       std::vector<uint64_t> next;
       for (uint64_t offset:offsets)for (uint64_t i=begin;i<end;++i) {
@@ -450,43 +464,58 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         continue;
       }
       if (!destination || isa<AllocaInst>(getUnderlyingObject(destination))) continue;
-      SmallPtrSet<Value *,32> path;
-      auto binding=pointerBinding(destination,function,signature,image,path);
       if (!bytes && value) {
         auto width=layout.getTypeStoreSize(value->getType());
         if (width.isScalable()) { ++unknown;continue; }
         bytes=width.getFixedValue();
       }
-      if (!binding.root || binding.offset<0 || !bytes) { ++unknown;continue; }
-      auto *fact=registerSlot(binding.root,binding.offset,bytes);
-      if (!fact) {
-        // A scalar member cannot hold a pointer. Other regions, including
-        // partial/overlapping pointer writes, still taint nullability.
-        std::set<unsigned> active;
-        if (!scalarLeaf(image,binding.root,binding.offset,bytes,active).reason.empty()) ++unknown;
-        continue;
-      }
-      // Arithmetic supplies an amount, not a typed new pointer value.
-      // Retain that unresolved writer rather than inferring a pointee fact.
-      if (!value) { ++unknown;continue; }
-      ++fact->writes;
-      std::string obligation="maybe_null";
-      if (isa<ConstantPointerNull>(value) ||
-          (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
-        ++fact->nulls;obligation="null";
-      } else {
-        SmallPtrSet<Value *,32> origins;
-        auto origin=pointerOrigin(value,origins);
-        if (origin==PointerOrigin::IntegerAddress) {
-          ++fact->maybe;++fact->integerAddresses;obligation="integer_address_not_pointee";
-        } else if (origin==PointerOrigin::Source && isKnownNonZero(value,layout)) {
-          ++fact->candidates;obligation="verify_nonnull_pointee";
-        } else {
-          ++fact->maybe;
-          if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
+      auto bindings=loadingBindings(destination,function,signature,image,true);
+      if (bindings.empty() || !bytes) { ++unknown;continue; }
+      // Array instances share a declaring field. Count each source store
+      // once per field, while retaining every possible destination span in
+      // the diagnostic writer table. Neither table promotes a pointer.
+      std::set<std::pair<unsigned,uint64_t>> counted;
+      bool unknownSpan=false;
+      for (auto binding:bindings) {
+        if (!binding.root || binding.offset<0 || !bytes) { unknownSpan=true;continue; }
+        auto *fact=registerSlot(binding.root,binding.offset,bytes);
+        if (!fact) {
+          // A scalar member cannot hold a pointer. Other regions, including
+          // partial/overlapping pointer writes, still taint nullability.
+          std::set<unsigned> active;
+          if (!scalarLeaf(image,binding.root,binding.offset,bytes,active).reason.empty()) unknownSpan=true;
+          continue;
         }
+        // Arithmetic supplies an amount, not a typed new pointer value.
+        // Retain that unresolved writer rather than inferring a pointee fact.
+        if (!value) { unknownSpan=true;continue; }
+        std::set<unsigned> canonicalPath;
+        auto field=pointerField(image,binding.root,binding.offset,bytes,canonicalPath);
+        assert(field && "registered pointer field lost its identity");
+        bool first=counted.emplace(field->root,field->offset).second;
+        if (first) ++fact->writes;
+        std::string obligation="maybe_null";
+        if (isa<ConstantPointerNull>(value) ||
+            (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
+          if (first) ++fact->nulls;
+          obligation="null";
+        } else {
+          SmallPtrSet<Value *,32> origins;
+          auto origin=pointerOrigin(value,origins);
+          if (origin==PointerOrigin::IntegerAddress) {
+            if (first) { ++fact->maybe;++fact->integerAddresses; }
+            obligation="integer_address_not_pointee";
+          } else if (origin==PointerOrigin::Source && isKnownNonZero(value,layout)) {
+            if (first) ++fact->candidates;
+            obligation="verify_nonnull_pointee";
+          } else {
+            if (first) ++fact->maybe;
+            if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
+          }
+        }
+        authority.emplace(binding.root,binding.offset,bytes,obligation);
       }
-      authority.emplace(binding.root,binding.offset,bytes,obligation);
+      if (unknownSpan) ++unknown;
     }
     for (auto [root,offset,bytes,obligation]:authority) {
       std::set<unsigned> active;

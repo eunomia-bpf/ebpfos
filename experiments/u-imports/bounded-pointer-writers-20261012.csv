@@ -1,0 +1,187 @@
+scope,name,metric,value
+host,masked-null,case,masked-null
+host,masked-null,recognized,True
+host,masked-null,destinations,2
+host,masked-null,passed,True
+host baseline,masked-null/node.pointer,writes,1
+host baseline,masked-null/node.pointer,nulls,0
+host baseline,masked-null/node.pointer,integer_addresses,0
+host baseline,masked-null/node.pointer,unknown_writers,1
+host baseline,masked-null/node.pointer,effective_nullable,1
+host fixed,masked-null/node.pointer,writes,2
+host fixed,masked-null/node.pointer,nulls,1
+host fixed,masked-null/node.pointer,integer_addresses,0
+host fixed,masked-null/node.pointer,unknown_writers,0
+host fixed,masked-null/node.pointer,effective_nullable,1
+host,selected-null,case,selected-null
+host,selected-null,recognized,True
+host,selected-null,destinations,2
+host,selected-null,passed,True
+host baseline,selected-null/node.pointer,writes,1
+host baseline,selected-null/node.pointer,nulls,0
+host baseline,selected-null/node.pointer,integer_addresses,0
+host baseline,selected-null/node.pointer,unknown_writers,1
+host baseline,selected-null/node.pointer,effective_nullable,1
+host fixed,selected-null/node.pointer,writes,2
+host fixed,selected-null/node.pointer,nulls,1
+host fixed,selected-null/node.pointer,integer_addresses,0
+host fixed,selected-null/node.pointer,unknown_writers,0
+host fixed,selected-null/node.pointer,effective_nullable,1
+host,masked-source,case,masked-source
+host,masked-source,recognized,True
+host,masked-source,destinations,2
+host,masked-source,passed,True
+host baseline,masked-source/node.pointer,writes,1
+host baseline,masked-source/node.pointer,nulls,0
+host baseline,masked-source/node.pointer,integer_addresses,0
+host baseline,masked-source/node.pointer,unknown_writers,1
+host baseline,masked-source/node.pointer,effective_nullable,1
+host fixed,masked-source/node.pointer,writes,2
+host fixed,masked-source/node.pointer,nulls,0
+host fixed,masked-source/node.pointer,integer_addresses,0
+host fixed,masked-source/node.pointer,unknown_writers,0
+host fixed,masked-source/node.pointer,effective_nullable,1
+host,masked-poison,case,masked-poison
+host,masked-poison,recognized,True
+host,masked-poison,destinations,2
+host,masked-poison,passed,True
+host baseline,masked-poison/node.pointer,writes,1
+host baseline,masked-poison/node.pointer,nulls,0
+host baseline,masked-poison/node.pointer,integer_addresses,0
+host baseline,masked-poison/node.pointer,unknown_writers,1
+host baseline,masked-poison/node.pointer,effective_nullable,1
+host fixed,masked-poison/node.pointer,writes,2
+host fixed,masked-poison/node.pointer,nulls,0
+host fixed,masked-poison/node.pointer,integer_addresses,1
+host fixed,masked-poison/node.pointer,unknown_writers,0
+host fixed,masked-poison/node.pointer,effective_nullable,1
+host,nested-null,case,nested-null
+host,nested-null,recognized,True
+host,nested-null,destinations,4
+host,nested-null,passed,True
+host baseline,nested-null/node.pointer,writes,1
+host baseline,nested-null/node.pointer,nulls,0
+host baseline,nested-null/node.pointer,integer_addresses,0
+host baseline,nested-null/node.pointer,unknown_writers,1
+host baseline,nested-null/node.pointer,effective_nullable,1
+host fixed,nested-null/node.pointer,writes,1
+host fixed,nested-null/node.pointer,nulls,0
+host fixed,nested-null/node.pointer,integer_addresses,0
+host fixed,nested-null/node.pointer,unknown_writers,0
+host fixed,nested-null/node.pointer,effective_nullable,1
+host fixed,nested-null/matrix.cells[],writes,1
+host fixed,nested-null/matrix.cells[],nulls,1
+host fixed,nested-null/matrix.cells[],integer_addresses,0
+host fixed,nested-null/matrix.cells[],unknown_writers,0
+host fixed,nested-null/matrix.cells[],effective_nullable,1
+host,unbounded,case,unbounded
+host,unbounded,recognized,False
+host,unbounded,destinations,0
+host,unbounded,passed,True
+host baseline,unbounded/node.pointer,writes,1
+host baseline,unbounded/node.pointer,nulls,0
+host baseline,unbounded/node.pointer,integer_addresses,0
+host baseline,unbounded/node.pointer,unknown_writers,1
+host baseline,unbounded/node.pointer,effective_nullable,1
+host fixed,unbounded/node.pointer,writes,1
+host fixed,unbounded/node.pointer,nulls,0
+host fixed,unbounded/node.pointer,integer_addresses,0
+host fixed,unbounded/node.pointer,unknown_writers,1
+host fixed,unbounded/node.pointer,effective_nullable,1
+host,negative,case,negative
+host,negative,recognized,False
+host,negative,destinations,0
+host,negative,passed,True
+host baseline,negative/node.pointer,writes,1
+host baseline,negative/node.pointer,nulls,0
+host baseline,negative/node.pointer,integer_addresses,0
+host baseline,negative/node.pointer,unknown_writers,1
+host baseline,negative/node.pointer,effective_nullable,1
+host fixed,negative/node.pointer,writes,1
+host fixed,negative/node.pointer,nulls,0
+host fixed,negative/node.pointer,integer_addresses,0
+host fixed,negative/node.pointer,unknown_writers,1
+host fixed,negative/node.pointer,effective_nullable,1
+host,past-end,case,past-end
+host,past-end,recognized,False
+host,past-end,destinations,0
+host,past-end,passed,True
+host baseline,past-end/node.pointer,writes,1
+host baseline,past-end/node.pointer,nulls,0
+host baseline,past-end/node.pointer,integer_addresses,0
+host baseline,past-end/node.pointer,unknown_writers,1
+host baseline,past-end/node.pointer,effective_nullable,1
+host fixed,past-end/node.pointer,writes,1
+host fixed,past-end/node.pointer,nulls,0
+host fixed,past-end/node.pointer,integer_addresses,0
+host fixed,past-end/node.pointer,unknown_writers,1
+host fixed,past-end/node.pointer,effective_nullable,1
+host,partial,case,partial
+host,partial,recognized,False
+host,partial,destinations,0
+host,partial,passed,True
+host baseline,partial/node.pointer,writes,1
+host baseline,partial/node.pointer,nulls,0
+host baseline,partial/node.pointer,integer_addresses,0
+host baseline,partial/node.pointer,unknown_writers,1
+host baseline,partial/node.pointer,effective_nullable,1
+host fixed,partial/node.pointer,writes,1
+host fixed,partial/node.pointer,nulls,0
+host fixed,partial/node.pointer,integer_addresses,0
+host fixed,partial/node.pointer,unknown_writers,1
+host fixed,partial/node.pointer,effective_nullable,1
+compatibility,origins,cases,20
+compatibility,identity,cases,5
+original prb,scalar,byte_identical,True
+original prb,load,byte_identical,True
+original prb,sites,byte_identical,True
+original prb,pointers,byte_identical,True
+original prb,facts,byte_identical,True
+original,prb,rc,-13
+original,prb,errno,13
+original,prb,stage,load
+original,prb,load_instructions,799
+original,prb,global_functions,0
+original,prb,verifier_log_capacity,8388608
+original,prb,verifier_log_bytes,224785
+original,prb,verifier_log_full,False
+original nofault,scalar,byte_identical,True
+original nofault,load,byte_identical,True
+original nofault,sites,byte_identical,True
+original nofault,pointers,byte_identical,True
+original nofault,facts,byte_identical,True
+original,nofault,rc,-22
+original,nofault,errno,22
+original,nofault,stage,load
+original,nofault,load_instructions,125
+original,nofault,global_functions,0
+original,nofault,verifier_log_capacity,8388608
+original,nofault,verifier_log_bytes,16044
+original,nofault,verifier_log_full,False
+original,prb,processed,32
+original,prb,own_body,rejected_nullable_arithmetic
+original,nofault,processed,5
+original,nofault,own_body,not_checked_unsized_argument
+constructors,12511,five_tables_identical,True
+constructors,12514,five_tables_identical,True
+constructors,12525,five_tables_identical,True
+constructors,5209,five_tables_identical,True
+constructors,5310,five_tables_identical,True
+differential,array clear,records,2048
+differential,array clear,differences,0
+differential,array clear,input_guards,5
+differential,array clear,neighbor_markers,2
+differential,array clear,private_representation_storage,True
+differential,array clear,pointers_dereferenced,False
+differential,array clear,annotations_added,0
+differential,array clear,processed,29
+identity,rule_field_tool,sha256,0560570f595d4024357a0c02e05aea53b4065c323bc4ae3983d5f31c92f68fa8
+identity,baseline_field_tool,sha256,87b809d0c2b7fd34c05a3755a049287d3512a7b072e4804c0fbee7c405daea80
+identity,source_rule,sha256,6057c75ce82dca1b97fcf8ca8a80c1c8d69be63133a8543070190f697334b830
+identity,control_object,sha256,aa3c533c7c7902c6045e43f3cb0f906fd242d2ab3e0f4398b44f0e49de1515bf
+identity,image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,BTF,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+identity,native_image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+scope,admission,new_original_gains,0
+scope,annotations,added,0
+scope,annotations,total,1

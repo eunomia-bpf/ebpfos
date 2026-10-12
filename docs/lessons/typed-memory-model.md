@@ -366,3 +366,15 @@ scalar ABI is not the write width; an arithmetic amount is not a new pointer
 value. Both pointer writers remain effectively nullable. The first execution
 harness's wide observation read also crosses BTF member bounds and correctly
 rejects; exact-width observations repair the diagnostic, not the verifier.
+
+[Bounded array writer accounting](../../experiments/u-imports/bounded-pointer-writers-20261012.md)
+finds the same split between destination identity and stored-value evidence:
+the loading table already enumerated array members while the pointer-fact
+walk omitted their NULL writes. LLVM-proved signed index ranges now join
+those writes under the declaring field, once per source instruction; every
+possible span remains in the diagnostic table. Unrestricted, negative,
+out-of-array and partial writes remain unknown, with unchanged loading
+permissions and effective nullability. An `inbounds` GEP alone does not prove
+the index range. Nine new and 25 existing host controls pass; 2,048 separate
+native/KVM private-storage records match. The two real core loads retain
+their old refusals; the fact repair supplies no admission or publication proof.
