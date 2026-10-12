@@ -4,6 +4,17 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [2026-10-12 U LCM control/CSV](../../experiments/u-imports/verifier-log-capacity-20261012.md)
+recovers a measured own-body loss caused by the same eight-MiB saturation.
+The identical LCM/GCD ELF admits when its complete 8,852,098-byte level-two
+log fits, at 22,496 processed instructions. The measurement loader now
+preserves each full ENOSPC attempt and retries the same ELF/authority with
+16/32/64-MiB diagnostic buffers. A real DMA-callee rejection remains E2BIG
+after its complete 22,378,308-byte trace fits; 8,193 jumps still exceed the
+unchanged limit. Its array-sentinel walk receives no inferred bound.
+Separate native/BPF LCM source execution matches 4,466 records and guards.
+This changes diagnostic capacity, not bytecode or verifier proof budgets.
+
 The [2026-10-11 halving control and CSV](../../experiments/u-imports/halving-loops-20261011.md)
 reproduced saturation on canonical `cp_in_range16`: its integrated body and
 read helper both printed independent successes, but the rotating log retained

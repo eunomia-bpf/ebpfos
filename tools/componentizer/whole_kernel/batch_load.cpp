@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 #include <vector>
 #include "../idioms/field_authority.h"
 struct FieldLoad {
@@ -20,9 +21,14 @@ static int prepare_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) 
   opts->prog_flags |= BPF_F_SLEEPABLE;
   return ebpfos_field_authority_prepare(fields->types, opts, fields->authority);
 }
-int main(int argc, char **argv) {
+// Diagnostic storage is separate from the verifier's work limits. A full
+// level-2 log can return ENOSPC even after every function verified. Preserve
+// that attempt and reopen the same ELF/authority with a larger log buffer.
+static constexpr size_t InitialLogBytes = 8 * 1024 * 1024;
+static constexpr size_t MaxLogBytes = 64 * 1024 * 1024;
+static int load_once(int argc, char **argv, size_t log_bytes, bool &retry) {
   if (argc != 3 && argc != 4) return 2;
-  std::vector<char> buffer(8 * 1024 * 1024);
+  std::vector<char> buffer(log_bytes);
   LIBBPF_OPTS(bpf_object_open_opts, opts,
       // Stock level 1 resets earlier successful subprogram diagnostics.
       // Level 2 retains each named check for per-function attribution.
@@ -86,17 +92,31 @@ int main(int argc, char **argv) {
       }
     }
   }
-  char path[512]; snprintf(path, sizeof(path), "%s.verifier", argv[2]);
+  size_t used = strnlen(buffer.data(), buffer.size());
+  bool full = used >= buffer.size() - 1;
+  retry = rc == -ENOSPC && !strcmp(stage, "load") && full;
+  std::string prefix = argv[2];
+  if (retry && log_bytes < MaxLogBytes)
+    prefix += ".log-" + std::to_string(log_bytes);
+  char path[512]; snprintf(path, sizeof(path), "%s.verifier", prefix.c_str());
   FILE *log = fopen(path, "w");
-  if (log) { fwrite(buffer.data(), 1, strnlen(buffer.data(), buffer.size()), log); fclose(log); }
-  snprintf(path, sizeof(path), "%s.json", argv[2]);
+  if (log) { fwrite(buffer.data(), 1, used, log); fclose(log); }
+  snprintf(path, sizeof(path), "%s.json", prefix.c_str());
   FILE *row = fopen(path, "w");
   if (!row) return 3;
-  fprintf(row, "{\"rc\":%d,\"errno\":%d,\"stage\":\"%s\",\"load_instructions\":%u,\"global_functions\":%u}\n",
-      rc, saved, stage, count, globals);
+  fprintf(row, "{\"rc\":%d,\"errno\":%d,\"stage\":\"%s\",\"load_instructions\":%u,\"global_functions\":%u,"
+      "\"verifier_log_capacity\":%zu,\"verifier_log_bytes\":%zu,\"verifier_log_full\":%s}\n",
+      rc, saved, stage, count, globals, buffer.size(), used, full ? "true" : "false");
   fclose(row);
   if (object && !libbpf_get_error(object)) bpf_object__close(object);
   if (handler >= 0) libbpf_unregister_prog_handler(handler);
   ebpfos_field_authority_close(fields.authority);
   return 0; // A recorded rejection is a completed measurement.
+}
+int main(int argc, char **argv) {
+  for (size_t bytes = InitialLogBytes;; bytes *= 2) {
+    bool retry = false;
+    int result = load_once(argc, argv, bytes, retry);
+    if (result || !retry || bytes >= MaxLogBytes) return result;
+  }
 }

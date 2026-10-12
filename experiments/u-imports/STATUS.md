@@ -1,11 +1,19 @@
 # U — generic effect compiler rules
 
+[Complete verifier logs/CSV](verifier-log-capacity-20261012.md) recover `lcm`
+in focused KVM: the identical object and real GCD/helpers admit when the
+8.85-MiB trace fits. Generic loader retries retain every full ENOSPC attempt,
+without changing proof budgets; DMA still rejects at 8,193 jumps with its
+complete trace. 4,466 separate-native LCM records and guards match. DMA's
+sentinel-array extent/publication remains the outstanding measured regression;
+next containing WK measurement pending, annotations +0 / total 1.
+
 Latest completed WK `210138Z`: **17,643 compiled / 3,002 own-body admitted /
 2,776 closure-complete**; sixteen own-body losses versus `175901Z`, without
 per-rule attribution. Regressions take priority. [Cursor-mask repair/CSV](bitmap-cpu-regressions-20261012.md)
 newly admits ten original CPU-scan bodies in a focused same-image KVM pair;
 full loads improve 2 to 12 of 14, and 2,048 separate-native traces match.
-DMA's real-callee complexity and `lcm`'s unmeasured context remain open.
+DMA's real-callee complexity remains open; the later log-capacity check above resolves `lcm`'s unmeasured context.
 The earlier core-count repair and two other bitmap roots already admit in
 this focused context. Next containing full WK measurement pending; active
 `235356Z` adopted the fixture-free image before this new patch. Annotation
@@ -39,4 +47,3 @@ historical offset regression is credited as recovered.
 [Whole-image verdicts](../wk-whole-kernel/STATUS.md),
 [strict memory matrix](typed-store-landing-20261010.md),
 [earlier lane history](../../docs/history/2026-10-11-u-imports-status-detail.md).
-
