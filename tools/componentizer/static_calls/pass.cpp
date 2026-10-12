@@ -82,6 +82,7 @@ struct Binding {
   std::vector<CallBase *> calls, updates;
   std::vector<std::pair<CallBase *,Flow>> updateEffects;
   std::vector<StoreInst *> stores;
+  json::Array memoryWrites;
   std::vector<std::pair<CallBase *,unsigned>> registrations;
 };
 bool sameType(ebpfos::BTF &,unsigned,unsigned,std::set<std::pair<unsigned,unsigned>> &);
@@ -95,6 +96,7 @@ struct Analysis {
   unsigned sourceParameterKind=~0U;
   unsigned sourceInputsKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
+  std::set<unsigned> bindingRecords;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
   // Physical callers are used when rewriting the callback representation.
@@ -2055,6 +2057,130 @@ struct Analysis {
     for(auto &item:bindings)if(item.second.tracepoint==tracepoint)return true;
     return false;
   }
+  void bindingMemoryWrite(Instruction &instruction,const LoadEffect *loads) {
+    Value *address=nullptr,*value=nullptr;
+    Type *written=nullptr;
+    std::optional<uint64_t> bytes;
+    bool exactValue=false;
+    if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      address=store->getPointerOperand();value=store->getValueOperand();
+      written=value->getType();exactValue=true;
+    } else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction)) {
+      address=atomic->getPointerOperand();value=atomic->getValOperand();
+      written=value->getType();exactValue=atomic->getOperation()==AtomicRMWInst::Xchg;
+    } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+      address=atomic->getPointerOperand();value=atomic->getNewValOperand();
+      written=value->getType();exactValue=true;
+    } else if(auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
+      address=memory->getRawDest();value=memory->getArgOperand(1);
+      if(auto *length=dyn_cast<ConstantInt>(memory->getLength());
+         length && length->getValue().getActiveBits()<=64)bytes=length->getZExtValue();
+    }
+    if(!address || bindings.empty())return;
+    if(written) {
+      auto size=m.getDataLayout().getTypeStoreSize(written);
+      if(!size.isScalable())bytes=size.getFixedValue();
+    }
+    if(bytes && !*bytes)return;
+    auto width=m.getDataLayout().getPointerSize();
+    // The modeled update interface already records this exact assignment's
+    // value at every source call. Other writes in its body are not exempt.
+    auto &owner=*instruction.getFunction();
+    int64_t directOffset=0;
+    auto *directRoot=GetPointerBaseWithConstantOffset(address,directOffset,m.getDataLayout());
+    if(owner.getName()=="__static_call_update" && owner.arg_size()==3 &&
+       isa<StoreInst>(instruction) && directRoot==owner.getArg(0) && !directOffset &&
+       bytes && *bytes==width && value->stripPointerCasts()==owner.getArg(2))return;
+    SmallVector<const Value *,4> roots;
+    getUnderlyingObjects(address,roots);
+    SmallVector<Value *,4> encodedRoots;
+    getUnderlyingObjectsForCodeGen(address,encodedRoots);
+    for(auto *root:encodedRoots)if(!llvm::is_contained(roots,root))roots.push_back(root);
+    auto field=addressField(address,0,&instruction);
+    auto *addressOperator=dyn_cast<Operator>(directRoot);
+    bool erasedAddress=addressOperator && addressOperator->getOpcode()==Instruction::IntToPtr;
+    bool possible=erasedAddress || bindingRecords.count(field.first);
+    for(auto *root:roots) {
+      auto *source=const_cast<Value *>(root)->stripPointerCastsAndAliases();
+      possible |= isa<GlobalVariable>(source) && bindings.count(cast<GlobalVariable>(source));
+      possible |= bindingRecords.count(objectType(source));
+    }
+    if(!possible)return; // Other opaque destinations stay in the effect ledger.
+    std::set<Function *> path;unsigned count=0;
+    contexts(&owner,path,count,[&](const CallContext *frame) {
+      auto destination=constantAddress(address,frame);
+      bool residual=false;
+      if(destination.first) {
+        auto extent=m.getDataLayout().getTypeAllocSize(destination.first->getValueType());
+        bool contained=!extent.isScalable() && bytes && destination.second>=0 &&
+          uint64_t(destination.second)<=extent.getFixedValue() &&
+          *bytes<=extent.getFixedValue()-uint64_t(destination.second);
+        // An unbounded or crossing write can reach other objects too.
+        // Knowing its starting symbol is not a complete destination domain.
+        if(!contained){destination={nullptr,0};residual=true;}
+      }
+      // A proved different object cannot be one of these binding keys.
+      if(destination.first && !bindings.count(destination.first))return;
+      std::set<GlobalVariable *> keys;
+      if(destination.first)keys.insert(destination.first);
+      else {
+        for(auto *root:roots)if(auto *key=dyn_cast<GlobalVariable>(
+            const_cast<Value *>(root)->stripPointerCastsAndAliases());key && bindings.count(key))
+          keys.insert(key);
+        bool typed=residual || erasedAddress || bindingRecords.count(field.first);
+        for(auto *root:roots)typed |= bindingRecords.count(objectType(const_cast<Value *>(root)));
+        if(typed)for(auto &[key,binding]:bindings)keys.insert(key);
+      }
+      int64_t offset=destination.second;
+      bool positioned=bool(destination.first);
+      // Only the function cell matters. Metadata-only and zero-byte writes
+      // do not add producers; unknown offsets/lengths cannot prove disjointness.
+      if(positioned && (offset>=int64_t(width) ||
+         (offset<0 && bytes && *bytes<=uint64_t(-(offset+1))+1)))return;
+      for(auto *key:keys) {
+        auto &binding=bindings.at(key);Flow stored;std::string reason;
+        uint64_t prefix=offset<0 ? uint64_t(-(offset+1))+1 : 0;
+        bool complete=positioned && bytes && offset<=0 && *bytes>=uint64_t(width)+prefix;
+        if(((positioned && !offset) || !positioned) &&
+           bytes && *bytes==width && exactValue) {
+          stored=effectFlow(value,frame,loads);
+          if(!positioned)reason="unassociated_key_memory_write";
+        }
+        else if(auto *clear=dyn_cast<MemSetInst>(&instruction);clear && complete &&
+                isa<ConstantInt>(clear->getValue()) && cast<ConstantInt>(clear->getValue())->isZero())
+          stored.null=true;
+        else if(auto *copy=dyn_cast<MemTransferInst>(&instruction);copy && complete) {
+          auto source=constantAddress(copy->getRawSource(),frame);
+          int64_t at;
+          Value *initial=nullptr;
+          if(source.first && constantStorage(source.first)) {
+            auto extent=m.getDataLayout().getTypeAllocSize(source.first->getValueType());
+            if(!extent.isScalable() && source.second>=0 &&
+               uint64_t(source.second)<=extent.getFixedValue() &&
+               *bytes<=extent.getFixedValue()-uint64_t(source.second) &&
+               !__builtin_sub_overflow(source.second,offset,&at))initial=initialAt(source.first,at);
+          }
+          if(initial && initial->getType()->isPointerTy() &&
+             m.getDataLayout().getTypeStoreSize(initial->getType())==width)
+            stored=effectFlow(initial,frame,loads);
+          else reason="unresolved_key_memory_write";
+        } else reason=positioned ? "partial_or_unresolved_key_write" : "unassociated_key_memory_write";
+        if(!reason.empty())stored.unknown.insert(reason);
+        merge(binding,stored);
+        if(auto *store=dyn_cast<StoreInst>(&instruction);store && positioned && !offset)
+          if(std::find(binding.stores.begin(),binding.stores.end(),store)==binding.stores.end())
+            binding.stores.push_back(store);
+        if(recordFlows) {
+          auto row=site(&instruction);row["kind"]=instruction.getOpcodeName();
+          row["address"]=operand(address);row["offset_known"]=positioned;
+          row["byte_offset"]=positioned ? json::Value(offset) : json::Value(nullptr);
+          row["bytes"]=bytes ? json::Value(*bytes) : json::Value(nullptr);
+          row["targets"]=flowJSON(value,stored);
+          binding.memoryWrites.push_back(std::move(row));
+        }
+      }
+    });
+  }
   std::vector<RegistrationValue> registrationValues(CallBase *call,const CallContext *context,
                                                    const LoadEffect *loads) {
     auto ordinary=[&] {
@@ -2124,6 +2250,7 @@ struct Analysis {
       Binding b;b.key=&g;b.var=var;b.tramp=m.getFunction(("__SCT__"+g.getName().drop_front(7)).str());b.initial=initialAt(&g,0);
       if(b.initial)merge(b,effectFlow(b.initial,nullptr,loads));else b.unknown.insert("missing_initializer");
       bindings.emplace(&g,std::move(b));
+      bindingRecords.insert(btf.strip(btf.type(var)->type));
     }
     for(auto &[g,b]:bindings)if(b.tramp)trampolines[b.tramp]=&b;
     // Tracepoint association follows its typed initializer fields, not its name.
@@ -2204,9 +2331,7 @@ struct Analysis {
           });
         }
       }
-      if(auto *s=dyn_cast<StoreInst>(&i)) {int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(s->getPointerOperand(),offset,m.getDataLayout());
-        if(auto *g=dyn_cast<GlobalVariable>(base))if(offset==0 && bindings.count(g)){auto &b=bindings.at(g);b.stores.push_back(s);merge(b,effectFlow(s->getValueOperand(),nullptr,loads));}
-      }
+      bindingMemoryWrite(i,loads);
     }
     for(auto &[g,b]:bindings) {
       if(b.tramp)b.proto=prototype(b.tramp);
@@ -2267,7 +2392,7 @@ struct Analysis {
           {"ir_prototype_matches",b.tramp && f->getFunctionType()==b.tramp->getFunctionType() &&
             f->getCallingConv()==b.tramp->getCallingConv()},{"definition",!f->isDeclaration()}});
       }
-      records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"definition_sites",std::move(definitions)},{"btf_storage_type",btf.type(b.var)->type},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"update_effects",std::move(effects)},{"direct_stores",std::move(stores)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
+      records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"definition_sites",std::move(definitions)},{"btf_storage_type",btf.type(b.var)->type},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"update_effects",std::move(effects)},{"direct_stores",std::move(stores)},{"memory_writes",std::move(b.memoryWrites)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
     }
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},
       {"registered_object_tables",std::move(registered)},

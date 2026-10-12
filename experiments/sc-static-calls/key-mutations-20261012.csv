@@ -1,0 +1,28 @@
+kind,function,before_targets,after_targets,before_complete,after_complete,before_null,after_null,ir_equal,detail
+control,arithmetic,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,clear,target_xor,target_xor,1,0,0,1,,compiler only; no KVM
+control,compare,target_xor,target_add;target_xor,1,1,0,0,,compiler only; no KVM
+control,copy,target_xor,target_add;target_xor,1,1,0,0,,compiler only; no KVM
+control,crossing,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,dynamic,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,encoded-dynamic,target_xor,target_add;target_xor,1,0,0,0,,compiler only; no KVM
+control,exchange,target_xor,target_add;target_xor,1,1,0,0,,compiler only; no KVM
+control,formal-metadata,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,formal-target,target_xor,target_add;target_xor,1,0,0,0,,compiler only; no KVM
+control,metadata,target_xor,target_xor,1,1,0,0,,compiler only; no KVM
+control,metadata-overrun,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,mixed,target_xor,target_add;target_xor,1,0,0,0,,compiler only; no KVM
+control,mutable-copy,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,partial,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,partial-clear,target_xor,target_xor,0,0,0,0,,compiler only; no KVM
+control,partial-zero,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,shifted,target_xor,target_add;target_xor,1,1,0,0,,compiler only; no KVM
+control,unknown-clear,target_xor,target_xor,1,0,0,0,,compiler only; no KVM
+control,zero-copy,target_xor,target_xor,1,1,0,0,,compiler only; no KVM
+source,apic_setup_apic_calls,,,,,,,1,saved WK115821 per-function unit; 0 bindings; no KVM
+source,apic_install_driver,,,,,,,1,saved WK115821 per-function unit; 0 bindings; no KVM
+source,restore_override_callbacks,,,,,,,1,saved WK115821 per-function unit; 0 bindings; no KVM
+source,__static_call_update,,,,,,,1,saved WK115821 per-function unit; 0 bindings; no KVM
+input,before-frozen.so,,,,,,,,4fb3354271f10b9acaf69555465ce3fecd0fa03e42a508efbaa3b43a76e24abc
+input,after-frozen.so,,,,,,,,b1fe921cbb3b32960579cc1c0be82fd7194eba75ed10a77ac61d5a0b843cf467
+input,snapshot/pin.json,,,,,,,,3087e3280484013806c74bfa089d2ea520c43995ce6b10bb144457b3bbb059fa

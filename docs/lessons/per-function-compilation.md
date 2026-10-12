@@ -2,6 +2,13 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [October 12 key-mutation control/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
+first fails while building a BTF descriptor: BPF codegen cannot expand variable
+memset. The diagnostic descriptor then keeps the same types and prototype with
+an empty body; discovery still reads the original variable-write IR. This is
+source-effect testing, not compilation or admission of that original body.
+The failed log remains in `results/sc-key-mutations-20261012/controls-first.log.gz`.
+
 ## MC-named declarations lost during extraction, 2026-10-11
 
 [Source-prototype analysis/CSV](../../experiments/v-verifier/LINKED-CALL-PROTOTYPES-20261011.md)

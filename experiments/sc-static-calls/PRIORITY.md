@@ -71,6 +71,12 @@ Candidate edges remain; a real entry body and same-program auxiliary admission
 receipts are required. Host controls pass, no original admissions or APIC
 closure are claimed. WK remains the sole full-run authority.
 
+[Key-mutation repair/CSV](KEY-MUTATIONS-20261012.md) records atomic and byte-write
+producers inside static keys before trusting an initial-only set. Twenty host
+controls correct seven omitted target unions and thirteen false complete sets;
+four saved source bodies retain identical discovery IR. Original gains are zero;
+APIC authority coverage and unknown updates remain open for WK.
+
 Unknown source writers also need attribution before these binding sets can
 close. Rank their own source reach, rather than their number of stores:
 

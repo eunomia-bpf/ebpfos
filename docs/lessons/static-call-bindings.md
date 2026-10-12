@@ -4,6 +4,16 @@ Linux static-call trampolines are small assembly stubs whose targets change at r
 
 ## What happened
 
+The [October 12 key-mutation control/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
+finds the same incomplete producer ledger inside the key itself: ordinary
+offset-zero stores were indexed, but atomics, partial writes and byte transfers
+could leave the initial-only set marked complete. Twenty host controls correct
+seven omitted target unions and thirteen false complete sets. Caller offsets
+must resolve before excluding metadata writes; a shifted private argument can
+write the function cell. Unknown extents and integer addresses stay open.
+Raw: `results/sc-key-mutations-20261012/`. No KVM, original admission or APIC
+closure is claimed; native/map authority and assembly effects remain obligations.
+
 The [October 12 binding-body control/CSV](../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
 finds a reporting error at the same boundary: the census marked a binding
 declaration as defined, and M2 omitted binding helpers from body obligations.

@@ -2,6 +2,13 @@
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
+The [October 12 key-mutation comparison/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
+uses one shared, preserved include tree for both plugins. An earlier guessed
+commit differed in three headers; bytewise checks identify all 196 headers and
+the baseline source at committed `e674401a8818` before the final comparison.
+The candidate changes only the tested pass source. Compressed sources and
+controls remain in `results/sc-key-mutations-20261012/`; no KVM is claimed.
+
 An archive that resolves omitted relative includes through the live checkout
 has the same incomplete-dependency problem: [mixed archived/live headers](#partial-source-snapshot-mixed-headers)
 produced real redefinitions. Keep the selected include graph together and

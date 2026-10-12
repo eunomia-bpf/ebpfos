@@ -96,6 +96,75 @@ def main():
     assert len(known['call_sites']) == len(known['update_sites']) == 1
     assert 'parameter_flow' in unknown['unknown']
     assert unknown['update_sites'][0]['value']['origins'][0]['kind'] == 'argument'
+    # Every source mutation of a key's function cell is a producer. Atomic
+    # success is conditional; partial/opaque writes cannot certify a set.
+    mutations={
+        'exchange': ('__atomic_exchange_n(&__SCK__same.func,(void *)target_add,__ATOMIC_SEQ_CST);',
+                     {'target_add','target_xor'},False,True),
+        'compare': ('void *old=(void *)target_xor; __atomic_compare_exchange_n(&__SCK__same.func,&old,(void *)target_add,0,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST);',
+                    {'target_add','target_xor'},False,True),
+        'partial': ('((unsigned char *)&__SCK__same.func)[4]=7;',{'target_xor'},False,False),
+        'partial-zero': ('((unsigned char *)&__SCK__same.func)[4]=0;',{'target_xor'},False,False),
+        'clear': ('__builtin_memset(&__SCK__same,0,sizeof(__SCK__same));',{'target_xor'},True,False),
+        'partial-clear': ('__builtin_memset(&__SCK__same,0,4);',{'target_xor'},False,False),
+        'copy': ('__builtin_memcpy(&__SCK__same,&fixed_key,sizeof(fixed_key));',
+                 {'target_add','target_xor'},False,True),
+        'mutable-copy': ('__builtin_memcpy(&__SCK__same,&__SCK__sample,sizeof(__SCK__sample));',
+                         {'target_xor'},False,False),
+        'metadata': ('__SCK__same.type=7;',{'target_xor'},False,True),
+        'zero-copy': ('__builtin_memset(&__SCK__same,0,0);',{'target_xor'},False,True),
+        'dynamic': ('((volatile unsigned char *)&__SCK__same)[index]=0;',{'target_xor'},False,False),
+        'unknown-clear': ('__builtin_memset(&__SCK__same,0,index);',{'target_xor'},False,False),
+        'formal-metadata': ('key->type=7;',{'target_xor'},False,False),
+        'formal-target': ('key->func=(void *)target_add;',{'target_add','target_xor'},False,False),
+        'arithmetic': ('__atomic_fetch_xor((unsigned long *)&__SCK__same.func,3,__ATOMIC_SEQ_CST);',
+                       {'target_xor'},False,False),
+        'crossing': ('*(volatile unsigned long *)((unsigned char *)&__SCK__same.func+4)=0;',
+                     {'target_xor'},False,False),
+        'encoded-dynamic': ('*(void **)((unsigned long)&__SCK__same+index)=(void *)target_add;',
+                            {'target_add','target_xor'},False,False),
+        'mixed': ('void **slot=index ? &__SCK__same.func : &__SCK__sample.func; *slot=(void *)target_add;',
+                  {'target_add','target_xor'},False,False),
+        'shifted': ('shifted((struct static_call_key *)((char *)&__SCK__same+8)); shifted((struct static_call_key *)((char *)&__SCK__sample+8));',
+                    {'target_add','target_xor'},False,True),
+        'metadata-overrun': ('__builtin_memset((char *)&__SCK__same+8,0,16);',
+                             {'target_xor'},False,False),
+    }
+    for name,(mutation,targets,nullable,complete) in mutations.items():
+        stem='key-mutation-'+name
+        code=fixture.read_text()+'\nconst struct static_call_key fixed_key={target_add,1};\n'
+        if name=='shifted':
+            code+='static __attribute__((noinline)) void shifted(struct static_call_key *p){*(void **)((char *)p-8)=(void *)target_add;}\n'
+        code+='void mutate(struct static_call_key *key,unsigned long index){'+mutation+'}\n'
+        (out/(stem+'.c')).write_text(code)
+        # Keep the immutable copy intrinsic intact rather than testing an
+        # optimizer-folded pointer store as a byte-transfer producer.
+        frontend=['-Xclang','-disable-llvm-passes'] if name=='copy' else []
+        run(['clang','-O1','-g',*frontend,'-emit-llvm','-c',out/(stem+'.c'),'-o',out/(stem+'.bc')])
+        descriptor=out/(stem+'.c')
+        if name=='unknown-clear':
+            # BPF codegen cannot expand a variable memset. Discovery needs
+            # its real IR, while BTF describes the unchanged types/prototype.
+            descriptor=out/(stem+'-types.c')
+            descriptor.write_text(code.replace(mutation,'(void)key; (void)index;'))
+        run(['clang','-target','bpf','-O1','-g','-c',descriptor,'-o',out/(stem+'.o')])
+        mutation_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/(stem+'.o')),
+                      'EBPFOS_STATIC_CALL_OUT':str(out/(stem+'-discovery.json')),
+                      'EBPFOS_STATIC_BINDINGS_OUT':str(out/(stem+'-bindings.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-static-call-discovery,verify',out/(stem+'.bc'),'-o',out/(stem+'-observed.bc')],env=mutation_env)
+        direct={r['key']:r for r in json.loads((out/(stem+'-discovery.json')).read_text())['bindings']}['__SCK__same']
+        assert {r['function'] for r in direct['known_targets']}==targets,(name,direct)
+        assert direct['allows_null']==nullable,(name,direct)
+        if name=='copy':assert any(r['kind']=='call' for r in direct['memory_writes']),direct
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-static-call-lower,verify',out/(stem+'.bc'),'-o',out/(stem+'-lowered.bc')],env=mutation_env)
+        selected={r['key']:r for r in json.loads((out/(stem+'-bindings.json')).read_text())['bindings']}['__SCK__same']
+        assert set(selected['targets'])==targets and selected['nullable']==nullable,(name,selected)
+        assert selected['complete']==complete,(name,selected)
+        # Non-void NULL is unavailable even though its source value is known.
+        assert bool(direct['unknown'])==(not complete and not nullable),(name,direct)
+    print('Key mutation producers: atomic targets, full clears/copies, partial/unknown refusals and disjoint metadata controls: pass')
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-lower,verify', out/'fixture.bc',
          '-o', out/'lowered.bc'], env=env)
