@@ -323,6 +323,11 @@ inline unsigned closeMergedStackIdentities(Function &function) {
       }
       if (auto *select=dyn_cast<SelectInst>(value))
         return finish(trace(select->getTrueValue(),path) && trace(select->getFalseValue(),path));
+      // Freeze is element-wise for aggregates. This field is unchanged only
+      // if its complete trace reaches actual stack reads on every path;
+      // poison/undef or an unrelated field still fails that trace below.
+      if (auto *freeze=dyn_cast<FreezeInst>(value))
+        return finish(trace(freeze->getOperand(0),path));
       return finish(false);
     };
     if (!trace(write->getArgOperand(1),{}) || reads.empty()) continue;
@@ -348,6 +353,8 @@ inline unsigned closeMergedStackIdentities(Function &function) {
           if (!uses(phi,path)) return false;
         } else if (auto *select=dyn_cast<SelectInst>(user)) {
           if (select->getCondition()==value || !uses(select,path)) return false;
+        } else if (auto *freeze=dyn_cast<FreezeInst>(user)) {
+          if (!uses(freeze,path)) return false;
         } else return false;
       }
       return true;

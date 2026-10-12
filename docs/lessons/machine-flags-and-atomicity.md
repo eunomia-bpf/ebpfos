@@ -14,6 +14,18 @@ pass; 1,024 fresh native/L1 CALL pairs match. This supplies no original
 admission gain. Raw `results/p-df-extraction-20261012/` retains the withdrawn
 caller-name draft and the final callee contract.
 
+The [frozen RSP repair and CSV](../../experiments/p-asm-files/frozen-stack-20261012.md)
+found Clang's aggregate `freeze` between a proved stack read and its identity
+write in `copy_siginfo_to_user`. [LLVM 18's freeze semantics](https://releases.llvm.org/18.1.8/docs/LangRef.html#freeze-instruction)
+operate separately on aggregate elements: an already defined RSP field stays
+unchanged even when another field is poison. The value/escape proof now
+follows that field through freeze, still requiring actual stack-read leaves
+and unchanged RSP on every CFG path. Poison/undef stack fields, escaping uses,
+arithmetic and stack-changing instructions stay refused in ten host controls.
+An identical-source pair changes named-register failure to 58 emitted
+instructions; 1,024 native/L1 CALL pairs match. Original admission awaits WK.
+Raw `results/p-frozen-stack-20261012/` retains the real input and closed graph.
+
 ## What happened
 
 The 2026-10-10 random-instruction work has separate records for [independent hardware observations](random-instruction-differential.md) and [zero failure-path coverage](random-failure-unobserved.md). Its MC rules bind data and carry, retain condition outputs and stock memory bounds, and keep matched-image compilation distinct from admission.

@@ -1,0 +1,25 @@
+scope,function,arm,metric,value,evidence
+original,copy_siginfo_to_user,before,compiled,False,rows.json
+original,copy_siginfo_to_user,before,stage,codegen,rows.json
+original,copy_siginfo_to_user,before,message,LLVM ERROR: Named registers not implemented for this target,rows.json
+original,copy_siginfo_to_user,before,source_sha256,5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e,rows.json
+original,copy_siginfo_to_user,before,compiler_plugin_sha256,6d5343fb3c4fe7ee27bc0b5498b0b2b55634aa3cb65fe87ca9bcbd3122338104,rows.json
+original,copy_siginfo_to_user,after,compiled,True,rows.json
+original,copy_siginfo_to_user,after,stage,compiled,rows.json
+original,copy_siginfo_to_user,after,message,,rows.json
+original,copy_siginfo_to_user,after,instructions,58,rows.json
+original,copy_siginfo_to_user,after,source_sha256,5b046ab63f5bb14326ebe1040dc92117feb1bea0f0c540f80bd147505c73a37e,rows.json
+original,copy_siginfo_to_user,after,compiler_plugin_sha256,ac3901341f16b66a190831f3a848ffeb496cf78bc16ff416a2ae2a51289f7dd3,rows.json
+host,scalar,candidate,closed identities,1,host-final/rows.json
+host,aggregate,candidate,closed identities,1,host-final/rows.json
+host,nested freeze,candidate,closed identities,1,host-final/rows.json
+host,poison field,candidate,closed identities,0,host-final/rows.json
+host,undef field,candidate,closed identities,0,host-final/rows.json
+host,escaped stack,candidate,closed identities,0,host-final/rows.json
+host,stored stack,candidate,closed identities,0,host-final/rows.json
+host,adjusted stack,candidate,closed identities,0,host-final/rows.json
+host,stack changing instruction,candidate,closed identities,0,host-final/rows.json
+host,changed path,candidate,closed identities,0,host-final/rows.json
+KVM family,protected CALL,candidate,paired_cases,1024,family/summary.json
+KVM family,protected CALL,candidate,differences,0,family/summary.json
+KVM family,protected CALL,candidate,stock_load,True,family/summary.json
