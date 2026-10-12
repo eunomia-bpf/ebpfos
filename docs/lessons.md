@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Boot-patched runtime constants](lessons/runtime-constant-placeholder.md) — Actual user-copy bytecode retained a placeholder; bind the captured instruction value, not a mutable global read or guessed limit.
+
 - [A temporary analysis GEP died before its consumer](lessons/temporary-analysis-gep-lifetime.md) — Retaining footprint ownership through field extraction fixes the canonical SRCU analysis crash without granting authority.
 - [An LLVM record spelling identified the wrong source field](lessons/llvm-gep-layout-is-not-source-field-identity.md) — A canonical hlist store used a list_head GEP layout; LLVM-only matches remained candidates, excluded from BTF field facts.
 - [Repeated operand printing rebuilt the module's metadata slots](lessons/llvm-diagnostic-printing-rebuilds-metadata-slots.md) — Sharing LLVM's slot tracker let the selected source-field diagnostic finish without changing field verdicts.

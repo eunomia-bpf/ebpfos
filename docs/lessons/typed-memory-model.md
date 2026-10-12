@@ -424,3 +424,14 @@ match native Linux separately; no pointer is dereferenced or promoted. Its
 sequential result does not prove concurrent publication, core execution or
 whole-image admission. Keep construction values separate from linked/deleted
 phase and all-writer facts; no new annotation is used.
+
+### An address declaration still needs its logical user type, 2026-10-12
+
+[Copy register contracts/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md)
+retain WK's rejection `arg#2 address requires an otherwise unqualified user pointer`.
+The first directional clone copied the original void-pointer prototype and
+added only `arg:address`; the verifier correctly refused it. The repair carries
+the caller's user domain qualifier while preserving pointee, wrappers and
+physical signature. Other domain/lifetime tags refuse. It grants no user-memory
+access, extent or runtime limit; twenty host expectations pass and WK measures
+the actual containing call.

@@ -187,6 +187,31 @@ class AsmArgumentRoleSpecializer {
       (value->getString()=="arg:address" || value->getString()=="arg:readonly" ||
        value->getString().starts_with("arg:sz:"));
   }
+  // The address declaration requires the logical user type as well. Add
+  // only its domain qualifier to the imported pointer; retain the original
+  // pointee, wrappers and physical ABI. Other domain/lifetime tags refuse.
+  static llvm::DIType *userDomain(llvm::DIType *type,unsigned depth=0) {
+    using namespace llvm;
+    if (ebpfos::userAddressType(type))return type;
+    auto *derived=dyn_cast_or_null<DIDerivedType>(type);
+    if (!derived || depth>16 || !derived->getAnnotations().empty())return nullptr;
+    unsigned tag=derived->getTag();DIType *base=derived->getBaseType();
+    DINodeArray annotations;
+    if (tag==dwarf::DW_TAG_pointer_type) {
+      if (derived->getSizeInBits()!=64 || derived->getDWARFAddressSpace())return nullptr;
+      auto &context=type->getContext();
+      annotations=MDTuple::get(context,{MDTuple::get(context,{
+          MDString::get(context,"btf_type_tag"),MDString::get(context,"user")})});
+    } else {
+      if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return nullptr;
+      base=userDomain(base,depth+1);if (!base)return nullptr;
+    }
+    return DIDerivedType::get(type->getContext(),tag,derived->getName(),derived->getFile(),
+        derived->getLine(),derived->getScope(),base,derived->getSizeInBits(),
+        derived->getAlignInBits(),derived->getOffsetInBits(),derived->getDWARFAddressSpace(),
+        derived->getFlags(),derived->getExtraData(),annotations);
+  }
   llvm::Function *clone(llvm::Function &source,const std::vector<AsmArgumentRole> &roles,
       llvm::StringRef key) {
     using namespace llvm;
@@ -194,8 +219,15 @@ class AsmArgumentRoleSpecializer {
         "__ebpfos_asm_role_"+source.getName()+"_"+key,module);
     copy->copyAttributesFrom(&source);copy->setComdat(nullptr);
     auto *old=source.getSubprogram();DIBuilder debug(module);
+    SmallVector<Metadata *,8> types;
+    for (DIType *type:old->getType()->getTypeArray())types.push_back(type);
+    for (unsigned i=0;i<roles.size();++i)
+      if (roles[i].kind==AsmArgumentRole::UserAddress)
+        types[i+1]=userDomain(cast<DIType>(types[i+1]));
+    auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray(types),
+        old->getType()->getFlags(),old->getType()->getCC());
     auto *scope=debug.createFunction(old->getScope(),copy->getName(),copy->getName(),old->getFile(),
-        old->getLine(),old->getType(),old->getScopeLine(),old->getFlags(),old->getSPFlags(),
+        old->getLine(),prototype,old->getScopeLine(),old->getFlags(),old->getSPFlags(),
         old->getTemplateParams(),old->getDeclaration(),old->getThrownTypes(),old->getAnnotations());
     scope->replaceUnit(old->getUnit());copy->setSubprogram(scope);
     ValueToValueMapTy mapping;mapping[&source]=copy;mapping.MD()[old]=TrackingMDRef(scope);
@@ -216,7 +248,7 @@ class AsmArgumentRoleSpecializer {
         tag("arg:sz:"+std::to_string(role.sizeArgument));
         if (role.readonly)tag("arg:readonly");
       }
-      auto *type=dyn_cast_or_null<DIType>(old->getType()->getTypeArray()[index+1]);
+      auto *type=dyn_cast_or_null<DIType>(types[index+1]);
       auto *parameter=debug.createParameterVariable(scope,argument.getName(),index+1,old->getFile(),
           old->getLine(),type,true,DINode::FlagZero,MDTuple::get(module.getContext(),annotations));
       retained.push_back(parameter);
@@ -260,7 +292,12 @@ public:
           ((original.address || formalUser) && role.kind!=Fact::User)) {
         fail("conflicting source argument roles");return std::nullopt;
       }
-      if (role.kind==Fact::User) {roles[i]={AsmArgumentRole::UserAddress,-1,false};user=true;continue;}
+      if (role.kind==Fact::User) {
+        if (!userDomain(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i+1]))) {
+          fail("user role cannot erase imported domain or lifetime type");return std::nullopt;
+        }
+        roles[i]={AsmArgumentRole::UserAddress,-1,false};user=true;continue;
+      }
       if (role.kind==Fact::Kernel) {
         int count=-1;
         for (unsigned j=0;j<actual.size();++j) if (actual[j]==role.size) {

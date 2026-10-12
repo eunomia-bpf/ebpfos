@@ -1,0 +1,7 @@
+# A boot-patched immediate is not its assembly placeholder
+
+WK's actual user-copy verifier trace loads `0x123456789abcdef` into R8 at instruction 13, then uses it in the source pointer clamp. This is the `runtime_const_ptr` placeholder, rather than the running kernel's captured `USER_PTR_MAX`. [Scoped result/CSV](../history/wk-runs/wk-hubs-20261012T135813951166Z.md), [lane analysis/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md); the actual P9 verifier payload is retained as `results/v-copy-roles-20261012/wk-user-verifier.gz`. The hub was not executed.
+
+Linux patches the immediate using the `runtime_ptr_USER_PTR_MAX` relocation record after boot chooses its limit (`arch/x86/kernel/cpu/common.c`). The source variable is mutable; the instruction captures its value once. Reading that variable later is not equivalent. The existing MC runtime-constant decoder deliberately accepts global reads only for `.ro_after_init` variables and does not solve this case.
+
+Decode the instruction and patch record together, and bind the captured value before using the clamp or enabling user-memory execution. A guessed architectural limit or a mutable-global substitution would change source semantics. This binding remains open; neither the directional type repair nor an admission verdict supplies it. [Design Compilation](../design.md) owns the instruction-semantic requirement.

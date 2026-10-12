@@ -74,3 +74,36 @@ sha256,.build/v-copy-roles-20261012/asm-files.so,432260a9d066a44f00c977b9d1c3fb5
 sha256,.build/v-copy-roles-20261012/role-proof,fbf59e77e28163d2486c9502e64281263c842df5b4f165d6a9ec4216c5134e5b,argument-role-identity.json.gz
 sha256,.build/v-buffer-contract-20261012/hubs.source.bc,d365668e1a26d42cc63d325b28c77cdd3f90a008e78f538e1e56aedb03ed1dad,argument-role-identity.json.gz
 sha256,.build/v-buffer-stos-20261012/rep.source.bc,8c04d9669e85d07dac04f2407af4d728e2eb93055b78014dc52ed23d5991b7c5,argument-role-identity.json.gz
+wk_scope,first_required_real_units,5,wk-scoped-first.json.gz
+wk_scope,first_compiled,5,wk-scoped-first.json.gz
+wk_scope,first_new_hub_admissions,0,wk-scoped-first.json.gz
+wk_first,_copy_from_user.own_body,rejected,wk-scoped-first.json.gz
+wk_first,_copy_from_user.instructions,35,wk-scoped-first.json.gz
+wk_first,_copy_from_user.cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),wk-scoped-first.json.gz
+wk_first,copy_from_kernel_nofault.own_body,not checked,wk-scoped-first.json.gz
+wk_first,copy_from_kernel_nofault.instructions,115,wk-scoped-first.json.gz
+wk_first,copy_from_kernel_nofault.cause,verifier_limit: The sequence of # jumps is too complex.,wk-scoped-first.json.gz
+verifier_failure,user_logical_type_missing,1,wk-user-verifier.gz
+source_binding,user_clamp_placeholder,0x123456789abcdef,wk-user-verifier.gz
+qualified_role_control,forward,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,reverse,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,cast,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,user-phi,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,clamp-debug,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,readonly-destination,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,retained,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,other-count,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,mixed-phi,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,unknown-phi,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,count-changed,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,kernel-offset,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,conflicting-tags,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,typed-tags-conflict,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,nonempty-debug,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,missing-map,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,formal-user-conflict,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,formal-domain-conflict,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,formal-typedef,1,qualified-roles.tar.gz:role-qualified-controls.csv
+qualified_role_control,actual_source_call,1,qualified-roles.tar.gz:role-qualified-original.csv
+sha256,.build/v-copy-roles-20261012/asm-files-qualified.so,5f3979c18aadfc75c56139f88d098b2d1fa94c761151042bdc82954c6997c5f5,qualified-roles.tar.gz
+sha256,.build/v-copy-roles-20261012/role-proof-qualified,cbfb7ef6abe1940f3037650bd0da67bab67ed42386273ad7e8a9e288d04a30bd,qualified-roles.tar.gz

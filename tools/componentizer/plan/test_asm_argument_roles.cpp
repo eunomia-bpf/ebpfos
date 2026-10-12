@@ -67,6 +67,9 @@ static bool synthetic(StringRef mode) {
   SmallVector<Metadata *,5> calleeTypes{integer,integer,plain,plain};
   if (alternate)calleeTypes.push_back(integer);
   if (mode=="formal-user-conflict")calleeTypes[2]=user;
+  if (mode=="formal-domain-conflict")calleeTypes[3]=debug.createPointerType(nullptr,64,0,std::nullopt,"",
+      debug.getOrCreateArray({tag(context,"btf_type_tag","rcu")}));
+  if (mode=="formal-typedef")calleeTypes[3]=debug.createTypedef(plain,"source_word",file,1,file);
   std::map<unsigned,SmallVector<Metadata *,2>> calleeAnnotations;
   if (mode=="retained")calleeAnnotations[2].push_back(tag(context,"note","retained"));
   auto *originalScope=debugFunction(debug,*callee,file,calleeTypes,calleeAnnotations);
@@ -120,12 +123,22 @@ static bool synthetic(StringRef mode) {
   unsigned oldSize=bodyInstructions(*callee);
   Function *selected=specializer.select(*call,*callee,projection);
   bool expected=mode=="forward" || mode=="reverse" || mode=="cast" || mode=="user-phi" ||
-      mode=="clamp-debug" || mode=="readonly-destination" || mode=="retained" || alternate;
+      mode=="clamp-debug" || mode=="readonly-destination" || mode=="retained" || mode=="formal-typedef" || alternate;
   bool passed=(selected!=callee)==expected;
   if (expected) {
     passed&=specializer.select(*call,*callee,projection)==selected &&
       selected->getFunctionType()==callee->getFunctionType() && bodyInstructions(*selected)==oldSize &&
-      selected->getSubprogram()!=originalScope && selected->getSubprogram()->getType()==originalScope->getType();
+      selected->getSubprogram()!=originalScope;
+    auto originalTypes=originalScope->getType()->getTypeArray();
+    auto selectedTypes=selected->getSubprogram()->getType()->getTypeArray();
+    passed&=selectedTypes.size()==originalTypes.size();
+    for (unsigned i=0;i<originalTypes.size();++i) {
+      if (i==(reverse?2U:3U)) {
+        auto *logical=ebpfos::userAddressType(dyn_cast_or_null<DIType>(selectedTypes[i]));
+        passed&=logical && !logical->getBaseType() && logical->getSizeInBits()==64;
+        if (mode=="formal-typedef")passed&=cast<DIDerivedType>(selectedTypes[i])->getName()=="source_word";
+      } else passed&=selectedTypes[i]==originalTypes[i];
+    }
     passed&=hasTag(*selected,reverse?1:2,"arg:address") &&
       !hasTag(*selected,reverse?1:2,"arg:sz:0") &&
       hasTag(*selected,reverse?2:1,alternate?"arg:sz:3":"arg:sz:0");
@@ -158,7 +171,8 @@ static bool actualSource(StringRef sourcePath,StringRef calleePath) {
     if (!passed)return false;
     auto *selected=specializer.select(*call,*callee,projection);
     if (selected==callee || bodyInstructions(*selected)!=bodyInstructions(*callee) ||
-        !hasTag(*selected,1,"arg:sz:0") || !hasTag(*selected,2,"arg:address"))return false;
+        !hasTag(*selected,1,"arg:sz:0") || !hasTag(*selected,2,"arg:address") ||
+        !ebpfos::userAddressType(dyn_cast_or_null<DIType>(selected->getSubprogram()->getType()->getTypeArray()[3])))return false;
     ++checked;
   }
   return checked==1 && !verifyModule(*source,&errs());
@@ -169,7 +183,7 @@ int main(int argc,char **argv) {
   bool passed=true;
   for (StringRef mode:{"forward","reverse","cast","user-phi","clamp-debug","readonly-destination",
       "retained","other-count","mixed-phi","unknown-phi","count-changed","kernel-offset",
-      "conflicting-tags","typed-tags-conflict","nonempty-debug","missing-map","formal-user-conflict"})
+      "conflicting-tags","typed-tags-conflict","nonempty-debug","missing-map","formal-user-conflict","formal-domain-conflict","formal-typedef"})
     passed=synthetic(mode) && passed;
   return passed?0:1;
 }
