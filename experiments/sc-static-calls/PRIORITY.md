@@ -49,6 +49,13 @@ the setter's authority cannot close unresolved key-object domains. WK `082200`
 completed at 17,932 compiled / 3,176 admitted / 2,866 closed, with no new
 admission losses; read/write now block 12,896 / 12,877 compiled closures.
 
+[Fixed-memory repair/CSV](FIXED-MEMORY-AUTHORITY-20261012.md) closes the
+observed fixed-global typed-erasure hole: three unsafe KVM admissions now
+reject, seven controls preserve their verdicts. No unsafe program executes.
+Kernel `7939ca97abd7` is pushed; the verified generic image is offered to WK
+at its normal boundary. Raw/map coverage and the setter's unresolved key
+domains remain; no APIC closure or original admission gain is claimed.
+
 Unknown source writers also need attribution before these binding sets can
 close. Rank their own source reach, rather than their number of stores:
 

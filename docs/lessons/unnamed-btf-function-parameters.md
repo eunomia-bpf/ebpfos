@@ -1,5 +1,16 @@
 # The generated global’s unnamed parameter invalidated program BTF
 
+## Builder-order recurrence, 2026-10-12
+
+`btf__add_func_param` extends the last FUNC_PROTO. Creating its pointer type
+inside the argument expression inserted a PTR first, so the parameter was
+never appended. KVM rejected `arg:nonnull` with `Invalid component_idx`; the
+prototype had zero arguments. Creating parameter types before the prototype
+repairs construction. [Fixed-memory analysis/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
+retains the failed BTF dump in
+`results/sc-fixed-memory-20261012/calibration.serial.log.gz` and corrected
+controls. That failed prerequisite supplies no program-admission verdict.
+
 A generated global entry can have usable LLVM argument types yet fail program-BTF validation when the required parameter description is missing. Successful fallback loading then tests a different verification mode.
 
 ## What happened

@@ -1,5 +1,11 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+The [October 12 fixed-memory repair/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
+first pushed the kernel using the parent's `main` ref; that ref does not exist
+in this submodule. Checking its existing upstream and pushing
+`HEAD:refs/heads/ebpfos/v7.1.8` succeeds before the parent gitlink. No branch
+is created or switched; the failed push log remains in the raw evidence.
+
 A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
 
 ## What happened

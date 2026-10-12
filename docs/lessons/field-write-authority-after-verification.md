@@ -175,3 +175,15 @@ the actual typed enforcement path must cover that access. Shared field
 authority also does not prove the pointed-to object's finite identity set.
 No KVM or APIC closure gain is claimed. Failed attempts, scoped bodies and
 exact retired-table cache recovery: `results/sc-apic-authority-20261012T113508Z.tar.gz`.
+
+## Fixed-memory erasure, 2026-10-12
+
+The [fixed-memory control/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
+reproduces three unsafe admissions, never executed: fixed primitive globals
+write typed scalar/pointer fields without the callee's authority. Fixed size
+does not preserve BTF field identity in independent byte-memory verification.
+The repaired call boundary refuses that erasure even with caller authority;
+the shared memory checker preserves its requested access direction. This
+repairs that route only. Map/raw coverage and finite static-call key domains
+remain separate APIC obligations; absence from the field table cannot yet
+exclude every opaque writer.

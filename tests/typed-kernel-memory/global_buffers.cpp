@@ -2,6 +2,7 @@
 // Global pointer/count ABI controls. Rejected programs are never executed.
 #include <bpf/btf.h>
 #include <bpf/bpf.h>
+#include <bpf/libbpf.h>
 #include <linux/bpf.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -75,7 +76,78 @@ struct Program {
   return fd;
  }
 };
-int main() {
+// Fixed-size global memory must not spend a caller's typed field authority.
+// Load-only controls: even the deliberately admitted baseline writes never run.
+static int fixed_authority_controls(bool before) {
+ auto *native=btf__load_vmlinux_btf();if(!native || libbpf_get_error(native))return 2;
+ int task=btf__find_by_name_kind(native,"task_struct",BTF_KIND_STRUCT),priority=-1,wakee=-1;
+ const auto *record=btf__type_by_id(native,task);if(!record)return 2;
+ for(unsigned n=0;n<btf_vlen(record);++n) {
+  const char *name=btf__name_by_offset(native,btf_members(record)[n].name_off);
+  if(!strcmp(name,"prio"))priority=btf_member_bit_offset(record,n)/8;
+  if(!strcmp(name,"last_wakee"))wakee=btf_member_bit_offset(record,n)/8;
+ }
+ if(priority<0 || wakee<0)return 2;
+ unsigned failures=0;
+ for(unsigned mode=0;mode<10;++mode) {
+  const char *names[]={"fixed-scalar-missing-authority","fixed-scalar-caller-authority",
+   "fixed-pointer-caller-authority","fixed-stack","direct-null-authority",
+   "typed-global-authority","typed-global-caller-only","readonly-field",
+   "readonly-past-record","readonly-pointer-field"};
+  bool pointer=mode==2 || mode==4 || mode==9,stack=mode==3,direct=mode==4,typed=mode==5 || mode==6,readonly=mode>=7;
+  int offset=mode==8?record->size:pointer?wakee:priority;
+  auto *types=btf__new_empty();int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+  int object=btf__add_struct(types,"task_struct",record->size),taskptr=btf__add_ptr(types,object);
+  int voidptr=btf__add_ptr(types,0),scalarptr=btf__add_ptr(types,integer);
+  int pointerptr=btf__add_ptr(types,taskptr);
+  int word=btf__add_int(types,"word",8,0);
+  int p=btf__add_func_proto(types,integer);btf__add_func_param(types,"ctx",voidptr);
+  int entry=btf__add_func(types,"control",BTF_FUNC_GLOBAL,p);
+  p=btf__add_func_proto(types,integer);
+  btf__add_func_param(types,"destination",typed?taskptr:pointer?pointerptr:scalarptr);
+  if(readonly)btf__add_func_param(types,"count",word);
+  int writer=btf__add_func(types,"fixed_writer",BTF_FUNC_GLOBAL,p);
+  if(readonly){btf__add_decl_tag(types,"arg:sz:1",writer,0);btf__add_decl_tag(types,"arg:readonly",writer,0);}
+  else btf__add_decl_tag(types,typed?"arg:trusted":"arg:nonnull",writer,0);
+  if(btf__load_into_kernel(types)<0)return 2;
+  std::vector<bpf_insn> code;
+  if(stack)code={I(BPF_ST|BPF_DW|BPF_MEM,10,0,-8),copy(1,10),I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,-8)};
+  else {
+   code={I(BPF_JMP|BPF_CALL,0,0,0,BPF_FUNC_get_current_task_btf),copy(1,0)};
+   if(!typed)code.push_back(I(BPF_ALU64|BPF_ADD|BPF_K,1,0,0,offset));
+  }
+  if(readonly)code.push_back(mov(2,pointer?8:4));
+  unsigned start=0;
+  if(direct)code.insert(code.end(),{I(BPF_ST|BPF_DW|BPF_MEM,1),mov(0,0),exit_()});
+  else {
+   unsigned call=code.size();code.push_back(I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL));
+   code.push_back(exit_());start=code.size();code[call].imm=start-call-1;
+   if(!readonly)code.push_back(I(BPF_ST|(pointer?BPF_DW:BPF_W)|BPF_MEM,1,0,typed?priority:0,pointer?7:23));
+   code.insert(code.end(),{mov(0,0),exit_()});
+  }
+  bpf_func_info info[]={{0,(unsigned)entry},{start,(unsigned)writer}};
+  bpf_ebpfos_field_access field={(unsigned)task,(unsigned)offset,pointer?8u:4u,mode==5?1u:0u};
+  bool authority=mode!=0 && !readonly && !stack,expected=mode<3?before:mode!=6 && mode!=8;
+  std::vector<char> log(4<<20);bpf_attr a={};
+  a.prog_type=BPF_PROG_TYPE_SYSCALL;a.prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT;
+  a.insns=(unsigned long)code.data();a.insn_cnt=code.size();a.license=(unsigned long)"GPL";
+  a.prog_btf_fd=btf__fd(types);a.func_info=(unsigned long)info;a.func_info_cnt=direct?1:2;a.func_info_rec_size=sizeof(info[0]);
+  a.ebpfos_field_accesses=authority?(unsigned long)&field:0;a.ebpfos_field_access_cnt=authority?1:0;
+  a.log_buf=(unsigned long)log.data();a.log_size=log.size();a.log_level=2;
+  int fd=syscall(__NR_bpf,BPF_PROG_LOAD,&a,sizeof(a));int error=fd<0?errno:0;
+  std::ofstream(std::string(names[mode])+".verifier")<<log.data();
+  bool message=fd>=0 || (mode<3 && !before?strstr(log.data(),"fixed memory cannot erase typed write authority")!=nullptr:
+    mode==6?strstr(log.data(),"field authority missing for func#1")!=nullptr:
+    mode==8?strstr(log.data(),"access beyond struct task_struct")!=nullptr:false);
+  printf("FIXED case=%s expected=%d admitted=%d errno=%d message=%d executed=0\n",names[mode],expected,fd>=0,error,message);
+  failures+=(fd>=0)!=expected || !message;
+  if(fd>=0)close(fd);btf__free(types);
+ }
+ btf__free(native);printf("FIXED failures=%u\n",failures);return failures?1:0;
+}
+int main(int argc,char **argv) {
+ if(argc==2 && (!strcmp(argv[1],"--fixed-authority") || !strcmp(argv[1],"--fixed-authority-before")))
+  return fixed_authority_controls(!strcmp(argv[1],"--fixed-authority-before"));
  unsigned failures=0;
  auto check=[&](const char *name,Program &p,const std::vector<bpf_insn> &body,bool accepted) {
   p.finish(body);int fd=p.load(name,-1,0,accepted);failures+=fd==-2 || (fd>=0)!=accepted;if(fd>=0)close(fd);
