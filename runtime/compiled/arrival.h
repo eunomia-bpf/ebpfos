@@ -28,4 +28,15 @@ long long ebpfos_arrival_claim(struct ebpfos_execution_inventory *, struct ebpfo
  ebpfos_u64 acceptance);
 int ebpfos_arrival_complete(struct ebpfos_execution_inventory *, struct ebpfos_arrival_record *,
  ebpfos_u64 claimant);
+struct ebpfos_arrival_entry { ebpfos_u64 acceptance; unsigned int kind; };
+/* Dispatch carries the acceptance saved when that operation was accepted;
+ * reading a recycled record's current acceptance would select another owner.
+ * Reserve the bound pending execution segment and claim that exact operation
+ * in one writer interval. Failure changes neither record nor execution slot.
+ * A positive return is the claimant token. While its execution holder exists,
+ * the owner reads the reserved slot's stable incarnation for execution_change.
+ * Inventory, slot, binding and operation have one stable association, valid
+ * nonoverlapping storage and owner-supplied context/entry authority. */
+long long ebpfos_arrival_begin_bound(struct ebpfos_execution_inventory *,struct ebpfos_execution_slot *,
+ struct ebpfos_entry_binding *,struct ebpfos_arrival_record *,const struct ebpfos_arrival_entry *);
 #endif

@@ -1,0 +1,7 @@
+cohort,side,requests,source_calls,accepted,delayed_dispatches,wrong_operations,stale_dispatches_refused,source_states,arrival_states,export_states,failures,release_through_abort_retry_to_publication_median_ns,live_kernel_functions_replaced
+counterexample,native,128,336,24,7,7,0,201,182,65,21,70356.5,0
+counterexample,compiled,128,336,24,7,7,0,201,182,65,21,84492.0,0
+fixed,native,128,336,24,7,0,7,208,203,65,0,84486.0,0
+fixed,compiled,128,336,24,7,0,7,208,203,65,0,107570.0,0
+regression,native,128,336,24,0,0,0,208,196,65,0,145656.5,0
+regression,compiled,128,336,24,0,0,0,208,196,65,0,91422.0,0

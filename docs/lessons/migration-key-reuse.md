@@ -71,3 +71,18 @@ allows mutation only between invocations and proves no exclusion during the
 applying invocation. No pointer crosses re-entry, physical address reuse is
 unmeasured, and IDs are distinct fixture values. Design Safety remains the
 rule location; no product or verifier check is added.
+
+## A delayed entry claimed a recycled operation, October 12
+
+[RT's accounting dispatch/CSVs](../../experiments/rt-component-runtime/vm-dispatch-analysis.md)
+retain the same identity loss before source execution. A delayed entry carries
+an old accepted-operation token but the entry reads the record's current token
+at its reused index. Both KVM guests then claim and complete seven new
+operations through those stale entries; the rightful entries get `EALREADY`.
+Source values and total call counts still match, so they miss the wrong owner.
+The compiled entry now carries its original acceptance into one writer interval
+that validates it, reserves the bound pending segment and claims that exact
+operation. Seven stale refusals leave the record, execution slot and source
+counts unchanged; the proper entries still complete all 24 accepted requests.
+This is scalar-operation ownership in a supplied stable inventory, not object
+discovery, pointer authority, generic continuation transfer or kernel routing.

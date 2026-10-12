@@ -1,0 +1,17 @@
+run,side,root,controller_rc,source_calls,log_bytes,processed_instructions,outcome
+rt-busybox-dispatch-20261012-01,native,rt_vm_worker,13,336,0,,measured wrong-operation dispatch
+rt-busybox-dispatch-20261012-01,native,rt_vm_manager,13,336,0,,measured wrong-operation dispatch
+rt-busybox-dispatch-20261012-01,compiled,rt_vm_worker,13,336,25411390,30278,measured wrong-operation dispatch
+rt-busybox-dispatch-20261012-01,compiled,rt_vm_manager,13,336,1441848,4701,measured wrong-operation dispatch
+rt-busybox-dispatch-20261012-02,native,rt_vm_worker,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-02,native,rt_vm_manager,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-02,compiled,rt_vm_worker,5,0,33554431,491900,ENOSPC; no compiled execution
+rt-busybox-dispatch-20261012-02,compiled,rt_vm_manager,5,0,1441861,4701,ENOSPC; no compiled execution
+rt-busybox-dispatch-20261012-03,native,rt_vm_worker,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-03,native,rt_vm_manager,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-03,compiled,rt_vm_worker,0,336,184,491900,complete native or compiled execution
+rt-busybox-dispatch-20261012-03,compiled,rt_vm_manager,0,336,1441861,4701,complete native or compiled execution
+rt-busybox-dispatch-20261012-04,native,rt_vm_worker,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-04,native,rt_vm_manager,0,336,0,,complete native or compiled execution
+rt-busybox-dispatch-20261012-04,compiled,rt_vm_worker,0,336,184,491900,complete native or compiled execution
+rt-busybox-dispatch-20261012-04,compiled,rt_vm_manager,0,336,1441861,4701,complete native or compiled execution

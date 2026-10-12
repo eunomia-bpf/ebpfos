@@ -10,17 +10,6 @@ long long ebpfos_execution_snapshot(struct ebpfos_execution_inventory *inventory
  if (seen > (~0ULL >> 1)) return -EOVERFLOW;
  return (long long)seen;
 }
-static long long begin_locked(struct ebpfos_execution_slot *slot, ebpfos_u64 version,
-                                unsigned int kind)
-{
- if (slot->record.holders) return -EBUSY;
- if (slot->incarnation >= (~0ULL >> 1)) return -EOVERFLOW;
- ++slot->incarnation;
- slot->record.kind = kind;
- slot->record.code_version = version;
- slot->record.holders = EBPFOS_PENDING_ENTRY;
- return (long long)slot->incarnation;
-}
 long long ebpfos_execution_begin(struct ebpfos_execution_inventory *inventory,
                                   struct ebpfos_execution_slot *slot, ebpfos_u64 version,
                                   unsigned int kind)
@@ -29,7 +18,7 @@ long long ebpfos_execution_begin(struct ebpfos_execution_inventory *inventory,
  if (!version || kind < EBPFOS_CPU_SEGMENT || kind > EBPFOS_DEVICE_SEGMENT) return -EINVAL;
  int error = claim(inventory, &generation);
  if (error) return error;
- long long result = begin_locked(slot, version, kind);
+ long long result = reserve_execution(slot, version, kind);
  release(inventory, generation);
  return result;
 }
@@ -47,7 +36,7 @@ long long ebpfos_execution_begin_bound(struct ebpfos_execution_inventory *invent
  long long result;
  if (__sync_val_compare_and_swap(&binding->closed, 0, 0)) result = -EAGAIN;
  else if (!binding->code_version) result = -EINVAL;
- else result = begin_locked(slot, binding->code_version, kind);
+ else result = reserve_execution(slot, binding->code_version, kind);
  release(inventory, generation);
  return result;
 }

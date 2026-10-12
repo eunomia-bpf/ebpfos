@@ -2,17 +2,32 @@
 #include "vm_fixture.h"
 #define SEC(s) __attribute__((section(s),used))
 struct rt_vm_data rt_vm_data;
-struct boundary {unsigned int slot;ebpfos_u64 nonce;int result;};
+struct boundary {unsigned int slot;ebpfos_u64 nonce;int result;
+#ifdef RT_VM_BOUND_DISPATCH
+ unsigned int queued,index;ebpfos_u64 acceptance,claimant;
+#endif
+};
 static long enter(unsigned int unused,void *opaque)
 {
  (void)unused;struct boundary *ctx=opaque;
- if(ctx->slot>=RT_VM_SLOTS){ctx->result=-22;return 1;}
+ unsigned int slot=ctx->slot;
+ if(slot>=RT_VM_SLOTS){ctx->result=-22;return 1;}
  if(!ctx->nonce){
-  long long nonce=ebpfos_execution_begin_bound(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],&rt_vm_data.binding,EBPFOS_TASK_SEGMENT);
+  long long nonce;
+#ifdef RT_VM_BOUND_DISPATCH
+  if(ctx->queued){
+   unsigned int index=ctx->index;
+   if(index>=RT_VM_ARRIVAL_SLOTS){ctx->result=-22;return 1;}
+   struct ebpfos_arrival_entry entry={ctx->acceptance,EBPFOS_TASK_SEGMENT};
+   nonce=ebpfos_arrival_begin_bound(&rt_vm_data.inventory,&rt_vm_data.slots[slot],&rt_vm_data.binding,&rt_vm_data.arrivals[index],&entry);
+   if(nonce>0){ctx->claimant=nonce;nonce=rt_vm_data.slots[slot].incarnation;}
+  }else
+#endif
+  nonce=ebpfos_execution_begin_bound(&rt_vm_data.inventory,&rt_vm_data.slots[slot],&rt_vm_data.binding,EBPFOS_TASK_SEGMENT);
   if(nonce==-11 && !__sync_val_compare_and_swap(&rt_vm_data.binding.closed,0,0))return 0;
   if(nonce<0){ctx->result=nonce;return 1;}ctx->nonce=nonce;
  }
- ctx->result=ebpfos_execution_change(&rt_vm_data.inventory,&rt_vm_data.slots[ctx->slot],ctx->nonce,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING);
+ ctx->result=ebpfos_execution_change(&rt_vm_data.inventory,&rt_vm_data.slots[slot],ctx->nonce,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING);
  return ctx->result!=-11;
 }
 static long leave(unsigned int unused,void *opaque)
@@ -60,7 +75,11 @@ SEC("syscall") int rt_vm_worker(const struct rt_vm_request *request)
  unsigned int queued=request->operation==20,index=request->pad;
  if(queued && index>=RT_VM_ARRIVAL_SLOTS)return -22;
 #endif
- struct boundary ctx={request->slot,0,-11};fixture_loop(8388608,enter,&ctx,0);
+ struct boundary ctx={request->slot,0,-11};
+#ifdef RT_VM_BOUND_DISPATCH
+ ctx.queued=queued;ctx.index=index;ctx.acceptance=request->pages;
+#endif
+ fixture_loop(8388608,enter,&ctx,0);
  if(ctx.result)return ctx.result;
  ebpfos_u64 version=rt_vm_data.slots[ctx.slot].record.code_version;
  int result;
@@ -69,8 +88,12 @@ SEC("syscall") int rt_vm_worker(const struct rt_vm_request *request)
  struct rt_vm_request retained;
  const struct rt_vm_request *input=request;
  if(queued){
+#ifdef RT_VM_BOUND_DISPATCH
+  command.result=ctx.claimant;
+#else
   command.token=rt_vm_data.arrivals[index].acceptance;
   fixture_loop(8388608,arrival_transition,&command,0);
+#endif
   if(command.result<0){result=command.result;goto completed;}
   if(command.index>=RT_VM_ARRIVAL_SLOTS){result=-22;goto completed;}
   struct ebpfos_arrival_record *record=&rt_vm_data.arrivals[command.index];

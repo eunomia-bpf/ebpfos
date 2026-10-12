@@ -438,3 +438,17 @@ routing and general continuation/context integration remain open.
 python3 experiments/rt-component-runtime/run_vm.py --arrivals --out results/rt-busybox-arrivals-NEW
 python3 experiments/rt-component-runtime/extract_vm_arrivals.py --run results/rt-busybox-arrivals-NEW
 ```
+
+Accepted-operation dispatch now carries its original acceptance token and
+atomically claims the operation with its bound pending entry reservation.
+[Analysis and CSVs](vm-dispatch-analysis.md) retain seven delayed entries that
+previously consumed new operations at recycled record indices, the repaired
+refusals with operation/slot/source counts unchanged, and the existing arrival
+regression. Bound dispatch is the default for `--arrivals`; `--dispatch
+counterexample` explicitly selects the former behavior for the fault test.
+Compact worker logging recovers a saturated verbose load without changing
+the BPF object or verifier budget. Kernel routing remains outside this test.
+
+```sh
+python3 experiments/rt-component-runtime/run_vm.py --dispatch fixed --out results/rt-busybox-dispatch-NEW
+```

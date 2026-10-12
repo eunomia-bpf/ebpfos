@@ -191,3 +191,15 @@ these scalar records grant no pointer authority and are not saved continuations.
 [Accounting arrivals/CSVs](../experiments/rt-component-runtime/vm-arrivals-analysis.md)
 match separate native/eBPF KVM across publication rollback, new-version
 execution and delayed completion while a new source segment is held.
+
+`arrival_begin_bound` now binds dispatch to the acceptance saved by that
+operation's owner. Under one inventory writer it checks the acceptance and
+waiting state, reserves the bound pending segment, and records its claimant.
+Failure changes neither operation nor execution slot. The caller retains the
+returned claimant and reads its protected slot incarnation for later segment
+transitions. Ordinary entry reservation shares the same private reservation
+helper. [Dispatch ownership/CSVs](../experiments/rt-component-runtime/vm-dispatch-analysis.md)
+reproduce an index-only delayed dispatch claiming a recycled operation in
+both KVM guests, then verify seven stale refusals and the default arrival
+regression. Code/context/storage association remains the entry owner's duty;
+this is not general scheduler or executable-reference integration.

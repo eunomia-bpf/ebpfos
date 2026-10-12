@@ -18,6 +18,18 @@ static inline void release(struct ebpfos_execution_inventory *inventory, ebpfos_
   * Source lock_test_and_set alone supplies only acquire ordering. */
  __sync_val_compare_and_swap(&inventory->generation,generation+1,generation+2);
 }
+/* Caller holds this inventory's writer; permission and kind were checked
+ * before reservation. A failed reservation changes no execution record. */
+static inline long long reserve_execution(struct ebpfos_execution_slot *slot,
+ ebpfos_u64 version,unsigned int kind)
+{
+ if(slot->record.holders)return -EBUSY;
+ if(slot->incarnation>=(~0ULL>>1))return -EOVERFLOW;
+ ++slot->incarnation;
+ slot->record.kind=kind;slot->record.code_version=version;
+ slot->record.holders=EBPFOS_PENDING_ENTRY;
+ return (long long)slot->incarnation;
+}
 static inline int drained(struct ebpfos_entry_binding *binding, const struct ebpfos_drain_scan *drain,
                    ebpfos_u64 generation)
 {

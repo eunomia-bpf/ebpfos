@@ -11,7 +11,8 @@ def main():
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/u-cpu-image-172/fixture-free-image')
  p.add_argument('--effects',action='store_true',help='Exercise compiled export registration publication, rollback and removal')
  p.add_argument('--arrivals',action='store_true',help='Retain accepted scalar operations across publication and rollback')
- a=p.parse_args();a.effects |= a.arrivals;out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
+ p.add_argument('--dispatch',choices=('counterexample','fixed'),help='Bind queued entries to their original accepted operation')
+ a=p.parse_args();a.arrivals |= bool(a.dispatch);a.effects |= a.arrivals;out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  for path in [Path(__file__),HERE/'run_minmax.py',*[HERE/n for n in ('vm_fixture.h','vm_fixture.c','vm_storage.c','vm_segment.c','vm_control.cpp','test_vm_imports.py')],
               *[ROOT/f'runtime/compiled/{n}.{s}' for n in ('execution','drain','link','effects','arrival') for s in ('c','h')],ROOT/'runtime/compiled/execution_effects.c',ROOT/'runtime/compiled/execution_writer.h',
               *[link/n for n in ('elf_prepare.cpp','elf_link.cpp','version_object.cpp','runtime_contract.cpp','compiled_imports.cpp','unit_types.h')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']:
@@ -32,6 +33,7 @@ def main():
  common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE]
  if a.effects:common+=['-DRT_VM_EFFECTS']
  if a.arrivals:common+=['-DRT_VM_ARRIVALS']
+ if a.arrivals and a.dispatch!='counterexample':common+=['-DRT_VM_BOUND_DISPATCH']
  headers=a.kernel_build.parent/'source';kernel_flags=['-D__KERNEL__','-DMODULE','-DKBUILD_MODNAME="rt_vm"',
   '-include',headers/'include/linux/kconfig.h','-include',headers/'include/linux/compiler_types.h']
  for path in (headers/'arch/x86/include',a.kernel_build/'arch/x86/include/generated',headers/'include',a.kernel_build/'include',
@@ -75,10 +77,10 @@ def main():
  for i in (1,2):
   command(out,[work/'runtime_contract',work/'vm.o','vm_stat_account',work/f'contract-v{i}.bin',work/f'contract-v{i}.json','--btf-name',f'v{i}_vm_stat_account'],f'contract-v{i}')
   for suffix in ('bin','json'):packed(out/f'contract-v{i}.{suffix}.gz',(work/f'contract-v{i}.{suffix}').read_bytes())
- command(out,['clang++-18','-O2','-static','-pthread',*(['-DRT_VM_EFFECTS'] if a.effects else []),*(['-DRT_VM_ARRIVALS'] if a.arrivals else []),*includes,'-I',HERE,HERE/'vm_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+ command(out,['clang++-18','-O2','-static','-pthread',*(['-DRT_VM_EFFECTS'] if a.effects else []),*(['-DRT_VM_ARRIVALS'] if a.arrivals else []),*(['-DRT_VM_DISPATCH_TEST'] if a.dispatch else []),*includes,'-I',HERE,HERE/'vm_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
  image=a.kernel_build/'arch/x86/boot/bzImage'
  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],
-  stages=record['lowering_stages'],effects=a.effects,arrivals=a.arrivals,source='vm_stat_account: canonical unmodified selected IR',scope='Private mm_struct objects; BusyBox-generated requests, resident graph publication, no live syscall routing.'),indent=2).encode())
+  stages=record['lowering_stages'],effects=a.effects,arrivals=a.arrivals,dispatch=a.dispatch,source='vm_stat_account: canonical unmodified selected IR',scope='Private mm_struct objects; BusyBox-generated requests, resident graph publication, no live syscall routing.'),indent=2).encode())
  workload='''#!/bin/busybox sh
 set -e
 mkdir /tmp
@@ -114,14 +116,18 @@ cd /output
 '''+ '/control '+mode+' < /output/requests.txt > /output/control.log 2>&1\necho $? > /output/control.rc\n'
   transport.guest(out,work,image,files if mode=='native' else dict(files,**{'vm.o':work/'vm.o'}),launch,mode)
   assert gzip.decompress((out/mode/'workload.rc.gz').read_bytes()).strip()==b'0'
-  assert gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()==b'0',mode
+  assert gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()==(b'13' if a.dispatch=='counterexample' else b'0'),mode
  def lines(mode):
   text=gzip.decompress((out/mode/'control.log.gz').read_bytes()).decode();return [line for line in text.splitlines() if line[:1].isdigit() and ',' in line]
- assert lines('native')==lines('compiled') and len(lines('native'))==(208 if a.arrivals else 176)
+ assert lines('native')==lines('compiled') and len(lines('native'))==(201 if a.dispatch=='counterexample' else (208 if a.arrivals else 176))
  if a.effects:
   assert gzip.decompress((out/'native/effects.csv.gz').read_bytes())==gzip.decompress((out/'compiled/effects.csv.gz').read_bytes())
  if a.arrivals:
   assert gzip.decompress((out/'native/arrivals.csv.gz').read_bytes())==gzip.decompress((out/'compiled/arrivals.csv.gz').read_bytes())
+ if a.dispatch:
+  assert gzip.decompress((out/'native/dispatch.csv.gz').read_bytes())==gzip.decompress((out/'compiled/dispatch.csv.gz').read_bytes())
  with tarfile.open(out/'work.tar.gz','w:gz') as t:t.add(work,arcname='work')
- shutil.rmtree(work);print('BusyBox requests: 128; publications: 8; '+str(336 if a.arrivals else 288)+' original source calls; complete observations match.',flush=True)
+ shutil.rmtree(work)
+ print('Counterexample: seven delayed entries consume new operations in both guests.' if a.dispatch=='counterexample' else
+  'BusyBox requests: 128; publications: 8; '+str(336 if a.arrivals else 288)+' original source calls; complete observations match.',flush=True)
 if __name__=='__main__':main()

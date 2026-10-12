@@ -24,7 +24,7 @@ int main(int argc,char **argv)
   object=bpf_object__open_file("/vm.o",nullptr);if(libbpf_get_error(object))return 4;
   bpf_program *program;unsigned count=0;bpf_object__for_each_program(program,object)++count;
   std::vector<std::vector<char>> logs(count,std::vector<char>(32<<20));unsigned n=0;
-  bpf_object__for_each_program(program,object){bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,logs[n++].data(),32<<20);}
+  bpf_object__for_each_program(program,object){bpf_program__set_log_level(program,!strcmp(bpf_program__name(program),"rt_vm_worker")?4:2);bpf_program__set_log_buf(program,logs[n++].data(),32<<20);}
   int error=bpf_object__load(object);n=0;
   bpf_object__for_each_program(program,object){std::ofstream(std::string(bpf_program__name(program))+".verifier")<<logs[n++].data();bpf_program__set_log_buf(program,nullptr,0);}
   printf("LOAD error=%d roots=%u\n",error,count);if(error)return 5;
@@ -62,12 +62,21 @@ int main(int argc,char **argv)
  arrivals<<"request,stage,index,result,operation,acceptance,claimant,state,flags,pages,binding,closed,source_calls\n";
  unsigned accepted=0,delivered=0,duplicate_refusals=0,stale_completions=0,stale_scans=0,held_arrivals=0;
  ebpfos_u64 previous_claims[RT_VM_ARRIVAL_SLOTS]={};
+#ifdef RT_VM_DISPATCH_TEST
+ std::ofstream dispatch("dispatch.csv");
+ dispatch<<"request,result,expected_acceptance,current_acceptance,operation,state,claimant,slot_before,slot_after,holders,calls_before,calls_after\n";
+ ebpfos_u64 previous_acceptances[RT_VM_ARRIVAL_SLOTS]={};
+ unsigned stale_dispatches=0,wrong_dispatches=0;
+#endif
  auto arrival_observe=[&](const char *stage,unsigned index,int result){
   if(!read())return false;auto &record=data.arrivals[index];
   arrivals<<requests<<','<<stage<<','<<index<<','<<result<<','<<record.operation<<','<<record.acceptance<<','<<record.claimant<<','<<record.state
    <<','<<record.arguments.first<<','<<record.arguments.second<<','<<data.binding.code_version<<','<<data.binding.closed<<','<<data.observations[2].calls<<'\n';return true;
  };
- auto queued_call=[&](unsigned index,unsigned hold=0){rt_vm_request request={20,2,hold,index,0,0};return call(false,request);};
+ auto queued_call=[&](unsigned index,unsigned hold=0,ebpfos_u64 acceptance=0){
+  if(!acceptance)acceptance=data.arrivals[index].acceptance;
+  rt_vm_request request={20,2,hold,index,0,(long long)acceptance};return call(false,request);
+ };
 #endif
 #ifdef RT_VM_EFFECTS
  std::ofstream effects("effects.csv");
@@ -190,10 +199,22 @@ int main(int argc,char **argv)
    failures+=data.binding.code_version!=41+target || data.binding.closed || data.slots[slot].record.holders;}
   printf("TIMING switch=%u release_to_publication_ns=%lld\n",switches,(long long)elapsed);++switches;
 #ifdef RT_VM_ARRIVALS
+#ifdef RT_VM_DISPATCH_TEST
+  if(previous_acceptances[0]){
+   if(!read())return 8;auto record=data.arrivals[0];auto slot=data.slots[2];ebpfos_u64 calls=data.observations[2].calls;
+   int stale=queued_call(0,0,previous_acceptances[0]);failures+=stale!=-116;stale_dispatches+=stale==-116;wrong_dispatches+=stale==0;
+   if(!arrival_observe("delayed_dispatch",0,stale))return 8;
+   failures+=memcmp(&record,&data.arrivals[0],sizeof(record))!=0 || data.observations[2].calls!=calls || memcmp(&slot,&data.slots[2],sizeof(slot))!=0;
+   dispatch<<requests<<','<<stale<<','<<previous_acceptances[0]<<','<<data.arrivals[0].acceptance<<','<<data.arrivals[0].operation
+    <<','<<data.arrivals[0].state<<','<<data.arrivals[0].claimant<<','<<slot.incarnation<<','<<data.slots[2].incarnation
+    <<','<<data.slots[2].record.holders<<','<<calls<<','<<data.observations[2].calls<<'\n';
+  }
+#endif
   for(unsigned index=0;index<RT_VM_ARRIVAL_SLOTS;++index){
    int result;
-   if(index==0){
-    result=-999;std::thread queued([&](){if(!pin(3)){result=-998;return;}result=queued_call(index,1);});
+   if(index==0 && data.arrivals[index].state!=EBPFOS_ARRIVAL_DONE){
+    ebpfos_u64 acceptance=data.arrivals[index].acceptance;
+    result=-999;std::thread queued([&,acceptance](){if(!pin(3)){result=-998;return;}result=queued_call(index,1,acceptance);});
     auto until=std::chrono::steady_clock::now()+std::chrono::seconds(10);bool parked=false;
     while(std::chrono::steady_clock::now()<until){
      unsigned waiting;
@@ -221,6 +242,9 @@ int main(int argc,char **argv)
    failures+=record.state!=EBPFOS_ARRIVAL_DONE || !record.claimant || out.first!=target+1 || out.second!=target+1;
    failures+=out.total || out.exec || out.stack || out.data || out.calls!=2*(requests+delivered);
    previous_claims[index]=record.claimant;auto conserved=record;ebpfos_u64 calls=out.calls;
+#ifdef RT_VM_DISPATCH_TEST
+   previous_acceptances[index]=record.acceptance;
+#endif
    int duplicate=queued_call(index);failures+=duplicate!=-114;++duplicate_refusals;
    if(!arrival_observe("duplicate_delivery_refused",index,duplicate))return 8;
    failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || data.observations[2].calls!=calls;
@@ -257,6 +281,9 @@ int main(int argc,char **argv)
 #endif
 #ifdef RT_VM_ARRIVALS
  printf("ARRIVALS accepted=%u delivered=%u duplicates_refused=%u stale_completions=%u stale_scans=%u held=%u failures=%u\n",accepted,delivered,duplicate_refusals,stale_completions,stale_scans,held_arrivals,failures);
+#ifdef RT_VM_DISPATCH_TEST
+ printf("DISPATCH stale_refused=%u wrong_operations=%u failures=%u\n",stale_dispatches,wrong_dispatches,failures);
+#endif
 #endif
  if(object)bpf_object__close(object);return failures?13:0;
 }
