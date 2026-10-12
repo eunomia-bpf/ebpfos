@@ -14,7 +14,7 @@ Pushed rules `042e730b04de`; [scoped evidence/CSV](../../docs/history/wk-runs/wk
 
 Last completed run: compiled **17831/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.
 
-Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.md); four lost admissions remain compiled but unchecked at delay externs.
+Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.md). Lost admissions: `read_current_timer`, `use_mwaitx_delay`, `use_tpause_delay`, `use_tsc_delay`, all compiled but unchecked at delay externs.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2038aa1b6991` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
