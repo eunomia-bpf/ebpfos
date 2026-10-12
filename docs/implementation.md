@@ -702,3 +702,18 @@ completed native-set admission effect remains pending at selection. Next
 distinct candidate: `perf_event_groups_first`'s tuple comparison and leftmost
 matching entry, subject to WK re-ranking. Typed lifetime and compiled re-entry
 remain open.
+
+The [first perf-group search prototype/CSVs](../experiments/proto/perf-group-first-verified-steps/README.md)
+retains signed CPU comparisons, optional PMU matching and the saved leftmost
+event. The unchanged generic cut admits step/group independently at 301/403
+processed instructions, with limits unchanged; unsplit rejects an infinite
+loop. All 3,532 separate native/eBPF KVM comparisons preserve the first event
+or NULL, 40,184 ordered reads and unchanged inputs, zero errors. In 110 native
+matches the saved answer differs from the final visited event; 253 wildcard
+queries skip PMU-context reads. Pending result sentinels and trace prefixes
+match across 5,880 returns. The actual optimized root/CPU/PMU signature has no
+cgroup argument or loads, so no cgroup result is inferred. No record encoding,
+product, native registration or KOperation changes. WK's completed native-set
+admission effect remains pending at selection. Next distinct candidate:
+`perf_event_groups_next`'s successor traversal and CPU/PMU match boundary,
+subject to WK re-ranking. Typed lifetime and compiled re-entry remain open.

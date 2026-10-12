@@ -1,0 +1,2 @@
+attempt,host_shape_rc,native_rc,compiled_rc,diagnostic,raw
+1,0,0,0,actual optimized root/CPU/PMU signature; signed CPU and wildcard PMU tested; expected unsplit refusal retained,results/proto-perf-group-first-verified-steps-20261012-01
