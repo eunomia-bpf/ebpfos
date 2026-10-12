@@ -1,0 +1,1004 @@
+member,line_in_preview,record,key,value
+rt-admission-closure-20261012-03/boundary-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary-prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/boundary-object.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/boundary-object.log.gz,1,field,mtriple,"bpf"","
+rt-admission-closure-20261012-03/boundary-object.log.gz,1,field,mcpu,"v3"","
+rt-admission-closure-20261012-03/boundary-object.log.gz,1,field,filetype,"obj"","
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,stock_baseline,null
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-admission-closure-20261012-03/compiler-record.json.gz,0,json,retained_archive,results/rt-boundary-records-20261012-01/work.tar.gz
+rt-admission-closure-20261012-03/native-linux-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/source.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-source.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/native-linux-source.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/native-drain.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-drain.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/native-drain.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary-source.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/idioms.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/sections.so"","
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/clamp.so"","
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/fences.so"","
+rt-admission-closure-20261012-03/lower-idioms.log.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-admission-closure-20261012-03/drain-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/drain.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/drain.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/drain-source.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/compiler-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+rt-admission-closure-20261012-03/compiler-version.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/compiler-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+rt-admission-closure-20261012-03/compiler-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+rt-admission-closure-20261012-03/compiler-version.log.gz,4,observation,text,Thread model: posix
+rt-admission-closure-20261012-03/compiler-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+rt-admission-closure-20261012-03/execution-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/execution.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/execution-source.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/native-execution.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-c"", ""/workspaces/repository/runtime/compiled/execution.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-execution.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/native-execution.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/boundary-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary-prepared.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/boundary-ir.log.gz,1972,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !20, globals: !22, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,2073,observation,text,"!103 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !95, file: !6, line: 20, baseType: !21, size: 32, offset: 320)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,2074,observation,text,"!104 = distinct !DICompileUnit(language: DW_LANG_C11, file: !105, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !106, retainedTypes: !1133, globals: !7637, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,3019,observation,text,"!1049 = !DIEnumerator(name: ""___GFP_RETRY_MAYFAIL_BIT"", value: 14)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,3020,observation,text,"!1050 = !DIEnumerator(name: ""___GFP_NOFAIL_BIT"", value: 15)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,3746,observation,text,"!1776 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1773, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,6682,observation,text,"!4712 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !4709, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,6827,observation,text,"!4857 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4848, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,7737,observation,text,"!5767 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5754, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,7754,observation,text,"!5784 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5779, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,8029,observation,text,"!6059 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1584, file: !132, line: 100, baseType: !6060, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,9610,observation,text,"!7640 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7641, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7642, retainedTypes: !8087, globals: !15626, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,9830,observation,text,"!7860 = !DIEnumerator(name: ""FS_CONTEXT_FAILED"", value: 6)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,10671,observation,text,"!8701 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8698, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,11162,observation,text,"!9192 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !9183, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,11322,observation,text,"!9352 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !9347, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,12068,observation,text,"!10098 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !10095, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,12213,observation,text,"!10243 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !10234, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,13137,observation,text,"!11167 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !11159, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,13154,observation,text,"!11184 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !11179, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,13734,observation,text,"!11764 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !11658, file: !7819, line: 567, baseType: !9401, size: 320, offset: 2944)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,15888,observation,text,"!13918 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8528, file: !132, line: 100, baseType: !13919, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,16303,observation,text,"!14333 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14323, line: 54, size: 128, elements: !14334)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,17601,observation,text,"!15631 = distinct !DICompileUnit(language: DW_LANG_C11, file: !15632, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !15633, retainedTypes: !23519, globals: !23954, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,18157,observation,text,"!16187 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !16184, file: !16176, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,19157,observation,text,"!17187 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17184, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,19710,observation,text,"!17740 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !17732, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,19835,observation,text,"!17865 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !17861, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,20320,observation,text,"!18350 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !18347, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,20465,observation,text,"!18495 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !18486, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,21790,observation,text,"!19820 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !19812, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,21807,observation,text,"!19837 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !19832, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,22215,observation,text,"!20245 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !20156, file: !7819, line: 567, baseType: !17909, size: 320, offset: 2944)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,23448,observation,text,"!21478 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !17022, file: !132, line: 100, baseType: !21479, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,25112,observation,text,"!23142 = !DIDerivedType(tag: DW_TAG_typedef, name: ""rx_handler_result_t"", file: !15801, line: 507, baseType: !23143)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,25113,observation,text,"!23143 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""rx_handler_result"", file: !15801, line: 501, baseType: !7, size: 32, elements: !23144)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,25118,observation,text,"!23148 = !DIEnumerator(name: ""RX_HANDLER_PASS"", value: 3)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,25932,observation,text,"!23962 = distinct !DICompileUnit(language: DW_LANG_C11, file: !23963, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !23964, retainedTypes: !24181, globals: !30718, imports: !30723, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,27046,observation,text,"!25076 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !25073, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,29528,observation,text,"!27558 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !27555, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,29673,observation,text,"!27703 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !27694, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,30524,observation,text,"!28554 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !28546, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,30541,observation,text,"!28571 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !28566, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,30939,observation,text,"!28969 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !28962, file: !132, line: 100, baseType: !28970, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,32711,observation,text,"!30741 = distinct !DICompileUnit(language: DW_LANG_C11, file: !30742, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !30743, retainedTypes: !30939, globals: !35227, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,33570,observation,text,"!31600 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !31597, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,36401,observation,text,"!34431 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !34424, file: !132, line: 100, baseType: !34432, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,37200,observation,text,"!35230 = distinct !DICompileUnit(language: DW_LANG_C11, file: !35231, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !35232, retainedTypes: !35533, globals: !39585, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,37745,observation,text,"!35775 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !35772, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,38657,observation,text,"!36687 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !36476, file: !132, line: 100, baseType: !36688, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,41522,observation,text,"!39552 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !35611, file: !35400, line: 1530, baseType: !35261, size: 32, offset: 31424)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,41559,observation,text,"!39589 = distinct !DICompileUnit(language: DW_LANG_C11, file: !39590, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !39591, retainedTypes: !48766, globals: !49034, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,41910,observation,text,"!39940 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !39937, file: !16176, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,42988,observation,text,"!41018 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41015, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,43534,observation,text,"!41564 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !41556, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,43659,observation,text,"!41689 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !41685, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,44207,observation,text,"!42237 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !42234, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,44352,observation,text,"!42382 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !42373, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,45725,observation,text,"!43755 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !43747, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,45742,observation,text,"!43772 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !43767, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,47878,observation,text,"!45908 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !40853, file: !132, line: 100, baseType: !45909, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,49509,observation,text,"!47539 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47418, line: 345, size: 128, elements: !47540)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,51014,observation,text,"!49044 = distinct !DICompileUnit(language: DW_LANG_C11, file: !49045, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !49046, retainedTypes: !49292, globals: !55566, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,51440,observation,text,"!49470 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !49467, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,52333,observation,text,"!50363 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !50162, file: !132, line: 100, baseType: !50364, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,53502,observation,text,"!51532 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !51529, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,53647,observation,text,"!51677 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !51668, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,54523,observation,text,"!52553 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !52545, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,54540,observation,text,"!52570 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !52565, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,57539,observation,text,"!55569 = distinct !DICompileUnit(language: DW_LANG_C11, file: !55570, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !55571, retainedTypes: !55602, globals: !57330, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,57562,observation,text,"!55592 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""wd_result"", file: !55593, line: 247, baseType: !7, size: 32, elements: !55594)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,57958,observation,text,"!55988 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !55985, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,59289,observation,text,"!57319 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !57315, file: !55593, line: 261, baseType: !55592, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,59305,observation,text,"!57335 = distinct !DICompileUnit(language: DW_LANG_C11, file: !57336, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !57337, retainedTypes: !57545, globals: !64047, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,60084,observation,text,"!58114 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !58111, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,63154,observation,text,"!61184 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !61181, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,63299,observation,text,"!61329 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !61320, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,64150,observation,text,"!62180 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !62172, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,64167,observation,text,"!62197 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !62192, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,64591,observation,text,"!62621 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !57941, file: !132, line: 100, baseType: !62622, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,66020,observation,text,"!64050 = distinct !DICompileUnit(language: DW_LANG_C11, file: !64051, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !64052, retainedTypes: !64313, globals: !71062, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,66347,observation,text,"!64377 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !64338, file: !64220, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,66471,observation,text,"!64501 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !64498, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,67970,observation,text,"!66000 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !65254, file: !132, line: 100, baseType: !66001, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,70197,observation,text,"!68227 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !68224, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,70342,observation,text,"!68372 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !68363, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,71193,observation,text,"!69223 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !69215, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,71210,observation,text,"!69240 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !69235, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,72829,observation,text,"!70859 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !70855, file: !70852, line: 13, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,73063,observation,text,"!71093 = distinct !DICompileUnit(language: DW_LANG_C11, file: !71094, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !71095, retainedTypes: !71282, globals: !75317, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,73064,observation,text,"!71094 = !DIFile(filename: ""/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109/build"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,73076,observation,text,"!71106 = !DIFile(filename: ""kernel-src/include/linux/panic.h"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""e0f113522c17c0e5b27bc05863c25545"")"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,73851,observation,text,"!71881 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !71878, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,76669,observation,text,"!74699 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !74692, file: !132, line: 100, baseType: !74700, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,77290,observation,text,"!75320 = !DIFile(filename: ""kernel-src/kernel/panic.c"", directory: ""/workspaces/repository/.build/m2-canonical-de109"", checksumkind: CSK_MD5, checksum: ""710d83eed085861901327b06a116cbd3"")"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,77291,observation,text,"!75321 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75322, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75323, retainedTypes: !75486, globals: !75557, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,77530,observation,text,"!75560 = distinct !DICompileUnit(language: DW_LANG_C11, file: !75561, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !75562, retainedTypes: !75745, globals: !81803, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,78338,observation,text,"!76368 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !76365, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,81016,observation,text,"!79046 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !79043, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,81161,observation,text,"!79191 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !79182, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,82012,observation,text,"!80042 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !80034, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,82029,observation,text,"!80059 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !80054, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,82474,observation,text,"!80504 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !76195, file: !132, line: 100, baseType: !80505, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,83777,observation,text,"!81807 = distinct !DICompileUnit(language: DW_LANG_C11, file: !81808, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !81809, retainedTypes: !89677, globals: !89681, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,84304,observation,text,"!82334 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !82331, file: !16176, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,85320,observation,text,"!83350 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !83347, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,85862,observation,text,"!83892 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !83884, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,85987,observation,text,"!84017 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !84013, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,86489,observation,text,"!84519 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !84516, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,86634,observation,text,"!84664 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !84655, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,87940,observation,text,"!85970 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !85962, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,87957,observation,text,"!85987 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !85982, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,88685,observation,text,"!86715 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !83185, file: !132, line: 100, baseType: !86716, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,90762,observation,text,"!88792 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47418, line: 345, size: 128, elements: !88793)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91479,observation,text,"!89509 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_NONE"", value: 0)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91480,observation,text,"!89510 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_AUTO"", value: 1)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91481,observation,text,"!89511 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_DISABLE"", value: 2)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91482,observation,text,"!89512 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_PRCTL"", value: 3)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91483,observation,text,"!89513 = !DIEnumerator(name: ""SPEC_STORE_BYPASS_SECCOMP"", value: 4)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91654,observation,text,"!89684 = distinct !DICompileUnit(language: DW_LANG_C11, file: !89685, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !89686, retainedTypes: !89692, globals: !90960, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,91775,observation,text,"!89805 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !89802, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,92935,observation,text,"!90965 = distinct !DICompileUnit(language: DW_LANG_C11, file: !90966, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !90967, retainedTypes: !90968, globals: !92263, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,93138,observation,text,"!91168 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !91165, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,94236,observation,text,"!92266 = distinct !DICompileUnit(language: DW_LANG_C11, file: !92267, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !92268, retainedTypes: !92301, globals: !94856, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,94757,observation,text,"!92787 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !92784, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,96829,observation,text,"!94859 = distinct !DICompileUnit(language: DW_LANG_C11, file: !94860, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !94861, retainedTypes: !94888, globals: !97431, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,97336,observation,text,"!95366 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !95363, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,99408,observation,text,"!97438 = distinct !DICompileUnit(language: DW_LANG_C11, file: !97439, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !97440, retainedTypes: !97445, globals: !99446, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,99660,observation,text,"!97690 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !97687, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,101419,observation,text,"!99449 = distinct !DICompileUnit(language: DW_LANG_C11, file: !99450, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !99451, retainedTypes: !99458, globals: !102156, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,101780,observation,text,"!99810 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !99807, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,104133,observation,text,"!102163 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102164, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102165, retainedTypes: !102173, globals: !102179, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,104152,observation,text,"!102182 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102183, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102184, retainedTypes: !102185, globals: !102191, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,104166,observation,text,"!102196 = distinct !DICompileUnit(language: DW_LANG_C11, file: !102197, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !102198, retainedTypes: !102410, globals: !110044, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,104482,observation,text,"!102512 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !102509, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,105959,observation,text,"!103989 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !103162, file: !132, line: 100, baseType: !103990, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,106338,observation,text,"!104368 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !104279, file: !7819, line: 567, baseType: !104369, size: 320, offset: 2944)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,108464,observation,text,"!106494 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !106491, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,108609,observation,text,"!106639 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !106630, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,109460,observation,text,"!107490 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !107482, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,109477,observation,text,"!107507 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !107502, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,110520,observation,text,"!108550 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !108542, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,110639,observation,text,"!108669 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !108665, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,112018,observation,text,"!110048 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110049, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110050, retainedTypes: !110058, globals: !110059, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,112033,observation,text,"!110063 = distinct !DICompileUnit(language: DW_LANG_C11, file: !110064, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !110065, retainedTypes: !110066, globals: !111911, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,112366,observation,text,"!110396 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !110393, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,113887,observation,text,"!111917 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111918, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111919, retainedTypes: !111920, globals: !111921, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,113894,observation,text,"!111924 = distinct !DICompileUnit(language: DW_LANG_C11, file: !111925, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !111926, retainedTypes: !112124, globals: !118270, imports: !118273, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,114350,observation,text,"!112380 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !112377, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,115260,observation,text,"!113290 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !113089, file: !132, line: 100, baseType: !113291, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,116361,observation,text,"!114391 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !114388, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,116506,observation,text,"!114536 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !114527, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,117382,observation,text,"!115412 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !115404, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,117399,observation,text,"!115429 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !115424, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,120246,observation,text,"!118276 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118277, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118278, retainedTypes: !118288, globals: !118297, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,120401,observation,text,"!118431 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118432, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118433, retainedTypes: !118445, globals: !118561, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,120535,observation,text,"!118565 = distinct !DICompileUnit(language: DW_LANG_C11, file: !118566, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !118567, retainedTypes: !118568, globals: !121852, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,121197,observation,text,"!119227 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !119224, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,123199,observation,text,"!121229 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !121222, file: !132, line: 100, baseType: !121230, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,123828,observation,text,"!121858 = distinct !DICompileUnit(language: DW_LANG_C11, file: !121859, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !121860, retainedTypes: !121927, globals: !125296, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,124546,observation,text,"!122576 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !122573, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,125605,observation,text,"!123635 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !122401, file: !132, line: 100, baseType: !123636, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,127269,observation,text,"!125299 = distinct !DICompileUnit(language: DW_LANG_C11, file: !125300, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !125301, retainedTypes: !125302, globals: !128009, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,127854,observation,text,"!125884 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !125881, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,129787,observation,text,"!127817 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !127810, file: !132, line: 100, baseType: !127818, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,129983,observation,text,"!128013 = distinct !DICompileUnit(language: DW_LANG_C11, file: !128014, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !128015, retainedTypes: !137196, globals: !137511, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,130335,observation,text,"!128365 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !128356, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,131124,observation,text,"!129154 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129151, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,131587,observation,text,"!129617 = !DIDerivedType(tag: DW_TAG_member, name: ""skc_bypass_prot_mem"", scope: !129582, file: !129579, line: 183, baseType: !232, size: 1, offset: 159, flags: DIFlagBitField, extraData: i64 152)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,131947,observation,text,"!129977 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !129974, file: !16176, line: 79, baseType: !7, size: 32, offset: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,132228,observation,text,"!130258 = !DIDerivedType(tag: DW_TAG_member, name: ""res_failed"", scope: !130253, file: !130057, line: 123, baseType: !40, size: 64, offset: 192)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,132993,observation,text,"!131023 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !131020, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,133518,observation,text,"!131548 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !131540, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,133535,observation,text,"!131565 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !131560, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,133934,observation,text,"!131964 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""tcf_result"", file: !47418, line: 345, size: 128, elements: !131965)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,135389,observation,text,"!133419 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133410, file: !133297, line: 167, baseType: !21, size: 32, offset: 192)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,135424,observation,text,"!133454 = !DIDerivedType(tag: DW_TAG_member, name: ""bpf_bypass_getsockopt"", scope: !129626, file: !129579, line: 1333, baseType: !133455, size: 64, offset: 1152)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,135601,observation,text,"!133631 = !DIDerivedType(tag: DW_TAG_member, name: ""link_failure"", scope: !133595, file: !16583, line: 28, baseType: !130124, size: 64, offset: 576)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,135640,observation,text,"!133670 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !133584, file: !133585, line: 77, baseType: !2473, size: 16, offset: 768)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,135882,observation,text,"!133912 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !133904, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,136001,observation,text,"!134031 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !134027, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,137037,observation,text,"!135067 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !128981, file: !132, line: 100, baseType: !135068, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,138814,observation,text,"!136844 = !DIDerivedType(tag: DW_TAG_member, name: ""nospec_result"", scope: !136750, file: !128192, line: 614, baseType: !1507, size: 8, offset: 520)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,139484,observation,text,"!137514 = distinct !DICompileUnit(language: DW_LANG_C11, file: !137515, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !137516, retainedTypes: !137698, globals: !143645, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,139757,observation,text,"!137787 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !137784, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,140667,observation,text,"!138697 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !138496, file: !132, line: 100, baseType: !138698, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,141864,observation,text,"!139894 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !139891, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,142009,observation,text,"!140039 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !140030, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,142885,observation,text,"!140915 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !140907, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,142902,observation,text,"!140932 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !140927, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,145620,observation,text,"!143650 = distinct !DICompileUnit(language: DW_LANG_C11, file: !143651, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !143652, retainedTypes: !143905, globals: !150189, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,146431,observation,text,"!144461 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !144458, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,149132,observation,text,"!147162 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !147159, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,149277,observation,text,"!147307 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !147298, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,150128,observation,text,"!148158 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !148150, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,150145,observation,text,"!148175 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !148170, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,150581,observation,text,"!148611 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !144288, file: !132, line: 100, baseType: !148612, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,152162,observation,text,"!150192 = distinct !DICompileUnit(language: DW_LANG_C11, file: !150193, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !150194, retainedTypes: !150370, globals: !153830, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,152348,observation,text,"!150378 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !150372, file: !150362, line: 61, baseType: !21, size: 32, offset: 160)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,152443,observation,text,"!150473 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !150470, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,154449,observation,text,"!152479 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !152472, file: !132, line: 100, baseType: !152480, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,155752,observation,text,"!153782 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !153776, file: !150362, line: 50, baseType: !150385, size: 64, offset: 256)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,155803,observation,text,"!153833 = distinct !DICompileUnit(language: DW_LANG_C11, file: !153834, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !153835, retainedTypes: !161550, globals: !161873, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,156074,observation,text,"!154104 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !154101, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,157695,observation,text,"!155725 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !154912, file: !132, line: 100, baseType: !155726, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,158074,observation,text,"!156104 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !156015, file: !7819, line: 567, baseType: !156105, size: 320, offset: 2944)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,160267,observation,text,"!158297 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !158294, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,160412,observation,text,"!158442 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !158433, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,161263,observation,text,"!159293 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !159285, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,161280,observation,text,"!159310 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !159305, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,162213,observation,text,"!160243 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !160205, file: !64220, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,162500,observation,text,"!160530 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !160522, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,162615,observation,text,"!160645 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !160641, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,163519,observation,text,"!161549 = !DIEnumerator(name: ""fail"", value: 2)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,163854,observation,text,"!161884 = distinct !DICompileUnit(language: DW_LANG_C11, file: !161885, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !161886, retainedTypes: !162084, globals: !168756, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,164194,observation,text,"!162224 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !162221, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,165732,observation,text,"!163762 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !163016, file: !132, line: 100, baseType: !163763, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,167987,observation,text,"!166017 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !166014, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,168132,observation,text,"!166162 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !166153, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,168983,observation,text,"!167013 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !167005, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,169000,observation,text,"!167030 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !167025, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,169851,observation,text,"!167881 = !DIDerivedType(tag: DW_TAG_member, name: ""nr_balance_failed"", scope: !167843, file: !64220, line: 92, baseType: !7, size: 32, offset: 672)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,169941,observation,text,"!167971 = !DIDerivedType(tag: DW_TAG_member, name: ""rejected"", scope: !167964, file: !167936, line: 42, baseType: !51, size: 64, offset: 320)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,170743,observation,text,"!168773 = distinct !DICompileUnit(language: DW_LANG_C11, file: !168774, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !168775, retainedTypes: !168942, globals: !174836, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,171150,observation,text,"!169180 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !169177, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,172046,observation,text,"!170076 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !169875, file: !132, line: 100, baseType: !170077, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,175707,observation,text,"!173737 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !173734, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,175852,observation,text,"!173882 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !173873, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,176703,observation,text,"!174733 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !174725, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,176720,observation,text,"!174750 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !174745, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,176809,observation,text,"!174839 = distinct !DICompileUnit(language: DW_LANG_C11, file: !174840, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !174841, retainedTypes: !174858, globals: !176097, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,176933,observation,text,"!174963 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !174960, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,177182,observation,text,"!175212 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !175207, file: !174843, line: 342, baseType: !40, size: 64, offset: 256)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,178070,observation,text,"!176100 = distinct !DICompileUnit(language: DW_LANG_C11, file: !176101, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !176102, retainedTypes: !176276, globals: !182580, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,178379,observation,text,"!176409 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !176406, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,179289,observation,text,"!177319 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !177118, file: !132, line: 100, baseType: !177320, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,180900,observation,text,"!178930 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !178927, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,181045,observation,text,"!179075 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !179066, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,181921,observation,text,"!179951 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !179943, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,181938,observation,text,"!179968 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !179963, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,184554,observation,text,"!182584 = distinct !DICompileUnit(language: DW_LANG_C11, file: !182585, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !182586, retainedTypes: !182595, globals: !185863, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,185137,observation,text,"!183167 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !183164, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,187626,observation,text,"!185656 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !185649, file: !132, line: 100, baseType: !185657, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,188271,observation,text,"!186301 = distinct !DICompileUnit(language: DW_LANG_C11, file: !186302, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !186303, retainedTypes: !186470, globals: !192467, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,189081,observation,text,"!187111 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !187108, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,191548,observation,text,"!189578 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !189575, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,191693,observation,text,"!189723 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !189714, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,192544,observation,text,"!190574 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !190566, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,192561,observation,text,"!190591 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !190586, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,192958,observation,text,"!190988 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !190981, file: !132, line: 100, baseType: !190989, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,194468,observation,text,"!192498 = distinct !DICompileUnit(language: DW_LANG_C11, file: !192499, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !192500, retainedTypes: !192678, globals: !198713, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,194858,observation,text,"!192888 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !192885, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,195677,observation,text,"!193707 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !193506, file: !132, line: 100, baseType: !193708, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,196822,observation,text,"!194852 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !194849, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,196967,observation,text,"!194997 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !194988, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,197843,observation,text,"!195873 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !195865, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,197860,observation,text,"!195890 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !195885, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,200689,observation,text,"!198719 = distinct !DICompileUnit(language: DW_LANG_C11, file: !198720, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !198721, retainedTypes: !198898, globals: !202183, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,201688,observation,text,"!199718 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !199715, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,203529,observation,text,"!201559 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !201552, file: !132, line: 100, baseType: !201560, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,204156,observation,text,"!202186 = distinct !DICompileUnit(language: DW_LANG_C11, file: !202187, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !202188, retainedTypes: !202363, globals: !208305, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,204769,observation,text,"!202799 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !202796, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,204914,observation,text,"!202944 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !202935, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,205654,observation,text,"!203684 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !203681, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,207935,observation,text,"!205965 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !203532, file: !132, line: 100, baseType: !205966, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,210186,observation,text,"!208216 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !208208, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,210203,observation,text,"!208233 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !208228, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,210278,observation,text,"!208308 = distinct !DICompileUnit(language: DW_LANG_C11, file: !208309, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !208310, retainedTypes: !208321, globals: !211831, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,210619,observation,text,"!208649 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !208646, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,213661,observation,text,"!211691 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !208470, file: !132, line: 100, baseType: !211692, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,213806,observation,text,"!211836 = distinct !DICompileUnit(language: DW_LANG_C11, file: !211837, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !211838, retainedTypes: !212005, globals: !217985, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,214075,observation,text,"!212105 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !212102, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,214985,observation,text,"!213015 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !212814, file: !132, line: 100, baseType: !213016, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,216139,observation,text,"!214169 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !214166, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,216284,observation,text,"!214314 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !214305, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,217160,observation,text,"!215190 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !215182, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,217177,observation,text,"!215207 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !215202, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,219958,observation,text,"!217988 = distinct !DICompileUnit(language: DW_LANG_C11, file: !217989, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !217990, retainedTypes: !218217, globals: !224783, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,220359,observation,text,"!218389 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !218386, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,221252,observation,text,"!219282 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !219081, file: !132, line: 100, baseType: !219283, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,222567,observation,text,"!220597 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !220594, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,222712,observation,text,"!220742 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !220733, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,223569,observation,text,"!221599 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !221591, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,223586,observation,text,"!221616 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !221611, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,226774,observation,text,"!224804 = distinct !DICompileUnit(language: DW_LANG_C11, file: !224805, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !224806, retainedTypes: !225106, globals: !231581, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,227028,observation,text,"!225058 = !DIEnumerator(name: ""TP_ERR_FAIL_REG_PROBE"", value: 55)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,227711,observation,text,"!225741 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !225738, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,230403,observation,text,"!228433 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !228430, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,230548,observation,text,"!228578 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !228569, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,231399,observation,text,"!229429 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !229421, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,231416,observation,text,"!229446 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !229441, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,231662,observation,text,"!229692 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !225568, file: !132, line: 100, baseType: !229693, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,233554,observation,text,"!231584 = distinct !DICompileUnit(language: DW_LANG_C11, file: !231585, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !231586, retainedTypes: !231792, globals: !238258, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,233948,observation,text,"!231978 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !231975, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,234840,observation,text,"!232870 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !232659, file: !132, line: 100, baseType: !232871, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,235411,observation,text,"!233441 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !233351, file: !7819, line: 567, baseType: !231876, size: 320, offset: 2944)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,236713,observation,text,"!234743 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !234740, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,236858,observation,text,"!234888 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !234879, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,237734,observation,text,"!235764 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !235756, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,237751,observation,text,"!235781 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !235776, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,238893,observation,text,"!236923 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14323, line: 54, size: 128, elements: !236924)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,240232,observation,text,"!238262 = distinct !DICompileUnit(language: DW_LANG_C11, file: !238263, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !238264, retainedTypes: !238461, globals: !242419, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,241003,observation,text,"!239033 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !239030, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,242256,observation,text,"!240286 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !238864, file: !132, line: 100, baseType: !240287, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,244393,observation,text,"!242423 = distinct !DICompileUnit(language: DW_LANG_C11, file: !242424, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !242425, retainedTypes: !242598, globals: !249020, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,245235,observation,text,"!243265 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !243262, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,245939,observation,text,"!243969 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !243754, file: !132, line: 100, baseType: !243970, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,248303,observation,text,"!246333 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !246330, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,248448,observation,text,"!246478 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !246469, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,249299,observation,text,"!247329 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !247321, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,249316,observation,text,"!247346 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !247341, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,250726,observation,text,"!248756 = !DIDerivedType(tag: DW_TAG_member, name: ""kswapd_failures"", scope: !248728, file: !35400, line: 1530, baseType: !242454, size: 32, offset: 31424)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,250994,observation,text,"!249024 = distinct !DICompileUnit(language: DW_LANG_C11, file: !249025, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !249026, retainedTypes: !249244, globals: !255700, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,251781,observation,text,"!249811 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !249808, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,254436,observation,text,"!252466 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !252463, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,254581,observation,text,"!252611 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !252602, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,255438,observation,text,"!253468 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !253460, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,255455,observation,text,"!253485 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !253480, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,255940,observation,text,"!253970 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !249638, file: !132, line: 100, baseType: !253971, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,257674,observation,text,"!255704 = distinct !DICompileUnit(language: DW_LANG_C11, file: !255705, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !255706, retainedTypes: !255921, globals: !259869, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,258441,observation,text,"!256471 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !256468, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,260768,observation,text,"!258798 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !256308, file: !132, line: 100, baseType: !258799, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,261842,observation,text,"!259872 = distinct !DICompileUnit(language: DW_LANG_C11, file: !259873, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !259874, retainedTypes: !110058, globals: !260041, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,262611,observation,text,"!260641 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !260638, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,264809,observation,text,"!262839 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !262836, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,264954,observation,text,"!262984 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !262975, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,265858,observation,text,"!263888 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !263880, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,265875,observation,text,"!263905 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !263900, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,266367,observation,text,"!264397 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !260468, file: !132, line: 100, baseType: !264398, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,267932,observation,text,"!265962 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14323, line: 54, size: 128, elements: !265963)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,267975,observation,text,"!266005 = distinct !DICompileUnit(language: DW_LANG_C11, file: !266006, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !266007, retainedTypes: !266222, globals: !272563, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,268753,observation,text,"!266783 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !266780, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,269368,observation,text,"!267398 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !14323, line: 54, size: 128, elements: !267399)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,271881,observation,text,"!269911 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !269908, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,272026,observation,text,"!270056 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !270047, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,272893,observation,text,"!270923 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !270915, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,272910,observation,text,"!270940 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !270935, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,273392,observation,text,"!271422 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !266620, file: !132, line: 100, baseType: !271423, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,274544,observation,text,"!272574 = distinct !DICompileUnit(language: DW_LANG_C11, file: !272575, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !272576, retainedTypes: !272577, globals: !275259, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,275010,observation,text,"!273040 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !273037, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,277232,observation,text,"!275262 = distinct !DICompileUnit(language: DW_LANG_C11, file: !275263, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !275264, retainedTypes: !275458, globals: !281600, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,278053,observation,text,"!276083 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276080, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,278660,observation,text,"!276690 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !276682, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,278779,observation,text,"!276809 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !276805, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,279406,observation,text,"!277436 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !277433, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,279551,observation,text,"!277581 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !277572, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,280455,observation,text,"!278485 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !278477, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,280472,observation,text,"!278502 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !278497, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,282429,observation,text,"!280459 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !275924, file: !132, line: 100, baseType: !280460, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,283573,observation,text,"!281603 = distinct !DICompileUnit(language: DW_LANG_C11, file: !281604, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !281605, retainedTypes: !281792, globals: !288051, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,284410,observation,text,"!282440 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !282437, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,285030,observation,text,"!283060 = !DIDerivedType(tag: DW_TAG_member, name: ""sysctl_bypass_prot_mem"", scope: !283052, file: !9184, line: 20, baseType: !228, size: 8, offset: 176)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,285149,observation,text,"!283179 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !283175, file: !9348, line: 17, baseType: !21, size: 32, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,285776,observation,text,"!283806 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !283803, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,285921,observation,text,"!283951 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !283942, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,286825,observation,text,"!284855 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !284847, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,286842,observation,text,"!284872 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !284867, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,288817,observation,text,"!286847 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !282285, file: !132, line: 100, baseType: !286848, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,290026,observation,text,"!288056 = distinct !DICompileUnit(language: DW_LANG_C11, file: !288057, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !288058, retainedTypes: !288225, globals: !292738, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,290768,observation,text,"!288798 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !288795, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,293053,observation,text,"!291083 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !288625, file: !132, line: 100, baseType: !291084, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,294711,observation,text,"!292741 = distinct !DICompileUnit(language: DW_LANG_C11, file: !292742, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !292743, retainedTypes: !292917, globals: !296977, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,295754,observation,text,"!293784 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !293781, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,296956,observation,text,"!294986 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !293629, file: !132, line: 100, baseType: !294987, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,298952,observation,text,"!296982 = distinct !DICompileUnit(language: DW_LANG_C11, file: !296983, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !296984, retainedTypes: !297164, globals: !300946, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,299717,observation,text,"!297747 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !297744, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,301037,observation,text,"!299067 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !297574, file: !132, line: 100, baseType: !299068, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,302919,observation,text,"!300949 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300950, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !300951, globals: !300956, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,302950,observation,text,"!300980 = distinct !DICompileUnit(language: DW_LANG_C11, file: !300981, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !300982, retainedTypes: !301114, globals: !301296, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,303023,observation,text,"!301053 = !DIEnumerator(name: ""ZSTD_error_dictionaryCreation_failed"", value: 34)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,303045,observation,text,"!301075 = !DIEnumerator(name: ""ZSTD_error_sequenceProducer_failed"", value: 106)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,303270,observation,text,"!301300 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301301, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301302, retainedTypes: !301333, globals: !301351, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,303324,observation,text,"!301354 = distinct !DICompileUnit(language: DW_LANG_C11, file: !301355, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !301356, retainedTypes: !301394, globals: !303452, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,303785,observation,text,"!301815 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !301812, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,305433,observation,text,"!303463 = distinct !DICompileUnit(language: DW_LANG_C11, file: !303464, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !303465, retainedTypes: !303476, globals: !305779, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,305814,observation,text,"!303844 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !303841, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,307754,observation,text,"!305784 = distinct !DICompileUnit(language: DW_LANG_C11, file: !305785, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !305786, retainedTypes: !305787, globals: !308203, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,308245,observation,text,"!306275 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !306272, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,310179,observation,text,"!308209 = distinct !DICompileUnit(language: DW_LANG_C11, file: !308210, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !308211, retainedTypes: !308226, globals: !312478, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,310911,observation,text,"!308941 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !308938, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,313281,observation,text,"!311311 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !311304, file: !132, line: 100, baseType: !311312, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,314455,observation,text,"!312485 = distinct !DICompileUnit(language: DW_LANG_C11, file: !312486, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !312487, retainedTypes: !316341, globals: !316345, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,315180,observation,text,"!313210 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !313207, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,318324,observation,text,"!316354 = distinct !DICompileUnit(language: DW_LANG_C11, file: !316355, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !316356, retainedTypes: !316357, globals: !320255, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,319040,observation,text,"!317070 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !317067, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,322234,observation,text,"!320264 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320265, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320266, retainedTypes: !110058, globals: !320267, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,322241,observation,text,"!320271 = distinct !DICompileUnit(language: DW_LANG_C11, file: !320272, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !320273, retainedTypes: !320274, globals: !324248, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,322966,observation,text,"!320996 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !320993, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,325621,observation,text,"!323651 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !323644, file: !132, line: 100, baseType: !323652, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,326225,observation,text,"!324255 = distinct !DICompileUnit(language: DW_LANG_C11, file: !324256, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !324257, retainedTypes: !324424, globals: !328905, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,327088,observation,text,"!325118 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !325115, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,327775,observation,text,"!325805 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !325607, file: !132, line: 100, baseType: !325806, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,330878,observation,text,"!328908 = distinct !DICompileUnit(language: DW_LANG_C11, file: !328909, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !328910, retainedTypes: !328911, globals: !332861, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,331750,observation,text,"!329780 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !329777, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,334003,observation,text,"!332033 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !331885, file: !132, line: 100, baseType: !332034, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,334834,observation,text,"!332864 = distinct !DICompileUnit(language: DW_LANG_C11, file: !332865, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !332866, retainedTypes: !332867, globals: !336784, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,334946,observation,text,"!332976 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !332973, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,336615,observation,text,"!334645 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !334446, file: !132, line: 100, baseType: !334646, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,338757,observation,text,"!336787 = distinct !DICompileUnit(language: DW_LANG_C11, file: !336788, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !336789, retainedTypes: !336790, globals: !341057, imports: !341065, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,339419,observation,text,"!337449 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !337446, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,342095,observation,text,"!340125 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !340118, file: !132, line: 100, baseType: !340126, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,343039,observation,text,"!341069 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341070, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341071, retainedTypes: !341072, globals: !341085, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,343058,observation,text,"!341088 = distinct !DICompileUnit(language: DW_LANG_C11, file: !341089, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !341090, retainedTypes: !341283, globals: !345822, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,343929,observation,text,"!341959 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !341956, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,345663,observation,text,"!343693 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !343686, file: !132, line: 100, baseType: !343694, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347801,observation,text,"!345831 = distinct !DICompileUnit(language: DW_LANG_C11, file: !345832, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !345833, retainedTypes: !345904, globals: !350709, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347838,observation,text,"!345868 = !DICompositeType(tag: DW_TAG_enumeration_type, name: ""dmaengine_tx_result"", file: !345835, line: 545, baseType: !7, size: 32, elements: !345869)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347841,observation,text,"!345871 = !DIEnumerator(name: ""DMA_TRANS_READ_FAILED"", value: 1)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347842,observation,text,"!345872 = !DIEnumerator(name: ""DMA_TRANS_WRITE_FAILED"", value: 2)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347846,observation,text,"!345876 = !DIEnumerator(name: ""SUM_CHECK_P_RESULT"", value: 1)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,347847,observation,text,"!345877 = !DIEnumerator(name: ""SUM_CHECK_Q_RESULT"", value: 2)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,348585,observation,text,"!346615 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !346612, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,351393,observation,text,"!349423 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !349416, file: !132, line: 100, baseType: !349424, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,352394,observation,text,"!350424 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !350407, file: !345835, line: 622, baseType: !350425, size: 64, offset: 384)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,352395,observation,text,"!350425 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345835, line: 557, baseType: !350426)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,352401,observation,text,"!350431 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345835, line: 552, size: 64, elements: !350432)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,352403,observation,text,"!350433 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !350431, file: !345835, line: 553, baseType: !345868, size: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,352682,observation,text,"!350712 = distinct !DICompileUnit(language: DW_LANG_C11, file: !350713, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !350714, retainedTypes: !350715, globals: !355475, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,353396,observation,text,"!351426 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !351423, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,355707,observation,text,"!353737 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !353730, file: !132, line: 100, baseType: !353738, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,357175,observation,text,"!355205 = !DIDerivedType(tag: DW_TAG_member, name: ""callback_result"", scope: !355190, file: !345835, line: 622, baseType: !355206, size: 64, offset: 384)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,357176,observation,text,"!355206 = !DIDerivedType(tag: DW_TAG_typedef, name: ""dma_async_tx_callback_result"", file: !345835, line: 557, baseType: !355207)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,357182,observation,text,"!355212 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""dmaengine_result"", file: !345835, line: 552, size: 64, elements: !355213)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,357184,observation,text,"!355214 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !355212, file: !345835, line: 553, baseType: !345868, size: 32)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,357454,observation,text,"!355484 = distinct !DICompileUnit(language: DW_LANG_C11, file: !355485, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !355486, retainedTypes: !355487, globals: !359272, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,358116,observation,text,"!356146 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !356143, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,359558,observation,text,"!357588 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !357392, file: !132, line: 100, baseType: !357589, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,361245,observation,text,"!359275 = distinct !DICompileUnit(language: DW_LANG_C11, file: !359276, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !359277, retainedTypes: !359286, globals: !361287, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,361613,observation,text,"!359643 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !359640, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,363261,observation,text,"!361291 = distinct !DICompileUnit(language: DW_LANG_C11, file: !361292, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !361293, retainedTypes: !361472, globals: !365401, imports: !365408, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,363998,observation,text,"!362028 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !362025, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,365518,observation,text,"!363548 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !361855, file: !132, line: 100, baseType: !363549, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,367375,observation,text,"!365405 = distinct !DIGlobalVariable(name: ""i8042_bypass_aux_irq_test"", scope: !361291, file: !361461, line: 135, type: !1507, isLocal: true, isDefinition: true)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,367392,observation,text,"!365422 = distinct !DICompileUnit(language: DW_LANG_C11, file: !365423, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !365424, retainedTypes: !365425, globals: !369310, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,368102,observation,text,"!366132 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !366129, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,371283,observation,text,"!369313 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369314, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369315, retainedTypes: !369322, globals: !369323, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,371296,observation,text,"!369326 = distinct !DICompileUnit(language: DW_LANG_C11, file: !369327, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !369328, retainedTypes: !369335, globals: !373084, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,372284,observation,text,"!370314 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !370311, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,375061,observation,text,"!373091 = distinct !DICompileUnit(language: DW_LANG_C11, file: !373092, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !373093, retainedTypes: !373094, globals: !376719, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,376016,observation,text,"!374046 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !374043, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,378692,observation,text,"!376722 = distinct !DICompileUnit(language: DW_LANG_C11, file: !376723, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !376724, retainedTypes: !376752, globals: !380600, imports: !380603, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,379549,observation,text,"!377579 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !377576, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,382577,observation,text,"!380607 = distinct !DICompileUnit(language: DW_LANG_C11, file: !380608, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !380609, retainedTypes: !380826, globals: !384821, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,383528,observation,text,"!381558 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !381555, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,384631,observation,text,"!382661 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !382508, file: !132, line: 100, baseType: !382662, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,386799,observation,text,"!384829 = distinct !DICompileUnit(language: DW_LANG_C11, file: !384830, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !384831, retainedTypes: !384962, globals: !387137, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,386920,observation,text,"!384950 = !DIEnumerator(name: ""THERMAL_TRIP_PASSIVE"", value: 1)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,387304,observation,text,"!385334 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !385331, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,389110,observation,text,"!387140 = distinct !DICompileUnit(language: DW_LANG_C11, file: !387141, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !387142, retainedTypes: !387160, globals: !389176, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,389129,observation,text,"!387159 = !DIEnumerator(name: ""POWER_SUPPLY_CHARGE_TYPE_BYPASS"", value: 8)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,389501,observation,text,"!387531 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !387528, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,391149,observation,text,"!389179 = distinct !DICompileUnit(language: DW_LANG_C11, file: !389180, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !389181, retainedTypes: !389371, globals: !395743, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,391988,observation,text,"!390018 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !390015, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,392678,observation,text,"!390708 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !390507, file: !132, line: 100, baseType: !390709, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,394619,observation,text,"!392649 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !392646, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,394764,observation,text,"!392794 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !392785, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,395615,observation,text,"!393645 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !393637, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,395632,observation,text,"!393662 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !393657, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,397716,observation,text,"!395746 = distinct !DICompileUnit(language: DW_LANG_C11, file: !395747, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !395748, retainedTypes: !395749, globals: !397895, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,398055,observation,text,"!396085 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !396082, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,399868,observation,text,"!397898 = distinct !DICompileUnit(language: DW_LANG_C11, file: !397899, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !397900, retainedTypes: !398067, globals: !404327, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,400650,observation,text,"!398680 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !398677, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,403420,observation,text,"!401450 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !401447, file: !543, line: 1797, baseType: !39, size: 64, offset: 64)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,403565,observation,text,"!401595 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !401586, file: !444, line: 1720, baseType: !1136, size: 32, offset: 288)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,404416,observation,text,"!402446 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !402438, file: !543, line: 1318, baseType: !1507, size: 8, offset: 392)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,404433,observation,text,"!402463 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !402458, file: !543, line: 1787, baseType: !1507, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,404864,observation,text,"!402894 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !398507, file: !132, line: 100, baseType: !402895, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,406300,observation,text,"!404330 = distinct !DICompileUnit(language: DW_LANG_C11, file: !404331, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !404332, retainedTypes: !404333, globals: !406443, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,406632,observation,text,"!404662 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !404659, file: !1684, line: 625, baseType: !40, size: 64, offset: 128)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408418,observation,text,"!406448 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406449, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !110058, globals: !1454, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408420,observation,text,"!406450 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406451, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !406452, retainedTypes: !406456, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408427,observation,text,"!406457 = distinct !DICompileUnit(language: DW_LANG_C11, file: !406458, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !406452, splitDebugInlining: false, nameTableKind: None)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408432,observation,text,"!406462 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408797,observation,text,"!406827 = !DILocalVariable(name: ""error"", scope: !406808, file: !406789, line: 47, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408798,observation,text,"!406828 = !DILocalVariable(name: ""result"", scope: !406808, file: !406789, line: 49, type: !188)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408883,observation,text,"!406913 = !DILocalVariable(name: ""error"", scope: !406899, file: !406789, line: 62, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408884,observation,text,"!406914 = !DILocalVariable(name: ""result"", scope: !406899, file: !406789, line: 64, type: !188)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408939,observation,text,"!406969 = !DILocalVariable(name: ""error"", scope: !406962, file: !406789, line: 75, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,408974,observation,text,"!407004 = !DILocalVariable(name: ""error"", scope: !406996, file: !406789, line: 86, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409014,observation,text,"!407044 = !DILocalVariable(name: ""error"", scope: !407034, file: !406789, line: 101, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409070,observation,text,"!407100 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !407092, file: !406454, line: 20, baseType: !21, size: 32, offset: 320)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409209,observation,text,"!407239 = !DILocalVariable(name: ""error"", scope: !407224, file: !25, line: 132, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409226,observation,text,"!407256 = !DILocalVariable(name: ""error"", scope: !407251, file: !406789, line: 75, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409262,observation,text,"!407292 = !DILocalVariable(name: ""error"", scope: !407286, file: !406789, line: 86, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409319,observation,text,"!407349 = !DILocalVariable(name: ""error"", scope: !407341, file: !406789, line: 101, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409506,observation,text,"!407536 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !407530, file: !25, line: 8, baseType: !21, size: 32, offset: 192)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409654,observation,text,"!407684 = !DILocalVariable(name: ""result"", scope: !407685, file: !25, line: 22, type: !188)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409686,observation,text,"!407716 = !DILocalVariable(name: ""error"", scope: !407709, file: !406789, line: 62, type: !21)"
+rt-admission-closure-20261012-03/boundary-ir.log.gz,409687,observation,text,"!407717 = !DILocalVariable(name: ""result"", scope: !407709, file: !406789, line: 64, type: !188)"
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/optimize.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/memory.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/bounds.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/cttz.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/returns.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/offsets.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/loop-counts.so"","
+rt-admission-closure-20261012-03/lower-optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-admission-closure-20261012-03/lower-assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"","
+rt-admission-closure-20261012-03/lower-assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-admission-closure-20261012-03/lower-memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/memory-lowering.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-memory-lowering.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"","
+rt-admission-closure-20261012-03/lower-memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-admission-closure-20261012-03/keep-provider.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,globaldce,verify"", ""-internalize-public-api-list=minmax_running_min,ebpfos_execution_begin,ebpfos_execution_change,ebpfos_execution_snapshot,ebpfos_execution_begin_bound,ebpfos_execution_close,ebpfos_execution_reopen,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/unit.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/keep-provider.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/keep-provider.log.gz,1,field,passes,"internalize,globaldce,verify"","
+rt-admission-closure-20261012-03/keep-provider.log.gz,1,field,internalize-public-api-list,"minmax_running_min,ebpfos_execution_begin,ebpfos_execution_change,ebpfos_execution_snapshot,ebpfos_execution_begin_bound,ebpfos_execution_close,ebpfos_execution_reopen,ebpfos_drain_begin,ebpfos_drain_consider,ebpfos_drain_finish"","
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler_run,results/rt-boundary-records-20261012-01
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-admission-closure-20261012-03/context.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages.length,7
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][0],idioms
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][1].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][1][0],sections
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][1][1],clamp
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][1][2],fences
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1][0],assembly
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1][1].length,2
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1][1][0],kop-bindings
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1][1][1],assembly
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][0],optimize
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1].length,6
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][0],memory
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][1],bounds
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][2],cttz
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][3],returns
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][4],offsets
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][1][5],loop-counts
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[3].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[3][0],memory-lowering
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[3][1].length,1
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[3][1][0],assembly
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[3][2],p-x86-memory-lower
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][0],refine
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1].length,8
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][0],induction
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][1],loop-counts
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][2],scaled
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][3],rounded
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][4],identities
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][5],roundtrips
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][6],tables
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][1][7],scalar-switches
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][0],types
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1].length,6
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][0],types
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][1],abi
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][2],arg-packets
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][3],subprograms
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][4],fences
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][1][5],wide-integers
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[6].length,3
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[6][0],assembly-requirements
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[6][1].length,1
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[6][1][0],assembly
+rt-admission-closure-20261012-03/context.json.gz,0,json,stages[6][2],"p-x86-require-lowered,verify"
+rt-admission-closure-20261012-03/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-admission-closure-20261012-03/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-admission-closure-20261012-03/context.json.gz,0,json,source_run,results/rt-boundary-records-20261012-06
+rt-admission-closure-20261012-03/context.json.gz,0,json,admission,true
+rt-admission-closure-20261012-03/context.json.gz,0,json,scope,"Compiled admission closure, pre-entry refusal and post-drain abort; no code switch."
+rt-admission-closure-20261012-03/lower-types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/types.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-types.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/types.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/abi.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/arg-packets.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/subprograms.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/fences.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/wide-integers.so"","
+rt-admission-closure-20261012-03/lower-types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-admission-closure-20261012-03/lower-types.log.gz,3,observation,text,"{""call_parameters"":19,""container_relations"":0,""field_accesses"":14,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":14,""prototypes"":0,""read_chain_loads"":25,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,call_parameters,19
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,container_relations,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,field_accesses,14
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,forward_enums,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,global_storage_roots,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,import_prototypes,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,pointer_values,14
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,prototypes,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,read_chain_loads,25
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-admission-closure-20261012-03/lower-types.log.gz,3,json_log_field,user_address_copies,0
+rt-admission-closure-20261012-03/prepare-tool.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fPIC"", ""-shared"", ""/workspaces/repository/tools/componentizer/component_link/elf_prepare.cpp"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/prepare.so""], ""rc"": 0}"
+rt-admission-closure-20261012-03/prepare-tool.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/prepare-tool.log.gz,1,field,std,"c++17"","
+rt-admission-closure-20261012-03/prepare-tool.log.gz,1,field,std,"c++17"","
+rt-admission-closure-20261012-03/lower-assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/assembly.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-assembly.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/kop-bindings.so"","
+rt-admission-closure-20261012-03/lower-assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/assembly.so"","
+rt-admission-closure-20261012-03/lower-assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv.length,16
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[1],-enable-kvm
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[2],-cpu
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[3],host
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[4],-smp
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[5],4
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[6],-m
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[7],1024
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[8],-kernel
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[10],-initrd
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-guest/initramfs.gz
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[12],-append
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[14],-nographic
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,argv[15],-no-reboot
+rt-admission-closure-20261012-03/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-admission-closure-20261012-03/fixture-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DRT_ADMISSION_TEST"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/boundary_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/fixture-source.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/fixture-source.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/scalar-switches.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/refine.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/induction.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/loop-counts.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/scaled.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/rounded.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/identities.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/roundtrips.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/tables.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/compiler/scalar-switches.so"","
+rt-admission-closure-20261012-03/lower-refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"","
+rt-admission-closure-20261012-03/control.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-pthread"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/rt-component-runtime/admission_control.cpp"", ""/workspaces/repository/tools/componentizer/component_link/loaded_exports.cpp"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-source.o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-execution.o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-drain.o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-fixture.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/control""], ""rc"": 0}"
+rt-admission-closure-20261012-03/control.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-admission-closure-20261012-03/native-serial.log.gz,135,observation,text,PROTO_RESULTS_END
+rt-admission-closure-20261012-03/boundary-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/boundary-disassembly.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/prepare-boundary.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-admission-closure-20261012-03/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary-prepared.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/prepare-boundary.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/prepare-boundary.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-admission-closure-20261012-03/work/prepare.so"","
+rt-admission-closure-20261012-03/prepare-boundary.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-admission-closure-20261012-03/native-fixture.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-DRT_ADMISSION_TEST"", ""-DRT_BOUNDARY_NATIVE"", ""-Drt_boundary_data=native_boundary_data"", ""-Drt_boundary_worker=native_boundary_worker"", ""-Drt_boundary_control=native_boundary_control"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/boundary_fixture.c"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/native-fixture.o""], ""rc"": 0}"
+rt-admission-closure-20261012-03/native-fixture.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/native-fixture.log.gz,1,field,Drt_boundary_data,"native_boundary_data"","
+rt-admission-closure-20261012-03/native-fixture.log.gz,1,field,Drt_boundary_worker,"native_boundary_worker"","
+rt-admission-closure-20261012-03/native-fixture.log.gz,1,field,Drt_boundary_control,"native_boundary_control"","
+rt-admission-closure-20261012-03/failure.log.gz,3,observation,text,if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
+rt-admission-closure-20261012-03/failure.log.gz,5,observation,text,RuntimeError: native controller failed
+rt-admission-closure-20261012-03/assemble-boundary-closure.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/unit.bc"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/fixture-source.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/boundary-source.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/assemble-boundary-closure.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/link-provider.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/source.bc"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/execution.bc"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/drain.bc"", ""-o"", ""/workspaces/repository/results/rt-admission-closure-20261012-03/work/linked.bc""], ""rc"": 0}"
+rt-admission-closure-20261012-03/link-provider.log.gz,1,json_log_field,rc,0
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,rows,241
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns.length,22
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[0],column_1
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[1],column_2
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[2],column_3
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[3],column_4
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[4],column_5
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[5],column_6
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[6],column_7
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[7],column_8
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[8],column_9
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[9],column_10
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[10],column_11
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[11],column_12
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[12],column_13
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[13],column_14
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[14],column_15
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[15],column_16
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[16],column_17
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[17],column_18
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[18],column_19
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[19],column_20
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[20],column_21
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,columns[21],column_22
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,malformed_rows,0
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,header_recognized,false
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,preface.length,0
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,schema_known,false
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,schema_source,unknown
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,outcomes.length,0
+rt-admission-closure-20261012-03/native/cases.csv.gz,0,json,small_rows.length,241
+rt-admission-closure-20261012-03/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+rt-admission-closure-20261012-03/native/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-admission-closure-20261012-03/native/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,rows,9
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,columns.length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,columns[0],column_1
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,columns[1],column_2
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,columns[2],column_3
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,columns[3],column_4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,malformed_rows,0
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,header_recognized,false
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,preface.length,0
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,schema_known,false
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,schema_source,unknown
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,outcomes.length,0
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows.length,9
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[0].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[0][0],trial
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[0][1],close_ns
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[0][2],release_join_scan_ns
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[0][3],reopen_ns
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[1].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[1][0],0
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[1][1],260
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[1][2],1868762
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[1][3],80
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[2].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[2][0],1
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[2][1],110
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[2][2],253847
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[2][3],70
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[3].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[3][0],2
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[3][1],390
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[3][2],237975
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[3][3],80
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[4].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[4][0],3
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[4][1],290
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[4][2],208343
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[4][3],80
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[5].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[5][0],4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[5][1],370
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[5][2],216014
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[5][3],70
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[6].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[6][0],5
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[6][1],270
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[6][2],130838
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[6][3],151
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[7].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[7][0],6
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[7][1],320
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[7][2],236495
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[7][3],260
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[8].length,4
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[8][0],7
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[8][1],270
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[8][2],133328
+rt-admission-closure-20261012-03/native/timings.csv.gz,0,json,small_rows[8][3],200
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,rows,2
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns.length,6
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[0],column_1
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[1],column_2
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[2],column_3
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[3],column_4
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[4],column_5
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,columns[5],column_6
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,malformed_rows,0
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,header_recognized,false
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,preface.length,0
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,schema_known,false
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,schema_source,unknown
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,outcomes.length,0
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows.length,2
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0].length,6
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][0],trials
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][1],snapshots
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][2],source_calls
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][3],denied_entries
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][4],stale_aborts
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[0][5],failures
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1].length,6
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][0],8
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][1],240
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][2],48
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][3],520
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][4],8
+rt-admission-closure-20261012-03/native/verdict.csv.gz,0,json,small_rows[1][5],9
+rt-admission-closure-20261012-03:artifact-counts,0,json,regular_files,58
+rt-admission-closure-20261012-03:artifact-counts,0,json,member_bytes,97227700
+rt-admission-closure-20261012-03:artifact-counts,0,json,extensions..gz,58

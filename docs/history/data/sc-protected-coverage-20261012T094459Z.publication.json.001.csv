@@ -1,0 +1,81 @@
+member,line_in_preview,record,key,value
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,commit,1d1e92e29693e04dbda11034a18df0c2d7983f21
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,paths.tools/componentizer/static_calls/test_object_types.cpp,58af8dc940f3eaa2b235c3a22303e1c93ef70c0878ed1991c79b5debd2fe2620
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,paths.docs/lessons/invalid-inline-assembly-fixture.md,855018fcd337d0cc1e4f1fdad7cc1598f83c85810a74b2544132dc83966dbddf
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,paths.experiments/sc-static-calls/PRIORITY.md,2462d21879cb2e0b1624bf2a74855060aa90f217249e96d51928009e36af3c5d
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,paths.experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md,0f604d6cbf65288bdb3096331971fb21170e620ec232dcfaa90ca0df9629ae53
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,paths.experiments/sc-static-calls/protected-control-schema-20261012.csv,a0390466ad0d8a8a3891461b0a5b6e76f011a30a7f9d2fa7f32edd636c69bd17
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands.length,5
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv.length,9
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[0],git
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[1],diff
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[2],--check
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[3],--
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[4],tools/componentizer/static_calls/test_object_types.cpp
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[5],docs/lessons/invalid-inline-assembly-fixture.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[6],experiments/sc-static-calls/PRIORITY.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[7],experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].argv[8],experiments/sc-static-calls/protected-control-schema-20261012.csv
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].rc,0
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[0].output,
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv.length,8
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[0],git
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[1],add
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[2],--
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[3],tools/componentizer/static_calls/test_object_types.cpp
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[4],docs/lessons/invalid-inline-assembly-fixture.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[5],experiments/sc-static-calls/PRIORITY.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[6],experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].argv[7],experiments/sc-static-calls/protected-control-schema-20261012.csv
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].rc,0
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[1].output,
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv.length,10
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[0],git
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[1],diff
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[2],--cached
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[3],--check
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[4],--
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[5],tools/componentizer/static_calls/test_object_types.cpp
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[6],docs/lessons/invalid-inline-assembly-fixture.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[7],experiments/sc-static-calls/PRIORITY.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[8],experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].argv[9],experiments/sc-static-calls/protected-control-schema-20261012.csv
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].rc,0
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[2].output,
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv.length,11
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[0],git
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[1],commit
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[2],--only
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[3],-m
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[4],SC: make protected CALL control supply its own key schema
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[5],--
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[6],tools/componentizer/static_calls/test_object_types.cpp
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[7],docs/lessons/invalid-inline-assembly-fixture.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[8],experiments/sc-static-calls/PRIORITY.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[9],experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].argv[10],experiments/sc-static-calls/protected-control-schema-20261012.csv
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].rc,0
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[3].output,"[main 1d1e92e29] SC: make protected CALL control supply its own key schema
+ 5 files changed, 79 insertions(+)
+ create mode 100644 experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md
+ create mode 100644 experiments/sc-static-calls/protected-control-schema-20261012.csv
+"
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].argv.length,4
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].argv[0],git
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].argv[1],push
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].argv[2],origin
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].argv[3],main
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].rc,0
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,git_commands[4].output,"To https://github.com/eunomia-bpf/ebpfos.git
+   169527c4c..1d1e92e29  main -> main
+"
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,remote_main,e69c9c0ea7d8641788ee8f53ae5a49541304dbe8
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,remote_contains_commit,true
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,archive_sha256,b78c39f7b0758382436526469e2d1dc9d298cb54be27997d753fc64c294f405c
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,archive_bytes,16350268
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,archive_files,2252
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,retirement_retry,Initial metadata write stopped before deleting raw: st_size was called instead of read; corrected.
+sc-protected-coverage-20261012T094459Z.publication.json,0,json,raw_retired_after_pushed_analysis_csv,true
+sc-protected-coverage-20261012T094459Z.publication.json:artifact-counts,0,json,regular_files,1
+sc-protected-coverage-20261012T094459Z.publication.json:artifact-counts,0,json,member_bytes,3605
+sc-protected-coverage-20261012T094459Z.publication.json:artifact-counts,0,json,extensions..json,1

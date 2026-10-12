@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+p-control-writes-20261012/generator-build.log,2,observation,text,/workspaces/repository/.build/p-next-family/compiler/tools/componentizer/plan/koperation_data.h:752:10: fatal error: 'buffer_stos_data.h' file not found
+p-control-writes-20261012/generator-build.log,5,observation,text,1 error generated.
+p-control-writes-20261012/assembly-build.log,1,observation,text,In file included from .build/p-next-family/compiler/tools/componentizer/plan/x86_ir_pass.cpp:34:
+p-control-writes-20261012/assembly-build.log,3,observation,text,.build/p-next-family/compiler/tools/componentizer/plan/koperation_data.h:752:10: fatal error: 'buffer_stos_data.h' file not found
+p-control-writes-20261012/assembly-build.log,6,observation,text,1 error generated.
+p-control-writes-20261012:artifact-counts,0,json,regular_files,9
+p-control-writes-20261012:artifact-counts,0,json,member_bytes,1523
+p-control-writes-20261012:artifact-counts,0,json,extensions..log,7
+p-control-writes-20261012:artifact-counts,0,json,extensions..ll,2
