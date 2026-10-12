@@ -61,12 +61,6 @@ Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Rank retained source writers by CORE/image reach after WK's complete run | 0; reporting change, target sets still open | M2's four-root traversal and eight independent writer traversals agree; no new guest; [CSV](priority-175901-checks-20261011.csv) |
-| Require a proved non-null selection before excluding a NULL incoming storage span | 0; candidate withheld: eight NULL-bearing CORE spans, zero non-null proofs | Eight actual CORE bodies pass LLVM verification; no lowering, fixture or KVM; [CSV](core-null-span-screen-20261011.csv) |
-| Retain actual emitted direct-call targets alongside source dependencies before linking and closure measurement | 0 claimed; [saved ACPI caller gains its missing real `strlen` dependency](COMPILED-CALL-EDGES-20261011.md), WK pending | Same saved object bytes; eight artifact and 67 WK host controls pass; no KVM differential |
-| Require defined pointer-freeze operands before retaining callable/key/object sets, field identities or data spans | 0 claimed; [safety repair](POINTER-FREEZES-20261011.md), WK pending; six leading source bodies contain no freezes | Old compiler fails new control; repaired boundaries and both compiler suites pass; no KVM |
-| Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
-| Retain known callers' storage domains after export or address escape, independently of callable value closure | 0 claimed; [21 dropped checks restored in a CORE scheduler body](CALLER-STORAGE-EFFECTS-20261011.md); APIC/clock stay open, WK pending | Old compiler fails new export control; repaired compiler suites and paired actual-body checks; no KVM |
 | Bounded leading-array effect candidate withheld after paired applicability check | 0 claimed; [two secondary span repairs leave all 36 data classifications unchanged](CORE-RING-EFFECTS-20261011.md); no product change | Failed baseline/passing candidate compiler controls; four core source diagnostics; no KVM |
 
 ## Open problems
