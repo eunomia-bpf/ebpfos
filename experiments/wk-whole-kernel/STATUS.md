@@ -37,4 +37,4 @@ Completed full-run callees and extern bindings ranked by compiled functions bloc
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T235356Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/u-cpu-image-172/fixture-free-image` (all cores).
+Active command: `python3 experiments/wk-whole-kernel/run.py --jobs 16 --batch-size 128 --watch --kernel-build /workspaces/repository/.build/p-l1-image-852c2c8c4/image --load-jobs 6`.

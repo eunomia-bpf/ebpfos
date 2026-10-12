@@ -16,3 +16,7 @@ library source match,bpf.h,True
 library source match,btf.c,True
 library source match,btf.h,True
 library source match,libbpf_internal.h,True
+active command readback,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/run.py"", ""--jobs"", ""16"", ""--batch-size"", ""128"", ""--watch"", ""--kernel-build"", ""/workspaces/repository/.build/p-l1-image-852c2c8c4/image"", ""--load-jobs"", ""6""]"
+active command readback,previous_displayed_guest,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+active command readback,compiler_calls,0
+active command readback,kvm_calls,0
