@@ -26,6 +26,14 @@ is the operator's later decision for the functions listed below.
 
 ## How entries are chosen
 
+- Primary candidates (operator, 2026-10-12: “有些底层的函数可以用 kfunc 代替” —
+  “就是和硬件打交道的汇编的那些”): functions whose bodies talk to hardware
+  through assembly: interrupt-flag changes, control and descriptor-table
+  registers, MSRs, port I/O, the user-access window, trap instructions,
+  TLB and cache maintenance. Take the smallest out-of-line function around
+  the instruction so its callers stay eBPF; where Linux inlines the
+  instruction sequence into a caller, the original sequence is emitted as a
+  small native function and registered, without rewriting it.
 - From WK's blocking-callee ranking: functions that block the most
   compiled functions and whose eBPF form is not admitted yet.
 - Each entry records the function, the current blocking cause, and the lane
