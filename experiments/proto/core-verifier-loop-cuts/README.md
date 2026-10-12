@@ -63,3 +63,8 @@ The default snapshot reuses the published historical WK cohort; it does not
 claim a new whole-image result. `run.py --wk-run <completed-run>` can instead
 select from a retained completed report. The first run's stopped inventory
 reader and original scripts remain alongside the corrected lazy lookup.
+
+The [ranked core readback](core-readback.md) and [CSV](core-readback.csv)
+join the already measured scheduler, timekeeping, allocator and list/tree
+answers. `python3 readback.py` verifies the small retained extracts without
+repeating a compiler or KVM run; original failed outlining controls remain.

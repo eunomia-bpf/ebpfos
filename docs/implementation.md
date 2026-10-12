@@ -614,10 +614,14 @@ stores carried parser values at their original widths. All 496 comparisons and
 20,428 entry checks match separate native Linux; the whole saved call shrinks
 536→496 bytes, code loses 22 BPF instructions/135 JIT bytes and verifier work
 falls 819/917→792/890 with unchanged limits. The storage series is closed.
-Next: split WK's real `copy_from_kernel_nofault` loop, whose load stops at
-8,193 jumps and whose source reach is about 12,600 functions. Preserve fault
-stores and page-fault-disable lifetime; measure accepted execution against
-native Linux separately and hand the rule to V through README and a lesson.
+The [ranked core readback/CSV](../experiments/proto/core-verifier-loop-cuts/core-readback.md)
+joins nine already measured scheduler, timekeeping, allocator and list/tree
+functions: eighteen accepted forms with unchanged limits and zero differential
+errors. Graph ranks retain their earlier WK cohort; live typed objects and
+compiled re-entry remain open. The sole prototype lane now supports RT by
+measuring compiled entry closing, inventory inspection and reopening with
+8, 32 and 128 bindings in `experiments/proto/entry-drain-scaling/`. Memory-copy
+work belongs to V and P; carried-state encoding refinement stays closed.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
