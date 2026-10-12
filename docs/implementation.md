@@ -823,3 +823,20 @@ registration or new KOperation. Live mount/namespace permissions, locking and
 compiled re-entry remain open; matching-image native-set ranking is pending.
 Next distinct BusyBox candidate: `name_to_int`'s decimal accumulation and overflow
 exits, subject to WK re-ranking and existing measurements.
+
+The [proc-name integer prototype/CSVs](../experiments/proto/proc-name-int-verified-steps/README.md)
+uses completed WK `163930Z`'s jump-limit rejection on 846 BusyBox paths.
+The unchanged cut admits `name_to_int` step/group at 230/293 processed
+instructions, limits unchanged; unsplit reaches 8,193 jumps. All 6,052 separate
+native/eBPF KVM comparisons preserve supplied-length behavior, the strict
+429,496,728 prefix cutoff, unsigned invalid results, source bytes and 63,112
+ordered reads, zero errors. The signed-length boundary diagnostic preserves
+4,096 byte visits after its original i32 counter wraps; it disproves an
+unconditional eleven-byte bound without claiming valid pathname metadata.
+All 19,792 pending prefixes pass with 152-byte records and no encoding
+refinement. The README records the precise cut, signed-width restoration and
+unsigned result conversion for U. No product rule, native registration or new
+KOperation. Live typed names, caller length facts and compiled re-entry remain
+open; matching-image native-set ranking is pending. Next distinct BusyBox
+candidate: `set_dumpable`'s retry and surrounding flag preservation, subject
+to WK re-ranking and existing measurements.

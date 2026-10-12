@@ -4,6 +4,16 @@ Converting a 32-bit value to an unsigned representation before widening to a sig
 
 ## What happened
 
+The [October 12 proc-name prototype/CSVs](../../experiments/proto/proc-name-int-verified-steps/analysis.md)
+exercises both distinctions in real compiled Linux. Its saved cells are 64-bit,
+but the name length narrows back to i32 before signed tests and the wrapping
+decrement. Raw `0x80000000` bypasses the leading-zero check and decrements to
+positive `0x7fffffff`, retaining 4,096 byte visits and 4,095 resumptions in
+separate native/JIT KVM. The unsigned source result instead zero-extends:
+invalid is `0x00000000ffffffff`. All 6,052 comparisons pass, with no width,
+encoding or verifier-budget change. Raw `results/proto-proc-name-int-20261012-01/`
+and `-02/` retain execution and exact-object named loads; live input facts remain open.
+
 On 2026-09-23 [24ebda2c](https://github.com/eunomia-bpf/ebpfos/commit/24ebda2c) corrected the retired successor executor’s signed 32-bit operations. Arithmetic shift changed from `(s64)(u32)value` to `(s64)(s32)(u32)value`; signed comparisons changed from positive widened values to actual `s32` operands. The same commit changes [its historical tests](https://github.com/eunomia-bpf/ebpfos/blob/24ebda2c/tests/target-source-closure/test_target_successor_executor.py).
 
 The repair itself is an inspected source/test correction, not an admission or guest-success result. The [successor retrospective](../history/successor-retrospective.md) records the route’s abandonment; this lane did not run the deleted executor. Later attributed guest observations are distinguished below.

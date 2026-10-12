@@ -1,0 +1,9 @@
+category,cases,visits,backedges,byte_reads,maximum_visits,maximum_result,raw
+leading_zero,19,0,0,19,0,4294967295,results/proto-proc-name-int-20261012-01
+non_digit,2746,20437,17691,23170,4096,4294967295,results/proto-proc-name-int-20261012-01
+strict_prefix_limit,164,1752,1588,1916,11,4294967295,results/proto-proc-name-int-20261012-01
+accepted,97,355,258,399,10,4294967279,results/proto-proc-name-int-20261012-01
+declared_zero,27,27,0,27,1,4294967295,results/proto-proc-name-int-20261012-01
+high_bit_length,9,4107,4098,4107,4096,4294967295,results/proto-proc-name-int-20261012-01
+normal_length,2990,18410,15439,21370,11,4294967295,results/proto-proc-name-int-20261012-01
+wrapped_zero_run,1,4096,4095,4096,4096,4294967295,results/proto-proc-name-int-20261012-01

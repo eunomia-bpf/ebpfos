@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-7,0,0,0,48,0,1,1,0,69716,1000000,828,828,4,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,198,results/proto-proc-name-int-20261012-01,unrun
+1,0,161,844,204960,152,13,1,0,1,230,1000000,16,16,1,1,0,3026,31556,0,28615,19537,4095,0,,45107,results/proto-proc-name-int-20261012-02,results/proto-proc-name-int-20261012-01
+16,0,224,1129,204960,152,13,1,0,1,293,1000000,24,24,1,1,1,3026,31556,0,9333,255,255,0,,55987,results/proto-proc-name-int-20261012-02,results/proto-proc-name-int-20261012-01
