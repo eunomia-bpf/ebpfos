@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Original inline-body emission/CSV](native-bodies-20261012.md) emits all 86
+selected header functions across 21 source families in one configured object,
+with native bodies and BTF prototypes. No source body or assembly is rewritten.
+Caller imports before inlining, actual-image contracts/registration and WK
+measurement remain pending; five macro/private-source selections stay open.
+
 [Original declaration capture/CSV](native-prototypes-20261012.md) supplies 15
 source prototypes for 12 distinct native boundaries plus three memory aliases
 in one configured build. BTF/LLVM widths and relocations agree; these are

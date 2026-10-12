@@ -236,6 +236,17 @@ first failed. Effective qualifiers, widths and signedness agree. A source
 array parameter such as `u32 regs[8]` decays to a pointer in its function type;
 metadata capture alone cannot supply the required 32-byte span contract.
 
+The [86-function source-emission control/CSV](../../experiments/p-asm-files/native-bodies-20261012.md)
+shows that taking original inline-function addresses retains out-of-line
+bodies and FUNC prototypes without rewriting their source. FUNC/VAR/LLVM
+shapes and ordinary C conventions agree across all 86; three user TYPE_TAGs
+and original alternative/exception sections remain. None of these names is a
+standalone entry in saved WK `115821Z`, or a body/prototype in the retained SC
+image. Emission therefore needs caller imports before source inlining; merely
+adding native symbols cannot change already-inlined canonical callers. The
+initial diagnostic also confused BTF Boolean byte storage with LLVM's logical
+`i1`; respecting BOOL encoding fixes that comparison, not the source body.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate

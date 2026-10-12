@@ -1,5 +1,18 @@
 # P to SC/WK: native assembly boundaries
 
+[Original header-body emission/CSV](../p-asm-files/native-bodies-20261012.md)
+supplies 86 bodies with FUNC/VAR prototypes from original headers in one
+configured build, including complete user windows and MSR recovery. The object
+is `.build/p-native-bodies-20261012/inline_body_capture.o`; the committed source
+retains original functions by taking addresses, with no wrappers or rewrites.
+All 86 use the C convention and at most four arguments. Three user tags and
+original alternative/exception sections survive. The current SC image and
+saved WK graph have none of these standalone names: import their original
+callers before source inlining, rather than treating an emitted object as a
+changed canonical caller. Resolve span, return, CPU/context and actual-image
+contracts before registration. Three macro and two private-source entries
+remain; the SHA envelope has six arguments and retains its FPU scope.
+
 [Original declaration capture/CSV](../p-asm-files/native-prototypes-20261012.md)
 provides all 15 ordinary C declaration types from the remaining body-only
 group, including the private `copy_mc_enhanced_fast_string` declaration.
