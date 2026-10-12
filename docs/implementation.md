@@ -869,3 +869,19 @@ runtime entry remain open; no native registration, new KOperation or whole-image
 gain. Matching-image native-set ranking is pending. Next distinct BusyBox
 candidate: `ktime_expiry_to_cycles`, subject to WK re-ranking and existing
 measurements.
+
+The [expiry-conversion prototype/CSVs](../experiments/proto/ktime-expiry-verified-steps/README.md)
+uses `ktime_expiry_to_cycles`, rejected on 842 completed-WK BusyBox paths.
+Its unchanged two-edge cut admits at 436/501 processed instructions for one
+or sixteen calls; uncut rejects an infinite loop at 128. All 840 scheduled
+compiled comparisons match the separate native observation clone, with 20,220
+reads/760 writes and zero errors. All 840 original-native initial/final stable
+calls match the arithmetic model; these are separate from concurrent-writer
+claims. All 3,986 pending returns leave result/output untouched, unlike the
+earlier coarse-clock body. The README gives U exact cut edges, the unchanged
+224-byte record and phase resumption. The wrapper-read preparation failure
+and repair remain retained. No new KOperation, registration, product change,
+retry cap or carried-state refinement; live timekeeper authority, writer
+ordering/context and compiled runtime entry remain open. Native-aware full
+ranking is pending. Next distinct BusyBox candidate: `__region_intersects`,
+subject to WK re-ranking and existing measurements.
