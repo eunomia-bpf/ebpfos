@@ -582,30 +582,43 @@ static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0)
   }
   if (regions.empty()) return 0;
   Module &module = *function.getParent();
-  LLVMContext &context = module.getContext();
-  auto *type = FunctionType::get(Type::getVoidTy(context),
-                                {PointerType::getUnqual(context)}, false);
-  auto save = module.getOrInsertFunction("bpf_local_irq_save", type);
-  auto restore = module.getOrInsertFunction("bpf_local_irq_restore", type);
-  DIBuilder debug(module, true);
-  auto *file = debug.createFile("irq_regions", ".");
-  auto *word = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
-  auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(
-      {nullptr, debug.createPointerType(word, 64)}));
-  for (FunctionCallee callee : {save, restore}) {
-    auto *declaration = cast<Function>(callee.getCallee());
-    if (!declaration->getSubprogram())
-      declaration->setSubprogram(debug.createFunction(file, declaration->getName(),
-          declaration->getName(), file, 0, prototype, 0, DINode::FlagPrototyped,
-          DISubprogram::SPFlagZero));
+  unsigned saveId=koperation_data::descriptorId(module,"cli_save");
+  unsigned restoreId=koperation_data::descriptorId(module,"irq_restore_if");
+  // Keep the prior source-call graph when the configured image lacks this
+  // descriptor. Those real helper bodies remain closure obligations; this
+  // does not bind them to native execution or claim the new lowering.
+  if (!saveId || !restoreId) {
+    LLVMContext &context = module.getContext();
+    auto *type = FunctionType::get(Type::getVoidTy(context),
+                                  {PointerType::getUnqual(context)}, false);
+    auto save = module.getOrInsertFunction("bpf_local_irq_save", type);
+    auto restore = module.getOrInsertFunction("bpf_local_irq_restore", type);
+    DIBuilder debug(module, true);
+    auto *file = debug.createFile("irq_regions", ".");
+    auto *word = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
+    auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(
+        {nullptr, debug.createPointerType(word, 64)}));
+    for (FunctionCallee callee : {save, restore}) {
+      auto *declaration = cast<Function>(callee.getCallee());
+      if (!declaration->getSubprogram())
+        declaration->setSubprogram(debug.createFunction(file, declaration->getName(),
+            declaration->getName(), file, 0, prototype, 0, DINode::FlagPrototyped,
+            DISubprogram::SPFlagZero));
+    }
+    debug.finalize();
   }
-  debug.finalize();
+  auto emitIrq=[&](IRBuilder<> &at,unsigned id,Value *slot,bool writing) {
+    if (saveId && restoreId)
+      koperation_data::emitKoperation(at,id,id,{slot},64,true,8,writing);
+    else
+      at.CreateCall(module.getFunction(writing?"bpf_local_irq_save":"bpf_local_irq_restore"),{slot});
+  };
   for (Region region : regions) {
     IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
     auto *slot = entry.CreateAlloca(entry.getInt64Ty(), nullptr, "irq.flags");
     IRBuilder<> begin(region.disable);
     begin.SetCurrentDebugLocation(region.disable->getDebugLoc());
-    begin.CreateCall(save, {slot});
+    emitIrq(begin,saveId,slot,true);
     bool retainIf = false;
     SmallVector<WeakTrackingVH> dead;
     for (User *user : region.flags->users()) dead.push_back(user);
@@ -613,19 +626,19 @@ static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0)
       if (restore.fold) {
         IRBuilder<> end(restore.guard);
         end.SetCurrentDebugLocation(restore.guard->getDebugLoc());
-        end.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+        emitIrq(end,restoreId,slot,false);
         end.CreateBr(restore.join);
         restore.guard->eraseFromParent();
       } else {
         retainIf = true;
         IRBuilder<> at(restore.sti);
         at.SetCurrentDebugLocation(restore.sti->getDebugLoc());
-        at.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+        emitIrq(at,restoreId,slot,false);
         restore.sti->eraseFromParent();
         // The bypass saved IF=0, but still owns a token that must be consumed.
         BasicBlock *bypass = SplitEdge(restore.guard->getParent(), restore.join);
         IRBuilder<> end(bypass->getTerminator());
-        end.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+        emitIrq(end,restoreId,slot,false);
       }
     }
     if (retainIf) {

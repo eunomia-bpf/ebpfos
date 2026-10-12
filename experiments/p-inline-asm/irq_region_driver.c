@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* One IRQ instruction family: complete local and nested save/restore regions. */
+#ifdef NATIVE_KERNEL_BUILTIN
+#include <linux/init.h>
+#include <linux/printk.h>
+#define SEC(name)
+#else
+#define SEC(name) __attribute__((section(name),used))
+#endif
+struct request { unsigned function,seed; };
+struct answer { int result; unsigned untouched; unsigned long values[4]; };
+volatile struct answer closure_answer SEC(".bss.answer");
+volatile unsigned long irq_region_word SEC(".bss.irq_word");
+#define READ_FLAGS(word) asm volatile("pushfq; popq %0" : "=r"(word) : : "memory")
+#define SAVE_FLAGS(word) asm volatile("# irq-token-save\n pushfq; popq %0" : "=r"(word) : : "memory")
+#define DISABLE() asm volatile("cli" : : : "memory")
+#define ENABLE() asm volatile("sti" : : : "memory")
+#define REGION() do { \
+ unsigned long saved; \
+ READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); READ_FLAGS(during); \
+ irq_region_word=irq_region_word^delta; \
+ if(saved&512UL) ENABLE(); \
+ READ_FLAGS(after); \
+} while(0)
+SEC("syscall") int write_closure_driver(const struct request *request)
+{
+ unsigned seed=request->seed&511;
+ unsigned long initial=seed*0x9e3779b97f4a7c15UL;
+ unsigned long delta=~initial,before,during,after,entry,finished;
+ irq_region_word=initial;
+ READ_FLAGS(entry);
+ if(request->function) {
+  unsigned long outer;
+  SAVE_FLAGS(outer);DISABLE();
+  REGION();
+  if(outer&512UL) ENABLE();
+ } else { REGION(); }
+ READ_FLAGS(finished);
+ closure_answer.result=0;
+ closure_answer.untouched=irq_region_word!=(initial^delta) || ((entry^finished)&512UL);
+ /* Keep snapshots until the external comparison; no arithmetic before POPF reads. */
+ closure_answer.values[0]=before;
+ closure_answer.values[1]=during;
+ closure_answer.values[2]=after;
+ closure_answer.values[3]=irq_region_word;
+ return 0;
+}
+#ifndef NATIVE_KERNEL_BUILTIN
+char closure_license[] SEC("license")="GPL";
+#else
+static bool enabled;
+static int __init enable_oracle(char *unused) { enabled=true;return 1; }
+__setup("p_irq_region_native",enable_oracle);
+static int __init irq_region_oracle(void)
+{
+ if(!enabled)return 0;
+ for(unsigned function=0;function<2;++function)for(unsigned seed=0;seed<512;++seed) {
+  struct request request={function,seed};write_closure_driver(&request);
+  pr_err("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,
+   closure_answer.result,closure_answer.untouched,closure_answer.values[0],
+   closure_answer.values[1],closure_answer.values[2],closure_answer.values[3]);
+ }
+ pr_err("IRQ_REGION_NATIVE_DONE\n");return 0;
+}
+late_initcall(irq_region_oracle);
+#endif

@@ -62,3 +62,15 @@ IRQ tracking prove ambient AC or user-pointer authority. The focused guest
 rejects token byte writes, forged close arguments, double close and leaked
 references. The original copy still needs a sound user-address consumer;
 formal `__user` spelling does not supply that kfunc argument mode.
+
+The [IRQ KOperation step/CSV](../../experiments/p-asm-files/irq-koperations-20261012.md)
+finds that local-region lowering itself introduced calls to the real
+`bpf_local_irq_save/restore` definitions. Those half-regions do not form
+independently balanced globals. Binding the complete region to the existing
+CLI save and conditional-STI restore proofs removes those source call edges
+without exempting helper names or changing the stock token protocol.
+An older image retains the prior unresolved source-call graph, byte for byte
+in the affected check; it does not claim the new descriptor lowering.
+The initial family source shared a saved-flags read with its observation,
+which escaped the IF-only requirement and correctly stayed unlowered. Separate
+measurement/source-token reads repair the family, without relaxing the matcher.

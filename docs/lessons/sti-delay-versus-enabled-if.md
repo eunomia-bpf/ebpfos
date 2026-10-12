@@ -68,3 +68,11 @@ inhibition or correctness of a compiled replacement.
 [Pending timer at handoff](inherited-interrupt-handoff.md),
 [saved direction flag](interrupt-direction-flag-versus-saved-frame.md),
 [worker startup affinity](kthread-startup-overwrites-generic-affinity.md).
+
+The [IRQ KOperation step/CSV](../../experiments/p-asm-files/irq-koperations-20261012.md)
+initially put a MOV-zero return after its conditional STI. That bookkeeping
+would consume the shadow before the following compiled instruction. Source
+review caught it before the differential guest: the final void-ABI recipe
+ends with STI and needs no scalar return assignment. Raw retains the initial
+17-byte and final 12-byte headers. The IF/data family is not a pending-timer
+interleaving proof, and fused STI/following-instruction forms remain excluded.

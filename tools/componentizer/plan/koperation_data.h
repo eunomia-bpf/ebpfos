@@ -748,6 +748,7 @@ inline void emitPointerTags(StringRef directory) {
 #include "fault_rep_data.h"
 #include "fault_store_data.h"
 #include "user_window_data.h"
+#include "irq_restore_data.h"
 namespace koperation_data {
 inline void emitAll(StringRef directory) {
   if (std::error_code error=sys::fs::create_directories(directory))
@@ -759,6 +760,7 @@ inline void emitAll(StringRef directory) {
   emitFaultRepData(directory);
   emitFaultStoreData(directory);
   emitUserWindowData(directory);
+  emitIrqRestoreData(directory);
   emitBits(directory); emitSimple(directory); emitPointerTags(directory);
   emitNarrowExchanges(directory);
   emitBtfBindings(directory);

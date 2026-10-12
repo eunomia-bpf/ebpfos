@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load-only AC-window lifetime controls in one focused KVM guest."""
+"""Load-only typed instruction-family controls in one focused KVM guest."""
 import argparse
 import base64
 import gzip
@@ -11,6 +11,7 @@ import time
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--image',type=Path,required=True)
+p.add_argument('--source',type=Path,help='instruction-family control source; defaults to AC windows')
 p.add_argument('--libbpf',type=Path,required=True)
 p.add_argument('--build',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
@@ -21,7 +22,7 @@ def run(label,argv,**kwargs):
     (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     with (a.out/(label+'.log')).open('wb') as log:
         subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,check=True,**kwargs)
-source=Path(__file__).with_name('user_window_controls.c').resolve()
+source=(a.source or Path(__file__).with_name('user_window_controls.c')).resolve()
 run('build',['clang-18','-O2','-static','-Ikernel/tools/lib','-Ikernel/tools/include','-Ikernel/tools/include/uapi',str(source),str(a.libbpf),'-lelf','-lz','-lzstd','-o',str(a.build/'run')])
 fs=a.build/'rootfs'
 for d in ('bin','dev','proc','sys'): (fs/d).mkdir(parents=True,exist_ok=True)

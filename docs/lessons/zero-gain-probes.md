@@ -360,3 +360,11 @@ has no scoped coverage. The C++ candidate is withheld, with all variants and
 controls in `results/sc-cpu-read-effects-20261011.tar.gz`. Establish the rule's
 coverage at the consumer's actual stage before treating a later diagnostic
 improvement as whole-image progress. No new KVM or admission result follows.
+
+The [IRQ step/CSV](../../experiments/p-asm-files/irq-koperations-20261012.md)
+initially inspected three named bodies, but only `perf_swevent_event` actually
+contained the introduced IRQ calls (two). `rb_commit` and
+`perf_swevent_set_period` had no such local sites; they remain unchanged
+observations, excluded from affected-body and gain counts. Further checks
+cover only `perf_swevent_event` and the instruction family. Source emission
+or removing a dependency does not establish WK admission of the callers.
