@@ -1,0 +1,4 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,edge_count_source,raw
+1,negative_search_retry,find_uprobe_rcu.bb.1,1,630,90,native read trace,results/proto-uprobe-find-20261012-02
+2,odd_sequence_wait,find_uprobe_rcu.bb.2,2,11502,108,native read trace,results/proto-uprobe-find-20261012-02
+3,tree_descent,find_uprobe_rcu.bb.4,2,8511,288,native read trace,results/proto-uprobe-find-20261012-02

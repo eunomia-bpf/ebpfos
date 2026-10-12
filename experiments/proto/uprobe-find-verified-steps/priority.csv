@@ -1,0 +1,2 @@
+kind,function,metric,value,state,cause,owner,evidence
+blocker,find_uprobe_rcu,trace_functions_blocked,841,rejected,loop_bound: infinite loop detected at insn #,U,docs/history/wk-runs/wk-busybox-coverage-20261012.csv

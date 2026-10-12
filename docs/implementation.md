@@ -900,3 +900,20 @@ product change, encoding refinement, native registration or new KOperation.
 Live resource authority, reader locking and compiled runtime entry remain open;
 native-aware admission/ranking is pending. Next distinct BusyBox candidate:
 `find_uprobe_rcu`, subject to WK re-ranking and existing measurements.
+
+The [uprobe lookup prototype/CSVs](../experiments/proto/uprobe-find-verified-steps/README.md)
+uses `find_uprobe_rcu`, a loop-bound blocker on 841 completed-WK BusyBox paths.
+Its unchanged three-edge cut admits at 813/874 processed instructions for one
+or sixteen calls; uncut rejects at 107. All 864 scheduled compiled comparisons
+preserve 81,168 ordered reads and final image/control state, zero errors;
+864 original initial/final stable calls separately match a linear key model.
+All sixty after-miss publications find the new tree, while all sixty
+root-after-capture publications return the old match without validation.
+Native reads independently recover 630 retry, 11,502 odd-wait and 8,511 descent
+edges. The README gives U exact cut placement, the unchanged 176-byte record
+and resumption, retaining positive early return versus negative revalidation.
+The initializer-type preparation failure remains retained. No source cap,
+encoding refinement, registration, product change or new KOperation. Live RCU,
+object lifetime, typed result authority and compiled runtime entry remain open;
+native-aware admission/ranking is pending. Next distinct BusyBox candidate:
+`lookup_constant`, subject to WK re-ranking and existing measurements.

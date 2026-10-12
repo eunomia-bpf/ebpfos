@@ -1,0 +1,5 @@
+attempt,native_rc,compiled_rc,diagnostic,raw
+preflight,unrun,unrun,one canonical recursive extraction; no guest,results/proto-uprobe-find-20261012-preflight
+01,unrun,unrun,C++ controller build refuses mixed unsigned/int initializer list; all three BPF objects emitted; no guest,results/proto-uprobe-find-20261012-01
+02,0,0,uniform unsigned initializer; 864 stable original calls and 864 scheduled compiled comparisons pass,results/proto-uprobe-find-20261012-02
+03,unrun,0,same exact positive objects/image; named loads only; no source execution,results/proto-uprobe-find-20261012-03

@@ -1,0 +1,9 @@
+category,schedule_cases,original_stable_calls,found,initial_final_differences,validations,events,maximum_events,raw
+positive_search,237,474,237,120,315,21084,2032,results/proto-uprobe-find-20261012-02
+negative_search,195,390,0,0,510,19500,2034,results/proto-uprobe-find-20261012-02
+immutable_tree,312,624,117,0,510,24294,2034,results/proto-uprobe-find-20261012-02
+publish_after_misses,60,120,60,60,315,14130,2032,results/proto-uprobe-find-20261012-02
+publish_after_root_capture,60,120,60,60,0,2160,111,results/proto-uprobe-find-20261012-02
+balanced_shape,144,288,79,40,275,9022,1440,results/proto-uprobe-find-20261012-02
+skewed_shape,288,576,158,80,550,31562,2034,results/proto-uprobe-find-20261012-02
+negative_offset_keys,264,528,159,120,735,33888,2034,results/proto-uprobe-find-20261012-02

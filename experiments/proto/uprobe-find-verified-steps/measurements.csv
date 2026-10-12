@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,schedule_cases,events,source_writes,calls,pending,maximum_pending,errors,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,3,3,0,107,1000000,12,12,1,0,0,0,0,0,0,0,0,0,432,results/proto-uprobe-find-20261012-02,unrun
+1,0,349,1798,266624,176,16,3,0,3,813,1000000,58,55,5,1,0,432,40584,0,21939,20643,1421,0,207699,results/proto-uprobe-find-20261012-03,results/proto-uprobe-find-20261012-02
+16,0,412,2083,266624,176,16,3,0,3,874,1000000,67,64,5,1,1,432,40584,0,2436,1140,88,0,219107,results/proto-uprobe-find-20261012-03,results/proto-uprobe-find-20261012-02
