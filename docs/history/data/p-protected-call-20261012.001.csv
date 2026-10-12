@@ -1,0 +1,584 @@
+member,line_in_preview,record,key,value
+p-protected-call-20261012/copy-catalog.json,0,json,functions.length,1
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].address,FFFFFFFF81206180
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].closures_blocked,0
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].function,rep_movs_alternative
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].size,113
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates.length,2
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[0].nonrelocated_bytes_match,true
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[0].object,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_user_64.o
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[0].source,kernel/arch/x86/lib/copy_user_64.S
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[1].nonrelocated_bytes_match,false
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[1].object,/workspaces/repository/.build/kernel-x86_64/arch/x86/lib/copy_user_64.o
+p-protected-call-20261012/copy-catalog.json,0,json,functions[0].source_candidates[1].source,kernel/arch/x86/lib/copy_user_64.S
+p-protected-call-20261012/copy-catalog.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+p-protected-call-20261012/copy-catalog.json,0,json,source_archive,results/p-asm-attribution-20261007.tar.gz
+p-protected-call-20261012/copy-catalog.json,0,json,source_member,p-asm-attribution-20261007/census-with-module.json
+p-protected-call-20261012/kernel-build-awaited.log,232354,repeated_observation,occurrences,2
+p-protected-call-20261012/kernel-build-awaited.log,232354,repeated_observation,last_source_line,437718
+p-protected-call-20261012/kernel-build-awaited.log,37654,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+p-protected-call-20261012/kernel-build-awaited.log,215518,observation,text,"| stat  i541c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_rnaawm_es#p#i_ntl occlka,s s__t#r#y_,n armaew#_#s_pcionn_sttrryulcotcokr((__Tt-y>pleo c*kl)))"
+p-protected-call-20261012/kernel-build-awaited.log,232354,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+p-protected-call-20261012/kernel-build-awaited.log,261749,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+p-protected-call-20261012/kernel-build-awaited.log,295258,observation,text,"GUAR  D561_ | 1_(_lDoEcFaIlN_Et_rUyNlLoOcCkK__iGnUiAtR,D (l_oncaamle_,t r_ytlyopcek,_ t_,u nllooccakl,_ t_r_yVlAo_cAkR_GiSn_i_t)(       _        T\-"
+p-protected-call-20261012/kernel-build-awaited.log,458860,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culassn_l#o#ck_,n a_m_eV#A#__AcRoGnSs_t_r)u       c        t\o"
+p-protected-call-20261012/kernel-build-awaited.log,490336,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#10)
+p-protected-call-20261012/load-controls-fixed-run.log,5,observation,text,AssertionError: CyhnXqroMZfVIBw
+p-protected-call-20261012/copy-bind.log,1,observation,text,LLVM ERROR: Plugin entry point not found in '/workspaces/repository/.build/p-protected-call/asm-files.so'. Is this a legacy plugin?
+p-protected-call-20261012/copy-assembly.json,0,json,admission_measured,false
+p-protected-call-20261012/copy-assembly.json,0,json,assembly_aliases,0
+p-protected-call-20261012/copy-assembly.json,0,json,auxiliary_definitions.length,0
+p-protected-call-20261012/copy-assembly.json,0,json,caller_variants,0
+p-protected-call-20261012/copy-assembly.json,0,json,definitions.length,1
+p-protected-call-20261012/copy-assembly.json,0,json,definitions[0],rep_movs_alternative
+p-protected-call-20261012/copy-assembly.json,0,json,existing_ir_bodies,0
+p-protected-call-20261012/copy-assembly.json,0,json,functions.length,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].abi_failure,
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].closures_blocked,0
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].decode_failure,
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].decoded_instructions,41
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].direction_flag_clear_on_entry,true
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].failure,
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].function,rep_movs_alternative
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].lifted,true
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].object,/workspaces/repository/.build/asm-source-inputs/8af47e8b708bad0102ca1de8e9d96b690882889e1cc70e8ae47108e7bd1297fb/arch/x86/lib/copy_user_64.o
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.ADD64ri8,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.ADD64rr,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.AND32ri8,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.AND64ri8,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.CMP32ri8,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.CMP64ri8,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.DEC64r,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.INC64r,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.JCC_1,7
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.JMP_1,3
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.LEA64r,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV32rr,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV64mr,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV64rm,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV64rr,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV8mr,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOV8rm,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.MOVSQ,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.RET64,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.SHR64ri,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.SUB32ri8,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.SUB64rr,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].opcodes.TEST32rr,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].rebound_protected_call_sites,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].rebound_single_call_sites,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_constants.length,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_constants[0].output,1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_constants[0].value,poison
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_constants[1].output,2
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_constants[1].value,poison
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_identity_inputs.length,4
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_identity_inputs[0],-1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_identity_inputs[1],-1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_identity_inputs[2],-1
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].result_identity_inputs[3],3
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].size,113
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].status,lifted
+p-protected-call-20261012/copy-assembly.json,0,json,functions[0].unresolved_inline_call_sites,0
+p-protected-call-20261012/copy-assembly.json,0,json,lifted,1
+p-protected-call-20261012/copy-assembly.json,0,json,native_inline_register_sites,0
+p-protected-call-20261012/copy-assembly.json,0,json,rebound_callers.length,1
+p-protected-call-20261012/copy-assembly.json,0,json,rebound_callers[0],_copy_from_user
+p-protected-call-20261012/copy-assembly.json,0,json,schema,1
+p-protected-call-20261012/copy-assembly.json,0,json,selected,1
+p-protected-call-20261012/copy-assembly.json,0,json,unavailable,0
+p-protected-call-20261012/load-controls-final-run.log,1,observation,text,"CONTROL,initialized_joined_read,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final-run.log,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-protected-call-20261012/load-controls-final-run.log,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final-run.log,4,observation,text,"CONTROL,fault_skips_stack_initialization,rejected,13,""R0 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-final-run.log,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-final-run.log,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-final-run.log,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final-run.log,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final-run.log,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final-run.log,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final-run.log,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-protected-call-20261012/load-controls-final-run.log,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28078 cannot be called as a kernel function"""
+p-protected-call-20261012/load-controls-final-run.log,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-final-run.log,14,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final-run.log,15,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-protected-call-20261012/load-controls-run.log,5,observation,text,AssertionError: IaDe/bWKsFL1vYq6UNmsXsyicn2HjLD9yrJ
+p-protected-call-20261012/context.json,0,json,parent,81a98d44f27ca12555dda84c7b23f10cd9cf3f37
+p-protected-call-20261012/context.json,0,json,kernel_base,d2fc16b210a14dca2edddc51a725e4914ce9a9eb
+p-protected-call-20261012/context.json,0,json,scope,direct CALL annotation and affected _copy_from_user only; WK alone owns full batch
+p-protected-call-20261012/context.json,0,json,compiler_snapshot,7265da119684e19599d320210ae5605fbfed4a7d
+p-protected-call-20261012/context.json,0,json,overlays.length,7
+p-protected-call-20261012/context.json,0,json,overlays[0],plan/asm_protected_call.h
+p-protected-call-20261012/context.json,0,json,overlays[1],plan/asm_file_batch.h
+p-protected-call-20261012/context.json,0,json,overlays[2],plan/asm_register_results.h
+p-protected-call-20261012/context.json,0,json,overlays[3],plan/koperation_result.h
+p-protected-call-20261012/context.json,0,json,overlays[4],plan/asm_direction_flag.h
+p-protected-call-20261012/context.json,0,json,overlays[5],plan/x86_ir_pass.cpp
+p-protected-call-20261012/context.json,0,json,overlays[6],idioms/koperation_bindings.cpp
+p-protected-call-20261012/load-controls-final/commands.json,0,json,.length,2
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].label,build
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv.length,13
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[0],clang-18
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[1],-O2
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[2],-static
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/protected_call_controls.c
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[8],-lelf
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[9],-lz
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[10],-lzstd
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[11],-o
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[0].argv[12],.build/p-protected-call/load-controls-final/run
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].label,load-controls-kvm
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv.length,16
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[1],-enable-kvm
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[2],-cpu
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[3],host
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[4],-smp
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[5],4
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[6],-m
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[7],1024
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[8],-kernel
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[10],-initrd
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[11],.build/p-protected-call/load-controls-final/initrd.gz
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[12],-append
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[14],-nographic
+p-protected-call-20261012/load-controls-final/commands.json,0,json,[1].argv[15],-no-reboot
+p-protected-call-20261012/load-controls-final/controls.log.gz,1,observation,text,"CONTROL,initialized_joined_read,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,4,observation,text,"CONTROL,fault_skips_stack_initialization,rejected,13,""R0 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28078 cannot be called as a kernel function"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,14,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-final/controls.log.gz,15,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-protected-call-20261012/load-controls-final/verifier.log.gz,451,repeated_observation,occurrences,2
+p-protected-call-20261012/load-controls-final/verifier.log.gz,451,repeated_observation,last_source_line,565
+p-protected-call-20261012/load-controls-final/verifier.log.gz,458,repeated_observation,occurrences,8
+p-protected-call-20261012/load-controls-final/verifier.log.gz,458,repeated_observation,last_source_line,499
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,observation,text,CONTROL_BEGIN initialized_joined_read admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,field,admitted,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,field,errno,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,field,expected,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,field,instructions,17
+p-protected-call-20261012/load-controls-final/verifier.log.gz,2,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,99,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,observation,text,CONTROL_BEGIN nested_annotations admitted=1 errno=0 expected=1 instructions=22 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,field,admitted,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,field,errno,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,field,expected,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,field,instructions,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,102,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,251,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,observation,text,CONTROL_BEGIN nonmain_annotation admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,field,admitted,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,field,errno,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,field,expected,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,field,instructions,17
+p-protected-call-20261012/load-controls-final/verifier.log.gz,254,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,377,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,observation,text,CONTROL_BEGIN fault_skips_stack_initialization admitted=0 errno=13 expected=0 instructions=16 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,field,errno,13
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,field,instructions,16
+p-protected-call-20261012/load-controls-final/verifier.log.gz,380,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,450,observation,text,R0 invalid mem access 'scalar'
+p-protected-call-20261012/load-controls-final/verifier.log.gz,451,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_may admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,field,instructions,15
+p-protected-call-20261012/load-controls-final/verifier.log.gz,454,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,458,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,460,observation,text,CONTROL_END entry_bypasses_annotation_to_may
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_call admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,field,instructions,15
+p-protected-call-20261012/load-controls-final/verifier.log.gz,461,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,467,observation,text,CONTROL_END entry_bypasses_annotation_to_call
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,observation,text,CONTROL_BEGIN cross_function_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,field,instructions,11
+p-protected-call-20261012/load-controls-final/verifier.log.gz,468,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,observation,text,CONTROL_BEGIN backward_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,field,instructions,11
+p-protected-call-20261012/load-controls-final/verifier.log.gz,474,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,observation,text,CONTROL_BEGIN wrong_exception_data admitted=0 errno=22 expected=0 instructions=14 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,field,instructions,14
+p-protected-call-20261012/load-controls-final/verifier.log.gz,480,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,observation,text,CONTROL_BEGIN missing_branch admitted=0 errno=22 expected=0 instructions=10 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,field,instructions,10
+p-protected-call-20261012/load-controls-final/verifier.log.gz,486,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,observation,text,CONTROL_BEGIN missing_real_call admitted=0 errno=2 expected=0 instructions=7 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,field,errno,2
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,field,instructions,7
+p-protected-call-20261012/load-controls-final/verifier.log.gz,492,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,observation,text,CONTROL_BEGIN ordinary_descriptor_kfunc admitted=0 errno=13 expected=0 instructions=4 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,field,errno,13
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,field,instructions,4
+p-protected-call-20261012/load-controls-final/verifier.log.gz,497,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,observation,text,CONTROL_BEGIN real_callee_bad_argument admitted=0 errno=13 expected=0 instructions=12 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,field,errno,13
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,field,instructions,12
+p-protected-call-20261012/load-controls-final/verifier.log.gz,502,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,564,observation,text,R1 invalid mem access 'scalar'
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,observation,text,CONTROL_BEGIN irq_cleanup_on_both_paths admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,field,admitted,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,field,errno,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,field,expected,1
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,field,instructions,17
+p-protected-call-20261012/load-controls-final/verifier.log.gz,568,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,677,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,observation,text,CONTROL_BEGIN fault_skips_callee_irq_cleanup admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,field,admitted,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,field,errno,22
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,field,expected,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,field,instructions,15
+p-protected-call-20261012/load-controls-final/verifier.log.gz,680,field,executed,0
+p-protected-call-20261012/load-controls-final/verifier.log.gz,760,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,.length,2
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].label,build
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv.length,13
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[0],clang-18
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[1],-O2
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[2],-static
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/protected_call_controls.c
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[8],-lelf
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[9],-lz
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[10],-lzstd
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[11],-o
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[0].argv[12],.build/p-protected-call/load-controls-fixed/run
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].label,load-controls-kvm
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv.length,16
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[1],-enable-kvm
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[2],-cpu
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[3],host
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[4],-smp
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[5],4
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[6],-m
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[7],1024
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[8],-kernel
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[10],-initrd
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[11],.build/p-protected-call/load-controls-fixed/initrd.gz
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[12],-append
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[14],-nographic
+p-protected-call-20261012/load-controls-fixed/commands.json,0,json,[1].argv[15],-no-reboot
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,1,observation,text,"CONTROL,initialized_joined_read,rejected,22,""cannot spill pointers to stack into stack frame of the caller"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,4,observation,text,"CONTROL,fault_skips_stack_initialization,rejected,13,""R0 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28078 cannot be called as a kernel function"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,14,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls-fixed/controls.log.gz,15,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,479,repeated_observation,occurrences,8
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,479,repeated_observation,last_source_line,520
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,observation,text,CONTROL_BEGIN initialized_joined_read admitted=0 errno=22 expected=1 instructions=18 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,field,expected,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,field,instructions,18
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,2,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,107,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,observation,text,CONTROL_BEGIN nested_annotations admitted=1 errno=0 expected=1 instructions=22 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,field,admitted,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,field,errno,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,field,expected,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,field,instructions,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,110,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,259,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,observation,text,CONTROL_BEGIN nonmain_annotation admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,field,admitted,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,field,errno,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,field,expected,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,field,instructions,17
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,262,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,385,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,observation,text,CONTROL_BEGIN fault_skips_stack_initialization admitted=0 errno=13 expected=0 instructions=17 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,field,errno,13
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,field,instructions,17
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,388,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,471,observation,text,R0 invalid mem access 'scalar'
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,472,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_may admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,field,instructions,15
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,475,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,479,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,481,observation,text,CONTROL_END entry_bypasses_annotation_to_may
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_call admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,field,instructions,15
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,482,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,488,observation,text,CONTROL_END entry_bypasses_annotation_to_call
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,observation,text,CONTROL_BEGIN cross_function_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,field,instructions,11
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,489,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,observation,text,CONTROL_BEGIN backward_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,field,instructions,11
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,495,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,observation,text,CONTROL_BEGIN wrong_exception_data admitted=0 errno=22 expected=0 instructions=14 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,field,instructions,14
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,501,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,observation,text,CONTROL_BEGIN missing_branch admitted=0 errno=22 expected=0 instructions=10 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,field,instructions,10
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,507,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,observation,text,CONTROL_BEGIN missing_real_call admitted=0 errno=2 expected=0 instructions=7 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,field,errno,2
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,field,instructions,7
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,513,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,observation,text,CONTROL_BEGIN ordinary_descriptor_kfunc admitted=0 errno=13 expected=0 instructions=4 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,field,errno,13
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,field,instructions,4
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,518,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,observation,text,CONTROL_BEGIN real_callee_bad_argument admitted=0 errno=13 expected=0 instructions=12 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,field,errno,13
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,field,instructions,12
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,523,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,585,observation,text,R1 invalid mem access 'scalar'
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,586,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,observation,text,CONTROL_BEGIN irq_cleanup_on_both_paths admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,field,admitted,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,field,errno,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,field,expected,1
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,field,instructions,17
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,589,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,698,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,observation,text,CONTROL_BEGIN fault_skips_callee_irq_cleanup admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,field,admitted,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,field,errno,22
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,field,expected,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,field,instructions,15
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,701,field,executed,0
+p-protected-call-20261012/load-controls-fixed/verifier.log.gz,781,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls/commands.json,0,json,.length,2
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].label,build
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv.length,13
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[0],clang-18
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[1],-O2
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[2],-static
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/protected_call_controls.c
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[8],-lelf
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[9],-lz
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[10],-lzstd
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[11],-o
+p-protected-call-20261012/load-controls/commands.json,0,json,[0].argv[12],.build/p-protected-call/load-controls/run
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].label,load-controls-kvm
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv.length,16
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[1],-enable-kvm
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[2],-cpu
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[3],host
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[4],-smp
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[5],4
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[6],-m
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[7],1024
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[8],-kernel
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[10],-initrd
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[11],.build/p-protected-call/load-controls/initrd.gz
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[12],-append
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[14],-nographic
+p-protected-call-20261012/load-controls/commands.json,0,json,[1].argv[15],-no-reboot
+p-protected-call-20261012/load-controls/controls.log.gz,1,observation,text,"CONTROL,initialized_joined_read,accepted,0,""processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls/controls.log.gz,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-protected-call-20261012/load-controls/controls.log.gz,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls/controls.log.gz,4,observation,text,"CONTROL,fault_skips_stack_initialization,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls/controls.log.gz,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls/controls.log.gz,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-protected-call-20261012/load-controls/controls.log.gz,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls/controls.log.gz,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls/controls.log.gz,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls/controls.log.gz,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-protected-call-20261012/load-controls/controls.log.gz,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-protected-call-20261012/load-controls/controls.log.gz,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28078 cannot be called as a kernel function"""
+p-protected-call-20261012/load-controls/controls.log.gz,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-protected-call-20261012/load-controls/controls.log.gz,14,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-protected-call-20261012/load-controls/controls.log.gz,15,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-protected-call-20261012/load-controls/verifier.log.gz,462,repeated_observation,occurrences,8
+p-protected-call-20261012/load-controls/verifier.log.gz,462,repeated_observation,last_source_line,503
+p-protected-call-20261012/load-controls/verifier.log.gz,2,observation,text,CONTROL_BEGIN initialized_joined_read admitted=1 errno=0 expected=1 instructions=14 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,2,field,admitted,1
+p-protected-call-20261012/load-controls/verifier.log.gz,2,field,errno,0
+p-protected-call-20261012/load-controls/verifier.log.gz,2,field,expected,1
+p-protected-call-20261012/load-controls/verifier.log.gz,2,field,instructions,14
+p-protected-call-20261012/load-controls/verifier.log.gz,2,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,90,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,93,observation,text,CONTROL_BEGIN nested_annotations admitted=1 errno=0 expected=1 instructions=22 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,93,field,admitted,1
+p-protected-call-20261012/load-controls/verifier.log.gz,93,field,errno,0
+p-protected-call-20261012/load-controls/verifier.log.gz,93,field,expected,1
+p-protected-call-20261012/load-controls/verifier.log.gz,93,field,instructions,22
+p-protected-call-20261012/load-controls/verifier.log.gz,93,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,242,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,245,observation,text,CONTROL_BEGIN nonmain_annotation admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,245,field,admitted,1
+p-protected-call-20261012/load-controls/verifier.log.gz,245,field,errno,0
+p-protected-call-20261012/load-controls/verifier.log.gz,245,field,expected,1
+p-protected-call-20261012/load-controls/verifier.log.gz,245,field,instructions,17
+p-protected-call-20261012/load-controls/verifier.log.gz,245,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,368,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,371,observation,text,CONTROL_BEGIN fault_skips_stack_initialization admitted=1 errno=0 expected=0 instructions=13 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,371,field,admitted,1
+p-protected-call-20261012/load-controls/verifier.log.gz,371,field,errno,0
+p-protected-call-20261012/load-controls/verifier.log.gz,371,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,371,field,instructions,13
+p-protected-call-20261012/load-controls/verifier.log.gz,371,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,455,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,458,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_may admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,458,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,458,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,458,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,458,field,instructions,15
+p-protected-call-20261012/load-controls/verifier.log.gz,458,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,462,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,464,observation,text,CONTROL_END entry_bypasses_annotation_to_may
+p-protected-call-20261012/load-controls/verifier.log.gz,465,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_call admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,465,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,465,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,465,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,465,field,instructions,15
+p-protected-call-20261012/load-controls/verifier.log.gz,465,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,471,observation,text,CONTROL_END entry_bypasses_annotation_to_call
+p-protected-call-20261012/load-controls/verifier.log.gz,472,observation,text,CONTROL_BEGIN cross_function_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,472,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,472,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,472,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,472,field,instructions,11
+p-protected-call-20261012/load-controls/verifier.log.gz,472,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,478,observation,text,CONTROL_BEGIN backward_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,478,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,478,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,478,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,478,field,instructions,11
+p-protected-call-20261012/load-controls/verifier.log.gz,478,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,484,observation,text,CONTROL_BEGIN wrong_exception_data admitted=0 errno=22 expected=0 instructions=14 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,484,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,484,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,484,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,484,field,instructions,14
+p-protected-call-20261012/load-controls/verifier.log.gz,484,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,490,observation,text,CONTROL_BEGIN missing_branch admitted=0 errno=22 expected=0 instructions=10 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,490,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,490,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,490,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,490,field,instructions,10
+p-protected-call-20261012/load-controls/verifier.log.gz,490,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,496,observation,text,CONTROL_BEGIN missing_real_call admitted=0 errno=2 expected=0 instructions=7 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,496,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,496,field,errno,2
+p-protected-call-20261012/load-controls/verifier.log.gz,496,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,496,field,instructions,7
+p-protected-call-20261012/load-controls/verifier.log.gz,496,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,501,observation,text,CONTROL_BEGIN ordinary_descriptor_kfunc admitted=0 errno=13 expected=0 instructions=4 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,501,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,501,field,errno,13
+p-protected-call-20261012/load-controls/verifier.log.gz,501,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,501,field,instructions,4
+p-protected-call-20261012/load-controls/verifier.log.gz,501,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,506,observation,text,CONTROL_BEGIN real_callee_bad_argument admitted=0 errno=13 expected=0 instructions=12 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,506,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,506,field,errno,13
+p-protected-call-20261012/load-controls/verifier.log.gz,506,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,506,field,instructions,12
+p-protected-call-20261012/load-controls/verifier.log.gz,506,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,568,observation,text,R1 invalid mem access 'scalar'
+p-protected-call-20261012/load-controls/verifier.log.gz,569,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,572,observation,text,CONTROL_BEGIN irq_cleanup_on_both_paths admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,572,field,admitted,1
+p-protected-call-20261012/load-controls/verifier.log.gz,572,field,errno,0
+p-protected-call-20261012/load-controls/verifier.log.gz,572,field,expected,1
+p-protected-call-20261012/load-controls/verifier.log.gz,572,field,instructions,17
+p-protected-call-20261012/load-controls/verifier.log.gz,572,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,681,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+p-protected-call-20261012/load-controls/verifier.log.gz,684,observation,text,CONTROL_BEGIN fault_skips_callee_irq_cleanup admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-protected-call-20261012/load-controls/verifier.log.gz,684,field,admitted,0
+p-protected-call-20261012/load-controls/verifier.log.gz,684,field,errno,22
+p-protected-call-20261012/load-controls/verifier.log.gz,684,field,expected,0
+p-protected-call-20261012/load-controls/verifier.log.gz,684,field,instructions,15
+p-protected-call-20261012/load-controls/verifier.log.gz,684,field,executed,0
+p-protected-call-20261012/load-controls/verifier.log.gz,764,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-protected-call-20261012:artifact-counts,0,json,regular_files,35
+p-protected-call-20261012:artifact-counts,0,json,member_bytes,43617119
+p-protected-call-20261012:artifact-counts,0,json,extensions..json,6
+p-protected-call-20261012:artifact-counts,0,json,extensions..log,19
+p-protected-call-20261012:artifact-counts,0,json,extensions..pid,1
+p-protected-call-20261012:artifact-counts,0,json,extensions..bc,2
+p-protected-call-20261012:artifact-counts,0,json,extensions..gz,6
+p-protected-call-20261012:artifact-counts,0,json,extensions..tsv,1
