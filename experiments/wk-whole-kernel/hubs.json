@@ -4,65 +4,71 @@
       "compiled": true,
       "function": "_copy_from_user",
       "measurement": {
-        "admitted": false,
+        "admitted": true,
         "blocking_callees": [],
+        "compilation_cache_key": "2996f10b111a59110f6a85611635d58840ffac12601273f3898c83232937ef08",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T135813951166Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
-        "errno": 22,
-        "failed_subprogram": "_copy_from_user",
+        "errno": 13,
+        "failed_subprogram": "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
         "function": "_copy_from_user",
         "global_functions": 0,
-        "global_root_verified": false,
+        "global_root_verified": true,
         "id": 15345,
         "input_ir_hash": "6e508bc3b6ff50013d20229feba7bba2e9ecb0558ceec93bac75218be5fb329c",
         "instructions": 35,
         "load_instructions": 206,
         "load_verification": "verifier_failure",
-        "load_verifier_class": "btf_prototype",
-        "load_verifier_instruction": 24,
-        "load_verifier_message": "Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f')",
+        "load_verifier_class": "other",
+        "load_verifier_instruction": 55,
+        "load_verifier_message": "R1 type=scalar expected=fp",
         "loaded_global_bodies_not_admitted": [
-          "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
-          "_copy_from_user"
+          "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_"
         ],
-        "normalized_cause": "btf_prototype: Caller passes invalid args into func## ('<symbol>')",
+        "normalized_cause": null,
         "own_body_evidence": {
           "function": "_copy_from_user",
-          "instruction": 24,
           "load_id": 15345,
-          "message": "Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f')",
           "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
           "subprogram": 1,
-          "verdict": "rejected"
+          "verdict": "admitted"
         },
-        "own_body_verdict": "rejected",
-        "rc": -22,
+        "own_body_verdict": "admitted",
+        "rc": -13,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [
           {
             "function": "_copy_from_user",
-            "instruction": 24,
-            "message": "Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f')",
             "raw_function": "__wk_btf_5f636f70795f66726f6d5f75736572",
             "subprogram": 1,
+            "verdict": "admitted"
+          },
+          {
+            "function": "__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_",
+            "instruction": 55,
+            "message": "R1 type=scalar expected=fp",
+            "raw_function": "__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f",
+            "subprogram": 2,
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "8f801df0164ae0a90d934b6a8aedfa78fc4b8e916599c2eac376bffbf1806e9a",
-        "verification": "verifier_failure",
-        "verifier_class": "btf_prototype",
-        "verifier_instruction": 24,
-        "verifier_log_bytes": 31264,
+        "verdict_cache_key": "5f9fa026691724874a28b067cf41f18ebf4bf86e7a0924a25c244cad7cdb24ac",
+        "verification": "admitted",
+        "verifier_class": null,
+        "verifier_instruction": null,
+        "verifier_log_bytes": 40674,
         "verifier_log_capacity": 8388608,
         "verifier_log_full": false,
-        "verifier_message": "Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f')"
+        "verifier_message": ""
       },
-      "own_body_verdict": "rejected",
+      "own_body_verdict": "admitted",
       "owner": "P",
-      "reason": "btf_prototype: Caller passes invalid args into func## ('<symbol>')"
+      "reason": "later loaded-body barrier: other"
     },
     {
       "compiled": true,
@@ -70,6 +76,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "32eb3235ff30f2a699b43b249711c1ace6b5b1d401ded3f453c4cf0143fe4a08",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T135813951166Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -326,6 +335,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T135813951166Z",
-  "note": "Pushed rules `efd75a3d4602`; verifier image `b50432c09d3a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T135813951166Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T142911316018Z",
+  "note": "Pushed rules `39d6757b1407`; verifier image `b50432c09d3a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T142911316018Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+1/+0 (same image/BTF and hub population); 1 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
