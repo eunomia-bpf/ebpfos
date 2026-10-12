@@ -100,6 +100,12 @@ failure account and `verify_archive.py`.
 
 ## Inactive scoped intermediates, 2026-10-12
 
+The [TRAP family/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)
+repeats the random-seek trap: its first archive verification was interrupted.
+One streamed traversal verifies all 3,477 file hashes before deleting raw,
+after the analysis and CSV push. The adjacent compressed diagnostic records
+both attempts; no compiler or guest is rerun for this correction.
+
 The [old hub-build inventory/CSV](../history/wk-runs/wk-20261012T032234Z-old-hub-build-retention.md) finds eight disposable directories from one completed scope and one abandoned receipt-failure scope, totaling 1,033,089,024 allocated file bytes. Their analyses/CSVs and compressed per-function tables are already published, but expanded derived modules and tools remain. The recorded retirement preserves the small tools/source snapshots (20,808,107 compressed bytes), without following kernel symlinks or copying canonical inputs; archive/inactivity checks and pushed inventory precede removal of all eight directories. Keep the failed scope’s failure status and raw triplets. A published result or failure alone does not establish that its cleanup completed; this is disk retention, with zero new compiler or KVM calls.
 
 The [superseded WK Kbuild inventory/CSV](../history/wk-runs/wk-20261012T032234Z-kbuild-intermediate-retention.md) identifies a further 16,807 generated object, archive, command and temporary-link files (2,488,954,880 allocated bytes) in five older builds. Retiring load objects alone leaves Kbuild intermediates behind. Restrict cleanup to inactive owned intermediates, with pushed inventory first, and retain images/BTF, configurations, maps, source headers and companion libraries in place. Asset readbacks distinguish disposable build output from inputs still needed for replay; no canonical image or BTF copy is made.

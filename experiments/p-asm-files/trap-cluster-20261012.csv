@@ -424,3 +424,7 @@ WK handler/MSR context,767,exc_invalid_op,True,compiled,17,,,,
 WK handler/MSR context,1713,rdmsr_safe_regs,True,compiled,213,,,,
 WK handler/MSR context,1714,wrmsr_safe_regs,True,compiled,188,,,,
 handler obligation,,,,,,,Canonical BUG/CFI/FRED are disabled; handle_bug still conditionally executes STI then CLI using pt_regs.flags. No saved IRQ token or verifier-checked physical exception-entry contract exists in this body.,,No IRQ semantic substitution applied; handler closure remains open.
+compression diagnostic,,,,,,,,archive verification before,"getmembers followed by extraction in filesystem traversal order; stopped with SIGTERM, exit 143"
+compression diagnostic,,,,,,,,interruption helper,its command-text selector also matched its own bash; helper ended with exit 143
+compression diagnostic,,,,,,,,archive verification after,one r|gz traversal; all 3477 file hashes equal retained raw before deletion
+compression diagnostic,,,,,,,,compressed raw bytes,114318847

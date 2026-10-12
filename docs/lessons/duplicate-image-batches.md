@@ -33,4 +33,11 @@ compiler/KVM result and starts no second whole-image run.
 
 ## Related lessons
 
+The [TRAP compression diagnostic/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)
+repeats the command-text self-match during an interruption: the selector
+matched its own bash, so its Python helper also ended with SIGTERM (143).
+The intended archive verifier ended with the same status; raw remained.
+Use the recorded process identity for interruption, rather than searching
+script text that contains the selector. No watcher or guest was targeted.
+
 [workspace group oom](workspace-group-oom.md), [disk pressure](disk-pressure.md), [zero gain probes](zero-gain-probes.md).

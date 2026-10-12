@@ -19,3 +19,5 @@ already compiles; APIC's current dispatch targets use MMIO.
 
 Raw `results/p-trap-cluster-20261012/`, compressed after publication as
 `results/p-trap-cluster-20261012.tar.gz`; [key CSV](trap-cluster-20261012.csv).
+Compression diagnostics: `results/p-trap-cluster-20261012-compression.json.gz`;
+one streamed archive traversal verifies all 3,477 files before raw removal.
