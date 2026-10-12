@@ -14,7 +14,9 @@ Pushed rules `e58fcdc8e1c9`; verifier image `fb4facfe88af`; [scoped evidence/CSV
 
 Last completed run: compiled **18309/20,965**; own-body admitted **3184/20,965**; closure-complete **2872/20,965**. All-eBPF boot/BusyBox untested. BusyBox paths: **53/1,012 (5.24%) admitted with closure**; 80% target 810, gap 757. Largest path blockers (overlapping): `vma_interval_tree_augment_rotate` 851; `_find_next_bit` 850; `pcpu_next_md_free_region` 850. Recorded native imports satisfy dependencies; replacement/boot execution remains untested. Compiler/image-context delta versus `wk-20261012T115821Z`: compiled +22 (22 gained/0 lost); own-body admitted +5 (6 gained/1 lost); closure-complete -1 (0 gained/1 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. Sole admission/closure loss: `tk_xtime_add`, infinite loop at instruction 34 (U); [named delta/CSV](../../docs/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md). Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `9534c876d19e` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 16606.4s before reporting/audit; cache load lookups: 13 hits / 18829 misses. Recovery can repeat lookups; guest retries reuse their selected inputs. Cached raw logs undergo the same named-body/closure audit.
+Last completed content-addressed rerun: 16606.4s before reporting/audit; cache load lookups: 13 hits / 18829 misses. Recovery can repeat lookups; guest retries reuse their selected inputs. Cached raw logs undergo the same named-body/closure audit.
+
+Last completed verifier cause ranks:
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -31,7 +33,7 @@ Content-addressed rerun: 16606.4s before reporting/audit; cache load lookups: 13
 | inline assembly: opcode=STI; effect instruction requires its lowering: STI | 42 | P |
 | codegen: unimplemented opcode | 0 | U |
 
-Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `__const_udelay` 13269 (not compiled, SC); `dr_node_release` 13269 (not compiled, SC); `ktime_get_with_offset` 13268 (not compiled, SC); `fwnode_property_read_int_array` 13267 (not compiled, SC); `do_swap` 13264 (not compiled, SC).
+Current joined compiler source blockers (KVM pending; overlapping compiled originals): `fwnode_property_read_int_array` 12871 (not compiled, SC); `ktime_get_real_ts64` 12867 (not compiled, SC); `do_swap` 12866 (not compiled, SC); `fwnode_get_next_child_node` 12866 (not compiled, SC); `ktime_get` 12866 (not compiled, SC). Dependency not compiled: 12998 compiled originals. [Source ranks/CSV](../../docs/history/wk-runs/wk-20261012T212637Z-compiled-name-delta.md).
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause/idiom/callee rankings and named gradient flags: `results/wk-history/wk-20261012T163930Z.tar.gz`; actual compiler/KVM payloads remain in compressed P9 records. After pushed analysis/CSV, unused raw retires; consumed compressed cache/replay inputs and comparison tables remain.
 
