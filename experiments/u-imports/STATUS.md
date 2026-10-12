@@ -4,9 +4,9 @@ Current work follows the [declared native stage](../../docs/native-set.md#assemb
 U owns source nullability, every-writer/phase facts and valid arguments in the
 eBPF logic above the declared functions. Remaining CPU assembly boundaries
 follow that page; existing CPU operations and the measurements below remain.
-The last pushed compiler repair `c16434c57` reused the landed GS addition and
-added zero KOperation descriptors. No new execution or annotation is claimed
-by this scope update.
+The CPU arithmetic repair `c16434c57` reused the landed GS addition and
+added zero KOperation descriptors. The scope change itself added no execution
+or annotation.
 
 [Conditional source NULL checks/CSV](null-select-20261012.md) follows every
 possible arm of a Boolean selection in the shared caller/store proof. An
