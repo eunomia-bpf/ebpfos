@@ -9,7 +9,7 @@
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | no | not compiled | assembly: typed CPU/context storage binding required | U |
 | `_prb_read_valid` | yes | rejected | pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first | U |
-Pushed rules `bc323ee90b4c`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `0cb548a84215`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T032542018159Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17650/20,965**; own-body admitted **3015/20,965**; closure-complete **2782/20,965**. All-eBPF boot/BusyBox untested. Active `032234` uses refreshed fixture-free descriptors `2038aa1b6991` ([refresh CSV](../../docs/history/wk-runs/wk-20261012T030425Z-guest-refresh.csv)); new compilation/verdicts pending.
