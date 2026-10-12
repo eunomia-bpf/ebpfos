@@ -67,3 +67,5 @@ source_delta,kernel/ebpfos/percpu_arithmetic.c,restored committed U update,resul
 source_delta,kernel/ebpfos/rdmsr.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
 source_delta,kernel/ebpfos/user_access_window.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
 source_delta,kernel/ebpfos/wrmsr.c,already matching,results/p-l1-image-852c2c8c4-20261012/source-delta.json
+handoff,queued,true,results/p-l1-image-852c2c8c4-20261012/handoff.json
+handoff,controller,existing sole WK controller; completed-run boundary,results/p-l1-image-852c2c8c4-20261012/handoff.json
