@@ -84,3 +84,9 @@ repeats `R_X86_64_TPOFF32` with the executable archive. WK's existing
 failed and successful commands/logs remain under `results/p-user-window-20261011/`.
 
 The October 12 [register-output ABI/CSV](../../experiments/v-verifier/REGISTER-OUTPUT-ABI-20261012.md) repeats the canonical static archive's `R_X86_64_TPOFF32` failure when linking a shared type plugin. Reusing the existing shared libbpf repairs the link without copying canonical assets. The archive retains the observed tool-output error record (not a complete failed build log), successful frozen sources/plugins and their hashes, separately from the actual KVM controls: `results/v-register-output-20261012/raw.tar.gz`.
+
+The [IDTR check/CSV](../../experiments/p-asm-files/idtr-20261012.md) repeats both
+the static archive relocation error and missing `-lbpf` development alias.
+Linking the existing `/lib/x86_64-linux-gnu/libbpf.so.1` repairs the live binding
+plugin; `results/p-idtr-20261012/bindings-live-build.log` retains the failures
+separately from KVM. No canonical library is copied.

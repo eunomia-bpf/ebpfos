@@ -8,11 +8,21 @@
 int main(int argc, char **argv) {
   if (argc != 2) return 2;
   struct btf *types = btf__new_empty();
-  unsigned word = btf__add_int(types, "word", 8, 0);
+  unsigned word = btf__add_int(types, "unsigned long", 8, 0);
   unsigned half = btf__add_int(types, "half", 4, 0);
   unsigned signedWord = btf__add_int(types, "signed_word", 8, BTF_INT_SIGNED);
   unsigned pointer = btf__add_ptr(types, word);
   unsigned qualified = btf__add_typedef(types, "qualified", btf__add_const(types, word));
+  unsigned shortWord = btf__add_int(types, "short_word", 2, 0);
+  auto record = [&](const char *name, unsigned size, unsigned baseType, unsigned offset) {
+    unsigned id = btf__add_struct(types, name, size);
+    if (btf__add_field(types, "limit", shortWord, 0, 0) ||
+        btf__add_field(types, "base", baseType, offset, 0)) std::abort();
+    return btf__add_ptr(types, id);
+  };
+  unsigned descriptor = record("arbitrary_record_name", 10, word, 16);
+  unsigned paddedDescriptor = record("padded_record", 16, word, 64);
+  unsigned signedDescriptor = record("signed_record", 10, signedWord, 16);
   auto function = [&](const char *name, unsigned result,
                       std::initializer_list<unsigned> args) {
     int proto = btf__add_func_proto(types, result);
@@ -22,6 +32,9 @@ int main(int argc, char **argv) {
   };
   unsigned cpuid = function("bpf_ebpfos_kop_cpuid", qualified, {half, half, pointer});
   unsigned bit64 = function("bpf_ebpfos_kop_bit64", word, {pointer, word});
+  unsigned recordFunction = function("bpf_ebpfos_kop_lidt64", word, {descriptor});
+  unsigned paddedFunction = function("padded_function", word, {paddedDescriptor});
+  unsigned signedFunction = function("signed_function", word, {signedDescriptor});
   unsigned localBitCarry = function("bpf_ebpfos_kop_local_bit64_carry", word, {pointer, word});
   unsigned localBitToggle = function("bpf_ebpfos_kop_local_btc64", word, {pointer, word});
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
@@ -38,6 +51,13 @@ int main(int argc, char **argv) {
   auto expect = [&](bool actual, bool wanted) { ++checks; if (actual != wanted) std::abort(); };
   expect(matchesAbi(image, cpuid, "u64(u32,u32,u64*)"), true);
   expect(matchesAbi(image, bit64, "u64(u64*,u64)"), true);
+  expect(matchesAbi(image, recordFunction, "u64(struct10{0:u16;2:u64}*)"), true);
+  expect(matchesAbi(image, paddedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
+  expect(matchesAbi(image, signedFunction, "u64(struct10{0:u16;2:u64}*)"), false);
+  for (StringRef abi : {"u64(struct9{0:u16;2:u64}*)", "u64(struct10{0:u16;3:u64}*)",
+                       "u64(struct10{0:u32;2:u64}*)", "u64(struct10{0:u16}*)",
+                       "u64(struct10{0:u16;2:u64})", "u64(struct10{bad:u16;2:u64}*)"})
+    expect(matchesAbi(image, recordFunction, abi), false);
   for (StringRef abi : {"u32(u64*,u64)", "u64(u32*,u64)", "u64(u64*,u32)",
                         "u64(u64,u64)", "u64(u64*)"})
     expect(matchesAbi(image, bit64, abi), false);
@@ -53,6 +73,7 @@ int main(int argc, char **argv) {
   ModuleAnalysisManager analyses;
   Bind().run(module, analyses);
   expect(koperation_data::descriptorId(module, "cpuid") == cpuid, true);
+  expect(koperation_data::descriptorId(module, "lidt64") == recordFunction, true);
   expect(koperation_data::descriptorId(module, "bit64") == bit64, true);
   expect(koperation_data::descriptorId(module, "local_bit64_carry") == localBitCarry, true);
   expect(koperation_data::descriptorId(module, "local_btc64") == localBitToggle, true);
@@ -61,7 +82,7 @@ int main(int argc, char **argv) {
   expect(koperation_data::descriptorId(module, "current_task") == 0, true);
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
-  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 4, true);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 5, true);
   std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
   return 0;
 }

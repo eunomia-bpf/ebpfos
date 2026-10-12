@@ -394,3 +394,11 @@ The October 12 [buffer suffix control/CSV](../../experiments/v-verifier/BUFFER-S
 The same [suffix scope/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md) completes five KVM loads and publishes the audited analysis/CSV, then imports a newer cleanup helper from an older frozen retention module. The ImportError occurs after publication, not verification. Preserve the compressed raw payload and consume the published triplets; repeating KVM would not repair the Python API mismatch. The retained controller log records the exact frozen path and failure.
 
 The [CR0/CR4 check/CSV](../../experiments/p-asm-files/control-writes-20261012.md) first overlaid the live opcode-data header into the retained compiler tree, importing V's `buffer_stos_data.h` include without its dependency. The generator and inline compiler stopped before execution. Restoring that tree's exact base header plus the two new opcode rows, finishing all header mutations, and rebuilding the plugins repaired preparation. The trap-helper diagnostic also selected an older standalone file lifter; rebuilding it from the final snapshot restored all six controls. The cold live-source build additionally needs the kernel libbpf include directory and linked libbpf library; omitting them stopped at `bpf/btf.h` before plugin creation. With those dependencies, all nine controls pass and family executable/event sections match the loaded frozen object exactly. Failed and corrected logs remain in `results/p-control-writes-20261012/`; neither preparation failure is a verifier rejection.
+
+The [IDTR check/CSV](../../experiments/p-asm-files/idtr-20261012.md) repeats the
+mixed-header trap with V's `buffer_mov_data.h`: retain the frozen cohort by
+excluding its include and emitter together, then compare published-source
+family bytes independently. `generator-registration.log` retains both failed
+host attempts. The private native oracle also needed `linux/sched.h` for
+`migrate_disable`/`migrate_enable`; `linux/preempt.h` alone produced undeclared
+function errors in `image-build.log`, repaired in `image-build-retry.log`.

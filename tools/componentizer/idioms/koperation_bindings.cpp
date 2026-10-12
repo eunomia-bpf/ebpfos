@@ -24,6 +24,30 @@ bool matchesType(const ebpfos::BTF &image, unsigned id, StringRef spelling) {
     return matchesType(image, type->type, spelling);
   }
   if (spelling == "void") return id == 0;
+  if (spelling.consume_front("struct")) {
+    // Fixed record ABIs describe layout, not an image-specific type name.
+    // Example: struct10{0:u16;2:u64} is the packed ten-byte IDTR operand.
+    auto shape = spelling.split('{');
+    unsigned size;
+    if (shape.first.getAsInteger(10, size) || !shape.second.consume_back("}"))
+      return false;
+    const auto *type = image.type(id);
+    if (!type || btf_kind(type) != BTF_KIND_STRUCT || type->size != size)
+      return false;
+    SmallVector<StringRef> fields;
+    if (!shape.second.empty()) shape.second.split(fields, ';');
+    if (fields.size() != btf_vlen(type)) return false;
+    for (unsigned i = 0; i < fields.size(); ++i) {
+      auto field = fields[i].split(':');
+      uint64_t offset;
+      if (field.first.getAsInteger(10, offset) || offset > size ||
+          btf_member_bitfield_size(type, i) ||
+          btf_member_bit_offset(type, i) != offset * 8 ||
+          !matchesType(image, btf_members(type)[i].type, field.second))
+        return false;
+    }
+    return true;
+  }
   unsigned bytes = StringSwitch<unsigned>(spelling)
       .Case("u8", 1).Case("u16", 2).Case("u32", 4).Cases("u64", "unsigned long", 8)
       .Default(0);

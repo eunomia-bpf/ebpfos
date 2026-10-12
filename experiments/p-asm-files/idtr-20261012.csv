@@ -1,0 +1,101 @@
+rule,function,scope,metric,value,evidence
+SIDT/LIDT,load_current_idt,before,compiled,0,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,before,stage,assembly-requirements,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,before,source_sha256,ad7ce718f297d50bcc52b3b07f2e691b50aac6ce5c8d5015a5b43ff7be8f964c,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,before,plugin_sha256,73e19a6d2e5a55d81d6b4f19c8f62f64d4776241c0908c463eded739e75a98a8,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,before,compiled,0,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,before,stage,assembly-requirements,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,before,source_sha256,2a46e70952396722e5d275660da4b3124238ab1d35382e2eb8030bebe09b0086,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,before,plugin_sha256,73e19a6d2e5a55d81d6b4f19c8f62f64d4776241c0908c463eded739e75a98a8,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,before,compiled,0,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,before,stage,assembly-requirements,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,before,source_sha256,551a9ca317c28084c4ee1304c68154e40351daa539c978ecad3293790967518e,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,before,plugin_sha256,73e19a6d2e5a55d81d6b4f19c8f62f64d4776241c0908c463eded739e75a98a8,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,before,compiled,0,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,before,stage,assembly-requirements,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,before,source_sha256,d9d731bec92877be7b505f74025058b063d182d24383e172263ed71dd24a925d,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,before,plugin_sha256,73e19a6d2e5a55d81d6b4f19c8f62f64d4776241c0908c463eded739e75a98a8,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,before,compiled,0,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,before,stage,assembly-requirements,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,before,source_sha256,d94411769f6c00b7df3c6b810c97dad4ea48aa03aaf2cc6a314e97e2affbe06b,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,before,plugin_sha256,73e19a6d2e5a55d81d6b4f19c8f62f64d4776241c0908c463eded739e75a98a8,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,after,compiled,1,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,after,instructions,5,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,after,stage,compiled,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,after,source_sha256,ad7ce718f297d50bcc52b3b07f2e691b50aac6ce5c8d5015a5b43ff7be8f964c,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,after,plugin_sha256,1b5b492a52fb4a792d1fd0b8dd87a0168db171076720697b636e1e1f0b828399,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,load_current_idt,original_admission,status,WK pending,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,after,compiled,1,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,after,instructions,9,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,after,stage,compiled,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,after,source_sha256,2a46e70952396722e5d275660da4b3124238ab1d35382e2eb8030bebe09b0086,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,after,plugin_sha256,1b5b492a52fb4a792d1fd0b8dd87a0168db171076720697b636e1e1f0b828399,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_traps,original_admission,status,WK pending,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,after,compiled,1,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,after,instructions,172,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,after,stage,compiled,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,after,source_sha256,551a9ca317c28084c4ee1304c68154e40351daa539c978ecad3293790967518e,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,after,plugin_sha256,1b5b492a52fb4a792d1fd0b8dd87a0168db171076720697b636e1e1f0b828399,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_apic_and_irq_gates,original_admission,status,WK pending,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,after,compiled,1,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,after,instructions,29,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,after,stage,compiled,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,after,source_sha256,d9d731bec92877be7b505f74025058b063d182d24383e172263ed71dd24a925d,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,after,plugin_sha256,1b5b492a52fb4a792d1fd0b8dd87a0168db171076720697b636e1e1f0b828399,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_setup_early_handler,original_admission,status,WK pending,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,after,compiled,1,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,after,instructions,5,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,after,stage,compiled,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,after,source_sha256,d94411769f6c00b7df3c6b810c97dad4ea48aa03aaf2cc6a314e97e2affbe06b,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,after,plugin_sha256,1b5b492a52fb4a792d1fd0b8dd87a0168db171076720697b636e1e1f0b828399,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,idt_invalidate,original_admission,status,WK pending,results/p-idtr-20261012/original-rows.json
+SIDT/LIDT,all eligible file bodies,producer,selected,120,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,all eligible file bodies,producer,lifted,46,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,all eligible file bodies,producer,assembly_aliases,47,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,all eligible file bodies,producer,unavailable,27,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,all eligible file bodies,producer,caller_variants,5,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,all eligible file bodies,producer,admission_measured,0,results/p-idtr-20261012/assembly-report.json
+SIDT/LIDT,family,separate-native/L1,matched_cases,1024,results/p-idtr-20261012/family/summary.json
+SIDT/LIDT,family,separate-native/L1,differences,0,results/p-idtr-20261012/family/summary.json
+SIDT/LIDT,family,separate-native/L1,invariant_failures,0,results/p-idtr-20261012/family/summary.json
+SIDT/LIDT,family,separate-native/L1,initialized_stack_roundtrips,512,results/p-idtr-20261012/family/summary.json
+SIDT/LIDT,family,separate-native/L1,executed_uninitialized_cases,0,results/p-idtr-20261012/family/summary.json
+SIDT/LIDT,short-nine-byte,load_only,admitted,0,results/p-idtr-20261012/family/admission-idtr-short-execution.log
+SIDT/LIDT,short-nine-byte,load_only,executed_cases,0,results/p-idtr-20261012/family/admission-idtr-short-execution.log
+SIDT/LIDT,short-nine-byte,load_only,processed_instructions,2,results/p-idtr-20261012/family/admission-idtr-short-verifier.log
+SIDT/LIDT,NULL-output,load_only,admitted,0,results/p-idtr-20261012/family/admission-idtr-null-execution.log
+SIDT/LIDT,NULL-output,load_only,executed_cases,0,results/p-idtr-20261012/family/admission-idtr-null-execution.log
+SIDT/LIDT,NULL-output,load_only,processed_instructions,2,results/p-idtr-20261012/family/admission-idtr-null-verifier.log
+SIDT/LIDT,uninitialized-input,load_only,admitted,1,results/p-idtr-20261012/family/admission-idtr-uninitialized-execution.log
+SIDT/LIDT,uninitialized-input,load_only,executed_cases,0,results/p-idtr-20261012/family/admission-idtr-uninitialized-execution.log
+SIDT/LIDT,uninitialized-input,load_only,processed_instructions,15,results/p-idtr-20261012/family/admission-idtr-uninitialized-verifier.log
+SIDT/LIDT,uninitialized-input,load_only,jit_bytes,46,results/p-idtr-20261012/family/admission-idtr-uninitialized-execution.log
+SIDT/LIDT,partial-input,load_only,admitted,1,results/p-idtr-20261012/partial-observation/admission-execution.log
+SIDT/LIDT,partial-input,load_only,executed_cases,0,results/p-idtr-20261012/partial-observation/admission-execution.log
+SIDT/LIDT,partial-input,load_only,processed_instructions,17,results/p-idtr-20261012/partial-observation/admission-verifier.log
+SIDT/LIDT,partial-input,load_only,jit_bytes,55,results/p-idtr-20261012/partial-observation/admission-execution.log
+SIDT/LIDT,fixture-free-family,load_only,admitted,1,results/p-idtr-20261012/fixture-free-load/admission-execution.log
+SIDT/LIDT,fixture-free-family,load_only,executed_cases,0,results/p-idtr-20261012/fixture-free-load/admission-execution.log
+SIDT/LIDT,fixture-free-family,load_only,processed_instructions,892,results/p-idtr-20261012/fixture-free-load/admission-verifier.log
+SIDT/LIDT,fixture-free-family,load_only,jit_bytes,955,results/p-idtr-20261012/fixture-free-load/admission-execution.log
+SIDT/LIDT,family,executed L1,processed_instructions,892,results/p-idtr-20261012/family/bpf-verifier.log
+SIDT/LIDT,family,executed L1,jit_bytes,955,results/p-idtr-20261012/family/bpf-execution.log
+SIDT/LIDT,MC controls,host diagnostic,passed,8,results/p-idtr-20261012/host-byte/rows.json
+SIDT/LIDT,BTF ABI controls,host diagnostic,passed,31,results/p-idtr-20261012/binding-controls-recheck.log
+SIDT/LIDT,.text,live/frozen,equal_bytes,1,results/p-idtr-20261012/live-byte-comparison.json
+SIDT/LIDT,syscall,live/frozen,equal_bytes,1,results/p-idtr-20261012/live-byte-comparison.json
+SIDT/LIDT,.ebpfos.exceptions,live/frozen,equal_bytes,1,results/p-idtr-20261012/live-byte-comparison.json
+SIDT/LIDT,fixture-free #28,context,kernel_commit,fd131b2a4905a806cbe57575d1f673a48d64001b,results/p-idtr-20261012/fixture-free-context.json
+SIDT/LIDT,fixture-free #28,context,kernel_base,7939ca97abd7be6d7b3b7d781c57eaf11b928883,results/p-idtr-20261012/fixture-free-context.json
+SIDT/LIDT,fixture-free #28,context,image_sha256,551ad07b790edd39b12ba5de8b87ef17b563cf0694a710fe1eadad9046d25f4c,results/p-idtr-20261012/fixture-free-context.json
+SIDT/LIDT,fixture-free #28,context,btf_sha256,45cd5494ca8c0240adbac13779bf16a1c4526be79fad02b30fe15edc47805ca9,results/p-idtr-20261012/fixture-free-context.json
+SIDT/LIDT,fixture-free #28,context,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906,results/p-idtr-20261012/fixture-free-context.json
+SIDT/LIDT,fixture-free #28,context,config_matches_canonical,True,results/p-idtr-20261012/fixture-free-context.json
+guest ownership,experiments/u-imports/run-write-closures.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/closure_fixture_kvm.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/run-assembly-calls.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+guest ownership,experiments/v-verifier/run-scalar-differential.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+guest ownership,experiments/sc-static-calls/run-closure.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+guest ownership,experiments/sc-static-calls/run-ops.py,source audit,Popen plus idle init; no owned launcher,1,results/p-idtr-20261012/guest-source-audit.json
+SIDT/LIDT,generated kernel header,host diagnostic,live_equals_pushed,1,results/p-idtr-20261012/live-generator-comparison.json
+guest ownership,P family,process audit,remaining_owned_guests,0,results/p-idtr-20261012/guest-process-audit.json

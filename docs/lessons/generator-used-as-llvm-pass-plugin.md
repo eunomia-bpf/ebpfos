@@ -46,6 +46,13 @@ and whole-comparison invocations alongside later controls, as the
 
 ## Related lessons
 
+The October 12 [IDTR check/CSV](../../experiments/p-asm-files/idtr-20261012.md)
+again selected the standalone `plan/koperation_bindings.cpp` generator as a
+plugin, and separately omitted `EBPFOS_ASM_BATCH_PLUGIN` for the file producer.
+The actual plugin is `idioms/koperation_bindings.cpp`; the file plugin needs
+its registration macro. Initial failures remain under
+`results/p-idtr-20261012/preparation-failure/`; neither reached KVM.
+
 The 2026-10-12 [protected-CALL check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
 repeats this host trap: compiling `asm_file_batch.cpp` as a shared library
 without `EBPFOS_ASM_BATCH_PLUGIN` exports the executable interface, and opt

@@ -947,7 +947,7 @@ public:
         unsigned prefixes=inst.getFlags();
         if (opcode.contains("16") || opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" ||
             opcode=="MOVSW" || opcode=="STOSW" || opcode=="INSW" || opcode=="OUTSW" || opcode.starts_with("V") ||
-            opcode=="CLFLUSHOPT" || opcode=="CLWB")
+            opcode=="CLFLUSHOPT" || opcode=="CLWB" || opcode=="LIDT64m" || opcode=="SIDT64m")
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore || stringPortWidth(opcode)) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
@@ -978,6 +978,22 @@ public:
                 {"asm_exc_general_protection","exc_general_protection"});
           } else if (!write(general,koperation_data::emitKoperation(builder,descriptor,
               descriptor,{},64,true))) return fail(error);
+          continue;
+        }
+        if (opcode=="LIDT64m" || opcode=="SIDT64m") {
+          if (inst.getNumOperands()!=5 || item.recovery)
+            return fail("IDTR transfer requires its decoded memory operand without a source fixup");
+          bool storing=opcode=="SIDT64m";
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              storing?"sidt64":"lidt64");
+          if (!descriptor) return fail("IDTR transfer requires its image descriptor");
+          Value *address=memoryAddress(inst,0,10,true);if (!address) return fail(error);
+          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,
+              descriptor,descriptor,{builder.CreateIntToPtr(address,builder.getPtrTy())},
+              64,true,10,storing));
+          retainHardwareEntries(*cast<CallInst>(result->getAggregateOperand()),
+              {"asm_exc_general_protection","exc_general_protection",
+               "asm_exc_page_fault","exc_page_fault"});
           continue;
         }
         if (opcode=="STAC") {

@@ -26,4 +26,11 @@ Query pointer width from the actual input BTF before interpreting pointer fields
 
 ## Related lessons
 
+The October 12 [IDTR binding controls/CSV](../../experiments/p-asm-files/idtr-20261012.md)
+repeat this trap: an eight-byte integer named `word` leaves libbpf's width
+unknown and ImageTypes refuses the fixture. Naming that diagnostic fundamental
+type `unsigned long` repairs inference; all 31 ABI/layout controls pass. Raw:
+`results/p-idtr-20261012/binding-controls.log` and `binding-controls-final.log`.
+The product still reads the actual image BTF.
+
 [btf storage extent](btf-storage-extent.md), [debug type recovery](debug-type-recovery.md), [measurement identity drift](measurement-identity-drift.md).

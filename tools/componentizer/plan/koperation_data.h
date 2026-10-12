@@ -124,6 +124,7 @@ struct OpcodeRecipe {
   StringRef id, opcode, instruction, native, semantic, kfunc, abi;
   StringRef guard = "true", requirement = "bind_recipe_abi";
   bool x86Only = false;
+  bool fixedRecordRead = false;
 };
 
 // Each entry supplies reviewed semantics and a fixed native ABI. Bytes come
@@ -179,6 +180,8 @@ inline ArrayRef<OpcodeRecipe> opcodeRecipes() {
     {"OUTSL", "OUTSL", "outsl", "movw %di, %dx\noutsl\nmovl $0, %eax", "kop-outs32-v1:single-OUTSL;port=low16(arg0);read-32-bits-at-arg1;u64=0;source-RFLAGS-preserved;memory-size=4;source-index-update-by-lifter", "outs32", "u64(u64,u32*)", "true", "bind_flat_string_port_abi", true},
     {"WRITE_CR0", "MOV64cr", "movq %rdi, %cr0", "movq %rdi, %cr0\nmovl $0, %eax", "kop-write-cr0-v1:single-MOV64cr;CR0=full64(arg0);source-GP-registers-and-RFLAGS-preserved;serializing-effect;u64=0;GP-entry-and-handler-remain-dependencies;Linux-pinning-and-retry-stay-compiled", "write_cr0", "u64(u64)", "IS_ENABLED(CONFIG_X86_64)", "bind_full_scalar_control_operand", true},
     {"WRITE_CR4", "MOV64cr", "movq %rdi, %cr4", "movq %rdi, %cr4\nmovl $0, %eax", "kop-write-cr4-v1:single-MOV64cr;CR4=full64(arg0);source-GP-registers-and-RFLAGS-preserved;serializing-effect;u64=0;GP-entry-and-handler-remain-dependencies;Linux-pinning-and-retry-stay-compiled", "write_cr4", "u64(u64)", "IS_ENABLED(CONFIG_X86_64)", "bind_full_scalar_control_operand", true},
+    {"LOAD_IDTR", "LIDT64m", "lidt (%rdi)", "lidt (%rdi)\nmovl $0, %eax", "kop-lidt64-v1:single-LIDT64m;read-exactly-10-bytes-at-arg0;IDTR.limit=le16[0];IDTR.base=le64[2];source-GP-registers-and-RFLAGS-preserved;u64=0;GP-PF-entry-and-handler-remain-dependencies;table-construction-and-entry-closure-stay-compiled", "lidt64", "u64(struct10{0:u16;2:u64}*)", "IS_ENABLED(CONFIG_X86_64)", "bind_exact_ten_byte_descriptor", true, true},
+    {"STORE_IDTR", "SIDT64m", "sidt (%rdi)", "sidt (%rdi)\nmovl $0, %eax", "kop-sidt64-v1:single-SIDT64m;write-exactly-10-bytes-at-arg0;le16[0]=IDTR.limit;le64[2]=IDTR.base;source-GP-registers-and-RFLAGS-preserved;u64=0;GP-PF-entry-and-handler-remain-dependencies", "sidt64", "u64(struct10{0:u16;2:u64}*)", "IS_ENABLED(CONFIG_X86_64)", "bind_exact_ten_byte_descriptor", true},
   };
   return rows;
 }
@@ -440,14 +443,14 @@ inline void emitCandidates(StringRef directory, StringRef input) {
 }
 
 inline void emitOpcodes(StringRef directory) {
-  std::string header = banner(), manifest;
-  raw_string_ostream out(header), report(manifest);
+  std::string header = banner(), manifest, proofLengths;
+  raw_string_ostream out(header), report(manifest), lengths(proofLengths);
   out << "/* Include after linux/bpf.h and crypto/sha2.h. */\nenum ebpfos_kop_opcode_index {\n";
   unsigned index = 0;
   for (const auto &row : opcodeRecipes())
     out << "\tEBPFOS_KOP_OPCODE_" << row.id << " = " << index++ << ",\n";
   out << "};\nenum ebpfos_kop_opcode_proof_kind {\n\tEBPFOS_KOP_PROOF_RETURN_ZERO = 1,\n\tEBPFOS_KOP_PROOF_TYPED_EFFECT = 2,\n};\n"
-      << "struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[8];\n};\n"
+      << "struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[16];\n};\n"
       << "static const struct ebpfos_kop_opcode_spec ebpfos_kop_opcode_specs[] = {\n";
   report << "recipe_id\tmc_opcode\tabi_asm\tinstruction_hex\tnative_hex\tproof\tsemantic_sha256\tkfunc_name\tkfunc_abi\tsource_requirement\thost_guard\n";
   for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
@@ -456,17 +459,44 @@ inline void emitOpcodes(StringRef directory) {
     auto native = nativeBytes(row.native);
     if (native.size() > 48) report_fatal_error("KOperation native exceeds descriptor");
     bool pause = row.id == "PAUSE";
+    SmallVector<std::pair<unsigned,unsigned>> reads;
+    if (row.fixedRecordRead) {
+      StringRef shape=row.abi;
+      if (!shape.consume_front("u64(struct") || !shape.consume_back("}*)"))
+        report_fatal_error("record read proof requires a single record-pointer ABI");
+      auto parts=shape.split('{');unsigned size,next=0;
+      if (parts.first.getAsInteger(10,size)) report_fatal_error("invalid record proof size");
+      SmallVector<StringRef> fields;parts.second.split(fields,';');
+      for (StringRef field:fields) {
+        auto part=field.split(':');unsigned offset;
+        unsigned bits=StringSwitch<unsigned>(part.second).Case("u8",8).Case("u16",16)
+            .Case("u32",32).Case("u64",64).Default(0);
+        if (part.first.getAsInteger(10,offset) || !bits || offset!=next || offset>32767)
+          report_fatal_error("record proof requires contiguous scalar fields");
+        // Packed record operands may have any byte alignment. Ordinary
+        // byte loads apply the normal read checks without scalar alignment.
+        for (unsigned byte=0;byte<bits/8;++byte) reads.push_back({offset+byte,8});
+        next+=bits/8;
+      }
+      if (next!=size || reads.size()+1>16)
+        report_fatal_error("record proof must read its full fixed-size operand");
+    }
+    unsigned proofLength=reads.size()+1;
+    lengths << "#define EBPFOS_KOP_PROOF_LEN_" << row.id << " " << proofLength << '\n';
     out << "\t{\n\t\t.opcode = \"" << row.opcode << "\",\n\t\t.native_len = " << native.size()
         << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.semantic_sha256 = { " << cBytes(digest(row.semantic))
         << " },\n\t\t.proof_kind = EBPFOS_KOP_PROOF_" << (pause ? "RETURN_ZERO" : "TYPED_EFFECT")
-        << ",\n\t\t.proof_len = 1,\n\t\t.proof = { "
-        << (pause ? "BPF_MOV64_IMM(BPF_REG_0, 0)" : "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0, 0)")
+        << ",\n\t\t.proof_len = " << proofLength << ",\n\t\t.proof = { ";
+    for (auto [offset,bits]:reads)
+      out << "BPF_LDX_MEM(BPF_" << (bits==8?"B":bits==16?"H":bits==32?"W":"DW")
+          << ", BPF_REG_0, BPF_REG_1, " << offset << "), ";
+    out << (pause ? "BPF_MOV64_IMM(BPF_REG_0, 0)" : "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0, 0)")
         << " },\n\t},\n";
     report << row.id << '\t' << row.opcode << '\t' << row.instruction << '\t' << hex(instruction.bytes)
            << '\t' << hex(native) << '\t' << (pause ? "return_zero" : "typed_effect") << '\t' << hex(digest(row.semantic))
            << "\tbpf_ebpfos_kop_" << row.kfunc << '\t' << row.abi << '\t' << row.requirement << '\t' << row.guard << '\n';
   }
-  out << "};\n#ifdef CONFIG_X86\n#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)\n#define EBPFOS_KOP_HOST_RDSEED boot_cpu_has(X86_FEATURE_RDSEED)\n#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)\n#else\n#define EBPFOS_KOP_HOST_RDTSCP false\n#define EBPFOS_KOP_HOST_RDSEED false\n#define EBPFOS_KOP_HOST_CLFLUSH false\n#endif\n";
+  out << "};\n" << proofLengths << "#ifdef CONFIG_X86\n#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)\n#define EBPFOS_KOP_HOST_RDSEED boot_cpu_has(X86_FEATURE_RDSEED)\n#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)\n#else\n#define EBPFOS_KOP_HOST_RDTSCP false\n#define EBPFOS_KOP_HOST_RDSEED false\n#define EBPFOS_KOP_HOST_CLFLUSH false\n#endif\n";
   for (bool x86 : {false, true}) {
     out << "#define EBPFOS_KOP_TYPED_" << (x86 ? "X86" : "PORTABLE") << "_ROWS(X) \\\n";
     SmallVector<const OpcodeRecipe *> selected;
