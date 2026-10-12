@@ -1,0 +1,16 @@
+scope,metric,value,unit,raw_source
+partial originals,attempted,12060,functions,partial-compilation/counts.json.gz
+partial originals,compiled,10099,functions,partial-compilation/counts.json.gz
+partial originals,refused,1961,functions,partial-compilation/counts.json.gz
+partial auxiliaries,attempted,10,functions,partial-compilation/counts.json.gz
+partial auxiliaries,compiled,10,functions,partial-compilation/counts.json.gz
+partial auxiliaries,refused,0,functions,partial-compilation/counts.json.gz
+snapshot,original_denominator,20965,counts,partial-compilation/counts.json.gz
+snapshot,originals_not_yet_observed,8905,counts,partial-compilation/counts.json.gz
+snapshot,in_flight_reads,0,counts,partial-compilation/counts.json.gz
+snapshot,compiler_calls_by_observer,0,counts,partial-compilation/counts.json.gz
+snapshot,kvm_calls_by_observer,0,counts,partial-compilation/counts.json.gz
+partial compiler-stage breakdown,assembly-requirements,754,functions,partial-compilation/counts.json.gz
+partial compiler-stage breakdown,codegen,49,functions,partial-compilation/counts.json.gz
+partial compiler-stage breakdown,types,1158,functions,partial-compilation/counts.json.gz
+pending verification,new_admission_or_closure_claim,False,boolean,no full summary
