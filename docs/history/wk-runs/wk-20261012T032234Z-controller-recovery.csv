@@ -1,16 +1,25 @@
 metric,value,evidence
-cached_complete_triplets,11532,controller-recovery/readback.json.gz
-codec_matches_recorded_compiler,True,controller-recovery/readback.json.gz
-complete_sample_triplets,128,controller-recovery/readback.json.gz
-guest_cpus,4,controller-recovery/readback.json.gz
-guest_memory_mb,4096,controller-recovery/readback.json.gz
-missing_decoder_failure,zstd result stream requires its frozen result-codec,controller-recovery/readback.json.gz
-new_host_control_kvm_calls,0,controller-recovery/readback.json.gz
-old_controller_cause,unestablished,controller-recovery/readback.json.gz
-queued_uncached_candidates,6799,controller-recovery/readback.json.gz
-recovery_scope,same completed compilation/preparation; exact cache; final counts pending,controller-recovery/readback.json.gz
-sample_tar_bytes_match,True,controller-recovery/readback.json.gz
-first_resumed_kvm_archive,results/wk-20261012T032234Z/kvm/9.tar.gz,controller-recovery/readback.json.gz
-first_resumed_complete_triplets,128,controller-recovery/readback.json.gz
-first_resumed_guest_cpus,4,controller-recovery/readback.json.gz
-first_resumed_guest_memory_mb,4096,controller-recovery/readback.json.gz
+cached_complete_triplets,11532,controller-recovery/attempt-3/readback.json.gz
+codec_matches_recorded_compiler,True,controller-recovery/attempt-3/readback.json.gz
+complete_sample_triplets,128,controller-recovery/attempt-3/readback.json.gz
+first_resumed_complete_triplets,128,controller-recovery/attempt-3/readback.json.gz
+first_resumed_guest_cpus,4,controller-recovery/attempt-3/readback.json.gz
+first_resumed_guest_memory_mb,4096,controller-recovery/attempt-3/readback.json.gz
+first_resumed_kvm_archive,results/wk-20261012T032234Z/kvm/9.tar.gz,controller-recovery/attempt-3/readback.json.gz
+guest_cpus,4,controller-recovery/attempt-3/readback.json.gz
+guest_memory_mb,4096,controller-recovery/attempt-3/readback.json.gz
+host_guest_concurrency_current,4,controller-recovery/attempt-3/readback.json.gz
+host_guest_concurrency_previous,16,controller-recovery/attempt-3/readback.json.gz
+missing_decoder_failure,zstd result stream requires its frozen result-codec,controller-recovery/attempt-3/readback.json.gz
+new_host_control_kvm_calls,0,controller-recovery/attempt-3/readback.json.gz
+old_controller_cause,unestablished,controller-recovery/attempt-3/readback.json.gz
+queued_uncached_candidates,6799,controller-recovery/attempt-3/readback.json.gz
+recovery_scope,same completed compilation/preparation; exact cache; final counts pending,controller-recovery/attempt-3/readback.json.gz
+sample_tar_bytes_match,True,controller-recovery/attempt-3/readback.json.gz
+second_controller_cause,unestablished; no per-PID kill event,controller-recovery/attempt-3/readback.json.gz
+second_controller_disappeared,True,controller-recovery/attempt-3/readback.json.gz
+second_observed_cgroup_oom_group_kill,0,controller-recovery/attempt-3/readback.json.gz
+second_observed_cgroup_oom_kill,25,controller-recovery/attempt-3/readback.json.gz
+serial_auxiliary_json_failure,invalid literal for int() with base 10: '81.log-33554432',controller-recovery/attempt-3/readback.json.gz
+serial_numeric_record_regression_passed,True,controller-recovery/attempt-3/readback.json.gz
+regression_guests_started,0,controller-recovery/attempt-3/readback.json.gz

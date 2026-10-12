@@ -41,3 +41,5 @@ Inspect cgroup memory events and kill scope after failure. Distinguish compiler 
 ## Related lessons
 
 [duplicate image batches](duplicate-image-batches.md), [workspace dev image](workspace-dev-image.md), [guest output attribution](interleaved-serial-records.md).
+
+The [October 12 controller continuation/CSV](../history/wk-runs/wk-20261012T032234Z-controller-recovery.md) records two full-controller disappearances before summary/audit. Cumulative OOM kills rise 13→25 between observations, with zero group kills, but no matching per-PID event establishes either cause. Recovery restores frozen compiler/prepared objects and exact verdicts, then reduces host concurrency from sixteen to four guests while each guest retains four CPUs/4,096 MiB and identical verifier limits. Distinguish host scheduling pressure from per-program verification budgets and from measured verifier rejection; partial transport and missing records remain unmeasured.

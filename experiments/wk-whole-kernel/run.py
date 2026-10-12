@@ -1276,7 +1276,8 @@ def resume_verification(args):
             with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as saved:
                 contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
         except (ValueError,tarfile.TarError,EOFError,OSError): continue
-        identifiers = {int(name.removesuffix('.json')) for name in contents if name.endswith('.json')}
+        identifiers = {int(name.removesuffix('.json')) for name in contents
+                       if name.endswith('.json') and name.removesuffix('.json').isdigit()}
         measured_records = completed_load_records(contents, identifiers-recovered)
         if not measured_records: continue
         destination = run/'kvm'/f'recovered-{number}.tar.gz'; destination.write_bytes(data)
