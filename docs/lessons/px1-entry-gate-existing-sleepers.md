@@ -58,6 +58,24 @@ Close entries while an old reader sleeps and measure when it actually becomes qu
 
 [switching proof scope](switching-proof-scope.md), [px1 entry restart partial effects](px1-entry-restart-partial-effects.md).
 
+## RT's compiled holder inspection, October 12
+
+[RT's drain measurement](../../experiments/rt-component-runtime/drain-analysis.md)
+adds a product C scanner compiled by the project pipeline into admitted eBPF.
+An explicit idle-CPU record followed by an old-version saved-task or IRQ-return
+record returns `-EBUSY`. An idle prefix alone returns `-EAGAIN`, so the saved
+return in its suffix remains inspectable; changing the inventory generation
+refuses `-ESTALE`. Separate native/compiled guests match 69 policy cases,
+352 complete observations and 138 original Linux min/max calls, with zero
+assertion failures. Inspection/refusal preserves all completed component work.
+
+These execution records are diagnostic inputs, not actual suspended frames
+discovered by compiled scheduling code. The producer must close affected
+admission, enumerate every holder and exclude mutation through publication.
+The admitted scanner does not implement that producer, the actual drain,
+direct-call switching or retirement. It adds no ordinary-call bookkeeping;
+neither switch latency nor ordinary-call overhead is measured.
+
 ## A pre-permit owner can write after a zero-count copy, October 11
 
 The [owned-counter write control](../../experiments/proto/entry-object-write/analysis.md)

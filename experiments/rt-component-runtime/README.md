@@ -75,3 +75,17 @@ switch independently allocated code, measure quiescence or migrate state.
 ```sh
 python3 experiments/rt-component-runtime/run_direct.py --out results/rt-direct-NEW
 ```
+
+The next [drain inspection measurement](drain-analysis.md), with
+[key CSV](drain.csv) and [complete snapshots](drain-cases.csv), compiles
+`runtime/compiled/drain.c` through the project pipeline. It refuses old-code
+execution holders, suspended returns, pending entries, incomplete inventories
+and changed snapshots off the ordinary call path. Separate native/compiled
+KVM guests match 69 cases, 352 snapshots and 138 original Linux min/max calls.
+Execution records are explicit test inputs; frame discovery, admission
+closure and an actual concurrent version switch remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_drain.py --out results/rt-drain-NEW
+python3 experiments/rt-component-runtime/extract_drain.py --run results/rt-drain-NEW
+```

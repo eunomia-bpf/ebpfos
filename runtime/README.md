@@ -19,6 +19,15 @@ closures use direct BPF calls and pass the separate-native KVM differential.
 This advances bootstrap preparation; it supplies no independently loaded
 JIT call target, after-handoff compiled loader or concurrent update.
 
+`compiled/drain.c` is the next admitted cold runtime part. It examines
+execution-holder records one at a time, retaining suspended returns and
+pending entries as blockers independently of CPU idleness. Incomplete or
+changed inventories refuse. [KVM analysis/CSVs](../experiments/rt-component-runtime/drain-analysis.md)
+record explicit policy inputs plus original Linux state updates. Entry and
+scheduling code must still produce the complete records and exclude their
+mutation through publication; the scan does not grant publication or supply
+that missing compiled integration. Ordinary component calls do not use it.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference
