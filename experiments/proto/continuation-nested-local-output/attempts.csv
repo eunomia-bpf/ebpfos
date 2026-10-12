@@ -1,0 +1,2 @@
+attempt,native_rc,compiled_rc,comparisons,errors,diagnostic,raw
+1,0,0,176,0,first builds; separate native and stock BPF KVM guests; source effects and memory guards pass,results/proto-continuation-nested-local-output-20261012-01

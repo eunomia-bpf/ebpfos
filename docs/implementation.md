@@ -581,8 +581,17 @@ All 25,000 entry/address/other-call checks and 768 completed entries pass with
 zero unexpected errors. Stock work is 737/773 correct versus 722/820 negative
 at unchanged limits; each call still uses 128+272 bytes. First builds, separate
 native/BPF KVM guests and extraction pass. SMP/context and lifetime remain open.
-Next compiler question: preserve two caller-local output objects through
-nested real parser calls, including the outer caller's width/range check.
+The [nested local-output prototype](../experiments/proto/continuation-nested-local-output/README.md)
+retains real `kstrtouint`, `_kstrtoull` and parser-loop steps. All 88 correct
+comparisons preserve both caller locals, four-byte outputs and source effects.
+Early narrowing also verifies but changes 34 range errors into success and
+writes 34 wrong outputs; original reads, call arguments and 64-bit stores remain
+identical. All 6,432 entry checks and 528 completed re-entries pass with zero
+unexpected errors. Stock work is 836/921 correct versus 840/925 negative at
+unchanged limits; records use 104+128+272 bytes. First builds, separate native
+and BPF KVM guests and extraction pass. Typed lifetime and context remain open.
+Next compiler question: share one child record between mutually exclusive
+source call sites while preserving `kstrtoll`'s sign and range checks.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

@@ -107,3 +107,21 @@ only 58 change the stored bytes. Reuse requires nonoverlapping lifetimes, not
 merely separate loop PHIs or safe bounds. These are sequential kernel test-run
 entries with both records allocated, not SMP, recursion or IRQ-context proof.
 First builds and both KVM guests pass; raw and CSVs retain the measured scope.
+
+## Nested locals retain their source width, 2026-10-12
+
+The [nested parser prototype](../../experiments/proto/continuation-nested-local-output/analysis.md)
+retains two real 64-bit caller-local outputs in separate saved records, then
+executes `kstrtouint`'s original unsigned range check and four-byte output store.
+All 88 correct comparisons preserve native source effects. Truncating the
+outer local before its source check also admits but changes 34 `-ERANGE`
+results into success and writes 34 wrong outputs, despite identical original
+64-bit stores, input reads and call arguments. The destination width alone
+cannot determine a temporary's live width.
+
+All 6,432 entry checks and 528 completed re-entries pass, with zero unexpected
+errors. Actual independently checked record/output bounds are 504/4, 400/8 and
+272/8 bytes. Verifier limits remain unchanged. Both first builds and separate
+native/BPF KVM guests pass. This extends the same placement/lifetime obligation
+to nested source objects and widths; typed input lifetime, recursion and
+execution context remain outside the measured scope.

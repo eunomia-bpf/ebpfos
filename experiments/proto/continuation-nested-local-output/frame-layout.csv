@@ -1,0 +1,5 @@
+variant,outer_bytes,inner_offset,inner_bytes,leaf_offset,leaf_bytes,total_bytes,outer_local_offset,inner_local_offset,outer_output_bits,inner_output_bits,returned_phase,done_phase
+101,104,104,128,232,272,504,48,160,32,64,2,3
+116,104,104,128,232,272,504,48,160,32,64,2,3
+201,104,104,128,232,272,504,48,160,32,64,2,3
+216,104,104,128,232,272,504,48,160,32,64,2,3

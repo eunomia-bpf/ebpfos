@@ -1,0 +1,5 @@
+variant,preserve_full_width,steps_per_entry,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,outer_own_bytes,inner_own_bytes,child_bytes,total_bytes,outer_output_bytes,inner_output_bytes,map_bytes,raw
+101,1,1,673,3646,836,1000000,51,51,1,104,128,272,504,4,8,7344,results/proto-continuation-nested-local-output-20261012-01
+116,1,16,752,3986,921,1000000,61,61,1,104,128,272,504,4,8,7344,results/proto-continuation-nested-local-output-20261012-01
+201,0,1,677,3662,840,1000000,51,51,1,104,128,272,504,4,8,7344,results/proto-continuation-nested-local-output-20261012-01
+216,0,16,756,4002,925,1000000,61,61,1,104,128,272,504,4,8,7344,results/proto-continuation-nested-local-output-20261012-01
