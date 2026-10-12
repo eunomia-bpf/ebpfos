@@ -5,3 +5,10 @@ inventory,/workspaces/repository/.build/u-image-nonnull,active_references,0
 retained,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage,sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
 retained,/workspaces/repository/.build/u-image-nonnull/image/vmlinux,sha256,78e3ae73e635875fb05740638c742a99926146b76f4e6425d21fc6b2c9c5302d
 retained,/workspaces/repository/.build/u-image-nonnull/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+outcome,,removed_files,3222
+outcome,,removed_allocated_bytes,486211584
+outcome,,retained_asset_hashes_unchanged,True
+outcome,,active_references_before_removal,0
+outcome,,disk_used_percent,85.31347020948212
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0

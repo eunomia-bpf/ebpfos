@@ -12,3 +12,10 @@ retained,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/vmlinux,sha256
 retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux,sha256,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
 retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
 retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage,sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+outcome,,removed_files,6442
+outcome,,removed_allocated_bytes,984965120
+outcome,,retained_asset_hashes_unchanged,True
+outcome,,active_references_before_removal,0
+outcome,,disk_used_percent,85.88935741332982
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0

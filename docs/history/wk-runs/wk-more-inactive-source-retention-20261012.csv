@@ -51,3 +51,13 @@ restore,/workspaces/repository/.build/p-user-window-20261011/source/init,matchin
 restore,/workspaces/repository/.build/p-user-window-20261011/source/net,matching_file_pin,ab9e145289a517a4b6ec67ce14169f7e6f45479c
 retained,/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/net/bpf_jit_comp.c,private_or_unmatched,True
 retained,/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a,sha256,bd1b278d27565f990873cd5c819d992f60d41cec43df3f3b8a587128d29a8bba
+outcome,,state,retired
+outcome,,removed_files,116701
+outcome,,removed_allocated_bytes,1898860544
+outcome,,retained_asset_hashes_unchanged,True
+outcome,,private_source_hashes_unchanged,True
+outcome,,active_references_before_removal,0
+outcome,,disk_used_percent,85.9213998317025
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
+retained private,/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/net/bpf_jit_comp.c,sha256 before/after,427cef18a4103fba848bb830958ac652a5ca4f74cd2f6794b1d2a2b486ff9389
