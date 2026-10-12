@@ -137,7 +137,10 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
   if(!error)error=ebpfos_effect_begin(ledger,provider->version,2);
   if(!error)error=ebpfos_effect_record(ledger,&rt_layout_control_data.domain.exports,0,provider->targets[0]);
   if(!error)error=ebpfos_effect_record(ledger,&rt_layout_control_data.domain.exports,1,provider->targets[1]);
-  if(!error && seed)ledger->records[seed-1].before.target^=1; /* Test-only stale inverse. */
+  if(!error && seed){ /* Test-only stale predecessor, including absent cells. */
+   struct ebpfos_effect_cell *before=&ledger->records[seed-1].before;
+   before->target=before->target?(before->target^1):provider->targets[seed-1];
+  }
   return error;
  }
  if(operation==7){if(slot>1)return -22;
@@ -147,6 +150,13 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
   return ebpfos_execution_remove_effects(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,&rt_layout_control_data.scan,
    &rt_layout_control_data.ledgers[slot],&rt_layout_control_data.domain.exports);}
  #ifndef RT_LAYOUT_HANDOVER
+ if(operation==36){
+  long long token=ebpfos_execution_begin(&rt_layout_control_data.inventory,&rt_layout_control_data.slots[2],
+   rt_layout_control_data.providers[1].version,EBPFOS_TASK_SEGMENT);
+  if(token<0)return token;rt_layout_control_data.stale_token=token;return 0;
+ }
+ if(operation==38)return ebpfos_execution_change(&rt_layout_control_data.inventory,&rt_layout_control_data.slots[2],
+  rt_layout_control_data.stale_token,EBPFOS_PENDING_ENTRY,0);
  if(operation==34){if(slot>1)return -22;rt_layout_control_data.unrelated=rt_layout_control_data.ledgers[slot];return 0;}
  if(operation==35)return ebpfos_execution_remove_effects(&rt_layout_control_data.inventory,&rt_layout_control_data.binding,
   &rt_layout_control_data.scan,&rt_layout_control_data.unrelated,&rt_layout_control_data.domain.exports);
@@ -204,6 +214,10 @@ SEC("syscall") int rt_layout_manager(const struct rt_layout_request *request)
   return 0;
  }
  long long snapshot=ebpfos_execution_snapshot(&rt_layout_control_data.inventory);if(snapshot<0)return snapshot;
+#ifdef EBPFOS_ABSENT_DRAIN
+ if(!rt_layout_control_data.binding.code_version)ebpfos_drain_begin_absent(&rt_layout_control_data.scan,3,snapshot);
+ else
+#endif
  ebpfos_drain_begin(&rt_layout_control_data.scan,rt_layout_control_data.binding.code_version,3,snapshot);
  for(unsigned int i=0;i<3;++i){snapshot=ebpfos_execution_snapshot(&rt_layout_control_data.inventory);if(snapshot<0)return snapshot;
   int error=ebpfos_drain_consider(&rt_layout_control_data.scan,&rt_layout_control_data.slots[i].record,snapshot);if(error)return error;}

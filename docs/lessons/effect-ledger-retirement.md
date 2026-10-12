@@ -229,3 +229,28 @@ closed. No ordinary-call counter is added. This is export-registration lifetime
 within one inventoried domain, not code reclamation, arbitrary source callback
 pairs, queued work or producer shutdown. The design and frozen switching
 obligations remain the rule location.
+
+## Removing entries left a domain unable to reactivate, October 12
+
+[RT's reactivation differential](../../experiments/rt-component-runtime/reactivation-analysis.md)
+removes the current min/max registrations after held source calls drain. Source
+objects remain live and compatible, but the ordinary drain rejects retiring
+version zero. Both separate KVM guests then refuse publication of prepared typed
+entries with `EINVAL`. This is a measured lifecycle refusal, not corruption or
+an infinite-hang claim.
+
+An explicit absent-domain scan now has no retiring version and blocks on every
+held record, regardless of code version. The ordinary nonzero-version API keeps
+its previous refusal. Publication still requires closed admission, complete
+inspection and a fresh generation under its writer. Explicit pending-record and
+changed-zero controls refuse, partial entry writes revert to absence, and eight
+reactivations preserve completed Linux state with fresh registration identities.
+No data reconstruction, ordinary-call counter or verifier rule is added.
+The caller must supply compatible retained data and complete record/reference
+inventories; absence of an entry does not establish those properties. Independent
+loading, incompatible layout migration and general reclamation remain open.
+The first repaired native run exposed a diagnostic fault: XOR-one on an empty
+predecessor creates an unknown handle. Using an actual known export as the wrong
+predecessor preserves the intended partial-apply refusal; the native failure
+and absence of a compiled run are retained separately.
+The design and frozen switching obligations retain the requirements.

@@ -45,10 +45,11 @@ static bool retained_equal(const minmax &before,const minmax_v2 &after)
 int main(int argc,char **argv)
 {
  if(argc!=2 && argc!=3)return 2;
+ bool reactivation=argc==3 && (!strcmp(argv[2],"reactivation-counterexample") || !strcmp(argv[2],"reactivation-fixed"));
  bool registrations=argc==3 && (!strcmp(argv[2],"registration-counterexample") || !strcmp(argv[2],"registration-fixed"));
  bool tokens=argc==3 && (!strcmp(argv[2],"token-counterexample") || !strcmp(argv[2],"token-fixed"));
- bool recovery=argc==3 && !tokens && !registrations, unrelated=recovery && !strncmp(argv[2],"journal-",8);
- bool counterexample=(registrations && !strcmp(argv[2],"registration-counterexample")) || (tokens && !strcmp(argv[2],"token-counterexample")) || (recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample")));
+ bool recovery=argc==3 && !tokens && !registrations && !reactivation, unrelated=recovery && !strncmp(argv[2],"journal-",8);
+ bool counterexample=(reactivation && !strcmp(argv[2],"reactivation-counterexample")) || (registrations && !strcmp(argv[2],"registration-counterexample")) || (tokens && !strcmp(argv[2],"token-counterexample")) || (recovery && (!strcmp(argv[2],"counterexample") || !strcmp(argv[2],"journal-counterexample")));
  if(recovery && !counterexample && strcmp(argv[2],"fixed") && strcmp(argv[2],"journal-fixed"))return 2;
  bool compiled=!strcmp(argv[1],"compiled");if(!compiled && strcmp(argv[1],"native"))return 2;
  if(!pin(0))return 3;
@@ -128,6 +129,66 @@ int main(int argc,char **argv)
  };
  for(unsigned op:{6U,1U,7U})failures+=invoke(false,op)!=0;
  if(!observe(8,"initial_old_exports",0,1,0))return 7;
+ if(reactivation){
+  unsigned removals=0,blocked=0,stale=0,rolled_back=0,unavailable=0,trials=counterexample?1:8;
+  std::ofstream details("/output/reactivation.csv");details<<"trial,stage,retiring,scan_generation,scan_finished,scan_remaining,scan_blockers,scan_error,binding_identity,cell0_identity,cell1_identity,journal_state\n";
+  std::ofstream times("/output/timings.csv");times<<"trial,activation_ns\n";
+  for(unsigned trial=0;trial<trials;++trial){
+   auto report=[&](const char *stage,int result,unsigned binding,unsigned closed){
+    if(!observe(trial,stage,result,binding,closed,binding!=0))return false;
+    details<<trial<<','<<stage<<','<<version(data.scan.retiring_version)<<','<<data.scan.inventory_generation<<','<<data.scan.finished<<','<<data.scan.remaining<<','<<data.scan.blockers<<','<<data.scan.error<<','<<identity(data.binding)<<','<<identity(data.domain.exports.cells[0])<<','<<identity(data.domain.exports.cells[1])<<','<<data.ledgers[0].state<<'\n';return true;
+   };
+   int results[2]={-999,-999};std::thread actors[2];
+   for(unsigned slot=0;slot<2;++slot)actors[slot]=std::thread([&,slot]{if(!pin(slot+1)){results[slot]=-998;return;}results[slot]=invoke(true,0,slot,trial*17+slot,slot);});
+   auto started=std::chrono::steady_clock::now();
+   for(;;){unsigned waiting;if(compiled){if(!read())return 7;waiting=data.waiting;}else waiting=__sync_val_compare_and_swap(&native_layout_control_data.waiting,0,0);
+    if(waiting==3)break;if(std::chrono::steady_clock::now()-started>std::chrono::seconds(10)){invoke(false,0,0);invoke(false,0,1);for(auto &a:actors)a.join();return 8;}std::this_thread::yield();}
+   failures+=invoke(false,3)!=0;failures+=invoke(false,1)!=-16;
+   if(!report("held_calls_precede_removal",-16,1,1))return 7;
+   for(unsigned slot=0;slot<2;++slot){failures+=invoke(false,0,slot)!=0;actors[slot].join();failures+=results[slot]!=0;source_calls+=2;}
+   failures+=invoke(false,1)!=0;if(!read())return 7;auto previous=identity(data.binding);
+   int result=invoke(false,9,0);failures+=result!=0;removals+=result==0;
+   if(!report("entries_removed_owned_source_data_retained",result,0,1))return 7;
+   auto a=old;auto z=next;
+   auto deny=[&](){if(!read())return false;auto before=data;
+    for(unsigned n=0;n<8;++n){int error=invoke(true,11,2,trial);failures+=error!=-11;denials+=error==-11;}
+    if(!read())return false;failures+=memcmp(&before,&data,sizeof(data)) || memcmp(&a,&old,sizeof(old)) || memcmp(&z,&next,sizeof(next));return true;};
+   if(!deny())return 7;failures+=invoke(false,6,0)!=0;
+   if(counterexample){
+    result=invoke(false,1);failures+=result!=-22;
+    if(!report("ordinary_drain_cannot_scan_absent_binding",result,0,1))return 7;
+    result=invoke(false,7,0);failures+=result!=-22;unavailable+=result==-22;
+    if(!report("prepared_entries_cannot_reactivate_after_removal",result,0,1))return 7;
+    failures+=memcmp(&a,&old,sizeof(old)) || memcmp(&z,&next,sizeof(next));
+   }else{
+    // Explicit retained-record controls exercise absent-domain inspection;
+    // they do not claim an undiscovered task or execute source code.
+    failures+=invoke(false,36)!=0;result=invoke(false,1);failures+=result!=-16;
+    result=invoke(false,7,0);failures+=result!=-16;blocked+=result==-16;
+    if(!report("absent_domain_blocks_different_version_pending_record",result,0,1))return 7;
+    failures+=data.scan.blockers!=1;failures+=invoke(false,38)!=0;failures+=invoke(false,1)!=0;
+    failures+=invoke(false,36)!=0;failures+=invoke(false,38)!=0;result=invoke(false,7,0);
+    failures+=result!=-116;stale+=result==-116;
+    if(!report("changed_zero_scan_cannot_reactivate",result,0,1))return 7;
+    failures+=invoke(false,6,0,2)!=0;failures+=invoke(false,1)!=0;result=invoke(false,7,0);
+    failures+=result!=-116;rolled_back+=result==-116;
+    if(!report("partial_reactivation_reversed_to_absent_entries",result,0,1) || !deny())return 7;
+    failures+=data.ledgers[0].state!=EBPFOS_EFFECT_ROLLED_BACK || data.ledgers[0].applied;
+    for(unsigned i=0;i<2;++i)failures+=data.domain.exports.cells[i].owner || data.domain.exports.cells[i].target || identity(data.domain.exports.cells[i]);
+    failures+=invoke(false,6,0)!=0;failures+=invoke(false,1)!=0;
+    auto start=std::chrono::steady_clock::now();result=invoke(false,7,0);
+    auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
+    failures+=result!=0;publications+=result==0;
+    if(!report("typed_entries_reactivated_with_fresh_identity",result,1,0))return 7;
+    failures+=identity(data.binding)<=previous || memcmp(&a,&old,sizeof(old)) || memcmp(&z,&next,sizeof(next));
+    for(unsigned slot=0;slot<3;++slot){failures+=invoke(true,11,slot,trial*17+slot+9,slot==1)!=0;source_calls+=2;}
+    if(!report("current_min_and_max_use_retained_state_after_reactivation",0,1,0))return 7;
+    failures+=invoke(false,25)!=0;times<<trial<<','<<elapsed<<'\n';
+   }
+  }
+  std::ofstream("/output/verdict.csv")<<"trials,removals,reactivations,blocked_holders,stale_zero_refusals,partial_rollbacks,unavailable_reactivations,observations,source_calls,denials,failures\n"<<trials<<','<<removals<<','<<publications<<','<<blocked<<','<<stale<<','<<rolled_back<<','<<unavailable<<','<<observations<<','<<source_calls<<','<<denials<<','<<failures<<'\n';
+  if(object)bpf_object__close(object);return failures?10:0;
+ }
  if(registrations){
   unsigned removed=0,lost=0,current_removed=0,trials=counterexample?1:8;
   std::ofstream registrations_file("/output/registrations.csv");registrations_file<<"trial,stage,old_identity,current_identity,binding_identity,cell0_identity,cell1_identity,old_state,current_state,cell0_owner,cell1_owner\n";

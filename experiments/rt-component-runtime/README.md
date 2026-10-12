@@ -348,3 +348,24 @@ python3 experiments/rt-component-runtime/extract_registrations.py --before resul
 
 The before run retains its original runtime/fixture snapshots; `counterexample`
 mode expects the old loss and fails diagnostically against the repaired runtime.
+
+The [reactivation measurement](reactivation-analysis.md) removes the current
+min/max entries and publishes them again without reconstructing their live
+objects. The earlier drain rejected the absent binding and prevented publication.
+An explicit absent-domain scan now counts holders of every code version; an
+explicit pending-record control, changed zero scan and partial export publication
+all refuse before activation. Eight removals/reactivations preserve 80 original
+Linux calls and every retained source byte. This uses the same admitted code
+and compatible retained layout; loading independent new code remains open.
+
+```sh
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --reactivation fixed --out results/rt-reactivation-NEW
+python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-reactivation-rollback-NEW
+python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-reactivation-handover-NEW
+python3 experiments/rt-component-runtime/extract_reactivation.py --before results/rt-reactivation-20261012-01 \
+  --run results/rt-reactivation-NEW --rollback results/rt-reactivation-rollback-NEW --handover results/rt-reactivation-handover-NEW
+```
+
+The retained before run expects unavailable reactivation against the original
+runtime. Its snapshots preserve that API; the repaired runtime has no mode
+that selects the former behavior.

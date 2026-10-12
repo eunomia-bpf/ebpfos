@@ -169,3 +169,12 @@ Partial rollback compares and restores the complete owner/target/incarnation;
 current removal clears only its matching publication and keeps admission closed.
 The existing writer refuses generation overflow, so this adds no counter to
 ordinary Linux calls. All affected runtime layouts and callers compile together.
+
+[Reactivation after removal](../experiments/rt-component-runtime/reactivation-analysis.md)
+uses an explicit absent-domain drain: there is no retiring code version, so
+any executing, saved or pending record blocks activation. Ordinary drain still
+requires a nonzero retiring version. Closed admission, complete inspection and
+an unchanged inventory are checked under the publication writer. Typed entries
+can then publish again with a fresh registration identity while their compatible
+owned data stays intact. Partial entry publication reverses to the absent state.
+This does not discover object/reference holders or migrate an incompatible layout.

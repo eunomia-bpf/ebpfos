@@ -35,6 +35,31 @@ def command(out, args, name, **kwargs):
     return process.stdout
 
 
+def retained_blob(run, name):
+    """Read a small run artifact in place after its outer directory is packed."""
+    run=Path(run);path=run/name
+    if path.is_file():return path.read_bytes()
+    archive=run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
+    base=archive.name.removesuffix('.tar.gz')
+    with tarfile.open(archive,'r|gz') as stream:
+        for member in stream:
+            path=Path(member.name)
+            if member.isfile() and path.parent.name==base and path.name==name:
+                return stream.extractfile(member).read()
+    raise FileNotFoundError('missing retained artifact '+name+' in '+str(archive))
+
+
+def restore_work_compiler(stream, compiler, names):
+    compiler.mkdir();restored=set()
+    for member in stream:
+        path=Path(member.name)
+        if member.isfile() and path.parent.name=='compiler' and path.name in names:
+            target=compiler/path.name
+            target.write_bytes(stream.extractfile(member).read());target.chmod(0o755)
+            restored.add(path.name)
+    if restored!=names:raise FileNotFoundError('missing retained compiler tools: '+str(names-restored))
+
+
 def restore_compiler(run, compiler, include_linker=False):
     """Read one retained compiler from its directory or compressed archive.
 
@@ -46,22 +71,31 @@ def restore_compiler(run, compiler, include_linker=False):
     # A focused RT attempt can retain exactly the same compiler in its work
     # archive after WK's original run is removed. Restore only these tools;
     # leave selected IR and all other work members compressed in place.
-    if (run/'compiler-record.json.gz').exists() and (run/'work.tar.gz').exists():
-        record = json.loads(gzip.decompress((run/'compiler-record.json.gz').read_bytes()))
-        names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}
-        if include_linker: names.add('linker')
-        compiler.mkdir()
-        restored = set()
-        with tarfile.open(run/'work.tar.gz', 'r|gz') as stream:
-            for member in stream:
-                path = Path(member.name)
-                if member.isfile() and path.parent.name == 'compiler' and path.name in names:
-                    target = compiler/path.name
-                    target.write_bytes(stream.extractfile(member).read());target.chmod(0o755)
-                    restored.add(path.name)
-        if restored != names: raise FileNotFoundError('missing retained compiler tools: '+str(names-restored))
-        record['retained_archive'] = str(run/'work.tar.gz')
-        return record
+    try:
+        retained_record=retained_blob(run,'compiler-record.json.gz')
+    except FileNotFoundError:
+        retained_record=None
+    if retained_record is not None:
+        record=json.loads(gzip.decompress(retained_record))
+        names={p+'.so' for _,plugins,_ in record['lowering_stages'] for p in plugins}
+        if include_linker:names.add('linker')
+        if (run/'work.tar.gz').is_file():
+            with tarfile.open(run/'work.tar.gz','r|gz') as stream:
+                restore_work_compiler(stream,compiler,names)
+            record['retained_archive']=str(run/'work.tar.gz')
+            return record
+        archive=run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
+        base=archive.name.removesuffix('.tar.gz')
+        with tarfile.open(archive,'r|gz') as outer:
+            for member in outer:
+                path=Path(member.name)
+                if member.isfile() and path.parent.name==base and path.name=='work.tar.gz':
+                    with tarfile.open(fileobj=outer.extractfile(member),mode='r|gz') as inner:
+                        restore_work_compiler(inner,compiler,names)
+                    record['retained_archive']=str(archive)+'!'+member.name
+                    return record
+        raise FileNotFoundError('missing retained work archive in '+str(archive))
+
     try:
         record = json.loads(gzip.decompress((run / 'identity.json.gz').read_bytes()))
         names = {p+'.so' for _, plugins, _ in record['lowering_stages'] for p in plugins}

@@ -2,6 +2,7 @@
 #ifndef EBPFOS_COMPILED_DRAIN_H
 #define EBPFOS_COMPILED_DRAIN_H
 #include "link.h"
+#define EBPFOS_ABSENT_DRAIN 1
 
 enum ebpfos_execution_kind {
  EBPFOS_UNUSED_SEGMENT = 0, EBPFOS_CPU_SEGMENT = 1, EBPFOS_TASK_SEGMENT, EBPFOS_HARDIRQ_SEGMENT,
@@ -38,6 +39,13 @@ struct ebpfos_drain_scan {
  */
 int ebpfos_drain_begin(struct ebpfos_drain_scan *, ebpfos_u64 retiring_version,
                        ebpfos_u64 record_count, ebpfos_u64 inventory_generation);
+/* An absent entry has no retiring code version. Scan every holder in its
+ * complete inventory, regardless of version, before activating typed entries.
+ * Publication must still check that the binding is absent, closed and at this
+ * unchanged inventory generation under its writer. This does not discard data
+ * or establish that a new layout is compatible with retained objects. */
+int ebpfos_drain_begin_absent(struct ebpfos_drain_scan *, ebpfos_u64 record_count,
+                              ebpfos_u64 inventory_generation);
 int ebpfos_drain_consider(struct ebpfos_drain_scan *,
                           const struct ebpfos_execution_record *, ebpfos_u64 generation);
 int ebpfos_drain_finish(struct ebpfos_drain_scan *, ebpfos_u64 generation);
