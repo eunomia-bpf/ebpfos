@@ -1,0 +1,9 @@
+attempt,mode,cases,snapshots,controller_rc,assertion_failures,bpf_instructions,jit_bytes,jit_functions,verifier_processed,scope
+01,native,101,307,0,0,,,,,finite preparation test
+01,compiled,101,307,0,0,250,1165,4,265,finite preparation test
+02,native,102,312,11,5,,,,,counterexample
+02,compiled,102,312,11,5,250,1165,4,265,counterexample
+03,native,102,312,0,0,,,,,finite preparation test
+03,compiled,102,312,0,0,269,1254,4,288,finite preparation test
+04,native,104,319,0,0,,,,,finite preparation test
+04,compiled,104,319,0,0,269,1254,4,288,finite preparation test

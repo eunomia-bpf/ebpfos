@@ -6,6 +6,15 @@ versions are refused. Dependency cycles form publication groups; there is
 no native fallback, native entry or route binding.
 
 Build: `build.sh OUTPUT_LINKER [OUTPUT_SUBPROGRAM_PLUGIN]`.
+`runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
+symbol, canonical callable prototype and interface type-version dictionary
+as three SHA256 fingerprints for `runtime/compiled/link.c`. Its CLI is
+`runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json`; words use little
+endian order. This is publication-time compatibility data, not verifier
+evidence or a signature. The complete loader still needs code references,
+callee argument/context contracts and every accessed layout outside the
+callable interface. The [compiled policy measurement](../../../experiments/rt-component-runtime/link-analysis.md)
+keeps those obligations separate from the admitted metadata scan.
 For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names

@@ -1,5 +1,15 @@
 # Component runtime algorithms
 
+`compiled/link.c` is the first product runtime policy compiled by the
+project's LLVM pipeline into admitted eBPF. It scans publication-time export
+metadata by symbol, BTF prototype and interface layout versions, refuses
+incomplete scans, missing/ambiguous exports and incompatible layouts, and
+selects an opaque code handle. It uses no native service or ordinary-call
+lookup. [KVM analysis/CSV](../experiments/rt-component-runtime/link-analysis.md)
+records the incomplete-scan counterexample and its correction. Complete
+loading, code-reference lifetime, direct-call publication and quiescence
+remain unimplemented; this policy is not the full runtime.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

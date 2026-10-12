@@ -849,6 +849,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
 - [A resumable compiler entry could not replace an ordinary source call](lessons/resumable-entry-versus-ordinary-call.md) — Entry-only handoff needed its actual checkpoint contract; ordinary callers refused and scalar guest runs supplied no resumable admission.
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
+- [A partial export scan selected an ambiguous symbol](lessons/runtime-link-scan-completion.md) — The admitted runtime matcher finished before examining a duplicate; a remaining-export count now refuses that prefix.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [jit_subprogs did not link separately verified programs into one kernel image](lessons/jit-subprograms-versus-whole-image-linking.md) — Within-load JIT relocation is not a generic cross-load component linker.
 - [One shared ELF helper became one copy per loaded entry](lessons/elf-helper-versus-loaded-entry-copies.md) — One ELF definition did not prevent per-entry loaded copies; the measured export alternative added stubs, a program and binding costs.

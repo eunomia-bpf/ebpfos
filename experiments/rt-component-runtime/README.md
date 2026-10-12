@@ -37,3 +37,14 @@ inverses, and joint layout migration/rollback, in that order. The old
 pthread model under `runtime/` is not their implementation. The
 [frozen obligations](../../docs/idioms/component-switching.md) still apply;
 per-process views remain deferred.
+
+Step 2 now has an admitted publication-time contract scan in
+`runtime/compiled/link.c`, and a C++ libbpf-backed serializer using the
+existing BTF model. [Analysis](link-analysis.md), [attempts](link-attempts.csv)
+and [state snapshots](link-cases.csv) record 104 final native/compiled cases
+and the corrected incomplete-registry counterexample. This is a prepared
+part of linking, not complete operational loading or direct-call binding.
+
+```sh
+python3 experiments/rt-component-runtime/run_link.py --out results/rt-link-NEW
+```
