@@ -4,6 +4,7 @@ Only small compiler inputs are archived. Canonical IR, BTF and images remain
 at their original paths. The caller owns the build/results directories and
 publication; this module neither starts a whole-image run nor publishes one.
 """
+import ast
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -115,6 +116,23 @@ def snapshot(repository, revision='HEAD', store=None):
             if not kernel.is_symlink() or kernel.readlink() != expected:
                 raise
     return Snapshot(revision, target.resolve())
+
+
+def assembly_passes(runner):
+    """Use the frozen runner's recipe, including revisions before its hook."""
+    hook = getattr(runner, 'assembly_passes', None)
+    if hook is not None:
+        return hook()
+    # Older runners spell their actual flag in the image/assembly command.
+    # Reading its AST keeps historical plugins paired with that exact recipe.
+    tree = ast.parse(Path(runner.__file__).read_text())
+    flags = {node.value.removeprefix('-passes=') for node in ast.walk(tree)
+             if isinstance(node, ast.Constant) and isinstance(node.value, str)
+             and node.value.startswith('-passes=')
+             and 'ebpfos-asm-file-batch' in node.value.removeprefix('-passes=').split(',')}
+    if len(flags) != 1:
+        raise ValueError('frozen runner has no unique assembly pass recipe')
+    return flags.pop()
 
 
 def normalized_build_recipe(recipe, source_root, repository):

@@ -9,8 +9,33 @@ import unittest
 from unittest.mock import patch
 
 from cache import Cache
-from hub_sources import Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
+from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
 import run
+
+
+class AssemblyRecipes(unittest.TestCase):
+    def recipe(self, text):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'run.py'
+            path.write_text(text)
+            return assembly_passes(SimpleNamespace(__file__=str(path)))
+
+    def test_old_literal_keeps_the_old_plugin_recipe(self):
+        old = 'ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
+        self.assertEqual(self.recipe("argv=['-passes="+old+"']\n"), old)
+
+    def test_transitional_literal_retains_the_new_pass(self):
+        new = 'ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
+        self.assertEqual(self.recipe("argv=['-passes="+new+"']\n"), new)
+
+    def test_frozen_hook_supplies_its_current_recipe(self):
+        self.assertEqual(assembly_passes(SimpleNamespace(assembly_passes=lambda:'revision recipe')),
+                         'revision recipe')
+
+    def test_ambiguous_or_absent_historical_recipe_refuses(self):
+        for text in ['argv=[]\n', "argv=['-passes=ebpfos-asm-file-batch,verify', '-passes=other,ebpfos-asm-file-batch,verify']\n"]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError,'unique assembly pass'):
+                self.recipe(text)
 
 
 class CommittedSources(unittest.TestCase):

@@ -135,3 +135,6 @@ nonnull_order,copy_buffers,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b
 nonnull_order,early_output,identical_to_executed,1,results/v-copy-nonnull-order-20261012/artifact-readback.json.gz
 nonnull_order,direct_call_debug,initial_failed_controls,3,results/v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz
 nonnull_order,private_buffer_spans,controls,3,results/v-copy-nonnull-order-20261012/role-controls.csv.gz
+nonnull_order,frozen_recipe,host_tests,11,results/v-copy-nonnull-order-20261012/frozen-recipes.log.gz
+nonnull_order,frozen_recipe,actual_revisions,2,results/v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz
+nonnull_order,frozen_recipe,historical_failed_scope,wk-hubs-20261012T164945399117Z,docs/history/wk-runs/wk-hubs-20261012T164945399117Z.csv

@@ -370,6 +370,10 @@ def inventory_table(build, source, directory, log, kind):
                          CACHE.file(reader)==recipe['reader'])
 
 
+def assembly_passes():
+    return 'ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify'
+
+
 def prepare_call_bindings(build, run):
     prepared = build/'bindings.bc'
     reports = {'static-bindings': build/'static-bindings.json',
@@ -1070,7 +1074,7 @@ def run_once(args):
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
         rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
             '-load-pass-plugin='+str(build/'asm-files.so'),
-            '-passes=ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
+            '-passes='+assembly_passes(), CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
             run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
             {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
             assembly_env, timeout=1800, input_bytes=original_image)
