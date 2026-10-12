@@ -8,6 +8,16 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Nonzero bitmap starts/CSV](bitmap-start-20261012.md) extends the existing
+source-progress proof to constant C>0, with the redundant bound B-C.
+Original xfeature_get_offset starts at2: same-image quiet KVM pair rejects
+before at187 processed and admits after at848,652; one focused original gain,
+next WK acceptance pending.21 host controls and2048 separate-native ordered
+traces/five packet guards pass. Verbose8/16/32/64MiB loads fail ENOSPC and
+remain failed; identical-object level1 replay succeeds with actual kernel
+program information. No new KOperation, annotation or field promotion;
+U annotation total1. Timer/retry/array and zone/ring obligations remain open.
+
 [Source checks of nullable joins/CSV](null-joins-20261012.md) admits NULL
 alternatives to origin analysis, then requires the exact joined value's
 source check. The field-origin walk now agrees; unchecked alternatives,
@@ -35,8 +45,8 @@ BusyBox loop review rejects a ten-digit name_to_int cap because signed
 length wrapping permits2^31 iterations; retry and mutable metadata limits
 remain open. Product annotations+0/total1, new KOperations0.
 
-The current U failure counts in that cohort are 196 loop bounds, 183 verifier
-complexity and 94 typed CPU/context bindings. Original-source producers,
+The latest completed WK115821 cohort has190 loop bounds and179 verifier
+complexity failures; the post-native-set ranking is unmeasured. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.
 Historical `235356Z` and earlier results retain their original contexts in
 their linked reports; the scoped CPU-mask pair remains a separate same-image

@@ -35,15 +35,18 @@ Its execution coverage is recorded in the assembly lane's
 diagnostics, not kernel admission or an equivalence proof.
 
 For sparse bitmap enumeration, `bitmap_scan_bounds.h` proves a different
-bound before the zero-count intrinsic is expanded. The cursor starts at zero;
+bound before the zero-count intrinsic is expanded. The cursor starts at a
+proved constant C below the source limit;
 ANDing with an all-ones word shifted by that cursor clears every earlier bit.
 A source check excludes the zero word. Its least set bit is therefore at least
 the cursor and below the word width; adding one strictly advances the cursor.
 The source unsigned backedge comparison supplies the maximum cursor. A
-redundant iteration test exposes that bound while retaining source exits and
+redundant iteration test exposes B-C visits for source limit B while retaining source exits and
 effects. A merged cursor is accepted only when source zero checks prove its
 progressing input reaches the backedge. The rule grants no memory fact.
 [Core regression and separate-native control](../../experiments/u-imports/bitmap-scan-regression-20261011.md).
+[Nonzero starts and separate-native control](../../experiments/u-imports/bitmap-start-20261012.md)
+remove the earlier zero-only restriction: xstate starts at2 and permits62 visits.
 
 The source may mask its cursor after adding one. That mask must retain the
 largest possible `cttz(filtered_word)+1`, derived from the filtered word's

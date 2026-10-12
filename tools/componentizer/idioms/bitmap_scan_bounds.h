@@ -33,7 +33,7 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       if (!cursor.getType()->isIntegerTy() || cursor.getNumIncomingValues()!=2)continue;
       auto *initial=dyn_cast<ConstantInt>(cursor.getIncomingValueForBlock(outside));
       Value *next=cursor.getIncomingValueForBlock(latch);
-      if (!initial || !initial->isZero() || next!=comparison->getOperand(0))continue;
+      if (!initial || initial->getValue().uge(bound) || next!=comparison->getOperand(0))continue;
       // Clang can merge a zero-word exit before the latch, carrying the old
       // cursor on that path. A later source zero check excludes that value
       // from the backedge; prove both choices below before adding a bound.
@@ -105,18 +105,20 @@ inline unsigned boundBitmapScans(llvm::Function &function) {
       if (!scanNonzero || !latchNonzero || !joined)continue;
       // Filtering clears every bit below cursor. A nonzero word's first bit
       // is therefore >= cursor and < bits; adding one strictly advances it.
-      // The source backedge requires next < bound, so at most bound visits
-      // can reach this latch. The counter test is redundant, including when
+      // The source backedge requires next < bound. Starting at a constant
+      // cursor c therefore permits at most bound-c visits, including c>0.
+      // The counter test is redundant, including when
       // the bitmap changes between visits. No memory fact follows from it.
       IRBuilder<> ir(branch);ir.SetCurrentDebugLocation(branch->getDebugLoc());
       auto *iteration=PHINode::Create(ir.getInt64Ty(),2,"bitmap.iteration",&*loop->getHeader()->begin());
       iteration->addIncoming(ir.getInt64(0),outside);
       auto *advanced=ir.CreateAdd(iteration,ir.getInt64(1));iteration->addIncoming(advanced,latch);
       Value *source=branch->getCondition();if (continuation==1)source=ir.CreateNot(source);
-      Value *again=ir.CreateAnd(source,ir.CreateICmpULT(advanced,ir.getInt64(bound)));
+      uint64_t visits=bound-initial->getZExtValue();
+      Value *again=ir.CreateAnd(source,ir.CreateICmpULT(advanced,ir.getInt64(visits)));
       if (continuation==1)again=ir.CreateNot(again);
       branch->setCondition(again);++changed;
-      errs()<<"bitmap_scan_bound "<<function.getName()<<" iterations<="<<bound<<'\n';break;
+      errs()<<"bitmap_scan_bound "<<function.getName()<<" iterations<="<<visits<<'\n';break;
     }
   }
   return changed;

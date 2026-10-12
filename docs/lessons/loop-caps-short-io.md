@@ -217,3 +217,12 @@ protocol. Raw `results/proto-ftrace-lookup-verified-steps-20261011-01/` and
 adjacent CSVs retain that scope. A summary count cannot supply a loop bound
 without its actual source invariant; typed RCU lifetime and legal compiled
 re-entry remain open.
+
+[Sparse scans beginning above zero/CSV](../../experiments/u-imports/bitmap-start-20261012.md)
+find the opposite mistake: requiring a zero initial cursor withheld a real
+source termination proof. The xstate source starts at2; exposing62 visits
+admits its previously rejected body in a same-image pair. The source family
+matches2048 separate-native ordered traces and packet guards. The verbose
+load still fails ENOSPC despite a named success; an identical-object quiet
+replay returns0. A full diagnostic buffer is not a successful load, and a
+proved scalar loop bound supplies no array or pointer fact.

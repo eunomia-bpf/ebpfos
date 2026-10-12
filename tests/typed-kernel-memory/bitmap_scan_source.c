@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Every selected source index contributes, in order, to the returned trace.
+#ifndef BITMAP_INITIAL_CURSOR
+#define BITMAP_INITIAL_CURSOR 0
+#endif
 __attribute__((noinline)) unsigned long bitmap_scan(unsigned long word) {
-  unsigned long cursor=0,trace=0;
+  unsigned long cursor=BITMAP_INITIAL_CURSOR,trace=0;
   do {
     unsigned long remaining=(word&255)&(~0UL<<cursor);
     // Retain the source's early exit as an observable result as well as

@@ -39,6 +39,13 @@ exit:
   ' br label %merge\nempty:\n br label %merge\nmerge:\n %progress = phi i64 [%next, %body], [%cursor, %empty]\n br i1 %zero, label %exit, label %latch\nlatch:\n %done = icmp ugt i64 %progress, 7\n')
  cases.extend([('joined-zero-exit',joined,1),('joined-without-exit-proof',joined.replace('br i1 %zero, label %exit, label %latch','br label %latch'),0)])
  cases.extend([
+  ('nonzero-initial-cursor',source.replace('[0, %entry]','[2, %entry]'),1),
+  ('last-initial-cursor',source.replace('[0, %entry]','[7, %entry]'),1),
+  ('initial-at-limit',source.replace('[0, %entry]','[8, %entry]'),0),
+  ('initial-outside-width',source.replace('[0, %entry]','[64, %entry]'),0),
+  ('negative-initial-cursor',source.replace('[0, %entry]','[-1, %entry]'),0),
+  ('wide-filter-high-start',source.replace('[0, %entry]','[63, %entry]').replace(
+      'and i64 %shift, 255','and i64 %shift, -1').replace('%next, 7','%next, 63'),1),
   ('eight-bit-filter-narrow-cursor',source.replace('4294967295','15'),1),
   ('eight-bit-filter-wrapping-cursor',source.replace('4294967295','7'),0),
   ('wide-filter-wrapping-cursor',source.replace('and i64 %shift, 255','and i64 %shift, -1').replace('4294967295','63'),0),

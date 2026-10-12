@@ -1,0 +1,31 @@
+scope,item,value,detail
+quiet_KVM,before_rc,-22,same level1 image objects and authority; no execution
+quiet_KVM,before_processed,187,unchanged1000000 limit
+quiet_KVM,before_global_functions,0,actual BPF_OBJ_GET_INFO_BY_FD after successful load
+quiet_KVM,before_log_bytes,20834,complete level1 log
+quiet_KVM,after_rc,0,same level1 image objects and authority; no execution
+quiet_KVM,after_processed,848652,unchanged1000000 limit
+quiet_KVM,after_global_functions,2,actual BPF_OBJ_GET_INFO_BY_FD after successful load
+quiet_KVM,after_log_bytes,215,complete level1 log
+host,source_controls,21,6 new; every source volatile effect retained
+source,initial_cursor,2,original xfeature_get_offset
+source,bound,62,64 minus source cursor2; redundant source termination predicate
+focused_original,new_own_body_admissions,1,xfeature_get_offset; next WK acceptance pending
+differential,records,2048,separate KVM/native; ordered traces and5 packet guards
+differential,low_masks,256,8 high-word patterns; original low bits0 and1 skipped
+annotations,added,0,manual U total1
+operations,new_KOperation_descriptors,0,only existing compiler rules and bindings
+verbose_KVM,after.json_rc,-28,failed ENOSPC load; never relabeled
+verbose_KVM,after.json_capacity,67108864,diagnostic buffer; verifier budget unchanged
+verbose_KVM,after.log-16777216.json_rc,-28,failed ENOSPC load; never relabeled
+verbose_KVM,after.log-16777216.json_capacity,16777216,diagnostic buffer; verifier budget unchanged
+verbose_KVM,after.log-33554432.json_rc,-28,failed ENOSPC load; never relabeled
+verbose_KVM,after.log-33554432.json_capacity,33554432,diagnostic buffer; verifier budget unchanged
+verbose_KVM,after.log-8388608.json_rc,-28,failed ENOSPC load; never relabeled
+verbose_KVM,after.log-8388608.json_capacity,8388608,diagnostic buffer; verifier budget unchanged
+identity,before_object,6e50154dc20b157a2815cf1280b53ed4be5e9e423d51193b0a19a10ede93bd17,SHA-256; images reused in place
+identity,after_object,e9db0df7b4423dd931fbe4a2b7444f094c187805505d4bb61ad24ad83759fbdb,SHA-256; images reused in place
+identity,before_plugin,1d677edf6957044f4a94284c9e1d4092c3142bbb87972c44222e1debef3f64be,SHA-256; images reused in place
+identity,after_plugin,e3950e017f93219f81f0bbe4feb374d2b9e3a3873a989673c54efc73896f2b19,SHA-256; images reused in place
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256; images reused in place
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256; images reused in place
