@@ -1,0 +1,162 @@
+scope,name,metric,value
+original baseline,zone,stage,assembly-requirements
+original baseline,zone,diagnostic,"error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state
+unlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496
+"
+original rule,zone,stage,compiled
+original rule,zone,diagnostic,
+original baseline,notifier,stage,assembly-requirements
+original baseline,notifier,diagnostic,"error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in srcu_notifier_call_chain at line 2154798529
+"
+original rule,notifier,stage,compiled
+original rule,notifier,diagnostic,
+host,stores,cases,19
+host,arithmetic,cases,50
+original KVM,zone,rc,-13
+original KVM,zone,errno,13
+original KVM,zone,stage,load
+original KVM,zone,load_instructions,56
+original KVM,zone,global_functions,0
+original KVM,zone,verifier_log_capacity,8388608
+original KVM,zone,verifier_log_bytes,6862
+original KVM,zone,verifier_log_full,False
+original KVM,zone,processed,12
+original KVM,zone,first_failure,"nullable formal object, before CPU reload"
+original KVM,ring,rc,-13
+original KVM,ring,errno,13
+original KVM,ring,stage,load
+original KVM,ring,load_instructions,799
+original KVM,ring,global_functions,0
+original KVM,ring,verifier_log_capacity,8388608
+original KVM,ring,verifier_log_bytes,224785
+original KVM,ring,verifier_log_full,False
+original KVM,ring,processed,32
+original KVM,ring,first_failure,maybe-NULL untrusted desc_ring.descs arithmetic
+negative KVM,unchecked,rc,-13
+negative KVM,unchecked,errno,13
+negative KVM,unchecked,stage,load
+negative KVM,unchecked,load_instructions,34
+negative KVM,unchecked,global_functions,0
+negative KVM,unchecked,verifier_log_capacity,8388608
+negative KVM,unchecked,verifier_log_bytes,3345
+negative KVM,unchecked,verifier_log_full,False
+negative KVM,unchecked,processed,11
+negative KVM,unchecked,executed,False
+negative KVM,null,rc,-13
+negative KVM,null,errno,13
+negative KVM,null,stage,load
+negative KVM,null,load_instructions,34
+negative KVM,null,global_functions,0
+negative KVM,null,verifier_log_capacity,8388608
+negative KVM,null,verifier_log_bytes,2973
+negative KVM,null,verifier_log_full,False
+negative KVM,null,processed,12
+negative KVM,null,executed,False
+separate-native differential,source-checked index,records,1024
+separate-native differential,source-checked index,differences,0
+separate-native differential,source-checked index,cpus,4
+separate-native differential,source-checked index,guard_words,5
+separate-native differential,source-checked index,source_checked_zero_indices,512
+separate-native differential,source-checked index,source_skipped_nonzero_indices,512
+separate-native differential,source-checked index,annotations_added,0
+separate-native differential,source-checked index,processed,18
+separate-native differential,source-checked index,CPU_number_offset,81960
+scoped source writers 5310,prb_data_ring.data,writes,1
+scoped source writers 5310,prb_data_ring.data,nulls,0
+scoped source writers 5310,prb_data_ring.data,maybe,1
+scoped source writers 5310,prb_data_ring.data,initializers,0
+scoped source writers 5310,prb_data_ring.data,unknown_writers,6
+scoped source writers 5310,prb_data_ring.data,candidate_nonnull,0
+scoped source writers 5310,prb_data_ring.data,effective_nullable,1
+scoped source writers 5310,prb_desc_ring.descs,writes,1
+scoped source writers 5310,prb_desc_ring.descs,nulls,0
+scoped source writers 5310,prb_desc_ring.descs,maybe,1
+scoped source writers 5310,prb_desc_ring.descs,initializers,0
+scoped source writers 5310,prb_desc_ring.descs,unknown_writers,6
+scoped source writers 5310,prb_desc_ring.descs,candidate_nonnull,0
+scoped source writers 5310,prb_desc_ring.descs,effective_nullable,1
+scoped source writers 5310,prb_desc_ring.infos,writes,1
+scoped source writers 5310,prb_desc_ring.infos,nulls,0
+scoped source writers 5310,prb_desc_ring.infos,maybe,1
+scoped source writers 5310,prb_desc_ring.infos,initializers,0
+scoped source writers 5310,prb_desc_ring.infos,unknown_writers,6
+scoped source writers 5310,prb_desc_ring.infos,candidate_nonnull,0
+scoped source writers 5310,prb_desc_ring.infos,effective_nullable,1
+scoped source writers 5209,prb_data_ring.data,writes,0
+scoped source writers 5209,prb_data_ring.data,nulls,1
+scoped source writers 5209,prb_data_ring.data,maybe,1
+scoped source writers 5209,prb_data_ring.data,initializers,2
+scoped source writers 5209,prb_data_ring.data,unknown_writers,97
+scoped source writers 5209,prb_data_ring.data,candidate_nonnull,0
+scoped source writers 5209,prb_data_ring.data,effective_nullable,1
+scoped source writers 5209,prb_desc_ring.descs,writes,0
+scoped source writers 5209,prb_desc_ring.descs,nulls,1
+scoped source writers 5209,prb_desc_ring.descs,maybe,1
+scoped source writers 5209,prb_desc_ring.descs,initializers,2
+scoped source writers 5209,prb_desc_ring.descs,unknown_writers,97
+scoped source writers 5209,prb_desc_ring.descs,candidate_nonnull,0
+scoped source writers 5209,prb_desc_ring.descs,effective_nullable,1
+scoped source writers 5209,prb_desc_ring.infos,writes,0
+scoped source writers 5209,prb_desc_ring.infos,nulls,1
+scoped source writers 5209,prb_desc_ring.infos,maybe,1
+scoped source writers 5209,prb_desc_ring.infos,initializers,2
+scoped source writers 5209,prb_desc_ring.infos,unknown_writers,97
+scoped source writers 5209,prb_desc_ring.infos,candidate_nonnull,0
+scoped source writers 5209,prb_desc_ring.infos,effective_nullable,1
+scoped source writers 12511,zone.per_cpu_pageset,writes,1
+scoped source writers 12511,zone.per_cpu_pageset,nulls,0
+scoped source writers 12511,zone.per_cpu_pageset,maybe,1
+scoped source writers 12511,zone.per_cpu_pageset,initializers,0
+scoped source writers 12511,zone.per_cpu_pageset,unknown_writers,12
+scoped source writers 12511,zone.per_cpu_pageset,candidate_nonnull,0
+scoped source writers 12511,zone.per_cpu_pageset,effective_nullable,1
+scoped source writers 12511,zone.per_cpu_zonestats,writes,1
+scoped source writers 12511,zone.per_cpu_zonestats,nulls,0
+scoped source writers 12511,zone.per_cpu_zonestats,maybe,1
+scoped source writers 12511,zone.per_cpu_zonestats,initializers,0
+scoped source writers 12511,zone.per_cpu_zonestats,unknown_writers,12
+scoped source writers 12511,zone.per_cpu_zonestats,candidate_nonnull,0
+scoped source writers 12511,zone.per_cpu_zonestats,effective_nullable,1
+scoped source writers 12514,zone.per_cpu_pageset,writes,1
+scoped source writers 12514,zone.per_cpu_pageset,nulls,0
+scoped source writers 12514,zone.per_cpu_pageset,maybe,0
+scoped source writers 12514,zone.per_cpu_pageset,initializers,0
+scoped source writers 12514,zone.per_cpu_pageset,unknown_writers,1
+scoped source writers 12514,zone.per_cpu_pageset,candidate_nonnull,0
+scoped source writers 12514,zone.per_cpu_pageset,effective_nullable,1
+scoped source writers 12514,zone.per_cpu_zonestats,writes,1
+scoped source writers 12514,zone.per_cpu_zonestats,nulls,0
+scoped source writers 12514,zone.per_cpu_zonestats,maybe,0
+scoped source writers 12514,zone.per_cpu_zonestats,initializers,0
+scoped source writers 12514,zone.per_cpu_zonestats,unknown_writers,1
+scoped source writers 12514,zone.per_cpu_zonestats,candidate_nonnull,0
+scoped source writers 12514,zone.per_cpu_zonestats,effective_nullable,1
+scoped source writers 12525,zone.per_cpu_pageset,writes,1
+scoped source writers 12525,zone.per_cpu_pageset,nulls,0
+scoped source writers 12525,zone.per_cpu_pageset,maybe,0
+scoped source writers 12525,zone.per_cpu_pageset,initializers,0
+scoped source writers 12525,zone.per_cpu_pageset,unknown_writers,8
+scoped source writers 12525,zone.per_cpu_pageset,candidate_nonnull,0
+scoped source writers 12525,zone.per_cpu_pageset,effective_nullable,1
+scoped source writers 12525,zone.per_cpu_zonestats,writes,1
+scoped source writers 12525,zone.per_cpu_zonestats,nulls,0
+scoped source writers 12525,zone.per_cpu_zonestats,maybe,0
+scoped source writers 12525,zone.per_cpu_zonestats,initializers,0
+scoped source writers 12525,zone.per_cpu_zonestats,unknown_writers,8
+scoped source writers 12525,zone.per_cpu_zonestats,candidate_nonnull,0
+scoped source writers 12525,zone.per_cpu_zonestats,effective_nullable,1
+compatibility,ring,object_identical,True
+identity,compiler_header,sha256,27d236c6e2e46561f7e6cf400bea56312cb9480da4838c505fb963247edd437d
+identity,binding_plugin,sha256,062e04a1ff548380562d44cc1c3cbc49bf0fa48b03bff653055f21f3e56ff05c
+identity,assembly_plugin,sha256,a7043d78f9e19e560e46c09b18e442263a248ac2b0e775655ef5aa20815e2ba7
+identity,types_plugin,sha256,c484485c3c72d4d2bd62cce4e643484051aff6565127e584380114ca45984825
+identity,field_tool,sha256,ece47eca154eac826ed9f88138e461514688451b8cf846d47ceff24d9f1808fd
+identity,differential_object,sha256,006e14e8ed12e6456fe8d632af76b2dfeacd9b1d54003dd4dd1db71be3f2211b
+identity,image,sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,btf,sha256,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+identity,native_image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+scope,originals,scoped_compilation_gains,2
+scope,originals,scoped_admission_gains,0
+scope,WK,containing_measurement,pending
+scope,annotations,added,0
+scope,annotations,total,1

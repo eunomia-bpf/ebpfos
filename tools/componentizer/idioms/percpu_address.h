@@ -10,9 +10,11 @@
 #include <optional>
 
 namespace x86_effects {
-// Loaded/formal template pointers keep their actual verifier type. Only peel
-// constant source GEPs: this_cpu_ptr must see the object root, while the proof
-// checks the displacement after selection. No pointer fact is inferred here.
+// Loaded/formal pointers keep their actual verifier type. Peel constant field
+// displacements into the payload. At a variable GEP, retain the complete source
+// pointer expression as the operand: ordinary verifier pointer arithmetic and
+// this_cpu_ptr must still establish a valid template root. Binding an operation
+// does not prove that expression non-null, in bounds or rooted at an object.
 struct CpuPointerOperand { llvm::Value *root; uint64_t offset; };
 inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
     const llvm::DataLayout &layout) {
@@ -23,15 +25,18 @@ inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
   APInt offset(64,0);Value *base=address->stripPointerCasts();
   while (auto *gep=dyn_cast<GEPOperator>(base)) {
     APInt part(64,0);
-    if (!gep->accumulateConstantOffset(layout,part))return {};
+    if (!gep->accumulateConstantOffset(layout,part))break;
     bool overflow=false;offset=offset.sadd_ov(part,overflow);
     if (overflow)return {};
     base=gep->getPointerOperand()->stripPointerCasts();
   }
   // Global operands still require the existing matching-image binding. A
   // numeric cast is not a template producer, even when its bits are nonzero.
-  if (base->getType()->getPointerAddressSpace() ||
-      isa<Constant>(base) || isa<IntToPtrInst>(base) ||
+  Value *origin=base;
+  while (auto *gep=dyn_cast<GEPOperator>(origin))
+    origin=gep->getPointerOperand()->stripPointerCasts();
+  if (origin->getType()->getPointerAddressSpace() ||
+      isa<Constant>(origin) || isa<IntToPtrInst>(origin) ||
       offset.isNegative() || offset.getActiveBits()>24)return {};
   return CpuPointerOperand{base,offset.getZExtValue()};
 }

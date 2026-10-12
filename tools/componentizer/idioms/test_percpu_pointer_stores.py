@@ -38,15 +38,21 @@ def main():
  run('lower',passes+[a.out/'source.bc','-o',a.out/'lower.bc'],env)
  run('disassemble',['llvm-dis-18',a.out/'lower.bc','-o',a.out/'lower.ll'])
  ir=(a.out/'lower.ll').read_text()
- for name in [kind+str(bits) for kind in ('immediate','register') for bits in (8,16,32,64)]+['loaded','pointer','null_pointer']:
+ for name in [kind+str(bits) for kind in ('immediate','register') for bits in (8,16,32,64)]+['loaded','pointer','null_pointer','dynamic']:
   body=ir.split('@'+name+'(',1)[1].split('\n}',1)[0]
   assert '%gs:' not in body and '!ebpfos.koperation.percpu-' in body,(name,body)
   if name=='pointer':assert '(ptr %0, ptr %1)' in body,body
   rows.append(dict(case=name,passed=True))
- for name in ('numeric','dynamic','negative','address_space'):
+ for name in ('numeric','negative','address_space'):
   body=ir.split('@'+name+'(',1)[1].split('\n}',1)[0]
   assert '%gs:' in body and '!ebpfos.koperation.percpu-' not in body,(name,body)
   rows.append(dict(case='refuse-'+name,passed=True))
+ # Binding a variable source address grants no field span or pointer fact.
+ # The original index remains in the operand, with no inserted guard/mask.
+ dynamic=ir.split('@dynamic(',1)[1].split('\n}',1)[0]
+ assert 'getelementptr' in dynamic and 'i64 %1' in dynamic, dynamic
+ assert 'br i1' not in dynamic and '@llvm.assume' not in dynamic, dynamic
+ rows.append(dict(case='variable-address-preserved-without-proof',passed=True))
  run('fields',[a.field_tool,'--input',a.out/'lower.bc','--btf',a.out/'reference.o','--table',a.out/'scalar.tsv','--load-table',a.out/'load.tsv','--report',a.out/'sites.tsv','--pointer-table',a.out/'pointers.tsv','--nullability',a.out/'nullability.tsv'])
  fields=list(csv.DictReader((a.out/'load.tsv').open(),delimiter='\t'))
  expected=[(kind+str(bits),str(off),str(bits//8)) for kind in ('immediate','register') for bits,off in ((8,8),(16,10),(32,12),(64,16))]+[('loaded','16','8'),('pointer','0','8'),('null_pointer','0','8')]

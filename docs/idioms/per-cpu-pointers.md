@@ -11,13 +11,23 @@ No instance array, wrapper allocation or pointer-to-DATASEC is used.
 
 Stock `BPF_PSEUDO_BTF_ID` types the area template as `MEM_PERCPU`;
 original aliases retain that address space from the actual linker section,
-even when the DATASEC lists only the containing area. `this_cpu_ptr` returns its bounded `PTR_TO_BTF_ID`. Variable access is base
+even when the DATASEC lists only the containing area. `this_cpu_ptr` returns its bounded `PTR_TO_BTF_ID`. Field addresses use that base
 plus the original section offset. Scalar variables remain scalar fields.
 Pointer reloads remain nullable under the [memory rule](memory-model.md);
 a source NULL condition is required before a nullable destination is used.
 Another CPU's address is its original template plus `__per_cpu_offset[cpu]`;
 stock remote selection remains nullable, so unchecked scalar-delta uses and
 dynamically allocated per-CPU pointers still need sound producers.
+
+Loaded/formal GS operands may contain variable source pointer arithmetic.
+The compiler retains that expression as the descriptor operand and peels
+only outer constant field displacements into its payload. Stock pointer
+arithmetic and CPU selection must still prove a non-null template root;
+binding supplies no bounds, field span, lifetime or nullability fact. The
+native effect remains one GS instruction. The source's existing conditions
+remain; the compiler inserts no NULL or bounds check.
+[Scoped source bindings, refusals and separate-native differential](../../experiments/u-imports/variable-cpu-addresses-20261012.md)
+cover the new operand handling; zone and ring admission remain open.
 
 Writes use the exact function's IR field authority and the generic typed-store
 checks, including pointee, nullability and modeled lifetime. Bounds and

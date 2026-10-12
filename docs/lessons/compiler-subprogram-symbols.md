@@ -62,3 +62,11 @@ recipe stores the complete snapshot before CLI, whereas source stores after;
 its stock private, opaque stack-slot restriction keeps that intermediate
 store unobservable. No arbitrary flags-buffer or interrupt-interleaving
 equivalence is claimed.
+
+The [variable GS operand control/CSV](../../experiments/u-imports/variable-cpu-addresses-20261012.md)
+first lost its reader's `DISubprogram` when the test builder replaced the
+function body with `Function::deleteBody`. Libbpf refused missing `.BTF.ext`
+function information before verifier admission or execution. Saving and
+restoring that function record and assigning its instruction locations fixes
+the generated source; 1,024 separate-native records then match. Keep the
+initial preparation refusal separate from the later verifier verdicts.

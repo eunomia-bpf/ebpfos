@@ -1,10 +1,19 @@
 # U — generic effect compiler rules
 
+[Variable GS operands/CSV](variable-cpu-addresses-20261012.md) now emit the
+zone and SRCU notifier bodies in a scoped compiler pair. 69 host controls
+and 1,024 separate-native KVM records pass; unchecked indices and NULL still
+reject. Zone's scoped load stops at its nullable formal before the CPU reload;
+ring still rejects its maybe-NULL descriptor at 32 instructions. No original
+admission gain or new non-null field; WK containing measurement pending.
+Annotations added 0, total 1. The preceding `83ff19e9c` writer repair has WK
+containing six-hub delta 0/0/0.
+
 [Module-assembly writer repair/CSV](module-writer-facts-20261012.md) prevents
 omitted assembly effects from creating a non-null candidate. 22 fact controls,
 nine bounded-writer controls, 1,024 native NULL stores and 2,048 separate-native
 compatibility records pass. Core tables are unchanged; zero original admission
-gains, WK containing measurement pending. Annotations added 0, total 1.
+gains, containing WK six-hub delta 0/0/0. Annotations added 0, total 1.
 
 Latest completed WK `235356Z`: **17,650 compiled / 3,015 own-body admitted /
 2,782 closure-complete**; +7/+13/+6 and no new losses versus `210138Z`, across
