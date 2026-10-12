@@ -271,3 +271,19 @@ the actual high-water/true-size value was not recorded in this attempt.
 Changing only logging recovers benchmark admission without changing bytecode
 or any proof budget. Compact statistics do not restore named checks or earlier
 instruction traces. The CSV retains both errno outcomes and object equality.
+
+## Retained accounting operations exceed the small trace buffer, October 12
+
+[RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)
+retain `rt-busybox-arrivals-20261012-01`: native completes 336 source calls,
+but the compiled worker load returns ENOSPC with exactly 8,388,607 saved log
+bytes. The tail reports 30,337 processed instructions; the syscall establishes
+neither executable admission nor compiled execution. Attempt `02` reserves
+32 MiB per diagnostic log and retains the complete 25,411,390-byte worker trace.
+It also extends the driver to hold accepted operations in flight, so these
+are different worker objects, not an identical-object logging experiment.
+The final worker admits at 30,278 processed instructions with the unchanged
+one-million limit and matches the complete separate-native differential.
+Both original Linux provider objects remain unchanged. Preserve the failed
+load and successful extended workload as separate attempts; larger diagnostic
+storage is not a verifier budget change or a source-completion workaround.
