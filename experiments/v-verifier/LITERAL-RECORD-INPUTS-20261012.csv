@@ -1,0 +1,48 @@
+scope,function,metric,value,evidence
+rule,,paired_cases,2048,differential/comparison.json
+rule,,differences,0,differential/comparison.json
+rule,,distinct_results,1270,differential/comparison.json
+host,,bound_tables,2,host-and-compiler.tar.gz:host-verified/summary.json
+host,,inlined_calls,3,host-and-compiler.tar.gz:host-verified/summary.json
+host,,excluded_calls,10,host-and-compiler.tar.gz:host-verified/summary.json
+source,,selected_callers,23,host-and-compiler.tar.gz:source-tables.bc
+source,,bound_tables,23,host-and-compiler.tar.gz:source-tables.final-inlined.log
+source,,inlined_calls,47,host-and-compiler.tar.gz:source-tables.final-inlined.log
+source,,dynamic_calls_retained,3,host-and-compiler.tar.gz:source-tables.verified.bc
+source,,field_reads_exposed,423,host-and-compiler.tar.gz:inlined-fields.log
+integration,,prepare_rc,0,host-and-compiler.tar.gz:prepared.log
+comparison,,baseline_repeat_test_rc,1,host-and-compiler.tar.gz:baseline-existing-abi.log
+comparison,,candidate_repeat_test_rc,1,host-and-compiler.tar.gz:existing-abi
+comparison,,paired_normalized_ir_equal,True,host-and-compiler.tar.gz:existing-abi-comparison.json
+identity,,final_control_early_output_identical,True,host-and-compiler.tar.gz:final-output-identity.json
+differential,,processed_instructions,1746,differential/stock-verifier.log
+differential,,instruction_limit,1000000,differential/stock-verifier.log
+differential,,verdict,admitted and executed,differential/comparison.json
+previous,,processed_instructions,1708,previous/stock-verifier.log
+previous,,instruction_limit,1000000,previous/stock-verifier.log
+previous,,verdict,rejected: infinite loop at 459,previous/stock-verifier.log
+identity,,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,differential/comparison.json
+identity,,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/comparison.json
+affected source,intel_pebs_isolation_quirk,source_unit,448,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_check_pebs_isolation,source_unit,449,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_snb_check_microcode,source_unit,455,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,cpu_khz_from_msr,source_unit,1271,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,cpu_set_bug_bits,source_unit,1517,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,cpu_has_old_microcode,source_unit,1518,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,vulnerable_to_rfds,source_unit,1519,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,vulnerable_to_its,source_unit,1520,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,identify_cpu,source_unit,1524,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,x86_match_min_microcode_rev,source_unit,1534,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_set_max_freq_ratio,source_unit,1646,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,init_intel,source_unit,1698,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,bsp_init_amd,source_unit,1710,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,init_amd,source_unit,1711,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,zen2_zenbleed_check,source_unit,1715,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,set_cpu_sibling_map,source_unit,1917,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,apic_validate_deadline_timer,source_unit,2042,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,init_mem_mapping,source_unit,2364,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,acpi_device_override_status,source_unit,17439,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_pstate_init,source_unit,20137,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_pstate_platform_pwr_mgmt_exists,source_unit,20138,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_pstate_sysfs_expose_params,source_unit,20144,results/wk-20261012T163930Z/functions.tsv.gz
+affected source,intel_pstate_sysfs_remove,source_unit,20146,results/wk-20261012T163930Z/functions.tsv.gz

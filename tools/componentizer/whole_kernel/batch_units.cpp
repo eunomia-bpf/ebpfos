@@ -243,6 +243,10 @@ int main(int argc, char **argv) {
     errs() << "NUMERIC_GRAPH_CONTRACTS arguments="
            << ebpfos::markNumericGraphContracts(*source) << '\n';
     errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << ebpfos::markScalarIndexArguments(*source) << '\n';
+    errs() << "CONSTANT_RECORD_INPUT_SPECIALIZATIONS functions="
+           << ebpfos::specializeConstantPointerArguments(*source,false,true) << '\n';
+    errs() << "CONSTANT_RECORD_INPUT_INLINE calls="
+           << ebpfos::inlineConstantRecordArguments(*source) << '\n';
     unsigned addresses = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     unsigned specializations = ebpfos::specializeConstantPointerArguments(*source);

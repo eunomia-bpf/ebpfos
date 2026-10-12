@@ -23,6 +23,25 @@ typedef unsigned char byte;
 #ifndef BUFFER_PACKED_SPAN
 #define BUFFER_PACKED_SPAN 0
 #endif
+#ifndef BUFFER_LITERAL_RECORDS
+#define BUFFER_LITERAL_RECORDS 0
+#endif
+#if BUFFER_LITERAL_RECORDS
+struct literal_record { unsigned short flags, bit; word value; };
+static const struct literal_record literal_first[] = {
+ {1, 3, 17}, {1, 17, 29}, {1, 55, 43}, {0, 0, 0}
+};
+static const struct literal_record literal_second[] = {
+ {1, 61, 59}, {1, 7, 71}, {1, 32, 83}, {0, 0, 0}
+};
+static volatile word literal_bitmap[1];
+__attribute__((noinline)) word literal_record_match(const struct literal_record *table)
+{
+ for (const struct literal_record *p=table; p->flags & 1; ++p)
+  if (literal_bitmap[p->bit >> 6] & (1UL << (p->bit & 63)))return p->value;
+ return 0;
+}
+#endif
 #ifndef BUFFER_USER_VALUE
 #define BUFFER_USER_VALUE 0
 #endif
@@ -134,6 +153,11 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  // NULL operands; the non-null set uses the same private object addresses.
  word empty = BUFFER_NONNULL_CALLERS ? copy_fixed_width(destination, source, 0) :
      copy_fixed_width((void *)0, (const void *)0, 0);
+#if BUFFER_LITERAL_RECORDS
+ literal_bitmap[0] = r->argument[1] ^ (r->argument[2] << 17) ^ r->argument[3];
+ result ^= literal_record_match(literal_first);
+ result ^= literal_record_match(literal_second) << 8;
+#endif
 #if BUFFER_USER_VALUE
  word user = user_value((const void __attribute__((btf_type_tag("user"))) *)
      r->argument[1], r->argument[2], r->argument[3]);

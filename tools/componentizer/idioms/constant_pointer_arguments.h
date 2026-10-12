@@ -6,6 +6,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/ValueHandle.h"
 #include <map>
 #include <vector>
 
@@ -89,7 +90,10 @@ inline bool fixedIndexTableArgument(llvm::Argument &argument, llvm::Constant *va
 // remain. No pointer is converted to bits or recovered from an argument slot.
 // The early index-table mode applies only to private fastcc helpers that
 // already fit the register ABI, before read-address transport erases the table.
-inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool indexTablesOnly=false) {
+// The record-table mode binds complete immutable scalar-record arrays to closed
+// leaf bodies, within the existing field-table lowering's work scope. It leaves
+// dynamic calls, interposable storage, pointer fields and ordinary callees alone.
+inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool indexTablesOnly=false, bool recordTablesOnly=false) {
   using namespace llvm;
   SmallVector<CallInst *, 64> pending;
   for (Function &function : module) for (Instruction &instruction : instructions(function))
@@ -99,10 +103,16 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
   while (!pending.empty()) {
     CallInst *call = pending.pop_back_val();
     Function *original = call->getCalledFunction();
+    if (recordTablesOnly && original && !original->isDeclaration() &&
+        llvm::any_of(instructions(*original),[](Instruction &instruction) {
+          auto *site=dyn_cast<CallBase>(&instruction);
+          return site && !site->isInlineAsm() && !isa<IntrinsicInst>(site);
+        }))continue;
     if (!original || original->isDeclaration() || original->isIntrinsic() ||
         original->isInterposable() || original->isVarArg() ||
         (indexTablesOnly ? (original->arg_size()>5 || !original->hasLocalLinkage() ||
-                            original->getCallingConv()!=CallingConv::Fast) : original->arg_size()<=5) ||
+                            original->getCallingConv()!=CallingConv::Fast) :
+         recordTablesOnly ? original->arg_size()>5 : original->arg_size()<=5) ||
         call->getFunctionType() != original->getFunctionType() || call->isMustTailCall() ||
         call->hasOperandBundles() || call->getMetadata("ebpfos.binding") || original->hasFnAttribute(Attribute::Naked) ||
         original->hasFnAttribute(Attribute::AllocSize)) continue;
@@ -111,7 +121,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
     std::vector<std::pair<unsigned, Constant *>> constants;
     for (Argument &argument : original->args()) {
       unsigned index = argument.getArgNo();
-      if (!indexTablesOnly && argument.getType()->isIntegerTy() &&
+      if (!indexTablesOnly && !recordTablesOnly && argument.getType()->isIntegerTy() &&
           isa<ConstantInt>(call->getArgOperand(index))) {
         bound.push_back(index);
         constants.emplace_back(index, cast<Constant>(call->getArgOperand(index)));
@@ -125,7 +135,18 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
           descriptor.getValueAsString() == "read" || descriptor.getValueAsString() == "i64")) continue;
       ++pointers;
       auto *value = dyn_cast<Constant>(call->getArgOperand(index));
-      bool fixed = value && (indexTablesOnly ? fixedIndexTableArgument(argument,value) :
+      auto *global = dyn_cast_or_null<GlobalVariable>(value);
+      auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+      auto *record = array ? dyn_cast<StructType>(array->getElementType()) : nullptr;
+      bool scalarRecord = record && !record->isOpaque() && llvm::all_of(record->elements(),[](Type *type) {
+        return type->isIntegerTy() && type->getIntegerBitWidth()<=64;
+      });
+      auto bytes = scalarRecord ? module.getDataLayout().getTypeAllocSize(record) : TypeSize::getFixed(0);
+      bool literalRecord = argument.onlyReadsMemory() && global && scalarRecord && array->getNumElements() &&
+          array->getNumElements()<=64 && !bytes.isScalable() && bytes.getFixedValue() &&
+          bytes.getFixedValue()<=64 && !global->isThreadLocal() && !global->getAddressSpace() &&
+          global->isConstant() && global->hasDefinitiveInitializer();
+      bool fixed = value && (recordTablesOnly ? literalRecord : indexTablesOnly ? fixedIndexTableArgument(argument,value) :
           (isa<ConstantPointerNull>(value) || fixedArgumentAddress(value)));
       if (!argument.getType()->getPointerAddressSpace() && fixed &&
           !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
@@ -139,7 +160,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
     });
     // A five-register body needs no scalar packet. Reserve its register only
     // when remaining inputs still require the existing packet ABI.
-    if ((!indexTablesOnly && pointers <= 4) || bound.empty() ||
+    if ((!indexTablesOnly && !recordTablesOnly && pointers <= 4) || bound.empty() ||
         (original->arg_size() - bound.size() > 5 && pointers - boundPointers > 4)) continue;
     if (llvm::any_of(instructions(*original), [](Instruction &instruction) {
           auto *site = dyn_cast<CallBase>(&instruction);
@@ -181,6 +202,7 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
       }
       copy->setAttributes(AttributeList::get(module.getContext(), original->getAttributes().getFnAttrs(),
           original->getAttributes().getRetAttrs(), parameters));
+      if(recordTablesOnly)copy->addFnAttr("ebpfos.constant.record.input");
       DIBuilder debug(module, true);
       auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
       auto *clonedScope = copy->getSubprogram();
@@ -256,4 +278,26 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
   }
   return changed;
 }
+// The actual literal table is part of each source call. Inline only generated
+// closed leaf bodies so existing record-value lowering can see that initializer
+// in the caller. This preserves all effects and dynamic calls, adds no bound or
+// pointer precondition, and leaves admission to the ordinary verifier.
+inline unsigned inlineConstantRecordArguments(llvm::Module &module) {
+  using namespace llvm;
+  SmallVector<WeakTrackingVH,32> calls;SmallVector<Function *,16> bodies;
+  for(Function &function:module)if(function.hasFnAttribute("ebpfos.constant.record.input")) {
+    bodies.push_back(&function);
+    for(User *user:function.users())if(auto *call=dyn_cast<CallInst>(user))
+      if(call->getCalledFunction()==&function && !call->isMustTailCall() &&
+          !call->hasOperandBundles())calls.push_back(call);
+  }
+  unsigned changed=0;
+  for(auto &value:calls)if(auto *call=dyn_cast_or_null<CallInst>(value)) {
+    InlineFunctionInfo info;
+    if(InlineFunction(*call,info).isSuccess())++changed;
+  }
+  for(Function *function:bodies)if(function->use_empty())function->eraseFromParent();
+  return changed;
+}
+
 } // namespace ebpfos
