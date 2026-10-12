@@ -9,7 +9,7 @@
 | `__ebpfos_bound_apic_call_write` | no | not compiled | binding unavailable: unassociated_update_sites, unattributed_memory_writes | SC |
 | `__mod_zone_page_state` | no | not compiled | assembly: typed CPU/context storage binding required | U |
 | `_prb_read_valid` | yes | not checked | linked assembly: typed CPU/context storage binding required | U |
-Pushed rules `e72c16204ddc`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T233222414892Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
+Pushed rules `84dc44052c93`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261011T235651397622Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
 Last completed run: compiled **17643/20,965**; own-body admitted **3002/20,965**; closure-complete **2776/20,965**. All-eBPF boot/BusyBox untested. Active `235356` compilation uses U’s refreshed L1 image `1d1d9af62b94`; verdicts/closure pending ([analysis/CSV](../../docs/history/wk-runs/wk-20261011T235356Z.md)).
