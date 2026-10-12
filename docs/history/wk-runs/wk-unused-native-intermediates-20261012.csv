@@ -1,0 +1,14 @@
+phase,path,metric,value
+inventory,,file_count,6442
+inventory,,allocated_bytes,984965120
+inventory,/workspaces/repository/.build/p-l1-image-852c2c8c4,file_count,3222
+inventory,/workspaces/repository/.build/p-l1-image-852c2c8c4,allocated_bytes,487211008
+inventory,/workspaces/repository/.build/v-buffer-contract-20261012,file_count,3220
+inventory,/workspaces/repository/.build/v-buffer-contract-20261012,allocated_bytes,497754112
+retained active,/workspaces/repository/.build/u-image-nonnull,references,1
+retained,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage,sha256,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f
+retained,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+retained,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/vmlinux,sha256,aa7ead319e35566706765c45770e0f0c4ab97147ad5075a63b7f35a5c25d9476
+retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux,sha256,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+retained,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage,sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
