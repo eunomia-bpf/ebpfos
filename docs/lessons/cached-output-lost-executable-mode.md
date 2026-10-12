@@ -81,3 +81,7 @@ check uses the existing executable extractor and actual WK field tool;
 their paths/modes are recorded separately. Preserve modes when copying host
 executables; neither launch refusal is a verifier result. Raw:
 `results/u-cpu-template-addresses-20261011/host/initial-diagnostics.json.gz`.
+
+## Sized-buffer recurrence, 2026-10-12
+
+[Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) retains an `/init` error -13 panic after `copyfile` gave BusyBox mode 0644. `copy2` preserves executable modes; that failed boot supplies no load verdict. The final guest completes all 29 controls.

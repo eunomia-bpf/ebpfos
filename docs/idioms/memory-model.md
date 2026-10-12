@@ -245,3 +245,5 @@ registered as real kfuncs. The bulk copy in `_copy_from_user` and
 `copy_from_kernel_nofault` becomes one KOperation (the REP MOVS instruction)
 with a `dst, src, len__sz` contract. Like the typed-store rule, it only adds
 checks, is generic and upstreamable, and changes no verifier budget.
+
+[Initial implementation and CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md): shared size checks validate every global caller; opaque callee buffers forward only the original base and unchanged count to a checked REP consumer. Direct body accesses gain no dynamic extent, user-address inputs remain values, and unsupported callback/freplace preconditions reject. Twenty-nine load controls and 8,192 separate-native REP pairs pass. Original copy-hub fault stores, width tails and user-address instruction contracts still require source-faithful lowering; WK’s scoped hub and next containing full-run counts remain pending.

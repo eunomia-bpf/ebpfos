@@ -18,6 +18,7 @@
 #include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
+#include "idioms/buffer_size_arguments.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/fixed_memory_equality.h"
 #include "idioms/pointer_exchange_values.h"
@@ -1394,7 +1395,21 @@ static unsigned byteWriterParameters(Function &function) {
 }
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
-    auto &context=module.getContext();unsigned tagged=ebpfos::describeInlinedScalarOutputs(module);
+    // Older verifier images reject these new preconditions. Probe the actual
+    // image's argument representation before emitting the candidate ABI.
+    auto supportsBufferSizes=[&]() {
+      auto ids=types.image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
+      if(ids.size()!=1)return false;
+      auto *record=types.image.type(ids.front());bool size=false,address=false;
+      for(unsigned i=0;i<btf_vlen(record);++i) {
+        StringRef name=btf__name_by_offset(types.image.data,btf_members(record)[i].name_off);
+        size|=name=="mem_size_reg";address|=name=="user_address";
+      }
+      return size && address;
+    };
+    auto &context=module.getContext();unsigned tagged=supportsBufferSizes() ?
+        ebpfos::describeBufferSizeArguments(module) : 0;
+    tagged+=ebpfos::describeInlinedScalarOutputs(module);
     for(Function &function:module)tagged+=byteWriterParameters(function);
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into

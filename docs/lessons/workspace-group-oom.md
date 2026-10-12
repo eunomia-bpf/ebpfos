@@ -48,3 +48,7 @@ Inspect cgroup memory events and kill scope after failure. Distinguish compiler 
 [duplicate image batches](duplicate-image-batches.md), [workspace dev image](workspace-dev-image.md), [guest output attribution](interleaved-serial-records.md).
 
 The [October 12 controller continuation/CSV](../history/wk-runs/wk-20261012T032234Z-controller-recovery.md) records two full-controller disappearances before summary/audit. Cumulative OOM kills rise 13→25 between observations, with zero group kills, but no matching per-PID event establishes either cause. Recovery restores frozen compiler/prepared objects and exact verdicts, then reduces host concurrency from sixteen to four guests while each guest retains four CPUs/4,096 MiB and identical verifier limits. Distinguish host scheduling pressure from per-program verification budgets and from measured verifier rejection; partial transport and missing records remain unmeasured.
+
+## Sized-buffer recurrence, 2026-10-12
+
+[Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) retains an LTO link killed with exit 137 and changed cumulative cgroup OOM counters; no group kill or per-PID event is claimed. Retrying with one host LTO worker produces the completed image with an empty configuration delta. This changes build concurrency, no verifier budget.

@@ -1,0 +1,51 @@
+scope,function_or_attempt,metric,value,expected,note
+load control,guarded-write,admitted,0,0,errno=13; executed=0
+load control,zero-null,admitted,1,1,errno=0; executed=0
+load control,nonnull-zero-null,admitted,0,0,errno=22; executed=0
+load control,nonzero-null,admitted,0,0,errno=22; executed=0
+load control,caller-extent,admitted,0,0,errno=22; executed=0
+load control,unguarded-write,admitted,0,0,errno=13; executed=0
+load control,one-byte-overrun,admitted,0,0,errno=13; executed=0
+load control,readonly-write,admitted,0,0,errno=13; executed=0
+load control,signed-count,admitted,0,0,errno=22; executed=0
+load control,size-limit,admitted,0,0,errno=13; executed=0
+load control,unbounded-count,admitted,0,0,errno=13; executed=0
+load control,alias-delta-overrun,admitted,0,0,errno=13; executed=0
+load control,alu32-width,admitted,0,0,errno=13; executed=0
+load control,guarded-cursor,admitted,0,0,errno=13; executed=0
+load control,readonly-read,admitted,0,0,errno=13; executed=0
+load control,user-address-value,admitted,1,1,errno=0; executed=0
+load control,user-address-read,admitted,0,0,errno=13; executed=0
+load control,kernel-pointer-address,admitted,0,0,errno=22; executed=0
+load control,typed-write-erasure,admitted,0,0,errno=22; executed=0
+load control,opaque-boundary,admitted,1,1,errno=0; executed=0
+load control,untrusted-readonly-buffer,admitted,0,0,errno=13; executed=0
+load control,service-null-nonzero,admitted,0,0,errno=13; executed=0
+load control,service-null-zero,admitted,1,1,errno=0; executed=0
+load control,bulk-forward,admitted,1,1,errno=0; executed=0
+load control,bulk-count-expanded,admitted,0,0,errno=13; executed=0
+load control,bulk-pointer-advanced,admitted,0,0,errno=13; executed=0
+load control,bulk-count-transformed,admitted,0,0,errno=13; executed=0
+load control,freplace-target,admitted,1,1,errno=0; executed=0
+load control,freplace-precondition,admitted,0,0,errno=95; executed=0
+differential,copy_bytes,paired_cases,8192,8192,separate original Linux/native and candidate/BPF guests
+differential,copy_bytes,differences,0,0,full destination checksum; remaining count; overlap; zero NULL
+differential,copy_bytes,distinct_results,1432,,valid private spans only
+image,candidate,sha256,8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f,,Linux 7.1.8 #6
+image,native,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,canonical original Linux
+image,candidate BTF,sha256,97a43208edbe08c8e2e2cab4ca44669c34a39466f2ccb19c72213bd121073869,,actual build vmlinux
+kernel,patch,commit,e538a77cc8a35f90582decefc2301e79445fe9a1,,five owned files; no budget changes
+configuration,candidate,delta,{},{},canonical configuration unchanged
+host,compiler contract,positive_functions,2,2,6 excluded; IR identical; idempotent; old image gated
+whole image,WK next full run,new admissions,pending,,do not extrapolate load-family controls
+prior attempt,affine candidate,outcome,retained,,withdrawn; no dynamic callee extent analysis landed
+prior attempt,register field,outcome,retained,,compile failure: this pin has no off; var_off used
+prior attempt,LTO,outcome,retained,,linker killed 137; retried one LTO worker; no config/budget change
+prior attempt,missing BTF tag,outcome,retained,,real guest oops on ERR_PTR(-ENOENT); fixed parser
+prior attempt,guest packaging,outcome,retained,,copyfile lost executable mode; copy2 repaired before controls
+prior attempt,Python import,outcome,retained,,types.so shadowed stdlib types; controller moved
+prior attempt,freplace prerequisite,outcome,retained,,SCHED_CLS unavailable; FENTRY return/extension restrictions; final RAW_TRACEPOINT control measured
+prior attempt,global root name,outcome,retained,,first differential had native cases only; corrected encoded BTF name
+prior attempt,interrupted build5,outcome,retained,,no completion marker; unused for final evidence
+prior attempt,initial checksum,outcome,retained,,unrolled checksum BPF stack overflow; loop retained
+host,WK scoped selector,comparison_hubs,2,2,two prior rows/six current compare intersection; no guest

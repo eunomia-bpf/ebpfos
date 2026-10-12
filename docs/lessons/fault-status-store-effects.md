@@ -50,3 +50,7 @@ Exercise mapped zero, the source sentinel, the destination's existing word and t
 Raw: `results/px3-fault-conditional-store-20261010-01/`; its committed
 CSV extract is next to the prototype README. The destination was private
 volatile memory; device access and concurrent observers were not tested.
+
+## Sized-buffer recurrence, 2026-10-12
+
+[Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) audits canonical nofault IR: failed wide loads still store retained output at lines 52, 85 and 118; byte failures skip the store. Byte REP also changes the original width order under overlapping buffers and faults. This is source evidence, not a new fault execution; the passing REP differential uses valid private spans only.

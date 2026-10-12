@@ -282,3 +282,5 @@ The [refreshed-guest compiler context comparison/CSV](../history/wk-runs/wk-2026
 ## Fixed hub counts versus a growing callee set, 2026-10-12
 
 The [hub delta publisher/CSV](../history/wk-runs/wk-20261011T235356Z-hub-delta-publication.md) retains an observed reporting loss: the automatic board update dropped a manually added delta note. Subsequent publication records the six-hub delta from actual previous/current completed results, independently of growth in required real callee units. The actual unchanged board is 2/0/0, while its broader source/callee scope is 10/4/4; four admitted helpers do not become four admitted hubs. Eleven host tests include cohort growth, a later callee barrier and older-format evidence lookup, with zero compiler/KVM calls. No full count or safety/budget rule changes.
+
+The [October 12 sized-buffer controller/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) supports a two-hub candidate image check. A later six-hub measurement must compare only names present in both results; missing prior rows are not losses or gains. A host comparison covers that transition; KVM hub verdicts remain separate.

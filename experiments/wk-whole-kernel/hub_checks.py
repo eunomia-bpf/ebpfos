@@ -175,7 +175,7 @@ def compile_selected(runner, build, raw, prepared, inventory, names, rows):
         print('hub compile',name,row['compiled'],row['compiler_stage'],flush=True)
 
 
-def scoped(revision, parent, raw, build):
+def scoped(revision, parent, raw, build, kernel_build=None):
     captured = snapshot(ROOT, revision, store=build/'sources')
     # A new process imports only this commit's compiler/orchestration siblings.
     sys.path.insert(0,str(captured.runner.parent))
@@ -186,7 +186,8 @@ def scoped(revision, parent, raw, build):
     from reachability import Reachability
     from report import refresh_preparation_failures, enrich_compiler_failures, cause, complete_functions
     identity = read(parent/'identity.json.gz')
-    runner.configure_image(argparse.Namespace(kernel_build=identity['kernel_build']), identity)
+    runner.configure_image(argparse.Namespace(kernel_build=kernel_build or identity['kernel_build']),
+                           None if kernel_build else identity)
     runner.CACHE = Cache(ROOT/'results/wk-cache', raw)
     runner.CACHE.context = dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
@@ -213,8 +214,13 @@ def scoped(revision, parent, raw, build):
         inputs=dict(identity['input'])
         for name in ('linked-ir.bc','p-source-table.tsv','linker.map'):inputs[name]=runner.digest(runner.CANONICAL/name)
         inputs['source_btf']=runner.CACHE.context['source_btf']
+        inputs['vmlinux.btf']=runner.CACHE.context['btf']
+        inputs['image.bzImage']=runner.CACHE.context['image']
         from cache import key
-        measured_identity = dict(identity,input=inputs,git=revision,compiler=compiler,lowering_stages=runner.stages(build,None,None),scope='six hubs and required real callee units',parent_source_key=identity['source_key'])
+        measured_identity = dict(identity,input=inputs,git=revision,compiler=compiler,lowering_stages=runner.stages(build,None,None),scope='selected hubs and required real callee units',kernel_build=str(runner.KERNEL_BUILD),parent_source_key=identity['source_key'])
+        if kernel_build:
+            from kernel_comparison import configuration_delta
+            measured_identity['kernel_configuration_delta']=configuration_delta(runner.CANONICAL/'kernel.config',runner.KERNEL_BUILD/'.config')
         measured_identity['source_key']=key(dict(revision=revision,compiler=compiler,context=runner.CACHE.context,stages=measured_identity['lowering_stages']))
         measured_identity['compiler_snapshot']=None
         packed(raw/'identity.json.gz',measured_identity)
@@ -278,7 +284,7 @@ def scoped(revision, parent, raw, build):
                 closure_graph[root['function']]['indirect']='1'
         closed=complete_functions(list(rows.values()),closure_graph)
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda x:x['id']))
-        result=dict(revision=revision,parent=str(parent.relative_to(ROOT)),rows=board_rows,required_real_units=len(rows),compiled=sum(x['compiled'] for x in rows.values()),admitted=sum(x['admitted'] for x in rows.values()),closure_complete=len(closed),closed_names=sorted(closed),named_subprograms=named,operations=dict(runner.CACHE.counts),image=measured_identity['input']['image.bzImage'],btf=measured_identity['input']['vmlinux.btf'],loader=compiler['loader'],protocol=runner.load_protocol(raw),entries_executed=False)
+        result=dict(scope_names=list(HUBS),revision=revision,parent=str(parent.relative_to(ROOT)),rows=board_rows,required_real_units=len(rows),compiled=sum(x['compiled'] for x in rows.values()),admitted=sum(x['admitted'] for x in rows.values()),closure_complete=len(closed),closed_names=sorted(closed),named_subprograms=named,operations=dict(runner.CACHE.counts),image=measured_identity['input']['image.bzImage'],btf=measured_identity['input']['vmlinux.btf'],loader=compiler['loader'],protocol=runner.load_protocol(raw),entries_executed=False)
         packed(raw/'result.json.gz',result)
         print('hub scoped result',json.dumps(result),flush=True)
     finally:
@@ -325,12 +331,15 @@ def hub_comparison(previous, current):
             closure_complete=row['function'] in closed)
             for row in result['rows'] if row['function'] in HUBS}
     before,after=states(previous),states(current)
+    matched=sorted(set(before) & set(after))
+    before={name:before[name] for name in matched}
+    after={name:after[name] for name in matched}
     totals=lambda rows:{key:sum(row[key] for row in rows.values())
                         for key in ('compiled','own_body_admitted','closure_complete')}
     a,b=totals(before),totals(after)
-    return dict(previous=a,current=b,delta={key:b[key]-a[key] for key in a},
+    return dict(matched_hubs=matched,previous=a,current=b,delta={key:b[key]-a[key] for key in a},
         verdict_changes={name:dict(previous=before[name],current=after[name])
-                         for name in HUBS if before.get(name)!=after.get(name)},
+                         for name in matched if before[name]!=after[name]},
         diagnostic_changes={row['function']:dict(previous=old['reason'],current=row['reason'])
             for row in current['rows'] for old in previous['rows']
             if row['function']==old['function'] and row['reason']!=old['reason']})
@@ -368,8 +377,9 @@ def publish(raw, revision, error=None, pending=False):
     for key,value in result.get('operations',{}).items():writer.writerow(['P9 operations','',key,value])
     for key in ('revision','parent','required_real_units','compiled','admitted','closure_complete','closed_names','image','btf','loader','protocol','entries_executed'):writer.writerow(['scoped context','',key,result.get(key)])
     if comparison is not None:
-        writer.writerow(['fixed six-hub delta','','previous_raw',comparison['previous_raw']])
-        for key,value in comparison['delta'].items():writer.writerow(['fixed six-hub delta','',key,value])
+        writer.writerow(['fixed selected-hub delta','','previous_raw',comparison['previous_raw']])
+        writer.writerow(['fixed selected-hub delta','','matched_hubs',comparison['matched_hubs']])
+        for key,value in comparison['delta'].items():writer.writerow(['fixed selected-hub delta','',key,value])
         for name,change in comparison['diagnostic_changes'].items():
             for side,value in change.items():writer.writerow(['hub diagnostic change',name,side,value])
     if error:writer.writerow(['incomplete check','','failure',error])
@@ -384,15 +394,19 @@ def publish(raw, revision, error=None, pending=False):
     delta_note=''
     if comparison is not None:
         delta='/'.join(f'{comparison["delta"][key]:+d}' for key in ('compiled','own_body_admitted','closure_complete'))
-        delta_note=f'Fixed six-hub compiled/own-body/closure delta {delta}; {len(comparison["diagnostic_changes"])} diagnostic changes. '
-        summary+=delta_note+'The callee set may grow; these deltas count only the same six hubs. `hub-comparison.json.gz` retains the prior raw reference and states. No isolated-rule attribution. '
-    md.write_text(f'# Scoped hub check {revision[:12]}\n\nRaw: `results/{stem}/`. [CSV extract]({stem}.csv).\n\n'+summary+'Only the six board hubs and their actual source/emitted-call dependencies are compiled; source assembly/binding producers consume the real module and census. Canonical IR/BTF/images stay in place. Compiler sources come from the pushed commit; real reached-input P9 recipes and full-ELF/image/BTF/actual-loader/protocol verdict receipts remain in use. Entries are never executed. This is scoped feedback, not full-image admission or closure completion.\n\n'+(f'Actual failure: `{error}`. The board retains its last completed measurement.\n\n' if error else 'Checks are running; the board retains its last completed measurement.\n\n' if pending else 'Named own-body verdicts, preparation refusals and dependency-not-compiled states remain distinct in the compressed per-function table. Real compiled callees remain global; no placeholders. The saved audit re-parses actual triplets and exact cache receipts; unmatched loaded-helper refusals also prevent closure completion.\n\n')+'Full watcher continues separately. Generated load objects, units and private build/source snapshots are retired only after this analysis and CSV are pushed.\n')
+        delta_note=f'Fixed selected-hub compiled/own-body/closure delta {delta}; {len(comparison["diagnostic_changes"])} diagnostic changes. '
+        summary+=delta_note+'The callee set may grow; these deltas count only hubs present in both measurements. `hub-comparison.json.gz` retains the prior raw reference and states. No isolated-rule attribution. '
+    md.write_text(f'# Scoped hub check {revision[:12]}\n\nRaw: `results/{stem}/`. [CSV extract]({stem}.csv).\n\n'+summary+'Only the selected board hubs and their actual source/emitted-call dependencies are compiled; source assembly/binding producers consume the real module and census. Canonical IR/BTF/images stay in place. Compiler sources come from the pushed commit; real reached-input P9 recipes and full-ELF/image/BTF/actual-loader/protocol verdict receipts remain in use. Entries are never executed. This is scoped feedback, not full-image admission or closure completion.\n\n'+(f'Actual failure: `{error}`. The board retains its last completed measurement.\n\n' if error else 'Checks are running; the board retains its last completed measurement.\n\n' if pending else 'Named own-body verdicts, preparation refusals and dependency-not-compiled states remain distinct in the compressed per-function table. Real compiled callees remain global; no placeholders. The saved audit re-parses actual triplets and exact cache receipts; unmatched loaded-helper refusals also prevent closure completion.\n\n')+'Full watcher continues separately. Generated load objects, units and private build/source snapshots are retired only after this analysis and CSV are pushed.\n')
     paths=[str(md.relative_to(ROOT)),str(extract.relative_to(ROOT))]
     if result and not error and not pending:
-        board=dict(rows=result['rows'],raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+"Full batch continues; four CPUs/4 GiB, unchanged limits.")
+        previous_path=HERE/'hubs.json'
+        previous_board=json.loads(previous_path.read_text()) if previous_path.is_file() else {}
+        merged={row['function']:row for row in previous_board.get('rows',[])}
+        merged.update({row['function']:row for row in result['rows']})
+        board=dict(rows=list(merged.values()),raw=str(raw.relative_to(ROOT)),note=f"Pushed rules `{revision[:12]}`; [scoped evidence/CSV](../../docs/history/wk-runs/{stem}.md). "+delta_note+f"Measured hubs: {', '.join(HUBS)}; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits.")
         target=HERE/'hubs.json';temporary=target.with_suffix('.json.tmp');temporary.write_text(json.dumps(board,indent=2)+'\n');temporary.replace(target)
         status=HERE/'STATUS.md';status.write_text(merge(status.read_text(),board));paths += [str(target.relative_to(ROOT)),str(status.relative_to(ROOT))]
-    for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped six-hub incremental check','--',*paths],['git','push','origin','main']]):
+    for n,args in enumerate([['git','add','--',*paths],['git','diff','--cached','--check','--',*paths],['git','commit','--only','-m','WK: publish scoped selected-hub incremental check','--',*paths],['git','push','origin','main']]):
         while (ROOT/'.git/index.lock').exists():time.sleep(1)
         attempt=0
         while True:
@@ -422,12 +436,12 @@ def retain_scope_manifests(raw):
     for _,candidate in sorted(completed)[:-2]:candidate.unlink()
 
 
-def check(revision,parent):
+def check(revision,parent,kernel_build=None):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');raw=ROOT/'results'/('wk-hubs-'+stamp);raw.mkdir()
     build=ROOT/'.build/wk-hub-checks'/stamp;build.mkdir(parents=True)
     packed(raw/'controller.py.gz',Path(__file__).read_bytes());error=None
     publish(raw,revision,pending=True)
-    try:scoped(revision,parent,raw,build)
+    try:scoped(revision,parent,raw,build,kernel_build)
     except BaseException as exception:
         error=str(exception);packed(raw/'failure.txt.gz',traceback.format_exc().encode());print(traceback.format_exc(),flush=True)
     publish(raw,revision,error)
@@ -470,14 +484,18 @@ def watch(parent):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--parent',type=Path,required=True);parser.add_argument('--revision');parser.add_argument('--watch',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--parent',type=Path,required=True);parser.add_argument('--revision');parser.add_argument('--watch',action='store_true');parser.add_argument('--kernel-build',type=Path);parser.add_argument('--hub',action='append',choices=list(HUBS));args=parser.parse_args()
+    if args.hub:
+        globals()['HUBS']={name:HUBS[name] for name in args.hub}
+    if args.watch and (args.hub or args.kernel_build):
+        parser.error('candidate image/hub selection applies to one scoped check')
     if args.watch:
         lock=(ROOT/'.build/wk-hub-checks.lock').open('a')
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         watch(args.parent.resolve())
     else:
         revision=git('rev-parse',args.revision or 'refs/remotes/origin/main');subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
-        check(revision,latest_prepared_parent(args.parent.resolve()))
+        check(revision,latest_prepared_parent(args.parent.resolve()),args.kernel_build.resolve() if args.kernel_build else None)
 
 
 if __name__=='__main__':main()

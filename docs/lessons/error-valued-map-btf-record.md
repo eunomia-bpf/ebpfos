@@ -21,3 +21,7 @@ The historical scanner ignored invalid field records before dereferencing them, 
 ## Notice it early
 
 Include an unrelated same-sized scalar map beside the real channel. Distinguish absent, error-valued and allocated records before reading fields, and test publication separately from stock loading and invocation. A successful verifier load cannot establish the safety of later kernel metadata traversal. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#pointer-result-channel-publication-and-faults-2026-10-05).
+
+## Sized-buffer recurrence, 2026-10-12
+
+[Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) records a real KVM oops from dereferencing `btf_find_decl_tag_value`’s absent-tag `ERR_PTR(-ENOENT)`. The corrected parser treats absence as no promise and rejects duplicate/malformed tags. Final 29 load controls and 8,192 differential pairs pass; the failed guest remains in `results/v-buffer-contract-20261012/evidence.tar.gz`.

@@ -85,3 +85,7 @@ repaired lookup before the completed KVM load/read controls. Raw retains the
 failed import and corrected recipe under
 `results/u-percpu-union-storage-20261011/focused/`; no compiler/runtime rule
 or verifier result comes from that host failure.
+
+## Sized-buffer recurrence, 2026-10-12
+
+[Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) repeats `types.so` shadowing Python’s standard `types` module before a guest launches. Moving the controller into an orchestration subdirectory fixes lookup. The failed import is retained alongside the completed guest controls.

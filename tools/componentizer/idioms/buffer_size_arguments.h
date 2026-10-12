@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "writable_scalar_arguments.h"
+#include "user_address_values.h"
+#include "llvm/IR/DebugProgramInstruction.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include <tuple>
+
+namespace ebpfos {
+// Describe a byte-copy ABI, not an allocation or an assumed source bound.
+// Global call checking must prove each actual span. The independent body can
+// forward unchanged pairs to checked operations; direct accesses gain no
+// dynamic bound. User addresses are values, never kernel buffers.
+inline bool bufferArgumentDependency(llvm::Value *value, llvm::Argument &argument) {
+  using namespace llvm;
+  SmallVector<Value *,16> pending{value};SmallPtrSet<Value *,32> seen;
+  while(!pending.empty()) {
+    auto *next=pending.pop_back_val();if(next==&argument)return true;
+    if(!seen.insert(next).second)continue;
+    auto *instruction=dyn_cast<Instruction>(next);
+    if(!instruction || isa<LoadInst>(instruction) || isa<CallBase>(instruction))continue;
+    for(Value *operand:instruction->operand_values())pending.push_back(operand);
+  }
+  return false;
+}
+inline bool byteBufferSource(llvm::DIType *type, bool &readonly, bool &user) {
+  using namespace llvm;
+  auto unwrap=[&](DIType *value,bool pointee) {
+    SmallPtrSet<DIType *,8> seen;
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(value)) {
+      if(!seen.insert(value).second || !derived->getAnnotations().empty())break;
+      unsigned tag=derived->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      if(pointee && tag==dwarf::DW_TAG_const_type)readonly=true;
+      value=derived->getBaseType();
+    }
+    return value;
+  };
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(unwrap(type,false));
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getSizeInBits()!=64 || pointer->getDWARFAddressSpace())return false;
+  user=userAddressType(type)!=nullptr;
+  if(!user && !pointer->getAnnotations().empty())return false;
+  auto *base=unwrap(pointer->getBaseType(),true);
+  if(!base)return true;
+  auto *basic=dyn_cast<DIBasicType>(base);
+  return basic && basic->getSizeInBits()==8 &&
+      (basic->getEncoding()==dwarf::DW_ATE_signed_char ||
+       basic->getEncoding()==dwarf::DW_ATE_unsigned_char);
+}
+inline unsigned describeBufferSizeArguments(llvm::Module &module) {
+  using namespace llvm;
+  if(module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
+  unsigned changed=0;
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
+        !scope || !scope->getType() || !scope->getAnnotations().empty() ||
+        scope->getType()->getTypeArray().size()!=function.arg_size()+1)continue;
+    Argument *count=nullptr;bool ambiguous=false;
+    SmallVector<std::tuple<Argument *,bool,bool>,4> buffers;
+    for(Argument &argument:function.args()) {
+      auto *source=scalarArgumentSource(argument);
+      if(argument.getType()->isIntegerTy(64)) {
+        while(auto *derived=dyn_cast_or_null<DIDerivedType>(source)) {
+          if(!derived->getAnnotations().empty() || derived->getTag()!=dwarf::DW_TAG_typedef) {
+            source=nullptr;break;
+          }
+          source=derived->getBaseType();
+        }
+        auto *basic=dyn_cast_or_null<DIBasicType>(source);
+        if(basic && basic->getSizeInBits()==64 && basic->getEncoding()==dwarf::DW_ATE_unsigned) {
+          if(count)ambiguous=true;
+          count=&argument;
+        }
+      } else if(argument.getType()->isPointerTy() && !argument.getType()->getPointerAddressSpace() &&
+          !argument.hasByValAttr() && !argument.hasStructRetAttr()) {
+        bool readonly=false,user=false;
+        if(byteBufferSource(source,readonly,user))buffers.push_back({&argument,readonly,user});
+      }
+    }
+    if(!count || ambiguous || buffers.size()<2)continue;
+    bool sizedMemory=false,countCondition=false,pointerLoop=false;
+    for(Instruction &instruction:instructions(function)) {
+      if(auto *compare=dyn_cast<ICmpInst>(&instruction))
+        countCondition|=bufferArgumentDependency(compare->getOperand(0),*count) ||
+            bufferArgumentDependency(compare->getOperand(1),*count);
+      if(auto *memory=dyn_cast<MemIntrinsic>(&instruction))
+        sizedMemory|=bufferArgumentDependency(memory->getLength(),*count);
+      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
+        bool sizeInput=false,userAddress=false;unsigned bufferInputs=0;
+        for(auto [argument,readonly,user]:buffers)userAddress|=user;
+        for(Value *input:call->args()) {
+          sizeInput|=bufferArgumentDependency(input,*count);
+          for(auto [argument,readonly,user]:buffers)
+            bufferInputs+=bufferArgumentDependency(input,*argument);
+        }
+        // A source user address is a value even after its source clamp;
+        // it contributes no readable kernel span to the global contract.
+        sizedMemory|=sizeInput && (bufferInputs>=2 || (bufferInputs && userAddress));
+      }
+      if(auto *phi=dyn_cast<PHINode>(&instruction);phi && phi->getType()->isPointerTy())
+        for(Value *incoming:phi->incoming_values()) {
+          auto *step=dyn_cast<GetElementPtrInst>(incoming);
+          if(!step || step->getPointerOperand()!=phi || step->hasAllZeroIndices())continue;
+          for(auto [argument,readonly,user]:buffers)
+            pointerLoop|=bufferArgumentDependency(phi,*argument);
+        }
+    }
+    if(!sizedMemory && !(countCondition && pointerLoop))continue;
+    DenseMap<unsigned,SmallVector<Metadata *,2>> descriptions;
+    auto &context=module.getContext();
+    for(auto [argument,readonly,user]:buffers) {
+      bool observed=user;
+      for(Instruction &instruction:instructions(function)) {
+        Value *address=nullptr;
+        if(auto *load=dyn_cast<LoadInst>(&instruction))address=load->getPointerOperand();
+        if(auto *store=dyn_cast<StoreInst>(&instruction))address=store->getPointerOperand();
+        if(address)observed|=bufferArgumentDependency(address,*argument);
+        if(auto *call=dyn_cast<CallBase>(&instruction))
+          if(call->isInlineAsm() || isa<MemIntrinsic>(call))
+            for(Value *input:call->args())observed|=bufferArgumentDependency(input,*argument);
+      }
+      if(!observed)continue;
+      auto tag=[&](StringRef value) {return MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,value)});};
+      auto &annotations=descriptions[argument->getArgNo()+1];
+      if(user)annotations.push_back(tag("arg:address"));
+      else {
+        annotations.push_back(tag("arg:sz:"+std::to_string(count->getArgNo())));
+        if(readonly)annotations.push_back(tag("arg:readonly"));
+      }
+    }
+    if(descriptions.empty())continue;
+    DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+    auto replace=[&](DILocalVariable *variable) {
+      auto found=descriptions.find(variable->getArg());
+      if(variable->getScope()!=scope || found==descriptions.end() ||
+          !variable->getAnnotations().empty())return variable;
+      auto [entry,inserted]=replacements.try_emplace(variable,nullptr);
+      if(inserted)entry->second=DILocalVariable::get(context,scope,variable->getName(),
+          variable->getFile(),variable->getLine(),variable->getType(),variable->getArg(),
+          variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,found->second));
+      return entry->second;
+    };
+    SmallVector<Metadata *,8> retained;
+    for(DINode *node:scope->getRetainedNodes())
+      retained.push_back(isa<DILocalVariable>(node)?replace(cast<DILocalVariable>(node)):node);
+    for(Instruction &instruction:instructions(function)) {
+      if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))value->setVariable(replace(value->getVariable()));
+      for(DPValue &value:instruction.getDbgValueRange())value.setVariable(replace(value.getVariable()));
+    }
+    scope->replaceRetainedNodes(MDTuple::get(context,retained));
+    if(!replacements.empty()) {
+      changed+=replacements.size();
+      errs()<<"BUFFER_SIZE_ARGUMENTS "<<function.getName()<<" arguments="<<replacements.size()<<'\n';
+    }
+  }
+  return changed;
+}
+} // namespace ebpfos
