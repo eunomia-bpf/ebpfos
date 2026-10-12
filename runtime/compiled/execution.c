@@ -109,3 +109,28 @@ int ebpfos_execution_change(struct ebpfos_execution_inventory *inventory,
  release(inventory, generation);
  return error;
 }
+int ebpfos_execution_publish(struct ebpfos_execution_inventory *inventory,
+                               struct ebpfos_entry_binding *binding,
+                               const struct ebpfos_drain_scan *drain,
+                               const struct ebpfos_link_scan *selection)
+{
+ ebpfos_u64 generation;
+ int error = claim(inventory, &generation);
+ if (error) return error;
+ if (!__sync_val_compare_and_swap(&binding->closed, 0, 0)) error = -EBUSY;
+ else if (selection->error) error = selection->error;
+ else if (!selection->finished || selection->remaining || selection->matches != 1 || !selection->selected)
+  error = -EINVAL;
+ else if (drain->error) error = drain->error;
+ else if (!drain->finished || drain->remaining) error = -EAGAIN;
+ else if (drain->blockers) error = -EBUSY;
+ else if (drain->inventory_generation != generation || drain->retiring_version != binding->code_version)
+  error = -ESTALE;
+ else if (selection->selected == binding->code_version) error = -EALREADY;
+ else {
+  binding->code_version = selection->selected;
+  __sync_val_compare_and_swap(&binding->closed, 1, 0);
+ }
+ release(inventory, generation);
+ return error;
+}

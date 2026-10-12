@@ -226,3 +226,23 @@ the failed errno, captured sizes, object equality and final admission.
 No verifier rule, bytecode or proof budget changes. Compact logs report the
 complete load result; they do not restore the earlier detailed instruction
 trace or justify attributing named per-function successes absent from them.
+
+## A short saved success tail can still accompany ENOSPC, October 12
+
+[RT's resident-graph measurement](../../experiments/rt-component-runtime/switch-analysis.md)
+retains `rt-resident-switch-20261012-03`: benchmark load returns ENOSPC even
+though its saved level-one tail has only 188 bytes, ending at 410,198 processed
+instructions. The byte-identical object in `-04` uses statistics-only level
+four and actually admits that benchmark and the control. Its worker still
+refuses a real bounds error; a separate verbose worker diagnostic retains
+that refusal before the source fix. Logging recovery is therefore not whole
+object admission or successful execution. Final `-06` admits all three
+entries and executes the complete native/compiled differential.
+
+The retained kernel's log implementation compares its maximum required length
+with buffer capacity, even after log rollback shortens the final saved text.
+That source reading explains why captured length alone is insufficient;
+the actual high-water/true-size value was not recorded in this attempt.
+Changing only logging recovers benchmark admission without changing bytecode
+or any proof budget. Compact statistics do not restore named checks or earlier
+instruction traces. The CSV retains both errno outcomes and object equality.

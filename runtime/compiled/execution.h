@@ -44,4 +44,14 @@ int ebpfos_execution_close(struct ebpfos_execution_inventory *, struct ebpfos_en
  * preserves the post-drain state; it never restores an earlier inventory. */
 int ebpfos_execution_reopen(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
                              ebpfos_u64 expected_version);
+/* Publish a prepared entry graph under the inventory writer, then release
+ * admission in the same operation. The owner has already admitted the entire
+ * graph, owns its executable references, and supplied the immutable registry
+ * inspected by selection. Link metadata is compatibility, not code authority.
+ * The drain must cover this binding's complete affected execution inventory;
+ * its generation is checked after acquiring mutation exclusion. This operation
+ * publishes an entry binding, not instruction patches or code retirement.
+ */
+int ebpfos_execution_publish(struct ebpfos_execution_inventory *, struct ebpfos_entry_binding *,
+                              const struct ebpfos_drain_scan *, const struct ebpfos_link_scan *);
 #endif

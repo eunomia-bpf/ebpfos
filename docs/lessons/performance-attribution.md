@@ -103,3 +103,21 @@ Compare consecutive-clock controls with the measured interval and record the act
 ## Recovery operations versus unique loads, 2026-10-12
 
 The [WK resumed-report control/CSV](../history/wk-runs/wk-20261012T032234Z-report-reach-control.md) compares actual cumulative recovery metrics with the completed raw audit: 29,694 executed and 11,556 reused load operations represent 18,331 unique complete records, twelve cached. Label operations as including retries/recovery rather than new or reused functions. The pre-report clock accumulates active attempt windows and is not an uninterrupted incremental latency measurement. The report's default rerun example also cannot establish the running controller's four-worker schedule. This is reporting scope, with unchanged raw metrics, guest configuration and verifier limits.
+
+## One source loop became several machine-code loops, October 12
+
+[RT's ordinary-call comparison](../../experiments/rt-component-runtime/switch-analysis.md)
+passes functional comparison in `rt-resident-switch-20261012-05`, but its IR
+audit finds the benchmark body inlined into raw and boundary-managed routes.
+Calling the same source routine did not isolate one machine-code loop. The
+final fixture retains that body as a subprogram; `-06` executes 2,097,152
+source calls per separate guest and compares all final values/state. Extraction
+checks four calls to the two shared loops and no runtime calls inside either.
+Earlier successful functional results remain in the attempt extract.
+
+Both ordinary source call sites remain direct. Boundary work happens once per
+4096-call entry, and measured batches include initialization, loop and entry/
+syscall work. Compiled route medians differ by about +0.116/-0.087 ns per source
+call across the two compilations. Four batches per version/route and a negative
+difference do not prove zero overhead or a latency bound. Distinct private-
+helper inlining also changes code quality independently of switching.

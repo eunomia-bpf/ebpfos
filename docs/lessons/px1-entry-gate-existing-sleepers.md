@@ -143,3 +143,28 @@ post-drain abort, not complete hardware/scheduling admission, arbitrary queued
 arrivals or actual second-version publication. The test harness retains the
 refused request; no compiled scheduler queue is established. Entry/control
 timings are not ordinary-call overhead or switch latency.
+
+## Resident caller-graph publication after a stable drain, October 12
+
+[RT's publication measurement](../../experiments/rt-component-runtime/switch-analysis.md)
+adds a compiled writer operation that checks closed admission, prepared typed
+selection and an unchanged complete zero drain before publishing/reopening.
+Two already resident min/max compilations have different emitted code and
+matching original Linux BTF interfaces. Two actual old callers finish before
+their independent entry clears records; late preludes retain only request
+scalars. Separate KVM guests match eight publications, 384 snapshots and 80
+source calls on the same live objects, with busy/stale publication refusals.
+A stale completion after zero demonstrates why generation must be checked
+under mutation exclusion, rather than treating a preceding zero as permission.
+
+The test entry also loses a validated index when it reloads a request or passes
+the cached index by address through a callback. Actual bounds refusals retain
+both paths. Keeping the owner index in its stable frame and passing a separate
+checkpoint/no prelude context fixes the fixture. Separating entry, return and
+delay callbacks also removes the multipurpose delay's record-mutation paths;
+the earlier unchanged-budget instruction-limit refusal remains recorded.
+These are C entry/fixture corrections, not changes to Linux source bodies or
+verifier acceptance. Prepared graphs stay resident: all-context discovery,
+independent instruction patches, queued-arrival transport and text retirement
+remain open. The linked analysis separates measured test publication latency
+from those missing operations.

@@ -47,6 +47,18 @@ cover an actual delayed entry prelude, two held source-call segments, 520
 closed-entry refusals and post-drain retry. Complete scheduling/entry
 integration, executable references and second-version publication remain open.
 
+`execution_publish` now publishes a prepared entry graph under the inventory
+writer after checking completed selection, closed admission and a complete
+unchanged zero drain. It preserves the post-drain state and releases admission
+with the new binding. [KVM analysis/CSVs](../experiments/rt-component-runtime/switch-analysis.md)
+exercise eight publications between real resident min/max compilations,
+in-flight old callers, stale-snapshot refusal and new calls on the same objects.
+Provider/caller links are prepared with the existing typed static ELF linker;
+ordinary source calls stay direct. The owner supplies admitted graph references
+and complete inventory membership. This supplies entry-graph publication,
+with independent instruction patches, after-handoff loading, full-context
+integration and old-text retirement still open.
+
 `ebpfos_runtime.c` and `include/ebpfos_runtime.h` retain a host model of
 component admission, epoch publication, state migration and rollback.
 `ebpfos_control.c` is the generic control ioctl adapter. These are reference

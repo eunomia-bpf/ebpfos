@@ -128,3 +128,19 @@ python3 experiments/rt-component-runtime/run_boundary.py --admission \
 
 `extract_admission.py` takes that `--run`, plus the existing boundary runner's
 `--regression` and drain runner's `--drain-regression` output directories.
+
+The [resident-graph publication measurement](switch-analysis.md), with
+[key CSV](switch.csv), [all state](switch-cases.csv), [publication timings](switch-timings.csv)
+and [ordinary-call batches](switch-ordinary.csv), adds compiled publication
+after closed, generation-stable drain. Two provider versions are emitted
+separately, checked against the original Linux BTF and typed-linked into
+admitted caller graphs. Eight publications match 384 native/compiled snapshots
+and 80 min/max calls on the same live objects. Busy and stale-zero publications
+refuse. A further 2,097,152 direct calls per guest compare one shared loop from
+raw and boundary-managed entries. Both versions remain resident; independent
+code patching/loading, full scheduling integration and retirement remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_switch.py --out results/rt-switch-NEW
+python3 experiments/rt-component-runtime/extract_switch.py --run results/rt-switch-NEW
+```
