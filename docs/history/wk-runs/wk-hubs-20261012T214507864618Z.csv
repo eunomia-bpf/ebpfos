@@ -1,0 +1,14 @@
+scope,function,metric,value
+scoped context,,revision,
+scoped context,,parent,
+scoped context,,required_real_units,
+scoped context,,compiled,
+scoped context,,admitted,
+scoped context,,closure_complete,
+scoped context,,closed_names,
+scoped context,,image,
+scoped context,,btf,
+scoped context,,loader,
+scoped context,,protocol,
+scoped context,,entries_executed,
+incomplete check,,state,running; no completed measurement
