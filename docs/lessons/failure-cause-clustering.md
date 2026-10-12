@@ -191,3 +191,5 @@ Compare the count of a normalized error with its split rows. If one cause domina
 ## Related lessons
 
 [zero gain probes](zero-gain-probes.md), [idiom census before patches](idiom-census-before-patches.md), [barrier dependency closure](barrier-dependency-closure.md).
+
+The [mandatory-cluster display control/CSV](../history/wk-runs/wk-20261012T115821Z-mandatory-cluster-display.md) finds a second-stage display loss: the full reporter selects mandatory dependency and inline-assembly zero rows, but the hub-board compactor drops them below its ninth-row cutoff while preserving only opcode. Preserve all three mandatory categories in the original cause-only order through compaction, with unchanged counts and owners. The actual report-selector counterexample reproduces the omission; 42 host controls and positive rendering preserve the rows without changing failure partitions or adding a KVM claim.

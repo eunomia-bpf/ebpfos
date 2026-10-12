@@ -1,0 +1,11 @@
+scope,metric,value
+host controls,tests,42
+host controls,failures,0
+negative control,dependency_row_visible,False
+negative control,inline_assembly_row_visible,False
+negative control,opcode_row_visible,True
+positive control,dependency_row_visible,True
+positive control,inline_assembly_row_visible,True
+positive control,opcode_row_visible,True
+positive control,counts_and_rank,preserved
+measurement,compiler_KVM_calls,0

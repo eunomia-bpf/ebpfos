@@ -31,7 +31,7 @@ def merge(text, board):
         _, after = rest.split(END, 1)
         text = before.rstrip()+'\n\n'+after.lstrip()
     # The full table remains in the committed extracts and compressed summary.
-    # Bound this one-page view by cause alone, retaining the explicit zero row.
+    # Bound this one-page view by cause alone, retaining the mandatory categories, including explicit zero rows.
     lines = text.splitlines()
     for i, line in enumerate(lines):
         if line.startswith('| Normalized cause |'):
@@ -39,7 +39,9 @@ def merge(text, board):
             while end < len(lines) and lines[end].startswith('|'): end += 1
             rows = lines[i+2:end]
             kept = rows[:9]
-            kept += [row for row in rows[9:] if 'unimplemented opcode' in row]
+            kept += [row for row in rows[9:] if
+                     row.startswith(('| dependency not compiled |', '| inline assembly: '))
+                     or 'unimplemented opcode' in row]
             lines[i+2:end] = kept
             break
     text = '\n'.join(lines).rstrip()+'\n'
