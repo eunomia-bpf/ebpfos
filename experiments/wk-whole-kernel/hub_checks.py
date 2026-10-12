@@ -8,6 +8,7 @@ import importlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -75,14 +76,43 @@ def prepared_guest_context(parent):
 
 
 def source_closure(graph):
-    pending = [name for name in HUBS if name in graph]
+    from native_dependencies import ebpf_callees
+    pending = [native_hub_entry(name, graph) or name for name in HUBS]
     selected = set()
     while pending:
         name = pending.pop()
         if name in selected or name not in graph: continue
         selected.add(name)
-        pending.extend(filter(None, graph[name]['callees'].split(',')))
+        if not graph[name].get('native_entry'):
+            pending.extend(ebpf_callees(graph[name]))
     return selected
+
+
+def native_hub_entry(name, graph):
+    # The board names the generated APIC binding; NativeSet imports Linux's
+    # original trampoline. Credit only the actual prepared native entry.
+    aliases = {'__ebpfos_bound_apic_call_read': '__SCT__apic_call_read',
+               '__ebpfos_bound_apic_call_write': '__SCT__apic_call_write'}
+    target = aliases.get(name, name)
+    return target if graph.get(target, {}).get('native_entry') else None
+
+
+def configure_scope_inputs(runner, build, raw):
+    library = runner.libbpf_archive()
+    if not library.is_file() and not os.environ.get('EBPFOS_LIBBPF_ARCHIVE'):
+        candidate = runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a' if runner.KERNEL_BUILD else None
+        if candidate is not None and candidate.is_file():
+            os.environ['EBPFOS_LIBBPF_ARCHIVE'] = str(candidate.resolve())
+            library = runner.libbpf_archive()
+    if not library.is_file():
+        raise FileNotFoundError(library)
+    native = getattr(runner, 'NATIVE_SET', None)
+    if native:
+        frozen = build/'inputs/native-set.def'
+        frozen.parent.mkdir(parents=True, exist_ok=True)
+        frozen.write_bytes(native.read_bytes())
+        packed(raw/'native-set.def.gz', frozen.read_bytes())
+    return library
 
 
 def global_bodies(obj):
@@ -118,12 +148,13 @@ def prepare(runner, captured, build, raw, parent):
     env = dict(runner.environment(), EBPFOS_ASM_FILES_CATALOG=str(catalog),
                EBPFOS_ASM_FILES_FEATURES=str(runner.CANONICAL/'feature-bits.tsv'),
                EBPFOS_ASM_FILES_IMAGE='-', EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
+    source = runner.prepare_native_set(build, raw, runner.CANONICAL/'linked-ir.bc')
     rc, text = runner.cached_command('image/assembly',
         ['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
          '-load-pass-plugin='+str(build/'asm-files.so'),
          '-passes='+assembly_passes(runner),
-         runner.CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
-        raw/'assembly-files.gz', {'image':runner.CANONICAL/'linked-ir.bc','catalog':catalog},
+         source, '-o', build/'assembly.bc'],
+        raw/'assembly-files.gz', {'image':source,'catalog':catalog},
         {'unit':build/'assembly.bc','report':build/'assembly-report.json'}, env,
         timeout=1800, input_bytes=image)
     del image
@@ -196,11 +227,14 @@ def scoped(revision, parent, raw, build, kernel_build=None):
     identity = read(parent/'identity.json.gz')
     runner.configure_image(argparse.Namespace(kernel_build=kernel_build or identity['kernel_build']),
                            None if kernel_build else identity)
+    library = configure_scope_inputs(runner, build, raw)
     runner.CACHE = Cache(ROOT/'results/wk-cache', raw)
     runner.CACHE.context = dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
         source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
-        libbpf=runner.digest(runner.libbpf_archive()),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
+        libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
+    if getattr(runner, 'NATIVE_SET', None):
+        runner.CACHE.context['native_set'] = runner.digest(build/'inputs/native-set.def')
     rows = {}
     try:
         build_all(runner,captured,ROOT,build,raw,4)
@@ -210,6 +244,10 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         if rc: raise RuntimeError(text)
         inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(),delimiter='\t'))
         runner.packed(raw/'functions.tsv.gz',(build/'inventory/functions-0.tsv').read_bytes())
+        from native_dependencies import native_rows
+        selected = source_closure({x['function']:x for x in inventory})
+        rows.update({index:row for index,row in native_rows(inventory).items()
+                     if row['function'] in selected})
         for _ in range(len(inventory)+1):
             graph = {x['function']:x for x in inventory}
             needed = source_closure(graph)
@@ -224,6 +262,7 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         inputs['source_btf']=runner.CACHE.context['source_btf']
         inputs['vmlinux.btf']=runner.CACHE.context['btf']
         inputs['image.bzImage']=runner.CACHE.context['image']
+        inputs['libbpf.a']=runner.CACHE.context['libbpf']
         from cache import key
         measured_identity = dict(identity,input=inputs,git=revision,compiler=compiler,lowering_stages=runner.stages(build,None,None),scope='selected hubs and required real callee units',kernel_build=str(runner.KERNEL_BUILD),parent_source_key=identity['source_key'])
         if kernel_build:
@@ -261,13 +300,19 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         named=collect_evidence(rows.values())
         enrich_compiler_failures(raw,list(rows.values()))
         for row in rows.values():
-            if not row['compiled']:row['own_body_verdict']='not_compiled'
+            if not row['compiled'] and not row.get('native_entry'):row['own_body_verdict']='not_compiled'
             row['normalized_cause']=None if row['admitted'] else cause(row)
         audit_scoped(runner,build,raw,rows,ready,measured_identity)
         bindings = read(raw/'static-bindings.json.gz')['bindings']
         binding_by_name={x['entry']:x for x in bindings}
         board_rows=[]
         for name in HUBS:
+            native = native_hub_entry(name, graph)
+            if native:
+                board_rows.append(dict(function=name,compiled=False,own_body_verdict='native',
+                    reason='original native kfunc: '+native+'; caller prototype checks pending',
+                    owner=HUBS[name],measurement=by_name[native]))
+                continue
             row=by_name.get(name)
             if row is None:
                 binding=binding_by_name.get(name,{})

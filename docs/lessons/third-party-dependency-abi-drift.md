@@ -14,6 +14,17 @@ The same boundary failed twice more on 2026-10-06. The [scalar-write pilot repor
 
 The October 12 [WK queued-guest archive repair/CSV](../history/wk-runs/wk-native-guest-archive-20261012.md) catches a related preparation mismatch before switching guests. SC's native-set image keeps its matching libbpf under `image/tools/bpf/resolve_btfids/libbpf/`; WK's default sibling `source/tools/lib/bpf/libbpf.a` is absent. Forward the explicitly selected archive with the queued image/native list through the existing override. Ten host controls preserve the completed audit, configuration, workers and missing-input request. This is host handoff evidence, with no new KVM run or admission claim; canonical inputs remain in place.
 
+The [scoped native-guest repair/CSV](../history/wk-runs/wk-hub-native-context-20261012.md)
+repeats this when the separate hub watcher adopts that prepared guest without
+the full controller's environment override. Three checks stop on the absent
+sibling archive, before a verifier verdict. Selecting the existing image's
+matching archive repairs this consumer; an explicit missing override still
+fails. The scoped handoff also retains the frozen native list and actual import
+metadata rather than trying to compile native declarations as eBPF bodies.
+Twenty-five host controls and the six-entry prepared inventory readback pass;
+caller prototype checks and whole-image effects remain pending. A successful
+handoff in one controller does not propagate its environment to another.
+
 ## Root cause
 
 The selected packages changed interface generations or mixed independently installed library sets. The October 4 driver and splitter similarly came from revisions exposing different command-line interfaces, as their retained error shows. The report distinguishes the systemic Thrift port from a missing-header fix.

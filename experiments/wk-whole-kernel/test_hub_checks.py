@@ -7,6 +7,57 @@ import json,gzip
 
 
 class HubChecks(unittest.TestCase):
+    def test_matching_image_library_and_frozen_native_list_are_used(self):
+        import os
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); image=root/'image'; build=root/'build'; raw=root/'raw'
+            archive=image/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
+            archive.parent.mkdir(parents=True);archive.write_bytes(b'matching image library')
+            native=root/'native.def';native.write_bytes(b'actual frozen native list\n')
+            runner=SimpleNamespace(KERNEL_BUILD=image,NATIVE_SET=native,
+                libbpf_archive=lambda:Path(os.environ.get('EBPFOS_LIBBPF_ARCHIVE',str(root/'source/tools/lib/bpf/libbpf.a'))))
+            with patch.dict(os.environ,{},clear=True):
+                selected=hub_checks.configure_scope_inputs(runner,build,raw)
+                self.assertEqual(selected,archive.resolve())
+                self.assertEqual(runner.libbpf_archive(),selected)
+            self.assertEqual((build/'inputs/native-set.def').read_bytes(),native.read_bytes())
+            self.assertEqual(gzip.decompress((raw/'native-set.def.gz').read_bytes()),native.read_bytes())
+
+    def test_explicit_missing_library_is_not_silently_replaced(self):
+        import os
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);archive=root/'image/tools/bpf/resolve_btfids/libbpf/libbpf.a'
+            archive.parent.mkdir(parents=True);archive.write_bytes(b'other archive')
+            runner=SimpleNamespace(KERNEL_BUILD=root/'image',NATIVE_SET=None,
+                libbpf_archive=lambda:Path(os.environ['EBPFOS_LIBBPF_ARCHIVE']))
+            with patch.dict(os.environ,{'EBPFOS_LIBBPF_ARCHIVE':str(root/'missing')},clear=True):
+                with self.assertRaises(FileNotFoundError):
+                    hub_checks.configure_scope_inputs(runner,root/'build',root/'raw')
+                self.assertEqual(os.environ['EBPFOS_LIBBPF_ARCHIVE'],str(root/'missing'))
+
+    def test_scope_keeps_ordinary_edges_but_stops_at_actual_native_imports(self):
+        root=next(iter(hub_checks.HUBS))
+        graph={root:dict(callees='hardware,ordinary',native_callees='hardware'),
+               'hardware':dict(callees='native_body_internals',native_entry='hardware'),
+               'ordinary':dict(callees='real_callee'), 'real_callee':dict(callees='')}
+        self.assertEqual(hub_checks.source_closure(graph),{root,'ordinary','real_callee'})
+        graph[root]['native_callees']=''
+        self.assertEqual(hub_checks.source_closure(graph),{root,'hardware','ordinary','real_callee'})
+
+    def test_apic_alias_requires_prepared_native_entry_and_no_ebpf_credit(self):
+        from native_dependencies import native_rows
+        name='__ebpfos_bound_apic_call_read';target='__SCT__apic_call_read'
+        graph={target:dict(id='1',function=target,callees='',native_entry='')}
+        self.assertIsNone(hub_checks.native_hub_entry(name,graph))
+        graph[target]['native_entry']=target
+        self.assertEqual(hub_checks.native_hub_entry(name,graph),target)
+        self.assertEqual(hub_checks.source_closure(graph),{target})
+        row=native_rows(graph.values())[1]
+        self.assertFalse(row['compiled']);self.assertFalse(row['admitted'])
+        self.assertEqual(row['own_body_verdict'],'native')
+
     def test_completed_new_scope_retires_old_retry_work_without_changing_history(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'.build').mkdir()

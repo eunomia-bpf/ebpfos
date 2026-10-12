@@ -1,0 +1,16 @@
+scope,function,metric,value,raw_source
+host handoff,,host_tests_passed,25,readback.json.gz / host-controls.log.gz
+host handoff,,ebpf_compilation_claims,0,readback.json.gz / host-controls.log.gz
+host handoff,,ebpf_admission_claims,0,readback.json.gz / host-controls.log.gz
+host handoff,,kvm_calls,0,readback.json.gz / host-controls.log.gz
+host handoff,,libbpf_archive,/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,readback.json.gz / host-controls.log.gz
+host handoff,,libbpf_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,readback.json.gz / host-controls.log.gz
+actual prepared native hub,__SCT__apic_call_read,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+actual prepared native hub,__SCT__apic_call_write,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+actual prepared native hub,__mod_zone_page_state,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+actual prepared native hub,_copy_from_user,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+actual prepared native hub,_prb_read_valid,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+actual prepared native hub,copy_from_kernel_nofault,ebpf_own_body_claimed,False,wk-20261012T212637Z/functions.tsv.gz
+historical failed scope,d7e8fdc46,failure,missing sibling source/tools/lib/bpf/libbpf.a,prior-failures.log.gz
+historical failed scope,9a119e3b71,failure,missing sibling source/tools/lib/bpf/libbpf.a,prior-failures.log.gz
+historical failed scope,a7ef75d145,failure,missing sibling source/tools/lib/bpf/libbpf.a,prior-failures.log.gz
