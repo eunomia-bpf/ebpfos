@@ -1,0 +1,9 @@
+phase,path,metric,value
+inventory,,file_count,36517
+inventory,,allocated_bytes,966709248
+inventory,,pin,e538a77cc8a35f90582decefc2301e79445fe9a1
+inventory,,active_references,0
+retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/arch/x86/boot/bzImage,sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/vmlinux,sha256,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/source/tools/lib/bpf/libbpf.a,sha256,c5b612b082adcbeafe074a2e7932ef03d5719326af5af9914a024a5c991302fb
