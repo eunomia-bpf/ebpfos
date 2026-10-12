@@ -14,11 +14,11 @@ Pushed rules `042e730b04de`; [scoped evidence/CSV](../../docs/history/wk-runs/wk
 
 Last completed run: compiled **17831/20,965**; own-body admitted **3176/20,965**; closure-complete **2866/20,965**. All-eBPF boot/BusyBox untested.
 
-Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
+Compiler/image-context delta versus `wk-20261011T235356Z`: compiled +181 (195 gained/14 lost); own-body admitted +161 (165 gained/4 lost); closure-complete +84 (88 gained/4 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-completed-name-delta.md); four lost admissions remain compiled but unchecked at delay externs.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2038aa1b6991` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 12591.2s before reporting/audit; 11556 reused stock loads, 29694 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Audit: 18,331 unique complete loads, 12 exact cached records; 303 failed loads retain named global successes. Recovery counters (29,694 executed/11,556 reused operations) include retries/replay; the accumulated active-window clock is not uninterrupted incremental latency.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -37,4 +37,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261012T032234Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/p-l1-image-852c2c8c4/image` (all cores).
+Active P9 wave `wk-20261012T082200Z`: four host workers, six preparation workers; each guest four CPUs/4 GiB, limits unchanged. Canonical IR/source BTF remain in place; changed-unit and exact-verdict caches remain enabled.

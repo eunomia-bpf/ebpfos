@@ -1,0 +1,628 @@
+kind,metric,function,before,after,owner,before_cause,after_cause
+gained,compiled,__apply_microcode,False,True,U,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",other: # is not a scalar
+gained,compiled,__apply_microcode_amd,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,__intel_pmu_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,__rdmsr_on_cpu,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,__switch_to_xtra,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,__wrmsr_on_cpu,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,__x64_sys_getcwd,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_gethostname,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_listmount,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_rt_sigaction,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_rt_sigpending,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_rt_sigprocmask,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_sched_getaffinity,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_sigprocmask,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_times,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_uprobe,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_uretprobe,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__x64_sys_wait4,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,__xfd_enable_feature,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,_copy_from_user,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+gained,compiled,_copy_to_user,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+gained,compiled,acpi_processor_get_performance_info,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,airmont_get_scaling,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,amd_pmu_cpu_starting,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_lbr_disable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,amd_pmu_lbr_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_lbr_read,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,amd_pmu_lbr_reset,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_test_overflow_status,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,amd_pmu_v2_disable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_v2_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_v2_handle_irq,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,amd_pmu_v2_snapshot_branch_stack,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,arch_post_acpi_subsys_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,arch_uretprobe_hijack_return_addr,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,atom_get_max_pstate,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,atom_get_min_pstate,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,atom_get_turbo_pstate,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,atom_get_vid,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,bpf_check,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,bpf_ebpfos_effect_clear_user,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,bpf_ebpfos_effect_copy_to_user,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,bsp_init_amd,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,bsp_init_hygon,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,check_for_real_bsp,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,check_msr,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,check_tsc_sync_target,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,collect_cpu_info_amd,False,True,V,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,pointer_provenance: # invalid mem access 'scalar'
+gained,compiled,copy_from_user_nmi,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,copy_from_user_nofault,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,copy_mc_to_user,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,copy_regset_to_user,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,cpu_khz_from_msr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,cpu_parse_topology_amd,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,cpu_select_mitigations,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,detect_art,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,devkmsg_read,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,do_getxattr,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,do_pipe2,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,early_init_amd,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,early_init_intel,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,ebpfos_admission_runtime_info_ioctl,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,ebpfos_fops_route_ioctl,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,elf_load,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,emulate_push_stack,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+gained,compiled,fiemap_fill_next_extent,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",other: pointer store: destination is not writable
+gained,compiled,find_patch,False,True,V,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,"offset_bounds: # unbounded memory access, make sure to bounds check any such access"
+gained,compiled,fscontext_read,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,gds_select_mitigation,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,get_therm_status,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,get_xsave_compacted_size,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,hwp_check_dec,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,icl_set_topdown_event_period,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,init_amd,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,init_centaur,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,init_counter_refs,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,init_hygon,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,init_ia32_feat_ctl,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,init_intel,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,init_zhaoxin,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,insn_fetch_from_user_inatomic,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,intel_collect_cpu_info,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,compiled,intel_cpufreq_hwp_update,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_get_platform_id,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,compiled,intel_init_thermal,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_arch_lbr_reset,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_arch_lbr_restore,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_arch_lbr_save,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_cpu_starting,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_disable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_disable_bts,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_enable_bts,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_lbr_disable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_lbr_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_lbr_read_32,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_lbr_read_64,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_lbr_reset_32,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_lbr_reset_64,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_lbr_restore,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_lbr_save,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_nhm_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_pebs_disable,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_pebs_disable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_pebs_enable,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_pebs_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_read_event,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_save_and_restart,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pmu_store_lbr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pmu_store_pebs_lbrs,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pstate_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pstate_platform_pwr_mgmt_exists,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,intel_pstate_update_util_hwp,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_pt_handle_vmx,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,intel_set_tfa,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,kernel_termios_to_user_termio,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: Caller passes invalid args into func## ('<symbol>')
+gained,compiled,kernel_termios_to_user_termios,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: Caller passes invalid args into func## ('<symbol>')
+gained,compiled,kernel_termios_to_user_termios_1,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: Caller passes invalid args into func## ('<symbol>')
+gained,compiled,knc_pmu_disable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,knc_pmu_enable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,knc_pmu_handle_irq,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,l1d_flush_evaluate,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,lapic_next_deadline,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,compiled,lapic_timer_shutdown,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,load_ucode_amd_bsp,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,microcode_loader_disabled,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,compiled,msr_event_start,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,msr_event_update,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,msr_update_perf,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,native_read_msr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,native_read_msr.269,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,native_read_msr.580,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,native_read_msr.844,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,override_release,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,p4_pmu_handle_irq,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,p6_pmu_disable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,p6_pmu_enable_all,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,pat_bp_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,pat_cpu_init,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,perf_ibs_start,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,perf_ibs_stop,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,perf_read,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,perf_restore_debug_store,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,poll_select_finish,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,prctl_get_auxv,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,proc_pid_readlink,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,pt_config_buffer,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,pt_config_start,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,pt_config_stop,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,pt_event_start,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,pt_handle_status,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,pt_pmu_hw_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,pt_read_offset,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,reload_ucode_amd,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,seq_buf_to_user,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: Caller passes invalid args into func## ('<symbol>')
+gained,compiled,set_cpuid_faulting,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,set_power_ctl_ee_state,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,setup_real_mode,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,show_energy_efficiency,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,silvermont_get_scaling,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,simple_read_from_buffer,False,True,V,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+gained,compiled,staging_available,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,syscall_init,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,thermal_clear_package_intr_status,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,tracing_buffers_read,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,tsc_store_and_check_tsc_adjust,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,tsc_verify_tsc_adjust,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,tsx_clear_cpuid,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,tsx_disable,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,tsx_enable,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,turbo_is_disabled,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,umwait_cpu_offline,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,umwait_init,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,umwait_update_control_msr,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,update_gds_msr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,update_pmu_cap,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,update_spec_ctrl,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,update_spec_ctrl_cond,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,update_srbds_msr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,verify_patch,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,vt_event_wait_ioctl,False,True,P/U/V/SC (callees),"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",dependency not compiled
+gained,compiled,wrmsrq,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,wrmsrq.1308,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,x86_amd_ssb_disable,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,x86_fsbase_read_task,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,x86_gsbase_read_cpu_inactive,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,x86_gsbase_write_cpu_inactive,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,x86_pmu_amd_ibs_dying_cpu,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,x86_pmu_amd_ibs_starting_cpu,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,x86_read_arch_cap_msr,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,zhaoxin_pmu_disable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,zhaoxin_pmu_disable_fixed,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,zhaoxin_pmu_enable_all,False,True,P/U/V/SC (callees),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",dependency not compiled
+gained,compiled,zhaoxin_pmu_enable_fixed,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+gained,compiled,zhaoxin_pmu_handle_irq,False,True,P/U/V/SC (callees),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,dependency not compiled
+lost,compiled,__const_udelay,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,__delay,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,acpi_walk_dep_device_list,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,atkbd_attr_set_helper,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,calibrate_delay,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,d_walk,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,delay_halt,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,folio_batch_move_lru,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,perf_event_for_each_child,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,perf_iterate_sb,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,proc_lookupfd_common,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,push_callback_call,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,setup_func_entry,True,False,SC,dependency not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,compiled,vc_t416_color,True,False,SC,pointer_provenance: # invalid mem access 'mem_or_null',types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+gained,admitted,LZ4_setStreamDecode,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,admitted,ZSTD_findFrameCompressedSize,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,__control_devkmsg,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,__printk_cpu_sync_try_get,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,absent_pages_in_range,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,acpi_dev_get_property,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,acpi_get_subtable_type,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,acpi_handle_list_equal,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,acpi_ps_set_name,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,admitted,acpi_rs_set_resource_header,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,admitted,acpi_rs_set_resource_length,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,admitted,acpi_tb_get_rsdp_length,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,acpi_tb_validate_rsdp,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,add_scalar_to_reg,False,True,WK (context),no_diagnostic,admitted
+gained,admitted,apply_microcode_late,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,arch_syscall_is_vdso_sigreturn,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,array_map_meta_equal,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,auxiliary_match,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bcmp,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,boot_cpu_init,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bp_constraints_is_locked,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bpf_cpumask_any_and_distribute,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_cpumask_any_distribute,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_find_subprog,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bpf_get_attach_cookie_kprobe_multi,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_get_current_pid_tgid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_get_func_ip_kprobe_multi,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_get_raw_cpu_id,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_get_smp_processor_id,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_map_meta_equal,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bpf_map_sum_elem_count,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,bpf_prog_get_stats,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bpf_strcasecmp,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strcasestr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strchr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strcmp,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strlen,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strncasecmp,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strncasestr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strncmp,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,bpf_strnstr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_strstr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,bpf_this_cpu_ptr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,branch_emulate_op,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,btf_record_equal,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,check_attach_modify_return,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,check_flush_dependency,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,check_vma_flags,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,coerce_reg_to_size,False,True,WK (context),no_diagnostic,admitted
+gained,admitted,collect_cpu_info,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,cond_tick_broadcast_enter,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,cond_tick_broadcast_exit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,cpu_util_cfs,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,cpu_util_cfs_boost,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,cpufreq_driver_resolve_freq,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,cpufreq_this_cpu_can_update,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,cr4_read_shadow,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,ct_idle_exit,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,ct_irq_enter_irqson,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,ct_irq_exit_irqson,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,dma_get_required_mask,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,e820__get_entry_type,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,e820__mapped_all,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,e820__mapped_any,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,e820__mapped_raw_any,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,fgraph_retrieve_data,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,fixup_iopl_exception,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,flush_tlb_local,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,flush_tlb_one_kernel,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,flush_tlb_one_user,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,guid_parse,False,True,WK (context),btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted
+gained,admitted,gup_signal_pending,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,hidinput_getkeycode,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,hybrid_set_capacity_of_cpus,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,intel_collect_cpu_info,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,admitted,intel_get_platform_id,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,admitted,iov_iter_npages,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,irq_affinity_setup,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irq_enter,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irq_enter_rcu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irq_fpu_usable,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irq_matrix_allocated,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irq_matrix_available,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,irqentry_enter,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,is_printk_cpu_sync_owner,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,is_printk_legacy_deferred,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,kthread_freezable_should_stop,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,kthread_should_park,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,kthread_should_stop,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,kthread_should_stop_or_park,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,lapic_next_deadline,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,admitted,lcm,False,True,WK (context),no_diagnostic,admitted
+gained,admitted,load_ucode_intel_ap,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,memblock_estimated_nr_free_pages,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,memblock_is_region_reserved,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,microcode_loader_disabled,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,admitted,mmap_address_hint_valid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,mnt_get_count,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,mnt_get_writers,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,native_smp_prepare_boot_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,nbcon_allow_unsafe_takeover,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,nbcon_get_default_prio,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,nbcon_seq_force,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,nmi_uaccess_okay,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,node_dirty_ok,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,panic_on_other_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,panic_on_this_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,panic_try_start,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,pci_biosrom_size,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,percpu_array_map_lookup_elem,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,percpu_is_read_locked,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,perf_instruction_pointer,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,perf_trace_buf_update,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,pnp_bus_match,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,pnpacpi_setup,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,power_supply_battery_info_get_prop,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,admitted,prb_first_valid_seq,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,prb_read_valid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,prb_read_valid_info,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,prep_new_page,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,printk_get_console_flush_type,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,printk_get_console_flush_type.5635,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,probe_sched_switch,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,ps2_is_keyboard_id,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,rcu_needs_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,regex_match_end,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,regex_match_front,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,reload_ucode_intel,False,True,WK (context),dependency not compiled,admitted
+gained,admitted,ring_buffer_entries,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,ring_buffer_event_time_stamp,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,ring_buffer_overruns,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,round_jiffies,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,round_jiffies_relative,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,round_jiffies_up,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,round_jiffies_up_relative,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,serial_base_match,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,set_max_threads,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,sg_miter_get_next_page,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,spec_ctrl_current,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,srcu_readers_active,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,sugov_get_util,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,sugov_should_update_freq,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,task_size_32bit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_assert_timekeeping_handover,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_broadcast_exit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_nohz_user_enter_prepare,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_nohz_user_enter_prepare.6673,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_nohz_user_enter_prepare.841,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tick_resume_check_broadcast,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,time64_str,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,tlb_gather_mmu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,topology_register_boot_apic,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,tracing_gen_ctx_irq_test,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,tracing_record_tgid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,trackpoint_is_dt_capable,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,admitted,ucs_is_double_width,False,True,WK (context),no_diagnostic,admitted
+gained,admitted,ucs_is_zero_width,False,True,WK (context),no_diagnostic,admitted
+gained,admitted,uprobe_get_trap_addr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,uuid_parse,False,True,WK (context),btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted
+gained,admitted,vfsgid_in_group_p,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,vma_is_stack_for_current,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,x86_fsbase_write_task,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,x86_gsbase_write_task,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,admitted,zone_reclaimable_pages,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,admitted,zstd_find_frame_compressed_size,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+lost,admitted,read_current_timer,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,admitted,use_mwaitx_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,admitted,use_tpause_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,admitted,use_tsc_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+gained,closure_complete,LZ4_setStreamDecode,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,closure_complete,__printk_cpu_sync_try_get,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,acpi_ps_set_name,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,closure_complete,acpi_rs_set_resource_header,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,closure_complete,acpi_rs_set_resource_length,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,closure_complete,add_scalar_to_reg,False,True,WK (context),no_diagnostic,admitted
+gained,closure_complete,apply_microcode_late,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,arch_syscall_is_vdso_sigreturn,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,boot_cpu_init,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bp_constraints_is_locked,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,closure_complete,bpf_get_attach_cookie_kprobe_multi,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bpf_get_current_pid_tgid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bpf_get_func_ip_kprobe_multi,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bpf_get_raw_cpu_id,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bpf_get_smp_processor_id,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,bpf_map_sum_elem_count,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,closure_complete,bpf_prog_get_stats,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,closure_complete,bpf_this_cpu_ptr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,check_flush_dependency,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,check_vma_flags,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,coerce_reg_to_size,False,True,WK (context),no_diagnostic,admitted
+gained,closure_complete,collect_cpu_info,False,True,WK (context),dependency not compiled,admitted
+gained,closure_complete,cond_tick_broadcast_enter,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,cond_tick_broadcast_exit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,cpufreq_this_cpu_can_update,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,cr4_read_shadow,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,fixup_iopl_exception,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,flush_tlb_local,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,flush_tlb_one_kernel,False,True,WK (context),dependency not compiled,admitted
+gained,closure_complete,flush_tlb_one_user,False,True,WK (context),dependency not compiled,admitted
+gained,closure_complete,guid_parse,False,True,WK (context),btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted
+gained,closure_complete,gup_signal_pending,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,intel_collect_cpu_info,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,closure_complete,intel_get_platform_id,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,closure_complete,irq_enter_rcu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,irq_fpu_usable,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,irq_matrix_allocated,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,irq_matrix_available,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,is_printk_cpu_sync_owner,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,is_printk_legacy_deferred,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,kthread_freezable_should_stop,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,kthread_should_park,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,kthread_should_stop,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,kthread_should_stop_or_park,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,lapic_next_deadline,False,True,WK (context),"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",admitted
+gained,closure_complete,lcm,False,True,WK (context),no_diagnostic,admitted
+gained,closure_complete,microcode_loader_disabled,False,True,WK (context),assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor,admitted
+gained,closure_complete,mmap_address_hint_valid,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,mnt_get_count,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,closure_complete,mnt_get_writers,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,closure_complete,native_smp_prepare_boot_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,nbcon_allow_unsafe_takeover,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,nmi_uaccess_okay,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,node_dirty_ok,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,panic_on_other_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,panic_on_this_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,panic_try_start,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,percpu_array_map_lookup_elem,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,percpu_is_read_locked,False,True,WK (context),verifier_limit: The sequence of # jumps is too complex.,admitted
+gained,closure_complete,perf_trace_buf_update,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,power_supply_battery_info_get_prop,False,True,WK (context),pointer_provenance: # invalid mem access 'mem_or_null',admitted
+gained,closure_complete,rcu_needs_cpu,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,ring_buffer_entries,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,closure_complete,ring_buffer_event_time_stamp,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,ring_buffer_overruns,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,closure_complete,round_jiffies,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,round_jiffies_relative,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,round_jiffies_up,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,round_jiffies_up_relative,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,spec_ctrl_current,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,srcu_readers_active,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+gained,closure_complete,sugov_should_update_freq,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,task_size_32bit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_assert_timekeeping_handover,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_broadcast_exit,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_nohz_user_enter_prepare,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_nohz_user_enter_prepare.6673,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_nohz_user_enter_prepare.841,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tick_resume_check_broadcast,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,tracing_gen_ctx_irq_test,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,ucs_is_double_width,False,True,WK (context),no_diagnostic,admitted
+gained,closure_complete,ucs_is_zero_width,False,True,WK (context),no_diagnostic,admitted
+gained,closure_complete,uprobe_get_trap_addr,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,uuid_parse,False,True,WK (context),btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted
+gained,closure_complete,vma_is_stack_for_current,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,x86_fsbase_write_task,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,x86_gsbase_write_task,False,True,WK (context),assembly: typed CPU/context storage binding required,admitted
+gained,closure_complete,zone_reclaimable_pages,False,True,WK (context),loop_bound: infinite loop detected at insn #,admitted
+lost,closure_complete,read_current_timer,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,closure_complete,use_mwaitx_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,closure_complete,use_tpause_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+lost,closure_complete,use_tsc_delay,True,False,P/U/V/SC (callees),admitted,dependency not compiled
+audited_total,compiled,,,17831,WK,,
+audited_total,own_body_admitted,,,3176,WK,,
+audited_total,closure_complete,,,2866,WK,,
+audited_total,kvm_loads,,,18331,WK,,
+audited_total,kvm_archives,,,402,WK,,
+audited_total,cached_load_records,,,12,WK,,
+cause_rank,functions,dependency not compiled,,12818,P/U/V/SC (callees),,
+cause_rank,functions,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2206,SC,,
+cause_rank,functions,pointer_provenance: # invalid mem access 'mem_or_null',,345,V,,
+cause_rank,functions,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,304,P,,
+cause_rank,functions,loop_bound: infinite loop detected at insn #,,196,U,,
+cause_rank,functions,verifier_limit: The sequence of # jumps is too complex.,,183,U,,
+cause_rank,functions,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,140,V,,
+cause_rank,functions,pointer_provenance: # invalid mem access 'scalar',,129,V,,
+cause_rank,functions,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,110,V,,
+cause_rank,functions,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,100,V,,
+cause_rank,functions,other: pointer store: destination is not writable,,96,V,,
+cause_rank,functions,assembly: typed CPU/context storage binding required,,94,U,,
+cause_rank,functions,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,86,P,,
+cause_rank,functions,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,72,V,,
+cause_rank,functions,verifier_limit: BPF program is too large. Processed # insn,,71,U,,
+cause_rank,functions,pointer_provenance: # invalid mem access '<symbol>',,66,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (map_value),,54,V,,
+cause_rank,functions,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,46,V,,
+cause_rank,functions,codegen: unsupported argument ABI,,44,V,,
+cause_rank,functions,assembly: opcode=STI; effect instruction requires its lowering: STI,,42,P,,
+cause_rank,functions,codegen: BPF stack limit exceeded,,39,U,,
+cause_rank,functions,codegen: LLVM ERROR: Named registers not implemented for this target,,39,P,,
+cause_rank,functions,field_authority: pointer store: field authority missing for func## type=# off=# size=#,,35,U,,
+cause_rank,functions,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",,33,P,,
+cause_rank,functions,memory_bounds: access beyond BTF type bounds,,27,V,,
+cause_rank,functions,call_structure: recursive call,,26,SC,,
+cause_rank,functions,other: # type=scalar expected=fp,,26,V,,
+cause_rank,functions,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,24,P,,
+cause_rank,functions,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,22,P,,
+cause_rank,functions,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",,19,V,,
+cause_rank,functions,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,17,V,,
+cause_rank,functions,no_diagnostic,,17,V,,
+cause_rank,functions,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,15,V,,
+cause_rank,functions,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,14,P,,
+cause_rank,functions,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,14,V,,
+cause_rank,functions,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,13,V,,
+cause_rank,functions,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,10,V,,
+cause_rank,functions,other: # cannot write into rdonly_untrusted_mem,,10,V,,
+cause_rank,functions,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,,9,P,,
+cause_rank,functions,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,7,P,,
+cause_rank,functions,codegen: unsupported LLVM opcode,,7,U,,
+cause_rank,functions,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,6,P,,
+cause_rank,functions,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",,6,V,,
+cause_rank,functions,pointer_provenance: # #-bit pointer arithmetic prohibited,,6,V,,
+cause_rank,functions,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,,5,P,,
+cause_rank,functions,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,5,P,,
+cause_rank,functions,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,,5,V,,
+cause_rank,functions,offset_bounds: value -# makes map_value pointer be out of bounds,,5,V,,
+cause_rank,functions,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",,5,V,,
+cause_rank,functions,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",,4,P,,
+cause_rank,functions,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,4,P,,
+cause_rank,functions,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,,4,P,,
+cause_rank,functions,codegen: aggregate returns are not supported,,4,V,,
+cause_rank,functions,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,4,V,,
+cause_rank,functions,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,,3,P,,
+cause_rank,functions,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,3,P,,
+cause_rank,functions,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,,3,V,,
+cause_rank,functions,other: cannot access ptr member events with moff # in struct cpu_hw_events with off # size #,,3,V,,
+cause_rank,functions,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,2,P,,
+cause_rank,functions,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,2,P,,
+cause_rank,functions,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,2,P,,
+cause_rank,functions,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,2,P,,
+cause_rank,functions,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",,2,P,,
+cause_rank,functions,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,,2,P,,
+cause_rank,functions,btf_prototype: arg## has invalid combination of tags,,2,V,,
+cause_rank,functions,memory_alignment: misaligned access off (#; #)+# size #,,2,V,,
+cause_rank,functions,offset_bounds: value -# makes ptr_ pointer be out of bounds,,2,V,,
+cause_rank,functions,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,,2,V,,
+cause_rank,functions,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",,2,V,,
+cause_rank,functions,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",,2,V,,
+cause_rank,functions,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",,2,V,,
+cause_rank,functions,other: XZ_UNSUPPORTED_CHECK val=#,,2,V,,
+cause_rank,functions,other: [#] FWD hid_device struct,,2,V,,
+cause_rank,functions,other: type_id=# offset=# size=# Invalid size,,2,V,,
+cause_rank,functions,pointer_provenance: # bitwise operator |= on pointer prohibited,,2,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (mem),,2,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),,2,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),,2,V,,
+cause_rank,functions,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,,2,U,,
+cause_rank,functions,stack: invalid write to stack # off=# size=#,,2,U,,
+cause_rank,functions,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,1,P,,
+cause_rank,functions,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,1,P,,
+cause_rank,functions,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,,1,P,,
+cause_rank,functions,assembly: opcode=HLT; effect instruction requires its lowering: HLT,,1,P,,
+cause_rank,functions,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,,1,P,,
+cause_rank,functions,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",,1,P,,
+cause_rank,functions,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,,1,P,,
+cause_rank,functions,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,1,P,,
+cause_rank,functions,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",,1,P,,
+cause_rank,functions,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,1,V,,
+cause_rank,functions,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,1,P,,
+cause_rank,functions,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,,1,P,,
+cause_rank,functions,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,P,,
+cause_rank,functions,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",,1,P,,
+cause_rank,functions,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,1,P,,
+cause_rank,functions,btf_metadata: pointer store: stored value is not a BTF pointer,,1,V,,
+cause_rank,functions,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,,1,V,,
+cause_rank,functions,memory_bounds: access beyond the end of member type (mend:#) in struct stack_info with off # size #,,1,V,,
+cause_rank,functions,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",,1,V,,
+cause_rank,functions,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,,1,V,,
+cause_rank,functions,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,,1,V,,
+cause_rank,functions,offset_bounds: value -# makes mem pointer be out of bounds,,1,V,,
+cause_rank,functions,other: # is not a scalar,,1,V,,
+cause_rank,functions,"other: # is ptr___percpu_layout invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,other: # is ptr_device invalid negative access: off=-#,,1,V,,
+cause_rank,functions,other: # is ptr_device_driver invalid negative access: off=-#,,1,V,,
+cause_rank,functions,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # is ptr_pt_regs invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,other: # is ptr_rb_node invalid negative access: off=-#,,1,V,,
+cause_rank,functions,"other: # is ptr_task_struct invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",,1,V,,
+cause_rank,functions,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",,1,V,,
+cause_rank,functions,other: [#] FUNC __wk_btf_5f5f776b5f6c6f61645f74657374 type_id=#,,1,V,,
+cause_rank,functions,other: [#] FWD btf_type struct,,1,V,,
+cause_rank,functions,other: kernel function bpf_ebpfos_x86_fault_mov32 args## pointer type INT unsigned int is not sup,,1,V,,
+cause_rank,functions,"pointer_provenance: # pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first",,1,V,,
+cause_rank,functions,pointer_provenance: # pointer arithmetic with >>= operator prohibited,,1,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (ptr_),,1,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),,1,V,,
+cause_rank,functions,return_abi: At subprogram exit the register # is not a scalar value (rdonly_untrusted_mem),,1,V,,
+cause_rank,functions,stack: [#] VAR init_stack type_id=# linkage=# Linkage not supported,,1,U,,
+cause_rank,functions,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,1,U,,
+overlapping_blocker,compiled_functions,__ebpfos_bound_apic_call_read,,12807,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,__const_udelay,,12803,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,__ebpfos_bound_apic_call_write,,12788,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,__mod_zone_page_state,,12779,U,,assembly: typed CPU/context storage binding required
+overlapping_blocker,compiled_functions,fwnode_property_read_int_array,,12778,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,ktime_get_with_offset,,12778,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,strncpy_from_user,,12777,P,,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+overlapping_blocker,compiled_functions,mod_node_page_state,,12776,U,,assembly: typed CPU/context storage binding required
+overlapping_blocker,compiled_functions,native_write_cr4,,12776,P,,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+overlapping_blocker,compiled_functions,__ebpfos_bound_apic_call_send_IPI_mask,,12774,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,ktime_get_real_ts64,,12774,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,fwnode_get_next_child_node,,12773,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,ktime_get,,12773,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,strnlen_user,,12773,P,,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+overlapping_blocker,compiled_functions,__ebpfos_bound_apic_call_send_IPI,,12772,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,__next_mem_range,,12772,V,,codegen: unsupported argument ABI
+overlapping_blocker,compiled_functions,__ns_ref_active_get,,12772,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,__ns_ref_active_put,,12772,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,__wake_up_common,,12772,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,check_zeroed_user,,12772,P,,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+overlapping_blocker,compiled_functions,return_to_handler,,12772,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,__ebpfos_bound_apic_call_send_IPI_allbutself,,12771,SC,,unavailable body or binding
+overlapping_blocker,compiled_functions,__irq_disable,,12771,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,__irq_domain_activate_irq,,12771,SC,,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+overlapping_blocker,compiled_functions,__next_mem_range_rev,,12771,V,,codegen: unsupported argument ABI
+explicit_zero,functions,codegen: unimplemented opcode,,0,U,,
