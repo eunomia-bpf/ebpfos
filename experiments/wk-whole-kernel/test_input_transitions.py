@@ -147,6 +147,15 @@ class InputTransitions(unittest.TestCase):
             with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
                 self.assertEqual(json.load(stream)['verifier_limitation'], note)
 
+    def test_final_publication_refreshes_previously_imported_hub_compactor(self):
+        import hub_board
+        with patch.object(hub_board,'preserve',return_value='stale checkpoint compactor'):
+            _,page=self.publish(self.identity)
+        self.assertNotIn('stale checkpoint compactor',page)
+        self.assertIn('| dependency not compiled | 0 |',page)
+        self.assertIn('| inline assembly: inline asm | 0 |',page)
+        self.assertIn('| codegen: unimplemented opcode | 0 |',page)
+
     def test_old_image_limitation_does_not_describe_repaired_image(self):
         identity = dict(self.identity, kernel_build='l1-repaired',
                         input=dict(self.identity['input'], **{'image.bzImage':'repaired-image'}))

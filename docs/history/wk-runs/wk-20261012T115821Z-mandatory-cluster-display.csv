@@ -9,3 +9,9 @@ positive control,inline_assembly_row_visible,True
 positive control,opcode_row_visible,True
 positive control,counts_and_rank,preserved
 measurement,compiler_KVM_calls,0
+warm publication negative,stale_page_emitted,True
+warm publication positive,tests,50
+warm publication positive,failures,0
+warm publication positive,stale_page_emitted,False
+warm publication positive,mandatory_rows_visible,3
+warm publication,compiler_KVM_calls,0

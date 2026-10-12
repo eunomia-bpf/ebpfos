@@ -566,6 +566,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     import importlib
     importlib.reload(importlib.import_module('retention'))
     importlib.reload(importlib.import_module('evidence'))
+    importlib.reload(importlib.import_module('hub_board'))
     run = run.resolve()
     prior_report = None
     if (run/'summary.json.gz').exists():
