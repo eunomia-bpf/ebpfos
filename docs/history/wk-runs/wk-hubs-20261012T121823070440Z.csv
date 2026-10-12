@@ -1,14 +1,92 @@
 scope,function,metric,value
-scoped context,,revision,
-scoped context,,parent,
-scoped context,,required_real_units,
-scoped context,,compiled,
-scoped context,,admitted,
-scoped context,,closure_complete,
-scoped context,,closed_names,
-scoped context,,image,
-scoped context,,btf,
-scoped context,,loader,
-scoped context,,protocol,
-scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+hub,_copy_from_user,compiled,True
+hub,_copy_from_user,own_body_verdict,rejected
+hub,_copy_from_user,reason,other: # type=scalar expected=fp
+hub,_copy_from_user,owner,P
+hub,copy_from_kernel_nofault,compiled,False
+hub,copy_from_kernel_nofault,own_body_verdict,not compiled
+hub,copy_from_kernel_nofault,reason,assembly: constraints: unsupported operand constraint
+hub,copy_from_kernel_nofault,owner,V (U storage)
+P9 operations,,blob_decode_executed,8
+P9 operations,,build/abi.so_executed,1
+P9 operations,,build/arg-packets.so_executed,1
+P9 operations,,build/asm-files.so_executed,1
+P9 operations,,build/assembly.so_executed,1
+P9 operations,,build/bindings.so_executed,1
+P9 operations,,build/bounds.so_executed,1
+P9 operations,,build/clamp.so_executed,1
+P9 operations,,build/compiled-calls_executed,1
+P9 operations,,build/cttz.so_executed,1
+P9 operations,,build/driver_executed,1
+P9 operations,,build/fences.so_executed,1
+P9 operations,,build/field-tool_executed,1
+P9 operations,,build/field_authority_executed,1
+P9 operations,,build/field_authority_load_executed,1
+P9 operations,,build/identities.so_executed,1
+P9 operations,,build/induction.so_executed,1
+P9 operations,,build/kop-bindings.so_executed,1
+P9 operations,,build/linker_executed,1
+P9 operations,,build/loader_executed,1
+P9 operations,,build/loop-counts.so_executed,1
+P9 operations,,build/memory.so_executed,1
+P9 operations,,build/offsets.so_executed,1
+P9 operations,,build/result-codec_executed,1
+P9 operations,,build/returns.so_executed,1
+P9 operations,,build/rounded.so_executed,1
+P9 operations,,build/roundtrips.so_executed,1
+P9 operations,,build/scalar-switches.so_executed,1
+P9 operations,,build/scaled.so_executed,1
+P9 operations,,build/sections.so_executed,1
+P9 operations,,build/subprograms.so_executed,1
+P9 operations,,build/tables.so_executed,1
+P9 operations,,build/types.so_executed,1
+P9 operations,,build/units_executed,1
+P9 operations,,build/wide-integers.so_executed,1
+P9 operations,,function_prefix_executed,5
+P9 operations,,function_prefix_saved_executed,5
+P9 operations,,function_result_executed,5
+P9 operations,,hubs/extraction_executed,1
+P9 operations,,image/assembly_executed,1
+P9 operations,,image/bindings_executed,1
+P9 operations,,image/compiled-calls_executed,1
+P9 operations,,image/field-authority_executed,1
+P9 operations,,image/prepare_executed,1
+P9 operations,,image/prepared-inventory_executed,1
+P9 operations,,image/source-names_executed,1
+P9 operations,,leaf_symbols_executed,1
+P9 operations,,leaf_symbols_reused,2
+P9 operations,,link/codegen_executed,3
+P9 operations,,link/driver_executed,4
+P9 operations,,link/source_executed,1
+P9 operations,,lower/assembly-requirements_executed,6
+P9 operations,,lower/assembly_executed,6
+P9 operations,,lower/codegen_executed,5
+P9 operations,,lower/idioms_executed,6
+P9 operations,,lower/memory-lowering_executed,6
+P9 operations,,lower/optimize_executed,6
+P9 operations,,lower/refine_executed,6
+P9 operations,,lower/types_executed,6
+P9 operations,,preparation_failure_executed,4
+P9 operations,,preparation_result_executed,4
+P9 operations,,stock_load_executed,4
+scoped context,,revision,713a9ebf083da4d1112abf6e84317fdd733153c1
+scoped context,,parent,results/wk-20261012T115821Z
+scoped context,,required_real_units,5
+scoped context,,compiled,4
+scoped context,,admitted,2
+scoped context,,closure_complete,2
+scoped context,,closed_names,"['copy_from_kernel_nofault_allowed', 'do_no_restart_syscall']"
+scoped context,,image,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+scoped context,,btf,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+scoped context,,loader,0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad
+scoped context,,protocol,"{'field_authority_sha256': 'ba170635262db291e198fce495331e2caef873eaaa5c107ab8d11cda02a76f07', 'guest_cpus': 4, 'guest_memory_mb': 4096, 'guest_sysfs': 'mounted before loading', 'section_layout': 'ordinary BPF sections', 'verifier_log_level': 2}"
+scoped context,,entries_executed,False
+fixed selected-hub delta,,previous_raw,results/wk-hubs-20261012T121333212466Z
+fixed selected-hub delta,,matched_hubs,"['_copy_from_user', 'copy_from_kernel_nofault']"
+fixed selected-hub delta,,compiled,-1
+fixed selected-hub delta,,own_body_admitted,0
+fixed selected-hub delta,,closure_complete,0
+hub diagnostic change,_copy_from_user,previous,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+hub diagnostic change,_copy_from_user,current,other: # type=scalar expected=fp
+hub diagnostic change,copy_from_kernel_nofault,previous,no_diagnostic
+hub diagnostic change,copy_from_kernel_nofault,current,assembly: constraints: unsupported operand constraint
