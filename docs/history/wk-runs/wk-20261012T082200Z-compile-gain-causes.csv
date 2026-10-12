@@ -1,0 +1,8 @@
+normalized_raw_load_cause,functions
+dependency not compiled,92
+load_entry: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,2
+no_diagnostic,2
+pointer_provenance: # invalid mem access 'mem_or_null',2
+load_entry: arg## reference type('<symbol>') size cannot be determined: -#,1
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+"pointer_provenance: # pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first",1
