@@ -67,3 +67,25 @@ fixed byte size do not establish backend-static placement. Preserve only
 proven original-entry static storage. This control provides no permission
 to hoist conditional/dynamic allocations or evidence that a repaired
 allocation alone admits the linked closure. No BPF entry executes.
+
+## A cloned caller-local object outlived a step, 2026-10-12
+
+The [caller-local parser prototype](../../experiments/proto/continuation-caller-local-output/analysis.md)
+again places a new capture block before fixed original entry allocations.
+Attempt 03 rejects them using LLVM's `isStaticAlloca()` classification, even
+though their sizes remain four/eight bytes. Checking fixed scalar size and
+excluding allocation inside loops permits lifting these specific locals into
+the saved record. Their original loads/stores and zero initialization remain;
+constant addresses are derived from the current checked record argument.
+This prototype does not establish safe hoisting of conditional or dynamic locals.
+
+A new cut after the child returns leaves its parsed value live for the caller's
+original load in a later entry. All 250 correct comparisons match separate
+native Linux; recreating the local word at that returned phase also admits
+but loses 84 nonzero outputs and original loads. All source return values and
+reads still match. Records use 128 caller plus 272 child bytes, with zero
+source-step stack bytes and unchanged verifier limits. Five compressed raw
+attempts and adjacent CSVs separate setup/build failures from the successful
+KVM run. Fixed size, entry placement and lifetime across a suspended call
+are distinct compiler obligations; this supplies no task-switch or concurrency
+proof.

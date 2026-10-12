@@ -117,3 +117,14 @@ that host error was repaired from the same raw output without another guest.
 Raw `results/proto-continuation-output-store-20261012-{01,02}/` and the adjacent
 attempts CSV preserve both stages. Name functions before recording their
 interfaces, and read actual ELF/BTF/log names when attributing checks.
+
+## A global shared its BPF section name, 2026-10-12
+
+Attempt 04 of the [caller-local output prototype](../../experiments/proto/continuation-caller-local-output/analysis.md)
+passes LLVM verification but BPF assembly rejects `char license[]` in section
+`license`: “symbol 'license' is already defined” and “license changed binding
+to STB_GLOBAL”. No guest runs. Naming the actual global `parser_license` while
+retaining the required `license` section repairs emission; attempt 05 admits
+all four forms and executes the separate-native comparison. This is an ELF
+symbol/section collision, not a verifier rejection. The archived failing
+object command and final frozen source preserve that distinction.

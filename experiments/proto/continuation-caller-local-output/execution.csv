@@ -1,0 +1,5 @@
+variant,cases,numeric_result_matches,output_matches,load_matches,store_history_matches,reads,stores,calls,local_loads,source_entries,pending,maximum_pending,returned_handoffs,completed_entries,errors,raw
+101,125,125,125,125,125,4833,302,125,52,4711,4586,256,125,375,0,results/proto-continuation-caller-local-output-20261012-05
+116,125,125,125,125,125,4833,302,125,52,396,271,16,20,375,0,results/proto-continuation-caller-local-output-20261012-05
+201,125,125,83,83,83,4833,302,125,52,4711,4586,256,125,375,0,results/proto-continuation-caller-local-output-20261012-05
+216,125,125,83,83,83,4833,302,125,52,396,271,16,20,375,0,results/proto-continuation-caller-local-output-20261012-05

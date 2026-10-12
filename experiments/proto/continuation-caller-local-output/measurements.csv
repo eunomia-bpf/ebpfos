@@ -1,0 +1,5 @@
+variant,retain_local_object,steps_per_entry,rc,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,parent_own_bytes,parent_total_bytes,child_bytes,output_bytes,map_bytes,independent_parent,independent_child,raw
+101,1,1,0,494,2657,649,1000000,40,40,1,128,400,272,8,4784,1,1,results/proto-continuation-caller-local-output-20261012-05
+116,1,16,0,573,2997,703,1000000,48,48,1,128,400,272,8,4784,1,1,results/proto-continuation-caller-local-output-20261012-05
+201,0,1,0,496,2663,651,1000000,40,40,1,128,400,272,8,4784,1,1,results/proto-continuation-caller-local-output-20261012-05
+216,0,16,0,575,3003,705,1000000,48,48,1,128,400,272,8,4784,1,1,results/proto-continuation-caller-local-output-20261012-05

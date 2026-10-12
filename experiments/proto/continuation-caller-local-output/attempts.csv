@@ -1,0 +1,6 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,not_run,not_run,0,not_measured,runner launched before controller source existed; no build or KVM,results/proto-continuation-caller-local-output-20261012-01
+2,not_run,not_run,0,not_measured,reader compilation rejected missing C struct tag; no KVM,results/proto-continuation-caller-local-output-20261012-02
+3,not_run,not_run,0,not_measured,fixed local classified by LLVM entry-block static-alloca test after cloning; no KVM,results/proto-continuation-caller-local-output-20261012-03
+4,not_run,not_run,0,not_measured,license symbol shared its section name; BPF assembler rejected; no KVM,results/proto-continuation-caller-local-output-20261012-04
+5,0,0,500,0,separate native and compiled KVM; original local stores/loads and explicit child-return handoffs compared,results/proto-continuation-caller-local-output-20261012-05

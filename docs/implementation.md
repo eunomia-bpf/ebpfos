@@ -552,8 +552,17 @@ outputs and full memory images. All 1,040 completions and 3,120 completed
 re-entries have zero unexpected errors. Stock work is 550/619 correct versus
 541/620 negative at unchanged limits; records remain 72+272 bytes. The first
 controller build failure and successful KVM attempt remain compressed.
-Next compiler question: retain a caller-local output object while its real
-callee suspends, then execute the caller's original load of that object.
+The [caller-local output prototype](../experiments/proto/continuation-caller-local-output/README.md)
+retains original `_kstrtoull` locals and cuts after its parser returns. All 250
+correct comparisons preserve outputs, source effects and 104 original local
+loads. Recreating the value on resume also verifies and preserves all source
+returns/reads, but loses 84 nonzero successful outputs and loads. The 290
+returned-phase snapshots and 1,500 completed re-entries pass; zero unexpected
+errors. Stock work is 649/703 correct versus 651/705 negative with unchanged
+limits; records use 128 caller plus 272 child bytes. Four setup/build failures
+and the successful separate native/BPF KVM attempt remain compressed.
+Next compiler question: relocate the caller and child records together while
+preserving the callee's live destination within the caller-local object.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
