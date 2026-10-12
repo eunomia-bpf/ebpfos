@@ -1,0 +1,17 @@
+strategy,cell,direct_phases,future_phases,color,new_slot
+interference,6,2,6,0,6
+interference,7,2,6,1,7
+interference,8,2,2,3,9
+interference,9,2,2,2,8
+interference,10,4,4,3,9
+interference,11,4,4,4,10
+interference,12,4,4,2,8
+interference,13,4,4,5,11
+phase_only,6,2,6,0,6
+phase_only,7,2,6,1,7
+phase_only,8,2,2,2,8
+phase_only,9,2,2,3,9
+phase_only,10,4,4,0,6
+phase_only,11,4,4,1,7
+phase_only,12,4,4,2,8
+phase_only,13,4,4,3,9

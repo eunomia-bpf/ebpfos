@@ -93,3 +93,20 @@ The boundary must carry every value used after resumption, including values
 introduced by earlier SSA repairs. Demoting the original PHIs alone is not
 a complete boundary-state calculation. This is the same escaping-definition
 obligation as exit cloning, now exposed by entry at a nested header.
+
+The [continuation storage-sharing prototype/CSVs](../../experiments/proto/continuation-slot-sharing/analysis.md)
+repeats value preservation at the storage level. Its phase-only negative
+control passes LLVM verification and stock admission with an 80-byte record,
+yet three of four separate-native KVM comparisons return wrong pointers and
+all four read traces differ. One shared address is written with the current
+input pointer before the old input byte's last load. Two other pairs lose
+captures needed on later outer entries. The controls exercise those conflicts
+together, not as isolated causal variants. No read faults or input writes occur.
+
+Including return-to-resume edges in cell liveness and every store versus
+still-live cells gives six colors and a 96-byte record. All 7,844 correct
+layout/group comparisons preserve source pointers and ordered reads; stock
+limits remain unchanged. Raw `results/proto-continuation-slot-sharing-20261012-01/`
+retains both admitted controls and the safe layout. This finite fixture
+establishes no typed pointer or compiled-runtime transport. Valid SSA and
+bounded memory alone do not preserve a value whose storage is overwritten.

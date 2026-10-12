@@ -1,0 +1,2 @@
+attempt,native_rc,compiled_rc,cases,errors,negative_cases,negative_mismatches,diagnostic,raw
+1,0,0,7844,0,4,4,four correct forms pass; phase-only sharing admitted with observed semantic mismatches,results/proto-continuation-slot-sharing-20261012-01
