@@ -1,0 +1,2 @@
+scope,metric,value,unit,raw_source
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
