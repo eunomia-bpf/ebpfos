@@ -5,6 +5,9 @@
       "function": "_copy_from_user",
       "measurement": {
         "admitted": false,
+        "compilation_cache_key": "4b7df04233b7754a50b126b716752d430cce6e7ff36abe35c62bcf028e7b23d5",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T001130912630Z",
+        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
         "compiler_diagnostic": "opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",
@@ -29,6 +32,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "775c0ac1de3139b0992f326bc404d46bd8dfc9040ef2bb860284220227d427b6",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T001130912630Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -38,6 +44,8 @@
         "instructions": 91,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "95ab42bb3f3955b7bd20879ccf189510ffbe01ce878e037d519b002de064f256",
+        "preparation_cached": true,
         "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
         "preparation_stage": "assembly-requirements",
@@ -101,6 +109,9 @@
       "function": "__mod_zone_page_state",
       "measurement": {
         "admitted": false,
+        "compilation_cache_key": "a16515211a15b01499cfc3eceb323f4ba1407bcd8741fd630b91d9ac9ba2d3cc",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T001130912630Z",
+        "compilation_cached": true,
         "compiled": false,
         "compiler_cause": "assembly: typed CPU/context storage binding required",
         "compiler_diagnostic": "assembly: typed CPU/context storage binding required",
@@ -125,6 +136,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "571af2ba8416c2a80db3cff6c885d8130438071d25c5157de7f27c3714ac5d9e",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T001130912630Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -134,6 +148,8 @@
         "instructions": 205,
         "normalized_cause": "assembly: typed CPU/context storage binding required",
         "own_body_verdict": "not_checked",
+        "preparation_cache_key": "5d728c88e16319b3a387ea2da1cd0d7b7279cc973c22fdffb9f16cee39a4a47c",
+        "preparation_cached": true,
         "preparation_cause": "assembly: typed CPU/context storage binding required",
         "preparation_rc": 1,
         "preparation_stage": "assembly-requirements",
@@ -147,5 +163,5 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "note": "Pushed rules `91c220c2cd6a`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T001130912630Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "note": "Pushed rules `fbaf9e0dbbcd`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T002736217549Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
