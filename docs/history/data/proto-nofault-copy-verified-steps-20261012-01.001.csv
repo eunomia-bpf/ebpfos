@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+proto-nofault-copy-verified-steps-20261012-01/nofault-shape-1b.log.gz,2,observation,text,LLVM ERROR: Pointer or aggregate still crosses a cut
+proto-nofault-copy-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""results/proto-nofault-copy-verified-steps-20261012-01/work/shape"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/clean-0.bc"", ""28127"", ""0"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/step-0.bc""], ""rc"": 0}"
+proto-nofault-copy-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-nofault-copy-verified-steps-20261012-01/nofault-shape-1.log.gz,1,observation,text,LLVM ERROR: Pointer or aggregate still crosses a cut
+proto-nofault-copy-verified-steps-20261012-01/input.json.gz,0,json,source,results/wk-cache/records/32/32eb3235ff30f2a699b43b249711c1ace6b5b1d401ded3f453c4cf0143fe4a08.zip
+proto-nofault-copy-verified-steps-20261012-01/input.json.gz,0,json,origin,results/wk-hubs-20261012T135813951166Z
+proto-nofault-copy-verified-steps-20261012-01/input.json.gz,0,json,unit_sha256,728411c2806740e953f0c571a0ef593e48ef5e4a626b8ec58e9bbfaf17fd4d40
+proto-nofault-copy-verified-steps-20261012-01/input.json.gz,0,json,prototype_question,"cut one real nofault loop, preserving buffer contracts and source context"
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,2,repeated_observation,occurrences,2
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,2,repeated_observation,last_source_line,4
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/ready-0.bc"", ""-o"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/0.o""], ""rc"": 1}"
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,1
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,2,observation,text,<unknown>:0: error: symbol 'license' is already defined
+proto-nofault-copy-verified-steps-20261012-01/codegen-0.log.gz,3,observation,text,<unknown>:0: error: license changed binding to STB_GLOBAL
+proto-nofault-copy-verified-steps-20261012-01/link-0.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/unit.bc"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/allowed.bc"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/driver-0.bc"", ""-o"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/combined-0.bc""], ""rc"": 0}"
+proto-nofault-copy-verified-steps-20261012-01/link-0.log.gz,1,json_log_field,rc,0
+proto-nofault-copy-verified-steps-20261012-01/clean-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=adce,verify"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/combined-0.bc"", ""-o"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/clean-0.bc""], ""rc"": 0}"
+proto-nofault-copy-verified-steps-20261012-01/clean-0.log.gz,1,json_log_field,rc,0
+proto-nofault-copy-verified-steps-20261012-01/clean-0.log.gz,1,field,passes,"adce,verify"","
+proto-nofault-copy-verified-steps-20261012-01/inline-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=always-inline,globaldce,verify"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/step-0.bc"", ""-o"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/ready-0.bc""], ""rc"": 0}"
+proto-nofault-copy-verified-steps-20261012-01/inline-0.log.gz,1,json_log_field,rc,0
+proto-nofault-copy-verified-steps-20261012-01/inline-0.log.gz,1,field,passes,"always-inline,globaldce,verify"","
+proto-nofault-copy-verified-steps-20261012-01/driver-0.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-DQUANTUM=1"", ""-emit-llvm"", ""-c"", ""experiments/proto/nofault-copy-verified-steps/driver.c"", ""-o"", ""results/proto-nofault-copy-verified-steps-20261012-01/work/driver-0.bc""], ""rc"": 0}"
+proto-nofault-copy-verified-steps-20261012-01/driver-0.log.gz,1,json_log_field,rc,0
+proto-nofault-copy-verified-steps-20261012-01/driver-0.log.gz,1,field,DQUANTUM,"1"","
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,regular_files,2082
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,member_bytes,50668139
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..gz,18
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..bc,10
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions.[no suffix],1785
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..cmd,115
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..mod,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..h,37
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..order,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..c,6
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..o,95
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..ko,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..symvers,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..d,5
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..a,3
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..lds,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..s,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..conf,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,extensions..release,1
+proto-nofault-copy-verified-steps-20261012-01:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,95
