@@ -174,6 +174,8 @@ rows remain distinct from the three observed normalized failure causes.
 
 ## Options and trade-offs
 
+The [October 12 hub load-stop readback/CSV](../history/wk-runs/wk-20261011T235356Z-hub-load-stop-readback.md) finds a display recurrence: the nofault hub board kept only the normalized unresolved-symbol category, hiding the actual missing `init_top_pgt` BTF extern. The retained KVM load returns −2 at libbpf open, before any own-body check. The board now displays that actual message while cause rankings remain normalized; fixed-six totals stay 2/0/0. Actual triplet readback and twelve host checks make zero compiler/KVM calls. Keep concrete diagnostics beside broad categories when routing a named blocker.
+
 Crossed sets support exploratory breakdowns but explode category count and obscure expected gain. Cause-first ranking is cheap, stable and directs effort at a generic compiler rule; retaining idiom breakdowns preserves source context without claiming causal proof. Over-normalizing can merge distinct causes, so original messages remain necessary. No runtime performance changes follow from report regrouping; the fit is P9’s failure-cluster loop.
 
 ## Decision and rule location

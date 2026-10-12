@@ -265,6 +265,8 @@ def scoped(revision, parent, raw, build):
                     reason='later loaded-body barrier: '+str(row.get('load_verifier_class') or row.get('load_verifier_message'))
                 if row.get('verification')=='link_failure' and row.get('preparation_cause'):reason='linked '+row['preparation_cause']
                 if row.get('dependency_status'):reason='dependency not compiled: '+', '.join(row['blocking_callees'][:3])
+                if row.get('load_verification')=='libbpf_failure' and row.get('load_verifier_message'):
+                    reason=row['load_verifier_message']
                 board_rows.append(dict(function=name,compiled=row['compiled'],own_body_verdict=row['own_body_verdict'].replace('_',' '),reason=reason,owner=HUBS[name],measurement=row))
         closure_graph={n:dict(graph[n]) for n in by_name}
         for index in ready:

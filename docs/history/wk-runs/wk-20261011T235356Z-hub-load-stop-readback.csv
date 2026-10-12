@@ -1,0 +1,37 @@
+scope,function,metric,value
+fixed six hubs,_copy_from_user,compiled,False
+fixed six hubs,_copy_from_user,own_body_verdict,not compiled
+fixed six hubs,_copy_from_user,reason,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+fixed six hubs,_copy_from_user,owner,P
+fixed six hubs,copy_from_kernel_nofault,compiled,True
+fixed six hubs,copy_from_kernel_nofault,own_body_verdict,not checked
+fixed six hubs,copy_from_kernel_nofault,reason,libbpf: failed to find BTF for extern 'init_top_pgt' [304] section: -2
+fixed six hubs,copy_from_kernel_nofault,owner,V (U storage)
+fixed six hubs,__ebpfos_bound_apic_call_read,compiled,False
+fixed six hubs,__ebpfos_bound_apic_call_read,own_body_verdict,not compiled
+fixed six hubs,__ebpfos_bound_apic_call_read,reason,"binding unavailable: unassociated_update_sites, unattributed_memory_writes"
+fixed six hubs,__ebpfos_bound_apic_call_read,owner,SC
+fixed six hubs,__ebpfos_bound_apic_call_write,compiled,False
+fixed six hubs,__ebpfos_bound_apic_call_write,own_body_verdict,not compiled
+fixed six hubs,__ebpfos_bound_apic_call_write,reason,"binding unavailable: unassociated_update_sites, unattributed_memory_writes"
+fixed six hubs,__ebpfos_bound_apic_call_write,owner,SC
+fixed six hubs,__mod_zone_page_state,compiled,False
+fixed six hubs,__mod_zone_page_state,own_body_verdict,not compiled
+fixed six hubs,__mod_zone_page_state,reason,assembly: typed CPU/context storage binding required
+fixed six hubs,__mod_zone_page_state,owner,U
+fixed six hubs,_prb_read_valid,compiled,True
+fixed six hubs,_prb_read_valid,own_body_verdict,rejected
+fixed six hubs,_prb_read_valid,reason,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+fixed six hubs,_prb_read_valid,owner,U
+fixed six hubs,,compiled,2
+fixed six hubs,,own_body_admitted,0
+fixed six hubs,,closure_complete,0
+actual retained load,copy_from_kernel_nofault,id,11038
+actual retained load,copy_from_kernel_nofault,stage,open
+actual retained load,copy_from_kernel_nofault,rc,-2
+actual retained load,copy_from_kernel_nofault,errno,2
+actual retained load,copy_from_kernel_nofault,stock_verifier_attempted,False
+actual retained load,copy_from_kernel_nofault,normalized_cause,unresolved_symbol: unresolved extern or call binding
+actual retained load,copy_from_kernel_nofault,verdict_cached,True
+readback,,compiler_calls,0
+readback,,kvm_calls,0
