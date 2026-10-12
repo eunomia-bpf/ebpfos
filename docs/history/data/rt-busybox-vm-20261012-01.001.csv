@@ -1,0 +1,62 @@
+member,line_in_preview,record,key,value
+rt-busybox-vm-20261012-01/build-select.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-fexceptions"", ""-Ikernel/tools/lib"", ""-Ikernel/tools/include"", ""tools/componentizer/component_link/link.cpp"", ""tools/ownership/btf_model.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""results/rt-busybox-vm-20261012-01/work/select""], ""rc"": 0}"
+rt-busybox-vm-20261012-01/build-select.log.gz,1,json_log_field,rc,0
+rt-busybox-vm-20261012-01/build-select.log.gz,1,field,std,"c++17"","
+rt-busybox-vm-20261012-01/build-select.log.gz,1,field,std,"c++17"","
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,.length,26
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[0],clang-18
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[1],-O2
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[2],-g
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[3],-fno-eliminate-unused-debug-types
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[4],-D__KERNEL__
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[5],-DMODULE
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[6],"-DKBUILD_MODNAME=""rt_vm"""
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[7],-include
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[8],/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/compiler_types.h
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[9],-include
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[10],/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/kconfig.h
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[11],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[12],/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/include
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[13],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[14],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/include/generated
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[15],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[16],/workspaces/repository/.build/u-core-cpu/kernel-source/include
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[17],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[18],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/include
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[19],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[20],/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/include/uapi
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[21],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[22],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/include/generated/uapi
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[23],-I
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[24],/workspaces/repository/.build/u-core-cpu/kernel-source/include/uapi
+rt-busybox-vm-20261012-01/header-flags.json.gz,0,json,[25],-I
+rt-busybox-vm-20261012-01/select.log.gz,1,observation,text,"{""argv"": [""results/rt-busybox-vm-20261012-01/work/select"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/rt-busybox-vm-20261012-01/work/members"", ""--entry"", ""vm_stat_account"", ""--out"", ""results/rt-busybox-vm-20261012-01/work/selected.bc"", ""--graph"", ""results/rt-busybox-vm-20261012-01/work/source-calls.tsv""], ""rc"": 0}"
+rt-busybox-vm-20261012-01/select.log.gz,1,json_log_field,rc,0
+rt-busybox-vm-20261012-01/probe.log.gz,38,repeated_observation,occurrences,5
+rt-busybox-vm-20261012-01/probe.log.gz,38,repeated_observation,last_source_line,144
+rt-busybox-vm-20261012-01/probe.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-eliminate-unused-debug-types"", ""-D__KERNEL__"", ""-DMODULE"", ""-DKBUILD_MODNAME=\""rt_vm\"""", ""-include"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/compiler_types.h"", ""-include"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/include/linux/kconfig.h"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/include"", ""-I"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/include/generated"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/include"", ""-I"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/include/uapi"", ""-I"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/include/generated/uapi"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/include/uapi"", ""-I"", ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/include/generated/uapi"", ""-emit-llvm"", ""-c"", ""results/rt-busybox-vm-20261012-01/work/probe.c"", ""-o"", ""results/rt-busybox-vm-20261012-01/work/probe.bc""], ""rc"": 0}"
+rt-busybox-vm-20261012-01/probe.log.gz,1,json_log_field,rc,0
+rt-busybox-vm-20261012-01/probe.log.gz,1,field,DKBUILD_MODNAME,"\""rt_vm\"""","
+rt-busybox-vm-20261012-01/probe.log.gz,38,observation,text,/workspaces/repository/.build/u-core-cpu/kernel-source/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+rt-busybox-vm-20261012-01/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=vm_stat_account"", ""results/rt-busybox-vm-20261012-01/work/selected.bc"", ""-o"", ""results/rt-busybox-vm-20261012-01/work/source.bc""], ""rc"": 0}"
+rt-busybox-vm-20261012-01/extract.log.gz,1,json_log_field,rc,0
+rt-busybox-vm-20261012-01/extract.log.gz,1,field,func,"vm_stat_account"","
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,rows,0
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,columns.length,3
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,columns[0],caller
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,columns[1],callee
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,columns[2],kind
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,malformed_rows,0
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,header_recognized,true
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,preface.length,0
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,schema_known,true
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,schema_source,named header
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,outcomes.length,0
+rt-busybox-vm-20261012-01/work/source-calls.tsv,0,json,small_rows.length,0
+rt-busybox-vm-20261012-01:artifact-counts,0,json,regular_files,13
+rt-busybox-vm-20261012-01:artifact-counts,0,json,member_bytes,23093554
+rt-busybox-vm-20261012-01:artifact-counts,0,json,extensions..gz,7
+rt-busybox-vm-20261012-01:artifact-counts,0,json,extensions..bc,2
+rt-busybox-vm-20261012-01:artifact-counts,0,json,extensions..c,1
+rt-busybox-vm-20261012-01:artifact-counts,0,json,extensions..tsv,1
+rt-busybox-vm-20261012-01:artifact-counts,0,json,extensions.[no suffix],2
