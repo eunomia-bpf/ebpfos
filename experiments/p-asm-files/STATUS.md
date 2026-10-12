@@ -4,6 +4,11 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Unchecked MSR follow-up/CSVs](native-msr-apic-20261012.md): original `__rdmsr`
+is registered; one combined family matches all 4,096 safe/unchecked read pairs.
+Unsupported canonical frames now refuse unchanged instead of aborting; 54 host
+groups pass. Both guests reclaimed. SC frame recovery and WK admission pending.
+
 [Safe MSR boundary/CSVs](native-msr-20261012.md): the original header body is
 registered; 4,096 read/status pairs match and three invalid output contracts
 reject in KVM. Generic source-address retention preserves the call ABI; a shared

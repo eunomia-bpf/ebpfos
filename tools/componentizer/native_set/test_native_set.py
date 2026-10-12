@@ -401,6 +401,54 @@ void void_caller(void) { observer(1); native_void_frame(); observer(2); }
         print('native_void_inline_' + name + '_refusal PASS')
 
 
+def unsupported_inline_frame_controls(work, plugin):
+    # A registered source boundary may be callable directly even though the
+    # canonical inline restorer cannot reconstruct its argument/control flow.
+    # Declining that transformation must preserve the existing compiler input.
+    source = work / 'unsupported-inline.c'
+    source.write_text(r'''
+extern volatile unsigned int condition;
+static __attribute__((always_inline)) inline unsigned long native_argument_frame(unsigned long input) {
+    unsigned long value;
+    asm volatile("" : "=r"(value) : "r"(input));
+    return value ^ input;
+}
+static __attribute__((always_inline)) inline unsigned long native_multiblock_frame(void) {
+    unsigned long value;
+    if (condition) asm volatile("" : "=r"(value) : "i"(3));
+    else asm volatile("" : "=r"(value) : "i"(4));
+    return value;
+}
+#ifdef RETAIN_ORIGINAL
+static __typeof__(&native_argument_frame) const __attribute__((used)) retained_argument = &native_argument_frame;
+static __typeof__(&native_multiblock_frame) const __attribute__((used)) retained_multiblock = &native_multiblock_frame;
+#endif
+unsigned long argument_caller(unsigned long input) { return native_argument_frame(input) + 1; }
+unsigned long multiblock_caller(void) { return native_multiblock_frame() + 1; }
+''')
+    (work / 'unsupported-inline-image.c').write_text('''
+unsigned long native_argument_frame(unsigned long input) { return input; }
+unsigned long native_multiblock_frame(void) { return 0; }
+''')
+    selection = work / 'unsupported-inline.def'
+    selection.write_text('NATIVE_INLINE_FUNCTION(native_argument_frame, native_argument_frame, 0)\n'
+                         'NATIVE_INLINE_FUNCTION(native_multiblock_frame, native_multiblock_frame, 0)\n')
+    run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', work / 'unsupported-inline.bc')
+    run('clang', '-O1', '-g', '-DRETAIN_ORIGINAL', '-emit-llvm', '-c', source, '-o', work / 'unsupported-template.bc')
+    run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'unsupported-inline-image.c', '-o', work / 'unsupported-image.o')
+    env = {**os.environ, 'EBPFOS_NATIVE_SET': str(selection),
+           'EBPFOS_TYPE_BTF': str(work / 'unsupported-image.o'),
+           'EBPFOS_NATIVE_INLINE_IR': str(work / 'unsupported-template.bc')}
+    baseline = work / 'unsupported-noop.bc'
+    run('opt', '-passes=no-op-module', work / 'unsupported-inline.bc', '-o', baseline)
+    result = run('opt', plugin, '-passes=ebpfos-native-set,verify', work / 'unsupported-inline.bc',
+                 '-o', work / 'unsupported-import.bc', env=env)
+    assert '"native_inline_frames":0' in result.stdout and '"native_inline_refusals":2' in result.stdout
+    assert (work / 'unsupported-import.bc').read_bytes() == baseline.read_bytes()
+    assert 'argument-bearing or multi-block boundary is not supported' in result.stderr
+    print('native_inline_unsupported_arguments_and_blocks_preserve_original_input PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -411,6 +459,7 @@ def main():
         work = Path(directory)
         inline_frame_controls(work, plugin)
         void_inline_frame_controls(work, plugin)
+        unsupported_inline_frame_controls(work, plugin)
         if args.static_plugin:
             static_call_controls(work, plugin, args.static_plugin)
         (work / 'native.c').write_text(NATIVE)

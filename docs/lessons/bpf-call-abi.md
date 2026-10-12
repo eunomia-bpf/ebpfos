@@ -4,6 +4,17 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [unchecked MSR follow-up/CSVs](../../experiments/p-asm-files/native-msr-apic-20261012.md)
+catches a missing integration check in the prior safe-reader handoff: native
+registration/direct-call support did not imply argument-bearing inline-frame
+support. The old restorer aborts on the canonical safe SMP callback before
+existing lowering can run. Unsupported argument/multi-block frames now record
+a refusal and remain unchanged; ambiguous/missing templates and direct-call
+ABI checks still fail. Both selected canonical inputs match no-op output byte
+for byte, and 54 host groups pass. Raw `prior-argument-frame-refusal.log.gz`
+and repaired outputs remain under `results/p-native-msr-apic-20261012/`.
+No new frame match, original admission or hidden prototype mismatch is claimed.
+
 The [safe MSR boundary/CSVs](../../experiments/p-asm-files/native-msr-20261012.md)
 finds that `noinline` does not preserve an original source call's ABI: LLVM
 specializes a constant NULL output and deletes its pointer formal. The matching

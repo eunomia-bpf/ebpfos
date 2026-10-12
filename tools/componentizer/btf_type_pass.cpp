@@ -352,6 +352,15 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
       if(!candidate.isDeclaration() && candidate.getSubprogram() && candidate.getSubprogram()->getName()==name) {
         if(reference)fail("ambiguous original retained body");reference=&candidate;
       }
+    // Registration/source-call support does not imply inline-frame support.
+    // Preserve unsupported frames for the existing compiler path; importing
+    // direct calls below still checks their complete matching-image ABI.
+    if(reference && !reference->isVarArg() &&
+        (!reference->arg_empty() || reference->size()!=1)) {
+      errs()<<"native inline "<<name<<" in "<<frame.caller->getName()
+            <<": refused frame: argument-bearing or multi-block boundary is not supported\n";
+      ++refusals;continue;
+    }
     if(!reference || !reference->arg_empty() || reference->isVarArg() || reference->size()!=1 ||
         (!reference->getReturnType()->isVoidTy() &&
          (!reference->getReturnType()->isIntegerTy() || reference->getReturnType()->getIntegerBitWidth()>64)) ||

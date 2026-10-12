@@ -1,0 +1,32 @@
+scope,metric,value
+family,paired_cases,4096
+family,mismatches,0
+safe,successful_reads,1024
+safe,fault_reads,1024
+safe,fault_status,-5
+unchecked,successful_reads,1024
+unchecked,fault_reads,1024
+unchecked,source_status_output,none
+unchecked,fault_value,0
+unchecked,exception_type,9
+unchecked,body_bytes,16
+host,native_control_groups,54
+host,canonical_frames_refused_unchanged,2
+host,prior_contracts_unchanged,16
+image,registered_entries,17
+image,bzimage_sha256,644eb65fd3ff0d11d09d7c8b5ce5eb6122c76e3c9f7c5264b1071f81b3c8e35c
+image,elf_sha256,e54a79c4e9b90f77c8913e58425c3fc9844bdd80c7a85dad8cd2a1e3f90bda6c
+image,guest_btf_sha256,79f23ac8a6d09adf0a12ef10e5a36d3031e848c4bceb995c08f083274b51dfb5
+image,uname,Linux (none) 7.1.8 #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026 x86_64 GNU/Linux
+measurement,new_original_admissions,WK pending
+image,x2apic_driver,not configured
+oracle,warning_count,1
+oracle,stack,True
+oracle,elapsed_seconds,9.57499458733946
+oracle,host_reclaimed,True
+oracle,admission,WRITE_ADMITTED jited_len=201 subprograms=1
+candidate,warning_count,1
+candidate,stack,True
+candidate,elapsed_seconds,9.573056980967522
+candidate,host_reclaimed,True
+candidate,admission,WRITE_ADMITTED jited_len=220 subprograms=1

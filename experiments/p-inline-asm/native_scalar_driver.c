@@ -44,9 +44,24 @@ SEC("syscall") __no_profile int write_closure_driver(const struct request *reque
 	};
 #ifdef EBPFOS_ORACLE_SOURCE
 	unsigned int status = 0x12345678U;
+#ifdef EBPFOS_MSR_BOTH
+	if (seed & 256) {
+		output.value = bpf_ebpfos_x86_rdmsr_unchecked(index, &status);
+		closure_answer.result = 0; /* __rdmsr has no error-status result. */
+	} else
+#endif
+	{
 	output.value = bpf_ebpfos_x86_rdmsr(index, &status);
 	closure_answer.result = (int)status;
+	}
 #else
+#ifdef EBPFOS_MSR_BOTH
+	if (seed & 256) {
+		output.value = __rdmsr(index);
+		closure_answer.result = 0;
+	} else
+#endif
+	{
 #if defined(EBPFOS_MSR_NULL_OUTPUT)
 	closure_answer.result = native_read_msr_safe(index, (u64 *)0);
 #elif defined(EBPFOS_MSR_SHORT_OUTPUT)
@@ -56,6 +71,7 @@ SEC("syscall") __no_profile int write_closure_driver(const struct request *reque
 #else
 	closure_answer.result = native_read_msr_safe(index, &output.value);
 #endif
+	}
 #endif
 	closure_answer.untouched = request->function ^ 0xa5a5a5a5U;
 	closure_answer.values[0] = output.value;

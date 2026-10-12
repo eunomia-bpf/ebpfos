@@ -126,6 +126,16 @@ KOperations, lifting, registration or verifier result accompanies this handoff.
 
 ## Safe MSR registration follow-up
 
+The [unchecked follow-up/CSVs](../p-asm-files/native-msr-apic-20261012.md)
+registers original `__rdmsr` (`u64 (u32)`, type-9 warning/zero recovery).
+The prior safe-reader handoff missed a fatal argument-frame check; the generic
+restorer now refuses unsupported argument/multi-block frames unchanged.
+Both canonical MSR inputs match no-op output bytes. SC still owns argument
+reconstruction; do not treat this refusal repair as a new native-frame match.
+The seventeen-entry image/list is `.build/p-native-msr-apic-20261012/image`,
+excluding concurrent clock work. Its combined family matches 4,096 pairs;
+configured APIC has no MSR driver, and WK's queue remains unchanged.
+
 P's [safe-read report/CSVs](../p-asm-files/native-msr-20261012.md) registers the
 original `int native_read_msr_safe(u32, u64 *)` body, with actual eight-byte
 non-null/writable checks. Source-boundary retention now also preserves its
