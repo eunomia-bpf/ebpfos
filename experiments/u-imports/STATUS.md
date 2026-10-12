@@ -8,6 +8,12 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+Current verified step: [returning caller compiler/CSV](returning-calls-20261012.md).
+Both BusyBox caller implementations and real children load;2,049 separate-native
+results and128 failed resumes match. Private inferred parameter contracts2;
+manual annotations+0/total1, new KOperations0. Original/BusyBox gains0:
+full-context entry completion and WK acceptance remain open.
+
 [Carried bitmap progress/CSV](bitmap-word-20261012.md) proves the exact
 initial/backedge word/index pair and exposes32/64 finite visits. Original
 hrtimer_bases_first now admits on the same L1 image: before rejects at186,

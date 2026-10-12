@@ -3,6 +3,14 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#ifdef RETURNING_CALLS
+#define scalar outer
+#define nested once
+#define local output_parent
+#define RETURNING_RECORD_WORDS 128
+#else
+#define RETURNING_RECORD_WORDS 32
+#endif
 #ifndef NATIVE
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
@@ -43,7 +51,7 @@ int main(int argc, char **argv) {
   const btf *types = bpf_object__btf(object);
   int input = offset(types, "returning_input"), effectsAt = offset(types, "effects"), captureAt = offset(types, "capture");
   if (mapfd < 0 || input < 0 || effectsAt < 0 || captureAt < 0 ||
-      unsigned(input + 280) > bytes || unsigned(effectsAt + 8) > bytes || unsigned(captureAt + 8) > bytes) return 4;
+      unsigned(input + 24 + 8 * RETURNING_RECORD_WORDS) > bytes || unsigned(effectsAt + 8) > bytes || unsigned(captureAt + 8) > bytes) return 4;
   std::vector<unsigned char> image(bytes);
   unsigned key = 0, pending = 0, entries = 0;
   auto store = [&](unsigned at, uint64_t value) { memcpy(image.data() + at, &value, 8); };
@@ -83,8 +91,43 @@ int main(int argc, char **argv) {
     printf("RESULT,%u,%llu,%llu,%llu\n", i, (unsigned long long)result,
         (unsigned long long)finalEffects, (unsigned long long)finalCapture);
   }
+#ifdef RETURNING_CALLS
+  uint64_t repaired, repairedEffects, repairedCapture;
+#ifdef NATIVE
+  effects = 7; capture = 11;
+  repaired = nested(11, 19); repairedEffects = effects; repairedCapture = capture;
+#else
+  std::fill(image.begin(), image.end(), 0);
+  store(effectsAt, 7); store(captureAt, 11);
+  store(input, 11); store(input + 8, 19); store(input + 16, 3);
+  store(input + 32, 0xdeadbeef);
+  if (run() != 0 || load(input + 24) != RETURNING_PARENT_PHASE) return 8;
+  unsigned child = input + 24 + RETURNING_CHILD_OFFSET;
+  uint64_t good = load(child); store(child, 999999);
+  auto before = image;
+  uint64_t beforeEffects = load(effectsAt), beforeCapture = load(captureAt);
+  if (run() != 2 || load(input + 24) != RETURNING_PARENT_PHASE || load(input + 32) != 0xdeadbeef ||
+      load(effectsAt) != beforeEffects || load(captureAt) != beforeCapture ||
+      memcmp(image.data() + child, before.data() + child, RETURNING_CHILD_BYTES)) return 9;
+  before = image;
+  for (unsigned i = 1; i < 128; ++i) if (run() != 2 || image != before) return 10;
+  store(child, good); unsigned status = 0, calls = 0;
+  while (!status && ++calls < 1024) { status = run(); pending += !status; }
+  if (status != 1) return 11;
+  repaired = load(input + 32); repairedEffects = load(effectsAt); repairedCapture = load(captureAt);
+  printf("FAILED_RESUMES,128,source_effects,0,false_completions,0\n");
+#endif
+  printf("RESULT,2048,%llu,%llu,%llu\n", (unsigned long long)repaired,
+      (unsigned long long)repairedEffects, (unsigned long long)repairedCapture);
+#endif
 #ifndef NATIVE
-  printf("COMPLETED,2048,pending,%u,entries,%u,errors,0\n", pending, entries);
+  printf("COMPLETED,%u,pending,%u,entries,%u,errors,0\n",
+#ifdef RETURNING_CALLS
+      2049u,
+#else
+      2048u,
+#endif
+      pending, entries);
   bpf_object__close(object);
 #endif
   return 0;

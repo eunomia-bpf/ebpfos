@@ -107,14 +107,41 @@ parameter types, names and checked BTF contracts at the same argument indices.
 The physical step/group cannot retain the source's `nocapture` promise:
 an argument may now live in the private record after a pending return.
 
-The record must belong exclusively to this invocation and remain disjoint
+The eight-byte-aligned record must belong exclusively to this invocation and remain disjoint
 from source storage. The completion dispatcher must retain the original
 arguments, CPU, interrupt/preemption state, locks, references, RCU scopes and
 code epoch until source completion, and satisfy the verifier's pointer and
 lifetime obligations at each entry. A pending result is never published as a
 source result. Ordinary caller replacement requires compiled continuation
 propagation through the caller chain; finite-step admission alone does not
-satisfy that dependency. The tool therefore emits implementations without
-silently replacing ordinary calls. [Scoped Linux steps and separate-native
+satisfy that dependency. The tool therefore keeps original source entries and
+their callers intact. [Scoped Linux steps and separate-native
 control](../../experiments/u-imports/returning-steps-20261012.md) records those
 limits and the next WK measurement obligation. No verifier budget changes.
+
+Within selected implementations, `returning_call_steps.h` translates ordinary
+calls to child initialization, polling and result reconstruction. Each call
+site has disjoint child storage. The parent saves the suspended-call phase
+before invoking the child, including its first entry; errors return a protocol
+status without writing a source result or completion phase. Original argument
+evaluation and effects run once. Integer results retain their original bits,
+including subsequent signed extension; void calls have no source value.
+
+A scalar local passed only through original no-capture parameters of these
+child calls may live in the parent record until the logical call completes.
+The real child bodies must use its address only for memory and NULL tests;
+observing pointer identity, unknown forwarding or other escapes refuses.
+The eight-byte slot layout refuses stronger local or callee alignment promises.
+Unresumed PHIs used only within their own block
+stay in registers, including their incoming-edge values; they cross no saved
+edge and need no persistent pointer storage. Actual carried pointers retain
+their type and all verifier obligations.
+
+Non-null contracts on private child implementations require a grounded source
+proof at every emitted caller. The compiler uses the shared source argument
+rule, including owned local addresses and exact source NULL checks; LLVM
+optimization attributes do not seed it. New contracts are BTF tags checked by
+L1 at every actual call, and are withdrawn if another emitted caller lacks
+proof. Original Linux interfaces and all-writer field tables gain no fact from
+this private graph. [Caller steps and separate-native control](../../experiments/u-imports/returning-calls-20261012.md)
+retain the source completion and context obligations above.

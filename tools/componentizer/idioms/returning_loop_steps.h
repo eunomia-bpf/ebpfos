@@ -17,6 +17,21 @@ struct Plan {
   explicit operator bool() const { return error.empty() && cuts; }
 };
 
+inline bool localCallUse(llvm::CallBase &call, llvm::Value &allocation) {
+  using namespace llvm;
+  auto *arguments = call.getMetadata("ebpfos.returning.local-arguments");
+  if (!arguments) return false;
+  bool found = false;
+  for (unsigned i = 0; i < call.arg_size(); ++i) if (call.getArgOperand(i) == &allocation) {
+    bool allowed = false;
+    for (const MDOperand &operand : arguments->operands())
+      allowed |= cast<ConstantInt>(cast<ConstantAsMetadata>(operand.get())->getValue())->equalsInt(i);
+    if (!allowed) return false;
+    found = true;
+  }
+  return found;
+}
+
 inline Plan cut(llvm::Function &function, llvm::Argument &record,
                 unsigned reserved = 2, unsigned phaseSlot = 0,
                 unsigned resultSlot = 1) {
@@ -63,18 +78,22 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     if (auto *call = dyn_cast<CallInst>(&inst); call && call->isMustTailCall())
       return refuse("musttail");
     if (auto *allocation = dyn_cast<AllocaInst>(&inst)) {
+      if (allocation->getAlign().value() > 8) return refuse("unsupported_local_alignment");
       auto *count = dyn_cast<ConstantInt>(allocation->getArraySize());
       if (!count || !count->isOne() || !carried(allocation->getAllocatedType()))
         return refuse("unsupported_local_storage");
       for (User *user : allocation->users()) {
         auto *load = dyn_cast<LoadInst>(user);
         auto *store = dyn_cast<StoreInst>(user);
+        if ((load && load->getAlign().value() > 8) ||
+            (store && store->getAlign().value() > 8)) return refuse("unsupported_local_alignment");
         if (isa<DbgInfoIntrinsic>(user)) continue;
         if (auto *intrinsic = dyn_cast<IntrinsicInst>(user);
             intrinsic && (intrinsic->getIntrinsicID() == Intrinsic::lifetime_start ||
                           intrinsic->getIntrinsicID() == Intrinsic::lifetime_end)) continue;
         if (store && store->getValueOperand() == allocation)
           return refuse("escaping_local_storage");
+        if (auto *call = dyn_cast<CallBase>(user); call && localCallUse(*call, *allocation)) continue;
         if ((!load || load->getPointerOperand() != allocation) &&
             (!store || store->getPointerOperand() != allocation))
           return refuse("escaping_local_storage");
@@ -138,17 +157,32 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   Instruction *anchor = originalEntry->getTerminator();
   SmallVector<Instruction *, 64> values;
   SmallVector<PHINode *, 16> phis;
+  SmallPtrSet<PHINode *, 16> localPhis;
+  // An unresumed join with only ordinary same-block uses stays in registers.
+  // Its incoming edges still supply the SSA values. Spilling such a pointer
+  // would invent persistent storage even though it never crosses a cut.
+  for (BasicBlock &block : function) for (PHINode &phi : block.phis()) {
+    bool local = !llvm::is_contained(headers, &block);
+    for (User *user : phi.users()) {
+      auto *use = dyn_cast<Instruction>(user);
+      local &= use && use->getParent() == &block && !isa<PHINode>(use);
+    }
+    if (local) localPhis.insert(&phi);
+    else phis.push_back(&phi);
+  }
   auto collect = [&](bool includePhiUses) {
     values.clear();
     for (BasicBlock &block : function) for (Instruction &inst : block) {
       if (isa<PHINode>(inst) || inst.getType()->isVoidTy() || isa<AllocaInst>(inst)) continue;
       bool cross = false;
-      for (User *user : inst.users()) if (auto *use = dyn_cast<Instruction>(user))
-        cross |= use->getParent() != &block || (includePhiUses && isa<PHINode>(use));
+      for (Use &operand : inst.uses()) if (auto *use = dyn_cast<Instruction>(operand.getUser())) {
+        auto *phi = dyn_cast<PHINode>(use);
+        if (phi && localPhis.contains(phi) && phi->getIncomingBlock(operand.getOperandNo()) == &block) continue;
+        cross |= use->getParent() != &block || (includePhiUses && phi);
+      }
       if (cross) values.push_back(&inst);
     }
   };
-  for (BasicBlock &block : function) for (PHINode &phi : block.phis()) phis.push_back(&phi);
   collect(true);
   for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
   for (PHINode *phi : phis) DemotePHIToStack(phi, anchor);
@@ -170,7 +204,8 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     if (auto *allocation = dyn_cast<AllocaInst>(&inst)) spills.push_back(allocation);
   SmallVector<ReturnInst *, 8> sourceReturns;
   for (BasicBlock &block : function)
-    if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator())) sourceReturns.push_back(ret);
+    if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator());
+        ret && !ret->getMetadata("ebpfos.returning.status")) sourceReturns.push_back(ret);
   auto &context = function.getContext();
   auto *entry = BasicBlock::Create(context, "step.record", &function, originalEntry);
   auto *dispatchBlock = BasicBlock::Create(context, "step.dispatch", &function, originalEntry);
@@ -195,6 +230,11 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     for (User *user : allocation->users()) uses.push_back(cast<Instruction>(user));
     for (Instruction *use : uses) {
       if (auto *load = dyn_cast<LoadInst>(use)) load->setOperand(0, fields[reserved + i]);
+      else if (auto *call = dyn_cast<CallBase>(use)) {
+        for (unsigned argument = 0; argument < call->arg_size(); ++argument)
+          if (call->getArgOperand(argument) == allocation)
+            call->setArgOperand(argument, fields[reserved + i]);
+      }
       else cast<StoreInst>(use)->setOperand(1, fields[reserved + i]);
     }
     allocation->eraseFromParent();

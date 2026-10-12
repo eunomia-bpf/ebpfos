@@ -34,6 +34,25 @@ use the same analysis; older frozen compilers retain their captured interface.
 File assembly and source data are retained for subsequent component assembly
 and lifting; extracting a unit is not an admission or execution proof.
 
+`returning_steps.cpp` emits finite returning implementations of selected loops
+and their selected callees. Repeated `--callee NAME` options propagate pending
+calls within those implementations; source functions retain their ordinary ABI.
+Join actual source bodies before lowering so caller and callee physical
+prototypes agree. For example:
+
+```sh
+clang++-18 tools/componentizer/whole_kernel/returning_steps.cpp \
+  $(llvm-config-18 --cxxflags --ldflags --system-libs --libs core irreader bitwriter analysis transformutils) \
+  -O2 -o .build/returning-steps
+.build/returning-steps --input selected-lowered.bc --function caller \
+  --callee loop_helper --quantum 16 --out returning.bc
+```
+
+Records remain private to one live call; pending statuses require compiled
+completion with the original context and arguments. Admission of these
+implementations alone gives no original caller closure credit. The rule and
+memory obligations live in [constant loop counts](../../../docs/idioms/constant-loop-counts.md).
+
 `test-function-units.py --splitter PATH --linker PATH --out DIRECTORY`
 checks single-body units, alias resolution, complete direct closures,
 compiled linking, host differential execution and BPF codegen. The

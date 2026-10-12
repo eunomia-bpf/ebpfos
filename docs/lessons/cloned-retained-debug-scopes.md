@@ -143,3 +143,13 @@ build failure is retained separately. A valid instruction clone or a new
 subprogram alone does not repair every call and loop-location owner.
 
 The [copy-nullability ordering control/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) replaces an inline assembly call with its real bound register variant. The first direct calls omit `!dbg`, so LLVM rejects all three controls: `inlinable function call in a function with debug info must have a !dbg location`. Assigning the caller’s source scope fixes this host metadata error; 29 final controls pass. Raw `results/v-copy-nonnull-order-20261012/before-direct-call-debug-*` preserves the input and failures, separate from the completed native differential.
+
+The [returning-call compiler/CSV](../../experiments/u-imports/returning-calls-20261012.md)
+exposes a physical-prototype recurrence: joining independently lowered caller
+and callee units mixed a scalar-tail call with the callee's original pointer
+interface. Preparation failed before KVM. Joining their actual source bodies
+before lowering keeps the physical ABI consistent. Private inferred non-null
+tags also require every emitted caller's grounded proof; they survive cloning
+as checked BTF contracts, are withdrawn for a new unproved caller, and add no
+LLVM assumption. A real later NULL caller rejects in L1. Raw
+`results/u-returning-calls-20261012/` retains the failed preparation and loads.

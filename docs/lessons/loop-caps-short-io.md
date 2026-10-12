@@ -238,3 +238,14 @@ same image.22 source controls and21 cursor compatibility cases pass;
 Linux. Literal undefined/poisoned initial words refuse. Every source exit
 and effect remains; no array, pointer, publication or retry-termination
 permission follows. One focused original gain, next WK acceptance pending.
+
+The [returning-call compiler/CSV](../../experiments/u-imports/returning-calls-20261012.md)
+implements the earlier child-error counterexample in the product cut: source
+returns and compiler statuses have distinct treatment. Its128 actual failed
+resumes preserve the pending caller phase and source result; restoring the
+child phase completes with native output. The first failure may change a
+private status temporary, so demanding byte equality with the pre-error
+record was an overstrong host assertion. Later failed resumes preserve the
+whole record. Source effects and child storage remain unchanged throughout.
+Raw `results/u-returning-calls-20261012/` also retains the missing real-callee
+open failures and the later actual pointer-store rejection before repair.
