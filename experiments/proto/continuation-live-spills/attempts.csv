@@ -1,0 +1,2 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,0,0,7844,0,four cut forms admitted and executed; source reads and pointers match,results/proto-continuation-live-spills-20261012-01

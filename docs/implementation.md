@@ -387,6 +387,19 @@ leaves emitted program sections and source loops unchanged. This completes
 the recorded twenty-root prototype priority list; typed pointer authority,
 lifetime, fault behavior, CPU/context retention and compiled re-entry remain
 open.
+The [record compaction prototype](../experiments/proto/continuation-live-spills/README.md)
+addresses the conservative storage left by those cuts. Generic read-before-
+overwrite analysis and LLVM register promotion remove nine temporary cells
+from `strpbrk`'s record, shrinking its described and verifier-checked size
+184→112 bytes. All 7,844 layout/group comparisons preserve 1,854,280
+ordered native byte reads, exact pointer results and both inputs, zero errors.
+One/sixteen-call work falls 266/344→243/320 processed instructions; step,
+reader and groups verify independently with unchanged limits. Static step IR
+load/store sites fall 32/28→16/16; each form saves sixteen BPF slots and 132
+JIT bytes. No timing or allocation saving follows from the fixed diagnostic
+map. Typed source memory and compiled re-entry remain open. Next compiler
+question: reuse spill storage only where live intervals do not interfere,
+including writes during a resume-phase transition.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
