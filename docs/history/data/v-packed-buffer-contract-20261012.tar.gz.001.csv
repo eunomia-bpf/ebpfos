@@ -1,0 +1,1302 @@
+member,line_in_preview,record,key,value
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,.length,8
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].label,native-source
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv.length,10
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[0],clang-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[1],-O2
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[2],-g
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[3],-fno-delete-null-pointer-checks
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[4],-DBUFFER_PACKED_SPAN=1
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[5],-emit-llvm
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[6],-c
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[7],experiments/v-verifier/buffer-mov-control.c
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[8],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].argv[9],.build/v-packed-buffer-contract-20261012/control.source.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[0].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].label,bindings
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-koperation-bindings,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[3],.build/v-packed-buffer-contract-20261012/control.source.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].argv[5],.build/v-packed-buffer-contract-20261012/bindings.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[1].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].label,assembly
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=.build/v-byte-count-loop-20261012/assembly.so
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[2],"-passes=p-x86-lower,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[3],.build/v-packed-buffer-contract-20261012/bindings.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].argv[5],.build/v-packed-buffer-contract-20261012/assembly.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[2].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].label,memory
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=.build/v-byte-count-loop-20261012/memory.so
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-memory-loops,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[3],.build/v-packed-buffer-contract-20261012/assembly.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].argv[5],.build/v-packed-buffer-contract-20261012/memory.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[3].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].label,optimize
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[2],"-passes=default<O2>,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[3],.build/v-packed-buffer-contract-20261012/memory.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].argv[5],.build/v-packed-buffer-contract-20261012/optimized.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[4].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].label,types
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[1],-load-pass-plugin=.build/v-byte-count-loop-20261012/types.so
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[2],"-passes=ebpfos-btf-types,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[3],.build/v-packed-buffer-contract-20261012/optimized.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].argv[5],.build/v-packed-buffer-contract-20261012/types.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[5].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].label,packets
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv.length,6
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[0],opt-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[3],.build/v-packed-buffer-contract-20261012/types.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[4],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].argv[5],.build/v-packed-buffer-contract-20261012/control.bpf.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[6].rc,0
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].label,packed-ir
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].argv.length,4
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].argv[1],.build/v-packed-buffer-contract-20261012/control.bpf.bc
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].argv[2],-o
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].argv[3],-
+v-packed-buffer-contract-20261012/commands.json.gz,0,json,[7].rc,0
+v-packed-buffer-contract-20261012/abi-host/width-link.log.gz,1,observation,text,component unit ABI mismatch: shared
+v-packed-buffer-contract-20261012/abi-host/ir.log.gz,202,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !13, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/ir.log.gz,223,observation,text,"!23 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/ir.log.gz,234,observation,text,"!34 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !28, file: !6, line: 4, baseType: !5, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/ir.log.gz,294,observation,text,"!94 = distinct !DISubprogram(name: ""seven_pointer_result"", scope: !6, file: !6, line: 636, type: !95, scopeLine: 637, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !97)"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,.length,52
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].label,source
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv.length,10
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[1],-target
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[2],bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[3],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[4],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[5],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[6],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[8],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].argv[9],.build/v-packed-buffer-contract-20261012/abi-host/source.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[0].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].label,baseline
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/source.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/baseline.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[1].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].label,lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/source.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[2].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].label,repeat
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/twice.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[3].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].label,ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[4].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].label,bpf-codegen
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/fixed.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[5].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].label,lifetimes-source
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv.length,10
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[1],-target
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[2],bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[3],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[4],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[5],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[6],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_packet_lifetimes.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[8],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].argv[9],.build/v-packed-buffer-contract-20261012/abi-host/lifetimes.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[6].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].label,lifetimes-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/lifetimes.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/lifetimes-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[7].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].label,lifetimes-codegen
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/lifetimes-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/lifetimes.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[8].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].label,unsupported-before
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv.length,5
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/unsupported.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv[3],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/unsupported-before.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[9].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].label,unsupported-after
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/unsupported.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/unsupported-after.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[10].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].label,pointer-source
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv.length,10
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[1],-target
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[2],bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[3],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[4],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[5],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[6],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[7],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[8],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].argv[9],.build/v-packed-buffer-contract-20261012/abi-host/pointers.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[11].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].label,pointer-baseline
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/pointers.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/pointers-baseline.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[12].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].label,pointer-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/pointers.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/pointers-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[13].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].label,pointer-ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/pointers-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[14].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].label,pointer-repeat
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/pointers-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/pointers-twice.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[15].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].label,pointer-twice-ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/pointers-twice.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[16].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].label,pointer-codegen
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/pointers-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/pointers.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[17].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].label,native
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv.length,8
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[1],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[2],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[3],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[4],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[5],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[6],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].argv[7],.build/v-packed-buffer-contract-20261012/abi-host/native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[18].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].label,native-before
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv.length,5
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv[3],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/native-before.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[19].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].label,native-after
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/native-after.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[20].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].label,empty-source
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv.length,11
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[1],-target
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[2],bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[3],-DEMPTY_RECORD_CONTROL
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[4],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[5],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[6],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[7],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[8],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[9],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].argv[10],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[21].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].label,empty-baseline
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-before.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[22].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].label,empty-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[23].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].label,empty-ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/empty-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[24].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].label,empty-codegen
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[25].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].label,empty-repeat
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-twice.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[26].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].label,empty-twice-ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/empty-twice.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[27].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].label,empty-helper
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv.length,15
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[0],clang++-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[1],-I/usr/lib/llvm-18/include
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[2],-std=c++17
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[3],-fno-exceptions
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[4],-funwind-tables
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[5],-D_GNU_SOURCE
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[6],-D__STDC_CONSTANT_MACROS
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[7],-D__STDC_FORMAT_MACROS
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[8],-D__STDC_LIMIT_MACROS
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[9],-L/usr/lib/llvm-18/lib
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[10],-lLLVM-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[11],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[12],/workspaces/repository/tools/componentizer/component_link/test-parameter-debug.cpp
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[13],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].argv[14],.build/v-packed-buffer-contract-20261012/abi-host/parameter-debug
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[28].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].label,empty-missing
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[0],.build/v-packed-buffer-contract-20261012/abi-host/parameter-debug
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[1],--input
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[3],--parameter=a
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[4],--change=missing
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-missing.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[29].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].label,empty-missing-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-missing.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-missing-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[30].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].label,empty-missing-refusal
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty-missing-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-missing.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[31].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].label,empty-fragment
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[0],.build/v-packed-buffer-contract-20261012/abi-host/parameter-debug
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[1],--input
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[3],--parameter=a
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[4],--change=fragment
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-fragment.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[32].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].label,empty-fragment-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-fragment.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-fragment-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[33].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].label,empty-fragment-refusal
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty-fragment-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-fragment.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[34].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].label,empty-binding-conflict
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[0],.build/v-packed-buffer-contract-20261012/abi-host/parameter-debug
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[1],--input
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[3],--parameter=a
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[4],--change=binding-conflict
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[35].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].label,empty-binding-conflict-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[36].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].label,empty-binding-conflict-refusal
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv.length,7
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[0],llc-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[5],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].argv[6],.build/v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict.o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[37].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].label,empty-records
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv.length,8
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[0],.build/v-packed-buffer-contract-20261012/abi-host/parameter-debug
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[1],--input
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/empty.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[3],--records
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[4],--project
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[5],--public-whole-values
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[6],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].argv[7],.build/v-packed-buffer-contract-20261012/abi-host/empty-records.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[38].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].label,empty-records-lower
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-records.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-records-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[39].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].label,empty-records-ir
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].argv.length,4
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].argv[1],.build/v-packed-buffer-contract-20261012/abi-host/empty-records-fixed.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].argv[2],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].argv[3],-
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[40].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].label,empty-native
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv.length,9
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[0],clang-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[1],-DEMPTY_RECORD_CONTROL
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[2],-O2
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[3],-g
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[4],-emit-llvm
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[5],-c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[6],/workspaces/repository/tools/componentizer/idioms/fixtures/scalar_arg_packets.c
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[7],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].argv[8],.build/v-packed-buffer-contract-20261012/abi-host/empty-native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[41].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].label,empty-native-before
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv.length,5
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv[2],.build/v-packed-buffer-contract-20261012/abi-host/empty-native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv[3],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].argv[4],.build/v-packed-buffer-contract-20261012/abi-host/empty-native-before.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[42].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].label,empty-native-after
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/empty-native.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/empty-native-after.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[43].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].label,declaration
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/declaration.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/declaration.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[44].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].label,caller-packet
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/caller.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/caller.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[45].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].label,good-packet
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/good.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/good.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[46].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].label,good-link
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv.length,9
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/linker
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[1],--members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[3],--units
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/units.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-good.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[7],--graph
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].argv[8],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-good.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[47].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].label,width-packet
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/width.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/width.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[48].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].label,width-link
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv.length,9
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/linker
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[1],--members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[3],--units
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/units.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-width.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[7],--graph
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].argv[8],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-width.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[49].rc,1
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].label,extension-packet
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv.length,6
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[0],opt-18
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[3],.build/v-packed-buffer-contract-20261012/abi-host/extension.ll
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[4],-o
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].argv[5],.build/v-packed-buffer-contract-20261012/abi-host/extension.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[50].rc,0
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].label,extension-link
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv.length,9
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/linker
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[1],--members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/members
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[3],--units
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/units.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[5],--out
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-extension.bc
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[7],--graph
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].argv[8],/workspaces/repository/.build/v-packed-buffer-contract-20261012/abi-host/linked-extension.tsv
+v-packed-buffer-contract-20261012/abi-host/commands.json.gz,0,json,[51].rc,1
+v-packed-buffer-contract-20261012/abi-host/empty-missing-refusal.log.gz,1,observation,text,"error: <unknown>:0:0: in function v_empty_arguments i64 (ptr, ptr, ptr, ptr, i64, i64, i1): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/empty-missing-refusal.log.gz,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15: in function __v_scalar_driver i32 (ptr): 0x59a939e119c0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-missing-refusal.log.gz,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:57:20: in function __v_scalar_driver i32 (ptr): 0x59a939e119c0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-missing-refusal.log.gz,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:60:20: in function __v_scalar_driver i32 (ptr): 0x59a939e119c0: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/baseline.log.gz,1,observation,text,"error: <unknown>:0:0: in function seven i64 (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/baseline.log.gz,3,observation,text,"error: <unknown>:0:0: in function seven_pointer_result ptr (i64, i32, i64, i32, i8, i16, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/baseline.log.gz,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:645:22: in function __v_scalar_driver i32 (ptr): 0x5595f7150860: i64 = GlobalAddress<ptr @seven_pointer_result> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:645:22 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/baseline.log.gz,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:650:15: in function __v_scalar_driver i32 (ptr): 0x5595f7151270: i64 = GlobalAddress<ptr @seven> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:650:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,1,observation,text,"error: <unknown>:0:0: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10: in function six_forwarded_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): 0x59c12b5273a0: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:9:10 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,5,observation,text,"error: <unknown>:0:0: in function six_with_unused i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,7,observation,text,"error: <unknown>:0:0: in function six_with_reads i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,9,observation,text,"error: <unknown>:0:0: in function six_with_chain i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,11,observation,text,"error: <unknown>:0:0: in function five_addresses i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,13,observation,text,"error: <unknown>:0:0: in function six_pointer_offsets i64 (ptr, ptr, ptr, ptr, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,15,observation,text,"error: <unknown>:0:0: in function nine i64 (i64, i32, i64, i32, ptr, i8, i16, ptr, i64): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,17,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:273:21: in function __v_scalar_driver i32 (ptr): 0x59c12b55b470: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:273:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,19,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:276:21: in function __v_scalar_driver i32 (ptr): 0x59c12b55b630: i64 = GlobalAddress<ptr @six_pointer_offsets> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:276:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,21,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:286:21: in function __v_scalar_driver i32 (ptr): 0x59c12b527020: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:286:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,23,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:289:21: in function __v_scalar_driver i32 (ptr): 0x59c12b527d40: i64 = GlobalAddress<ptr @six_with_chain> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:289:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,25,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:291:20: in function __v_scalar_driver i32 (ptr): 0x59c12b55afa0: i64 = GlobalAddress<ptr @six_forwarded_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:291:20 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,27,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:297:21: in function __v_scalar_driver i32 (ptr): 0x59c12b55b630: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:297:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,29,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:300:21: in function __v_scalar_driver i32 (ptr): 0x59c12b526ed0: i64 = GlobalAddress<ptr @six_with_reads> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:300:21 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,31,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:305:19: in function __v_scalar_driver i32 (ptr): 0x59c12b55b710: i64 = GlobalAddress<ptr @six_with_unused> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:305:19 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,33,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:311:19: in function __v_scalar_driver i32 (ptr): 0x59c12b5279c0: i64 = GlobalAddress<ptr @five_addresses> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:311:19 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-baseline.log.gz,35,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:316:17: in function __v_scalar_driver i32 (ptr): 0x59c12b55b160: i64 = GlobalAddress<ptr @nine> 0, tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:316:17 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-ir.log.gz,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/empty-ir.log.gz,194,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/empty-ir.log.gz,224,observation,text,"!51 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !45, file: !7, line: 4, baseType: !14, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/extension-link.log.gz,1,observation,text,component unit ABI mismatch: shared
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,rows,1
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,columns.length,3
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,columns[0],caller
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,columns[1],callee
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,columns[2],kind
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,malformed_rows,0
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,header_recognized,true
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,preface.length,0
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,schema_known,true
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,schema_source,named header
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,counts.kind.compiled_direct,1
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,outcomes.length,0
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,small_rows.length,1
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,small_rows[0].length,3
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,small_rows[0][0],root
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,small_rows[0][1],shared
+v-packed-buffer-contract-20261012/abi-host/linked-good.tsv.gz,0,json,small_rows[0][2],compiled_direct
+v-packed-buffer-contract-20261012/abi-host/empty-records-ir.log.gz,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/empty-records-ir.log.gz,194,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/empty-records-ir.log.gz,224,observation,text,"!51 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !45, file: !7, line: 4, baseType: !14, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,mixed_width_tail,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,nullable_packet_guard,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,late_pointers_retained_in_registers,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,idempotent,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,unsupported_shapes_unchanged,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,native_unchanged,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,declaration_debug_scope,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,public_empty_record,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,incomplete_public_bindings_refused,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,typed_linker_refuses_tail_width_and_extension_mismatches,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,sequential_and_nested_packets_fit_stock_stack,true
+v-packed-buffer-contract-20261012/abi-host/summary.json.gz,0,json,stock_admission_claim,false
+v-packed-buffer-contract-20261012/abi-host/empty-baseline.log.gz,1,observation,text,"error: <unknown>:0:0: in function v_empty_arguments i64 (ptr, ptr, ptr, ptr, i64, i64, i1): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/empty-baseline.log.gz,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15: in function __v_scalar_driver i32 (ptr): 0x5f0ab80d7a00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-baseline.log.gz,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:57:20: in function __v_scalar_driver i32 (ptr): 0x5f0ab80d7a00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-baseline.log.gz,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:60:20: in function __v_scalar_driver i32 (ptr): 0x5f0ab80d7a00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-twice-ir.log.gz,175,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/empty-twice-ir.log.gz,194,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/empty-twice-ir.log.gz,224,observation,text,"!51 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !45, file: !7, line: 4, baseType: !14, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/pointer-twice-ir.log.gz,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/pointer-twice-ir.log.gz,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/pointer-twice-ir.log.gz,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 151, baseType: !5, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-refusal.log.gz,1,observation,text,"error: <unknown>:0:0: in function v_empty_arguments i64 (ptr, ptr, ptr, ptr, i64, i64, i1): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-refusal.log.gz,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15: in function __v_scalar_driver i32 (ptr): 0x59b6a7214a20: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-refusal.log.gz,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:57:20: in function __v_scalar_driver i32 (ptr): 0x59b6a7214a20: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-binding-conflict-refusal.log.gz,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:60:20: in function __v_scalar_driver i32 (ptr): 0x59b6a7214a20: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/pointer-ir.log.gz,739,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !25, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/abi-host/pointer-ir.log.gz,775,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/abi-host/pointer-ir.log.gz,803,observation,text,"!66 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !60, file: !6, line: 151, baseType: !5, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,rows,2
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,columns.length,2
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,columns[0],function
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,columns[1],unit
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,malformed_rows,0
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,header_recognized,true
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,preface.length,0
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,schema_known,true
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,schema_source,named header
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,outcomes.length,0
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows.length,2
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[0].length,2
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[0][0],root
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[0][1],caller.bc
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[1].length,2
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[1][0],shared
+v-packed-buffer-contract-20261012/abi-host/units.tsv.gz,0,json,small_rows[1][1],extension.bc
+v-packed-buffer-contract-20261012/abi-host/empty-fragment-refusal.log.gz,1,observation,text,"error: <unknown>:0:0: in function v_empty_arguments i64 (ptr, ptr, ptr, ptr, i64, i64, i1): stack arguments are not supported"
+v-packed-buffer-contract-20261012/abi-host/empty-fragment-refusal.log.gz,3,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15: in function __v_scalar_driver i32 (ptr): 0x56ba03da0d00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-fragment-refusal.log.gz,5,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:57:20: in function __v_scalar_driver i32 (ptr): 0x56ba03da0d00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/abi-host/empty-fragment-refusal.log.gz,7,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_packets.c:60:20: in function __v_scalar_driver i32 (ptr): 0x56ba03da0d00: i64 = GlobalAddress<ptr @v_empty_arguments> 0, tools/componentizer/idioms/fixtures/scalar_arg_packets.c:54:15 too many arguments"
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,.length,8
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].label,native-source
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].argv.length,4
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].argv[0],opt-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[0].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].label,bpf-source
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].argv.length,4
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[1].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv.length,8
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[6],-o
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/fixed.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[2].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].label,bpf-object
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv.length,7
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[0],llc-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/fixed.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[5],-o
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/program.o
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[3].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].label,native-runner
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv.length,8
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[0],clang-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[1],-O2
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[2],-static
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native.bc
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[6],-o
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[4].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].label,bpf-runner
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv.length,14
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[0],clang-18
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[1],-O2
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[2],-static
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[4],-I
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[6],-I
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[9],-lelf
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[10],-lz
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[12],-o
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[5].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].label,native-kvm
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv.length,16
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[2],-cpu
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[3],host
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[4],-smp
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[5],4
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[6],-m
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[7],1024
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[8],-kernel
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[10],-initrd
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native-initramfs.gz
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[12],-append
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[14],-nographic
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].label,bpf-kvm
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv.length,16
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[2],-cpu
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[3],host
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[4],-smp
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[5],4
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[6],-m
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[7],1024
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[8],-kernel
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[10],-initrd
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf-initramfs.gz
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[12],-append
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[14],-nographic
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].returncode,0
+v-packed-buffer-contract-20261012/initial/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-packed-buffer-contract-20261012/initial/stock-verifier.log.gz,15089,observation,text,R2 invalid mem access 'rdonly_mem_or_null'
+v-packed-buffer-contract-20261012/initial/stock-verifier.log.gz,15090,observation,text,processed 1685 insns (limit 1000000) max_states_per_insn 5 total_states 57 peak_states 48 mark_read 0
+v-packed-buffer-contract-20261012/initial/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-packed-buffer-contract-20261012/initial/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-packed-buffer-contract-20261012/initial/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":7,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,call_parameters,1
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,container_relations,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,field_accesses,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,forward_enums,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,global_storage_roots,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,import_prototypes,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,integer_pointer_values,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,loop_pointer_values,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,pointer_exchanges,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,pointer_values,7
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,prototypes,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,read_chain_loads,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,typed_object_parameters,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-packed-buffer-contract-20261012/initial/types.log.gz,1,json_log_field,user_address_copies,0
+v-packed-buffer-contract-20261012/initial/packed-ir.log.gz,830,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !23, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/initial/packed-ir.log.gz,863,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/initial/packed-ir.log.gz,1152,observation,text,"!324 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !318, file: !3, line: 109, baseType: !10, size: 64, offset: 320)"
+v-packed-buffer-contract-20261012/initial/packed-ir.log.gz,1165,observation,text,"!337 = !DILocalVariable(name: ""result"", scope: !313, file: !3, line: 119, type: !10)"
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,.length,8
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/fixed.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/fixed.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/program.o
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native.bc
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/native-initramfs.gz
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential/bpf-initramfs.gz
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-packed-buffer-contract-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-packed-buffer-contract-20261012/differential/stock-verifier.log.gz,15089,observation,text,R2 invalid mem access 'rdonly_mem_or_null'
+v-packed-buffer-contract-20261012/differential/stock-verifier.log.gz,15090,observation,text,processed 1685 insns (limit 1000000) max_states_per_insn 5 total_states 57 peak_states 48 mark_read 0
+v-packed-buffer-contract-20261012/differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-packed-buffer-contract-20261012/differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-packed-buffer-contract-20261012/differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-packed-buffer-contract-20261012/host/ir.log.gz,206,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/host/ir.log.gz,213,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/host/ir.log.gz,246,observation,text,"!40 = distinct !DISubprogram(name: ""invalid"", scope: !1, file: !1, line: 17, type: !9, scopeLine: 18, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !41)"
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,.length,5
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].label,source
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv.length,11
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[0],clang-18
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[1],-target
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[2],bpf
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[3],-O1
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[4],-g
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[5],-fno-inline
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[6],-emit-llvm
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[7],-c
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[8],.build/v-packed-buffer-contract-20261012/host/source.c
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[9],-o
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].argv[10],.build/v-packed-buffer-contract-20261012/host/before.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[0].rc,0
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].label,lower
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv.length,6
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[3],.build/v-packed-buffer-contract-20261012/host/before.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[4],-o
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].argv[5],.build/v-packed-buffer-contract-20261012/host/after.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[1].rc,0
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].label,repeat
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv.length,6
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-packed-buffer-contract-20261012/packets.so
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[3],.build/v-packed-buffer-contract-20261012/host/after.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[4],-o
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].argv[5],.build/v-packed-buffer-contract-20261012/host/twice.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[2].rc,0
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].label,ir
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].argv.length,4
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].argv[1],.build/v-packed-buffer-contract-20261012/host/after.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].argv[2],-o
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].argv[3],-
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[3].rc,0
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].label,repeat-ir
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].argv.length,4
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].argv[0],llvm-dis-18
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].argv[1],.build/v-packed-buffer-contract-20261012/host/twice.bc
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].argv[2],-o
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].argv[3],-
+v-packed-buffer-contract-20261012/host/commands.json.gz,0,json,[4].rc,0
+v-packed-buffer-contract-20261012/host/repeat-ir.log.gz,206,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+v-packed-buffer-contract-20261012/host/repeat-ir.log.gz,213,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-packed-buffer-contract-20261012/host/repeat-ir.log.gz,246,observation,text,"!40 = distinct !DISubprogram(name: ""invalid"", scope: !1, file: !1, line: 17, type: !9, scopeLine: 18, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !41)"
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,remapped_functions,2
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,preserved_unrepresentable_functions,2
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,unchanged_pointer_argument_remapped,true
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,compatible_tags_preserved,true
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,idempotent,true
+v-packed-buffer-contract-20261012/host/summary.json.gz,0,json,verified_ir,true
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,entry,packed_span
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,paired_cases,2048
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,differences,0
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,writer_address_input_mask,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,scalar_input_limit,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,observation_start,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,observation_selector,false
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,writer_view,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,verifier_entry,__wk_btf_7061636b65645f7370616e
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,distinct_results.length,2048
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,first_argument_range.length,2
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,first_argument_range[0],0
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,first_argument_range[1],64
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,vcpus,4
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,input_seed_stride,1
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,scalar_global_words.length,0
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,linker_map,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,linker_map_sha256,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-packed-buffer-contract-20261012/control.source.bc
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,bpf_unit,null
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-packed-buffer-contract-20261012/control.bpf.bc
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-packed-buffer-contract-20261012/differential-forward/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,.length,8
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].label,native-source
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].argv.length,4
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/native.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[0].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].label,bpf-source
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].argv.length,4
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/bpf.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[1].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv.length,8
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/bpf.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[6],-o
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/fixed.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[2].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].label,bpf-object
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv.length,7
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[0],llc-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/fixed.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[5],-o
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/program.o
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[3].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].label,native-runner
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv.length,8
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[0],clang-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[1],-O2
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[2],-static
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/native.bc
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[6],-o
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/native
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[4].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].label,bpf-runner
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv.length,14
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[0],clang-18
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[1],-O2
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[2],-static
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[4],-I
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[6],-I
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[9],-lelf
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[10],-lz
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[12],-o
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/bpf
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[5].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].label,native-kvm
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv.length,16
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[2],-cpu
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[3],host
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[4],-smp
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[5],4
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[6],-m
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[7],1024
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[8],-kernel
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[10],-initrd
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/native-initramfs.gz
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[12],-append
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[14],-nographic
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].label,bpf-kvm
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv.length,16
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[2],-cpu
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[3],host
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[4],-smp
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[5],4
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[6],-m
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[7],1024
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[8],-kernel
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[10],-initrd
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/differential-forward/bpf-initramfs.gz
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[12],-append
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[14],-nographic
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].returncode,0
+v-packed-buffer-contract-20261012/differential-forward/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-packed-buffer-contract-20261012/differential-forward/stock-verifier.log.gz,15304,observation,text,processed 1689 insns (limit 1000000) max_states_per_insn 5 total_states 58 peak_states 49 mark_read 0
+v-packed-buffer-contract-20261012/differential-forward/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=478
+v-packed-buffer-contract-20261012/differential-forward/bpf-kvm.log.gz,13,field,btf,13
+v-packed-buffer-contract-20261012/differential-forward/bpf-kvm.log.gz,13,field,functions,3
+v-packed-buffer-contract-20261012/differential-forward/bpf-kvm.log.gz,13,field,globals,3
+v-packed-buffer-contract-20261012/differential-forward/bpf-kvm.log.gz,13,field,instructions,478
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,compiler,Ubuntu LLVM 18.1.3
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,packets_sha256,8dfe3e579447f29f1ed1452b26474c981edcb921d1d51ba15547d6469195f784
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,previous_packets_sha256,db75ed50b4931d9a356e21658832a13d0acb1ec9a31f0fe343ed7bacb29c31e3
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,new_koperations,0
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,kernel_changes,0
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,instruction_diff,identical
+v-packed-buffer-contract-20261012/identity.json.gz,0,json,source_snapshot,compiler.tar.gz contains the tested source tree; base revision not separately recorded
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,.length,8
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].label,native-source
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].argv.length,4
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/native.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[0].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].label,bpf-source
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].argv.length,4
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/bpf.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[1].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv.length,8
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/bpf.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[6],-o
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/fixed.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[2].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].label,bpf-object
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv.length,7
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/fixed.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[5],-o
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/program.o
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[3].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].label,native-runner
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv.length,8
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[2],-static
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/native.bc
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[6],-o
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/native
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[4].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv.length,14
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[2],-static
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[4],-I
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[6],-I
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[12],-o
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/bpf
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[5].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].label,native-kvm
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv.length,16
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[3],host
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[5],4
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[6],-m
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[7],1024
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/native-initramfs.gz
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[12],-append
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv.length,16
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[3],host
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[5],4
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[6],-m
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[7],1024
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-packed-buffer-contract-20261012/previous-differential/bpf-initramfs.gz
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[12],-append
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].returncode,0
+v-packed-buffer-contract-20261012/previous-differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-packed-buffer-contract-20261012/previous-differential/stock-verifier.log.gz,2646,observation,text,Caller passes invalid args into func#2 ('__wk_btf_7061636b65645f7370616e')
+v-packed-buffer-contract-20261012/previous-differential/stock-verifier.log.gz,2647,observation,text,processed 300 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+v-packed-buffer-contract-20261012/previous-differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EINVAL
+v-packed-buffer-contract-20261012/previous-differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EINVAL
+v-packed-buffer-contract-20261012/previous-differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-packed-buffer-contract-20261012.tar.gz:artifact-counts,0,json,regular_files,180
+v-packed-buffer-contract-20261012.tar.gz:artifact-counts,0,json,member_bytes,3001515
+v-packed-buffer-contract-20261012.tar.gz:artifact-counts,0,json,extensions..gz,180

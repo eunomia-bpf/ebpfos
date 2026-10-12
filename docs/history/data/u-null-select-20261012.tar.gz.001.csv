@@ -1,0 +1,604 @@
+member,line_in_preview,record,key,value
+u-null-select-20261012/before-field-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-field-source-nonnull/field-tool"", ""--out"", "".build/u-null-select/before-field-controls""], ""rc"": 1}"
+u-null-select-20261012/before-field-controls.log.gz,1,json_log_field,rc,1
+u-null-select-20261012/before-field-controls.log.gz,6,observation,text,"AssertionError: ('guarded-boolean-select', {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '1', 'nonnull_candidates': '1', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '0', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'})"
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv.length,16
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[2],-cpu
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[3],host
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[4],-smp
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[5],4
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[6],-m
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[7],1024
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[8],-kernel
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[10],-initrd
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-null-select/differential/guests/null-select-candidate-initramfs.gz
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[12],-append
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[14],-nographic
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-null-select-20261012/null-select-candidate-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-null-select-20261012/execution-paths.json.gz,0,json,0,513
+u-null-select-20261012/execution-paths.json.gz,0,json,1,507
+u-null-select-20261012/execution-paths.json.gz,0,json,2,533
+u-null-select-20261012/execution-paths.json.gz,0,json,3,495
+u-null-select-20261012/before-image.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-field-source-nonnull/reader"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-select-20261012/before-image.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/before-image.log.gz,3,observation,text,ASSEMBLY	templates=537	failed_templates=0	unresolved_transfers=1	references=11206	raw_code_templates=8	module_code_bytes=1	module_failed=0	module_diagnostics=0	open_exported_scope=1
+u-null-select-20261012/before-image.log.gz,3,field,templates,537
+u-null-select-20261012/before-image.log.gz,3,field,failed_templates,0
+u-null-select-20261012/before-image.log.gz,3,field,unresolved_transfers,1
+u-null-select-20261012/before-image.log.gz,3,field,references,11206
+u-null-select-20261012/before-image.log.gz,3,field,raw_code_templates,8
+u-null-select-20261012/before-image.log.gz,3,field,module_code_bytes,1
+u-null-select-20261012/before-image.log.gz,3,field,module_failed,0
+u-null-select-20261012/before-image.log.gz,3,field,module_diagnostics,0
+u-null-select-20261012/before-image.log.gz,3,field,open_exported_scope,1
+u-null-select-20261012/before-image.log.gz,26,observation,text,SUMMARY	functions=21482	pointer_arguments=29820	inferred=1178	rounds=12	complete_image=1
+u-null-select-20261012/before-image.log.gz,26,field,functions,21482
+u-null-select-20261012/before-image.log.gz,26,field,pointer_arguments,29820
+u-null-select-20261012/before-image.log.gz,26,field,inferred,1178
+u-null-select-20261012/before-image.log.gz,26,field,rounds,12
+u-null-select-20261012/before-image.log.gz,26,field,complete_image,1
+u-null-select-20261012/controls-final.log.gz,1,observation,text,"{""argv"": ["".build/u-null-select/controls-final""], ""rc"": 0}"
+u-null-select-20261012/controls-final.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/cell-controls-final.log.gz,1,observation,text,"{""argv"": ["".build/u-null-select/cell-controls-final""], ""rc"": 0}"
+u-null-select-20261012/cell-controls-final.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/after-fixture-facts.log.gz,1,observation,text,"{""argv"": ["".build/u-null-select/reader"", "".build/u-null-select/differential/ssa.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-select-20261012/after-fixture-facts.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,observation,text,ASSEMBLY	templates=0	failed_templates=0	unresolved_transfers=0	references=0	raw_code_templates=0	module_code_bytes=0	module_failed=0	module_diagnostics=0	open_exported_scope=0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,templates,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,failed_templates,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,unresolved_transfers,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,references,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,raw_code_templates,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,module_code_bytes,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,module_failed,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,module_diagnostics,0
+u-null-select-20261012/after-fixture-facts.log.gz,7,field,open_exported_scope,0
+u-null-select-20261012/after-fixture-facts.log.gz,8,observation,text,SUMMARY	functions=8	pointer_arguments=3	inferred=1	rounds=2	complete_image=1
+u-null-select-20261012/after-fixture-facts.log.gz,8,field,functions,8
+u-null-select-20261012/after-fixture-facts.log.gz,8,field,pointer_arguments,3
+u-null-select-20261012/after-fixture-facts.log.gz,8,field,inferred,1
+u-null-select-20261012/after-fixture-facts.log.gz,8,field,rounds,2
+u-null-select-20261012/after-fixture-facts.log.gz,8,field,complete_image,1
+u-null-select-20261012/after-arguments.tsv.gz,0,json,rows,29820
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns.length,5
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns[0],function
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns[1],argument
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns[2],callers
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns[3],inferred_nonnull
+u-null-select-20261012/after-arguments.tsv.gz,0,json,columns[4],reason
+u-null-select-20261012/after-arguments.tsv.gz,0,json,malformed_rows,0
+u-null-select-20261012/after-arguments.tsv.gz,0,json,header_recognized,true
+u-null-select-20261012/after-arguments.tsv.gz,0,json,preface.length,0
+u-null-select-20261012/after-arguments.tsv.gz,0,json,schema_known,true
+u-null-select-20261012/after-arguments.tsv.gz,0,json,schema_source,named header
+u-null-select-20261012/after-arguments.tsv.gz,0,json,counts.reason.open-call-uses,9566
+u-null-select-20261012/after-arguments.tsv.gz,0,json,counts.reason.open-physical-callers,14488
+u-null-select-20261012/after-arguments.tsv.gz,0,json,counts.reason.unproved-caller,4574
+u-null-select-20261012/after-arguments.tsv.gz,0,json,counts.reason.all-callers-nonnull,1192
+u-null-select-20261012/after-arguments.tsv.gz,0,json,outcomes.length,29820
+u-null-select-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.open-call-uses,9566
+u-null-select-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.open-physical-callers,14488
+u-null-select-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.unproved-caller,4574
+u-null-select-20261012/after-arguments.tsv.gz,0,json,outcomes.counts.reason.all-callers-nonnull,1192
+u-null-select-20261012/after-arguments.tsv.gz,0,json,small_rows.length,0
+u-null-select-20261012/source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg,simplifycfg"", ""/workspaces/repository/.build/u-null-select/differential/source.bc"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/ssa.bc""], ""rc"": 0}"
+u-null-select-20261012/source-ssa.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/source-ssa.log.gz,1,field,passes,"mem2reg,simplifycfg"","
+u-null-select-20261012/baseline-controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-null-select/before-controls""], ""rc"": 3}"
+u-null-select-20261012/baseline-controls.log.gz,1,json_log_field,rc,3
+u-null-select-20261012/baseline-controls.log.gz,2,observation,text,mismatch selected NULL check/true arm observed:
+u-null-select-20261012/baseline-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-null-select/snapshot/tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-null-select/before-controls""], ""rc"": 0}"
+u-null-select-20261012/baseline-controls-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/baseline-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/baseline-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-null-select/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/native""], ""rc"": 0}"
+u-null-select-20261012/native-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/native-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/source-revision.json.gz,0,json,revision,44923562b245a1e43e71f3184debb6d30af1505a
+u-null-select-20261012/source-revision.json.gz,0,json,source,tools/componentizer
+u-null-select-20261012/before-arguments.tsv.gz,0,json,rows,29820
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns.length,5
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns[0],function
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns[1],argument
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns[2],callers
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns[3],inferred_nonnull
+u-null-select-20261012/before-arguments.tsv.gz,0,json,columns[4],reason
+u-null-select-20261012/before-arguments.tsv.gz,0,json,malformed_rows,0
+u-null-select-20261012/before-arguments.tsv.gz,0,json,header_recognized,true
+u-null-select-20261012/before-arguments.tsv.gz,0,json,preface.length,0
+u-null-select-20261012/before-arguments.tsv.gz,0,json,schema_known,true
+u-null-select-20261012/before-arguments.tsv.gz,0,json,schema_source,named header
+u-null-select-20261012/before-arguments.tsv.gz,0,json,counts.reason.open-call-uses,9566
+u-null-select-20261012/before-arguments.tsv.gz,0,json,counts.reason.open-physical-callers,14488
+u-null-select-20261012/before-arguments.tsv.gz,0,json,counts.reason.unproved-caller,4588
+u-null-select-20261012/before-arguments.tsv.gz,0,json,counts.reason.all-callers-nonnull,1178
+u-null-select-20261012/before-arguments.tsv.gz,0,json,outcomes.length,29820
+u-null-select-20261012/before-arguments.tsv.gz,0,json,outcomes.counts.reason.open-call-uses,9566
+u-null-select-20261012/before-arguments.tsv.gz,0,json,outcomes.counts.reason.open-physical-callers,14488
+u-null-select-20261012/before-arguments.tsv.gz,0,json,outcomes.counts.reason.unproved-caller,4588
+u-null-select-20261012/before-arguments.tsv.gz,0,json,outcomes.counts.reason.all-callers-nonnull,1178
+u-null-select-20261012/before-arguments.tsv.gz,0,json,small_rows.length,0
+u-null-select-20261012/controls.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-null-select/controls""], ""rc"": 0}"
+u-null-select-20261012/controls.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/field-controls-initial-expectation.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-select/field-tool"", ""--out"", "".build/u-null-select/field-controls""], ""rc"": 1}"
+u-null-select-20261012/field-controls-initial-expectation.log.gz,1,json_log_field,rc,1
+u-null-select-20261012/field-controls-initial-expectation.log.gz,6,observation,text,"AssertionError: {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '0', 'nonnull_candidates': '2', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '1', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'}"
+u-null-select-20261012/emitter-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_image_nonnull_contracts.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-select/emitter-controls""], ""rc"": 0}"
+u-null-select-20261012/emitter-controls-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/emitter-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/emitter-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/native-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/null_select_source.c"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/native.o""], ""rc"": 0}"
+u-null-select-20261012/native-source-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/cell-controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_global_pointer_cells.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-select/cell-controls""], ""rc"": 1}"
+u-null-select-20261012/cell-controls-build.log.gz,1,json_log_field,rc,1
+u-null-select-20261012/cell-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/cell-controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/cell-controls-build.log.gz,2,observation,text,clang++-18: error: no such file or directory: '.build/u-null-select/snapshot/tools/componentizer/idioms/test_global_pointer_cells.cpp'
+u-null-select-20261012/field-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-select/field-tool"", ""--out"", "".build/u-null-select/field-controls""], ""rc"": 1}"
+u-null-select-20261012/field-controls.log.gz,1,json_log_field,rc,1
+u-null-select-20261012/field-controls.log.gz,6,observation,text,"AssertionError: {'btf_id': '2', 'type': 'node', 'field': 'next', 'offset': '0', 'writes': '2', 'nulls': '0', 'maybe': '0', 'nonnull_candidates': '2', 'initializers': '0', 'unknown_writers': '0', 'candidate_nonnull': '1', 'effective_nullable': '1', 'proof_obligation': 'verify_all_writers_and_construction_publication', 'integer_addresses': '0'}"
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,.length,15
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].function,ktime_get_coarse_real_ts64_mg
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].verifier_message,infinite loop detected at insn 10
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[0].trace_events,635
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].function,mprotect_folio_pte_batch
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].own_body_verdict,not_checked
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].verification,not_checked
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].verifier_class,load_entry
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[1].trace_events,56
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].function,__zone_watermark_ok
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].own_body_verdict,not_checked
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].verification,not_checked
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].verifier_class,load_entry
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[2].trace_events,42
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].function,__lookup_mnt
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].verifier_message,infinite loop detected at insn 62
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[3].trace_events,21
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].function,__dequeue_entity
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].verifier_message,infinite loop detected at insn 16
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[4].trace_events,20
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].function,ktime_expiry_to_cycles
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].verifier_message,infinite loop detected at insn 24
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[5].trace_events,20
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].function,pcpu_find_block_fit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].verifier_class,verifier_limit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[6].trace_events,15
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].function,pcpu_next_fit_region
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].verifier_class,verifier_limit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[7].trace_events,15
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].function,pcpu_next_md_free_region
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].verifier_class,verifier_limit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[8].trace_events,7
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].function,set_dumpable
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].verifier_message,infinite loop detected at insn 30
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[9].trace_events,7
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].function,name_to_int
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].verifier_class,verifier_limit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[10].trace_events,6
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].function,hrtimer_active
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].verifier_message,infinite loop detected at insn 14
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[11].trace_events,3
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].function,pcpu_chunk_refresh_hint
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].verifier_message,infinite loop detected at insn 42
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[12].trace_events,3
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].function,lookup_constant
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].verifier_class,loop_bound
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].verifier_message,infinite loop detected at insn 30
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[13].trace_events,2
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].function,count_mounts
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].compiled,true
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].admitted,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].closure_complete,false
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].own_body_verdict,rejected
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].verification,verifier_failure
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].verifier_class,verifier_limit
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].verifier_message,The sequence of 8193 jumps is too complex.
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].compiler_stage,compiled
+u-null-select-20261012/busybox-loop-review.json.gz,0,json,[14].trace_events,1
+u-null-select-20261012/prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/prepare""], ""rc"": 0}"
+u-null-select-20261012/prepare-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/reader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-null-select/snapshot/tools/componentizer/idioms/image_nonnull_table.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-null-select/reader""], ""rc"": 0}"
+u-null-select-20261012/reader-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/controls-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-null-select/snapshot/tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-null-select/controls""], ""rc"": 0}"
+u-null-select-20261012/controls-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/controls-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/field-controls-final.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_pointer_field_facts.py"", ""--tool"", "".build/u-null-select/field-tool"", ""--out"", "".build/u-null-select/field-controls-final""], ""rc"": 0}"
+u-null-select-20261012/field-controls-final.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/field-controls-final.log.gz,2,observation,text,POINTER_FACT_CONTROLS passed=40 deterministic=1 source_unchanged=1 read_promotions=0
+u-null-select-20261012/field-controls-final.log.gz,2,field,passed,40
+u-null-select-20261012/field-controls-final.log.gz,2,field,deterministic,1
+u-null-select-20261012/field-controls-final.log.gz,2,field,source_unchanged,1
+u-null-select-20261012/field-controls-final.log.gz,2,field,read_promotions,0
+u-null-select-20261012/differential.json.gz,0,json,matches,2048
+u-null-select-20261012/differential.json.gz,0,json,separate_native,true
+u-null-select-20261012/image-delta.json.gz,0,json,gained.length,14
+u-null-select-20261012/image-delta.json.gz,0,json,gained[0].function,mount_nodev_root
+u-null-select-20261012/image-delta.json.gz,0,json,gained[0].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[0].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[0].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[0].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[1].function,scan_microcode
+u-null-select-20261012/image-delta.json.gz,0,json,gained[1].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[1].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[1].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[1].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[2].function,__do_trace_cpuhp_multi_enter
+u-null-select-20261012/image-delta.json.gz,0,json,gained[2].argument,4
+u-null-select-20261012/image-delta.json.gz,0,json,gained[2].callers,3
+u-null-select-20261012/image-delta.json.gz,0,json,gained[2].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[2].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[3].function,irq_domain_free_irqs_hierarchy
+u-null-select-20261012/image-delta.json.gz,0,json,gained[3].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[3].callers,5
+u-null-select-20261012/image-delta.json.gz,0,json,gained[3].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[3].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[4].function,cache_mod
+u-null-select-20261012/image-delta.json.gz,0,json,gained[4].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[4].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[4].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[4].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[5].function,early_event_add_tracer
+u-null-select-20261012/image-delta.json.gz,0,json,gained[5].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[5].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[5].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[5].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[6].function,bpf_core_add_cands
+u-null-select-20261012/image-delta.json.gz,0,json,gained[6].argument,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[6].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[6].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[6].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[7].function,bpf_core_composites_match
+u-null-select-20261012/image-delta.json.gz,0,json,gained[7].argument,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[7].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[7].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[7].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[8].function,bpf_core_composites_match
+u-null-select-20261012/image-delta.json.gz,0,json,gained[8].argument,3
+u-null-select-20261012/image-delta.json.gz,0,json,gained[8].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[8].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[8].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[9].function,send_sigio_to_task
+u-null-select-20261012/image-delta.json.gz,0,json,gained[9].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[9].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[9].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[9].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[10].function,send_sigurg_to_task
+u-null-select-20261012/image-delta.json.gz,0,json,gained[10].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[10].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[10].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[10].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[11].function,acpi_processor_setup_cpuidle_dev
+u-null-select-20261012/image-delta.json.gz,0,json,gained[11].argument,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[11].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[11].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[11].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[12].function,pnpacpi_add_device
+u-null-select-20261012/image-delta.json.gz,0,json,gained[12].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[12].callers,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[12].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[12].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,gained[13].function,atkbd_probe
+u-null-select-20261012/image-delta.json.gz,0,json,gained[13].argument,0
+u-null-select-20261012/image-delta.json.gz,0,json,gained[13].callers,2
+u-null-select-20261012/image-delta.json.gz,0,json,gained[13].inferred_nonnull,1
+u-null-select-20261012/image-delta.json.gz,0,json,gained[13].reason,all-callers-nonnull
+u-null-select-20261012/image-delta.json.gz,0,json,lost.length,0
+u-null-select-20261012/image-delta.json.gz,0,json,busybox_gained.length,0
+u-null-select-20261012/emitter-controls.log.gz,1,observation,text,"{""argv"": ["".build/u-null-select/emitter-controls""], ""rc"": 0}"
+u-null-select-20261012/emitter-controls.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/return-controls.log.gz,1,observation,text,"{""argv"": [""python3"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_pointer_field_postconditions.py"", ""--tool"", "".build/u-null-select/field-tool"", ""--out"", "".build/u-null-select/return-controls""], ""rc"": 0}"
+u-null-select-20261012/return-controls.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/controls-final-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-select/controls-final""], ""rc"": 0}"
+u-null-select-20261012/controls-final-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/controls-final-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/controls-final-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/after-image.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-null-select/reader"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-select-20261012/after-image.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/after-image.log.gz,3,observation,text,ASSEMBLY	templates=537	failed_templates=0	unresolved_transfers=1	references=11206	raw_code_templates=8	module_code_bytes=1	module_failed=0	module_diagnostics=0	open_exported_scope=1
+u-null-select-20261012/after-image.log.gz,3,field,templates,537
+u-null-select-20261012/after-image.log.gz,3,field,failed_templates,0
+u-null-select-20261012/after-image.log.gz,3,field,unresolved_transfers,1
+u-null-select-20261012/after-image.log.gz,3,field,references,11206
+u-null-select-20261012/after-image.log.gz,3,field,raw_code_templates,8
+u-null-select-20261012/after-image.log.gz,3,field,module_code_bytes,1
+u-null-select-20261012/after-image.log.gz,3,field,module_failed,0
+u-null-select-20261012/after-image.log.gz,3,field,module_diagnostics,0
+u-null-select-20261012/after-image.log.gz,3,field,open_exported_scope,1
+u-null-select-20261012/after-image.log.gz,26,observation,text,SUMMARY	functions=21482	pointer_arguments=29820	inferred=1192	rounds=12	complete_image=1
+u-null-select-20261012/after-image.log.gz,26,field,functions,21482
+u-null-select-20261012/after-image.log.gz,26,field,pointer_arguments,29820
+u-null-select-20261012/after-image.log.gz,26,field,inferred,1192
+u-null-select-20261012/after-image.log.gz,26,field,rounds,12
+u-null-select-20261012/after-image.log.gz,26,field,complete_image,1
+u-null-select-20261012/execute-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/execute""], ""rc"": 0}"
+u-null-select-20261012/execute-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/execute-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/before-fixture-facts.log.gz,1,observation,text,"{""argv"": ["".build/u-field-source-nonnull/reader"", "".build/u-null-select/differential/ssa.bc"", ""--complete-image""], ""rc"": 0}"
+u-null-select-20261012/before-fixture-facts.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,observation,text,ASSEMBLY	templates=0	failed_templates=0	unresolved_transfers=0	references=0	raw_code_templates=0	module_code_bytes=0	module_failed=0	module_diagnostics=0	open_exported_scope=0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,templates,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,failed_templates,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,unresolved_transfers,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,references,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,raw_code_templates,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,module_code_bytes,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,module_failed,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,module_diagnostics,0
+u-null-select-20261012/before-fixture-facts.log.gz,7,field,open_exported_scope,0
+u-null-select-20261012/before-fixture-facts.log.gz,8,observation,text,SUMMARY	functions=8	pointer_arguments=3	inferred=0	rounds=1	complete_image=1
+u-null-select-20261012/before-fixture-facts.log.gz,8,field,functions,8
+u-null-select-20261012/before-fixture-facts.log.gz,8,field,pointer_arguments,3
+u-null-select-20261012/before-fixture-facts.log.gz,8,field,inferred,0
+u-null-select-20261012/before-fixture-facts.log.gz,8,field,rounds,1
+u-null-select-20261012/before-fixture-facts.log.gz,8,field,complete_image,1
+u-null-select-20261012/cell-controls-final-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-select/snapshot/tools/componentizer/idioms/test_image_global_pointer_cells.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-select/cell-controls-final""], ""rc"": 0}"
+u-null-select-20261012/cell-controls-final-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/cell-controls-final-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/cell-controls-final-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-null-select/differential/prepare"", ""/workspaces/repository/.build/u-null-select/differential/ssa.bc"", ""/workspaces/repository/.build/u-null-select/differential/contract.bc"", ""1""], ""rc"": 0}"
+u-null-select-20261012/prepare.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv.length,16
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[2],-cpu
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[3],host
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[4],-smp
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[5],4
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[6],-m
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[7],1024
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[8],-kernel
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[10],-initrd
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-null-select/differential/guests/null-select-native-initramfs.gz
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[12],-append
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[14],-nographic
+u-null-select-20261012/null-select-native-command.json.gz,0,json,argv[15],-no-reboot
+u-null-select-20261012/null-select-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-null-select-20261012/source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-Xclang"", ""-no-enable-noundef-analysis"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/null_select_source.c"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/source.bc""], ""rc"": 0}"
+u-null-select-20261012/source-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/identities.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-null-select-20261012/identities.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-null-select-20261012/identities.json.gz,0,json,fixture,8295efaff4b329fe2f6a7d9cc3fe3fd2d9b183ef060bbbfe37f23bd05c6cd167
+u-null-select-20261012/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-null-select/differential/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-null-select/differential/fixture.o""], ""rc"": 0}"
+u-null-select-20261012/codegen.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/codegen.log.gz,1,field,mtriple,"bpf"","
+u-null-select-20261012/codegen.log.gz,1,field,filetype,"obj"","
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,.length,13
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].function,mount_nodev_root
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].verifier_message,libbpf: failed to find BTF for extern 'get_free_pages_noprof' [10] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[0].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].function,scan_microcode
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].verifier_message,libbpf: failed to find BTF for extern 'intel_microcode_sanity_check' [17] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[1].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].function,__do_trace_cpuhp_multi_enter
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].verifier_message,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_cpuhp_multi_enter': -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[2].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].function,irq_domain_free_irqs_hierarchy
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].compiled,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].own_body_verdict,not_compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].verification,not_compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[3].compiler_stage,types
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].function,cache_mod
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].verifier_message,libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[4].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].function,early_event_add_tracer
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].verifier_message,libbpf: failed to find BTF for extern '__mutex_lock_slowpath': -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[5].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].function,bpf_core_add_cands
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].verifier_message,libbpf: failed to find BTF for extern 'strncmp' [55] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[6].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].function,bpf_core_composites_match
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].verifier_message,libbpf: failed to find BTF for extern 'bpf_core_names_match' [17] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[7].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].function,send_sigio_to_task
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].verifier_message,libbpf: failed to find BTF for extern 'preempt_schedule_thunk': -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[8].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].function,send_sigurg_to_task
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].verifier_message,libbpf: failed to find BTF for extern 'preempt_schedule_thunk': -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[9].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].function,acpi_processor_setup_cpuidle_dev
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].own_body_verdict,rejected
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].verification,verifier_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].verifier_class,pointer_provenance
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].verifier_message,R1 invalid mem access 'mem_or_null'
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[10].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].function,pnpacpi_add_device
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].verifier_message,libbpf: failed to find BTF for extern 'acpi_get_handle' [178] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[11].compiler_stage,compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].function,atkbd_probe
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].compiled,true
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].admitted,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].closure_complete,false
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].own_body_verdict,not_checked
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].dependency_status,dependency not compiled
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].verification,libbpf_failure
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].verifier_class,unresolved_symbol
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].verifier_message,libbpf: failed to find BTF for extern 'ps2_command' [121] section: -2
+u-null-select-20261012/affected-wk-rows.json.gz,0,json,[12].compiler_stage,compiled
+u-null-select-20261012/field-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", "".build/u-null-select/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-null-select/field-tool""], ""rc"": 0}"
+u-null-select-20261012/field-tool-build.log.gz,1,json_log_field,rc,0
+u-null-select-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-null-select-20261012.tar.gz:artifact-counts,0,json,regular_files,63
+u-null-select-20261012.tar.gz:artifact-counts,0,json,member_bytes,882549
+u-null-select-20261012.tar.gz:artifact-counts,0,json,extensions..gz,63

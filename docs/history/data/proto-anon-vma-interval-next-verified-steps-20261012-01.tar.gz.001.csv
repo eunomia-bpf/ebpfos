@@ -1,0 +1,378 @@
+member,line_in_preview,record,key,value
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/qemu.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-0.log.gz,3,observation,text,File: /workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.o
+proto-anon-vma-interval-next-verified-steps-20261012-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/control""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/control-build.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/control-build.log.gz,1,field,std,"c++17"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,141,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,440,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,619,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,620,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,626,observation,text,"!9 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,641,observation,text,"!24 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c671d0e23ae7f5029923b52f5f923b2e"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,662,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,665,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,669,observation,text,"!52 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1019,observation,text,"!402 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !403}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1820,observation,text,"!1203 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1204}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1916,observation,text,"!1299 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1300}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,1934,observation,text,"!1317 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1318}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,2048,observation,text,"!1431 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,2315,observation,text,"!1698 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,2347,observation,text,"!1730 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,2353,observation,text,"!1736 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-16.log.gz,6247,observation,text,"!5630 = !{i32 0, i32 4133, !""struct rc.error"", !1761}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,141,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,440,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,492,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,493,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,499,observation,text,"!9 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,514,observation,text,"!24 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c671d0e23ae7f5029923b52f5f923b2e"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,535,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,538,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,541,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,891,observation,text,"!401 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !402}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1692,observation,text,"!1202 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1203}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1788,observation,text,"!1298 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1299}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1806,observation,text,"!1316 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1317}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,1920,observation,text,"!1430 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,2187,observation,text,"!1697 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,2219,observation,text,"!1729 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,2225,observation,text,"!1735 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-1.log.gz,6119,observation,text,"!5629 = !{i32 0, i32 4133, !""struct rc.error"", !1760}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-16.log.gz,3,observation,text,File: /workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.o
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiler.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv.length,16
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[3],host
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[5],4
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/compiled-guest/initramfs.gz
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,16,observation,text,"**Result.** Unsplit rejects for an infinite loop at instruction 43, after"
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,17,observation,text,619 processed instructions. Step and sixteen-call group verify independently
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,22,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,29,observation,text,"prefix matches native, and the result sentinel remains unchanged. The"
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,44,observation,text,`results/proto-anon-vma-interval-next-verified-steps-20261012-01/`.
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,45,observation,text,The first build and both guests pass; the expected unsplit refusal remains.
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,60,observation,text,python3 experiments/proto/anon-vma-interval-next-verified-steps/run.py \
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,62,observation,text,python3 experiments/proto/anon-vma-interval-next-verified-steps/extract.py \
+proto-anon-vma-interval-next-verified-steps-20261012-01/README.md.gz,67,observation,text,`source.bc.gz` and pass `--selected <derived-unit-path>`. Expanded work is
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/reader.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,278,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !6, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,279,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,285,observation,text,"!9 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""09244e5d1b99b8832edf0003304d23a1"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,300,observation,text,"!24 = !DIFile(filename: ""results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c671d0e23ae7f5029923b52f5f923b2e"")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,321,observation,text,"!45 = distinct !DICompileUnit(language: DW_LANG_C11, file: !46, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,324,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,327,observation,text,"!51 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,677,observation,text,"!401 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !402}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1478,observation,text,"!1202 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1203}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1574,observation,text,"!1298 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1299}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1592,observation,text,"!1316 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1317}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1706,observation,text,"!1430 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,1973,observation,text,"!1697 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,2005,observation,text,"!1729 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,2011,observation,text,"!1735 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/ir-0.log.gz,5905,observation,text,"!5629 = !{i32 0, i32 4133, !""struct rc.error"", !1760}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/0.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/native.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/1-verifier.log.gz,1413,observation,text,processed 341 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/0-verifier.log.gz,1433,observation,text,infinite loop detected at insn 43
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/0-verifier.log.gz,1436,observation,text,processed 619 insns (limit 1000000) max_states_per_insn 2 total_states 25 peak_states 25 mark_read 0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,rows,16081
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns.length,27
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,columns[26],column_27
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/kernel.log.gz,341,observation,text,[    1.490272] kwatchdog (67) used greatest stack depth: 15176 bytes left
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/kernel.log.gz,351,observation,text,"[    1.720645] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/kernel.log.gz,358,observation,text,[    1.733553] busybox (69) used greatest stack depth: 13840 bytes left
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/kernel.log.gz,362,observation,text,[   21.446031] control (74) used greatest stack depth: 13032 bytes left
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,rows,4
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][3],262
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1365
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[2][5],656256
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][3],325
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1650
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/admission.csv.gz,0,json,small_rows[3][5],656256
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],16080
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,63,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,83,observation,text,libbpf: prog 'lookup_entry': BPF program load failed: -EINVAL
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,84,observation,text,libbpf: prog 'lookup_entry': failed to load: -EINVAL
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,85,observation,text,libbpf: failed to load object '/0.o'
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,148,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/control.log.gz,247,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled/16-verifier.log.gz,1746,observation,text,processed 415 insns (limit 1000000) max_states_per_insn 0 total_states 33 peak_states 33 mark_read 0
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,source,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,function,anon_vma_interval_tree_iter_next
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,native_set_wk_measurement,pending
+proto-anon-vma-interval-next-verified-steps-20261012-01/context.json.gz,0,json,scope,Selected interval-tree loop; no native-set registration or full batch
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv.length,16
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[3],host
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[4],-smp
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[5],4
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[6],-m
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[7],1024
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/native-guest/initramfs.gz
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[12],-append
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/source.bc"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/combined.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-link.log.gz,2,observation,text,warning: Linking two modules of different data layouts: '/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/reader.bc' is 'e-m:e-p:64:64-i64:64-i128:128-n32:64-S128' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+proto-anon-vma-interval-next-verified-steps-20261012-01/reader-link.log.gz,4,observation,text,warning: Linking two modules of different target triples: '/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/reader.bc' is 'bpf' whereas 'llvm-link' is 'x86_64-unknown-linux-gnu'
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,177,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,180,observation,text,"!3 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,540,observation,text,"!363 = !{i32 0, i32 14634, !""__SCK__tp_func_x86_fpu_xstate_check_failed"", !364}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1341,observation,text,"!1164 = !{i32 0, i32 14441, !""__SCK__tp_func_bpf_xdp_link_attach_failed"", !1165}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1437,observation,text,"!1260 = !{i32 0, i32 14529, !""__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail"", !1261}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1455,observation,text,"!1278 = !{i32 0, i32 14555, !""__SCK__tp_func_percpu_alloc_percpu_fail"", !1279}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1569,observation,text,"!1392 = !{!""__SCT__tp_func_x86_fpu_xstate_check_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1836,observation,text,"!1659 = !{!""__SCT__tp_func_bpf_xdp_link_attach_failed""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1868,observation,text,"!1691 = !{!""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,1874,observation,text,"!1697 = !{!""__SCT__tp_func_percpu_alloc_percpu_fail""}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,5768,observation,text,"!5591 = !{i32 0, i32 4133, !""struct rc.error"", !1722}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,8195,observation,text,"!8018 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8015, file: !7913, line: 625, baseType: !7781, size: 64, offset: 128)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/source-ir.log.gz,9087,observation,text,"!8910 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8789, file: !8724, line: 100, baseType: !8911, size: 64, offset: 128)"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/shape""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/shape.cpp:3:
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/sources/anon-vma-interval-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-serial.log.gz,2299,observation,text,PROTO_RESULTS_END
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-anon-vma-interval-next-verified-steps-20261012-01/compiled-serial.log.gz,2755,observation,text,PROTO_RESULTS_END
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/16.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,selected,/tmp/proto-anon-vma-next-selected.bc
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,original_input,/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,function,anon_vma_interval_tree_iter_next
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,command.length,4
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,command[0],llvm-extract-18
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,command[1],--recursive
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,command[2],--func=anon_vma_interval_tree_iter_next
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,command[3],/workspaces/repository/.build/wk-whole-kernel/20261012T163930Z/prepared/linked.bc
+proto-anon-vma-interval-next-verified-steps-20261012-01/selection.json.gz,0,json,kind,"one derived function, not canonical IR"
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/shape"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/native.bc""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,rows,8040
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns.length,16
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[0],id
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[1],nodes
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[2],length
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[3],duplicates
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[4],position
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[5],red_leaves
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[6],profile
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[7],base
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[8],first
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[9],last
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[10],result
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[11],traced_result
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[12],expected
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[13],reads
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[14],input_errors
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,columns[15],errors
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,preface.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_known,true
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.0,3312
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.4736,1200
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.9408,408
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.14080,204
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.18752,168
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.23424,204
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.28096,168
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.37440,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.9344,360
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.9280,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.18624,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.37184,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.64960,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.17600,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.35136,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.result.60864,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.0,3312
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.4736,1200
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9408,408
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.14080,204
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.18752,168
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.23424,204
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.28096,168
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.37440,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9344,360
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.9280,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.18624,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.37184,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.64960,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.17600,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.35136,264
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,counts.traced_result.60864,240
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,outcomes.length,8040
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/kernel.log.gz,349,observation,text,"[    1.785093] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/kernel.log.gz,356,observation,text,[    1.800745] busybox (69) used greatest stack depth: 13848 bytes left
+proto-anon-vma-interval-next-verified-steps-20261012-01/native/kernel.log.gz,357,observation,text,[    1.819229] busybox (73) used greatest stack depth: 12848 bytes left
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.o""], ""rc"": 0}"
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-anon-vma-interval-next-verified-steps-20261012-01/stack-1.log.gz,3,observation,text,File: /workspaces/repository/results/proto-anon-vma-interval-next-verified-steps-20261012-01/work/1.o
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,4,observation,text,`results/proto-anon-vma-interval-next-verified-steps-20261012-01/`. The actual
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,5,observation,text,"unsplit control rejects with `infinite loop detected at insn 43`, at 619"
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,6,observation,text,processed instructions and 25 states. The existing generic cut admits the
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,17,observation,text,an ancestor beginning after the query end terminates the walk. The result
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,38,observation,text,the result sentinel must remain untouched. Single-step execution observes
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,42,observation,text,and invalid control positions refuse without state changes. Call totals
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,63,observation,text,No clean verifier identity or current WK image result is inferred.
+proto-anon-vma-interval-next-verified-steps-20261012-01/analysis.md.gz,67,observation,text,[anon-VMA first-search prototype](../anon-vma-interval-search-verified-steps/README.md)
+proto-anon-vma-interval-next-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,regular_files,74
+proto-anon-vma-interval-next-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,4294503
+proto-anon-vma-interval-next-verified-steps-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,74

@@ -1,0 +1,53 @@
+# rt-sample-growth-20261012-01.tar.gz
+
+Recorded 2026-10-10 from `results/rt-sample-growth-20261012-01.tar.gz`. Run date 2026-10-12 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is rt sample growth 20261012 01. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `rt-sample-growth-20261012-01/stale-ir.log.gz`: !0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+- `rt-sample-growth-20261012-01/stale-ir.log.gz`: !11 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
+- `rt-sample-growth-20261012-01/compiler-version.log.gz`: Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Observed results (source statements, including failed attempts):
+
+- `rt-sample-growth-20261012-01/summary.json.gz`: failures=0
+- `rt-sample-growth-20261012-01/v2-ir.log.gz`: !949 = !DIEnumerator(name: "___GFP_RETRY_MAYFAIL_BIT", value: 14)
+- `rt-sample-growth-20261012-01/stale-idioms.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-sample-growth-20261012-01/work/compiler/sections.so", "-load-pass-plugin=/workspaces/repository/results/rt-sample-growth-20261012-01/work/compiler/clamp.so", "-load-pass-plugin=/workspaces/repository/results/rt-sample-growth-20261012-01/work/compiler/fences.so", "-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify", "/workspaces/repository/results/rt-sample-growth-20261012-01/work/stale-source.bc", "-o", "/workspaces/repository/results/rt-sample-growth-20261012-01/work/stale-idioms.bc"], "rc": 0}
+- `rt-sample-growth-20261012-01/v2-assembly.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-sample-growth-20261012-01/work/compiler/kop-bindings.so", "-load-pass-plugin=/workspaces/repository/results/rt-sample-growth-20261012-01/work/compiler/assembly.so", "-passes=ebpfos-koperation-bindings,p-x86-lower,verify", "/workspaces/repository/results/rt-sample-growth-20261012-01/work/v2-idioms.bc", "-o", "/workspaces/repository/results/rt-sample-growth-20261012-01/work/v2-assembly.bc"], "rc": 0}
+- `rt-sample-growth-20261012-01/compiler-record.json.gz`: compiler.loop-counts.so=39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+- `rt-sample-growth-20261012-01/caller-ir.log.gz`: !3439 = !DILocalVariable(name: "error", scope: !3440, file: !3221, line: 21, type: !30)
+- `rt-sample-growth-20261012-01/caller-ir.log.gz`: !3656 = !DIDerivedType(tag: DW_TAG_member, name: "error", scope: !3645, file: !271, line: 17, baseType: !30, size: 32, offset: 896)
+- `rt-sample-growth-20261012-01/caller-ir.log.gz`: !3661 = !DILocalVariable(name: "error", scope: !3629, file: !1350, line: 11, type: !30)
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 214 regular files and read 147 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 11.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- rt-sample-growth-20261012-01/compiled/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/admission.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/timings.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/export.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/verdict.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/transactions.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/compiled/storage.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- rt-sample-growth-20261012-01/native/cases.csv.gz: no unambiguous named header; cells retained by position, column meanings need review
+
+12 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [rt-sample-growth-20261012-01.tar.gz.001.csv](rt-sample-growth-20261012-01.tar.gz.001.csv), [rt-sample-growth-20261012-01.tar.gz.002.csv](rt-sample-growth-20261012-01.tar.gz.002.csv), [rt-sample-growth-20261012-01.tar.gz.003.csv](rt-sample-growth-20261012-01.tar.gz.003.csv).

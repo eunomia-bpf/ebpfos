@@ -1,0 +1,616 @@
+member,line_in_preview,record,key,value
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,rows,29
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,columns.length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,columns[0],column_1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,columns[1],column_2
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,columns[2],column_3
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,columns[3],column_4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,malformed_rows,0
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,header_recognized,false
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,preface.length,0
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,schema_known,false
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,schema_source,unknown
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,outcomes.length,0
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows.length,29
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[0].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[0][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[0][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[1].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[1][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[1][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[2].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[2][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[2][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[3].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[3][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[3][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[4].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[4][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[4][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[5].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[5][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[5][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[6].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[6][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[6][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[7].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[7][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[7][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[8].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[8][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[8][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[9].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[9][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[9][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[10].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[10][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[10][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[11].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[11][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[11][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[12].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[12][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[12][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[13].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[13][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[13][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[14].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[14][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[14][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[15].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[15][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[15][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[16].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[16][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[16][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[17].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[17][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[17][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[18].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[18][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[18][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[19].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[19][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[19][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[20].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[20][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[20][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[21].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[21][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[21][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[22].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[22][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[22][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[23].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[23][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[23][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[24].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[24][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[24][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[25].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[25][1],original
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[25][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[26].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[26][0],image-before-roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[26][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[26][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[26][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[27].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[27][0],image-after-roles
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[27][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[27][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[27][3],
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[28].length,4
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[28][0],image-null-caller
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[28][1],specialized
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[28][2],1
+v-byte-count-loop-20261012/role-controls.csv.gz,0,json,small_rows[28][3],
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,entry,numeric_output
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,paired_cases,2048
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,differences,0
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,observation_start,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,observation_selector,false
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,writer_view,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_6e756d657269635f6f7574707574
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,distinct_results.length,2017
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,first_argument_range[0],0
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,vcpus,4
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,linker_map,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-byte-count-loop-20261012/control.source.bc
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,bpf_unit,null
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-byte-count-loop-20261012/control.bpf.bc
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-byte-count-loop-20261012/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,.length,8
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/native.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/bpf.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/bpf.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/fixed.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/fixed.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/program.o
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/native.bc
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/native
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/bpf
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/native-initramfs.gz
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-byte-count-loop-20261012/differential/bpf-initramfs.gz
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-byte-count-loop-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-byte-count-loop-20261012/differential/stock-verifier.log.gz,17103,observation,text,processed 2027 insns (limit 1000000) max_states_per_insn 5 total_states 66 peak_states 57 mark_read 0
+v-byte-count-loop-20261012/differential/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=467
+v-byte-count-loop-20261012/differential/bpf-kvm.log.gz,13,field,btf,13
+v-byte-count-loop-20261012/differential/bpf-kvm.log.gz,13,field,functions,4
+v-byte-count-loop-20261012/differential/bpf-kvm.log.gz,13,field,globals,4
+v-byte-count-loop-20261012/differential/bpf-kvm.log.gz,13,field,instructions,467
+v-byte-count-loop-20261012/host/legacy-ir.log.gz,387,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-byte-count-loop-20261012/host/legacy-ir.log.gz,409,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,.length,8
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].label,source
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv.length,12
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[0],clang-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[1],-target
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[2],bpf
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[3],-O1
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[4],-g
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[5],-fvisibility=hidden
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[6],-fno-delete-null-pointer-checks
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[7],-emit-llvm
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[8],-c
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[9],results/v-byte-count-loop-20261012/host/source.c
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[10],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].argv[11],results/v-byte-count-loop-20261012/host/source.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[0].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].label,describe
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv.length,6
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[0],opt-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[3],results/v-byte-count-loop-20261012/host/source.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[4],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].argv[5],results/v-byte-count-loop-20261012/host/described.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[1].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].label,instructions
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].argv.length,3
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].argv[0],llvm-diff-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].argv[1],results/v-byte-count-loop-20261012/host/source.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].argv[2],results/v-byte-count-loop-20261012/host/described.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[2].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].label,repeat
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv.length,6
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[0],opt-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[3],results/v-byte-count-loop-20261012/host/described.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[4],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].argv[5],results/v-byte-count-loop-20261012/host/twice.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[3].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].label,described-ir
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].argv.length,4
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].argv[0],llvm-dis-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].argv[1],results/v-byte-count-loop-20261012/host/described.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].argv[2],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].argv[3],-
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[4].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].label,twice-ir
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].argv.length,4
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].argv[0],llvm-dis-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].argv[1],results/v-byte-count-loop-20261012/host/twice.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].argv[2],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].argv[3],-
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[5].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].label,legacy-image
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv.length,6
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[0],opt-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[3],results/v-byte-count-loop-20261012/host/source.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[4],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].argv[5],results/v-byte-count-loop-20261012/host/legacy.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[6].rc,0
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].label,legacy-ir
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].argv.length,4
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].argv[0],llvm-dis-18
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].argv[1],results/v-byte-count-loop-20261012/host/legacy.bc
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].argv[2],-o
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].argv[3],-
+v-byte-count-loop-20261012/host/commands.json.gz,0,json,[7].rc,0
+v-byte-count-loop-20261012/host/described-ir.log.gz,387,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-byte-count-loop-20261012/host/described-ir.log.gz,409,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-byte-count-loop-20261012/host/summary.json.gz,0,json,positive_functions,4
+v-byte-count-loop-20261012/host/summary.json.gz,0,json,excluded_functions,12
+v-byte-count-loop-20261012/host/summary.json.gz,0,json,instructions_identical,true
+v-byte-count-loop-20261012/host/summary.json.gz,0,json,idempotent,true
+v-byte-count-loop-20261012/host/summary.json.gz,0,json,user_address_nondereferenceable_contract,true
+v-byte-count-loop-20261012/host/twice-ir.log.gz,387,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-byte-count-loop-20261012/host/twice-ir.log.gz,409,observation,text,"!22 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-byte-count-loop-20261012/differential.log.gz,1,observation,text,"{""entry"": ""numeric_output"", ""paired_cases"": 2048, ""differences"": 0, ""distinct_results"": 2017}"
+v-byte-count-loop-20261012/differential.log.gz,1,json_log_field,entry,numeric_output
+v-byte-count-loop-20261012/differential.log.gz,1,json_log_field,paired_cases,2048
+v-byte-count-loop-20261012/differential.log.gz,1,json_log_field,differences,0
+v-byte-count-loop-20261012/differential.log.gz,1,json_log_field,distinct_results,2017
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,.length,2
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv.length,6
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[0],opt-18
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=.build/v-buffer-pairing-20261012/types.so
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[3],.build/v-byte-count-loop-20261012/format.source.bc
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[4],-o
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].argv[5],.build/v-byte-count-loop-20261012/format.previous.bc
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[0].rc,0
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv.length,6
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[0],opt-18
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[3],.build/v-byte-count-loop-20261012/format.source.bc
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[4],-o
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].argv[5],.build/v-byte-count-loop-20261012/format.candidate.bc
+v-byte-count-loop-20261012/format-commands.json.gz,0,json,[1].rc,0
+v-byte-count-loop-20261012/identity.json.gz,0,json,base_revision,c61834fee86d29d375f9d395f1e431a14336a9fc
+v-byte-count-loop-20261012/identity.json.gz,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-byte-count-loop-20261012/identity.json.gz,0,json,source_functions.length,2
+v-byte-count-loop-20261012/identity.json.gz,0,json,source_functions[0],number
+v-byte-count-loop-20261012/identity.json.gz,0,json,source_functions[1],special_hex_number
+v-byte-count-loop-20261012/identity.json.gz,0,json,compiler_sha256.types.so,51004937c8ea2c4d27e0a5e668b367e7d06cc98c5104330b3ae48de5e895b65f
+v-byte-count-loop-20261012/identity.json.gz,0,json,compiler_sha256.assembly.so,f84ee7f146a34203558a11f73ac361b36aa42b97c8605f209325c34da7c3f541
+v-byte-count-loop-20261012/identity.json.gz,0,json,compiler_sha256.memory.so,a504188e74143fe4f283f2807d436e52912400cafe671031949f3b2b6046cf0b
+v-byte-count-loop-20261012/identity.json.gz,0,json,compiler_sha256.roles,f4b50b698fa957dcabfeb558786ae513af47d76f36fd9f896e9d9d06642a577c
+v-byte-count-loop-20261012/identity.json.gz,0,json,new_koperations,0
+v-byte-count-loop-20261012/identity.json.gz,0,json,kernel_changes,0
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,.length,5
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv.length,7
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[0],opt-18
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[2],-load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[3],"-passes=ebpfos-koperation-bindings,verify"
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[4],.build/v-byte-count-loop-20261012/format.source.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[5],-o
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].argv[6],.build/v-byte-count-loop-20261012/format.bound.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[0].rc,0
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv.length,7
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[0],opt-18
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/assembly.so
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[3],"-passes=p-x86-lower,verify"
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[4],.build/v-byte-count-loop-20261012/format.bound.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[5],-o
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].argv[6],.build/v-byte-count-loop-20261012/format.assembly.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[1].rc,0
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv.length,7
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[0],opt-18
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/memory.so
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[4],.build/v-byte-count-loop-20261012/format.assembly.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[5],-o
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].argv[6],.build/v-byte-count-loop-20261012/format.memory.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[2].rc,0
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv.length,6
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[0],opt-18
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[2],"-passes=default<O2>,verify"
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[3],.build/v-byte-count-loop-20261012/format.memory.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[4],-o
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].argv[5],.build/v-byte-count-loop-20261012/format.optimized.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[3].rc,0
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv.length,7
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[0],opt-18
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[4],.build/v-byte-count-loop-20261012/format.optimized.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[5],-o
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].argv[6],.build/v-byte-count-loop-20261012/format.late-types.bc
+v-byte-count-loop-20261012/format-pipeline-commands.json.gz,0,json,[4].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,.length,6
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].label,source
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv.length,10
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[0],clang-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[1],-O2
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[2],-g
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[3],-fno-delete-null-pointer-checks
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[4],-DBUFFER_NUMERIC_OUTPUT=1
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[5],-emit-llvm
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[6],-c
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[7],experiments/v-verifier/buffer-mov-control.c
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[8],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].argv[9],.build/v-byte-count-loop-20261012/control.source.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[0].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].label,bind
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv.length,7
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[0],opt-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,verify"
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[4],.build/v-byte-count-loop-20261012/control.source.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[5],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].argv[6],.build/v-byte-count-loop-20261012/control.bound.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[1].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].label,asm
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv.length,7
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[0],opt-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/assembly.so
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[3],"-passes=p-x86-lower,verify"
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[4],.build/v-byte-count-loop-20261012/control.bound.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[5],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].argv[6],.build/v-byte-count-loop-20261012/control.asm.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[2].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].label,windows
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv.length,7
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[0],opt-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/memory.so
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[4],.build/v-byte-count-loop-20261012/control.asm.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[5],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].argv[6],.build/v-byte-count-loop-20261012/control.windows.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[3].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].label,optimize
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv.length,6
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[0],opt-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[2],"-passes=default<O2>,verify"
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[3],.build/v-byte-count-loop-20261012/control.windows.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[4],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].argv[5],.build/v-byte-count-loop-20261012/control.lower.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[4].rc,0
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].label,types
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv.length,7
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[0],opt-18
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=.build/v-byte-count-loop-20261012/types.so
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[4],.build/v-byte-count-loop-20261012/control.lower.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[5],-o
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].argv[6],.build/v-byte-count-loop-20261012/control.bpf.bc
+v-byte-count-loop-20261012/control-commands.json.gz,0,json,[5].rc,0
+v-byte-count-loop-20261012/control-types.log.gz,1,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,call_parameters,3
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,container_relations,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,field_accesses,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,forward_enums,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,global_storage_roots,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,import_prototypes,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,pointer_values,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,prototypes,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,read_chain_loads,1
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-byte-count-loop-20261012/control-types.log.gz,1,json_log_field,user_address_copies,0
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,.length,2
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].id,20772
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].function,number
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].compiled,true
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].compiler_stage,compiled
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].compiler_message,
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].instructions,433
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].admitted,false
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].verification,pending
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].shared_state_external,true
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[0].input_ir_hash,ce2affd2b733a14246651978e2008970ec0cf1850fc337754ec048bf04470d70
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].id,20806
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].function,special_hex_number
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].compiled,true
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].compiler_stage,compiled
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].compiler_message,
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].instructions,14
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].admitted,false
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].verification,pending
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].shared_state_external,true
+v-byte-count-loop-20261012/wk-rows.json.gz,0,json,[1].input_ir_hash,c130c7a8ba35fc5b8a1d2cf4f9e65d46aaf4083c8dac2ca08d46cd9c73715811
+v-byte-count-loop-20261012.tar.gz:artifact-counts,0,json,regular_files,64
+v-byte-count-loop-20261012.tar.gz:artifact-counts,0,json,member_bytes,21893870
+v-byte-count-loop-20261012.tar.gz:artifact-counts,0,json,extensions..gz,64

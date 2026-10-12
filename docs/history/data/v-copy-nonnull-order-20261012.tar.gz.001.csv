@@ -1,0 +1,1507 @@
+member,line_in_preview,record,key,value
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,rows,29
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,columns.length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,columns[0],column_1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,columns[1],column_2
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,columns[2],column_3
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,columns[3],column_4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,malformed_rows,0
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,header_recognized,false
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,preface.length,0
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,schema_known,false
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,schema_source,unknown
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,outcomes.length,0
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows.length,29
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[0].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[0][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[0][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[1].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[1][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[1][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[2].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[2][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[2][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[3].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[3][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[3][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[4].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[4][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[4][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[5].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[5][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[5][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[6].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[6][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[6][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[7].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[7][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[7][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[8].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[8][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[8][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[9].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[9][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[9][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[10].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[10][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[10][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[11].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[11][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[11][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[12].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[12][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[12][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[13].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[13][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[13][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[14].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[14][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[14][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[15].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[15][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[15][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[16].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[16][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[16][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[17].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[17][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[17][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[18].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[18][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[18][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[19].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[19][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[19][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[20].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[20][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[20][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[21].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[21][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[21][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[22].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[22][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[22][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[23].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[23][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[23][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[24].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[24][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[24][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[25].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[25][1],original
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[25][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[26].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[26][0],image-before-roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[26][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[26][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[26][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[27].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[27][0],image-after-roles
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[27][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[27][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[27][3],
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[28].length,4
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[28][0],image-null-caller
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[28][1],specialized
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[28][2],1
+v-copy-nonnull-order-20261012/role-controls.csv.gz,0,json,small_rows[28][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,rows,29
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,columns.length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,columns[0],column_1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,columns[1],column_2
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,columns[2],column_3
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,columns[3],column_4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,malformed_rows,0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,header_recognized,false
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,preface.length,0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,schema_known,false
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,schema_source,unknown
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,outcomes.length,0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows.length,29
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[0].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[0][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[0][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[1].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[1][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[1][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[2].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[2][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[2][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[3].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[3][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[3][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[4].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[4][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[4][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[5].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[5][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[5][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[6].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[6][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[6][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[7].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[7][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[7][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[8].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[8][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[8][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[9].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[9][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[9][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[10].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[10][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[10][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[11].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[11][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[11][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[12].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[12][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[12][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[13].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[13][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[13][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[14].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[14][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[14][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[15].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[15][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[15][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[16].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[16][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[16][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[17].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[17][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[17][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[18].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[18][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[18][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[19].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[19][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[19][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[20].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[20][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[20][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[21].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[21][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[21][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[22].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[22][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[22][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[23].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[23][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[23][3],
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[24].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[24][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[24][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[25].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[25][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[25][2],1
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[26].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[26][0],image-before-roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[26][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[26][2],0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[26][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[27].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[27][0],image-after-roles
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[27][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[27][2],0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[27][3],unknown pointer role
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[28].length,4
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[28][0],image-null-caller
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[28][1],original
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[28][2],0
+v-copy-nonnull-order-20261012/initial-role-controls.csv.gz,0,json,small_rows[28][3],unknown pointer role
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,rows,29
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,columns.length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,columns[0],column_1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,columns[1],column_2
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,columns[2],column_3
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,columns[3],column_4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,malformed_rows,0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,header_recognized,false
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,preface.length,0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,schema_known,false
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,schema_source,unknown
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,outcomes.length,0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows.length,29
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[0].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[0][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[0][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[1].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[1][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[1][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[2].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[2][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[2][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[3].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[3][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[3][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[4].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[4][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[4][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[5].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[5][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[5][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[6].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[6][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[6][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[7].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[7][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[7][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[8].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[8][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[8][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[9].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[9][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[9][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[10].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[10][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[10][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[11].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[11][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[11][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[12].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[12][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[12][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[13].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[13][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[13][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[14].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[14][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[14][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[15].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[15][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[15][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[16].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[16][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[16][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[17].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[17][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[17][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[18].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[18][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[18][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[19].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[19][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[19][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[20].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[20][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[20][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[21].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[21][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[21][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[22].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[22][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[22][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[23].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[23][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[23][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[24].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[24][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[24][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[25].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[25][1],original
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[25][2],1
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[26].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[26][0],image-before-roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[26][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[26][2],0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[26][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[27].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[27][0],image-after-roles
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[27][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[27][2],0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[27][3],
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[28].length,4
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[28][0],image-null-caller
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[28][1],specialized
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[28][2],0
+v-copy-nonnull-order-20261012/before-direct-call-debug-role-controls.csv.gz,0,json,small_rows[28][3],
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,entry,copy_fixed_width
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,paired_cases,2048
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,differences,0
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,observation_start,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,observation_selector,false
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,writer_view,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,distinct_results.length,883
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,first_argument_range[0],0
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,vcpus,4
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,linker_map,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-copy-nullability-20261012/control.source.bc
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,bpf_unit,null
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.bpf.bc
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-copy-nonnull-order-20261012/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,.length,8
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/native.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/bpf.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/bpf.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/fixed.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/fixed.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/program.o
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/native.bc
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/native
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/bpf
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/native-initramfs.gz
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-copy-nonnull-order-20261012/differential/bpf-initramfs.gz
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-copy-nonnull-order-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-copy-nonnull-order-20261012/differential/stock-verifier.log.gz,14651,observation,text,processed 1637 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-copy-nonnull-order-20261012/differential/bpf-kvm.log.gz,12,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=423
+v-copy-nonnull-order-20261012/differential/bpf-kvm.log.gz,12,field,btf,13
+v-copy-nonnull-order-20261012/differential/bpf-kvm.log.gz,12,field,functions,2
+v-copy-nonnull-order-20261012/differential/bpf-kvm.log.gz,12,field,globals,2
+v-copy-nonnull-order-20261012/differential/bpf-kvm.log.gz,12,field,instructions,423
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,.length,3
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[0].recipe,"ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify"
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[0].revision,e61baa59baa3
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[1].recipe,"ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify"
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[1].revision,43d7c7600
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[2].recipe,"ebpfos-image-nonnull-source,ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify"
+v-copy-nonnull-order-20261012/frozen-recipes-readback.json.gz,0,json,[2].revision,current-hook
+v-copy-nonnull-order-20261012/frozen-recipes.log.gz,3,observation,text,Ran 11 tests in 0.164s
+v-copy-nonnull-order-20261012/frozen-recipes.log.gz,5,observation,text,OK
+v-copy-nonnull-order-20261012/differential.log.gz,1,observation,text,"{""entry"": ""copy_fixed_width"", ""paired_cases"": 2048, ""differences"": 0, ""distinct_results"": 883}"
+v-copy-nonnull-order-20261012/differential.log.gz,1,json_log_field,entry,copy_fixed_width
+v-copy-nonnull-order-20261012/differential.log.gz,1,json_log_field,paired_cases,2048
+v-copy-nonnull-order-20261012/differential.log.gz,1,json_log_field,differences,0
+v-copy-nonnull-order-20261012/differential.log.gz,1,json_log_field,distinct_results,883
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,admitted,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,btf,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closed_names.length,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closed_names[0],copy_from_kernel_nofault_allowed
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closed_names[1],desc_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closed_names[2],desc_read_finalized_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closed_names[3],do_no_restart_syscall
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,closure_complete,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,compiled,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,entries_executed,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,loader,f9eb519dcee5c2214b01db1eb2533463e86f5f54a2a5908637de8bc596b5d839
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms.length,23
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[0].function,copy_from_kernel_nofault_allowed
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[0].load_id,2547
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[0].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[1].function,do_no_restart_syscall
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[1].load_id,3241
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[1].raw_function,__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[1].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[1].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[2].function,desc_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[2].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[2].raw_function,__wk_btf_646573635f72656164
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[2].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[2].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[3].function,__ebpfos_read_64_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[3].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[3].raw_function,__wk_btf_5f5f656270666f735f726561645f36345f6138
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[3].subprogram,2
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[3].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[4].function,__ebpfos_read_32_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[4].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[4].raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6138
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[4].subprogram,3
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[4].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[5].function,__ebpfos_read_64_a8_volatile
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[5].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[5].raw_function,__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[5].subprogram,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[5].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[6].function,__ebpfos_read_8_a1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[6].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[6].raw_function,__wk_btf_5f5f656270666f735f726561645f385f6131
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[6].subprogram,5
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[6].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[7].function,__ebpfos_read_32_a4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[7].load_id,5291
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[7].raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6134
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[7].subprogram,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[7].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].function,get_data
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].instruction,42
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].load_id,5293
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].message,At subprogram exit the register R0 is not a scalar value (map_value)
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].raw_function,__wk_btf_6765745f64617461
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[8].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].function,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].instruction,35
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].load_id,5300
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].raw_function,__wk_btf_5f7072625f726561645f76616c6964
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[9].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[10].function,desc_read_finalized_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[10].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[10].raw_function,__wk_btf_646573635f726561645f66696e616c697a65645f736571
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[10].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[10].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[11].function,desc_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[11].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[11].raw_function,__wk_btf_646573635f72656164
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[11].subprogram,2
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[11].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[12].function,__ebpfos_read_64_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[12].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[12].raw_function,__wk_btf_5f5f656270666f735f726561645f36345f6138
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[12].subprogram,3
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[12].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[13].function,__ebpfos_read_32_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[13].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[13].raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6138
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[13].subprogram,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[13].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[14].function,__ebpfos_read_64_a8_volatile
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[14].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[14].raw_function,__wk_btf_5f5f656270666f735f726561645f36345f61385f766f6c6174696c65
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[14].subprogram,5
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[14].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[15].function,__ebpfos_read_8_a1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[15].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[15].raw_function,__wk_btf_5f5f656270666f735f726561645f385f6131
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[15].subprogram,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[15].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[16].function,__ebpfos_read_32_a4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[16].load_id,5301
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[16].raw_function,__wk_btf_5f5f656270666f735f726561645f33325f6134
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[16].subprogram,7
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[16].verdict,admitted
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].function,prb_next_reserve_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].instruction,65
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].load_id,5303
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].message,infinite loop detected at insn 66
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].raw_function,__wk_btf_7072625f6e6578745f726573657276655f736571
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[17].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].instruction,36
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].load_id,11038
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].message,Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[18].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].function,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].instruction,14
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].load_id,11514
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].message,R1 invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].raw_function,__wk_btf_5f5f6d6f645f7a6f6e655f706167655f7374617465
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[19].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].instruction,34
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].load_id,15345
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].message,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[20].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].function,memchr
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].instruction,28
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].load_id,20752
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].message,The sequence of 8193 jumps is too complex.
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].raw_function,__wk_btf_6d656d636872
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[21].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].function,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].instruction,24
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].load_id,20992
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].message,R1 type=scalar expected=fp
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].raw_function,__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,named_subprograms[22].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.blob_decode_executed,94
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.blob_decode_reused,20
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/abi.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/arg-packets.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/asm-files.so_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/assembly.so_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/bindings.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/bounds.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/clamp.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/compiled-calls_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/cttz.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/driver_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/fences.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/field-tool_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/field_authority_load_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/field_authority_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/identities.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/induction.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/kop-bindings.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/linker_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/loader_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/loop-counts.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/memory.so_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/offsets.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/result-codec_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/returns.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/rounded.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/roundtrips.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/scalar-switches.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/scaled.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/sections.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/subprograms.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/tables.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/types.so_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/units_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.build/wide-integers.so_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.function_prefix_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.function_prefix_saved_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.function_result_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.hubs/extraction_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/assembly_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/bindings_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/compiled-calls_reused,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/field-authority_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/prepare_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/prepared-inventory_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.image/source-names_executed,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.leaf_symbols_reused,7
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.link/codegen_reused,7
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.link/driver_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.link/source_executed,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/assembly-requirements_executed,19
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/assembly_executed,19
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/codegen_executed,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/codegen_reused,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/idioms_executed,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/idioms_reused,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/memory-lowering_executed,19
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/optimize_executed,19
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/refine_executed,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/refine_reused,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.lower/types_executed,19
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.preparation_failure_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.preparation_result_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,operations.stock_load_executed,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,parent,results/wk-20261012T115821Z
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.field_authority_sha256,94c18a93eca39e877465a81520298c2bb437b40dc8d25b5d949afe40f4da5ed5
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.guest_cpus,4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.guest_memory_mb,4096
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.guest_sysfs,mounted before loading
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.section_layout,ordinary BPF sections
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,protocol.verifier_log_level,2
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,required_real_units,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,revision,43d7c7600244eaef09f87e2d80cd5e061d1069d8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows.length,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.admitted,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.errno,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.failed_subprogram,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.global_root_verified,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.id,15345
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.input_ir_hash,fc5d9fe0b2adabe79d02d7b182e1b7c381ea1b4447566a962a4873b5fa7a5dc3
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.instructions,38
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.load_instructions,209
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.load_verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.load_verifier_instruction,34
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.load_verifier_message,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted.length,2
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[0],__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[1],_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.normalized_cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.instruction,34
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.load_id,15345
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.message,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_evidence.verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.rc,-13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts.length,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].instruction,34
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].message,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verdict_cache_key,8d68b932e00ce2233e651635dfb1e08eb9c83134298cb8568e63d948237f13d6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_instruction,34
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_log_bytes,28702
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_log_capacity,8388608
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_log_full,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].measurement.verifier_message,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].owner,P
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[0].reason,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.admitted,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.errno,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.failed_subprogram,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.global_root_verified,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.id,11038
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.input_ir_hash,b887e4a29ac0a5db4f9714fa32a1e41c1189b353fec41fb94978b4a45f902320
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.instructions,91
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.load_instructions,126
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.load_verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.load_verifier_instruction,36
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.load_verifier_message,Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted.length,3
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[0],copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[1],copy_from_kernel_nofault_allowed
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[2],do_no_restart_syscall
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.normalized_cause,pointer_provenance: Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.instruction,36
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.load_id,11038
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.message,Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_evidence.verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.rc,-13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts.length,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].instruction,36
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].message,Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts[0].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verdict_cache_key,65df40633454fa9870bc7d22d1a34b87620f7b3b8d3415758bc4264386df8c7b
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_instruction,36
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_log_bytes,20094
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_log_capacity,8388608
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_log_full,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].measurement.verifier_message,Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].owner,V (U storage)
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[1].reason,pointer_provenance: Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.call_sites,79
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.complete,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.entry,__ebpfos_bound_apic_call_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.key,__SCK__apic_call_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.null_target,null
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.nullable,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.prototype,4182
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.targets.length,211
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown.length,11
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[0],cyclic_or_deep_value_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[1],memory_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[2],mutable_memory
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[3],parameter_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[4],unassociated_key_memory_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[5],unassociated_update_sites
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[6],unattributed_memory_writes
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[7],unavailable_return_effect
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[8],unbounded_frozen_integer
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[9],unresolved_field_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].binding.unknown[10],unresolved_value
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].compiled,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].function,__ebpfos_bound_apic_call_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].own_body_verdict,not compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].owner,SC
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[2].reason,"binding unavailable: cyclic_or_deep_value_flow, memory_flow, mutable_memory, parameter_flow, unassociated_key_memory_write, unassociated_update_sites, unattributed_memory_writes, unavailable_return_effect, unbounded_frozen_integer, unresolved_field_write, unresolved_value"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.call_sites,65
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.complete,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.entry,__ebpfos_bound_apic_call_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.key,__SCK__apic_call_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.null_target,__ebpfos_null_apic_call_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.nullable,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.prototype,4180
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.targets.length,212
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown.length,11
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[0],cyclic_or_deep_value_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[1],memory_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[2],mutable_memory
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[3],parameter_flow
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[4],unassociated_key_memory_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[5],unassociated_update_sites
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[6],unattributed_memory_writes
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[7],unavailable_return_effect
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[8],unbounded_frozen_integer
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[9],unresolved_field_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].binding.unknown[10],unresolved_value
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].compiled,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].function,__ebpfos_bound_apic_call_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].own_body_verdict,not compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].owner,SC
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[3].reason,"binding unavailable: cyclic_or_deep_value_flow, memory_flow, mutable_memory, parameter_flow, unassociated_key_memory_write, unassociated_update_sites, unattributed_memory_writes, unavailable_return_effect, unbounded_frozen_integer, unresolved_field_write, unresolved_value"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].function,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.admitted,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.errno,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.failed_subprogram,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.function,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.global_root_verified,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.id,11514
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.input_ir_hash,0b8166ae2b5988df6fe4c738446155bbc1a169ebf0134b45b151a1d55a4abeba
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.instructions,45
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.load_instructions,56
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.load_verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.load_verifier_instruction,14
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.load_verifier_message,R1 invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.loaded_global_bodies_not_admitted.length,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.loaded_global_bodies_not_admitted[0],__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.normalized_cause,pointer_provenance: # invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.function,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.instruction,14
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.load_id,11514
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.message,R1 invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.raw_function,__wk_btf_5f5f6d6f645f7a6f6e655f706167655f7374617465
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_evidence.verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.rc,-13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts.length,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].function,__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].instruction,14
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].message,R1 invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f5f6d6f645f7a6f6e655f706167655f7374617465
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.subprogram_verdicts[0].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verdict_cache_key,c89fa53d2b89ec7ce17e32e06b4c6c8f668887c20854c0e48545cc5684ad5c3e
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_instruction,14
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_log_bytes,6926
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_log_capacity,8388608
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_log_full,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].measurement.verifier_message,R1 invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].owner,U
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[4].reason,pointer_provenance: # invalid mem access 'mem_or_null'
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].function,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.admitted,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.errno,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.failed_subprogram,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.function,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.global_root_verified,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.id,5300
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.input_ir_hash,ea9438461430abc7fc816999bfce0a49dfd2741a3bac769c7f3c97d74bb307c7
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.instructions,205
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.load_instructions,799
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.load_verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.load_verifier_instruction,35
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.load_verifier_message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted.length,13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[0],__ebpfos_read_32_a4
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[1],__ebpfos_read_32_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[2],__ebpfos_read_64_a8
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[3],__ebpfos_read_64_a8_volatile
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[4],__ebpfos_read_8_a1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[5],__ebpfos_read_8_a1.1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[6],_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[7],desc_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[8],desc_read_finalized_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[9],get_data
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[10],memchr
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[11],prb_first_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.loaded_global_bodies_not_admitted[12],prb_next_reserve_seq
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.normalized_cause,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.function,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.instruction,35
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.load_id,5300
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.raw_function,__wk_btf_5f7072625f726561645f76616c6964
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_evidence.verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.rc,-13
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts.length,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].function,_prb_read_valid
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].instruction,35
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f7072625f726561645f76616c6964
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.subprogram_verdicts[0].verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verdict_cache_key,f0bd8557ee07e454d2dc1bfca6041f3cdcf79bb5a7472a3a4bce583d6470f927
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_class,pointer_provenance
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_instruction,35
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_log_bytes,224785
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_log_capacity,8388608
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_log_full,false
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].measurement.verifier_message,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].own_body_verdict,rejected
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].owner,U
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,rows[5].reason,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names.length,6
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[0],_copy_from_user
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[1],copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[2],__ebpfos_bound_apic_call_read
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[3],__ebpfos_bound_apic_call_write
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[4],__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-result.json.gz,0,json,scope_names[5],_prb_read_valid
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,rows,1
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,columns.length,3
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,columns[0],column_1
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,columns[1],column_2
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,columns[2],column_3
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,malformed_rows,0
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,header_recognized,false
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,preface.length,0
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,schema_known,false
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,schema_source,unknown
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,outcomes.length,0
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,small_rows.length,1
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,small_rows[0].length,3
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,small_rows[0][0],actual-original
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,small_rows[0][1],1
+v-copy-nonnull-order-20261012/role-original.csv.gz,0,json,small_rows[0][2],
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,comparison_context,same image/BTF and hub population
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,current.closure_complete,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,current.compiled,4
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,current.own_body_admitted,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,delta.closure_complete,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,delta.compiled,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,delta.own_body_admitted,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,diagnostic_changes.__ebpfos_bound_apic_call_read.current,"binding unavailable: cyclic_or_deep_value_flow, memory_flow, mutable_memory, parameter_flow, unassociated_key_memory_write, unassociated_update_sites, unattributed_memory_writes, unavailable_return_effect, unbounded_frozen_integer, unresolved_field_write, unresolved_value"
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,diagnostic_changes.__ebpfos_bound_apic_call_read.previous,"binding unavailable: unassociated_update_sites, unattributed_memory_writes"
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,diagnostic_changes.__ebpfos_bound_apic_call_write.current,"binding unavailable: cyclic_or_deep_value_flow, memory_flow, mutable_memory, parameter_flow, unassociated_key_memory_write, unassociated_update_sites, unattributed_memory_writes, unavailable_return_effect, unbounded_frozen_integer, unresolved_field_write, unresolved_value"
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,diagnostic_changes.__ebpfos_bound_apic_call_write.previous,"binding unavailable: unassociated_update_sites, unattributed_memory_writes"
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs.length,6
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[0],__ebpfos_bound_apic_call_read
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[1],__ebpfos_bound_apic_call_write
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[2],__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[3],_copy_from_user
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[4],_prb_read_valid
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,matched_hubs[5],copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous.closure_complete,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous.compiled,4
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous.own_body_admitted,0
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous_btf,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous_image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+v-copy-nonnull-order-20261012/wk-hub-comparison.json.gz,0,json,previous_raw,results/wk-hubs-20261012T163236428240Z
+v-copy-nonnull-order-20261012/artifact-readback.json.gz,0,json,early_sha256,9ed9db04bb36124e4cb9eb1976d6f1fca1780092acf7f0b88c1d129c6c4e6e04
+v-copy-nonnull-order-20261012/artifact-readback.json.gz,0,json,final_early_output_identical_to_executed,true
+v-copy-nonnull-order-20261012/artifact-readback.json.gz,0,json,private_span_check,29 source/role controls; no new instructions
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,3,observation,text,"FAIL: test_ambiguous_or_absent_historical_recipe_refuses (test_hub_sources.AssemblyRecipes.test_ambiguous_or_absent_historical_recipe_refuses) (text=""argv=['-passes=ebpfos-asm-file-batch,verify', '-passes=other,ebpfos-asm-file-batch,verify']\n"")"
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,3,field,text,"""argv=['-passes=ebpfos-asm-file-batch,verify', '-passes=other,ebpfos-asm-file-batch,verify']\n"""
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,7,observation,text,"with self.subTest(text=text), self.assertRaisesRegex(ValueError,'unique assembly pass'):"
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,7,field,text,"text),"
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,8,observation,text,AssertionError: ValueError not raised
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,11,observation,text,Ran 11 tests in 0.168s
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,13,observation,text,FAILED (failures=1)
+v-copy-nonnull-order-20261012/frozen-recipes-initial.log.gz,13,field,failures,1)
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,revision,2b423619f1692982d409a1e3ed489ef3b07604a5
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,btf,e1ae31f3c8a29e7c2d5a8d3d74287d9720c51b549cf024efd16e7caed135885c
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,units,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,compiled,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,admitted,5
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,closures,4
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.blob_decode_executed,82
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.blob_decode_reused,9
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/abi.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/arg-packets.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/asm-files.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/assembly.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/bindings.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/bounds.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/clamp.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/compiled-calls_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/cttz.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/driver_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/fences.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/field-tool_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/field_authority_load_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/field_authority_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/identities.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/induction.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/kop-bindings.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/linker_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/loader_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/loop-counts.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/memory.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/offsets.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/result-codec_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/returns.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/rounded.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/roundtrips.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/scalar-switches.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/scaled.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/sections.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/subprograms.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/tables.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/types.so_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/units_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.build/wide-integers.so_reused,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.function_prefix_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.function_prefix_saved_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.function_result_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.hubs/extraction_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/assembly_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/bindings_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/compiled-calls_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/field-authority_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/prepare_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/prepared-inventory_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.image/source-names_executed,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.leaf_symbols_executed,2
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.leaf_symbols_reused,5
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.link/codegen_executed,7
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.link/driver_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.link/source_executed,6
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/assembly-requirements_executed,19
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/assembly_executed,19
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/codegen_executed,10
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/codegen_reused,9
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/idioms_executed,10
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/idioms_reused,9
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/memory-lowering_executed,19
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/optimize_executed,19
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/refine_executed,10
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/refine_reused,9
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.lower/types_executed,19
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.preparation_failure_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.preparation_result_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,operations.stock_load_executed,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.comparison_context,context or population transition
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.current.closure_complete,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.current.compiled,4
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.current.own_body_admitted,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.delta.closure_complete,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.delta.compiled,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.delta.own_body_admitted,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.diagnostic_changes._copy_from_user.current,later loaded-body barrier: other
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.diagnostic_changes._copy_from_user.previous,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first"
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.diagnostic_changes.copy_from_kernel_nofault.current,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.diagnostic_changes.copy_from_kernel_nofault.previous,pointer_provenance: Possibly NULL pointer passed to trusted arg0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs.length,6
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[0],__ebpfos_bound_apic_call_read
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[1],__ebpfos_bound_apic_call_write
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[2],__mod_zone_page_state
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[3],_copy_from_user
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[4],_prb_read_valid
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.matched_hubs[5],copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous.closure_complete,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous.compiled,4
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous.own_body_admitted,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous_btf,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous_image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.previous_raw,results/wk-hubs-20261012T165427492809Z
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.current.closure_complete,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.current.compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.current.own_body_admitted,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.previous.closure_complete,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.previous.compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,comparison.verdict_changes._copy_from_user.previous.own_body_admitted,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows.length,2
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.admitted,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.errno,13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.failed_subprogram,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.global_root_verified,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.id,15345
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.input_ir_hash,2f4f22f6a4d853c513a27c3e745000c79778f52aa0f360d175691dd13893a3c5
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.instructions,36
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.load_instructions,207
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.load_verifier_class,other
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.load_verifier_instruction,56
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.load_verifier_message,R1 type=scalar expected=fp
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted.length,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[0],__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.normalized_cause,null
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_evidence.function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_evidence.load_id,15345
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_evidence.raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_evidence.subprogram,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_evidence.verdict,admitted
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.own_body_verdict,admitted
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.rc,-13
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts.length,2
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].function,_copy_from_user
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].subprogram,1
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].verdict,admitted
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].function,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].instruction,56
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].message,R1 type=scalar expected=fp
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].raw_function,__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].subprogram,2
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.subprogram_verdicts[1].verdict,rejected
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verdict_cache_key,da792d277245f45e3605942975b9767c2d4c17282237537a23de4b14220e25e2
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verification,admitted
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_class,null
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_instruction,null
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_log_bytes,40420
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_log_capacity,8388608
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_log_full,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].measurement.verifier_message,
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].own_body_verdict,admitted
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].owner,P
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[0].reason,later loaded-body barrier: other
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.admitted,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.blocking_callees.length,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.compiled,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.compiler_message,
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.compiler_stage,compiled
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.errno,28
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.failed_subprogram,null
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.function,copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.global_functions,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.global_root_verified,false
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.id,11038
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.input_ir_hash,1e59eaee076748689bb78e9d951f46688519f0cdee63f8e4806bab3da488dd40
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.instructions,115
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.load_instructions,150
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.load_verification,verifier_failure
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.load_verifier_class,verifier_limit
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.load_verifier_instruction,47
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.load_verifier_message,The sequence of 8193 jumps is too complex.
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted.length,3
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[0],copy_from_kernel_nofault
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[1],copy_from_kernel_nofault_allowed
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[2],do_no_restart_syscall
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.normalized_cause,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.own_body_verdict,not_checked
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.rc,-28
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.shared_state_external,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.stage,load
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.stock_verifier_attempted,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.subprogram_verdicts.length,0
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verdict_cache_key,4319f4c976754f1e7cb2900a0bd341a352e05277da6ac9dfaea44d050d89272b
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verification,not_checked
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_class,load_entry
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_instruction,null
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_log_bytes,67108863
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_log_capacity,67108864
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_log_full,true
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].measurement.verifier_message,The sequence of 8193 jumps is too complex.
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].own_body_verdict,not checked
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].owner,V (U storage)
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,rows[1].reason,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nonnull-order-20261012/wk-new-guest-readback.json.gz,0,json,new_kvm_calls,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,call_parameters,1
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,container_relations,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,field_accesses,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,forward_enums,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,global_storage_roots,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,import_prototypes,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,pointer_values,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,prototypes,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,read_chain_loads,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-copy-nonnull-order-20261012/control-types.log.gz,1,json_log_field,user_address_copies,0
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,.length,5
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].label,control-bind
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv.length,6
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-mov-20261012/bindings.so
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-koperation-bindings,verify"
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.prepared.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[4],-o
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.bound.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[0].rc,0
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].label,control-asm
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv.length,6
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/assembly.so
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.bound.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[4],-o
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.asm.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[1].rc,0
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].label,control-windows
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv.length,7
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.asm.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[5],-o
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.windows.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[2].rc,0
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].label,control-optimize
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv.length,7
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[0],opt-18
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[3],"-passes=default<O2>,verify"
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.windows.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.lower.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[3].rc,0
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].label,control-types
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv.length,6
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[0],opt-18
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-contract-20261012/types.so
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[2],"-passes=ebpfos-btf-types,verify"
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.lower.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[4],-o
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nonnull-order-20261012/control.bpf.bc
+v-copy-nonnull-order-20261012/lower-commands.json.gz,0,json,[4].rc,0
+v-copy-nonnull-order-20261012.tar.gz:artifact-counts,0,json,regular_files,44
+v-copy-nonnull-order-20261012.tar.gz:artifact-counts,0,json,member_bytes,2712476
+v-copy-nonnull-order-20261012.tar.gz:artifact-counts,0,json,extensions..gz,44

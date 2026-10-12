@@ -1,0 +1,1051 @@
+member,line_in_preview,record,key,value
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,rows,26
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns.length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[0],column_1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[1],column_2
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[2],column_3
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,columns[3],column_4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,malformed_rows,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,header_recognized,false
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,preface.length,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,schema_known,false
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,schema_source,unknown
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,outcomes.length,0
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows.length,26
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][0],forward
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[0][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][0],reverse
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[1][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][0],cast
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[2][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][0],user-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[3][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][0],clamp-debug
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[4][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][0],readonly-destination
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[5][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][0],retained
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[6][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][0],other-count
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[7][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][0],mixed-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[8][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][0],unknown-phi
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[9][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][0],count-changed
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[10][3],kernel span count not forwarded unchanged
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][0],kernel-offset
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[11][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][0],conflicting-tags
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[12][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][0],typed-tags-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[13][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][0],nonempty-debug
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[14][3],unknown pointer role
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][0],missing-map
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[15][3],reduced argument count mismatch
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][0],formal-user-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[16][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][0],formal-domain-conflict
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[17][3],user role cannot erase imported domain or lifetime type
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][0],formal-typedef
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[18][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][0],checked-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[19][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][0],inferred-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[20][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][0],optimizer-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[21][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][0],guarded-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[22][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][0],formal-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][1],specialized
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[23][3],
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][0],user-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[24][3],conflicting source argument roles
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25].length,4
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][0],user-formal-nonnull
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][1],original
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][2],1
+v-copy-nullability-20261012/role-controls.csv.gz,0,json,small_rows[25][3],user address cannot inherit a pointer nonnull contract
+v-copy-nullability-20261012/sdk-build-commands.json.gz,0,json,.bpf.o.cmd,"cmd_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o := clang-18 -Wp,-MD,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/.bpf.o.d -Wp,-MT,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o -g -O2 -std=gnu89 -Wbad-function-cast -Wdeclaration-after-statement -Wformat-security -Wformat-y2k -Winit-self -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-system-headers -Wold-style-definition -Wpacked -Wredundant-decls -Wstrict-prototypes -Wswitch-default -Wswitch-enum -Wundef -Wwrite-strings -Wformat -Wno-type-limits -Wshadow -Wno-switch-enum -Werror -Wall -I/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/ -I/workspaces/repository/.build/u-image-nonnull/source/tools/include -I/workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi -I/workspaces/repository/.build/u-image-nonnull/source/tools/arch/x86/include -fvisibility=hidden -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D""BUILD_STR(s)=$(pound)s"" -c -o /workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o bpf.c
+
+source_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o := bpf.c
+
+deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o := \
+  /usr/include/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/features.h \
+  /usr/include/features-time64.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stddef.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_size_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_wchar_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_null.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
+  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/sys/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/alloca.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/string.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/strings.h \
+  /usr/include/memory.h \
+  /usr/include/unistd.h \
+  /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+  /usr/include/x86_64-linux-gnu/bits/environments.h \
+  /usr/include/x86_64-linux-gnu/bits/confname.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
+  /usr/include/x86_64-linux-gnu/asm/unistd.h \
+  /usr/include/x86_64-linux-gnu/asm/unistd_64.h \
+  /usr/include/errno.h \
+  /usr/include/x86_64-linux-gnu/bits/errno.h \
+  /usr/include/linux/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/../../../arch/x86/include/uapi/asm/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/errno-base.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/bpf.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/types.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdbool.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_ptrdiff_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_offsetof.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdint.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/asm/types.h \
+  /usr/include/asm-generic/types.h \
+  /usr/include/asm-generic/int-ll64.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/../../../arch/x86/include/uapi/asm/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/asm-generic/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/bitsperlong.h \
+  /usr/include/x86_64-linux-gnu/asm/posix_types.h \
+  /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
+  /usr/include/asm-generic/posix_types.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/bpf_common.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/filter.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/kernel.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdarg.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg___gnuc_va_list.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_list.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_arg.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg___va_copy.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_copy.h \
+  /usr/include/assert.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/build_bug.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler_types.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler-context-analysis.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler-gcc.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/math.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/panic.h \
+  /usr/include/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/byteswap.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/container_of.h \
+  /usr/lib/llvm-18/lib/clang/18/include/limits.h \
+  /usr/include/limits.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/linux/limits.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/sys/resource.h \
+  /usr/include/x86_64-linux-gnu/bits/resource.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_rusage.h \
+  bpf.h \
+  libbpf_common.h \
+  libbpf_version.h \
+  libbpf_legacy.h \
+  libbpf.h \
+  libbpf_internal.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/err.h \
+  /usr/include/fcntl.h \
+  /usr/include/x86_64-linux-gnu/bits/fcntl.h \
+  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
+  /usr/include/x86_64-linux-gnu/bits/stat.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
+  /usr/include/x86_64-linux-gnu/sys/syscall.h \
+  /usr/include/x86_64-linux-gnu/bits/syscall.h \
+  /usr/include/libelf.h \
+  /usr/include/elf.h \
+  relo_core.h \
+  btf.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/btf.h \
+
+/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o: $(deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o)
+
+$(deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/bpf.o):
+"
+v-copy-nullability-20261012/sdk-build-commands.json.gz,0,json,.libbpf.o.cmd,"cmd_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o := clang-18 -Wp,-MD,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/.libbpf.o.d -Wp,-MT,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o -g -O2 -std=gnu89 -Wbad-function-cast -Wdeclaration-after-statement -Wformat-security -Wformat-y2k -Winit-self -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-system-headers -Wold-style-definition -Wpacked -Wredundant-decls -Wstrict-prototypes -Wswitch-default -Wswitch-enum -Wundef -Wwrite-strings -Wformat -Wno-type-limits -Wshadow -Wno-switch-enum -Werror -Wall -I/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/ -I/workspaces/repository/.build/u-image-nonnull/source/tools/include -I/workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi -I/workspaces/repository/.build/u-image-nonnull/source/tools/arch/x86/include -fvisibility=hidden -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D""BUILD_STR(s)=$(pound)s"" -c -o /workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o libbpf.c
+
+source_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o := libbpf.c
+
+deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o := \
+  /usr/include/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/features.h \
+  /usr/include/features-time64.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stddef.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_size_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_wchar_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_null.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
+  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/sys/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/alloca.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/stdio.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdarg.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg___gnuc_va_list.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_list.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_arg.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg___va_copy.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stdarg_va_copy.h \
+  /usr/include/libgen.h \
+  /usr/lib/llvm-18/lib/clang/18/include/inttypes.h \
+  /usr/include/inttypes.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdint.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/lib/llvm-18/lib/clang/18/include/limits.h \
+  /usr/include/limits.h \
+  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+  /usr/include/linux/limits.h \
+  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/unistd.h \
+  /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+  /usr/include/x86_64-linux-gnu/bits/environments.h \
+  /usr/include/x86_64-linux-gnu/bits/confname.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
+  /usr/include/linux/close_range.h \
+  /usr/include/fcntl.h \
+  /usr/include/x86_64-linux-gnu/bits/fcntl.h \
+  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
+  /usr/include/linux/falloc.h \
+  /usr/include/x86_64-linux-gnu/bits/stat.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
+  /usr/include/errno.h \
+  /usr/include/x86_64-linux-gnu/bits/errno.h \
+  /usr/include/linux/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/../../../arch/x86/include/uapi/asm/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/errno.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/errno-base.h \
+  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
+  /usr/include/ctype.h \
+  /usr/include/x86_64-linux-gnu/asm/unistd.h \
+  /usr/include/x86_64-linux-gnu/asm/unistd_64.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/err.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler_types.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler-context-analysis.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/compiler-gcc.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/types.h \
+  /usr/lib/llvm-18/lib/clang/18/include/stdbool.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_ptrdiff_t.h \
+  /usr/lib/llvm-18/lib/clang/18/include/__stddef_offsetof.h \
+  /usr/include/x86_64-linux-gnu/asm/types.h \
+  /usr/include/asm-generic/types.h \
+  /usr/include/asm-generic/int-ll64.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/../../../arch/x86/include/uapi/asm/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/asm-generic/bitsperlong.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/bitsperlong.h \
+  /usr/include/x86_64-linux-gnu/asm/posix_types.h \
+  /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
+  /usr/include/asm-generic/posix_types.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/kernel.h \
+  /usr/include/assert.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/build_bug.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/math.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/panic.h \
+  /usr/include/byteswap.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/container_of.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/bpf.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/bpf_common.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/btf.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/filter.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/perf_event.h \
+  /usr/include/linux/ioctl.h \
+  /usr/include/x86_64-linux-gnu/asm/ioctl.h \
+  /usr/include/asm-generic/ioctl.h \
+  /usr/include/x86_64-linux-gnu/asm/byteorder.h \
+  /usr/include/linux/byteorder/little_endian.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/stddef.h \
+  /usr/include/linux/swab.h \
+  /usr/include/x86_64-linux-gnu/asm/swab.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/bpf_perf_event.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm/bpf_perf_event.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/bpf_perf_event.h \
+  /usr/include/linux/ptrace.h \
+  /usr/include/x86_64-linux-gnu/asm/ptrace.h \
+  /usr/include/x86_64-linux-gnu/asm/ptrace-abi.h \
+  /usr/include/x86_64-linux-gnu/asm/processor-flags.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/const.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/vdso/const.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/const.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/linux/ring_buffer.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/asm/barrier.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/asm/../../arch/x86/include/asm/barrier.h \
+  /usr/include/x86_64-linux-gnu/sys/epoll.h \
+  /usr/include/x86_64-linux-gnu/bits/epoll.h \
+  /usr/include/x86_64-linux-gnu/sys/ioctl.h \
+  /usr/include/x86_64-linux-gnu/bits/ioctls.h \
+  /usr/include/x86_64-linux-gnu/asm/ioctls.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/asm-generic/ioctls.h \
+  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
+  /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
+  /usr/include/x86_64-linux-gnu/sys/mman.h \
+  /usr/include/x86_64-linux-gnu/bits/mman.h \
+  /usr/include/x86_64-linux-gnu/bits/mman-map-flags-generic.h \
+  /usr/include/x86_64-linux-gnu/bits/mman-linux.h \
+  /usr/include/x86_64-linux-gnu/bits/mman-shared.h \
+  /usr/include/x86_64-linux-gnu/bits/mman_ext.h \
+  /usr/include/x86_64-linux-gnu/sys/stat.h \
+  /usr/include/x86_64-linux-gnu/bits/statx.h \
+  /workspaces/repository/.build/u-image-nonnull/source/tools/include/uapi/linux/stat.h \
+  /usr/include/x86_64-linux-gnu/bits/statx-generic.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_statx_timestamp.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_statx.h \
+  /usr/include/x86_64-linux-gnu/sys/vfs.h \
+  /usr/include/x86_64-linux-gnu/sys/statfs.h \
+  /usr/include/x86_64-linux-gnu/bits/statfs.h \
+  /usr/include/x86_64-linux-gnu/sys/utsname.h \
+  /usr/include/x86_64-linux-gnu/bits/utsname.h \
+  /usr/include/x86_64-linux-gnu/sys/resource.h \
+  /usr/include/x86_64-linux-gnu/bits/resource.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_rusage.h \
+  /usr/include/libelf.h \
+  /usr/include/elf.h \
+  /usr/include/gelf.h \
+  /usr/include/zlib.h \
+  /usr/include/zconf.h \
+  libbpf.h \
+  libbpf_common.h \
+  libbpf_version.h \
+  libbpf_legacy.h \
+  bpf.h \
+  btf.h \
+  libbpf_internal.h \
+  /usr/include/x86_64-linux-gnu/sys/syscall.h \
+  /usr/include/x86_64-linux-gnu/bits/syscall.h \
+  relo_core.h \
+  hashmap.h \
+  bpf_gen_internal.h \
+  zip.h \
+
+/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o: $(deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o)
+
+$(deps_/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/staticobjs/libbpf.o):
+"
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,entry,copy_fixed_width
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,paired_cases,2048
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,differences,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,observation_start,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,observation_selector,false
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,writer_view,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,distinct_results.length,883
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range[0],0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,vcpus,4
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,linker_map,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-copy-nullability-20261012/control.source.bc
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,bpf_unit,null
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-copy-nullability-20261012/control.bpf.bc
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-copy-nullability-20261012/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-copy-nullability-20261012/differential/fixed.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/differential/fixed.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/differential/program.o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native.bc
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-copy-nullability-20261012/differential/native-initramfs.gz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-copy-nullability-20261012/differential/bpf-initramfs.gz
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-copy-nullability-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-copy-nullability-20261012/differential/stock-verifier.log.gz,14651,observation,text,processed 1637 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=423
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,btf,13
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,functions,2
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,globals,2
+v-copy-nullability-20261012/differential/bpf-kvm.log.gz,13,field,instructions,423
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,admitted,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,btf,78e3ae73e635875fb05740638c742a99926146b76f4e6425d21fc6b2c9c5302d
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,closed_names.length,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,closed_names[0],copy_from_kernel_nofault_allowed
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,closed_names[1],do_no_restart_syscall
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,closure_complete,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,compiled,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,entries_executed,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,loader,d45a6a5e7079cbd6576e756d31007af7ee6b8b3ffee9ae4ce492234b4baf5920
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms.length,3
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[0].function,copy_from_kernel_nofault_allowed
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[0].load_id,2547
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[0].subprogram,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[0].verdict,admitted
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[1].function,do_no_restart_syscall
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[1].load_id,3241
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[1].raw_function,__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[1].subprogram,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[1].verdict,admitted
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].function,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].instruction,24
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].load_id,20984
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].message,R1 type=scalar expected=fp
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].raw_function,__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].subprogram,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,named_subprograms[2].verdict,rejected
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.blob_decode_executed,12
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/abi.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/arg-packets.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/asm-files.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/assembly.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/bindings.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/bounds.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/clamp.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/compiled-calls_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/cttz.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/driver_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/fences.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/field-tool_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/field_authority_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/field_authority_load_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/identities.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/induction.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/kop-bindings.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/linker_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/loader_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/loop-counts.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/memory.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/offsets.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/result-codec_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/returns.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/rounded.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/roundtrips.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/scalar-switches.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/scaled.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/sections.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/subprograms.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/tables.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/types.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/units_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.build/wide-integers.so_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.function_prefix_executed,5
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.function_prefix_saved_executed,5
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.function_result_executed,5
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.hubs/extraction_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/assembly_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/bindings_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/compiled-calls_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/field-authority_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/prepare_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/prepared-inventory_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.image/source-names_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.leaf_symbols_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.leaf_symbols_reused,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.link/codegen_executed,3
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.link/driver_executed,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.link/source_executed,1
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/assembly-requirements_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/assembly_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/codegen_executed,5
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/idioms_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/memory-lowering_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/optimize_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/refine_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.lower/types_executed,6
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.preparation_failure_executed,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.preparation_result_executed,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,operations.stock_load_executed,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,parent,results/wk-20261012T115821Z
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.field_authority_sha256,42ef2219dc0354f1a51c1eff215b1ca3784d0fb5e7249f6358b5a58265657761
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.guest_cpus,4
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.guest_memory_mb,4096
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.guest_sysfs,mounted before loading
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.section_layout,ordinary BPF sections
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,protocol.verifier_log_level,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,required_real_units,5
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,revision,314ce23d9b80758f78afff186d15b15710370660
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows.length,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].compiled,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].function,_copy_from_user
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.admitted,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.compiled,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.compiler_cause,assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.compiler_diagnostic,opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.compiler_message,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in _copy_from_user at line 2152604666
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.compiler_stage,assembly-requirements
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.function,_copy_from_user
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.id,15345
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.input_ir_hash,d5fff1911b2283f6c70e32bbce88d5ee1553f8b939463f91a4f67be265f64223
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.instructions,null
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.normalized_cause,assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.own_body_verdict,not_compiled
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.shared_state_external,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].measurement.verification,not_compiled
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].own_body_verdict,not compiled
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].owner,P
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[0].reason,assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].compiled,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].function,copy_from_kernel_nofault
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.admitted,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.blocking_callees.length,0
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.compiled,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.compiler_message,
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.compiler_stage,compiled
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.errno,28
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.failed_subprogram,null
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.function,copy_from_kernel_nofault
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.global_functions,0
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.global_root_verified,false
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.id,11038
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.input_ir_hash,350b17d34c761b0455ad495a4898f372192b99f2b1887faa8ad8d3d6e5f78ea3
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.instructions,115
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.load_instructions,150
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.load_verification,verifier_failure
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.load_verifier_class,verifier_limit
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.load_verifier_instruction,47
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.load_verifier_message,The sequence of 8193 jumps is too complex.
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted.length,3
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[0],copy_from_kernel_nofault
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[1],copy_from_kernel_nofault_allowed
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[2],do_no_restart_syscall
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.normalized_cause,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.own_body_verdict,not_checked
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.rc,-28
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.shared_state_external,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.stage,load
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.stock_verifier_attempted,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.subprogram_verdicts.length,0
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verdict_cache_key,1667701c6ff52c8145f94166a9f15185e2fd6b95d4292a93735e72740caae8c3
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verification,not_checked
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_class,load_entry
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_instruction,null
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_log_bytes,67108863
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_log_capacity,67108864
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_log_full,true
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].measurement.verifier_message,The sequence of 8193 jumps is too complex.
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].own_body_verdict,not checked
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].owner,V (U storage)
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,rows[1].reason,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,scope_names.length,2
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,scope_names[0],_copy_from_user
+v-copy-nullability-20261012/wk-scoped-result.json.gz,0,json,scope_names[1],copy_from_kernel_nofault
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,comparison_context,context or population transition
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,current.closure_complete,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,current.compiled,1
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,current.own_body_admitted,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,delta.closure_complete,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,delta.compiled,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,delta.own_body_admitted,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,diagnostic_changes.copy_from_kernel_nofault.current,verifier_limit: The sequence of # jumps is too complex.
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,diagnostic_changes.copy_from_kernel_nofault.previous,pointer_provenance: Possibly NULL pointer passed to trusted arg0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,matched_hubs.length,2
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,matched_hubs[0],_copy_from_user
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,matched_hubs[1],copy_from_kernel_nofault
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous.closure_complete,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous.compiled,1
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous.own_body_admitted,0
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous_btf,654be62fb9da4098a096731fa63134001e7373b35bc753944ffd1c79163e266c
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous_image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+v-copy-nullability-20261012/wk-scoped-hub-comparison.json.gz,0,json,previous_raw,results/wk-hubs-20261012T160501385187Z
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,6,observation,text,stock verdict cache: 0 reused; 4 need KVM
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,7,observation,text,KVM batch complete; admitted 2
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,observation,text,"hub scoped result {""scope_names"": [""_copy_from_user"", ""copy_from_kernel_nofault""], ""revision"": ""314ce23d9b80758f78afff186d15b15710370660"", ""parent"": ""results/wk-20261012T115821Z"", ""rows"": [{""function"": ""_copy_from_user"", ""compiled"": false, ""own_body_verdict"": ""not compiled"", ""reason"": ""assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX"", ""owner"": ""P"", ""measurement"": {""id"": 15345, ""function"": ""_copy_from_user"", ""compiled"": false, ""compiler_stage"": ""assembly-requirements"", ""compiler_message"": ""error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in _copy_from_user at line 2152604666"", ""instructions"": null, ""admitted"": false, ""verification"": ""not_compiled"", ""shared_state_external"": true, ""input_ir_hash"": ""d5fff1911b2283f6c70e32bbce88d5ee1553f8b939463f91a4f67be265f64223"", ""own_body_verdict"": ""not_compiled"", ""compiler_cause"": ""assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX"", ""compiler_diagnostic"": ""opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX"", ""normalized_cause"": ""assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX""}}, {""function"": ""copy_from_kernel_nofault"", ""compiled"": true, ""own_body_verdict"": ""not checked"", ""reason"": ""verifier_limit: The sequence of # jumps is too complex."", ""owner"": ""V (U storage)"", ""measurement"": {""id"": 11038, ""function"": ""copy_from_kernel_nofault"", ""compiled"": true, ""compiler_stage"": ""compiled"", ""compiler_message"": """", ""instructions"": 115, ""admitted"": false, ""verification"": ""not_checked"", ""shared_state_external"": true, ""input_ir_hash"": ""350b17d34c761b0455ad495a4898f372192b99f2b1887faa8ad8d3d6e5f78ea3"", ""own_body_verdict"": ""not_checked"", ""blocking_callees"": [], ""verdict_cache_key"": ""1667701c6ff52c8145f94166a9f15185e2fd6b95d4292a93735e72740caae8c3"", ""rc"": -28, ""errno"": 28, ""stage"": ""load"", ""load_instructions"": 150, ""global_functions"": 0, ""verifier_log_capacity"": 67108864, ""verifier_log_bytes"": 67108863, ""verifier_log_full"": true, ""global_root_verified"": false, ""stock_verifier_attempted"": true, ""verifier_message"": ""The sequence of 8193 jumps is too complex."", ""verifier_instruction"": null, ""verifier_class"": ""load_entry"", ""load_verification"": ""verifier_failure"", ""load_verifier_message"": ""The sequence of 8193 jumps is too complex."", ""load_verifier_instruction"": 47, ""load_verifier_class"": ""verifier_limit"", ""subprogram_verdicts"": [], ""failed_subprogram"": null, ""normalized_cause"": ""verifier_limit: The sequence of # jumps is too complex."", ""loaded_global_bodies_not_admitted"": [""copy_from_kernel_nofault"", ""copy_from_kernel_nofault_allowed"", ""do_no_restart_syscall""]}}], ""required_real_units"": 5, ""compiled"": 4, ""admitted"": 2, ""closure_complete"": 2, ""closed_names"": [""copy_from_kernel_nofault_allowed"", ""do_no_restart_syscall""], ""named_subprograms"": [{""function"": ""copy_from_kernel_nofault_allowed"", ""raw_function"": ""__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 2547}, {""function"": ""do_no_restart_syscall"", ""raw_function"": ""__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 3241}, {""function"": ""__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_"", ""raw_function"": ""__wk_btf_5f5f656270666f735f61736d5f726f6c655f7265705f6d6f76735f616c7465726e61746976655f735f6b77305f755f"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R1 type=scalar expected=fp"", ""instruction"": 24, ""load_id"": 20984}], ""operations"": {""build/sections.so_executed"": 1, ""build/clamp.so_executed"": 1, ""build/fences.so_executed"": 1, ""build/bindings.so_executed"": 1, ""build/kop-bindings.so_executed"": 1, ""build/assembly.so_executed"": 1, ""build/memory.so_executed"": 1, ""build/bounds.so_executed"": 1, ""build/cttz.so_executed"": 1, ""build/types.so_executed"": 1, ""build/abi.so_executed"": 1, ""build/arg-packets.so_executed"": 1, ""build/subprograms.so_executed"": 1, ""build/returns.so_executed"": 1, ""build/induction.so_executed"": 1, ""build/loop-counts.so_executed"": 1, ""build/offsets.so_executed"": 1, ""build/scaled.so_executed"": 1, ""build/rounded.so_executed"": 1, ""build/identities.so_executed"": 1, ""build/roundtrips.so_executed"": 1, ""build/tables.so_executed"": 1, ""build/scalar-switches.so_executed"": 1, ""build/wide-integers.so_executed"": 1, ""build/asm-files.so_executed"": 1, ""build/units_executed"": 1, ""build/driver_executed"": 1, ""build/field_authority_executed"": 1, ""build/field_authority_load_executed"": 1, ""build/loader_executed"": 1, ""build/field-tool_executed"": 1, ""build/result-codec_executed"": 1, ""build/compiled-calls_executed"": 1, ""build/linker_executed"": 1, ""image/assembly_executed"": 1, ""image/bindings_executed"": 1, ""image/prepare_executed"": 1, ""image/prepared-inventory_executed"": 1, ""hubs/extraction_executed"": 1, ""function_result_executed"": 5, ""function_prefix_executed"": 5, ""lower/idioms_executed"": 6, ""lower/assembly_executed"": 6, ""lower/optimize_executed"": 6, ""lower/memory-lowering_executed"": 6, ""function_prefix_saved_executed"": 5, ""lower/refine_executed"": 6, ""lower/types_executed"": 6, ""lower/assembly-requirements_executed"": 6, ""lower/codegen_executed"": 5, ""blob_decode_executed"": 12, ""image/compiled-calls_executed"": 1, ""image/source-names_executed"": 1, ""image/field-authority_executed"": 1, ""preparation_result_executed"": 4, ""leaf_symbols_executed"": 1, ""preparation_failure_executed"": 4, ""link/source_executed"": 1, ""link/driver_executed"": 4, ""link/codegen_executed"": 3, ""leaf_symbols_reused"": 2, ""stock_load_executed"": 4}, ""image"": ""537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6"", ""btf"": ""78e3ae73e635875fb05740638c742a99926146b76f4e6425d21fc6b2c9c5302d"", ""loader"": ""d45a6a5e7079cbd6576e756d31007af7ee6b8b3ffee9ae4ce492234b4baf5920"", ""protocol"": {""verifier_log_level"": 2, ""section_layout"": ""ordinary BPF sections"", ""guest_sysfs"": ""mounted before loading"", ""guest_cpus"": 4, ""guest_memory_mb"": 4096, ""field_authority_sha256"": ""42ef2219dc0354f1a51c1eff215b1ca3784d0fb5e7249f6358b5a58265657761""}, ""entries_executed"": false}"
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,opcode,MOV64ri;
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,opcode,MOV64ri;
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,opcode,MOV64ri;
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,opcode,MOV64ri;
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,opcode,MOV64ri;
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,type,scalar
+v-copy-nullability-20261012/wk-scoped-retry.log.gz,8,field,expected,"fp"","
+v-copy-nullability-20261012/diagnostic-controls.log.gz,3,observation,text,Ran 2 tests in 0.004s
+v-copy-nullability-20261012/diagnostic-controls.log.gz,5,observation,text,OK
+v-copy-nullability-20261012/publication-readback.json.gz,0,json,corrected_commit,0b0694975
+v-copy-nullability-20261012/publication-readback.json.gz,0,json,corrected_plan_diff,"diff --git a/docs/implementation.md b/docs/implementation.md
+index ba484b5f5..63d27f00a 100644
+--- a/docs/implementation.md
++++ b/docs/implementation.md
+@@ -69 +69 @@ after a newer image is verified. They are rebuildable from the committed kernel
+-| V | assistant B (model-6.1-sol) | Generic type rules, regressions first, core copy hubs first; WK owns whole-image measurement | [Copy register contracts/CSV](../experiments/v-verifier/REGISTER-COPY-20261012.md): integral cursor windows match 8,192 separate-native pairs; 19 role and 16 runtime-site controls pass. WK qualified scope briefly admits `_copy_from_user` own body; final same-image scope withdraws its emission/admission (-1/-1/0) because the actual runtime placeholder now refuses until its captured boot value is bound. No accepted copy-hub gain or closure. The complete directional callee still rejects scalar user MOV; nofault remains unmeasured at U jump complexity. V next: captured-cell initialization and user MOV/REP contracts with current-mm and fault-prefix obligations. Containing full run pending; no per-CPU changes. |
++| V | assistant B (model-6.1-sol) | Generic type rules, regressions first, core copy hubs first; WK owns whole-image measurement | [Copy nullability/CSV](../experiments/v-verifier/COPY-NULLABILITY-20261012.md): U’s checked nonnull facts compose with buffer size/read-only contracts and actual register roles; nullable callers retain separate variants. 26 role controls, the original source call and 2,048 separate-native copy pairs pass. The old nofault `no_diagnostic` is instruction 36, `Possibly NULL pointer passed to trusted arg0`, in an unsaturated log; reporting repair gives no admission gain. No fabricated annotations on open copy interfaces. WK’s [completed U-image scope/CSV](history/wk-runs/wk-hubs-20261012T160334333948Z.md) checks four real KVM loads: both hub gains remain zero; nofault entry hits 8,193-jump complexity and its named body is unmeasured. Guest context changed, so no isolated-rule attribution; containing full run pending. [Copy register contracts/CSV](../experiments/v-verifier/REGISTER-COPY-20261012.md): 8,192 separate-native pairs match; actual user-copy emission refuses the unbound boot-patched clamp until its captured value is bound. Nofault checked-window candidate remains unmeasured at U jump complexity. No accepted copy-hub gain or closure; user MOV/REP current-mm and fault-prefix contracts remain open. No per-CPU changes. |
+"
+v-copy-nullability-20261012/publication-readback.json.gz,0,json,original_commit,0ae0fe6f7
+v-copy-nullability-20261012/role-original.csv.gz,0,json,rows,1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns.length,3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[0],column_1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[1],column_2
+v-copy-nullability-20261012/role-original.csv.gz,0,json,columns[2],column_3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,malformed_rows,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,header_recognized,false
+v-copy-nullability-20261012/role-original.csv.gz,0,json,preface.length,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,schema_known,false
+v-copy-nullability-20261012/role-original.csv.gz,0,json,schema_source,unknown
+v-copy-nullability-20261012/role-original.csv.gz,0,json,outcomes.length,0
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows.length,1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0].length,3
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][0],actual-original
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][1],1
+v-copy-nullability-20261012/role-original.csv.gz,0,json,small_rows[0][2],
+v-copy-nullability-20261012/wk-scoped.log.gz,9,observation,text,if error:raise RuntimeError('scoped check incomplete (published): '+error)
+v-copy-nullability-20261012/wk-scoped.log.gz,11,observation,text,RuntimeError: scoped check incomplete (published): [Errno 2] No such file or directory: '/workspaces/repository/.build/u-image-nonnull/source/tools/lib/bpf/libbpf.a'
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,key,11c1e8110a84d46856deb2c779f319e9911a1f57c0f29fd6fb20e3be8a004d17
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.rc,-13
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.errno,13
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.stage,load
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.load_instructions,126
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.global_functions,0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_capacity,8388608
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_bytes,20094
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,meta.verifier_log_full,false
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,message,Possibly NULL pointer passed to trusted arg0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,instruction,36
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,category,pointer_provenance
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms.length,1
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].function,copy_from_kernel_nofault
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c74
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].subprogram,1
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].verdict,rejected
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].message,Possibly NULL pointer passed to trusted arg0
+v-copy-nullability-20261012/receipt-readback.json.gz,0,json,subprograms[0].instruction,36
+v-copy-nullability-20261012/control-types.log.gz,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,call_parameters,1
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,container_relations,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,field_accesses,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,forward_enums,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,global_storage_roots,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,import_prototypes,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,integer_pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,koperation_pointer_results,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,loop_pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,pointer_exchanges,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,pointer_values,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,prototypes,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,read_chain_loads,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,typed_object_parameters,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,unused_pointer_operands,0
+v-copy-nullability-20261012/control-types.log.gz,1,json_log_field,user_address_copies,0
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,archive,/workspaces/repository/.build/u-image-nonnull/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,archive_sha256,13b41463a6afff25d10dc79769d09b3ad63af38bdbf235928a51d8779277016c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,copied_canonical_inputs,false
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,field_access_symbol,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,pin,c51102437
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files.length,7
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].path,tools/lib/bpf/libbpf.c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[0].sha256,82d77a39487a5bba28ded080922bccc4a6dc75c6c0cbac81afce7fc6a159e0e1
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].path,tools/lib/bpf/libbpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[1].sha256,b5f6cd4a2c7d046210c137a384a06257012fcdaec05eae468700e1df7eea8c0b
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].path,tools/lib/bpf/bpf.c
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[2].sha256,525d0fb1dbed2509965baa949fb0d293d282c6a258fa919859cf8a2924aa8688
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].path,tools/lib/bpf/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[3].sha256,826d02e2e1f424d60d921940a6bcfe258c775ca3279fed1ca9e072ae5fabaa22
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].path,tools/lib/bpf/libbpf.map
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[4].sha256,1d4efb2b1887cee835b717244462d7aee73697bbfc49f96923164dee6c93b657
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].path,tools/include/uapi/linux/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[5].sha256,c477428b360c39957a97e5792afe4039ee13e93358fe2e7edb0294bc3fa1dcd8
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].matches_committed_pin,true
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].path,include/uapi/linux/bpf.h
+v-copy-nullability-20261012/sdk-readback.json.gz,0,json,source_files[6].sha256,a1de9211b0426047df85194f52deffa2f49c195470ac9158763c4f3669e4edc7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,.length,5
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].label,control-bind
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-mov-20261012/bindings.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-koperation-bindings,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.prepared.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.bound.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[0].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].label,control-asm
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/assembly.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[2],"-passes=p-x86-lower,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.bound.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.asm.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[1].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].label,control-windows
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv.length,7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/control.asm.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[5],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/control.windows.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[2].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].label,control-optimize
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv.length,7
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-copy-nullability-20261012/memory.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[3],"-passes=default<O2>,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-copy-nullability-20261012/control.windows.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[5],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-copy-nullability-20261012/control.lower.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[3].rc,0
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].label,control-types
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv.length,6
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[0],opt-18
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-contract-20261012/types.so
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[2],"-passes=ebpfos-btf-types,verify"
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-copy-nullability-20261012/control.lower.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[4],-o
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-copy-nullability-20261012/control.bpf.bc
+v-copy-nullability-20261012/lower-commands.json.gz,0,json,[4].rc,0
+v-copy-nullability-20261012.tar.gz:artifact-counts,0,json,regular_files,40
+v-copy-nullability-20261012.tar.gz:artifact-counts,0,json,member_bytes,3384360
+v-copy-nullability-20261012.tar.gz:artifact-counts,0,json,extensions..gz,40

@@ -1,0 +1,212 @@
+member,line_in_preview,record,key,value
+u-system-index-regression-20261012/assembly-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/plan/x86_ir_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/assembly.so""], ""rc"": 0}"
+u-system-index-regression-20261012/assembly-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/assembly-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/assembly-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DNATIVE_ORACLE"", ""-DINDEXED_ARITHMETIC_CONTROL"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-system-index-regression/differential/native.o"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/native""], ""rc"": 0}"
+u-system-index-regression-20261012/native-executor.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/baseline-bindings-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/baseline-kop-bindings.so""], ""rc"": 0}"
+u-system-index-regression-20261012/baseline-bindings-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/baseline-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/baseline-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/final-bindings-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so""], ""rc"": 0}"
+u-system-index-regression-20261012/final-bindings-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/final-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/final-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/rule-bindings-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so""], ""rc"": 0}"
+u-system-index-regression-20261012/rule-bindings-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/rule-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/rule-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/final-objects.json.gz,0,json,.length,3
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[0].source,core
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[0].bytes,243000
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[0].same_object,true
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[0].sha256,0bc227e98336b8c12c44cfba0818388540c40e28e3a410ce00092eb8490e2d6e
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[1].source,checked
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[1].bytes,9960
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[1].same_object,true
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[1].sha256,93dcae7e525d7dc8b109a6516bfa9bbf63c716b4441fe0957618eb13e5406424
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[2].source,unchecked
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[2].bytes,9912
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[2].same_object,true
+u-system-index-regression-20261012/final-objects.json.gz,0,json,[2].sha256,9759f64399efee8e5197b0a06e5d60ed99329f43b904b4a614b96fd62112a5b2
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,rc,-13
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,errno,13
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,stage,load
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,load_instructions,109
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,global_functions,0
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,verifier_log_capacity,8388608
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,verifier_log_bytes,27311
+u-system-index-regression-20261012/bpf-negative.json.gz,0,json,verifier_log_full,false
+u-system-index-regression-20261012/core-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/core/after/types.bc"", ""--entry"", ""account_system_index_time"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/core/load/source.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/core-driver.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/source-revision.json.gz,0,json,revision,57a4d8cc75141080321b92cca192a161f99d4430
+u-system-index-regression-20261012/source-revision.json.gz,0,json,paths.length,1
+u-system-index-regression-20261012/source-revision.json.gz,0,json,paths[0],tools/componentizer
+u-system-index-regression-20261012/source-revision.json.gz,0,json,selected_source,account_system_index_time
+u-system-index-regression-20261012/source-revision.json.gz,0,json,canonical_copied,false
+u-system-index-regression-20261012/checked-promote.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/checked-promote.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/checked-promote.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-system-index-regression-20261012/local-effect-compat.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-system-index-regression/local-effect-test""], ""rc"": 0}"
+u-system-index-regression-20261012/local-effect-compat.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/initial-checked-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_ARITHMETIC_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked-raw.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/initial-checked-source.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/core-core.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-system-index-regression-20261012/core-core.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-system-index-regression-20261012/core-core.log.gz,5,observation,text,libbpf: failed to load object '/core.o'
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv.length,16
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[1],-enable-kvm
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[2],-cpu
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[3],host
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[4],-smp
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[5],4
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[6],-m
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[7],1024
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[8],-kernel
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-gs-compare/private-image/arch/x86/boot/bzImage
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[10],-initrd
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-system-index-regression/guests/indexed-arithmetic-source-initramfs.gz
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[12],-append
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[14],-nographic
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,argv[15],-no-reboot
+u-system-index-regression-20261012/indexed-arithmetic-source-command.json.gz,0,json,image_sha256,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-system-index-regression-20261012/unchecked-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-system-index-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/load/fields"", ""--report"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/load/sites""], ""rc"": 0}"
+u-system-index-regression-20261012/unchecked-fields.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/unchecked-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_ARITHMETIC_CONTROL"", ""-DUNCHECKED_INDEXED_ARITHMETIC_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked-raw.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/unchecked-source.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv.length,16
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[1],-enable-kvm
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[2],-cpu
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[3],host
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[4],-smp
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[5],4
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[6],-m
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[7],1024
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[8],-kernel
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[10],-initrd
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-system-index-regression/core-guest/indexed-arithmetic-core-initramfs.gz
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[12],-append
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[14],-nographic
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,argv[15],-no-reboot
+u-system-index-regression-20261012/indexed-arithmetic-core-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-system-index-regression-20261012/checked-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-system-index-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/load/fields"", ""--report"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/load/sites""], ""rc"": 0}"
+u-system-index-regression-20261012/checked-fields.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/differential.json.gz,0,json,records,1024
+u-system-index-regression-20261012/differential.json.gz,0,json,differences,0
+u-system-index-regression-20261012/differential.json.gz,0,json,cpus,4
+u-system-index-regression-20261012/differential.json.gz,0,json,negative_rc,-13
+u-system-index-regression-20261012/differential.json.gz,0,json,annotations_added,0
+u-system-index-regression-20261012/differential.json.gz,0,json,private_image,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-system-index-regression-20261012/differential.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-system-index-regression-20261012/differential.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-system-index-regression-20261012/differential.json.gz,0,json,fixture,93dcae7e525d7dc8b109a6516bfa9bbf63c716b4441fe0957618eb13e5406424
+u-system-index-regression-20261012/differential.json.gz,0,json,original_body_executed,false
+u-system-index-regression-20261012/differential.json.gz,0,json,family_source_executed,true
+u-system-index-regression-20261012/core-pair.json.gz,0,json,.length,2
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[0].arm,before
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[0].stage,assembly-requirements
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[0].diagnostic,"error: unlowered x86 assembly: segmented opcode=ADD64mr; typed CPU/context storage binding required in account_system_index_time at line 2161435572
+"
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[1].arm,after
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[1].stage,compiled
+u-system-index-regression-20261012/core-pair.json.gz,0,json,[1].diagnostic,
+u-system-index-regression-20261012/checked-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/driver.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/checked-driver.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv.length,16
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[2],-cpu
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[3],host
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[4],-smp
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[5],4
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[6],-m
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[7],1024
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[8],-kernel
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[10],-initrd
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-system-index-regression/guests/indexed-arithmetic-native-initramfs.gz
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[12],-append
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[14],-nographic
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,argv[15],-no-reboot
+u-system-index-regression-20261012/indexed-arithmetic-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-system-index-regression-20261012/bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""-DINDEXED_ARITHMETIC_CONTROL"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority.o"", ""/workspaces/repository/.build/u-gs-compare/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/bpf""], ""rc"": 0}"
+u-system-index-regression-20261012/bpf-executor.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/bpf-negative.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-system-index-regression-20261012/bpf-negative.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-system-index-regression-20261012/bpf-negative.log.gz,5,observation,text,libbpf: failed to load object '/negative.o'
+u-system-index-regression-20261012/checked-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/driver.bc"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked/after/context.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/checked-context.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/final-host-arithmetic.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/host-verified""], ""rc"": 0}"
+u-system-index-regression-20261012/final-host-arithmetic.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/types-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/btf_type_pass.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/types.so""], ""rc"": 0}"
+u-system-index-regression-20261012/types-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/types-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/types-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/unchecked-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/types.bc"", ""--entry"", ""store_test"", ""--btf"", ""/workspaces/repository/.build/u-gs-compare/private-image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/driver.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/unchecked-driver.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,records,1024
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,differences,0
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,cpus,4
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,negative_rc,-13
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,source_body_executed,false
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,annotations_added,0
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,private_image,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-system-index-regression-20261012/differential-initial-summary.json.gz,0,json,fixture,93dcae7e525d7dc8b109a6516bfa9bbf63c716b4441fe0957618eb13e5406424
+u-system-index-regression-20261012/core-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-system-index-regression/products/field-tool"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/core/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-system-index-regression/core/load/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-system-index-regression/core/load/fields"", ""--report"", ""/workspaces/repository/.build/u-system-index-regression/core/load/sites""], ""rc"": 0}"
+u-system-index-regression-20261012/core-fields.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/unchecked-context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-gs-xadd/context-driver"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/driver.bc"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked/after/context.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/unchecked-context.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/checked-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O0"", ""-Xclang"", ""-disable-O0-optnone"", ""-g"", ""-DINDEXED_ARITHMETIC_CONTROL"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/percpu_store_source.c"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked-raw.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/checked-source.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/host-arithmetic.log.gz,1,observation,text,"{""argv"": [""python3"", ""/workspaces/repository/tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/host""], ""rc"": 0}"
+u-system-index-regression-20261012/host-arithmetic.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/core-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/units"", ""--input"", ""/workspaces/repository/.build/u-system-index-regression/unit/4681.bc"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/prepared"", ""--prepare""], ""rc"": 0}"
+u-system-index-regression-20261012/core-prepare.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/core-prepare.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-system-index-regression-20261012/core-prepare.log.gz,2,field,functions,0
+u-system-index-regression-20261012/core-prepare.log.gz,8,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+u-system-index-regression-20261012/core-prepare.log.gz,8,field,functions,0
+u-system-index-regression-20261012/core-prepare.log.gz,9,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=0
+u-system-index-regression-20261012/core-prepare.log.gz,9,field,functions,0
+u-system-index-regression-20261012/unchecked-promote.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/unchecked.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/unchecked-promote.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/unchecked-promote.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-system-index-regression-20261012/core-core.json.gz,0,json,rc,-22
+u-system-index-regression-20261012/core-core.json.gz,0,json,errno,22
+u-system-index-regression-20261012/core-core.json.gz,0,json,stage,load
+u-system-index-regression-20261012/core-core.json.gz,0,json,load_instructions,24
+u-system-index-regression-20261012/core-core.json.gz,0,json,global_functions,0
+u-system-index-regression-20261012/core-core.json.gz,0,json,verifier_log_capacity,8388608
+u-system-index-regression-20261012/core-core.json.gz,0,json,verifier_log_bytes,5457
+u-system-index-regression-20261012/core-core.json.gz,0,json,verifier_log_full,false
+u-system-index-regression-20261012/initial-checked-promote.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=sroa,mem2reg,verify"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked-raw.bc"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/differential/checked.bc""], ""rc"": 0}"
+u-system-index-regression-20261012/initial-checked-promote.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/initial-checked-promote.log.gz,1,field,passes,"sroa,mem2reg,verify"","
+u-system-index-regression-20261012/extract.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/units"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--out"", "".build/u-system-index-regression/unit"", ""--select-function"", ""account_system_index_time""], ""rc"": 0}"
+u-system-index-regression-20261012/extract.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/local-effect-compat-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/test_percpu_local_effects.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/local-effect-test""], ""rc"": 0}"
+u-system-index-regression-20261012/local-effect-compat-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/local-effect-compat-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/local-effect-compat-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/host-arithmetic-final.log.gz,1,observation,text,"{""argv"": [""python3"", ""tools/componentizer/idioms/test_percpu_arithmetic.py"", ""--plugin"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so"", ""--btf"", ""/workspaces/repository/.build/u-image-nonnull/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-system-index-regression/host-final""], ""rc"": 0}"
+u-system-index-regression-20261012/host-arithmetic-final.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/duplicate-bindings-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/koperation_bindings.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/kop-bindings.so""], ""rc"": 0}"
+u-system-index-regression-20261012/duplicate-bindings-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/duplicate-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/duplicate-bindings-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/field-tool-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/.build/u-system-index-regression/snapshot/tools/componentizer/idioms/field_write_table.cpp"", ""-l:libbpf.so.1"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-system-index-regression/products/field-tool""], ""rc"": 0}"
+u-system-index-regression-20261012/field-tool-build.log.gz,1,json_log_field,rc,0
+u-system-index-regression-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012/field-tool-build.log.gz,1,field,std,"c++17"","
+u-system-index-regression-20261012.tar.gz:artifact-counts,0,json,regular_files,151
+u-system-index-regression-20261012.tar.gz:artifact-counts,0,json,member_bytes,7571803
+u-system-index-regression-20261012.tar.gz:artifact-counts,0,json,extensions..gz,151

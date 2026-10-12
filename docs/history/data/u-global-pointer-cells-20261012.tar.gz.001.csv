@@ -1,0 +1,427 @@
+member,line_in_preview,record,key,value
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,.length,2
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[0].file,5291.bc
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[0].bytes,21440
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[0].sha256,5515d735eed84662db9c904f93eac0f40aa344e8f9a0c6a6e8ba67820cc48e3f
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[1].file,11501.bc
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[1].bytes,132916
+u-global-pointer-cells-20261012/selected-units.json.gz,0,json,[1].sha256,b3f3e46119bbdd2d1727c18042e33cfe647415cdee368c176cc28a28aeba14d9
+u-global-pointer-cells-20261012/before-control-review-source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-source-ssa.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-global-pointer-cells-20261012/ordinary-optimization.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=default<O2>"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/optimized.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/ordinary-optimization.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/ordinary-optimization.log.gz,1,field,passes,"default<O2>"","
+u-global-pointer-cells-20261012/before-control-review-diagnostic-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I."", "".build/u-global-pointer-cells/diagnostic.cpp"", ""-o"", "".build/u-global-pointer-cells/diagnostic""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-diagnostic-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/units-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/whole_kernel/batch_units.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/units""], ""rc"": 0}"
+u-global-pointer-cells-20261012/units-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/units-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/units-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,revision,2f4447144e1d
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,report,docs/history/wk-runs/wk-hubs-20261012T162536424299Z.md
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,selected_hub_delta,0/0/0
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,diagnostic_changes,0
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,isolated_attribution,false
+u-global-pointer-cells-20261012/wk-containing.json.gz,0,json,image,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
+u-global-pointer-cells-20261012/before-control-review-prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/prepare""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-prepare-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/contracts-compat-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/test_image_nonnull_contracts.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/test_contracts""], ""rc"": 0}"
+u-global-pointer-cells-20261012/contracts-compat-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/contracts-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/contracts-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/source-ssa.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-global-pointer-cells-20261012/before-control-review-native-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/native.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-native-source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/prepare"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-prepare.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/initial-source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/initial-source-ssa.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/initial-source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-global-pointer-cells-20261012/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-global-pointer-cells/native.o"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/native""], ""rc"": 0}"
+u-global-pointer-cells-20261012/native-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/native-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-load-fix-prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/prepare""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-load-fix-prepare-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-load-fix-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-load-fix-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/initial-prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/prepare""], ""rc"": 0}"
+u-global-pointer-cells-20261012/initial-prepare-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/initial-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/initial-prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-units-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/whole_kernel/batch_units.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/units""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-units-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-units-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-units-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-load-fix-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-load-fix-source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-reader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/idioms/image_nonnull_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/reader""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-reader-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-reader-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-reader-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,rows,6207
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns.length,9
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[0],column_1
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[1],column_2
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[2],column_3
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[3],column_4
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[4],column_5
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[5],column_6
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[6],column_7
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[7],column_8
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,columns[8],column_9
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,malformed_rows,0
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,header_recognized,false
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,preface.length,0
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,schema_known,false
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,schema_source,unknown
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,outcomes.length,0
+u-global-pointer-cells-20261012/canonical-cells.tsv.gz,0,json,small_rows.length,0
+u-global-pointer-cells-20261012/before-load-fix-source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-load-fix-source-ssa.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-load-fix-source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-global-pointer-cells-20261012/native-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/native.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/native-source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-ordinary-optimization.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=default<O2>"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/optimized.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-ordinary-optimization.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-ordinary-optimization.log.gz,1,field,passes,"default<O2>"","
+u-global-pointer-cells-20261012/before-control-review-execute-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/execute""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-execute-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-execute-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/diagnostic-run.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/diagnostic"", "".build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/diagnostic-run.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-DNATIVE"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-global-pointer-cells/native.o"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/native""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-native-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-native-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,rows,29820
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns.length,5
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns[0],function
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns[1],argument
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns[2],callers
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns[3],inferred_nonnull
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,columns[4],reason
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,malformed_rows,0
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,header_recognized,true
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,preface.length,0
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,schema_known,true
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,schema_source,named header
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,counts.reason.open-call-uses,9566
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,counts.reason.open-physical-callers,14488
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,counts.reason.unproved-caller,4953
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,counts.reason.all-callers-nonnull,813
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,outcomes.length,29820
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,outcomes.counts.reason.open-call-uses,9566
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,outcomes.counts.reason.open-physical-callers,14488
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,outcomes.counts.reason.unproved-caller,4953
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,outcomes.counts.reason.all-callers-nonnull,813
+u-global-pointer-cells-20261012/canonical-arguments.tsv.gz,0,json,small_rows.length,0
+u-global-pointer-cells-20261012/prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/prepare""], ""rc"": 0}"
+u-global-pointer-cells-20261012/prepare-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,observation,text,ASSEMBLY	templates=537	failed_templates=0	unresolved_transfers=1	references=11206	raw_code_templates=8	module_code_bytes=1	module_failed=0	module_diagnostics=0	open_exported_scope=1
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,templates,537
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,failed_templates,0
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,unresolved_transfers,1
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,references,11206
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,raw_code_templates,8
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,module_code_bytes,1
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,module_failed,0
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,module_diagnostics,0
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,2,field,open_exported_scope,1
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,observation,text,SUMMARY	functions=21482	pointer_arguments=29820	inferred=813	rounds=11	complete_image=1
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,field,functions,21482
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,field,pointer_arguments,29820
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,field,inferred,813
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,field,rounds,11
+u-global-pointer-cells-20261012/canonical-explanation.log.gz,25,field,complete_image,1
+u-global-pointer-cells-20261012/before-control-review-unoptimized-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/unoptimized.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-unoptimized-codegen.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-unoptimized-codegen.log.gz,1,field,mtriple,"bpf"","
+u-global-pointer-cells-20261012/before-control-review-unoptimized-codegen.log.gz,1,field,filetype,"obj"","
+u-global-pointer-cells-20261012/reader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/idioms/image_nonnull_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/reader""], ""rc"": 0}"
+u-global-pointer-cells-20261012/reader-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/core-extraction.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/units"", ""--input=.build/u-global-pointer-cells/core-units/linked.bc"", ""--out=.build/u-global-pointer-cells/selected-units"", ""--select-function=__mod_zone_page_state,_prb_read_valid""], ""rc"": 0}"
+u-global-pointer-cells-20261012/core-extraction.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/core-extraction.log.gz,1,field,input,".build/u-global-pointer-cells/core-units/linked.bc"","
+u-global-pointer-cells-20261012/core-extraction.log.gz,1,field,out,".build/u-global-pointer-cells/selected-units"","
+u-global-pointer-cells-20261012/core-extraction.log.gz,1,field,select-function,"__mod_zone_page_state,_prb_read_valid""],"
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-run.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/diagnostic"", "".build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-run.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/differential.json.gz,0,json,matches,2048
+u-global-pointer-cells-20261012/differential.json.gz,0,json,separate_native,true
+u-global-pointer-cells-20261012/units-scope-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""-I"", ""kernel/tools/include/uapi"", ""tools/componentizer/whole_kernel/batch_units.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/units""], ""rc"": 0}"
+u-global-pointer-cells-20261012/units-scope-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/units-scope-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/units-scope-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,analysis_commit,2f4447144
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,analysis_pushed,true
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retired.length,2
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retired[0].path,.build/u-global-pointer-cells/core-units/linked.bc
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retired[0].bytes,141008760
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retired[1].path,results/u-global-pointer-cells-20261012/prepared-linked.bc.gz
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retired[1].bytes,67538941
+u-global-pointer-cells-20261012/full-preparation-retirement.json.gz,0,json,retained,"two selected units, command logs, counts and hashes"
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv.length,16
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[2],-cpu
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[3],host
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[4],-smp
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[5],4
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[6],-m
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[7],1024
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[8],-kernel
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[10],-initrd
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-global-pointer-cells/guests/global-pointer-cells-candidate-initramfs.gz
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[12],-append
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[14],-nographic
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-global-pointer-cells-20261012/global-pointer-cells-candidate-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-global-pointer-cells-20261012/assembly-compat-test.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/test_assembly""], ""rc"": 0}"
+u-global-pointer-cells-20261012/assembly-compat-test.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-global-pointer-cells/optimized.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/fixture.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-codegen.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-codegen.log.gz,1,field,mtriple,"bpf"","
+u-global-pointer-cells-20261012/before-control-review-codegen.log.gz,1,field,filetype,"obj"","
+u-global-pointer-cells-20261012/execute-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-DRETURN_ONLY"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/execute""], ""rc"": 0}"
+u-global-pointer-cells-20261012/execute-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/execute-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/core-units.json.gz,0,json,.length,1
+u-global-pointer-cells-20261012/core-units.json.gz,0,json,[0].file,linked.bc
+u-global-pointer-cells-20261012/core-units.json.gz,0,json,[0].bytes,141008760
+u-global-pointer-cells-20261012/core-units.json.gz,0,json,[0].sha256,14644f16106e18fb1f9e5f77c685d7305565c015ebd0710263b8f60bfd0c7cd6
+u-global-pointer-cells-20261012/initial-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/prepare"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc""], ""rc"": 4}"
+u-global-pointer-cells-20261012/initial-prepare.log.gz,1,json_log_field,rc,4
+u-global-pointer-cells-20261012/unoptimized-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/unoptimized.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/unoptimized-codegen.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/unoptimized-codegen.log.gz,1,field,mtriple,"bpf"","
+u-global-pointer-cells-20261012/unoptimized-codegen.log.gz,1,field,filetype,"obj"","
+u-global-pointer-cells-20261012/assembly-compat-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/test_image_nonnull_assembly.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/test_assembly""], ""rc"": 0}"
+u-global-pointer-cells-20261012/assembly-compat-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/assembly-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/assembly-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/prepare"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/prepare.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv.length,9
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[0],.build/u-global-pointer-cells/reader
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[2],--complete-image
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[3],--global-pointer-cells
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[4],.build/u-global-pointer-cells/cells.tsv
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[5],--explain
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[6],__mod_zone_page_state
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[7],--explain
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,argv[8],_prb_read_valid
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,rc,0
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,wall_seconds,17.001150837168097
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,max_rss_kib,1372276
+u-global-pointer-cells-20261012/canonical-run.json.gz,0,json,header_sha256,f67168273e4520be8e43cd6fa13ed8b6209cff3e0b0dfafabf391818e64082f4
+u-global-pointer-cells-20261012/contracts-compat-test.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/test_contracts""], ""rc"": 0}"
+u-global-pointer-cells-20261012/contracts-compat-test.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/identities.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-global-pointer-cells-20261012/identities.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-global-pointer-cells-20261012/identities.json.gz,0,json,fixture,d5b2c9559bc15539f6023916243071385b80c5eedd4317b2228b842d2ed390d2
+u-global-pointer-cells-20261012/initial-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_global_cell_source.c"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/source.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/initial-source-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv.length,16
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[2],-cpu
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[3],host
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[4],-smp
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[5],4
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[6],-m
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[7],1024
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[8],-kernel
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[10],-initrd
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-global-pointer-cells/guests/global-pointer-cells-candidate-initramfs.gz
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[12],-append
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[14],-nographic
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-candidate-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-global-pointer-cells-20261012/selection-controls.log.gz,1,observation,text,"{""argv"": [""python3"", ""tools/componentizer/whole_kernel/test_batch_selection.py""], ""WK_UNITS"": ""/workspaces/repository/.build/u-global-pointer-cells/units"", ""rc"": 0}"
+u-global-pointer-cells-20261012/selection-controls.log.gz,1,json_log_field,WK_UNITS,/workspaces/repository/.build/u-global-pointer-cells/units
+u-global-pointer-cells-20261012/selection-controls.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/selection-controls.log.gz,4,observation,text,Ran 3 tests in 0.633s
+u-global-pointer-cells-20261012/selection-controls.log.gz,6,observation,text,OK
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,rows,2
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns.length,5
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns[0],id
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns[1],function
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns[2],callees
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns[3],indirect
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,columns[4],assembly
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,malformed_rows,0
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,header_recognized,true
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,preface.length,0
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,schema_known,true
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,schema_source,named header
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,outcomes.length,0
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows.length,2
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0].length,5
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0][0],5291
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0][1],_prb_read_valid
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0][2],"desc_read_finalized_seq,get_data,memchr,prb_first_seq,prb_next_reserve_seq"
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0][3],0
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[0][4],1
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1].length,5
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1][0],11501
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1][1],__mod_zone_page_state
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1][2],
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1][3],0
+u-global-pointer-cells-20261012/selected-functions.tsv.gz,0,json,small_rows[1][4],5
+u-global-pointer-cells-20261012/diagnostic-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I."", "".build/u-global-pointer-cells/diagnostic.cpp"", ""-o"", "".build/u-global-pointer-cells/diagnostic""], ""rc"": 0}"
+u-global-pointer-cells-20261012/diagnostic-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/arguments-compat-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/test_image_nonnull_arguments.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-global-pointer-cells/test_arguments""], ""rc"": 0}"
+u-global-pointer-cells-20261012/arguments-compat-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/arguments-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/arguments-compat-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv.length,16
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[2],-cpu
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[3],host
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[4],-smp
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[5],4
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[6],-m
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[7],1024
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[8],-kernel
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[10],-initrd
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-global-pointer-cells/guests/global-pointer-cells-native-initramfs.gz
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[12],-append
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[14],-nographic
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,argv[15],-no-reboot
+u-global-pointer-cells-20261012/before-control-review-global-pointer-cells-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv.length,16
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[2],-cpu
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[3],host
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[4],-smp
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[5],4
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[6],-m
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[7],1024
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[8],-kernel
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[10],-initrd
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-global-pointer-cells/guests/global-pointer-cells-native-initramfs.gz
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[12],-append
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[14],-nographic
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,argv[15],-no-reboot
+u-global-pointer-cells-20261012/global-pointer-cells-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-global-pointer-cells-20261012/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-global-pointer-cells/optimized.bc"", ""-o"", ""/workspaces/repository/.build/u-global-pointer-cells/fixture.o""], ""rc"": 0}"
+u-global-pointer-cells-20261012/codegen.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/codegen.log.gz,1,field,mtriple,"bpf"","
+u-global-pointer-cells-20261012/codegen.log.gz,1,field,filetype,"obj"","
+u-global-pointer-cells-20261012/before-load-fix-prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-global-pointer-cells/prepare"", ""/workspaces/repository/.build/u-global-pointer-cells/ssa.bc"", ""/workspaces/repository/.build/u-global-pointer-cells/contract.bc""], ""rc"": 4}"
+u-global-pointer-cells-20261012/before-load-fix-prepare.log.gz,1,json_log_field,rc,4
+u-global-pointer-cells-20261012/core-preparation.log.gz,4,repeated_observation,occurrences,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,4,repeated_observation,last_source_line,5
+u-global-pointer-cells-20261012/core-preparation.log.gz,6,repeated_observation,occurrences,9
+u-global-pointer-cells-20261012/core-preparation.log.gz,6,repeated_observation,last_source_line,22
+u-global-pointer-cells-20261012/core-preparation.log.gz,13,repeated_observation,occurrences,18
+u-global-pointer-cells-20261012/core-preparation.log.gz,13,repeated_observation,last_source_line,37
+u-global-pointer-cells-20261012/core-preparation.log.gz,16,repeated_observation,occurrences,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,16,repeated_observation,last_source_line,17
+u-global-pointer-cells-20261012/core-preparation.log.gz,18,repeated_observation,occurrences,3
+u-global-pointer-cells-20261012/core-preparation.log.gz,18,repeated_observation,last_source_line,20
+u-global-pointer-cells-20261012/core-preparation.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/units"", ""--input=/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--out=.build/u-global-pointer-cells/core-units"", ""--prepare"", ""--select-function=__mod_zone_page_state,_prb_read_valid""], ""rc"": 0}"
+u-global-pointer-cells-20261012/core-preparation.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/core-preparation.log.gz,1,field,input,"/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"","
+u-global-pointer-cells-20261012/core-preparation.log.gz,1,field,out,".build/u-global-pointer-cells/core-units"","
+u-global-pointer-cells-20261012/core-preparation.log.gz,1,field,select-function,"__mod_zone_page_state,_prb_read_valid""],"
+u-global-pointer-cells-20261012/core-preparation.log.gz,2,observation,text,IMPLICIT_INTEGER_RESULT_ABI functions=0
+u-global-pointer-cells-20261012/core-preparation.log.gz,2,field,functions,0
+u-global-pointer-cells-20261012/core-preparation.log.gz,3,observation,text,REGISTER_RESULT_INLINE tnum_mul
+u-global-pointer-cells-20261012/core-preparation.log.gz,4,observation,text,REGISTER_RESULT_INLINE fill_from_stack
+u-global-pointer-cells-20261012/core-preparation.log.gz,6,observation,text,REGISTER_RESULT_INLINE __arg_track_join
+u-global-pointer-cells-20261012/core-preparation.log.gz,13,observation,text,REGISTER_RESULT_INLINE arg_merge_offsets
+u-global-pointer-cells-20261012/core-preparation.log.gz,16,observation,text,REGISTER_RESULT_INLINE next_tgid
+u-global-pointer-cells-20261012/core-preparation.log.gz,18,observation,text,REGISTER_RESULT_INLINE format_decode
+u-global-pointer-cells-20261012/core-preparation.log.gz,38,observation,text,DIRECT_NATIVE_VARARGS_SPECIALIZATIONS functions=DIRECT_NATIVE_VARARGS panic -> __ebpfos_direct_varargs_panic calls=86
+u-global-pointer-cells-20261012/core-preparation.log.gz,38,field,functions,DIRECT_NATIVE_VARARGS
+u-global-pointer-cells-20261012/core-preparation.log.gz,38,field,calls,86
+u-global-pointer-cells-20261012/core-preparation.log.gz,166,observation,text,CURSOR_RESULT_CONTRACTS functions=CURSOR_RESULT_ABI ip6_string argument=0 bytes=41
+u-global-pointer-cells-20261012/core-preparation.log.gz,166,field,functions,CURSOR_RESULT_ABI
+u-global-pointer-cells-20261012/core-preparation.log.gz,166,field,argument,0
+u-global-pointer-cells-20261012/core-preparation.log.gz,166,field,bytes,41
+u-global-pointer-cells-20261012/core-preparation.log.gz,167,observation,text,CURSOR_RESULT_ABI put_dec_trunc8 argument=0 bytes=8
+u-global-pointer-cells-20261012/core-preparation.log.gz,167,field,argument,0
+u-global-pointer-cells-20261012/core-preparation.log.gz,167,field,bytes,8
+u-global-pointer-cells-20261012/core-preparation.log.gz,168,observation,text,CURSOR_RESULT_ABI put_dec_full8 argument=0 bytes=8
+u-global-pointer-cells-20261012/core-preparation.log.gz,168,field,argument,0
+u-global-pointer-cells-20261012/core-preparation.log.gz,168,field,bytes,8
+u-global-pointer-cells-20261012/core-preparation.log.gz,170,observation,text,FINITE_SYMBOL_RESULT_CONTRACTS functions=FINITE_SYMBOL_RESULT_ABI __intel_shared_reg_get_constraints choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,170,field,functions,FINITE_SYMBOL_RESULT_ABI
+u-global-pointer-cells-20261012/core-preparation.log.gz,170,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,171,observation,text,FINITE_SYMBOL_RESULT_ABI e820_type_to_string choices=9
+u-global-pointer-cells-20261012/core-preparation.log.gz,171,field,choices,9
+u-global-pointer-cells-20261012/core-preparation.log.gz,172,observation,text,FINITE_SYMBOL_RESULT_ABI __text_poke choices=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,172,field,choices,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,173,observation,text,FINITE_SYMBOL_RESULT_ABI cattr_name choices=7
+u-global-pointer-cells-20261012/core-preparation.log.gz,173,field,choices,7
+u-global-pointer-cells-20261012/core-preparation.log.gz,174,observation,text,FINITE_SYMBOL_RESULT_ABI mm_init choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,174,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,175,observation,text,FINITE_SYMBOL_RESULT_ABI ns_tree_from_type choices=9
+u-global-pointer-cells-20261012/core-preparation.log.gz,175,field,choices,9
+u-global-pointer-cells-20261012/core-preparation.log.gz,176,observation,text,FINITE_SYMBOL_RESULT_ABI rwsem_wake choices=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,176,field,choices,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,177,observation,text,FINITE_SYMBOL_RESULT_ABI move_iter choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,177,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,178,observation,text,FINITE_SYMBOL_RESULT_ABI t_probe_next choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,178,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,179,observation,text,FINITE_SYMBOL_RESULT_ABI t_func_next choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,179,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,180,observation,text,FINITE_SYMBOL_RESULT_ABI btf_field_type_name choices=14
+u-global-pointer-cells-20261012/core-preparation.log.gz,180,field,choices,14
+u-global-pointer-cells-20261012/core-preparation.log.gz,181,observation,text,FINITE_SYMBOL_RESULT_ABI scalar_reg_for_stack choices=3
+u-global-pointer-cells-20261012/core-preparation.log.gz,181,field,choices,3
+u-global-pointer-cells-20261012/core-preparation.log.gz,182,observation,text,FINITE_SYMBOL_RESULT_ABI core_relo_kind_str choices=14
+u-global-pointer-cells-20261012/core-preparation.log.gz,182,field,choices,14
+u-global-pointer-cells-20261012/core-preparation.log.gz,183,observation,text,FINITE_SYMBOL_RESULT_ABI try_get_uprobe choices=2
+u-global-pointer-cells-20261012/core-preparation.log.gz,183,field,choices,2
+u-global-pointer-cells-20261012/core-preparation.log.gz,1173,observation,text,ADDRESS_READ_COPIES trace_event_raw_event_bpf_xdp_link_attach_failed copies=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1173,field,copies,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1174,observation,text,ADDRESS_READ_ABI trace_event_raw_event_bpf_xdp_link_attach_failed arguments=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1174,field,arguments,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1175,observation,text,ADDRESS_READ_COPIES perf_trace_bpf_xdp_link_attach_failed copies=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1175,field,copies,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1176,observation,text,ADDRESS_READ_ABI perf_trace_bpf_xdp_link_attach_failed arguments=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,1176,field,arguments,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,3430,observation,text,ADDRESS_READ_COPIES __dev_probe_failed copies=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,3430,field,copies,1
+u-global-pointer-cells-20261012/core-preparation.log.gz,3431,observation,text,ADDRESS_READ_ABI __dev_probe_failed arguments=1
+u-global-pointer-cells-20261012/core-preparation.log.gz,3431,field,arguments,1
+u-global-pointer-cells-20261012/before-control-review-diagnostic-run.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/diagnostic"", "".build/u-global-pointer-cells/ssa.bc""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-control-review-diagnostic-run.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/arguments-compat-test.log.gz,1,observation,text,"{""argv"": ["".build/u-global-pointer-cells/test_arguments""], ""rc"": 0}"
+u-global-pointer-cells-20261012/arguments-compat-test.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I."", "".build/u-global-pointer-cells/diagnostic.cpp"", ""-o"", "".build/u-global-pointer-cells/diagnostic""], ""rc"": 0}"
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-build.log.gz,1,json_log_field,rc,0
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012/before-load-fix-diagnostic-build.log.gz,1,field,std,"c++17"","
+u-global-pointer-cells-20261012.tar.gz:artifact-counts,0,json,regular_files,79
+u-global-pointer-cells-20261012.tar.gz:artifact-counts,0,json,member_bytes,613963
+u-global-pointer-cells-20261012.tar.gz:artifact-counts,0,json,extensions..gz,79

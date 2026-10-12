@@ -1,0 +1,162 @@
+member,line_in_preview,record,key,value
+u-address-equality-20261012/assembly-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/test_image_nonnull_assembly.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-address-equality/test_assembly""], ""rc"": 0}"
+u-address-equality-20261012/assembly-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/assembly-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/assembly-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/wk-containing.json.gz,0,json,revision,a50c7c3eedf0
+u-address-equality-20261012/wk-containing.json.gz,0,json,contains_equality,true
+u-address-equality-20261012/wk-containing.json.gz,0,json,report,docs/history/wk-runs/wk-hubs-20261012T160501385187Z.md
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,rows,29820
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns.length,5
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns[0],function
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns[1],argument
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns[2],callers
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns[3],inferred_nonnull
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,columns[4],reason
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,malformed_rows,0
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,header_recognized,true
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,preface.length,0
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,schema_known,true
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,schema_source,named header
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,counts.reason.open-call-uses,9566
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,counts.reason.open-physical-callers,14488
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,counts.reason.unproved-caller,4953
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,counts.reason.all-callers-nonnull,813
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,outcomes.length,29820
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,outcomes.counts.reason.open-call-uses,9566
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,outcomes.counts.reason.open-physical-callers,14488
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,outcomes.counts.reason.unproved-caller,4953
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,outcomes.counts.reason.all-callers-nonnull,813
+u-address-equality-20261012/canonical-table.tsv.gz,0,json,small_rows.length,0
+u-address-equality-20261012/source-ssa.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=mem2reg"", ""/workspaces/repository/.build/u-address-equality/source.bc"", ""-o"", ""/workspaces/repository/.build/u-address-equality/ssa.bc""], ""rc"": 0}"
+u-address-equality-20261012/source-ssa.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/source-ssa.log.gz,1,field,passes,"mem2reg"","
+u-address-equality-20261012/native-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-address-equality/native.o"", ""-o"", ""/workspaces/repository/.build/u-address-equality/native""], ""rc"": 0}"
+u-address-equality-20261012/native-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/native-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/assembly-test.log.gz,1,observation,text,"{""argv"": ["".build/u-address-equality/test_assembly""], ""rc"": 0}"
+u-address-equality-20261012/assembly-test.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/contracts-test.log.gz,1,observation,text,"{""argv"": ["".build/u-address-equality/test_contracts""], ""rc"": 0}"
+u-address-equality-20261012/contracts-test.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/native-source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_address_equality_source.c"", ""-o"", ""/workspaces/repository/.build/u-address-equality/native.o""], ""rc"": 0}"
+u-address-equality-20261012/native-source-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/argument-equality-host-command.json.gz,0,json,argv.length,3
+u-address-equality-20261012/argument-equality-host-command.json.gz,0,json,argv[0],bash
+u-address-equality-20261012/argument-equality-host-command.json.gz,0,json,argv[1],-c
+u-address-equality-20261012/argument-equality-host-command.json.gz,0,json,argv[2],clang++-18 $(llvm-config-18 --cxxflags) -std=c++17 tools/componentizer/idioms/test_image_nonnull_arguments.cpp $(llvm-config-18 --ldflags --system-libs --libs core analysis asmparser) -o .build/u-image-nonnull/test_arguments && .build/u-image-nonnull/test_arguments
+u-address-equality-20261012/argument-equality-host-command.json.gz,0,json,rc,0
+u-address-equality-20261012/prepare-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_prepare.cpp"", ""-l:libbpf.so.1"", ""-o"", ""/workspaces/repository/.build/u-address-equality/prepare""], ""rc"": 0}"
+u-address-equality-20261012/prepare-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/prepare-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv.length,16
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[2],-cpu
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[3],host
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[4],-smp
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[5],4
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[6],-m
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[7],1024
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[8],-kernel
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[10],-initrd
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-address-equality/guests/address-equality-native-initramfs.gz
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[12],-append
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[14],-nographic
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,argv[15],-no-reboot
+u-address-equality-20261012/address-equality-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-address-equality-20261012/canonical-explanation.log.gz,1,observation,text,ASSEMBLY	templates=537	failed_templates=0	unresolved_transfers=1	references=11206	raw_code_templates=8	module_code_bytes=1	module_failed=0	module_diagnostics=0	open_exported_scope=1
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,templates,537
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,failed_templates,0
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,unresolved_transfers,1
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,references,11206
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,raw_code_templates,8
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,module_code_bytes,1
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,module_failed,0
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,module_diagnostics,0
+u-address-equality-20261012/canonical-explanation.log.gz,1,field,open_exported_scope,1
+u-address-equality-20261012/canonical-explanation.log.gz,24,observation,text,SUMMARY	functions=21482	pointer_arguments=29820	inferred=813	rounds=11	complete_image=1
+u-address-equality-20261012/canonical-explanation.log.gz,24,field,functions,21482
+u-address-equality-20261012/canonical-explanation.log.gz,24,field,pointer_arguments,29820
+u-address-equality-20261012/canonical-explanation.log.gz,24,field,inferred,813
+u-address-equality-20261012/canonical-explanation.log.gz,24,field,rounds,11
+u-address-equality-20261012/canonical-explanation.log.gz,24,field,complete_image,1
+u-address-equality-20261012/reader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/image_nonnull_table.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-address-equality/image-nonnull-table""], ""rc"": 0}"
+u-address-equality-20261012/reader-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/reader-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/prior-rule-fixture.log.gz,1,observation,text,"{""argv"": ["".build/u-image-nonnull/image-nonnull-table"", "".build/u-address-equality/ssa.bc"", ""--complete-image"", ""--explain"", ""read_counter""], ""rc"": 0}"
+u-address-equality-20261012/prior-rule-fixture.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,observation,text,ASSEMBLY	templates=0	failed_templates=0	unresolved_transfers=0	references=0	raw_code_templates=0	module_code_bytes=0	module_failed=0	module_diagnostics=0	open_exported_scope=0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,templates,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,failed_templates,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,unresolved_transfers,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,references,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,raw_code_templates,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,module_code_bytes,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,module_failed,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,module_diagnostics,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,5,field,open_exported_scope,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,observation,text,SUMMARY	functions=6	pointer_arguments=2	inferred=0	rounds=1	complete_image=1
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,field,functions,6
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,field,pointer_arguments,2
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,field,inferred,0
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,field,rounds,1
+u-address-equality-20261012/prior-rule-fixture.log.gz,6,field,complete_image,1
+u-address-equality-20261012/differential.json.gz,0,json,matches,2048
+u-address-equality-20261012/differential.json.gz,0,json,separate_native,true
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv.length,16
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[1],-enable-kvm
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[2],-cpu
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[3],host
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[4],-smp
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[5],4
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[6],-m
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[7],1024
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[8],-kernel
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[10],-initrd
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-address-equality/guests/address-equality-candidate-initramfs.gz
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[12],-append
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[14],-nographic
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,argv[15],-no-reboot
+u-address-equality-20261012/address-equality-candidate-command.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-address-equality-20261012/execute-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-std=c++17"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/image_nonnull_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/u-address-equality/execute""], ""rc"": 0}"
+u-address-equality-20261012/execute-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/execute-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/prepare.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-address-equality/prepare"", ""/workspaces/repository/.build/u-address-equality/ssa.bc"", ""/workspaces/repository/.build/u-address-equality/contract.bc""], ""rc"": 0}"
+u-address-equality-20261012/prepare.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv.length,9
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[0],.build/u-address-equality/image-nonnull-table
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[2],--complete-image
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[3],--explain
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[4],__mod_zone_page_state
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[5],--explain
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[6],_prb_read_valid
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[7],--explain
+u-address-equality-20261012/canonical-run.json.gz,0,json,argv[8],_copy_from_user
+u-address-equality-20261012/canonical-run.json.gz,0,json,rc,0
+u-address-equality-20261012/canonical-run.json.gz,0,json,wall_seconds,19.15274189412594
+u-address-equality-20261012/canonical-run.json.gz,0,json,max_rss_kib,1371992
+u-address-equality-20261012/canonical-run.json.gz,0,json,header_sha256,7eae32eb261ab35c5884e706affe3fc478707582d72f1c1cbcc3322dc76503bb
+u-address-equality-20261012/source-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-DBPF"", ""-O1"", ""-Xclang"", ""-disable-llvm-passes"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/image_address_equality_source.c"", ""-o"", ""/workspaces/repository/.build/u-address-equality/source.bc""], ""rc"": 0}"
+u-address-equality-20261012/source-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/identities.json.gz,0,json,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+u-address-equality-20261012/identities.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-address-equality-20261012/identities.json.gz,0,json,fixture,78be333df63e3881b04ab9cd17a0a5575db0d14413ca16e52834c1311f3d5e55
+u-address-equality-20261012/codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-filetype=obj"", ""/workspaces/repository/.build/u-address-equality/contract.bc"", ""-o"", ""/workspaces/repository/.build/u-address-equality/fixture.o""], ""rc"": 0}"
+u-address-equality-20261012/codegen.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/codegen.log.gz,1,field,mtriple,"bpf"","
+u-address-equality-20261012/codegen.log.gz,1,field,filetype,"obj"","
+u-address-equality-20261012/contracts-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-O2"", ""-I"", ""kernel/tools/lib"", ""-I"", ""kernel/tools/include"", ""tools/componentizer/idioms/test_image_nonnull_contracts.cpp"", ""-l:libbpf.so.1"", ""-o"", "".build/u-address-equality/test_contracts""], ""rc"": 0}"
+u-address-equality-20261012/contracts-build.log.gz,1,json_log_field,rc,0
+u-address-equality-20261012/contracts-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012/contracts-build.log.gz,1,field,std,"c++17"","
+u-address-equality-20261012.tar.gz:artifact-counts,0,json,regular_files,32
+u-address-equality-20261012.tar.gz:artifact-counts,0,json,member_bytes,377345
+u-address-equality-20261012.tar.gz:artifact-counts,0,json,extensions..gz,32
