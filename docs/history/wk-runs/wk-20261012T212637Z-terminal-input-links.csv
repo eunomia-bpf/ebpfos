@@ -1,0 +1,6 @@
+scope,metric,value,unit,raw_source
+published immutable subset,selected_terminal_rows,2615,observations,inventory.json.gz
+published immutable subset,selected_paths,5230,observations,inventory.json.gz
+published immutable subset,allocated_bytes,613355520,bytes,inventory.json.gz
+published immutable subset,disk_percent,84.3560663207832,observations,inventory.json.gz
+published immutable subset,state,selected; sharing pending,observations,inventory.json.gz
