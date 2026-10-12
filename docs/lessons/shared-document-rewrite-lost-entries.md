@@ -77,3 +77,5 @@ Search the exact `lessons/<slug>.md` target before adding a line. If it exists, 
 #### Related lessons
 
 [Index regeneration lost entries](shared-document-rewrite-lost-entries.md), [competing current claims](competing-current-claim-documents.md), [shared build races](shared-build-output-races.md).
+
+The P lane update in `927ef425c` retained the old Oracle cell when forming its row prefix, then appended the replacement, giving five cells under a four-column header. The next readback caught it; removing only the old cell restores the four-column row and preserves the current handoff. Evidence is the committed before/after `docs/implementation.md` diff. Count cells against the actual header before publishing a shared table edit; a one-line Git diff alone does not catch a duplicated cell.
