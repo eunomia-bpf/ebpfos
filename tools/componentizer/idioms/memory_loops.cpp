@@ -8,6 +8,7 @@
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 #include "atomic_retry_updates.h"
 #include "buffer_suffix_sets.h"
+#include "buffer_mov_windows.h"
 using namespace llvm;
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
   static bool needsLoop(Value *length) {
@@ -18,7 +19,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     return !constant || constant->getValue().ugt(128 * 8);
   }
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    unsigned suffixSets=ebpfos::lowerBufferSuffixSets(module);
+    unsigned suffixSets=ebpfos::lowerBufferMovWindows(module)+ebpfos::lowerBufferSuffixSets(module);
     unsigned atomicUpdates = 0;
     for (Function &function : module) {
       unsigned count = ebpfos::recoverAtomicRetryUpdates(function);

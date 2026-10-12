@@ -147,6 +147,11 @@ struct Bind : PassInfoMixin<Bind> {
     abis.emplace("fault_rep_movsb","u64(void*,u64,void*)");
     abis.emplace("fault_rep_movsq","u64(void*,u64,void*)");
     abis.emplace("buffer_stosb","u64(void*,u64,u64,u64,u64)");
+    for (unsigned bits:{8,16,32,64}) {
+      abis.emplace("buffer_fault_load"+std::to_string(bits),"u64(void*,u64,u64,u32*)");
+      abis.emplace("buffer_fault_load"+std::to_string(bits)+"_address_seed","u64(void*,u64,u64,u32*)");
+      abis.emplace("buffer_store"+std::to_string(bits),"u64(void*,u64,u64,u64)");
+    }
     abis.emplace("irq_restore_if","void(unsigned long*)");
     abis.emplace("user_access_open","u64()");
     abis.emplace("user_access_close","u64(void*)");

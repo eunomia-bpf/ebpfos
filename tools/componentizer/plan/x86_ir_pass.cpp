@@ -42,6 +42,7 @@
 #include "koperation_result.h"
 #include "koperation_emitter.h"
 #include "../idioms/buffer_suffix_sets.h"
+#include "../idioms/buffer_mov_windows.h"
 #include <cstdlib>
 #include <cstdio>
 #include <map>
@@ -1462,6 +1463,7 @@ struct Lower : PassInfoMixin<Lower> {
         ++changed;
       }
     }
+    changed += ebpfos::lowerBufferMovWindows(M);
     changed += ebpfos::lowerBufferSuffixSets(M);
     // A short dynamic memcpy can be expanded into guarded byte accesses.
     // The bound comes from the ordinary LLVM range analysis, so this keeps

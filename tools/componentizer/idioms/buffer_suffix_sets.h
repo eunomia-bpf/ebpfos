@@ -75,29 +75,7 @@ inline unsigned lowerBufferSuffixSets(llvm::Module &module) {
   for (Function &function:module) {
     auto *scope=function.getSubprogram();
     if (!scope)continue;
-    DenseMap<unsigned,unsigned> sizes;
-    auto inspect=[&](DILocalVariable *variable) {
-      if (variable->getScope()!=scope || !variable->getArg())return;
-      auto *annotations=variable->getAnnotations().get();
-      if (!annotations)return;
-      for (const MDOperand &operand:annotations->operands()) {
-        auto *annotation=dyn_cast_or_null<MDNode>(operand.get());
-        if (!annotation)continue;
-        if (annotation->getNumOperands()!=2)continue;
-        auto *kind=dyn_cast<MDString>(annotation->getOperand(0));
-        auto *value=dyn_cast<MDString>(annotation->getOperand(1));
-        if (!kind || kind->getString()!="btf_decl_tag" || !value)continue;
-        StringRef tag=value->getString();unsigned index;
-        if (tag.consume_front("arg:sz:") && !tag.getAsInteger(10,index))
-          sizes[variable->getArg()-1]=index;
-      }
-    };
-    for (DINode *node:scope->getRetainedNodes())
-      if (auto *variable=dyn_cast<DILocalVariable>(node))inspect(variable);
-    for (Instruction &instruction:instructions(function)) {
-      if (auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(debug->getVariable());
-      for (DPValue &debug:instruction.getDbgValueRange())inspect(debug.getVariable());
-    }
+    auto sizes=bufferSizeArguments(function);
     SmallVector<MemSetInst *,8> candidates;
     for (Instruction &instruction:instructions(function))
       if (auto *set=dyn_cast<MemSetInst>(&instruction);set && !set->isVolatile() &&

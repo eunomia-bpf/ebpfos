@@ -40,6 +40,18 @@ class UnsignedRemainingCountProof {
   static unsigned bits(llvm::Value *value) {
     return value->getType()->isIntegerTy() ? value->getType()->getIntegerBitWidth() : 0;
   }
+  // LLVM spells x-W both as sub x,W and add x,-W. The latter is
+  // decreasing only after the same unsigned no-underflow obligation.
+  static llvm::Value *negativeAdd(llvm::Value *value, uint64_t &amount) {
+    auto *op=llvm::dyn_cast<llvm::BinaryOperator>(value);
+    if (!op || op->getOpcode()!=llvm::Instruction::Add || !bits(value) || bits(value)>64)
+      return nullptr;
+    for (unsigned i=0;i<2;++i) if (auto *c=constant(op->getOperand(i));c && c->isNegative()) {
+      amount=(-c->getValue()).getZExtValue();
+      return op->getOperand(1-i);
+    }
+    return nullptr;
+  }
   // (x+A)&~(A-1) - x == A-(x&(A-1)), also across word wrap.
   // Unlike modular progress, its unsigned result is in [1,A].
   llvm::ConstantInt *alignmentStep(llvm::Value *value) {
@@ -90,9 +102,15 @@ class UnsignedRemainingCountProof {
         auto predicate=truth ? compare->getPredicate() : compare->getInversePredicate();
         for (unsigned i=0;i<2;++i)
           if (compare->getOperand(i)==value)
-            if (auto *c=constant(compare->getOperand(1-i));c &&
-                predicate==ICmpInst::ICMP_NE && c->getZExtValue()==minimum && minimum!=UINT64_MAX)
-              ++minimum;
+            if (auto *c=constant(compare->getOperand(1-i))) {
+              auto edgePredicate=i?CmpInst::getSwappedPredicate(predicate):predicate;
+              uint64_t bound=c->getZExtValue();
+              if (edgePredicate==ICmpInst::ICMP_UGE)minimum=std::max(minimum,bound);
+              if (edgePredicate==ICmpInst::ICMP_UGT && bound!=UINT64_MAX)
+                minimum=std::max(minimum,bound+1);
+              if (edgePredicate==ICmpInst::ICMP_NE && bound==minimum && minimum!=UINT64_MAX)
+                ++minimum;
+            }
       }
     }
     return minimum;
@@ -115,6 +133,11 @@ class UnsignedRemainingCountProof {
       lowerActive.erase(phi);return true;
     }
     if (auto *ext=dyn_cast<ZExtInst>(value)) return atLeast(ext->getOperand(0),minimum,context);
+    uint64_t decrement=0;
+    if (auto *source=negativeAdd(value,decrement))
+      if (minimum<=UINT64_MAX-decrement &&
+          minimum+decrement<=APInt::getMaxValue(bits(value)).getZExtValue())
+        return atLeast(source,minimum+decrement,context);
     if (auto *sub=dyn_cast<BinaryOperator>(value);sub && sub->getOpcode()==Instruction::Sub) {
       auto r=range(sub->getOperand(1),context).getUnsignedMax().getZExtValue();
       if (minimum<=UINT64_MAX-r && minimum+r<=APInt::getMaxValue(bits(value)).getZExtValue())
@@ -232,6 +255,11 @@ class UnsignedRemainingCountProof {
       return bounded(select->getTrueValue(),context) && bounded(select->getFalseValue(),context);
     if (auto *base=reconstructedBase(value)) return bounded(base,context);
     if (auto *call=repCall(value,1)) return bounded(call->getArgOperand(1),context);
+    uint64_t decrement=0;
+    if (auto *source=negativeAdd(value,decrement)) {
+      if (!atLeast(source,decrement,context)) return fail("negative add may underflow");
+      return bounded(source,context);
+    }
     auto *op=dyn_cast<BinaryOperator>(value);
     if (!op) return fail("unproved numeric leaf");
     switch (op->getOpcode()) {
@@ -285,6 +313,24 @@ public:
       }
     if (returned) refusal.clear();
     return returned;
+  }
+  // Point-wise source fact. This neither describes memory authority nor adds
+  // a runtime predicate. The remaining SSA value must exist at the access.
+  bool holdsAt(llvm::Value *remaining, llvm::Instruction *at, uint64_t minimum=0) {
+    work=0;refusal.clear();active.clear();lowerActive.clear();
+    if (!remaining || !at || at->getFunction()!=&function ||
+        input.getParent()!=&function || !input.getType()->isIntegerTy(64) ||
+        !remaining->getType()->isIntegerTy(64) ||
+        !dominators.isReachableFromEntry(at->getParent()))
+      return fail("requires reachable scalar u64 point");
+    if (auto *definition=llvm::dyn_cast<llvm::Instruction>(remaining))
+      if (definition==at || definition->getFunction()!=&function ||
+          !dominators.dominates(definition,at)) return fail("remaining unavailable at access");
+    if (auto *argument=llvm::dyn_cast<llvm::Argument>(remaining))
+      if (argument->getParent()!=&function) return fail("foreign remaining argument");
+    if (!bounded(remaining,{at})) return false;
+    if (!atLeast(remaining,minimum,{at})) return fail("unproved access lower bound");
+    refusal.clear();return true;
   }
   llvm::StringRef reason() const { return refusal; }
 };

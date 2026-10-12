@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Generic original-width copy; the native oracle retains the source assembly.
+typedef unsigned long word;
+typedef unsigned char byte;
+#ifndef BUFFER_ADDRESS_SEED
+#define BUFFER_ADDRESS_SEED 0
+#endif
+#define READ(bits, suffix, type, bytes) do { \
+ type value = BUFFER_ADDRESS_SEED ? (type)(word)from : 0; \
+ asm goto volatile("1: mov" suffix " %1,%0\n" \
+   ".pushsection __ex_table,\"aM\",@progbits,12\n.balign 4\n" \
+   ".long 1b - .\n.long %l[fault] - .\n.long 3\n.popsection\n" \
+   : "+r"(value) : "m"(*(const type *)from) : "memory" : fault); \
+ __builtin_memcpy(to, &value, bytes); \
+ to += bytes; from += bytes; left -= bytes; \
+} while (0)
+__attribute__((noinline)) word copy_fixed_width(void *destination, const void *source, word size)
+{
+ if (size > 64) return ~0UL;
+ byte *to = destination; const byte *from = source; word left = size;
+ while (left >= 8) READ(64, "q", word, 8);
+ if (left >= 4) READ(32, "l", unsigned, 4);
+ if (left >= 2) READ(16, "w", unsigned short, 2);
+ if (left) READ(8, "b", byte, 1);
+ return left;
+fault:
+ return 1;
+}
+#undef READ
+struct request { word argument[5], result; };
+__attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
+{
+ byte source[80], destination[80];
+#pragma clang loop unroll(full)
+ for (unsigned i = 0; i < 80; ++i) {
+  source[i] = (byte)(r->argument[1] + i * 17);
+  destination[i] = (byte)(0xa5 ^ (i * 13));
+ }
+ word size = r->argument[0] % 65;
+ word result;
+ if (r->argument[2] & 1)
+  result = copy_fixed_width(destination + 1, destination, size);
+ else if (r->argument[3] & 1)
+  result = copy_fixed_width(destination + 3, source + 1, size);
+ else result = copy_fixed_width(destination, source, size);
+ word empty = copy_fixed_width((void *)0, (const void *)0, 0);
+ word complete = 0;
+#pragma clang loop unroll(disable)
+ for (unsigned i = 0; i < 80; ++i) complete = (complete * 131) ^ destination[i];
+ r->argument[0] = result;
+ r->argument[1] = complete;
+ r->argument[2] = empty;
+ r->argument[3] = destination[79];
+ r->argument[4] = size;
+ r->result = result ^ complete;
+ return 0;
+}
+char control_license[] __attribute__((section("license"))) = "GPL";

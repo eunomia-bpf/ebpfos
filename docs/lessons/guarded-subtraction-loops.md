@@ -66,3 +66,7 @@ leaves its verification problem. A checked all-caller nonzero fact or faithful
 continuation still needs compiler work; this diagnostic caller supplies
 neither an all-image fact nor WK gain. No product pass, verifier rule, BPF
 execution or timing result is changed by the prototype.
+
+## Fixed-width cursor recurrence, 2026-10-12
+
+[Fixed-width windows/CSV](../../experiments/v-verifier/BUFFER-MOV-20261012.md) separates modular cursor conservation from unsigned remaining-count bounds at each access. LLVM spells guarded decrements as add-negative; both spellings need a no-underflow proof. A prior upper bound changed LVI’s cyclic range and lost the lower bound in the generic control. Reading the actual unsigned branch edge restores that fact without assuming a range. Three capped controls retain the positive eight-byte step while rejecting matching nine-byte underflow and a weak guard. Twenty-six cursor and twenty-nine numeric expectations pass; no verifier range, loop cap or termination fact is added.
