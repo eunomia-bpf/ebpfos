@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "6d36585a98b65772ed8dec072388a332de7bf47a7c61765353319abf3f5f0c92",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T144332290778Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -37,6 +40,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "40b04a6455f4115f724e6f35922c6f244b64de3a1941334bb0e0df279868a4e9",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -76,6 +81,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "71c40655215548704981a2665fb4d505af5bad79bd85c2f314bb7b3f93105782",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T144332290778Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -110,6 +118,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "134bf5c20ebd833dd4f7b2a0f654800acb23f8c21d14994b1644b44ba9f0ecb5",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -200,6 +210,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "6774ddcea2f5998614c0640383444216329b4af823c0970efda81d2cd72628d9",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T144332290778Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -271,6 +284,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "9ff5a5fb1c63d5542c06dcc3753eb2a634edae8cc6041addbc890f8a91e9c54c",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T144332290778Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -313,6 +329,8 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
+        "preparation_cache_key": "adf98e3ec00dfae9d06137d84afe2b1426bb6bd6c8ea0f4b29f4b8220dff8027",
+        "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
         "stage": "load",
@@ -347,6 +365,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T144332290778Z",
-  "note": "Pushed rules `cc293ca3a28b`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T144332290778Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T145812432834Z",
+  "note": "Pushed rules `ca5cdda39c14`; verifier image `5685a9928bbe`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T145812432834Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
