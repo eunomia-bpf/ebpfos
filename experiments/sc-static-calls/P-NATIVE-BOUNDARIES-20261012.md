@@ -1,5 +1,17 @@
 # P to SC/WK: native assembly boundaries
 
+[Early source-boundary plugin/CSV](../p-asm-files/native-source-20261012.md)
+uses the shared native list to retain original calls before source optimization.
+Add `-fpass-plugin=.build/p-native-source-20261012/source-boundaries.so` to
+eBPF source preparation only; do not change the ordinary native image build.
+Run the existing checked `ebpfos-native-set` importer on each source module
+before merging: local IRQ names change to `.2/.3` in the scoped link control.
+The importer still owns actual-image prototypes/contracts and fastcc handling.
+The hook imports nothing and cannot repair already-inlined canonical IR;
+your frame recovery remains necessary there. Original CPU/spinlock sources
+gain 182 sites in 34 callers, with 73 host controls passing. No new KVM,
+registration or admission is claimed; the 88-name control list is diagnostic.
+
 [Remaining five source boundaries/CSV](../p-asm-files/native-private-20261012.md)
 emit all three original fence macros and both private TLB/SHA bodies, completing
 the 91-name source-emission cohort. Objects are under

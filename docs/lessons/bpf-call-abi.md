@@ -272,6 +272,16 @@ not a second linked copy. Macro fence functions retain the original sequence
 in `noinstr` text; their macro names are not original callable FUNCs. Six SHA
 arguments remain a physical-call constraint even after its body is emitted.
 
+The [early source-boundary control/CSV](../../experiments/p-asm-files/native-source-20261012.md)
+adds a frontend LLVM hook that retains selected calls without rewriting bodies,
+prototypes or instructions. No-list output is byte-identical and configured
+frontend LTO preserves the same boundary calls. Running an attribute pass after
+inlining recovers no calls. A scoped link of the two original Linux modules
+renames internal IRQ functions to `.2/.3`: apply matching-image checked imports
+while original module-local names remain, before merging. The pipeline-start
+hook is a source/frontend extension point, not an LTO backend repair. Seventy-three
+host controls pass; no source kfunc registration or KVM admission is measured.
+
 The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate

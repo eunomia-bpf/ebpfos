@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Source-boundary plugin/CSV](native-source-20261012.md) preserves selected calls
+before source inlining, using the shared native list. Two original Linux TUs
+gain 182 sites in 34 callers; 73 host controls pass, including frontend LTO,
+no-list byte identity and unchanged precursor instruction graphs. Checked
+imports must precede module merging; canonical IR still needs SC frame recovery.
+No new registration, KVM execution or WK admission is claimed.
+
 [Legacy guest review/CSV](../p-inline-asm/guest-legacy-20261012.md) repairs six
 M2/U/test Python controllers and ten shell launchers with the existing owned
 helper. Eight host lifecycle/four collection controls pass; no new KVM workload.
