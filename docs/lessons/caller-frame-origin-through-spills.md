@@ -86,3 +86,11 @@ from the typed record argument, retaining the bounded copy's SSA index.
 The reported 112-byte record includes those local objects and spill slots;
 the actual BTF extent excludes the larger diagnostic reserve. This is fixture
 record access, not a proof for source pointer fields or arbitrary local layouts.
+
+The [radix returning cut](../../experiments/proto/radix-lookup-verified-steps/analysis.md)
+places the two caller output cells after the generic spill extent and derives
+their addresses at each use from the typed record argument. All 640 native/JIT
+comparisons preserve parent/slot outputs and their source store order; all
+33,228 pending returns leave them untouched. The 248-byte extent includes
+those cells. This reuses the record-relative address choice without granting
+type or lifetime to the source tree pointers stored as values in those cells.

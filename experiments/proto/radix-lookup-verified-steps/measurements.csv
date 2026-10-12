@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,output_cells,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,reads,output_writes,events,publications,maximum_events,errors,rejection,raw
+0,-22,0,0,0,64,2,0,2,2,0,137,1000000,11,11,1,0,0,0,0,0,0,0,0,0,0,0,infinite loop at insn 57,results/proto-radix-lookup-verified-steps-20261012-01
+1,0,324,1721,112128,248,2,23,2,0,2,519,1000000,36,36,1,1,0,320,31360,32320,74168,320,74488,5248,1586,0,,results/proto-radix-lookup-verified-steps-20261012-01
+16,0,387,2006,112128,248,2,23,2,0,2,567,1000000,42,42,1,1,1,320,1868,2828,74168,320,74488,5248,1586,0,,results/proto-radix-lookup-verified-steps-20261012-01

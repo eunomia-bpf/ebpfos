@@ -181,3 +181,15 @@ staged-reader correctness is measured separately and supplies neither
 stock pointer authority nor a generic lowering or WK gain. Retain typed
 facts under the actual entry and subprogram contract; changing linkage alone
 is not a general way to admit source pointer walks under Design P3/P4.
+
+The [actual radix returning cut](../../experiments/proto/radix-lookup-verified-steps/analysis.md)
+on October 12 reuses that exact saved unit and cuts both real backedges.
+Its diagnostic nofault memory contract differs from the earlier typed-root
+controls; the matched unsplit still rejects for an infinite loop after 137
+processed instructions. Primitive/group now verify independently at 519/567,
+and 640 separate-native/JIT completions preserve answer, both outputs and every
+source read/write event. The record uses 248 bytes, including the two caller
+output cells. This supplies executed compiler-cut evidence for the selected
+body, without resolving original source pointer/RCU lifetime or predicting a
+WK gain. The old typed-root refusals and new diagnostic results retain their
+different entry contracts rather than forming one verifier-cost delta.

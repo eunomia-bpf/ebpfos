@@ -1,0 +1,4 @@
+stage,host_rc,native_rc,compiled_rc,reported,diagnostic,raw
+initial extraction,1,,,0,prepared 210138 module absent; no object or guest,results/proto-radix-lookup-verified-steps-20261011-01
+retained unit inspection,0,,,0,saved selected radix unit inspected; no object or guest,results/proto-radix-lookup-verified-steps-20261011-02
+returning-step run,0,0,0,1,first build and both guests pass with expected unsplit refusal,results/proto-radix-lookup-verified-steps-20261012-01

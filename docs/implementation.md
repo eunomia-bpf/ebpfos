@@ -247,10 +247,19 @@ and a 96-byte record. Primitive and sixteen-call group verify independently
 at 235/304 processed instructions. The count field controls emptiness and
 does not cap traversal; four private low-count cases complete full walks.
 Typed source pointers, RCU lifetime and compiled re-entry remain open.
-Next ranked compiler question: returning steps for `__radix_tree_lookup`
-(12,269 overlapping compiled callers); its prior
-[height/retry study](../experiments/proto/radix-retry-ranking/README.md)
-has no generic continuation or BPF execution, so that question is still open.
+The [radix lookup returning steps](../experiments/proto/radix-lookup-verified-steps/README.md)
+now execute the saved real body: 640 separate-native/JIT comparisons retain
+answers, both parent/slot outputs, all 148,976 source events and final fixture
+contents. Outputs stay untouched across 33,228 pending returns. Primitive and
+sixteen-call group verify independently at 519/567 processed instructions;
+the 248-byte record includes both output cells. Native observation hooks stage
+root replacements; all 320 final stable snapshots also match the uninstrumented
+source. Both outputs are enabled; optional NULL outputs, typed RCU lifetime,
+SMP publication and compiled re-entry remain open. The prepared WK module was
+pruned; this run uses the exact selected unit retained by the prior
+[height/retry study](../experiments/proto/radix-retry-ranking/README.md).
+Next ranked compiler question: returning steps for `xas_load` (12,269
+overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
