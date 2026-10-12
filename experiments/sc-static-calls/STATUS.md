@@ -1,5 +1,11 @@
 # SC: whole-image call target sets
 
+[Callback-storage assembly repair/CSV](CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
+retains symbolic writers without losing private array producers or permitting
+identity encoding. MC-proved non-writing streams still close. The two saved
+mutable delay slots retain their targets but stay open in the thirteen-body
+canonical query; WK impact and KVM differential remain pending.
+
 [Private-key assembly repair/CSV](KEY-ASSEMBLY-EFFECTS-20261012.md) preserves
 symbolic writers outside LLVM use graphs and refuses unsafe publication.
 Both known ordinary keys survive. The eleven-body paired APIC rows stay
@@ -22,17 +28,6 @@ the existing source index already carries both boot drivers through all 31
 [Assembly closure repair/CSV](APIC-REGISTRY-ASSEMBLY-20261011.md) keeps
 symbolic writes outside LLVM use graphs as explicit registry obligations.
 
-[Private caller paths and CSV](CALLER-PATH-SPANS-20261011.md) recover the two
-remaining decimal-formatter stores in the same six-body source query. The
-rule preserves scalar/access-edge correlations and all feasible storage
-views; whole-image target closure, admission and differential remain pending.
-
-[Exact returned-buffer spans and CSV](RETURNED-BUFFER-SPANS-20261011.md)
-recover six scoped store classifications in the leading printk writers by
-following private argument-plus-constant returns. All actual storage views,
-code markers and other callee writes remain; two conditional stores were
-unresolved at that step. WK admission/closure delta and KVM differential remain pending.
-
 Latest completed WK `210138`: **17,643 compiled / 3,002 own-body / 2,776
 closure-complete** out of 20,965. Its mixed compiler delta is
 +5 / -10 / -8; no isolated SC credit. APIC read/write
@@ -46,26 +41,6 @@ established by this mixed run. Separate KVM differentials remain pending.
 The latest loss readback has nine loop rejections, six entry jump-limit stops
 and one unchecked `lcm` body with no load diagnostic; no call-binding loss is
 named. The void NULL-state rule awaits its next containing WK run.
-
-The [refreshed priority table and CSV](PRIORITY.md) rank WK `175901` with M2's
-tool: clock read reaches 1,592 frozen CORE members / 14,927 historical image
-roots; APIC read/write reach 1,586 / 14,909 and 1,586 / 14,908. These overlap
-and are source counts, distinct from WK's compiled-closure ranking above.
-The writer ranking now orders retained unknown effects by CORE/image reach:
-printk formatting/output storage leads, ahead of the earlier tree-store
-frequency screen. All 19,538 unproved writes remain obligations; no source
-effect or target-set uncertainty is discarded.
-
-The NULL-span screen reads only eight leading CORE writers from canonical IR:
-`rb_erase`, `dequeue_entities`, `shrink_folio_list`, `handle_mm_fault`,
-`update_cfs_rq_load_avg`, `pcpu_block_update`, `__perf_event_overflow`,
-`reclaim_list_global`. All eight NULL-bearing merge spans are in `rb_erase`;
-LLVM proves none non-null at the store. The proposed exclusion is withheld.
-Other caller/producer bodies remain unread, so scoped store classifications
-cannot replace WK's complete writer ledger. [Key data](core-null-span-screen-20261011.csv);
-raw `results/sc-core-null-span-screen-20261011.tar.gz` retains the C++ query,
-outputs and failed early launch followed by the successful completed build/run.
-LLVM/Clang 18.1.3; canonical assets read in place, no full-image round or execution.
 
 Rule ledger (rule → functions newly admitted → differential test):
 

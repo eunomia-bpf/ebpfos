@@ -136,3 +136,37 @@ Candidate withheld; no product change or KVM run. Raw:
 | Require defined pointer-freeze operands before retaining callable/key/object sets, field identities or data spans | 0 claimed; [safety repair](POINTER-FREEZES-20261011.md), WK pending; six leading source bodies contain no freezes | Old compiler fails new control; repaired boundaries and both compiler suites pass; no KVM |
 | Retain NULL and adjusted tree-node inputs while checking every incoming storage domain | 0; [remaining scheduler input obligations](CORE-MERGED-INPUTS-20261011.md); no product relaxation | Actual call lacks a known-nonzero proof and nonnull contract; unchanged-body LLVM checks; no KVM |
 | Retain known callers' storage domains after export or address escape, independently of callable value closure | 0 claimed; [21 dropped checks restored in a CORE scheduler body](CALLER-STORAGE-EFFECTS-20261011.md); APIC/clock stay open, WK pending | Old compiler fails new export control; repaired compiler suites and paired actual-body checks; no KVM |
+
+## Archived status narrative (before the 2026-10-12 condenses)
+
+Relative links below (`*.md`, `*.csv`) resolve inside `experiments/sc-static-calls/`.
+
+recover six scoped store classifications in the leading printk writers by
+following private argument-plus-constant returns. All actual storage views,
+code markers and other callee writes remain; two conditional stores were
+unresolved at that step. WK admission/closure delta and KVM differential remain pending.
+
+Latest completed WK `210138`: **17,643 compiled / 3,002 own-body / 2,776
+closure-complete** out of 20,965. Its mixed compiler delta is
++5 / -10 / -8; no isolated SC credit. APIC read/write
+remain open, blocking **12,631 / 12,630** overlapping compiled closures;
+unresolved indirect target sets still stop **2,189** bodies.
+frequency screen. All 19,538 unproved writes remain obligations; no source
+effect or target-set uncertainty is discarded.
+
+The NULL-span screen reads only eight leading CORE writers from canonical IR:
+`rb_erase`, `dequeue_entities`, `shrink_folio_list`, `handle_mm_fault`,
+`update_cfs_rq_load_avg`, `pcpu_block_update`, `__perf_event_overflow`,
+`reclaim_list_global`. All eight NULL-bearing merge spans are in `rb_erase`;
+LLVM proves none non-null at the store. The proposed exclusion is withheld.
+Other caller/producer bodies remain unread, so scoped store classifications
+cannot replace WK's complete writer ledger. [Key data](core-null-span-screen-20261011.csv);
+raw `results/sc-core-null-span-screen-20261011.tar.gz` retains the C++ query,
+outputs and failed early launch followed by the successful completed build/run.
+LLVM/Clang 18.1.3; canonical assets read in place, no full-image round or execution.
+
+Rule ledger (rule → functions newly admitted → differential test):
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Bounded leading-array effect candidate withheld after paired applicability check | 0 claimed; [two secondary span repairs leave all 36 data classifications unchanged](CORE-RING-EFFECTS-20261011.md); no product change | Failed baseline/passing candidate compiler controls; four core source diagnostics; no KVM |
