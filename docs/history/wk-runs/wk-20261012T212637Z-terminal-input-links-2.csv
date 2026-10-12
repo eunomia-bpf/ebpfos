@@ -1,0 +1,5 @@
+scope,metric,value,raw_source
+selected immutable inputs,selected_terminal_rows,1956,inventory.json.gz
+selected immutable inputs,selected_paths,3912,inventory.json.gz
+selected immutable inputs,captured_allocated_bytes,794161152,inventory.json.gz
+selected immutable inputs,disk_percent,84.84869636608624,inventory.json.gz
