@@ -33,3 +33,7 @@ Before retaining instruction pointers across a rewrite, inspect every called hel
 ## October 10 MC shuffle rewrite
 
 The distinct [erased IRBuilder insertion point](irbuilder-insertion-point-erased-by-rewrite.md) has its own observed crash, mutation-order options and withheld-trial limits. Keeping a saved user alive and keeping a builder's insertion anchor alive are separate requirements.
+
+## October 12 constant-bound branches
+
+The [numeric-graph repair/CSV](../../experiments/v-verifier/BOUND-NUMERIC-GRAPHS-20261012.md) removes unreachable cloned blocks before proving numeric uses. Queue calls after that deletion so the specialization worklist contains surviving instructions. The existing optional-output control now includes a call in its NULL-bound dead branch and passes preparation/repetition. This catches the mutation-order hazard; no compiler crash is claimed. The initial injected call omitted its debug location and LLVM discarded the debug graph; retaining the source store's location makes that host control valid. Raw failed and corrected checks are retained.

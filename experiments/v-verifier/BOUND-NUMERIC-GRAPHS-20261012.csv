@@ -1,0 +1,20 @@
+scope,subject,metric,value,raw_evidence
+whole_image,WK next snapshot,newly_admitted,pending,experiments/wk-whole-kernel/STATUS.md
+compiler,base,commit,69350520dc975822c2f0f31da691ebd3d71c4eb5,host-and-compiler.tar.gz
+host,existing ABI suite,pass,True,host-and-compiler.tar.gz:host-final-verified/summary.json
+host,numeric graph,positive_profiles,5,host-and-compiler.tar.gz:numeric-invalidation/summary.json
+host,numeric graph,excluded_profiles,6,host-and-compiler.tar.gz:numeric-invalidation/summary.json
+host,changed body,numeric_and_reader_profiles_invalidated,True,host-and-compiler.tar.gz:numeric-invalidation/summary.json
+source,scoped preparation,original_bodies,4,host-and-compiler.tar.gz:source-summary.json
+source,__ebpfos_constant_args_proc_get_long_4_5_0,constant_null_memory_operands,0,host-and-compiler.tar.gz:source-summary.json
+source,__ebpfos_constant_args_alternatives_smp_module_add_0_1_1,constant_null_memory_operands,0,host-and-compiler.tar.gz:source-summary.json
+KVM,constant pointer control,paired_cases,2048,differential-final/comparison.json.gz
+KVM,constant pointer control,differences,0,differential-final/comparison.json.gz
+KVM,constant pointer control,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,differential-final/comparison.json.gz
+KVM,constant pointer control,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json.gz
+KVM,constant pointer control,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,differential-final/comparison.json.gz
+KVM,constant pointer control,verifier_entry,__wk_btf_636f6e7374616e745f6669727374,differential-final/comparison.json.gz
+KVM,constant pointer control,distinct_results,2033,differential-final/comparison.json.gz
+KVM,constant pointer control,processed_instructions,314,differential-final/stock-verifier.log.gz
+KVM,constant pointer control,instruction_limit,1000000,differential-final/stock-verifier.log.gz
+KVM,initial attribution,executed_eBPF,False,differential/bpf-kvm.log.gz

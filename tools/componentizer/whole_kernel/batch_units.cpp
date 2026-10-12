@@ -261,6 +261,9 @@ int main(int argc, char **argv) {
       ebpfos::markNumericGraphContracts(*source);
       while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     }
+    // Specialization also changes call graphs when no register-input inlining
+    // occurs. Recheck available bodies before preserving extraction summaries.
+    ebpfos::markNumericGraphContracts(*source);
     errs() << "ADDRESS_VALUE_ABI arguments=" << addresses << '\n';
   }
   if (Prepare)

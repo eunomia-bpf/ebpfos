@@ -186,6 +186,18 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
             offset = 2 if 'i64 0, i64 2)' in body else 0
             addresses.add((table, offset))
         assert addresses == {('first', 0), ('second', 0), ('first', 2), ('second', 2)}
+        # NULL-bound optional stores are unreachable in these real bodies.
+        # Both the specialized leaf and its callers retain a freshly checked
+        # numeric graph, rather than losing it on the next preparation.
+        assert all('store volatile i64' in body and
+                   not re.search(r'(?:load|store)[^\n]*ptr null', body)
+                   for _, body in bodies)
+        for name in [name for name, _ in bodies] + [
+                'constant_first', 'constant_second',
+                'constant_first_offset', 'constant_second_offset']:
+            header = next(line for line in text.splitlines()
+                          if line.startswith('define') and '@' + name + '(' in line)
+            assert '"ebpfos.numeric.graph"="numeric"' in header, header
         original = next(line for line in text.splitlines()
                         if line.startswith('define') and '@constant_step(' in line)
         assert original.count('ptr ') == 6
@@ -195,6 +207,20 @@ define i64 @tail_caller(ptr %a, ptr %b, ptr %c, ptr %d, ptr %e, i64 %seed, i1 %a
         repeated = run('constant-repeat-ir', ['llvm-dis-18', again / 'linked.bc', '-o', '-'])
         assert text.splitlines()[1:] == repeated.splitlines()[1:]
         base = run('constant-unprepared-ir', ['llvm-dis-18', bitcode, '-o', '-'])
+        # Removing a constant-dead block must not leave its call in the
+        # specialization worklist. Reuse the optional-output source branch.
+        dead_call = '  %dead_optional_call = call i64 @constant_step(ptr %0, ptr %1, ptr %2, ptr %3, ptr @first, ptr null, i64 %6), !dbg !'
+        dead_source = args.out / 'constant-dead-call.ll'
+        changed, count = re.subn(r'(?m)^(  store volatile i64 [^\n]*ptr %5[^\n]*)$',
+                                lambda match: dead_call + re.search(r'!dbg !(\d+)', match[0])[1] + '\n' + match[0], base, count=1)
+        assert count == 1
+        dead_source.write_text(changed)
+        run('constant-dead-call-verify', ['opt-18', '-passes=verify', dead_source, '-disable-output'])
+        dead_out = args.out / 'constant-dead-call-prepared'
+        run('constant-dead-call-prepare', [args.units.resolve(), '--prepare', '--input', dead_source, '--out', dead_out])
+        dead_ir = run('constant-dead-call-ir', ['llvm-dis-18', dead_out / 'linked.bc', '-o', '-'])
+        dead_bodies = re.findall(r'(?ms)^define[^\n]*@(__ebpfos_constant_args_constant_step[^ (]*)[^\n]*\n(.*?)^}', dead_ir)
+        assert len(dead_bodies) == 4 and all('%dead_optional_call' not in body for _, body in dead_bodies)
         assert 'ptr noundef nonnull @first' in base
         for invalid in ('poison', 'undef', 'inttoptr (i64 7 to ptr)'):
             label = invalid.split()[0]

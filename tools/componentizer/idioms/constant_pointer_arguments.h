@@ -4,7 +4,9 @@
 #include "../component_link/parameter_debug.h"
 #include "numeric_address_uses.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/Local.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/ValueHandle.h"
 #include <map>
@@ -236,7 +238,6 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
       for (Instruction &instruction : instructions(*copy)) {
         if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction)) value->setVariable(remap(value->getVariable()));
         for (DPValue &value : instruction.getDbgValueRange()) value.setVariable(remap(value.getVariable()));
-        if (auto *site = dyn_cast<CallInst>(&instruction)) pending.push_back(site);
       }
       clonedScope->replaceType(type);
       clonedScope->replaceRetainedNodes(debug.getOrCreateArray(retained));
@@ -244,6 +245,27 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
       // types. It is not interchangeable with the original full prototype.
       copy->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {type}));
       debug.finalize();
+      // Bound inputs can make a source NULL guard constant. Close that real
+      // control flow before rechecking numeric uses: an unreachable optional
+      // output store must not invalidate the surviving scalar argument graph.
+      // Fold only a constant integer condition; dynamic/poison conditions and
+      // all reachable memory operations keep their ordinary obligations.
+      for (BasicBlock &block : *copy) {
+        Value *condition = nullptr;
+        if (auto *branch = dyn_cast<BranchInst>(block.getTerminator());
+            branch && branch->isConditional()) condition = branch->getCondition();
+        else if (auto *choice = dyn_cast<SwitchInst>(block.getTerminator()))
+          condition = choice->getCondition();
+        if (auto *instruction = dyn_cast_or_null<Instruction>(condition))
+          if (auto *constant = dyn_cast_or_null<ConstantInt>(
+                  ConstantFoldInstruction(instruction, module.getDataLayout())))
+            block.getTerminator()->setOperand(0, constant);
+        ConstantFoldTerminator(&block, true);
+      }
+      removeUnreachableBlocks(*copy);
+      // Dead blocks may contain calls. Queue only surviving instructions.
+      for (Instruction &instruction : instructions(*copy))
+        if (auto *site = dyn_cast<CallInst>(&instruction)) pending.push_back(site);
       // Binding changes the use graph (including paths made constant-dead).
       // Retain copied scalar summaries only when this body's uses justify them.
       for (Argument &argument : copy->args())
