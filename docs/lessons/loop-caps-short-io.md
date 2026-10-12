@@ -87,6 +87,18 @@ the word “binary search” or from signed division alone; require a proved
 non-overflowing span. No rule relaxation or native execution follows from
 this diagnostic. Raw: `results/u-halving-core-followup-20261011/`.
 
+The [first-match pointer prototype/CSV](../../experiments/proto/strpbrk-verified-steps/analysis.md)
+records a diagnostic timeout rather than a source cap. Both cut forms admit
+in `results/proto-strpbrk-verified-steps-20261012-02/`, but one valid nested
+no-match scan exceeds the controller's 100,000-entry limit. Its result
+sentinel remains untouched; the incomplete comparison reports four errors.
+The sixteen-call form completes. In `-03/`, raising only that controller
+timeout lets the same emitted program sections finish after 261,631 pending
+single steps, returning NULL and preserving the full native read sequence.
+All 3,922 final comparisons pass. Source loops and verifier limits remain
+unchanged. Test-driver exhaustion is an incomplete experiment, never a
+completed source result or a reason to shorten the source traversal.
+
 ## Related lessons
 
 [loop scalar range](loop-scalar-range.md), [native fallback](native-fallback.md), [copy in staging](copy-in-staging.md).

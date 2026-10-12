@@ -54,6 +54,16 @@ The initial recipe/reproducer and complete helper sets stay compressed under
 `results/wk-20261011T210138Z/changed-ready-regressions/`. Source-leaf reach
 and the complete emitted function set are different compilation boundaries.
 
+The [first-match pointer prototype/CSV](../../experiments/proto/strpbrk-verified-steps/analysis.md)
+repeats that boundary distinction. Its first constructor counted the diagnostic
+byte-reader definition as an extra original and aborted before object emission
+or KVM. Removing that unnecessary module-wide count leaves the selected source
+leaf and the independently verified reader intact. Frozen failed sources and
+logs remain in `results/proto-strpbrk-verified-steps-20261012-01/`; the separate
+native/BPF execution attempts are recorded under `-02/` and `-03/`. A
+measurement helper neither enlarges the original source population nor
+substitutes for its code.
+
 The [next joined compiler checkpoint/CSV](../history/wk-runs/wk-20261011T210138Z-compiler-checkpoint.md)
 retains 182 compiler-introduced direct-call edges on 89 originals and three
 callback auxiliaries. Ninety rows add IRQ save/restore calls; one adds

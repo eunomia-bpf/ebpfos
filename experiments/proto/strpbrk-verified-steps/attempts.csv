@@ -1,0 +1,4 @@
+attempt,constructor_rc,native_rc,compiled_rc,cases,errors,incomplete_cases,maximum_pending,diagnostic,raw
+1,-6,,,,,0,0,source-only count also includes linked diagnostic reader,results/proto-strpbrk-verified-steps-20261012-01
+2,0,0,6,3922,4,1,100000,one single-step case exceeds controller entry timeout; bytecode accepted,results/proto-strpbrk-verified-steps-20261012-02
+3,0,0,0,3922,0,0,261631,both cut forms pass; original rejection retained,results/proto-strpbrk-verified-steps-20261012-03

@@ -373,8 +373,20 @@ through 287,856 pending returns. Uncut rejects at the 8,193-jump sequence;
 step/reader/group verify independently at 431/506 processed instructions,
 limits unchanged. Failed prefix boundaries keep the source's advanced scan
 position, including options containing commas. Typed string authority,
-lifetime, fault semantics and compiled re-entry remain open. Next unmeasured
-ranked question: `strpbrk` (12,263 overlapping compiled callers).
+lifetime, fault semantics and compiled re-entry remain open.
+The [first-match pointer steps](../experiments/proto/strpbrk-verified-steps/README.md)
+cut `strpbrk`'s two nested scans while retaining its current input pointer and
+cached bytes. All 3,922 separate native/JIT comparisons preserve the exact
+pointer/NULL result within each allocation, 927,140 ordered byte reads and
+both inputs, zero errors. A 184-byte record retains its result sentinel
+through 486,761 pending returns. Step/reader/group verify independently at
+266/344 processed instructions, limits unchanged. A constructor count error
+and an earlier controller timeout are retained: one valid no-match case
+needs 261,631 pending single steps. Raising only that diagnostic timeout
+leaves emitted program sections and source loops unchanged. This completes
+the recorded twenty-root prototype priority list; typed pointer authority,
+lifetime, fault behavior, CPU/context retention and compiled re-entry remain
+open.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
