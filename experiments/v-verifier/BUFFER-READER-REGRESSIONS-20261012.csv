@@ -88,3 +88,30 @@ buffer pairing,types.so,sha256,e213e4b647b9ac1d6433caeec9ce522604068e96ed5b4939a
 buffer pairing,assembly.so,sha256,46a8533ce0c294a068500a4fa0754071c4236810083b4fdeeea0d2125e5092a1,Frozen complete compiler include tree,results/v-buffer-pairing-20261012/identity.json.gz
 buffer pairing,memory.so,sha256,ce02b4472f124673bdece16c7e44b7e6d53b3380b0241cbbcb4f297a88ff9b2a,Frozen complete compiler include tree,results/v-buffer-pairing-20261012/identity.json.gz
 buffer pairing,stage,new KOperations,0,Existing operations retained; copy-hub REP work dropped,results/v-buffer-pairing-20261012/identity.json.gz
+byte counter,number,inferred byte-size tags before,1,Numeric value was used as byte extent,results/v-byte-count-loop-20261012/format-previous.log.gz
+byte counter,number,inferred byte-size tags after,0,Only coupled decrement/cursor byte strides describe copy counts,results/v-byte-count-loop-20261012/format-candidate.log.gz
+byte counter,number/special_hex_number,source instruction differences,0,llvm-diff succeeds,results/v-byte-count-loop-20261012/format-instructions.log.gz
+byte counter,number,incorrect tag after old argument packing,arg:sz:2,"Physical argument two is the packed format flags, not the logical numeric input",results/v-byte-count-loop-20261012/wk-20772.bc.gz
+byte counter,special_hex_number,prior own-body loss,Caller passes invalid args into number,WK 115821 named delta; current recovery pending WK,results/v-byte-count-loop-20261012/wk-rows.json.gz
+byte counter,generic description,positive_functions,4,Includes numeric conversion and element-count exclusions,results/v-byte-count-loop-20261012/host/summary.json.gz
+byte counter,generic description,excluded_functions,12,Includes numeric conversion and element-count exclusions,results/v-byte-count-loop-20261012/host/summary.json.gz
+byte counter,generic description,instructions_identical,True,Includes numeric conversion and element-count exclusions,results/v-byte-count-loop-20261012/host/summary.json.gz
+byte counter,generic description,idempotent,True,Includes numeric conversion and element-count exclusions,results/v-byte-count-loop-20261012/host/summary.json.gz
+byte counter,generic description,user_address_nondereferenceable_contract,True,Includes numeric conversion and element-count exclusions,results/v-byte-count-loop-20261012/host/summary.json.gz
+byte counter,register roles,passing controls,29,Compatible copied spans and nullable/non-null distinction retained,results/v-byte-count-loop-20261012/role-controls.csv.gz
+byte counter,numeric_output,paired_cases,2048,Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,differences,0,Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,first_argument_range,"[0, 64]",Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,Source control limits output to sixteen bytes; no original formatting execution claim,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,distinct complete observations,2017,Numeric outputs and full destination effects,results/v-byte-count-loop-20261012/differential/comparison.json.gz
+byte counter,numeric_output,independent KVM body,admitted,Generic control only,results/v-byte-count-loop-20261012/differential/stock-verifier.log.gz
+byte counter,copy_fixed_width,independent KVM body,admitted,Generic control only,results/v-byte-count-loop-20261012/differential/stock-verifier.log.gz
+byte counter,__ebpfos_read_8_a1,independent KVM body,admitted,Generic control only,results/v-byte-count-loop-20261012/differential/stock-verifier.log.gz
+byte counter,complete load,processed instructions,2027,Unchanged 1000000 instruction limit,results/v-byte-count-loop-20261012/differential/stock-verifier.log.gz
+byte counter,types.so,sha256,51004937c8ea2c4d27e0a5e668b367e7d06cc98c5104330b3ae48de5e895b65f,Coherent frozen header consumers,results/v-byte-count-loop-20261012/identity.json.gz
+byte counter,assembly.so,sha256,f84ee7f146a34203558a11f73ac361b36aa42b97c8605f209325c34da7c3f541,Coherent frozen header consumers,results/v-byte-count-loop-20261012/identity.json.gz
+byte counter,memory.so,sha256,a504188e74143fe4f283f2807d436e52912400cafe671031949f3b2b6046cf0b,Coherent frozen header consumers,results/v-byte-count-loop-20261012/identity.json.gz
+byte counter,roles,sha256,f4b50b698fa957dcabfeb558786ae513af47d76f36fd9f896e9d9d06642a577c,Coherent frozen header consumers,results/v-byte-count-loop-20261012/identity.json.gz
+byte counter,stage,new KOperations,0,Only type descriptions changed,results/v-byte-count-loop-20261012/identity.json.gz

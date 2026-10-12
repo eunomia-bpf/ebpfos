@@ -17,6 +17,23 @@ typedef unsigned char byte;
 #ifndef BUFFER_OFFSET_COPY
 #define BUFFER_OFFSET_COPY 0
 #endif
+#ifndef BUFFER_NUMERIC_OUTPUT
+#define BUFFER_NUMERIC_OUTPUT 0
+#endif
+#if BUFFER_NUMERIC_OUTPUT
+__attribute__((noinline)) word numeric_output(void *destination, const void *source,
+                                           word number)
+{
+ byte *to = destination;
+ word written = 0;
+ for (unsigned i = 0; i < 16 && number; ++i) {
+  *to++ = (byte)(number % 10) ^ *(const byte *)source;
+  number /= 10;
+  ++written;
+ }
+ return written;
+}
+#endif
 #if BUFFER_OFFSET_COPY
 __attribute__((noinline)) word offset_copy(void *destination, const void *source,
                                         word size, unsigned offset)
@@ -100,6 +117,10 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
 #endif
 #if BUFFER_OFFSET_COPY
  empty ^= offset_copy(destination, source, size % 9, (unsigned)r->argument[4]);
+#endif
+#if BUFFER_NUMERIC_OUTPUT
+ word number = size ? (r->argument[1] << 32) ^ r->argument[2] : 0;
+ empty ^= numeric_output(destination, source, number);
 #endif
  word complete = 0;
 #pragma clang loop unroll(disable)

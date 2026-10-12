@@ -6,6 +6,7 @@
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Analysis/LoopInfo.h"
 #include <tuple>
 #include <set>
 
@@ -97,6 +98,74 @@ inline bool byteBufferSource(llvm::DIType *type, bool &readonly, bool &user) {
   return basic && basic->getSizeInBits()==8 &&
       (basic->getEncoding()==dwarf::DW_ATE_signed_char ||
        basic->getEncoding()==dwarf::DW_ATE_unsigned_char);
+}
+// A numeric value tested in a loop is not necessarily a byte count (decimal
+// formatting, for example, divides that value while advancing an output).
+// Require the selected count to decrease by the cursor's constant byte step
+// in the same exiting loop. This describes an input ABI, not a callee bound.
+inline bool bufferByteCountLoop(llvm::Function &function, llvm::Argument &count,
+                               llvm::ArrayRef<llvm::Argument *> buffers) {
+  using namespace llvm;
+  DominatorTree dominators(function);LoopInfo loops(dominators);
+  const auto &layout=function.getParent()->getDataLayout();
+  for(Instruction &instruction:instructions(function)) {
+    auto *remaining=dyn_cast<PHINode>(&instruction);
+    auto *loop=remaining?loops.getLoopFor(remaining->getParent()):nullptr;
+    if(!remaining || !remaining->getType()->isIntegerTy(64) || !loop ||
+        remaining->getParent()!=loop->getHeader())continue;
+    uint64_t bytes=0;bool initial=false,valid=true;
+    SmallPtrSet<Value *,4> counters{remaining};
+    for(unsigned i=0;i<remaining->getNumIncomingValues();++i) {
+      Value *incoming=remaining->getIncomingValue(i);
+      if(!loop->contains(remaining->getIncomingBlock(i))) {
+        initial=true;valid&=incoming==&count;continue;
+      }
+      auto *step=dyn_cast<BinaryOperator>(incoming);
+      auto *amount=step?dyn_cast<ConstantInt>(step->getOperand(1)):nullptr;
+      uint64_t width=0;
+      if(step && step->getOperand(0)==remaining && amount) {
+        if(step->getOpcode()==Instruction::Sub && amount->getValue().isStrictlyPositive())
+          width=amount->getZExtValue();
+        if(step->getOpcode()==Instruction::Add && amount->isNegative())
+          width=(-amount->getValue()).getZExtValue();
+      }
+      if(!width || width>INT64_MAX || (bytes && bytes!=width)){valid=false;break;}
+      bytes=width;counters.insert(incoming);
+    }
+    if(!valid || !initial || !bytes)continue;
+    bool tested=false;
+    for(BasicBlock *block:loop->getBlocks()) {
+      auto *branch=dyn_cast<BranchInst>(block->getTerminator());
+      auto *compare=branch && branch->isConditional()?dyn_cast<ICmpInst>(branch->getCondition()):nullptr;
+      if(compare && loop->isLoopExiting(block))
+        tested|=counters.contains(compare->getOperand(0)) || counters.contains(compare->getOperand(1));
+    }
+    if(!tested)continue;
+    for(PHINode &cursor:loop->getHeader()->phis()) {
+      bool pointer=cursor.getType()->isPointerTy();
+      if(!pointer && (!cursor.getType()->isIntegerTy(64) || layout.isNonIntegralAddressSpace(0)))continue;
+      bool rooted=false,advanced=true;
+      for(unsigned i=0;i<cursor.getNumIncomingValues();++i) {
+        Value *incoming=cursor.getIncomingValue(i);
+        if(!loop->contains(cursor.getIncomingBlock(i))) {
+          bool source=false;
+          for(Argument *buffer:buffers)source|=bufferArgumentDependency(incoming,*buffer);
+          rooted|=source;advanced&=source;continue;
+        }
+        APInt offset(64,0);bool known=false;
+        if(auto *step=dyn_cast<GetElementPtrInst>(incoming))
+          known=pointer && step->getPointerOperand()==&cursor && step->accumulateConstantOffset(layout,offset);
+        else if(auto *step=dyn_cast<BinaryOperator>(incoming);step && !pointer &&
+            step->getOpcode()==Instruction::Add)
+          for(unsigned operand=0;operand<2;++operand)
+            if(auto *amount=dyn_cast<ConstantInt>(step->getOperand(operand));amount &&
+                step->getOperand(1-operand)==&cursor){offset=amount->getValue();known=true;}
+        advanced&=known && (offset==APInt(64,bytes) || offset==-APInt(64,bytes));
+      }
+      if(rooted && advanced)return true;
+    }
+  }
+  return false;
 }
 inline unsigned describeBufferSizeArguments(llvm::Module &module) {
   using namespace llvm;
@@ -214,7 +283,10 @@ inline unsigned describeBufferSizeArguments(llvm::Module &module) {
     // probe-only pointers; replacing that contract with a trusted byte span
     // would discard provenance and is correctly refused by the verifier.
     // Preserve reader contracts unless the source actually copies memory.
-    if(!sizedMemory && !(countCondition && pointerLoop && bufferWrite))continue;
+    SmallVector<Argument *,4> roots;
+    for(auto [argument,readonly,user]:buffers)roots.push_back(argument);
+    if(!sizedMemory && !(countCondition && pointerLoop && bufferWrite &&
+        bufferByteCountLoop(function,*count,roots)))continue;
     DenseMap<unsigned,SmallVector<Metadata *,2>> descriptions;
     auto &context=module.getContext();
     for(auto [argument,readonly,user]:buffers) {

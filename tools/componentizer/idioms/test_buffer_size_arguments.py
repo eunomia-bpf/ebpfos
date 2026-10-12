@@ -21,6 +21,9 @@ word independent_ranges(void *a,const void *b,int input_size,int output_size,wor
 word interior_offset(void *a,const void *b,word n,int offset){__builtin_memcpy((char *)a+offset,b,n);return n;}
 word integer_offset(void *a,const void *b,word n,int offset){__builtin_memcpy((void *)((word)a+offset),b,n);return n;}
 word scalar_payload(void *a,const void *b,word n,int payload){__builtin_memcpy(a,b,n);return (word)payload;}
+word numeric_digits(void *a,const void *b,word number){while(number){*(char *)a=(char)(number%10)+*(const char *)b;a=(char *)a+1;number/=10;}return number;}
+word element_count(void *a,const void *b,word n){while(n){*(word *)a=*(const word *)b;a=(char *)a+8;b=(const char *)b+8;--n;}return n;}
+word byte_count(void *a,const void *b,word n){while(n>=8){*(word *)a=*(const word *)b;a=(char *)a+8;b=(const char *)b+8;n-=8;}return n;}
 '''
  (a.out/'source.c').write_text(source);commands=[]
  def run(label,argv,env=None):
@@ -30,8 +33,8 @@ word scalar_payload(void *a,const void *b,word n,int payload){__builtin_memcpy(a
  run('describe',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-call-types,verify',a.out/'source.bc','-o',a.out/'described.bc'],env)
  run('instructions',['llvm-diff-18',a.out/'source.bc',a.out/'described.bc'])
  log=(a.out/'describe.log').read_text()
- for name in ['ordinary','address','scalar_payload']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' arguments=2' in log,log
- for name in ['signed_count','ambiguous','record_input','no_memory','unused_count','fixed_extent','compare_bytes','independent_ranges','interior_offset','integer_offset']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' ' not in log,log
+ for name in ['ordinary','address','scalar_payload','byte_count']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' arguments=2' in log,log
+ for name in ['signed_count','ambiguous','record_input','no_memory','unused_count','fixed_extent','compare_bytes','independent_ranges','interior_offset','integer_offset','numeric_digits','element_count']:assert 'BUFFER_SIZE_ARGUMENTS '+name+' ' not in log,log
  run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-call-types,verify',a.out/'described.bc','-o',a.out/'twice.bc'],env)
  text=run('described-ir',['llvm-dis-18',a.out/'described.bc','-o','-']);twice=run('twice-ir',['llvm-dis-18',a.out/'twice.bc','-o','-'])
  assert text.splitlines()[1:]==twice.splitlines()[1:]
@@ -40,6 +43,6 @@ word scalar_payload(void *a,const void *b,word n,int payload){__builtin_memcpy(a
  assert 'BUFFER_SIZE_ARGUMENTS ' not in (a.out/'legacy-image.log').read_text()
  legacy=run('legacy-ir',['llvm-dis-18',a.out/'legacy.bc','-o','-'])
  assert 'arg:sz:' not in legacy and 'arg:address' not in legacy
- result={'positive_functions':3,'excluded_functions':10,'instructions_identical':True,'idempotent':True,'user_address_nondereferenceable_contract':True}
+ result={'positive_functions':4,'excluded_functions':12,'instructions_identical':True,'idempotent':True,'user_address_nondereferenceable_contract':True}
  (a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 if __name__=='__main__':main()
