@@ -5,6 +5,7 @@ import csv
 import fcntl
 import gzip
 import importlib
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -440,6 +441,15 @@ def retain_scope_manifests(raw):
     for _,candidate in sorted(completed)[:-2]:candidate.unlink()
 
 
+def retire_scope(raw):
+    # Publication/cleanup belongs to the live controller, not the measured
+    # compiler's frozen siblings installed on sys.path by scoped().
+    spec=importlib.util.spec_from_file_location('wk_hub_retention',HERE/'retention.py')
+    policy=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(policy)
+    policy.retire_published_payload(raw,keep={'result.json.gz','hub-comparison.json.gz'})
+
+
 def check(revision,parent,kernel_build=None):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');raw=ROOT/'results'/('wk-hubs-'+stamp);raw.mkdir()
     build=ROOT/'.build/wk-hub-checks'/stamp;build.mkdir(parents=True)
@@ -451,8 +461,7 @@ def check(revision,parent,kernel_build=None):
     publish(raw,revision,error)
     shutil.rmtree(build)
     retain_scope_manifests(raw)
-    from retention import retire_published_payload
-    retire_published_payload(raw, keep={'result.json.gz', 'hub-comparison.json.gz'})
+    retire_scope(raw)
     if error:raise RuntimeError('scoped check incomplete (published): '+error)
     return raw
 

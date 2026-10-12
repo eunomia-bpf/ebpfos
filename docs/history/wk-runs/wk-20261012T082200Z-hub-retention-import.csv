@@ -1,0 +1,12 @@
+scope,metric,value
+host cleanup control,tests_run,22
+host cleanup control,failures,0
+host cleanup control,errors,0
+host cleanup control,frozen_import_preserved,true
+actual watcher failure,source_revision,b6b1bfdd0f03542438e8dcea35c5ef1307251a75
+actual watcher failure,stage,after completed result publication
+active full wave,prepared_progress,20800
+active full wave,units,21577
+active full wave,admission_closure,pending
+controller,full_pid,1990491
+controller,hub_pid,2042442

@@ -7,6 +7,21 @@ import json,gzip
 
 
 class HubChecks(unittest.TestCase):
+    def test_scope_cleanup_uses_live_policy_after_frozen_imports(self):
+        import sys,types
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);raw=root/'scope';raw.mkdir()
+            snapshot=root/'frozen';snapshot.mkdir()
+            (snapshot/'retention.py').write_text('raise AssertionError("frozen cleanup imported")\n')
+            hub_checks.packed(raw/'result.json.gz',{'rows':[]})
+            hub_checks.packed(raw/'unused.json.gz',{'published':True})
+            stale=types.ModuleType('retention')
+            with patch.dict(sys.modules,{'retention':stale}),patch.object(sys,'path',[str(snapshot),*sys.path]):
+                hub_checks.retire_scope(raw)
+                self.assertIs(sys.modules['retention'],stale)
+            self.assertEqual(hub_checks.read(raw/'result.json.gz'),{'rows':[]})
+            self.assertFalse((raw/'unused.json.gz').exists())
+
     def test_published_scope_retains_board_comparison_and_guest_command(self):
         from retention import retire_published_payload
         with tempfile.TemporaryDirectory() as tmp:
