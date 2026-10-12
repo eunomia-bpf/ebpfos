@@ -2,6 +2,15 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+SC's [completed `032234` readback/CSVs](../../experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
+finds four delay-path admission/closure losses even though the earlier fourteen
+compilation losses had zero prior admissions. These four stop at missing
+callable BTF before their bodies are checked. Both delay slots retain identical
+targets/readers/writers but change from closed/encoded to open/unencoded;
+symbolic assembly effects remain unresolved. Restoring the old encoding without
+those effects would undo the safety repair. Saved full verdicts and slot rows
+are evidence; there is no new compiler/KVM run or isolated rule attribution.
+
 P's [October 11 readback/CSV](../../experiments/p-asm-files/wk-readback-111520-20261011.md)
 corrects its earlier arithmetic report's zero-loss claim for WK `081925Z`.
 The corrected complete named comparison has four U-owned registration stops,

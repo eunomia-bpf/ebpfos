@@ -267,3 +267,11 @@ in `d856fa2f8`; the foreign edit remained and its owner published it separately.
 The later clean-plan update selects only P's row. Raw `publication.json` and
 `publication-plan.json` retain the refusal and selected scope; no foreign
 staging or worktree rewrite followed.
+
+SC's [completed-WK readback/CSVs](../../experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
+hit the same guard when another lane added an implementation-plan hunk after
+SC recorded its owned hash. The assertion stopped before staging. Concurrent
+U commit `49171034c` then included SC's row too; the attempted withdrawal
+stopped when that row was already committed. SC preserved it and excluded the
+plan from its own commit. Raw `ownership-failure.txt.gz` and the concurrent
+commit diff retain the refusal and attribution; no foreign edit was overwritten.

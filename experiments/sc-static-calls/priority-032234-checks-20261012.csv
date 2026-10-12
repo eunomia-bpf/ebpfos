@@ -1,0 +1,15 @@
+kind,name,core_roots,image_roots,sites,passed
+call_reverse,__const_udelay,1586,14894,1,1
+call_reverse,__SCK__apic_call_read,1584,14893,79,1
+call_reverse,struct clocksource.read,1583,14884,28,1
+call_reverse,struct fwnode_operations.get_parent,1582,14871,13,1
+call_reverse,struct pmu.pmu_enable,1581,14859,16,1
+call_reverse,__SCK__apic_call_write,1577,14874,65,1
+writer_reverse,__mod_zone_page_state,1586,14862,1,1
+writer_reverse,delay_loop,1587,14899,1,1
+writer_reverse,desc_read,1588,14872,2,1
+writer_reverse,number,1600,14874,9,1
+writer_reverse,put_dec_full8,1602,14884,4,1
+writer_reverse,put_dec_trunc8,1606,14888,4,1
+writer_reverse,string_nocheck,1605,14879,1,1
+writer_reverse,widen_string,1606,14880,3,1
