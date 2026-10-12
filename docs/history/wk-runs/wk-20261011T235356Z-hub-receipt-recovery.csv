@@ -1,0 +1,58 @@
+scope,metric,value,raw_source
+host regression,tests_passed,47,hub-receipt-recovery/tests.log.gz
+actual prb_next_reserve_seq,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual prb_next_reserve_seq,rc,-22,hub-receipt-recovery/recovery.json.gz
+actual prb_next_reserve_seq,errno,22,hub-receipt-recovery/recovery.json.gz
+actual prb_next_reserve_seq,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual prb_next_reserve_seq,raw_bytes,123856,hub-receipt-recovery/recovery.json.gz
+actual prb_first_seq,cache_before,False,hub-receipt-recovery/recovery.json.gz
+actual prb_first_seq,rc,-28,hub-receipt-recovery/recovery.json.gz
+actual prb_first_seq,errno,28,hub-receipt-recovery/recovery.json.gz
+actual prb_first_seq,capacity,67108864,hub-receipt-recovery/recovery.json.gz
+actual prb_first_seq,raw_bytes,67108863,hub-receipt-recovery/recovery.json.gz
+actual get_data,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual get_data,rc,-22,hub-receipt-recovery/recovery.json.gz
+actual get_data,errno,22,hub-receipt-recovery/recovery.json.gz
+actual get_data,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual get_data,raw_bytes,15755,hub-receipt-recovery/recovery.json.gz
+actual memchr,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual memchr,rc,-7,hub-receipt-recovery/recovery.json.gz
+actual memchr,errno,7,hub-receipt-recovery/recovery.json.gz
+actual memchr,capacity,16777216,hub-receipt-recovery/recovery.json.gz
+actual memchr,raw_bytes,11058157,hub-receipt-recovery/recovery.json.gz
+actual desc_read_finalized_seq,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual desc_read_finalized_seq,rc,0,hub-receipt-recovery/recovery.json.gz
+actual desc_read_finalized_seq,errno,22,hub-receipt-recovery/recovery.json.gz
+actual desc_read_finalized_seq,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual desc_read_finalized_seq,raw_bytes,78453,hub-receipt-recovery/recovery.json.gz
+actual do_no_restart_syscall,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual do_no_restart_syscall,rc,0,hub-receipt-recovery/recovery.json.gz
+actual do_no_restart_syscall,errno,22,hub-receipt-recovery/recovery.json.gz
+actual do_no_restart_syscall,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual do_no_restart_syscall,raw_bytes,1729,hub-receipt-recovery/recovery.json.gz
+actual desc_read,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual desc_read,rc,0,hub-receipt-recovery/recovery.json.gz
+actual desc_read,errno,22,hub-receipt-recovery/recovery.json.gz
+actual desc_read,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual desc_read,raw_bytes,45769,hub-receipt-recovery/recovery.json.gz
+actual copy_from_kernel_nofault_allowed,cache_before,True,hub-receipt-recovery/recovery.json.gz
+actual copy_from_kernel_nofault_allowed,rc,0,hub-receipt-recovery/recovery.json.gz
+actual copy_from_kernel_nofault_allowed,errno,22,hub-receipt-recovery/recovery.json.gz
+actual copy_from_kernel_nofault_allowed,capacity,8388608,hub-receipt-recovery/recovery.json.gz
+actual copy_from_kernel_nofault_allowed,raw_bytes,6040,hub-receipt-recovery/recovery.json.gz
+audit,complete_triplets,8,hub-receipt-recovery/controls.json.gz
+audit,exact_keys,8,hub-receipt-recovery/controls.json.gz
+audit,exact_receipts,8,hub-receipt-recovery/controls.json.gz
+audit,kvm_calls,0,hub-receipt-recovery/controls.json.gz
+audit,own_body_evidence_matches,True,hub-receipt-recovery/controls.json.gz
+audit,uncached_raw_triplets,0,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,complete_triplets,8,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,exact_keys,8,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,exact_receipts,7,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,kvm_calls,0,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,own_body_evidence_matches,True,hub-receipt-recovery/controls.json.gz
+host_cache_gap_control,uncached_raw_triplets,1,hub-receipt-recovery/controls.json.gz
+host corruption control,mismatched_payload_rejected,True,hub-receipt-recovery/controls.json.gz
+host readback,compiler_calls,0,hub-receipt-recovery/controls.json.gz
+host readback,kvm_calls,0,hub-receipt-recovery/controls.json.gz
+actual verifier budget,instruction_limit,1000000,../wk-hubs-20261012T011453314549Z/kvm/

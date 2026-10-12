@@ -291,7 +291,7 @@ def audit_scoped(runner,build,raw,rows,ready,identity):
     from cache import verdict_key
     from subprograms import collect_evidence
     import copy
-    recovered=copy.deepcopy(rows);seen=set()
+    recovered=copy.deepcopy(rows);seen=set();cached_receipts=0
     for archive in sorted((raw/'kvm').glob('*.tar.gz')):
         for index,payload in load_records(archive):
             if set(payload)!={'json','verifier','libbpf'}:continue
@@ -301,12 +301,15 @@ def audit_scoped(runner,build,raw,rows,ready,identity):
             obj=gzip.decompress((raw/'load-objects'/f'{index}.o.gz').read_bytes())
             key=verdict_key(obj,identity['input']['image.bzImage'],identity['input']['vmlinux.btf'],identity['compiler']['loader'],runner.load_protocol(raw))
             saved=runner.CACHE.read_packed_record(key)
-            if not saved or saved[1]!=payload or key!=rows[index]['verdict_cache_key']:raise RuntimeError('scoped receipt differs from actual load evidence')
+            # Fresh raw triplets remain execution evidence even when policy
+            # deliberately leaves a resource/measurement failure uncached.
+            if key!=rows[index]['verdict_cache_key'] or (saved is not None and saved[1]!=payload):raise RuntimeError('scoped receipt differs from actual load evidence')
+            cached_receipts+=saved is not None
     if seen!=set(ready):raise RuntimeError('missing scoped load triplets')
     collect_evidence(recovered.values())
     for index,row in rows.items():
         if row['admitted']!=recovered[index]['admitted'] or row['own_body_verdict']!=recovered[index]['own_body_verdict']:raise RuntimeError('scoped own-body evidence differs')
-    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_receipts=len(seen),own_body_evidence_matches=True,kvm_calls=0))
+    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_keys=len(seen),exact_receipts=cached_receipts,uncached_raw_triplets=len(seen)-cached_receipts,own_body_evidence_matches=True,kvm_calls=0))
 
 
 def hub_comparison(previous, current):
@@ -392,7 +395,7 @@ def publish(raw, revision, error=None, pending=False):
         attempt=0
         while True:
             p=subprocess.run(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);packed(raw/'git'/f'{n}-{attempt}.gz',p.stdout)
-            if p.returncode and b'index.lock' in p.stdout:
+            if p.returncode and (b'index.lock' in p.stdout or b'cannot lock ref' in p.stdout) and attempt<3:
                 attempt+=1;time.sleep(1);continue
             break
         if p.returncode:

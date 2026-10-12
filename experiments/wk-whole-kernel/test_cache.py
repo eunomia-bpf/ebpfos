@@ -347,6 +347,20 @@ class Caching(unittest.TestCase):
         self.cache.save_verdict('resource',payload,{'run':'actual-source'})
         self.assertIsNone(self.cache.read('resource'))
 
+    def test_reported_saturated_capacity_and_byte_count_control_reuse(self):
+        measured=dict(rc=-28,errno=28,stage='load',verifier_log_capacity=128,
+                      verifier_log_bytes=127,verifier_log_full=True)
+        payload=dict(json=json.dumps(measured).encode(),verifier=b'x'*127,libbpf=b'log full')
+        self.cache.save_verdict('reported-capacity',payload,{'run':'host control'})
+        self.assertEqual(self.cache.read('reported-capacity')[1],payload)
+        measured['verifier_log_bytes']=126;payload['json']=json.dumps(measured).encode()
+        self.cache.save_verdict('wrong-byte-count',payload,{'run':'host control'})
+        self.assertIsNone(self.cache.read('wrong-byte-count'))
+        measured.update(verifier_log_bytes=127,verifier_log_full=False)
+        payload['json']=json.dumps(measured).encode()
+        self.cache.save_verdict('not-full',payload,{'run':'host control'})
+        self.assertIsNone(self.cache.read('not-full'))
+
     def test_sources_changed_during_compilation_are_not_cached(self):
         def invoke(argv,log,env,timeout,input_bytes):
             Path(log).write_bytes(gzip.compress(b'{"rc":0}\n'))

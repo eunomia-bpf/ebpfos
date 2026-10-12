@@ -57,6 +57,25 @@ class HubChecks(unittest.TestCase):
             with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here):
                 self.assertEqual(hub_checks.previous_hub_result(),(reference,expected))
 
+    def test_pending_publication_retries_concurrent_remote_ref_race(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
+            raw=root/'results/wk-hubs-control';raw.mkdir(parents=True)
+            (root/'docs/history/wk-runs').mkdir(parents=True)
+            pushes=[]
+            def invoke(args,**kwargs):
+                if args[:2]==['git','push']:
+                    pushes.append(args)
+                    if len(pushes)==1:return subprocess.CompletedProcess(args,1,b'cannot lock ref refs/heads/main: expected older head')
+                return subprocess.CompletedProcess(args,0,b'OK')
+            def published(args,**kwargs):
+                return (root/args[-1].split(':',1)[1]).read_bytes()
+            with patch.object(hub_checks,'ROOT',root),patch.object(hub_checks,'HERE',here),patch.object(hub_checks.subprocess,'run',side_effect=invoke),patch.object(hub_checks.subprocess,'check_output',side_effect=published),patch.object(hub_checks.time,'sleep'):
+                hub_checks.publish(raw,'pushed-revision',pending=True)
+            self.assertEqual(len(pushes),2)
+            self.assertTrue((root/'docs/history/wk-runs/wk-hubs-control.csv').is_file())
+
     def test_guest_follow_waits_for_new_full_preparation_context(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);old=root/'results/wk-20261011T210138Z';new=root/'results/wk-20261011T235356Z'

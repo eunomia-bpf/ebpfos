@@ -224,3 +224,5 @@ an explicit-path patch commit. The audited `cd38a80cc` contains only the
 prototype's twelve paths and plan paragraph; U's work stayed in the checkout.
 Raw `results/proto-strncasecmp-verified-steps-20261012-01/publication.json.gz`
 and `publication-commit.diff.gz` retain the refusal summary and committed scope.
+
+The [October 12 scoped receipt/publication recovery/CSV](../history/wk-runs/wk-20261011T235356Z-hub-receipt-recovery.md) retains another actual remote `cannot lock ref` race. The scoped publisher had retried index locks only; it now retries this existing shared-push race with a bounded count and retains raw after any final failure. Its host control simulates rejection then success without a real push. The first fixture omitted the repository history directory and is preserved before the corrected 47-test run. No reset, stash, force push or foreign staging is used.
