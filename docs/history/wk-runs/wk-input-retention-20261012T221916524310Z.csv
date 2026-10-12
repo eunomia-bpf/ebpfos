@@ -3,3 +3,12 @@ immutable selection,run,/workspaces/repository/results/wk-20261012T212637Z,selec
 immutable selection,terminal_rows,178,selection.json.gz
 immutable selection,selected_paths,356,selection.json.gz
 immutable selection,captured_allocated_bytes,97882112,selection.json.gz
+sharing outcome,linked,356,outcome.json.gz
+sharing outcome,already_linked,0,outcome.json.gz
+sharing outcome,missing_blob,0,outcome.json.gz
+sharing outcome,invalid_blob,0,outcome.json.gz
+sharing outcome,released_bytes,96423936,outcome.json.gz
+sharing outcome,decoded_readbacks,356,outcome.json.gz
+sharing outcome,captured_minus_retained_bytes,96423936,outcome.json.gz
+sharing outcome,disk_percent,84.4843459168069,outcome.json.gz
+sharing outcome,kvm_calls,0,outcome.json.gz
