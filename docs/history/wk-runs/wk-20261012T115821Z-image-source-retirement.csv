@@ -11,3 +11,10 @@ retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/vmlinux,sh
 retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/arch/x86/boot/bzImage,sha256,5685a9928bbedf5273911ddfdb66969e3463e3b04f451c930b74e3c2c1a9068b
 retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/image/.config,sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
 retained,/workspaces/repository/.build/wk-typed-store-e538a77cc/source/tools/lib/bpf/libbpf.a,sha256,c5b612b082adcbeafe074a2e7932ef03d5719326af5af9914a024a5c991302fb
+outcome,,state,retired
+outcome,,removed_file_count,51335
+outcome,,removed_allocated_bytes,1326604288
+outcome,,consumed_asset_hashes_unchanged,True
+outcome,,disk_used_percent,83.52944082955965
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
