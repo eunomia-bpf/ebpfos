@@ -42,3 +42,7 @@ differential,copy_clear_suffix,8192 matching,8192 matching,separate native/eBPF 
 KVM,named globals,checked,3 globals / 4 functions / 285 instructions,source control,copy and count helper safe for matching prototypes,.build/v-unsigned-result-20261012/differential-current/raw/stock-verifier.log
 host,source triple before x86 pass,lowered,initial codegen failure,failed setup,early BPF triple left REP unbound; no eBPF execution,.build/v-unsigned-result-20261012/differential/raw/bpf-object.log
 KVM,global-name query,actual emitted BTF name,initial source-name failure,successful load / zero execution,corrected query precedes the final paired run,.build/v-unsigned-result-20261012/differential2/raw/bpf-kvm.log
+WK scoped,_copy_from_user,measured,rejected,own original body,35 instructions; R3 type=scalar expected=fp; instruction 24,results/v-unsigned-result-20261012/wk-scoped-readback.json.gz
+WK scoped,copy_from_kernel_nofault,measured,rejected,own original body,91 instructions; no terminating diagnostic; instruction 36,results/v-unsigned-result-20261012/wk-scoped-readback.json.gz
+WK scoped,matched hub admission delta,measured,0,two original hubs,five units emit; two existing dependencies admit,results/v-unsigned-result-20261012/wk-scoped-readback.json.gz
+source audit,failed wide-load output,preserve source seed,ordinary unprotected stores,canonical selected nofault IR,seed can alias the incoming address; zero-on-fault or a fault-store descriptor changes effects,results/v-unsigned-result-20261012/nofault-source-audit.ll.gz

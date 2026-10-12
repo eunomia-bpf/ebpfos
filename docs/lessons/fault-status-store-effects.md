@@ -54,3 +54,5 @@ volatile memory; device access and concurrent observers were not tested.
 ## Sized-buffer recurrence, 2026-10-12
 
 [Sized-buffer controls/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) audits canonical nofault IR: failed wide loads still store retained output at lines 52, 85 and 118; byte failures skip the store. Byte REP also changes the original width order under overlapping buffers and faults. This is source evidence, not a new fault execution; the passing REP differential uses valid private spans only.
+
+The [copy-count follow-up/CSV](../../experiments/v-verifier/UNSIGNED-COPY-COUNT-20261012.md) reads the same selected nofault IR and the existing fault lifter’s tied-output handling: a failed wide load can retain an incoming seed that aliases source-address bits, and its following store is ordinary and unprotected. A new scalar window must preserve that seed and status; forcing zero or using a fault-store opcode would change observable source effects. This remains source-only evidence; the passing differential covers valid private spans. The retained selected IR is compressed in `results/v-unsigned-result-20261012/nofault-source-audit.ll.gz`.
