@@ -1,0 +1,5 @@
+variant,compact_scalars,steps_per_entry,instructions,jit_bytes,processed,limit,total_states,peak_states,max_states_per_insn,outer_own_bytes,inner_own_bytes,child_bytes,total_bytes,child_records,clearing_stores_per_invocation,argument_stores_per_invocation,output_bytes,map_bytes,emitted_inner_call_sites,raw
+101,0,1,607,3142,819,1000000,56,56,1,136,128,272,536,1,2,5,8,7352,2,results/proto-continuation-scalar-storage-20261012-03
+116,0,16,686,3482,917,1000000,68,68,1,136,128,272,536,1,2,5,8,7352,2,results/proto-continuation-scalar-storage-20261012-03
+201,1,1,585,3007,792,1000000,56,56,1,136,128,232,496,1,2,5,8,7352,2,results/proto-continuation-scalar-storage-20261012-03
+216,1,16,664,3347,890,1000000,68,68,1,136,128,232,496,1,2,5,8,7352,2,results/proto-continuation-scalar-storage-20261012-03

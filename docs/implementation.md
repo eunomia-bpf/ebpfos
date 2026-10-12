@@ -609,8 +609,15 @@ unchanged limits and 536-byte records. All 20,428 entry checks and 1,488
 completed re-entries pass with zero errors. The stopped controller build and
 successful separate native/BPF KVM attempt remain compressed. General aliases,
 unknown callees, typed lifetime and concurrent entry remain open.
-Next compiler question: pack carried scalar values at their original widths
-while preserving parser results and resumptions.
+The [scalar-storage prototype](../experiments/proto/continuation-scalar-storage/README.md)
+stores carried parser values at their original widths. All 496 comparisons and
+20,428 entry checks match separate native Linux; the whole saved call shrinks
+536→496 bytes, code loses 22 BPF instructions/135 JIT bytes and verifier work
+falls 819/917→792/890 with unchanged limits. The storage series is closed.
+Next: split WK's real `copy_from_kernel_nofault` loop, whose load stops at
+8,193 jumps and whose source reach is about 12,600 functions. Preserve fault
+stores and page-fault-disable lifetime; measure accepted execution against
+native Linux separately and hand the rule to V through README and a lesson.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

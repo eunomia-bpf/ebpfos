@@ -1,0 +1,4 @@
+attempt,native_rc,compiled_rc,comparisons,errors,diagnostic,raw
+1,not-run,not-run,0,interrupted,turn interrupted after shaping; no KVM output,results/proto-continuation-scalar-storage-20261012-01
+2,0,0,496,0,completed separate native/BPF KVM while tool session was lost to steering,results/proto-continuation-scalar-storage-20261012-02
+3,0,0,496,0,repeat launched before recovering attempt 02 completion; same compiler and corpus,results/proto-continuation-scalar-storage-20261012-03

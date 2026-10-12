@@ -159,3 +159,17 @@ checks and 1,488 completed re-entries pass with unchanged verifier limits and
 zero errors. The first controller build stops before KVM; the braced retry
 passes. This is a fixed private-record analysis with known observer bodies,
 not a general alias/escape summary or permission to remove source stores.
+
+## Carried values retain their original scalar widths, 2026-10-12
+
+The [scalar-storage prototype](../../experiments/proto/continuation-scalar-storage/analysis.md)
+uses the original carried SSA widths for naturally aligned transport, then
+reconstructs the original IR value before source uses. It keeps caller-local
+objects, pointer transport and source checks/stores unchanged. Fourteen values
+narrow; loop storage falls 272→232 bytes and the full call 536→496.
+All 496 comparisons, 20,428 entry checks and 1,488 completed re-entries match
+separate native Linux. Code loses 22 BPF instructions/135 JIT bytes and work
+falls 819/917→792/890 with unchanged budgets. Only the loop machine body changes.
+This is private transport layout, not permission to narrow source temporaries.
+The repeated successful guest run adds no corpus coverage; the storage series
+ends here in favor of the real nofault-copy compiler barrier.
