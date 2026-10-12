@@ -376,8 +376,11 @@ preceding WK fixed six-hub delta,,own_body_admitted,0
 preceding WK fixed six-hub delta,,closure_complete,0
 preceding WK hub diagnostic change,__mod_zone_page_state,previous,assembly: typed CPU/context storage binding required
 preceding WK hub diagnostic change,__mod_zone_page_state,current,pointer_provenance: # invalid mem access 'mem_or_null'
-current rule,WK containing measurement,pending,1
+current rule,WK containing measurement,pending,0
 current rule,original admission gains,count,0
 annotations,added,count,0
 annotations,total,count,1
 raw,source archive,bytes,7147229
+containing WK,55087ba38,compiled delta,0
+containing WK,55087ba38,own-body admitted delta,0
+containing WK,55087ba38,closure-complete delta,0

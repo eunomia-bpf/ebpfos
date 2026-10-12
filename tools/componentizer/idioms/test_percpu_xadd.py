@@ -5,22 +5,22 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser();p.add_argument('--tools',type=Path,required=True);p.add_argument('--btf',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  rows=[]
- cases=[('word',32,'0','gs','',1),('full',64,'0','gs','',1),
+ cases=[('byte',8,'0','gs','',1),('half',16,'0','gs','',1),('word',32,'0','gs','',1),('full',64,'0','gs','',1),
         ('source_choice',64,'amount ? 2 : 0','gs','',2),
         ('unchecked_index',64,'amount','gs','',0),
         ('fs',64,'0','fs','',0),('locked',64,'0','gs','lock ',0),
         ('loaded',64,'0','gs','',1),('scalar_address',64,'0','gs','',0)]
  for name,width,index,segment,prefix,expected in cases:
-  integer='unsigned' if width==32 else 'unsigned long'
+  integer={8:'unsigned char',16:'unsigned short',32:'unsigned',64:'unsigned long'}[width]
   memory='((unsigned long *)&ebpfos_percpu_store_sample)['+index+']'
-  if name=='word':memory='ebpfos_percpu_store_sample.word'
+  if name in ('byte','half','word'):memory='ebpfos_percpu_store_sample.'+name
   if name=='full':memory='ebpfos_percpu_store_sample.full'
   args='unsigned long amount'
   if name=='loaded':args+=', unsigned long *template';memory='template[1]'
   if name=='scalar_address':memory='*(unsigned long *)amount'
   # Use the existing family carrier's exact physical/source layout.
   source='struct ebpfos_percpu_store_sample { unsigned long before; unsigned char byte,neighbor; unsigned short half; unsigned word; unsigned long full,after; };\nstruct ebpfos_percpu_store_sample ebpfos_percpu_store_sample __attribute__((section(".data..percpu")));\n'
-  source+=f'{integer} update({args}) {{ {integer} old=({integer})amount; asm volatile("{prefix}xadd'+('l' if width==32 else 'q')+f' %0,%%{segment}:%1":"+r"(old),"+m"({memory}): :"memory","cc");return old;}}\n'
+  source+=f'{integer} update({args}) {{ {integer} old=({integer})amount; asm volatile("{prefix}xadd'+{8:'b',16:'w',32:'l',64:'q'}[width]+f' %0,%%{segment}:%1":"+{"q" if width==8 else "r"}"(old),"+m"({memory}): :"memory","cc");return old;}}\n'
   c=a.out/(name+'.c');bc=a.out/(name+'.bc');out=a.out/(name+'-lower.bc');c.write_text(source)
   log=b''
   for cmd in [['clang-18','-O2','-g','-emit-llvm','-c',str(c),'-o',str(bc)],

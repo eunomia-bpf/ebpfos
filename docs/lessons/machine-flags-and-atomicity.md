@@ -182,6 +182,18 @@ input grants the independently checked global a non-null argument. No compiler
 check, lifetime promotion or annotation was introduced. Raw:
 `results/u-percpu-register-stores-20261011/`. WK credit remains pending.
 
+The [narrow GS XADD control/CSV](../../experiments/u-imports/narrow-gs-xadd-20261012.md)
+checks another register-width obligation: byte and halfword XADD replace only
+AL/AX, while the proof's memory load zero-extends the returned old value.
+MOVZX after the single GS instruction clears the remaining result bits and
+preserves XADD's flags; LEA retains the full input-plus-old scratch sum.
+Four-CPU, separate-native execution compares 4,096 direct descriptor cases,
+including inputs with high bits set, alongside the same-source compiler
+differential. Checking only the source's truncated result would miss a bad
+full-width descriptor return. Neighboring fields and the declared scratch
+clobber remain part of the comparison; no concurrent-writer or interrupt
+stress proof is claimed.
+
 ## One-instruction GS arithmetic, 2026-10-11
 
 The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)

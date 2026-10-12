@@ -44,8 +44,7 @@ percpuStoreFootprint(llvm::Instruction &instruction,const BTF &image) {
   if (rmw) {
     bool matched=false;
     for (StringRef operation:{"add","sub","inc","dec","and","or","xor","xadd"})
-      if (bits>=32 || operation!="xadd")
-        matched |= image.name(function)==(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+operation.str()+std::to_string(bits);
+      matched |= image.name(function)==(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+operation.str()+std::to_string(bits);
     if (!matched)return {};
   } else if (image.name(function)!=std::string(area?"bpf_ebpfos_kop_percpu_area_":"bpf_ebpfos_kop_percpu_")+(reg?"regstore":"store")+std::to_string(bits))return {};
   auto *root=dyn_cast<GlobalVariable>(call->getArgOperand(0));

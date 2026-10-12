@@ -32,7 +32,7 @@ static void kop(std::vector<bpf_insn> &code,unsigned function,unsigned long long
 static bool load(const std::string &name,std::vector<bpf_insn> code,btf *types,
                  unsigned fn,std::vector<bpf_ebpfos_field_access> fields) {
   std::vector<char> log(4<<20);
-  bool other=name=="another_function_authority";
+  bool other=name.find("another_function_authority")!=std::string::npos;
   if(other)code.push_back(I(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,2));
   code.push_back(I(BPF_ALU64|BPF_MOV|BPF_K,0));code.push_back(I(BPF_JMP|BPF_EXIT));
   unsigned second=code.size();
@@ -117,6 +117,20 @@ int main() {
   }
   unsigned off=sampleOffset+member(b,sampleType,"word");
 #ifdef XADD_CONTROL
+#ifdef NARROW_XADD_CONTROL
+  for(unsigned width:{8u,16u}) {
+    std::string name="xadd"+std::to_string(width);
+    int descriptor=btf__find_by_name_kind(b,(prefix+name).c_str(),BTF_KIND_FUNC);
+    if(descriptor<1)return 5;
+    unsigned field=sampleOffset+member(b,sampleType,width==8?"byte":"half");
+    test(name+"_old_value",symbol(sample),descriptor,field,{{type,field,width/8,0}},true);
+    test(name+"_missing_authority",symbol(sample),descriptor,field,{},false);
+    test(name+"_another_function_authority",symbol(sample),descriptor,field,{{type,field,width/8,1}},false);
+    test(name+"_null_template",{I(BPF_ALU64|BPF_MOV|BPF_K,1)},descriptor,field,{{type,field,width/8,0}},false);
+    test(name+"_readonly_scalar",symbol(scalar),descriptor,0,{},false);
+    test(name+"_partial_pointer",symbol(rcu),descriptor,pointer,{{rtype,pointer,width/8,0}},false);
+  }
+#endif
   add32=btf__find_by_name_kind(b,(prefix+"xadd32").c_str(),BTF_KIND_FUNC);
   add64=btf__find_by_name_kind(b,(prefix+"xadd64").c_str(),BTF_KIND_FUNC);
   if (!add32 || !add64)return 5;

@@ -53,6 +53,12 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
 #elif defined(XADD_CONTROL)
   unsigned long old64=io->input.before ^ io->input.full;
   unsigned old32=(unsigned)old64;
+#ifdef NARROW_XADD_CONTROL
+  unsigned char old8=(unsigned char)old64;
+  unsigned short old16=(unsigned short)old64;
+  asm volatile("xaddb %0,%%gs:%1":"+q"(old8),"+m"(ebpfos_percpu_store_sample.byte): :"memory","cc");
+  asm volatile("xaddw %0,%%gs:%1":"+r"(old16),"+m"(ebpfos_percpu_store_sample.half): :"memory","cc");
+#endif
   asm volatile("xaddl %0,%%gs:%1":"+r"(old32),"+m"(ebpfos_percpu_store_sample.word): :"memory","cc");
   asm volatile("xaddq %0,%%gs:%1":"+r"(old64),"+m"(ebpfos_percpu_store_sample.full): :"memory","cc");
 #elif defined(READ_CHOICE_CONTROL)
@@ -112,7 +118,11 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
 #ifdef FINITE_CHOICE_CONTROL
   return (unsigned)io->output.full ^ zero;
 #elif defined(XADD_CONTROL)
-  return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32);
+  return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32)
+#ifdef NARROW_XADD_CONTROL
+      ^ old8 ^ ((unsigned)old16<<16)
+#endif
+      ;
 #elif defined(READ_CHOICE_CONTROL)
   io->output.full=read;
   return (unsigned)read;

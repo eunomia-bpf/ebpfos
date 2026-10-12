@@ -1,11 +1,25 @@
 # U — generic effect compiler rules
 
+[Narrow GS exchange-and-add/CSV](narrow-gs-xadd-20261012.md) extends the
+original-area rule to byte/halfword XADD, preserving its old value, scratch
+sum, flags and neighboring bytes. Original node increment/decrement now
+compile; both scoped loads reject their nullable incoming node before CPU
+storage. 92 host controls, 92 KVM load controls (64 admit/28 reject), 1,024
+new source records and 4,096 direct register records pass against separate
+native Linux; both wide compiler arms retain 1,024 matches. Fixture-free
+kernel `0243138642ac`, image `00e0f3a3c79`, boots and admits four load-only
+width controls. No original admission gain; WK containing check pending.
+Annotations added 0, total 1. GS byte compare-and-exchange, indexed pointer
+stores and core nullability/publication remain open.
+
 [Source-checked writer facts/CSV](guarded-writer-facts-20261012.md) now use
 store-site dominance, including Linux IR that permits address zero. 31 fact
 controls, nine bounded-writer controls and 2,048 separate-native KVM guarded
 store records pass. Seven core queries retain all five tables; no field
-promotion or original admission gain. WK's next containing measurement is
-pending. Annotations added 0, total 1.
+promotion or original admission gain. WK's
+[containing check](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md)
+confirms six-hub delta 0/0/0, with no diagnostic changes.
+Annotations added 0, total 1.
 
 [Variable GS operands/CSV](variable-cpu-addresses-20261012.md) now emit the
 zone and SRCU notifier bodies in a scoped compiler pair. 69 host controls

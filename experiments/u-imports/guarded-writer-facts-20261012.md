@@ -52,8 +52,10 @@ WK has now measured the preceding variable-GS rule `d9c3b9318` in its
 fixed six-hub delta **+1 compiled / +0 admitted / +0 closed**. Zone compiles
 and rejects nullable memory access; ring still rejects arithmetic on a
 nullable untrusted descriptor. That run is on image `2038aa1b6991`, not the
-differential image below. WK's next containing measurement of this writer
-repair is pending. No whole-image batch was run by U.
+differential image below. WK's
+[containing check of this writer repair](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md)
+now confirms six-hub delta **0/0/0**, with no diagnostic changes.
+No whole-image batch was run by U.
 
 LLVM **18.1.3**; frozen preceding U analysis headers plus this C++ change;
 fixture-free L1 **35c68d729ed4**, image **1d1d9af62b94**, matching BTF

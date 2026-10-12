@@ -60,3 +60,14 @@ before the field store and ZF/SF result; native byte INC/DEC uses FE. Field
 permission, nullability and modeled lifetime are unchanged. A dynamic zone
 index still requires a source bound and a valid producer; width support does
 not supply either fact. No annotation is added.
+
+[Byte and halfword exchange-and-add](../../experiments/u-imports/narrow-gs-xadd-20261012.md)
+extends the same original-area rule to GS XADD at all four scalar widths.
+The stock proof selects the typed CPU object, loads and stores exactly that
+width, returns the zero-extended old value and retains the full input-plus-old
+scratch sum. Native execution keeps one unlocked GS XADD; MOVZX and LEA
+establish those register results without changing its flags. LLVM declares
+the scratch clobber. Numeric templates, missing authority, wrong fields and
+partial pointer accesses remain rejected or unbound. Binding grants no
+nonnull or allocation fact. Original node increment/decrement now compile;
+their nullable entry arguments still reject before CPU storage is reached.

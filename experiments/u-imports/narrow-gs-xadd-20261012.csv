@@ -1,0 +1,490 @@
+scope,name,metric,value
+host controls,narrow decoder,passed,13
+host controls,existing GS XADD,passed,10
+host controls,pointer stores,passed,19
+host controls,arithmetic,passed,50
+host controls,total,passed,92
+core compiler baseline,mod_node_page_state,stage,assembly-requirements
+core compiler baseline,mod_node_page_state,diagnostic,error: unlowered x86 assembly: segmented opcode=CMPXCHG8rm; typed CPU/context storage binding required in mod_node_page_state at line 2157160075
+core compiler rule,mod_node_page_state,stage,assembly-requirements
+core compiler rule,mod_node_page_state,diagnostic,error: unlowered x86 assembly: segmented opcode=CMPXCHG8rm; typed CPU/context storage binding required in mod_node_page_state at line 2157160075
+core compiler baseline,__mod_node_page_state,stage,compiled
+core compiler baseline,__mod_node_page_state,diagnostic,
+core compiler rule,__mod_node_page_state,stage,compiled
+core compiler rule,__mod_node_page_state,diagnostic,
+core compiler baseline,__inc_node_state,stage,assembly-requirements
+core compiler baseline,__inc_node_state,diagnostic,error: unlowered x86 assembly: segmented opcode=XADD8rm; typed CPU/context storage binding required in __inc_node_state at line 2157064262
+core compiler rule,__inc_node_state,stage,compiled
+core compiler rule,__inc_node_state,diagnostic,
+core compiler baseline,__console_rewind_all,stage,compiled
+core compiler baseline,__console_rewind_all,diagnostic,
+core compiler rule,__console_rewind_all,stage,compiled
+core compiler rule,__console_rewind_all,diagnostic,
+core compiler baseline,__bpf_local_storage_insert_cache,stage,assembly-requirements
+core compiler baseline,__bpf_local_storage_insert_cache,diagnostic,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+core compiler rule,__bpf_local_storage_insert_cache,stage,assembly-requirements
+core compiler rule,__bpf_local_storage_insert_cache,diagnostic,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __bpf_local_storage_insert_cache at line 2156790596
+core compiler baseline,__dec_node_state,stage,assembly-requirements
+core compiler baseline,__dec_node_state,diagnostic,error: unlowered x86 assembly: segmented opcode=XADD8rm; typed CPU/context storage binding required in __dec_node_state at line 2157101488
+core compiler rule,__dec_node_state,stage,compiled
+core compiler rule,__dec_node_state,diagnostic,
+core KVM,__inc_node_state,rc,-13
+core KVM,__inc_node_state,processed,9
+core KVM,__inc_node_state,reason,R1 invalid mem access 'mem_or_null'
+core KVM,__inc_node_state,executed,0
+core KVM,__dec_node_state,rc,-13
+core KVM,__dec_node_state,processed,9
+core KVM,__dec_node_state,reason,R1 invalid mem access 'mem_or_null'
+core KVM,__dec_node_state,executed,0
+private KVM load,and8_flag0,admitted,1
+private KVM load,and8_flag0,errno,0
+private KVM load,and8_flag0,executed,0
+private KVM load,and8_flag0,processed,13
+private KVM load,and8_flag1,admitted,1
+private KVM load,and8_flag1,errno,0
+private KVM load,and8_flag1,executed,0
+private KVM load,and8_flag1,processed,16
+private KVM load,and8_flag2,admitted,1
+private KVM load,and8_flag2,errno,0
+private KVM load,and8_flag2,executed,0
+private KVM load,and8_flag2,processed,15
+private KVM load,or8_flag0,admitted,1
+private KVM load,or8_flag0,errno,0
+private KVM load,or8_flag0,executed,0
+private KVM load,or8_flag0,processed,13
+private KVM load,or8_flag1,admitted,1
+private KVM load,or8_flag1,errno,0
+private KVM load,or8_flag1,executed,0
+private KVM load,or8_flag1,processed,14
+private KVM load,or8_flag2,admitted,1
+private KVM load,or8_flag2,errno,0
+private KVM load,or8_flag2,executed,0
+private KVM load,or8_flag2,processed,15
+private KVM load,xor8_flag0,admitted,1
+private KVM load,xor8_flag0,errno,0
+private KVM load,xor8_flag0,executed,0
+private KVM load,xor8_flag0,processed,13
+private KVM load,xor8_flag1,admitted,1
+private KVM load,xor8_flag1,errno,0
+private KVM load,xor8_flag1,executed,0
+private KVM load,xor8_flag1,processed,16
+private KVM load,xor8_flag2,admitted,1
+private KVM load,xor8_flag2,errno,0
+private KVM load,xor8_flag2,executed,0
+private KVM load,xor8_flag2,processed,15
+private KVM load,and16_flag0,admitted,1
+private KVM load,and16_flag0,errno,0
+private KVM load,and16_flag0,executed,0
+private KVM load,and16_flag0,processed,13
+private KVM load,and16_flag1,admitted,1
+private KVM load,and16_flag1,errno,0
+private KVM load,and16_flag1,executed,0
+private KVM load,and16_flag1,processed,16
+private KVM load,and16_flag2,admitted,1
+private KVM load,and16_flag2,errno,0
+private KVM load,and16_flag2,executed,0
+private KVM load,and16_flag2,processed,15
+private KVM load,or16_flag0,admitted,1
+private KVM load,or16_flag0,errno,0
+private KVM load,or16_flag0,executed,0
+private KVM load,or16_flag0,processed,13
+private KVM load,or16_flag1,admitted,1
+private KVM load,or16_flag1,errno,0
+private KVM load,or16_flag1,executed,0
+private KVM load,or16_flag1,processed,14
+private KVM load,or16_flag2,admitted,1
+private KVM load,or16_flag2,errno,0
+private KVM load,or16_flag2,executed,0
+private KVM load,or16_flag2,processed,15
+private KVM load,xor16_flag0,admitted,1
+private KVM load,xor16_flag0,errno,0
+private KVM load,xor16_flag0,executed,0
+private KVM load,xor16_flag0,processed,13
+private KVM load,xor16_flag1,admitted,1
+private KVM load,xor16_flag1,errno,0
+private KVM load,xor16_flag1,executed,0
+private KVM load,xor16_flag1,processed,16
+private KVM load,xor16_flag2,admitted,1
+private KVM load,xor16_flag2,errno,0
+private KVM load,xor16_flag2,executed,0
+private KVM load,xor16_flag2,processed,15
+private KVM load,add32_flag0,admitted,1
+private KVM load,add32_flag0,errno,0
+private KVM load,add32_flag0,executed,0
+private KVM load,add32_flag0,processed,12
+private KVM load,add32_flag1,admitted,1
+private KVM load,add32_flag1,errno,0
+private KVM load,add32_flag1,executed,0
+private KVM load,add32_flag1,processed,15
+private KVM load,add32_flag2,admitted,1
+private KVM load,add32_flag2,errno,0
+private KVM load,add32_flag2,executed,0
+private KVM load,add32_flag2,processed,15
+private KVM load,sub32_flag0,admitted,1
+private KVM load,sub32_flag0,errno,0
+private KVM load,sub32_flag0,executed,0
+private KVM load,sub32_flag0,processed,12
+private KVM load,sub32_flag1,admitted,1
+private KVM load,sub32_flag1,errno,0
+private KVM load,sub32_flag1,executed,0
+private KVM load,sub32_flag1,processed,15
+private KVM load,sub32_flag2,admitted,1
+private KVM load,sub32_flag2,errno,0
+private KVM load,sub32_flag2,executed,0
+private KVM load,sub32_flag2,processed,15
+private KVM load,inc32_flag0,admitted,1
+private KVM load,inc32_flag0,errno,0
+private KVM load,inc32_flag0,executed,0
+private KVM load,inc32_flag0,processed,12
+private KVM load,inc32_flag1,admitted,1
+private KVM load,inc32_flag1,errno,0
+private KVM load,inc32_flag1,executed,0
+private KVM load,inc32_flag1,processed,15
+private KVM load,inc32_flag2,admitted,1
+private KVM load,inc32_flag2,errno,0
+private KVM load,inc32_flag2,executed,0
+private KVM load,inc32_flag2,processed,15
+private KVM load,dec32_flag0,admitted,1
+private KVM load,dec32_flag0,errno,0
+private KVM load,dec32_flag0,executed,0
+private KVM load,dec32_flag0,processed,12
+private KVM load,dec32_flag1,admitted,1
+private KVM load,dec32_flag1,errno,0
+private KVM load,dec32_flag1,executed,0
+private KVM load,dec32_flag1,processed,15
+private KVM load,dec32_flag2,admitted,1
+private KVM load,dec32_flag2,errno,0
+private KVM load,dec32_flag2,executed,0
+private KVM load,dec32_flag2,processed,15
+private KVM load,and32_flag0,admitted,1
+private KVM load,and32_flag0,errno,0
+private KVM load,and32_flag0,executed,0
+private KVM load,and32_flag0,processed,12
+private KVM load,and32_flag1,admitted,1
+private KVM load,and32_flag1,errno,0
+private KVM load,and32_flag1,executed,0
+private KVM load,and32_flag1,processed,15
+private KVM load,and32_flag2,admitted,1
+private KVM load,and32_flag2,errno,0
+private KVM load,and32_flag2,executed,0
+private KVM load,and32_flag2,processed,15
+private KVM load,or32_flag0,admitted,1
+private KVM load,or32_flag0,errno,0
+private KVM load,or32_flag0,executed,0
+private KVM load,or32_flag0,processed,12
+private KVM load,or32_flag1,admitted,1
+private KVM load,or32_flag1,errno,0
+private KVM load,or32_flag1,executed,0
+private KVM load,or32_flag1,processed,13
+private KVM load,or32_flag2,admitted,1
+private KVM load,or32_flag2,errno,0
+private KVM load,or32_flag2,executed,0
+private KVM load,or32_flag2,processed,14
+private KVM load,xor32_flag0,admitted,1
+private KVM load,xor32_flag0,errno,0
+private KVM load,xor32_flag0,executed,0
+private KVM load,xor32_flag0,processed,12
+private KVM load,xor32_flag1,admitted,1
+private KVM load,xor32_flag1,errno,0
+private KVM load,xor32_flag1,executed,0
+private KVM load,xor32_flag1,processed,15
+private KVM load,xor32_flag2,admitted,1
+private KVM load,xor32_flag2,errno,0
+private KVM load,xor32_flag2,executed,0
+private KVM load,xor32_flag2,processed,15
+private KVM load,add64_flag0,admitted,1
+private KVM load,add64_flag0,errno,0
+private KVM load,add64_flag0,executed,0
+private KVM load,add64_flag0,processed,12
+private KVM load,add64_flag1,admitted,1
+private KVM load,add64_flag1,errno,0
+private KVM load,add64_flag1,executed,0
+private KVM load,add64_flag1,processed,15
+private KVM load,add64_flag2,admitted,1
+private KVM load,add64_flag2,errno,0
+private KVM load,add64_flag2,executed,0
+private KVM load,add64_flag2,processed,15
+private KVM load,sub64_flag0,admitted,1
+private KVM load,sub64_flag0,errno,0
+private KVM load,sub64_flag0,executed,0
+private KVM load,sub64_flag0,processed,12
+private KVM load,sub64_flag1,admitted,1
+private KVM load,sub64_flag1,errno,0
+private KVM load,sub64_flag1,executed,0
+private KVM load,sub64_flag1,processed,15
+private KVM load,sub64_flag2,admitted,1
+private KVM load,sub64_flag2,errno,0
+private KVM load,sub64_flag2,executed,0
+private KVM load,sub64_flag2,processed,15
+private KVM load,inc64_flag0,admitted,1
+private KVM load,inc64_flag0,errno,0
+private KVM load,inc64_flag0,executed,0
+private KVM load,inc64_flag0,processed,12
+private KVM load,inc64_flag1,admitted,1
+private KVM load,inc64_flag1,errno,0
+private KVM load,inc64_flag1,executed,0
+private KVM load,inc64_flag1,processed,15
+private KVM load,inc64_flag2,admitted,1
+private KVM load,inc64_flag2,errno,0
+private KVM load,inc64_flag2,executed,0
+private KVM load,inc64_flag2,processed,15
+private KVM load,dec64_flag0,admitted,1
+private KVM load,dec64_flag0,errno,0
+private KVM load,dec64_flag0,executed,0
+private KVM load,dec64_flag0,processed,12
+private KVM load,dec64_flag1,admitted,1
+private KVM load,dec64_flag1,errno,0
+private KVM load,dec64_flag1,executed,0
+private KVM load,dec64_flag1,processed,15
+private KVM load,dec64_flag2,admitted,1
+private KVM load,dec64_flag2,errno,0
+private KVM load,dec64_flag2,executed,0
+private KVM load,dec64_flag2,processed,15
+private KVM load,and64_flag0,admitted,1
+private KVM load,and64_flag0,errno,0
+private KVM load,and64_flag0,executed,0
+private KVM load,and64_flag0,processed,12
+private KVM load,and64_flag1,admitted,1
+private KVM load,and64_flag1,errno,0
+private KVM load,and64_flag1,executed,0
+private KVM load,and64_flag1,processed,15
+private KVM load,and64_flag2,admitted,1
+private KVM load,and64_flag2,errno,0
+private KVM load,and64_flag2,executed,0
+private KVM load,and64_flag2,processed,15
+private KVM load,or64_flag0,admitted,1
+private KVM load,or64_flag0,errno,0
+private KVM load,or64_flag0,executed,0
+private KVM load,or64_flag0,processed,12
+private KVM load,or64_flag1,admitted,1
+private KVM load,or64_flag1,errno,0
+private KVM load,or64_flag1,executed,0
+private KVM load,or64_flag1,processed,13
+private KVM load,or64_flag2,admitted,1
+private KVM load,or64_flag2,errno,0
+private KVM load,or64_flag2,executed,0
+private KVM load,or64_flag2,processed,14
+private KVM load,xor64_flag0,admitted,1
+private KVM load,xor64_flag0,errno,0
+private KVM load,xor64_flag0,executed,0
+private KVM load,xor64_flag0,processed,12
+private KVM load,xor64_flag1,admitted,1
+private KVM load,xor64_flag1,errno,0
+private KVM load,xor64_flag1,executed,0
+private KVM load,xor64_flag1,processed,15
+private KVM load,xor64_flag2,admitted,1
+private KVM load,xor64_flag2,errno,0
+private KVM load,xor64_flag2,executed,0
+private KVM load,xor64_flag2,processed,15
+private KVM load,xadd8_old_value,admitted,1
+private KVM load,xadd8_old_value,errno,0
+private KVM load,xadd8_old_value,executed,0
+private KVM load,xadd8_old_value,processed,12
+private KVM load,xadd8_missing_authority,admitted,0
+private KVM load,xadd8_missing_authority,errno,13
+private KVM load,xadd8_missing_authority,executed,0
+private KVM load,xadd8_missing_authority,processed,9
+private KVM load,xadd8_missing_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142008 size=1
+private KVM load,xadd8_another_function_authority,admitted,0
+private KVM load,xadd8_another_function_authority,errno,13
+private KVM load,xadd8_another_function_authority,executed,0
+private KVM load,xadd8_another_function_authority,processed,9
+private KVM load,xadd8_another_function_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142008 size=1
+private KVM load,xadd8_null_template,admitted,0
+private KVM load,xadd8_null_template,errno,13
+private KVM load,xadd8_null_template,executed,0
+private KVM load,xadd8_null_template,processed,4
+private KVM load,xadd8_null_template,reason,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+private KVM load,xadd8_readonly_scalar,admitted,0
+private KVM load,xadd8_readonly_scalar,errno,13
+private KVM load,xadd8_readonly_scalar,executed,0
+private KVM load,xadd8_readonly_scalar,processed,9
+private KVM load,xadd8_readonly_scalar,reason,R3 cannot write into rdonly_mem
+private KVM load,xadd8_partial_pointer,admitted,0
+private KVM load,xadd8_partial_pointer,errno,13
+private KVM load,xadd8_partial_pointer,executed,0
+private KVM load,xadd8_partial_pointer,processed,7
+private KVM load,xadd8_partial_pointer,reason,cannot access ptr member mynode with moff 32 in struct rcu_data with off 32 size 1
+private KVM load,xadd16_old_value,admitted,1
+private KVM load,xadd16_old_value,errno,0
+private KVM load,xadd16_old_value,executed,0
+private KVM load,xadd16_old_value,processed,12
+private KVM load,xadd16_missing_authority,admitted,0
+private KVM load,xadd16_missing_authority,errno,13
+private KVM load,xadd16_missing_authority,executed,0
+private KVM load,xadd16_missing_authority,processed,9
+private KVM load,xadd16_missing_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142010 size=2
+private KVM load,xadd16_another_function_authority,admitted,0
+private KVM load,xadd16_another_function_authority,errno,13
+private KVM load,xadd16_another_function_authority,executed,0
+private KVM load,xadd16_another_function_authority,processed,9
+private KVM load,xadd16_another_function_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142010 size=2
+private KVM load,xadd16_null_template,admitted,0
+private KVM load,xadd16_null_template,errno,13
+private KVM load,xadd16_null_template,executed,0
+private KVM load,xadd16_null_template,processed,4
+private KVM load,xadd16_null_template,reason,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+private KVM load,xadd16_readonly_scalar,admitted,0
+private KVM load,xadd16_readonly_scalar,errno,13
+private KVM load,xadd16_readonly_scalar,executed,0
+private KVM load,xadd16_readonly_scalar,processed,9
+private KVM load,xadd16_readonly_scalar,reason,R3 cannot write into rdonly_mem
+private KVM load,xadd16_partial_pointer,admitted,0
+private KVM load,xadd16_partial_pointer,errno,13
+private KVM load,xadd16_partial_pointer,executed,0
+private KVM load,xadd16_partial_pointer,processed,7
+private KVM load,xadd16_partial_pointer,reason,cannot access ptr member mynode with moff 32 in struct rcu_data with off 32 size 2
+private KVM load,xadd32_old_value,admitted,1
+private KVM load,xadd32_old_value,errno,0
+private KVM load,xadd32_old_value,executed,0
+private KVM load,xadd32_old_value,processed,12
+private KVM load,xadd64_old_value,admitted,1
+private KVM load,xadd64_old_value,errno,0
+private KVM load,xadd64_old_value,executed,0
+private KVM load,xadd64_old_value,processed,12
+private KVM load,unmarked_raw_entry,admitted,0
+private KVM load,unmarked_raw_entry,errno,1
+private KVM load,unmarked_raw_entry,executed,0
+private KVM load,missing_authority,admitted,0
+private KVM load,missing_authority,errno,13
+private KVM load,missing_authority,executed,0
+private KVM load,missing_authority,processed,9
+private KVM load,missing_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142012 size=4
+private KVM load,another_function_authority,admitted,0
+private KVM load,another_function_authority,errno,13
+private KVM load,another_function_authority,executed,0
+private KVM load,another_function_authority,processed,9
+private KVM load,another_function_authority,reason,pointer store: field authority missing for func#0 type=23373 off=142012 size=4
+private KVM load,scalar_template,admitted,0
+private KVM load,scalar_template,errno,13
+private KVM load,scalar_template,executed,0
+private KVM load,scalar_template,processed,4
+private KVM load,scalar_template,reason,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+private KVM load,shifted_template,admitted,0
+private KVM load,shifted_template,errno,13
+private KVM load,shifted_template,executed,0
+private KVM load,shifted_template,processed,5
+private KVM load,readonly_scalar,admitted,0
+private KVM load,readonly_scalar,errno,13
+private KVM load,readonly_scalar,executed,0
+private KVM load,readonly_scalar,processed,9
+private KVM load,readonly_scalar,reason,R3 cannot write into rdonly_mem
+private KVM load,readonly_scalar_or8,admitted,0
+private KVM load,readonly_scalar_or8,errno,13
+private KVM load,readonly_scalar_or8,executed,0
+private KVM load,readonly_scalar_or8,processed,9
+private KVM load,readonly_scalar_or8,reason,R0 cannot write into rdonly_mem
+private KVM load,readonly_scalar_or16,admitted,0
+private KVM load,readonly_scalar_or16,errno,13
+private KVM load,readonly_scalar_or16,executed,0
+private KVM load,readonly_scalar_or16,processed,9
+private KVM load,readonly_scalar_or16,reason,R0 cannot write into rdonly_mem
+private KVM load,readonly_scalar_or32,admitted,0
+private KVM load,readonly_scalar_or32,errno,13
+private KVM load,readonly_scalar_or32,executed,0
+private KVM load,readonly_scalar_or32,processed,8
+private KVM load,readonly_scalar_or32,reason,R0 cannot write into rdonly_mem
+private KVM load,readonly_scalar_or64,admitted,0
+private KVM load,readonly_scalar_or64,errno,13
+private KVM load,readonly_scalar_or64,executed,0
+private KVM load,readonly_scalar_or64,processed,8
+private KVM load,readonly_scalar_or64,reason,R0 cannot write into rdonly_mem
+private KVM load,outside_object,admitted,0
+private KVM load,outside_object,errno,13
+private KVM load,outside_object,executed,0
+private KVM load,outside_object,processed,7
+private KVM load,pointer_arithmetic_store,admitted,0
+private KVM load,pointer_arithmetic_store,errno,13
+private KVM load,pointer_arithmetic_store,executed,0
+private KVM load,pointer_arithmetic_store,processed,8
+private KVM load,pointer_and64_store,admitted,0
+private KVM load,pointer_and64_store,errno,13
+private KVM load,pointer_and64_store,executed,0
+private KVM load,pointer_and64_store,processed,7
+private KVM load,pointer_or64_store,admitted,0
+private KVM load,pointer_or64_store,errno,13
+private KVM load,pointer_or64_store,executed,0
+private KVM load,pointer_or64_store,processed,7
+private KVM load,pointer_xor64_store,admitted,0
+private KVM load,pointer_xor64_store,errno,13
+private KVM load,pointer_xor64_store,executed,0
+private KVM load,pointer_xor64_store,processed,7
+private KVM load,partial_pointer_store,admitted,0
+private KVM load,partial_pointer_store,errno,13
+private KVM load,partial_pointer_store,executed,0
+private KVM load,partial_pointer_store,processed,7
+private KVM load,partial_pointer_store,reason,cannot access ptr member mynode with moff 32 in struct rcu_data with off 32 size 4
+private KVM load,negative_offset,admitted,0
+private KVM load,negative_offset,errno,13
+private KVM load,negative_offset,executed,0
+private KVM load,negative_offset,processed,7
+private KVM load,unsupported_flag,admitted,0
+private KVM load,unsupported_flag,errno,22
+private KVM load,unsupported_flag,executed,0
+private KVM load,unsupported_flag,processed,0
+private KVM load,total,admit,64
+private KVM load,total,reject,28
+fixture-free KVM,product_xadd8,admitted,1
+fixture-free KVM,product_xadd8,executed,0
+fixture-free KVM,product_xadd8,processed,12
+fixture-free KVM,product_xadd16,admitted,1
+fixture-free KVM,product_xadd16,executed,0
+fixture-free KVM,product_xadd16,processed,12
+fixture-free KVM,product_xadd32,admitted,1
+fixture-free KVM,product_xadd32,executed,0
+fixture-free KVM,product_xadd32,processed,12
+fixture-free KVM,product_xadd64,admitted,1
+fixture-free KVM,product_xadd64,executed,0
+fixture-free KVM,product_xadd64,processed,12
+source differential,baseline-old,records,1024
+source differential,baseline-old,differences,0
+source differential,baseline-old,processed,128
+source differential,baseline-rule,records,1024
+source differential,baseline-rule,differences,0
+source differential,baseline-rule,processed,128
+source differential,narrow-rule,records,1024
+source differential,narrow-rule,differences,0
+source differential,narrow-rule,processed,158
+register differential,8,records,1024
+register differential,8,differences,0
+register differential,8,processed,48
+register differential,16,records,1024
+register differential,16,differences,0
+register differential,16,processed,48
+register differential,32,records,1024
+register differential,32,differences,0
+register differential,32,processed,48
+register differential,64,records,1024
+register differential,64,differences,0
+register differential,64,processed,48
+register differential,total,records,4096
+register differential,total,differences,0
+identity,private,private_image,e8ac7d8ba6445890018e883541c1df51b3770f015dbd6a62540be645bdf15395
+identity,private,private_btf,78d6bec53978468571fccdf3286b0375e6b5062a445c4c6c2ed4617ce63f2943
+identity,private,config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,private,kernel_base,3efbed3925c0b34c5802984f8b7364749a10d6c2
+identity,product,image,00e0f3a3c79186f999d826df014b4e2530e2e14fc523886017928b5aff6d7f7c
+identity,product,btf,f07841854a1b94f41d8789d834c981489d219113964226a4f6462f71a8f8aaf9
+identity,product,config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,product,kernel,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+identity,product,private_carrier,False
+identity,product,path,/workspaces/repository/.build/u-narrow-gs-xadd/image
+identity,native image,sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,LLVM,version,18.1.3
+identity,compiler base,revision,8cd0f1e04a3271420ef293c8df29f7926059a6b4
+normalized pair,before compiler,exact_wide_loaded_object_and_tables,True
+normalized pair,before compiler,unchanged_scoped_states,True
+normalized pair,before compiler,initial_missing_output_directory,True
+normalized pair,before compiler,failed_stage_only_retried,True
+normalized pair,wide object,byte-identical to after compiler,1
+WK prior writer rule,55087ba38,compiled delta,0
+WK prior writer rule,55087ba38,admission delta,0
+WK prior writer rule,55087ba38,closure delta,0
+current rule,original admission gains,count,0
+current rule,WK containing check,pending,1
+annotations,added,count,0
+annotations,total,count,1
+raw,archive,bytes,42189322
+raw,archive,sha256,4d585b60d6fcb248c71a6ddbf372bf7feabbb02d02662ca16cc9c2eaa4765d3e
+raw,shared compiler binaries,bytes,6642558
+raw,shared compiler binaries,sha256,d25e456c5e528bbce212f65817c04862d52c4f73e441bd3194733694c409bd5c

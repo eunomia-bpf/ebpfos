@@ -93,6 +93,11 @@ int main(int argc,char **argv) {
         uint64_t before=(n&15)==0 ? 1 : full;
         uint32_t word=(n&15)==0 ? 0xfffffffeU : (n&15)==1 ? 0x80000000U : ~0U;
         memcpy(io,&before,8);memcpy(io+12,&word,4);memcpy(io+16,&full,8);
+#ifdef NARROW_XADD_CONTROL
+        io[8]=(n&15)==0 ? 255 : (n&15)==1 ? 128 : 0;
+        uint16_t half=(n&15)==0 ? 65535 : (n&15)==1 ? 32768 : 0;
+        memcpy(io+10,&half,2);
+#endif
       }
 #endif
       unsigned answer=0;
@@ -118,6 +123,12 @@ int main(int argc,char **argv) {
       memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&word,io+12,4);
       uint64_t amount=before^full;
       unsigned expectedAnswer=word^unsigned(full)^unsigned(full>>32);
+#ifdef NARROW_XADD_CONTROL
+      uint16_t half;memcpy(&half,io+10,2);
+      expectedAnswer^=io[8]^(unsigned(half)<<16);
+      expected[8]=uint8_t(io[8]+amount);half+=uint16_t(amount);
+      memcpy(expected+10,&half,2);
+#endif
       word+=static_cast<uint32_t>(amount);full+=amount;
       memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);
 #elif defined(LOCKED_BITS_CONTROL)

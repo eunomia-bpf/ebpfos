@@ -75,6 +75,15 @@ did not isolate the two edits within this shared file.
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
 
+U's [narrow GS step/CSV](../../experiments/u-imports/narrow-gs-xadd-20261012.md)
+first pushed its kernel commit to an absent remote `main`, creating that ref.
+The kernel checkout actually tracks `ebpfos/v7.1.8`. The same commit was pushed
+to the tracked ref, then only the newly created ref was removed with an exact
+expected-value lease. The final remote check retains the kernel commit on
+the tracked ref and no remote `main`. Parent `main` and the kernel's tracked
+ref differ; inspect the submodule's tracking configuration before its push.
+The compressed repair record is in `results/u-narrow-gs-xadd-20261012/`.
+
 The e04638c33 recurrence also exposes control flow: printing a failed assertion does not condition later shell commands. A preflight failure must end the dependent commit operation. An explicit commit path excludes foreign files but still takes the current contents of a selected shared file; hunk ownership and file selection are separate concerns. [Observed mixed commit](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33).
 
 On 2026-10-10, LS's [bf7d69f6c assembly/callback lesson batch](https://github.com/eunomia-bpf/ebpfos/commit/bf7d69f6c)

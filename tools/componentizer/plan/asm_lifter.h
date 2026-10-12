@@ -1111,9 +1111,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       call->getNumOperandBundles() || assembly->canThrow() ||
       assembly->getDialect() != InlineAsm::AD_ATT) return false;
   unsigned bits = call->getType()->getIntegerBitWidth();
-  if (bits != 32 && bits != 64) return false;
-  StringRef scratch = bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
-  StringRef scratchText = bits == 16 ? "%r12w" :
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return false;
+  StringRef scratch = bits == 8 ? "R12B" : bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
+  StringRef scratchText = bits == 8 ? "%r12b" : bits == 16 ? "%r12w" :
                           bits == 32 ? "%r12d" : "%r12";
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *delta = nullptr;
@@ -1136,7 +1136,8 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
-      if (outputs == 0 && !constraint.isIndirect && code == "r") {
+      if (outputs == 0 && !constraint.isIndirect &&
+          (code == "r" || (bits == 8 && code == "q"))) {
         bound.reg = "R12";
         bound.text = scratchText.str();
       } else if (outputs == 1 && constraint.isIndirect && code == "m" &&
@@ -1227,6 +1228,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     call->eraseFromParent();
     return true;
   }
+  // Narrow BPF atomics and ordinary local descriptors have separate rules.
+  // This extension binds only the original unlocked GS instruction.
+  if (bits < 32) return false;
   // Native XADD permits unaligned words. Ordinary BPF atomics require a
   // source alignment fact. Otherwise the exact opcode descriptor can carry
   // the operation without inventing an LLVM alignment contract; its proof

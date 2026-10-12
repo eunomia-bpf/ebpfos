@@ -165,7 +165,7 @@ struct Bind : PassInfoMixin<Bind> {
       abis.emplace("percpu_store"+std::to_string(width),"u64(void*)");
     for (unsigned width:{32U,64U}) for (StringRef operation:{"add","sub","inc","dec","and","or","xor","xadd"})
       abis.emplace("percpu_"+operation.str()+std::to_string(width),"u64(void*,u64)");
-    for (unsigned width:{8U,16U}) for (StringRef operation:{"add","sub","inc","dec","and","or","xor"})
+    for (unsigned width:{8U,16U}) for (StringRef operation:{"add","sub","inc","dec","and","or","xor","xadd"})
       abis.emplace("percpu_"+operation.str()+std::to_string(width),"u64(void*,u64)");
     for (unsigned width:{8U,16U,32U,64U})
       abis.emplace("percpu_regstore"+std::to_string(width),"u64(void*,u64)");
@@ -177,8 +177,7 @@ struct Bind : PassInfoMixin<Bind> {
       abis.emplace("percpu_area_regstore"+std::to_string(width),"u64(void*,u64)");
       for (StringRef operation:{"add","sub","inc","dec","and","or","xor"})
         abis.emplace("percpu_area_"+operation.str()+std::to_string(width),"u64(void*,u64)");
-      if (width>=32)for (StringRef operation:{"xadd"})
-        abis.emplace("percpu_area_"+operation.str()+std::to_string(width),"u64(void*,u64)");
+      abis.emplace("percpu_area_xadd"+std::to_string(width),"u64(void*,u64)");
     }
     for (StringRef operation : {"return_address0", "frame_address0"})
       abis.emplace(operation.str(), "u64()");
