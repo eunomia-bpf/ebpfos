@@ -1,0 +1,19 @@
+metric,value
+compiler_commit,69452820cf481c889a4225537b8b9a23fde1fafa
+kernel_pin,120db23071ead5b3a8d938a9728cecaa5c4faaab
+image_sha256,fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e
+btf_elf_sha256,49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80
+libbpf_sha256,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+native_set_sha256,81a7064e2ec0411f93224349527e2fc6d4d1e3b029e173e606d480aa5a174bba
+registered_entries,11
+configuration_delta,{}
+current_run,results/wk-20261012T163930Z/
+adoption,after completed current-wave audit; expected image and BTF checked
+cpus,4
+memory_mib,4096
+compiler_jobs,4
+load_jobs,6
+batch_size,128
+new_kvm_runs,0
+whole_image_native_gain,pending
+request,"{""btf_sha256"": ""49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80"", ""image_sha256"": ""fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e"", ""kernel_build"": ""/var/tmp/sc-native-set-20261012/image"", ""libbpf_archive"": ""/var/tmp/sc-native-set-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""native_set"": ""/workspaces/repository/.build/wk-whole-kernel/native-set-120db2307.def""}"

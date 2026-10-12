@@ -1,0 +1,11 @@
+# Queued eleven-import original clock guest
+
+Raw: `results/wk-native-clock-handoff-20261012/`. [CSV extract](wk-native-clock-handoff-20261012.csv).
+
+SC's pushed [original regular clock boundary/CSV](../../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md), parent `69452820c`, pins kernel `120db2307` and verifies image **`fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e`**. WK queues this eleven-entry image, descriptor ELF **`49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80`**, frozen list and matching libbpf. The new entry is original `ktime_get_with_offset`, retaining the regular snapshot behavior and the checked offset enum; fast/coarse APIs are not substituted.
+
+The declaration `.build/wk-whole-kernel/native-set-120db2307.def` is frozen from the committed pin and matches SC's archived tested list. Configuration equals the canonical configuration. The stopped ten-entry request was never adopted; the [rebuilt-image correction/CSV](wk-queued-image-rebuild-20261012.md) now checks both expected image and BTF before selecting the queued guest. This request records those hashes explicitly. Images/BTF and library are read in place, and no new whole-image controller or KVM guest starts here.
+
+The current full wave remains `results/wk-20261012T163930Z/`, image `9534c876d19e`. After its completed audit, the sole controller adopts the queued eleven-entry image/list/library with four CPUs/4096 MiB, four compiler workers, six load-preparation workers, batch size 128 and unchanged verifier limits. P9 follows actual preparation/unit/verdict recipes.
+
+SC's selected clock callers and eight enum controls are separate four-CPU/1-GB load evidence; the same objects change from three rejects to three admissions across its two images, with no entry execution. WK's whole-image and BusyBox effects remain pending. One headline/closure set counts only actual emitted, prototype-checked native imports as satisfied dependencies. Larger declared selections still await registration. This host handoff claims no admission or closure gain. Unused raw handoff metadata retires only after this analysis and CSV are pushed; the request and consumed frozen list remain.
