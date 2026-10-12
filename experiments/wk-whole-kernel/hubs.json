@@ -6,6 +6,9 @@
       "measurement": {
         "admitted": true,
         "blocking_callees": [],
+        "compilation_cache_key": "f36e510fe6e06c6796bdf7da5cdfdd034e5b5cb1cf36ee93a00521724c8f0b9f",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T213916530444Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -80,6 +83,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "c146b48e71671921f150355e486c3ae26fd63991e239985880572b4d994a47b7",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T213916530444Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -620,6 +626,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "40f374865b52b65e9b0862b20203dba8153a1af35c4a2924dd26f99a843891eb",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T213916530444Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -692,6 +701,9 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
+        "compilation_cache_key": "e1e77f900d254b0c14d978113e6e12df8685c8a94138b392c89058cf2d7e3059",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T213916530444Z",
+        "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
         "compiler_stage": "compiled",
@@ -769,6 +781,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T213916530444Z",
-  "note": "Pushed rules `9f10a972fd8b`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T213916530444Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T213945705311Z",
+  "note": "Pushed rules `c84bd360cf65`; verifier image `9534c876d19e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T213945705311Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0 (same image/BTF and hub population); 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
