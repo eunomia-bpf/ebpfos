@@ -1,0 +1,277 @@
+kind,function,before,after,cause
+compiled_originals,,17650,17831,
+original_denominator,,20965,20965,
+compiled_auxiliary,,,503,
+prepared_inventory,,,21566,
+gained,,,195,
+lost,,,14,
+observer_compiler_calls,,0,0,
+observer_kvm_calls,,0,0,
+gained,__apply_microcode,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,__apply_microcode_amd,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,__intel_pmu_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,__rdmsr_on_cpu,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,__switch_to_xtra,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,__wrmsr_on_cpu,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,__x64_sys_getcwd,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_gethostname,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_listmount,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_rt_sigaction,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_rt_sigpending,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_rt_sigprocmask,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_sched_getaffinity,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_sigprocmask,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_times,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_uprobe,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_uretprobe,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__x64_sys_wait4,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,__xfd_enable_feature,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,_copy_from_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,_copy_to_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,acpi_processor_get_performance_info,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,airmont_get_scaling,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,amd_pmu_cpu_starting,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_lbr_disable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,amd_pmu_lbr_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_lbr_read,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,amd_pmu_lbr_reset,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_test_overflow_status,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,amd_pmu_v2_disable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_v2_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_v2_handle_irq,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,amd_pmu_v2_snapshot_branch_stack,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,arch_post_acpi_subsys_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,arch_uretprobe_hijack_return_addr,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,atom_get_max_pstate,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,atom_get_min_pstate,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,atom_get_turbo_pstate,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,atom_get_vid,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,bpf_check,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,bpf_ebpfos_effect_clear_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,bpf_ebpfos_effect_copy_to_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,bsp_init_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,bsp_init_hygon,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,check_for_real_bsp,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,check_msr,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,check_tsc_sync_target,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,collect_cpu_info_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,copy_from_user_nmi,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,copy_from_user_nofault,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,copy_mc_to_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,copy_regset_to_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,cpu_khz_from_msr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,cpu_parse_topology_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,cpu_select_mitigations,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,detect_art,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,devkmsg_read,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,do_getxattr,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,do_pipe2,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,early_init_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,early_init_intel,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,ebpfos_admission_runtime_info_ioctl,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,ebpfos_fops_route_ioctl,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,elf_load,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,emulate_push_stack,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,fiemap_fill_next_extent,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,find_patch,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,fscontext_read,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,gds_select_mitigation,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,get_therm_status,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,get_xsave_compacted_size,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,hwp_check_dec,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,icl_set_topdown_event_period,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,init_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,init_centaur,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,init_counter_refs,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,init_hygon,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,init_ia32_feat_ctl,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,init_intel,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,init_zhaoxin,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,insn_fetch_from_user_inatomic,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,intel_collect_cpu_info,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_cpufreq_hwp_update,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_get_platform_id,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_init_thermal,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_arch_lbr_reset,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_arch_lbr_restore,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_arch_lbr_save,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_cpu_starting,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_disable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_disable_bts,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_enable_bts,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_lbr_disable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_lbr_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_lbr_read_32,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_lbr_read_64,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_lbr_reset_32,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_lbr_reset_64,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_lbr_restore,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_lbr_save,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_nhm_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_pebs_disable,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_pebs_disable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_pebs_enable,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_pebs_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_read_event,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_save_and_restart,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pmu_store_lbr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pmu_store_pebs_lbrs,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pstate_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pstate_platform_pwr_mgmt_exists,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,intel_pstate_update_util_hwp,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_pt_handle_vmx,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,intel_set_tfa,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,kernel_termios_to_user_termio,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,kernel_termios_to_user_termios,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,kernel_termios_to_user_termios_1,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,knc_pmu_disable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,knc_pmu_enable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,knc_pmu_handle_irq,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,l1d_flush_evaluate,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,lapic_next_deadline,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,lapic_timer_shutdown,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,load_ucode_amd_bsp,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,microcode_loader_disabled,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,msr_event_start,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,msr_event_update,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,msr_update_perf,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,native_read_msr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,native_read_msr.269,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,native_read_msr.580,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,native_read_msr.844,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,override_release,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,p4_pmu_handle_irq,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,p6_pmu_disable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,p6_pmu_enable_all,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,pat_bp_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,pat_cpu_init,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,perf_ibs_start,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,perf_ibs_stop,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,perf_read,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,perf_restore_debug_store,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,poll_select_finish,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,prctl_get_auxv,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,proc_pid_readlink,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,pt_config_buffer,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,pt_config_start,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,pt_config_stop,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,pt_event_start,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,pt_handle_status,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,pt_pmu_hw_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,pt_read_offset,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,reload_ucode_amd,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,seq_buf_to_user,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,set_cpuid_faulting,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,set_power_ctl_ee_state,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,setup_real_mode,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,show_energy_efficiency,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,silvermont_get_scaling,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,simple_read_from_buffer,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,staging_available,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,syscall_init,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,thermal_clear_package_intr_status,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,tracing_buffers_read,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,tsc_store_and_check_tsc_adjust,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,tsc_verify_tsc_adjust,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,tsx_clear_cpuid,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,tsx_disable,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,tsx_enable,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,turbo_is_disabled,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,umwait_cpu_offline,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,umwait_init,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,umwait_update_control_msr,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,update_gds_msr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,update_pmu_cap,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,update_spec_ctrl,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,update_spec_ctrl_cond,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,update_srbds_msr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,verify_patch,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,vt_event_wait_ioctl,False,True,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+gained,wrmsrq,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,wrmsrq.1308,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,x86_amd_ssb_disable,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,x86_fsbase_read_task,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,x86_gsbase_read_cpu_inactive,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,x86_gsbase_write_cpu_inactive,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,x86_pmu_amd_ibs_dying_cpu,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,x86_pmu_amd_ibs_starting_cpu,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,x86_read_arch_cap_msr,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,zhaoxin_pmu_disable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,zhaoxin_pmu_disable_fixed,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,zhaoxin_pmu_enable_all,False,True,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2"
+gained,zhaoxin_pmu_enable_fixed,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+gained,zhaoxin_pmu_handle_irq,False,True,assembly: opcode=RDMSR; unchecked RDMSR requires its image descriptor
+lost,__const_udelay,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,__delay,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,acpi_walk_dep_device_list,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,atkbd_attr_set_helper,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,calibrate_delay,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,d_walk,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,delay_halt,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,folio_batch_move_lru,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,perf_event_for_each_child,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,perf_iterate_sb,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,proc_lookupfd_common,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,push_callback_call,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,setup_func_entry,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+lost,vc_t416_color,True,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+source_graph_blocker,__ebpfos_bound_apic_call_read,,12431,unavailable body or binding
+source_graph_blocker,__const_udelay,,12427,not compiled
+source_graph_blocker,__ebpfos_bound_apic_call_write,,12412,unavailable body or binding
+source_graph_blocker,__mod_zone_page_state,,12403,not compiled
+source_graph_blocker,fwnode_property_read_int_array,,12402,not compiled
+source_graph_blocker,ktime_get_with_offset,,12402,not compiled
+source_graph_blocker,strncpy_from_user,,12401,not compiled
+source_graph_blocker,mod_node_page_state,,12400,not compiled
+source_graph_blocker,native_write_cr4,,12400,not compiled
+source_graph_blocker,__ebpfos_bound_apic_call_send_IPI_mask,,12398,unavailable body or binding
+compiler_failure_cause,,,2206,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+compiler_failure_cause,,,304,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required
+compiler_failure_cause,,,94,assembly: typed CPU/context storage binding required
+compiler_failure_cause,,,86,assembly: opcode=CLI; effect instruction requires its lowering: CLI
+compiler_failure_cause,,,72,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI
+compiler_failure_cause,,,42,assembly: opcode=STI; effect instruction requires its lowering: STI
+compiler_failure_cause,,,41,codegen: unsupported argument ABI
+compiler_failure_cause,,,39,codegen: BPF stack limit exceeded
+compiler_failure_cause,,,39,codegen: LLVM ERROR: Named registers not implemented for this target
+compiler_failure_cause,,,33,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5"
+compiler_failure_cause,,,24,assembly: opcode=STAC; effect instruction requires its lowering: STAC
+compiler_failure_cause,,,22,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r
+compiler_failure_cause,,,17,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+compiler_failure_cause,,,14,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag
+compiler_failure_cause,,,13,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage
+compiler_failure_cause,,,9,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+compiler_failure_cause,,,7,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm
+compiler_failure_cause,,,7,codegen: unsupported LLVM opcode
+compiler_failure_cause,,,6,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r
+compiler_failure_cause,,,5,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m
+compiler_failure_cause,,,5,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd
+compiler_failure_cause,,,4,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+compiler_failure_cause,,,4,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr
+compiler_failure_cause,,,4,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m
+compiler_failure_cause,,,4,codegen: aggregate returns are not supported
+compiler_failure_cause,,,3,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m
+compiler_failure_cause,,,3,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC
+compiler_failure_cause,,,2,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding
+compiler_failure_cause,,,2,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS
+compiler_failure_cause,,,2,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1"
+compiler_failure_cause,,,2,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+compiler_failure_cause,,,2,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4"
+compiler_failure_cause,,,2,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV
+compiler_failure_cause,,,1,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering
+compiler_failure_cause,,,1,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT
+compiler_failure_cause,,,1,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE
+compiler_failure_cause,,,1,assembly: opcode=HLT; effect instruction requires its lowering: HLT
+compiler_failure_cause,,,1,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR
+compiler_failure_cause,,,1,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5"
+compiler_failure_cause,,,1,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr
+compiler_failure_cause,,,1,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr
+compiler_failure_cause,,,1,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0"
+compiler_failure_cause,,,1,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0
+compiler_failure_cause,,,1,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE
+compiler_failure_cause,,,1,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV
+compiler_failure_cause,,,1,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6"
+compiler_failure_cause,,,1,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+compiler_failure_cause,,,1,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256
+source_roots_with_uncompiled_callees,,,12628,host graph only; KVM verdicts pending

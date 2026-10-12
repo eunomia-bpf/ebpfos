@@ -12,7 +12,7 @@
 Pushed rules `edfaebe05d32`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T034839264027Z.md). Fixed six-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Full batch continues; four CPUs/4 GiB, unchanged limits.
 <!-- END WK HUB BOARD -->
 
-Last completed run: compiled **17650/20,965**; own-body admitted **3015/20,965**; closure-complete **2782/20,965**. All-eBPF boot/BusyBox untested. Active `032234` uses refreshed fixture-free descriptors `2038aa1b6991` ([refresh CSV](../../docs/history/wk-runs/wk-20261012T030425Z-guest-refresh.csv)); new compilation/verdicts pending.
+Last completed run: compiled **17650/20,965**; own-body admitted **3015/20,965**; closure-complete **2782/20,965**. All-eBPF boot/BusyBox untested. Active `032234` uses refreshed fixture-free descriptors `2038aa1b6991` ([refresh CSV](../../docs/history/wk-runs/wk-20261012T030425Z-guest-refresh.csv)); Compilation complete: **17831/20,965** originals, **+181** (195 gains/14 losses) versus `235356`; [named delta/CSV](../../docs/history/wk-runs/wk-20261012T032234Z-compiler-context-readback.md). Admission/closure pending; new `__const_udelay` indirect-target refusal (SC) blocks 12,427 compiled roots in the source graph.
 
 Compiler/image-context delta versus `wk-20261011T210138Z`: compiled +7 (7 gained/0 lost); own-body admitted +13 (13 gained/0 lost); closure-complete +6 (6 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution. [Named gains/CSV](../../docs/history/wk-runs/wk-20261011T235356Z-named-context-delta.md).
 
