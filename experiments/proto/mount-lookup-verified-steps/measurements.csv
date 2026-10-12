@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,reads,pending,calls,different_bucket_cases,parent_reads,point_reads,next_reads,volatile_reads,global_reads,maximum_reads,errors,rejection,raw
+0,-22,0,0,0,48,1,1,0,0,109,1000000,10,10,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 83,results/proto-mount-lookup-verified-steps-20261012-02
+1,0,186,910,1119296,104,1,0,1,7,268,1000000,18,18,1,1,0,380,53144,21802,22942,280,22166,7578,21880,22260,1140,3076,0,,results/proto-mount-lookup-verified-steps-20261012-02
+16,0,249,1195,1119296,104,1,0,1,7,400,1000000,31,31,2,1,1,380,53144,1296,2436,280,22166,7578,21880,22260,1140,3076,0,,results/proto-mount-lookup-verified-steps-20261012-02

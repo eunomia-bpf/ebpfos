@@ -21,6 +21,17 @@ failures; an unexplained retry remains unexplained.
 
 ## What happened
 
+The October 12 [mount-lookup prototype](../../experiments/proto/mount-lookup-verified-steps/analysis.md)
+copied its controller and fixture header into the frozen tree but omitted
+the controller's new `cases.h` include. LLVM emitted all three selected
+objects; the static controller build then stopped with `cases.h file not found`,
+return 1. No guest ran. Adding that header to the same snapshot list repairs
+the dependency without using the live checkout as an include fallback.
+Raw `results/proto-mount-lookup-verified-steps-20261012-01/control-build.log.gz`
+retains the failure and the second attempt freezes the complete local include
+graph. This is a preparation error, separate from source emission and stock
+admission.
+
 The [October 11 V type-cluster check/CSV](../../experiments/v-verifier/TYPE-CLUSTER-PREREQUISITES-20261011.md)
 repeats this dependency trap with environment inputs: frozen plugins alone
 left cache assembly unlowered without WK's feature and assembly tables.

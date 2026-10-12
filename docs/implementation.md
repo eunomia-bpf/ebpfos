@@ -327,7 +327,17 @@ and sixteen-call group verify independently at 268/331 processed instructions,
 limits unchanged; unsplit rejects for an infinite loop. The prepared WK module
 was absent; the retained failed read and durable canonical-original recipe
 remain distinct. Typed string lifetime, fault behavior and compiled re-entry
-remain open. Next unmeasured ranked question: `__lookup_mnt`
+remain open.
+The [mount lookup steps](../experiments/proto/mount-lookup-verified-steps/README.md)
+retain `__lookup_mnt`'s address-derived bucket, two-key short circuit and first
+matching node. All 760 separate-native/JIT comparisons preserve 106,288
+ordered reads and unchanged inputs, zero errors. Per-allocation hash checks
+retain the differing native/BPF bucket choices. A 104-byte record keeps its
+result untouched through 23,098 pending returns. Step and sixteen-call group
+verify independently at 268/400 processed instructions, limits unchanged;
+unsplit rejects for an infinite loop. One missing-header controller build is
+retained. Typed mount lifetime, authority, RCU ordering and compiled re-entry
+remain open. Next unmeasured ranked question: `acpi_pm_read_verified`
 (12,263 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)

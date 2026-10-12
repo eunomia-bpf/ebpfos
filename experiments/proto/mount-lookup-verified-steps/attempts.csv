@@ -1,0 +1,3 @@
+attempt,controller_build_rc,native_rc,compiled_rc,diagnostic,raw
+1,1,,,frozen controller omitted cases.h; objects emitted but no guest ran,results/proto-mount-lookup-verified-steps-20261012-01
+2,0,0,0,complete local include snapshot; separate native/JIT guests pass,results/proto-mount-lookup-verified-steps-20261012-02

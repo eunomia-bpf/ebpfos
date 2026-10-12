@@ -1,0 +1,6 @@
+field,offset,bytes
+mount,0,312
+mnt_hash,0,16
+mnt_parent,16,8
+mnt_mountpoint,24,8
+mnt,32,32
