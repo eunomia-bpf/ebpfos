@@ -84,7 +84,7 @@ as a satisfied dependency.
 | `store_idt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_load_tr_desc` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_set_ldt` | Descriptor tables and task/LDT registers: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `__rdmsr` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `__rdmsr` | MSR recovery: original header body registered; type-9 warning/zero differential passes; WK callers pending | P (SC prototype/dispatch) |
 | `__wrmsrq` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_read_msr_safe` | MSR recovery: original header body registered; eight-byte output checks and family differential pass; WK callers pending | P (SC prototype/dispatch) |
 | `native_write_msr_safe` | MSR and performance counters: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
@@ -330,6 +330,13 @@ registers the original header body and preserves its source call ABI before
 optimization. Its frozen fifteen-entry image matches 4,096 read/status pairs;
 NULL, short and read-only outputs reject. Already-inlined argument-bearing
 frames and original caller admission remain SC/WK work.
+
+The [unchecked MSR follow-up/CSVs](../experiments/p-asm-files/native-msr-apic-20261012.md)
+registers the original type-9 primitive. A combined family matches 4,096
+safe/unchecked pairs, retaining warning/stack behavior. Unsupported canonical
+inline frames refuse unchanged rather than aborting; reconstruction and WK
+admission remain pending. Its frozen seventeen-entry image excludes concurrent
+clock additions and does not replace WK's queue.
 
 The [original inline CR4 check/CSV](../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 adds list-driven original header-body retention and exact zero-argument scalar
