@@ -854,3 +854,18 @@ attempts remain retained. No product change, native registration or new
 KOperation. Matching-image native-set ranking remains pending. Next distinct
 BusyBox candidate: `sane_fdtable_size`'s size rounding and configured limits, subject to
 WK re-ranking and existing measurements.
+
+The [descriptor-table search prototype/CSVs](../experiments/proto/fdtable-size-verified-steps/README.md)
+measures `sane_fdtable_size`, on 842 overlapping WK BusyBox paths with a
+load-budget stop and no own-body verdict. Its uncut fixture reaches 1,000,001
+processed instructions; unchanged two-edge cuts admit at 1,811/1,874 for one
+or sixteen calls. All 2,884 separate-native/JIT comparisons and 150,778 ordered
+reads match, including 62,832 first-search and 8,991 second-search backedges;
+zero errors. The README gives U both edge placements, the unchanged 272-byte
+record and phase 0/1/2/3 resumption. No carried-state refinement. An out-of-range
+tail-bit fixture abort is retained and its capacity repaired; exact-object
+named loads verify both forms. Live descriptor authority, locking and compiled
+runtime entry remain open; no native registration, new KOperation or whole-image
+gain. Matching-image native-set ranking is pending. Next distinct BusyBox
+candidate: `ktime_expiry_to_cycles`, subject to WK re-ranking and existing
+measurements.
