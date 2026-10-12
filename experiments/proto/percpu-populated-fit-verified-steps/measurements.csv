@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,reads,calls,pending,maximum_pending,errors,rejection,log_bytes,raw,execution_raw
+0,-22,0,0,0,48,0,5,5,0,520,1000000,43,43,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 266,1541,results/proto-percpu-populated-fit-verified-steps-20261012-01,unrun
+1,0,1064,5533,218144,1216,146,5,0,5,1584,1000000,92,92,1,1,0,2688,176019,34233,26169,2028,0,,279877,results/proto-percpu-populated-fit-verified-steps-20261012-02,results/proto-percpu-populated-fit-verified-steps-20261012-01
+16,0,1127,5818,218144,1216,146,5,0,5,1647,1000000,100,100,1,1,1,2688,176019,9517,1453,126,0,,291295,results/proto-percpu-populated-fit-verified-steps-20261012-02,results/proto-percpu-populated-fit-verified-steps-20261012-01

@@ -1,0 +1,3 @@
+attempt,control_build_rc,native_rc,compiled_rc,diagnostic,raw
+1,0,0,0,real closure and existing TZCNT/cttz lowering; compact logs; both returning forms execute,results/proto-percpu-populated-fit-verified-steps-20261012-01
+2,0,unrun,0,"full logs name step and group; same exact two objects and image, no source entry executes",results/proto-percpu-populated-fit-verified-steps-20261012-02

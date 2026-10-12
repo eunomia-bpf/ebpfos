@@ -1,0 +1,6 @@
+phase,source_loop,header,original_loop_depth,executed_backedges,cases,raw
+1,initial_fit_scan,pcpu_next_fit_region.bb.2.i4,1,980,294,results/proto-percpu-populated-fit-verified-steps-20261012-01
+2,population_retry,pcpu_find_block_fit.bb.7,1,15780,303,results/proto-percpu-populated-fit-verified-steps-20261012-01
+3,find_zero_page,_find_next_zero_bit.bb.3.i,2,8,8,results/proto-percpu-populated-fit-verified-steps-20261012-01
+4,find_populated_page,_find_next_bit.bb.3.i,2,8,2,results/proto-percpu-populated-fit-verified-steps-20261012-01
+5,resumed_fit_scan,pcpu_next_fit_region.bb.2.i,2,9393,85,results/proto-percpu-populated-fit-verified-steps-20261012-01

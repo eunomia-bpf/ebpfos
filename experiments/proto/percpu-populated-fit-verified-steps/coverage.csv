@@ -1,0 +1,5 @@
+model_exit,cases,negative_results,reads,population_word_reads,window_rejections,outer_backedges,crosses_population_word,largest_trace,raw
+global_hint_refuses,1302,1302,2604,0,0,0,0,2,results/proto-percpu-populated-fit-verified-steps-20261012-01
+search_exhausted,268,268,116471,13501,11375,11107,56,7111,results/proto-percpu-populated-fit-verified-steps-20261012-01
+population_check_skipped,693,0,9828,0,0,0,0,36,results/proto-percpu-populated-fit-verified-steps-20261012-01
+populated_window_found,425,0,47116,5634,4673,4673,22,582,results/proto-percpu-populated-fit-verified-steps-20261012-01

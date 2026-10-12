@@ -776,3 +776,17 @@ fact recovery and typed live allocator access remain distinct. No product change
 native registration or new KOperation. Completed WK native-set ranking is pending
 at selection. Next distinct candidate: `pcpu_find_block_fit`'s populated-page
 check and search restart, subject to WK re-ranking.
+
+The [populated allocator search prototype/CSVs](../experiments/proto/percpu-populated-fit-verified-steps/README.md)
+inlines the real fit and two bitmap helpers, promotes two private locals and
+reuses the unchanged cut on five loops. Step/group verify independently at
+1,584/1,647 processed instructions, limits unchanged; unsplit rejects an infinite
+loop. All 5,376 separate native/eBPF KVM comparisons preserve signed results,
+352,038 ordered reads and unchanged source bytes, zero errors. Every cut executes,
+including both bitmap word advances; all 15,780 caller backedges match the model
+case by case. Completed/invalid entries and 27,622 pending prefixes pass. Records
+use 1,216 bytes without encoding refinement; landed TZCNT/cttz rules are reused,
+with no new KOperation, native registration or product change. Typed live objects,
+locking and compiled same-CPU re-entry remain open. Completed WK native-set
+ranking is pending at selection. Next distinct candidate: `pcpu_find_zero_area`'s
+largest skipped interval and alignment tie, subject to WK re-ranking.
