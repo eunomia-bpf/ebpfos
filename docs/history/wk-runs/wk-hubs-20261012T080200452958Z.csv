@@ -11,4 +11,4 @@ scoped context,,btf,
 scoped context,,loader,
 scoped context,,protocol,
 scoped context,,entries_executed,
-incomplete check,,state,running; no completed measurement
+incomplete check,,failure,[Errno 2] No such file or directory: '/workspaces/repository/.build/v-buffer-contract-20261012/source/tools/lib/bpf/libbpf.a'
