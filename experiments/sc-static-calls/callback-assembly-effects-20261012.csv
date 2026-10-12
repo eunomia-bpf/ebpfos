@@ -1,0 +1,240 @@
+scope,variant,item,metric,value
+diagnostic,accepted-candidate-build-verdict,command,exit_code,0
+diagnostic,before-build-verdict,command,exit_code,0
+diagnostic,before-corrected-test-verdict,command,exit_code,1
+diagnostic,before-storage-build-verdict,command,exit_code,0
+diagnostic,before-storage-verdict,command,exit_code,0
+diagnostic,before-test-verdict,command,exit_code,1
+diagnostic,bounded-indirect-verdict,command,exit_code,0
+diagnostic,bounded-registry-verdict,command,exit_code,0
+diagnostic,bounded-static-verdict,command,exit_code,0
+diagnostic,bounded-storage-build-verdict,command,exit_code,0
+diagnostic,bounded-storage-verdict,command,exit_code,0
+diagnostic,candidate-build-verdict,command,exit_code,0
+diagnostic,candidate-test-verdict,command,exit_code,1
+diagnostic,final-build-verdict,command,exit_code,0
+diagnostic,final-static-verdict,command,exit_code,0
+diagnostic,final-storage-build-verdict,command,exit_code,0
+diagnostic,final-storage-verdict,command,exit_code,0
+diagnostic,final-test-verdict,command,exit_code,0
+diagnostic,indirect-verdict,command,exit_code,1
+diagnostic,registry-verdict,command,exit_code,0
+diagnostic,repaired-build-verdict,command,exit_code,0
+diagnostic,repaired-indirect-verdict,command,exit_code,1
+diagnostic,repaired-registry-verdict,command,exit_code,0
+diagnostic,repaired-static-verdict,command,exit_code,0
+diagnostic,repaired-storage-build-verdict,command,exit_code,0
+diagnostic,repaired-storage-verdict,command,exit_code,0
+diagnostic,repaired-test-verdict,command,exit_code,0
+diagnostic,static-verdict,command,exit_code,0
+compiler-control,before-module-bindings.json,callback_table,closed,True
+compiler-control,before-module-bindings.json,callback_table,encoded,True
+compiler-control,before-module-bindings.json,callback_table,readonly,True
+compiler-control,before-module-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,before-module-bindings.json,callback_table,unknown,[]
+compiler-control,before-module-bindings.json,callback_table,readers,['table_caller']
+compiler-control,before-module-bindings.json,callback_table,writers,[]
+compiler-control,before-module-bindings.json,callback_slot,closed,True
+compiler-control,before-module-bindings.json,callback_slot,encoded,True
+compiler-control,before-module-bindings.json,callback_slot,readonly,False
+compiler-control,before-module-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,before-module-bindings.json,callback_slot,unknown,[]
+compiler-control,before-module-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,before-module-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,before-module-bindings.json,mutable_callback_table,closed,True
+compiler-control,before-module-bindings.json,mutable_callback_table,encoded,True
+compiler-control,before-module-bindings.json,mutable_callback_table,readonly,False
+compiler-control,before-module-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,before-module-bindings.json,mutable_callback_table,unknown,[]
+compiler-control,before-module-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,before-module-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,before-plain-bindings.json,callback_table,closed,True
+compiler-control,before-plain-bindings.json,callback_table,encoded,True
+compiler-control,before-plain-bindings.json,callback_table,readonly,True
+compiler-control,before-plain-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,before-plain-bindings.json,callback_table,unknown,[]
+compiler-control,before-plain-bindings.json,callback_table,readers,['table_caller']
+compiler-control,before-plain-bindings.json,callback_table,writers,[]
+compiler-control,before-plain-bindings.json,callback_slot,closed,True
+compiler-control,before-plain-bindings.json,callback_slot,encoded,True
+compiler-control,before-plain-bindings.json,callback_slot,readonly,False
+compiler-control,before-plain-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,before-plain-bindings.json,callback_slot,unknown,[]
+compiler-control,before-plain-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,before-plain-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,before-plain-bindings.json,mutable_callback_table,closed,True
+compiler-control,before-plain-bindings.json,mutable_callback_table,encoded,True
+compiler-control,before-plain-bindings.json,mutable_callback_table,readonly,False
+compiler-control,before-plain-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,before-plain-bindings.json,mutable_callback_table,unknown,[]
+compiler-control,before-plain-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,before-plain-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,bounded-inline-bindings.json,callback_table,closed,True
+compiler-control,bounded-inline-bindings.json,callback_table,encoded,True
+compiler-control,bounded-inline-bindings.json,callback_table,readonly,True
+compiler-control,bounded-inline-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-inline-bindings.json,callback_table,unknown,[]
+compiler-control,bounded-inline-bindings.json,callback_table,readers,['table_caller']
+compiler-control,bounded-inline-bindings.json,callback_table,writers,[]
+compiler-control,bounded-inline-bindings.json,callback_slot,closed,False
+compiler-control,bounded-inline-bindings.json,callback_slot,encoded,False
+compiler-control,bounded-inline-bindings.json,callback_slot,readonly,False
+compiler-control,bounded-inline-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-inline-bindings.json,callback_slot,unknown,['unclosed_callback_storage']
+compiler-control,bounded-inline-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,bounded-inline-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,closed,False
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,encoded,False
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,readonly,False
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,unknown,['unclosed_callback_storage']
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,bounded-inline-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,bounded-module-bindings.json,callback_table,closed,True
+compiler-control,bounded-module-bindings.json,callback_table,encoded,True
+compiler-control,bounded-module-bindings.json,callback_table,readonly,True
+compiler-control,bounded-module-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-module-bindings.json,callback_table,unknown,[]
+compiler-control,bounded-module-bindings.json,callback_table,readers,['table_caller']
+compiler-control,bounded-module-bindings.json,callback_table,writers,[]
+compiler-control,bounded-module-bindings.json,callback_slot,closed,False
+compiler-control,bounded-module-bindings.json,callback_slot,encoded,False
+compiler-control,bounded-module-bindings.json,callback_slot,readonly,False
+compiler-control,bounded-module-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-module-bindings.json,callback_slot,unknown,['unclosed_callback_storage']
+compiler-control,bounded-module-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,bounded-module-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,bounded-module-bindings.json,mutable_callback_table,closed,False
+compiler-control,bounded-module-bindings.json,mutable_callback_table,encoded,False
+compiler-control,bounded-module-bindings.json,mutable_callback_table,readonly,False
+compiler-control,bounded-module-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-module-bindings.json,mutable_callback_table,unknown,['unclosed_callback_storage']
+compiler-control,bounded-module-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,bounded-module-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,bounded-plain-bindings.json,callback_table,closed,True
+compiler-control,bounded-plain-bindings.json,callback_table,encoded,True
+compiler-control,bounded-plain-bindings.json,callback_table,readonly,True
+compiler-control,bounded-plain-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-plain-bindings.json,callback_table,unknown,[]
+compiler-control,bounded-plain-bindings.json,callback_table,readers,['table_caller']
+compiler-control,bounded-plain-bindings.json,callback_table,writers,[]
+compiler-control,bounded-plain-bindings.json,callback_slot,closed,True
+compiler-control,bounded-plain-bindings.json,callback_slot,encoded,True
+compiler-control,bounded-plain-bindings.json,callback_slot,readonly,False
+compiler-control,bounded-plain-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-plain-bindings.json,callback_slot,unknown,[]
+compiler-control,bounded-plain-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,bounded-plain-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,closed,True
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,encoded,True
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,readonly,False
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,unknown,[]
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,bounded-plain-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,bounded-register-bindings.json,callback_table,closed,True
+compiler-control,bounded-register-bindings.json,callback_table,encoded,True
+compiler-control,bounded-register-bindings.json,callback_table,readonly,True
+compiler-control,bounded-register-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-register-bindings.json,callback_table,unknown,[]
+compiler-control,bounded-register-bindings.json,callback_table,readers,['table_caller']
+compiler-control,bounded-register-bindings.json,callback_table,writers,[]
+compiler-control,bounded-register-bindings.json,callback_slot,closed,True
+compiler-control,bounded-register-bindings.json,callback_slot,encoded,True
+compiler-control,bounded-register-bindings.json,callback_slot,readonly,False
+compiler-control,bounded-register-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-register-bindings.json,callback_slot,unknown,[]
+compiler-control,bounded-register-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,bounded-register-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,bounded-register-bindings.json,mutable_callback_table,closed,True
+compiler-control,bounded-register-bindings.json,mutable_callback_table,encoded,True
+compiler-control,bounded-register-bindings.json,mutable_callback_table,readonly,False
+compiler-control,bounded-register-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-register-bindings.json,mutable_callback_table,unknown,[]
+compiler-control,bounded-register-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,bounded-register-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+compiler-control,bounded-unclobbered-bindings.json,callback_table,closed,True
+compiler-control,bounded-unclobbered-bindings.json,callback_table,encoded,True
+compiler-control,bounded-unclobbered-bindings.json,callback_table,readonly,True
+compiler-control,bounded-unclobbered-bindings.json,callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-unclobbered-bindings.json,callback_table,unknown,[]
+compiler-control,bounded-unclobbered-bindings.json,callback_table,readers,['table_caller']
+compiler-control,bounded-unclobbered-bindings.json,callback_table,writers,[]
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,closed,False
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,encoded,False
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,readonly,False
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,unknown,['unclosed_callback_storage']
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,readers,"['slot_caller', 'slot_compare_choices', 'slot_compare_loop', 'slot_is_add']"
+compiler-control,bounded-unclobbered-bindings.json,callback_slot,writers,['store_slot']
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,closed,False
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,encoded,False
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,readonly,False
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,targets,"['target_add', 'target_xor']"
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,unknown,['unclosed_callback_storage']
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,readers,['mutable_table_caller']
+compiler-control,bounded-unclobbered-bindings.json,mutable_callback_table,writers,['update_mutable_table']
+canonical-scope,before,delay_fn,closed,1
+canonical-scope,before,delay_fn,readonly,0
+canonical-scope,before,delay_fn,assembly_writes,1
+canonical-scope,before,delay_fn,known_targets,delay_halt;delay_loop;delay_tsc;
+canonical-scope,before,delay_fn,unknown,
+canonical-scope,before,delay_fn,writers,x86_late_time_init;use_tsc_delay;use_tpause_delay;use_mwaitx_delay;tsc_enable_sched_clock;bsp_init_hygon;bsp_init_amd;
+canonical-scope,before,delay_halt_fn,closed,1
+canonical-scope,before,delay_halt_fn,readonly,0
+canonical-scope,before,delay_halt_fn,assembly_writes,1
+canonical-scope,before,delay_halt_fn,known_targets,delay_halt_mwaitx;delay_halt_tpause;
+canonical-scope,before,delay_halt_fn,unknown,
+canonical-scope,before,delay_halt_fn,writers,x86_late_time_init;use_tpause_delay;use_mwaitx_delay;bsp_init_hygon;bsp_init_amd;
+canonical-scope,bounded,delay_fn,closed,0
+canonical-scope,bounded,delay_fn,readonly,0
+canonical-scope,bounded,delay_fn,assembly_writes,1
+canonical-scope,bounded,delay_fn,known_targets,delay_halt;delay_loop;delay_tsc;
+canonical-scope,bounded,delay_fn,unknown,unclosed_callback_storage;
+canonical-scope,bounded,delay_fn,writers,x86_late_time_init;use_tsc_delay;use_tpause_delay;use_mwaitx_delay;tsc_enable_sched_clock;bsp_init_hygon;bsp_init_amd;
+canonical-scope,bounded,delay_halt_fn,closed,0
+canonical-scope,bounded,delay_halt_fn,readonly,0
+canonical-scope,bounded,delay_halt_fn,assembly_writes,1
+canonical-scope,bounded,delay_halt_fn,known_targets,delay_halt_mwaitx;delay_halt_tpause;
+canonical-scope,bounded,delay_halt_fn,unknown,unclosed_callback_storage;
+canonical-scope,bounded,delay_halt_fn,writers,x86_late_time_init;use_tpause_delay;use_mwaitx_delay;bsp_init_hygon;bsp_init_amd;
+canonical-scope,paired,__const_udelay,LLVM_function_verify,pass
+canonical-scope,paired,__delay,LLVM_function_verify,pass
+canonical-scope,paired,bsp_init_amd,LLVM_function_verify,pass
+canonical-scope,paired,bsp_init_hygon,LLVM_function_verify,pass
+canonical-scope,paired,calibrate_delay,LLVM_function_verify,pass
+canonical-scope,paired,delay_halt,LLVM_function_verify,pass
+canonical-scope,paired,read_current_timer,LLVM_function_verify,pass
+canonical-scope,paired,timer_irq_works,LLVM_function_verify,pass
+canonical-scope,paired,tsc_enable_sched_clock,LLVM_function_verify,pass
+canonical-scope,paired,use_mwaitx_delay,LLVM_function_verify,pass
+canonical-scope,paired,use_tpause_delay,LLVM_function_verify,pass
+canonical-scope,paired,use_tsc_delay,LLVM_function_verify,pass
+canonical-scope,paired,x86_late_time_init,LLVM_function_verify,pass
+saved-WK-175901,readback,delay_fn,readers,"['__const_udelay', '__delay', 'calibrate_delay', 'read_current_timer', 'timer_irq_works', 'tsc_enable_sched_clock', 'use_tsc_delay']"
+saved-WK-175901,readback,delay_fn,writers,"['bsp_init_amd', 'bsp_init_hygon', 'tsc_enable_sched_clock', 'use_mwaitx_delay', 'use_tpause_delay', 'use_tsc_delay', 'x86_late_time_init']"
+saved-WK-175901,readback,delay_fn,targets,"['delay_halt', 'delay_loop', 'delay_tsc']"
+saved-WK-175901,readback,delay_fn,closed,True
+saved-WK-175901,readback,delay_fn,encoded,True
+saved-WK-175901,readback,delay_halt_fn,readers,['delay_halt']
+saved-WK-175901,readback,delay_halt_fn,writers,"['bsp_init_amd', 'bsp_init_hygon', 'use_mwaitx_delay', 'use_tpause_delay', 'x86_late_time_init']"
+saved-WK-175901,readback,delay_halt_fn,targets,"['delay_halt_mwaitx', 'delay_halt_tpause']"
+saved-WK-175901,readback,delay_halt_fn,closed,True
+saved-WK-175901,readback,delay_halt_fn,encoded,True
+native-assembler,bounded,plain,object_bytes,20576
+native-assembler,bounded,register,object_bytes,20664
+native-assembler,bounded,module,object_bytes,20704
+native-assembler,bounded,inline,object_bytes,20776
+native-assembler,bounded,unclobbered,object_bytes,20776
+assembly-spans,bounded,assembly-data,closed,True
+assembly-spans,bounded,assembly-data,encoded,True
+assembly-spans,bounded,assembly-data,unknown,[]
+assembly-spans,bounded,assembly-code,closed,False
+assembly-spans,bounded,assembly-code,encoded,False
+assembly-spans,bounded,assembly-code,unknown,"['unattributed_memory_writes', 'unresolved_field_write']"
+assembly-spans,bounded,assembly-overrun,closed,False
+assembly-spans,bounded,assembly-overrun,encoded,False
+assembly-spans,bounded,assembly-overrun,unknown,['unattributed_memory_writes']
+assembly-spans,bounded,assembly-changed,closed,False
+assembly-spans,bounded,assembly-changed,encoded,False
+assembly-spans,bounded,assembly-changed,unknown,['unattributed_memory_writes']

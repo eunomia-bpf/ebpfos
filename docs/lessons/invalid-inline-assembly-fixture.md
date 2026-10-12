@@ -33,6 +33,13 @@ the intended analysis and reproduced the missing writer. The initial parser
 failure is retained in `results/sc-key-assembly-20261012.tar.gz`; it is neither
 a binding verdict nor a verifier failure.
 
+The [callback-storage control/CSV](../../experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
+first rejected Clang's valid `internal unnamed_addr global` because its test
+assumed adjacent `internal global` words. Checking the attributes separately
+reached the intended missing-writer failure. Both failures remain in
+`results/sc-callback-assembly-20261012.tar.gz`; the setup assertion is not
+evidence about source target closure.
+
 Verify hand-written LLVM input before interpreting a pass failure. Include mixed direct-register and indirect-memory outputs with the actual argument mapping, and retain failed setup diagnostics alongside the corrected test. [Assembly write detection](assembly-write-destination-census.md) records the separate census omission. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [committed fixture](https://github.com/eunomia-bpf/ebpfos/blob/8a6a710a/tools/componentizer/idioms/fixture.ll).
 
 For a return-attribute negative, locate the first failure and compare with a real Clang declaration before claiming the ABI checker refused it. A parser's `expected type` is an input-construction diagnosis; the corrected import must actually reach the comparison. [October 5 retained failure](../history/data/lk-cpp-import-abi-20261005.tar.gz.001.csv).

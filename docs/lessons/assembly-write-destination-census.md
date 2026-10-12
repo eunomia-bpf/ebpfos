@@ -43,6 +43,24 @@ eleven-body APIC rows remain unchanged and open. This is a compiler safety
 repair, with no admission or execution gain claimed. Failed and passing
 controls: `results/sc-key-assembly-20261012.tar.gz`.
 
+The [callback-storage recurrence/CSV](../../experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
+finds that the same symbolic writer escaped private scalar/array callback
+closure and identity encoding. Retaining its uncertainty must also retain
+the ordinary array schema: the first candidate lost the array's known
+producers/readers when it reused completeness as an address-index predicate.
+Separating indexing from writer closure repairs that loss. A subsequent
+read-only assembly control caught an overly broad write flag; the existing
+MC decoder now preserves proved non-writing streams and empty compiler
+barriers. The bounded assembly-data control then caught the same overreach
+for explicit data writes: refinement now requires a complete source scan and
+the existing full native-span proof for every assembly writer. Unknown spans,
+callable overlaps and module assembly remain open. Native assembler checks,
+missing-clobber controls and both suites
+support the repair. The thirteen-body canonical delay query retains five
+known targets while both slots become open; no WK admission gain or KVM
+differential is claimed. Failures and final checks:
+`results/sc-callback-assembly-20261012.tar.gz`.
+
 ## Related lessons
 
 [Scalar port effects](scalar-port-callback-effects.md), [invalid fixture constraints](invalid-inline-assembly-fixture.md), [field write-site reporting](field-binding-write-site-publication.md), [function/type safety](function-type-safety-units.md).

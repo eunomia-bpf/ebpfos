@@ -142,6 +142,7 @@ struct Analysis {
     bool readonly=true;
     std::vector<StoreInst *> stores;
     bool closedStorage=true;
+    bool indexedStorage=true;
     std::vector<Instruction *> writers;
   };
   std::map<GlobalVariable *,CallbackTable> callbackTables;
@@ -201,16 +202,18 @@ struct Analysis {
       auto *proto=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
       if(!type->isPointerTy() || type->getPointerAddressSpace()!=0 || !proto || !btf_is_func_proto(proto))continue;
       GlobalStatus status;
-      // A private global whose address never escapes has exactly these IR
-      // writers. Unknown memory effects cannot acquire its storage address.
-      // Escaped/external mutable tables still need their source effect ledger.
-      bool closedStorage=g.isConstant() || (g.hasLocalLinkage() && !GlobalStatus::analyzeGlobal(&g,status));
+      // The ordinary use graph indexes private storage and its IR writers.
+      // Symbolic assembly can acquire even this private address without a
+      // use, so retain its uncertainty alongside the known producers.
+      bool indexedStorage=g.isConstant() || (g.hasLocalLinkage() && !GlobalStatus::analyzeGlobal(&g,status));
+      bool closedStorage=indexedStorage && (g.isConstant() || !registeredObjects.assemblyWrites);
       // An escaped scalar still has an exact source slot. Retain its known
       // producers without treating them as the complete writer set. Arrays
       // require their separate index/escape proof.
-      if(!closedStorage && !g.getValueType()->isPointerTy())continue;
+      if(!indexedStorage && !g.getValueType()->isPointerTy())continue;
       CallbackTable table{var,btf.strip(pointer->type),{},true,{}};
       table.closedStorage=closedStorage;
+      table.indexedStorage=indexedStorage;
       table.readonly=g.isConstant() || (closedStorage && status.StoredType==GlobalStatus::NotStored);
       if(!closedStorage)table.values.unknown.insert("unclosed_callback_storage");
       std::function<void(Constant *)> visit=[&](Constant *value) {
@@ -321,14 +324,14 @@ struct Analysis {
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     if(auto *global=dyn_cast<GlobalVariable>(base->stripPointerCastsAndAliases()))
-      if(auto found=callbackTables.find(global);found!=callbackTables.end() && !found->second.closedStorage)
+      if(auto found=callbackTables.find(global);found!=callbackTables.end() && !found->second.indexedStorage)
         return offset==0 ? global : nullptr;
     std::set<Value *> active;
     while(active.insert(address).second) {
       address=address->stripPointerCastsAndAliases();
       if(auto *g=dyn_cast<GlobalVariable>(address)) {
         auto found=callbackTables.find(g);
-        return found!=callbackTables.end() && found->second.closedStorage ? g : nullptr;
+        return found!=callbackTables.end() && found->second.indexedStorage ? g : nullptr;
       }
       auto *gep=dyn_cast<GEPOperator>(address);if(!gep)return nullptr;
       Type *type=gep->getSourceElementType();

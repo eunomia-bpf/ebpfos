@@ -21,6 +21,8 @@ def main():
     here = Path(__file__).resolve().parent
     def run(argv, **kwargs):
         subprocess.run(list(map(str, argv)), check=True, **kwargs)
+    run(['python3', here/'test_callback_assembly.py', '--plugin', args.plugin,
+         '--out', out/'callback-assembly'])
     def discover(stem):
         # Exercise this pass before LLVM's own callback specialization.
         flags=['-mllvm','-funcspec-max-iters=0']

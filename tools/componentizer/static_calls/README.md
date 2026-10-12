@@ -67,6 +67,18 @@ registration-table analysis supplies the same cached assembly obligation
 even when no source ELF was provided. This does not parse symbolic assembly
 into guessed key producers or suppress its other memory effects.
 
+Mutable private callback slots and arrays retain the same assembly obligation.
+Their ordinary indexed storage still supplies known initializers, stores and
+readers when its writer set is open; neither publication nor identity encoding
+is allowed from that incomplete set. The MC memory-effect decoder excludes
+proved non-writing streams from this obligation. Empty compiler barriers
+retain their LLVM ordering attributes while emitting no hidden instruction.
+After a complete source scan, the existing native span analysis also preserves
+private storage closure when every assembly write is proved to stay in data
+storage. Module assembly, unread bodies, unknown footprints and callable
+overlaps keep the obligation. This refines effects without changing pointers
+or granting write authority.
+
 Discovery follows typed field loads to source global initializers and pointer
 stores, retaining the writer's location and value flow as well as candidates.
 The field identity is the BTF source record and constant byte offset, rather

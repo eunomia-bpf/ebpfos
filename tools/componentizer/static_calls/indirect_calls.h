@@ -2789,6 +2789,31 @@ struct IndirectAnalysis {
     // publishing a complete binding from that partial source scan.
     unmaterializedBodies=0;
     for(auto &f:a.m)if(f.isMaterializable())++unmaterializedBodies;
+    // Ordinary private slots still have indexed IR uses. A decoded assembly
+    // write to a fully proved data span cannot reach their callable storage.
+    // Refine only after erased-code origins and complete native footprints
+    // are available; unresolved streams and module assembly keep the gate.
+    if(a.registeredObjects.assemblyWrites && !unmaterializedBodies &&
+       a.m.getModuleInlineAsm().empty()) {
+      bool dataOnly=true;
+      for(auto &owner:a.m)for(auto &instruction:instructions(owner))
+        if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
+          if(!resolvedAssembly(call) && !loweredMemory(call) && !loweredCpuMemory(call) &&
+             !ebpfos::readOnlyKoperation(*call)) {dataOnly=false;continue;}
+          auto memory=callEffects(call);
+          if(memory.writes || memory.unknownWrites)dataOnly=false;
+        }
+      if(dataOnly) {
+        a.registeredObjects.assemblyWrites=false;
+        for(auto &[global,table]:a.callbackTables)if(table.indexedStorage) {
+          table.closedStorage=true;
+          table.values.unknown.erase("unclosed_callback_storage");
+        }
+        // Constructor producer queries may have cached this conservative
+        // assembly obligation. Other source uncertainty stays in the tables.
+        a.flows.clear();
+      }
+    }
     for(auto &g:a.m.globals())if(ebpfos::cpuSelectionSymbol(g)) {
       // The producer exposes this template as a symbol declaration. Its
       // original initializer remains a source effect, not runtime storage.

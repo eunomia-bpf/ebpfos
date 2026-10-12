@@ -5,9 +5,11 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Object/ELFObjectFile.h"
+#include "../indirect_calls/asm_memory_effects.h"
 #include <map>
 #include <optional>
 #include <set>
@@ -30,9 +32,23 @@ struct RegisteredObjectTables {
     // Symbolic assembly writes are outside global-use graphs, regardless
     // of whether this query also has a native registration-section image.
     assemblyWrites=!m.getModuleInlineAsm().empty();
+    std::map<std::pair<std::string,unsigned>,std::optional<AssemblyMemoryEffects>> memoryEffects;
     for(auto &owner:m)for(auto &block:owner)for(auto &instruction:block)
-      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm() && call->mayWriteToMemory())
+      if(auto *call=dyn_cast<CallBase>(&instruction);call && call->isInlineAsm()) {
+        // An empty compiler barrier emits no source instruction. Ordinary
+        // stores of its outputs still have their own LLVM destination uses.
+        auto *assembly=cast<InlineAsm>(call->getCalledOperand());
+        if(assembly->getAsmString().empty())continue;
+        unsigned labels=0;auto source=assemblyMemoryEffectsSource(*call,&labels);
+        if(source) {
+          auto key=std::make_pair(*source,labels);auto found=memoryEffects.find(key);
+          if(found==memoryEffects.end())found=memoryEffects.emplace(key,
+            assemblyMemoryEffectsFromSource(*source,labels)).first;
+          if(found->second && !found->second->writes && !found->second->unknownWrites &&
+             !found->second->requiresNoRedZone)continue;
+        }
         assemblyWrites=true;
+      }
     if(!path || m.getDataLayout().getPointerSizeInBits()!=64)return;
     auto file=object::ObjectFile::createObjectFile(path);
     if(!file){consumeError(file.takeError());return;}

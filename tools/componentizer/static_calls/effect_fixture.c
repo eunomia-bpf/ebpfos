@@ -52,6 +52,7 @@ void stored_destination(void) {
 }
 #endif
 #if defined(KEY_PRIVATE_CONTROL) || defined(KEY_HIDDEN_CONTROL)
+void key_compiler_barrier(void) { __asm__ volatile("" ::: "memory"); }
 static struct static_call_key *destination_slot=&__SCK__red;
 void change_private_destination(unsigned choose) {
     destination_slot=choose ? &__SCK__blue : &__SCK__red;
