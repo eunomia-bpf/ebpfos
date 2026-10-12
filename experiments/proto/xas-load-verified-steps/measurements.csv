@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,cursor_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,pending,calls,tree_reads,cursor_reads,cursor_writes,events,maximum_events,errors,rejection,raw
+0,-22,0,0,0,104,56,0,1,1,0,159,1000000,14,14,1,0,0,0,0,0,0,0,0,0,0,0,infinite loop at insn 165,results/proto-xas-load-verified-steps-20261012-02
+1,0,300,1618,13600,248,56,18,1,0,1,439,1000000,34,34,0,1,0,1278,1780,5614,7741,7108,4434,19283,83,0,,results/proto-xas-load-verified-steps-20261012-02
+16,0,363,1903,13600,248,56,18,1,0,1,497,1000000,40,40,0,1,1,1278,0,3834,7741,7108,4434,19283,83,0,,results/proto-xas-load-verified-steps-20261012-02

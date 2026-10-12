@@ -258,8 +258,17 @@ source. Both outputs are enabled; optional NULL outputs, typed RCU lifetime,
 SMP publication and compiled re-entry remain open. The prepared WK module was
 pruned; this run uses the exact selected unit retained by the prior
 [height/retry study](../experiments/proto/radix-retry-ranking/README.md).
-Next ranked compiler question: returning steps for `xas_load` (12,269
-overlapping compiled callers in the priority table).
+The [XArray load returning steps](../experiments/proto/xas-load-verified-steps/README.md)
+inline the real `xas_start` helper and cut the ordinary descent loop. All
+2,556 separate-native/JIT comparisons retain results, all 56 cursor bytes,
+38,566 source read/write events and unchanged input tables. Primitive and
+sixteen-call group verify independently at 439/497 processed instructions;
+the 248-byte record includes the cursor. One-call entries make 1,780 pending
+returns; sixteen-call entries complete every tested input in one source entry.
+The extracted source configuration omits multi-index handling. Typed-node
+lifetime, RCU context and compiled re-entry remain open. Initial host declaration
+error retained. Next ranked question: returning steps for `_find_next_zero_bit`
+(12,268 overlapping compiled callers in the priority table).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

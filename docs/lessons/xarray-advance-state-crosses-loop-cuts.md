@@ -182,3 +182,25 @@ step is larger than the 328-slot original, so smaller code and verifier progress
 are separate observations. Private unchanged trees and bounded cursor storage
 leave typed-node lifetime/authority, concurrent source behavior and arbitrary
 execution-context re-entry unproved. No BPF entry executes or WK gain is counted.
+
+## The ordinary load also writes its public cursor, 2026-10-12
+
+The [actual `xas_load` cut](../../experiments/proto/xas-load-verified-steps/analysis.md)
+inlines its real start helper and cuts the emitted ordinary descent loop.
+It has no marked-search `advance` local; its entry PHI and other live values
+remain in 192 bytes of adapter/spill storage beside the 56-byte cursor.
+All 2,556 separate-native/JIT comparisons preserve the full cursor, result,
+38,566 source events and unchanged input tables. Primitive/group verify
+independently, and one-call entries make 1,780 pending returns. Unlike the
+earlier marked-walk load controls, these admitted entries actually execute.
+
+NULL, a tagged node above the requested shift, an encoded value and an internal
+retry/zero entry are distinct source results. Cursor stores occur during the
+walk and remain in the exact native access schedule; a cursor cannot stand in
+for source control position and its loaded entry. The selected source build
+omits multi-index handling, unlike the guest kernel build; the standalone
+native oracle compiles the same extracted source IR. Private fixed layouts,
+diagnostic nofault tree reads and mapped cursor storage supply neither RCU
+lifetime, concurrent publication nor compiled dispatcher admission. Raw
+`results/proto-xas-load-verified-steps-20261012-02/` and adjacent CSVs retain
+that scope and the initial host declaration failure.

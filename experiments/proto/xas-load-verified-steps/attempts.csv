@@ -1,0 +1,3 @@
+attempt,host_shape_rc,native_rc,compiled_rc,reported,diagnostic,raw
+1,1,,,0,C++ auto declaration mixed IntegerType and Type; no object or guest,results/proto-xas-load-verified-steps-20261012-01
+2,0,0,0,1,first corrected build and both guests pass; expected unsplit refusal,results/proto-xas-load-verified-steps-20261012-02

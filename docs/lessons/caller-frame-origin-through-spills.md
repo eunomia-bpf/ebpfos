@@ -94,3 +94,11 @@ comparisons preserve parent/slot outputs and their source store order; all
 33,228 pending returns leave them untouched. The 248-byte extent includes
 those cells. This reuses the record-relative address choice without granting
 type or lifetime to the source tree pointers stored as values in those cells.
+
+The [ordinary XArray load](../../experiments/proto/xas-load-verified-steps/analysis.md)
+uses the same choice for all constant cursor-field addresses. Its actual
+56-byte cursor follows 192 bytes of adapter/spill fields; every access is
+reconstructed from the checked 248-byte record rather than an integer spill.
+All 2,556 native/JIT comparisons retain the cursor's byte stores and padding,
+as well as exact source read/write order. Typed local cursor access remains
+distinct from authority and lifetime for tree pointers loaded from its fields.
