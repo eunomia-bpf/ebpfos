@@ -6,8 +6,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "0358b9ecbda20d438602d29a85907e4172bd60e78b2d89c6c7b435ab9259c1e0",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T100407417803Z",
+        "compilation_cache_key": "9671ee912ce1782e2dc8fde30bda1bb8a1fd6c31e4e2c0e027eeac946e8f95c5",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -18,7 +18,7 @@
         "global_functions": 0,
         "global_root_verified": false,
         "id": 15345,
-        "input_ir_hash": "9f146a6cff5795c817fd59e0674658452d6adcdb1ca44e8b744a91d284d6c171",
+        "input_ir_hash": "7fb3d894964360fb0054eb0aa925a5c527d95999fc3526b34db042deea2dd9bc",
         "instructions": 37,
         "load_instructions": 206,
         "load_verification": "verifier_failure",
@@ -31,18 +31,18 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "94fdc7ba701994c3c7021693c40bad2f6e9dd0365dc7c3e98dbfadd8fdb51268",
+        "preparation_cache_key": "bef5f47543cc41c72907163c25da59a1e93b5f02daf2ae6ae94a69765ed059e7",
         "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "b680418344d01bda7c4c2ebefd96e351333635438ee7243d45c31139fc03a6e7",
+        "verdict_cache_key": "64165267734071914c24ee514021c264aec26d63fa93659c94e9534d8ccf2b9c",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 15345,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T102613202936Z"
         },
         "verdict_cached": true,
         "verification": "not_checked",
@@ -63,8 +63,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "464d27194f212e33d71c4cf682237888b37c604d113d3f2b079ef85cb012c824",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T100407417803Z",
+        "compilation_cache_key": "987ea0ab1522a07b55731eb90605fc694df0822ef36a3d10a3b056a7c59aa701",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -89,18 +89,18 @@
         ],
         "normalized_cause": "btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#",
         "own_body_verdict": "not_checked",
-        "preparation_cache_key": "d9aeff3a5a19a15a357973eb1be6d52083cf6da43eeac734d3b10c76ce9fdc15",
+        "preparation_cache_key": "0b557124e7282f671d42b29962fcbfd6b4eccfe488287c0674a613f4e7639526",
         "preparation_cached": true,
         "rc": -22,
         "shared_state_external": true,
         "stage": "load",
         "stock_verifier_attempted": true,
         "subprogram_verdicts": [],
-        "verdict_cache_key": "f84b42fdad0005c977e0d3f9c19c0f035ca162d5f14178c7195bb2b33c55cb0c",
+        "verdict_cache_key": "85542bd489dfe4adbff0006512bfc2f855bec41be678a8f451475e240425a34a",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 11038,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T102613202936Z"
         },
         "verdict_cached": true,
         "verification": "not_checked",
@@ -170,8 +170,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "1a0ad5ae5846dfc81bcb70aaa87f912029171f07a228a68adc2f6c4fe050e2be",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T100407417803Z",
+        "compilation_cache_key": "bf046cf31c92f0f40a6b1c733a4e1a2e8752bc882f523fcd38cd73d109c89e51",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -219,11 +219,11 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "34158b6730f8e6cfcb877b11b9fccebddf4a848a2e4c973bf9216c8c10027be3",
+        "verdict_cache_key": "d7a6cca5dc7e3b95d191d662113a12cbb161fed39e1a59a73723b60537066473",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 11514,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T052253071530Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T102613202936Z"
         },
         "verdict_cached": true,
         "verification": "verifier_failure",
@@ -244,8 +244,8 @@
       "measurement": {
         "admitted": false,
         "blocking_callees": [],
-        "compilation_cache_key": "53dbbe5abd4ee387d8da2a84ce58e339840c476802ba3870667d2202097384f8",
-        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T100407417803Z",
+        "compilation_cache_key": "043bd9a1d35259d3b5dd9a78fd53b47fcfdd49546de005d0b7a8916f69435093",
+        "compilation_cache_origin": "/workspaces/repository/results/wk-hubs-20261012T113641451896Z",
         "compilation_cached": true,
         "compiled": true,
         "compiler_message": "",
@@ -289,7 +289,7 @@
           "verdict": "rejected"
         },
         "own_body_verdict": "rejected",
-        "preparation_cache_key": "9e972cad5bb772e208974c9d95619706e0a9943d52f7885c3bee48d18fd36890",
+        "preparation_cache_key": "85b9fa0a3d2812336dc4ac080ffddb0a0120e5d4b70f5f48368172312ecdb7b4",
         "preparation_cached": true,
         "rc": -13,
         "shared_state_external": true,
@@ -305,11 +305,11 @@
             "verdict": "rejected"
           }
         ],
-        "verdict_cache_key": "e1c5d91f5cf4dcb30503e9fb44f5722bdebf49f7c4f2efa1d5c203ac1fd5229a",
+        "verdict_cache_key": "b20d9d5d5b2008667434f9323000421c12c34cde82b58a964150b7fb39997a56",
         "verdict_cache_origin": {
           "archive": "0.tar.gz",
           "load_id": 5300,
-          "run": "/workspaces/repository/results/wk-hubs-20261012T034214844337Z"
+          "run": "/workspaces/repository/results/wk-hubs-20261012T102613202936Z"
         },
         "verdict_cached": true,
         "verification": "verifier_failure",
@@ -325,6 +325,6 @@
       "reason": "pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
     }
   ],
-  "raw": "results/wk-hubs-20261012T115225993660Z",
-  "note": "Pushed rules `69d58bd9b058`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T115225993660Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "raw": "results/wk-hubs-20261012T120731254723Z",
+  "note": "Pushed rules `46d9fff5d4c8`; verifier image `2038aa1b6991`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T120731254723Z.md). Fixed selected-hub compiled/own-body/closure delta +0/+0/+0; 0 diagnostic changes. Measured hubs: _copy_from_user, copy_from_kernel_nofault, __ebpfos_bound_apic_call_read, __ebpfos_bound_apic_call_write, __mod_zone_page_state, _prb_read_valid; other rows retain their previous measurements. Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
