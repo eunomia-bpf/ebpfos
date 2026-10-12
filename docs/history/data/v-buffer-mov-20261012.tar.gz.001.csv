@@ -1,0 +1,1159 @@
+member,line_in_preview,record,key,value
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,entry,copy_fixed_width
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,paired_cases,8192
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,differences,0
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,writer_address_input_mask,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,scalar_input_limit,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,observation_start,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,observation_selector,false
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,writer_view,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,distinct_results.length,1591
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,first_argument_range.length,2
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,first_argument_range[0],0
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,first_argument_range[1],64
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,vcpus,4
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,input_seed_stride,1
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,scalar_global_words.length,0
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,linker_map,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,linker_map_sha256,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,native_control_bitcode,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,bpf_unit,null
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control2.bpf.bc
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,image,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-mov-20261012/differential2/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,.length,8
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv.length,9
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[2],-O2
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[3],-g
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[4],-emit-llvm
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[5],-c
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[6],/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[7],-o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].argv[8],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/fixed.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/fixed.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/program.o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native.bc
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/native-initramfs.gz
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential2/bpf-initramfs.gz
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential2/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential2/stock-verifier.log.gz,14323,observation,text,processed 1631 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-buffer-mov-20261012/differential2/bpf-kvm.log.gz,12,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=421
+v-buffer-mov-20261012/differential2/bpf-kvm.log.gz,12,field,btf,13
+v-buffer-mov-20261012/differential2/bpf-kvm.log.gz,12,field,functions,2
+v-buffer-mov-20261012/differential2/bpf-kvm.log.gz,12,field,globals,2
+v-buffer-mov-20261012/differential2/bpf-kvm.log.gz,12,field,instructions,421
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,admitted,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,btf,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,closed_names.length,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,closed_names[0],copy_from_kernel_nofault_allowed
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,closed_names[1],do_no_restart_syscall
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,closure_complete,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,compiled,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,entries_executed,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,image,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,loader,0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms.length,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[0].function,copy_from_kernel_nofault_allowed
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[0].load_id,2547
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[0].subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[0].verdict,admitted
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[1].function,do_no_restart_syscall
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[1].load_id,3241
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[1].raw_function,__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[1].subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[1].verdict,admitted
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].instruction,24
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].load_id,15345
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[2].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].diagnostic_note,no terminating verifier diagnostic (last instruction: instruction)
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].function,rep_movs_alternative
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].instruction,23
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].load_id,20980
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].message,
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].raw_function,__wk_btf_7265705f6d6f76735f616c7465726e6174697665
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,named_subprograms[3].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.blob_decode_executed,8
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/abi.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/arg-packets.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/asm-files.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/assembly.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/bindings.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/bounds.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/clamp.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/compiled-calls_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/cttz.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/driver_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/fences.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/field-tool_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/field_authority_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/field_authority_load_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/identities.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/induction.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/kop-bindings.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/linker_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/loader_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/loop-counts.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/memory.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/offsets.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/result-codec_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/returns.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/rounded.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/roundtrips.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/scalar-switches.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/scaled.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/sections.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/subprograms.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/tables.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/types.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/units_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.build/wide-integers.so_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.function_prefix_executed,5
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.function_prefix_saved_executed,5
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.function_result_executed,5
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.hubs/extraction_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/assembly_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/bindings_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/compiled-calls_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/field-authority_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/prepare_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/prepared-inventory_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.image/source-names_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.leaf_symbols_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.leaf_symbols_reused,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.link/codegen_executed,3
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.link/driver_executed,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.link/source_executed,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/assembly-requirements_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/assembly_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/codegen_executed,5
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/idioms_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/memory-lowering_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/optimize_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/refine_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.lower/types_executed,6
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.preparation_failure_executed,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.preparation_result_executed,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,operations.stock_load_executed,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,parent,results/wk-20261012T115821Z
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.field_authority_sha256,ba170635262db291e198fce495331e2caef873eaaa5c107ab8d11cda02a76f07
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.guest_cpus,4
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.guest_memory_mb,4096
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.guest_sysfs,mounted before loading
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.section_layout,ordinary BPF sections
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,protocol.verifier_log_level,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,required_real_units,5
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,revision,713a9ebf083da4d1112abf6e84317fdd733153c1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows.length,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].compiled,true
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.admitted,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.blocking_callees.length,0
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.compiled,true
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.compiler_message,
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.compiler_stage,compiled
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.errno,13
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.failed_subprogram,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.global_functions,0
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.global_root_verified,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.id,15345
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.input_ir_hash,afd41226a7116c76e1711d50241e2ea4620c7310023b01de3ab02f9e7a819c82
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.instructions,35
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.load_instructions,207
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.load_verification,verifier_failure
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.load_verifier_class,other
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.load_verifier_instruction,24
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.load_verifier_message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted.length,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[0],_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[1],rep_movs_alternative
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.normalized_cause,other: # type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.instruction,24
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.load_id,15345
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_evidence.verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.own_body_verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.rc,-13
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.shared_state_external,true
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.stage,load
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.stock_verifier_attempted,true
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts.length,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].instruction,24
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].subprogram,1
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verdict_cache_key,42b2aa7859cd16772616ac66040aabd3222f53b3c35e453d7be351a3aac50208
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verification,verifier_failure
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_class,other
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_instruction,24
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_log_bytes,33002
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_log_capacity,8388608
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_log_full,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].measurement.verifier_message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].own_body_verdict,rejected
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].owner,P
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[0].reason,other: # type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].compiled,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].function,copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.admitted,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.compiled,false
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.compiler_cause,assembly: constraints: unsupported operand constraint
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.compiler_diagnostic,constraints: unsupported operand constraint
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.compiler_message,error: unlowered x86 assembly: constraints: unsupported operand constraint in copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.compiler_stage,assembly-requirements
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.function,copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.id,11038
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.input_ir_hash,494d9579f76ef6a600be5892a024c9004e8c7c4ab607aa242c4d00c8622888c8
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.instructions,null
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.normalized_cause,assembly: constraints: unsupported operand constraint
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.own_body_verdict,not_compiled
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.shared_state_external,true
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].measurement.verification,not_compiled
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].own_body_verdict,not compiled
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].owner,V (U storage)
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,rows[1].reason,assembly: constraints: unsupported operand constraint
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,scope_names.length,2
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,scope_names[0],_copy_from_user
+v-buffer-mov-20261012/wk-scoped-first.json.gz,0,json,scope_names[1],copy_from_kernel_nofault
+v-buffer-mov-20261012/identity.json,0,json,kernel_committed_step,e81a26d9a504cb544a7adac16f788f768f8d3ca3
+v-buffer-mov-20261012/identity.json,0,json,candidate_base,0243138642ac25d1c6e8d4f157f03e7bd9dc9823
+v-buffer-mov-20261012/identity.json,0,json,candidate_overlay,e538a77cc global buffers + buffer_stos/fence + e81a26d9a buffer_mov; not full current kernel HEAD
+v-buffer-mov-20261012/identity.json,0,json,source_snapshot,post-build shared checkout capture; not asserted to be an exact source identity for every binary
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/assembly.so,9880a85d736bbea4f97fdb57f3c8d3d8907e441d6cb2421a5c764d5d1a8b161e
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/bindings.so,a1b97a2e64a81fe3c46a68efebc297d1bea716eae120a60092963da0afb7d45b
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/memory.so,702cef317362effb7427ba51c8bf0417ed084a33ccfa935b3b928dd91549f2b2
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/control2.source.bc,e5ceba25155cbe1489c0ba2bf8a24ef7f623a85dd32ebdc71da775ef3b46e2fe
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/control2.bpf.bc,7e1f0c5f3135caa281ab53415dd8df2ed57979b07995ea97645dc1e9b4e0943a
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/control3.source.bc,a8dc71352072fd830a9862e43cd0ce9a0cceddc47b007f8357f0578cd8564e20
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/control3.bpf.bc,9e3c512291d3d4aab95e07a801da6653352dc6524e611eb4e082dca3eca640ef
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/hubs.described.bc,e74b335f4bcc07ce0f8771b37a8324f8526c99503ba8228717487c59d4dc646b
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-mov-20261012/hubs.finalwindows.bc,1faec2e381a08a26674f40bffd50e791b654b50967722863fe9c81ca311020fa
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-contract-20261012/image/vmlinux,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+v-buffer-mov-20261012/identity.json,0,json,sha256..build/v-buffer-contract-20261012/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,.length,8
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv.length,9
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[1],-fno-delete-null-pointer-checks
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[2],-O2
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[3],-g
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[4],-emit-llvm
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[5],-c
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[6],/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[7],-o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].argv[8],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential/fixed.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential/fixed.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential/program.o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native.bc
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential/native-initramfs.gz
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential/bpf-initramfs.gz
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential/stock-verifier.log.gz,1800,observation,text,R3 bitwise operator |= on pointer prohibited
+v-buffer-mov-20261012/differential/stock-verifier.log.gz,1801,observation,text,processed 264 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-buffer-mov-20261012/differential/bpf-kvm.log.gz,12,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-buffer-mov-20261012/differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-buffer-mov-20261012/differential/bpf-kvm.log.gz,14,observation,text,libbpf: failed to load object '/program.o'
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,admitted,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,btf,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,closed_names.length,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,closed_names[0],copy_from_kernel_nofault_allowed
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,closed_names[1],do_no_restart_syscall
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,closure_complete,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,compiled,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,entries_executed,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,image,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,loader,0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms.length,4
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[0].function,copy_from_kernel_nofault_allowed
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[0].load_id,2547
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[0].raw_function,__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[0].subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[0].verdict,admitted
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[1].function,do_no_restart_syscall
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[1].load_id,3241
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[1].raw_function,__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[1].subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[1].verdict,admitted
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].instruction,24
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].load_id,15345
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[2].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].diagnostic_note,no terminating verifier diagnostic (last instruction: instruction)
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].function,rep_movs_alternative
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].instruction,23
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].load_id,20980
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].message,
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].raw_function,__wk_btf_7265705f6d6f76735f616c7465726e6174697665
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,named_subprograms[3].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.blob_decode_executed,38
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.blob_decode_reused,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/abi.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/arg-packets.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/asm-files.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/assembly.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/bindings.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/bounds.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/clamp.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/compiled-calls_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/cttz.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/driver_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/fences.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/field-tool_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/field_authority_load_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/field_authority_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/identities.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/induction.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/kop-bindings.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/linker_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/loader_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/loop-counts.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/memory.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/offsets.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/result-codec_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/returns.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/rounded.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/roundtrips.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/scalar-switches.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/scaled.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/sections.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/subprograms.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/tables.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/types.so_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/units_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.build/wide-integers.so_reused,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.function_prefix_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.function_prefix_saved_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.function_result_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.hubs/extraction_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/assembly_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/bindings_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/compiled-calls_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/field-authority_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/prepare_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/prepared-inventory_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.image/source-names_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.leaf_symbols_reused,3
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.link/codegen_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.link/codegen_reused,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.link/driver_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.link/source_executed,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/assembly-requirements_executed,7
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/assembly_executed,7
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/codegen_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/codegen_reused,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/idioms_executed,4
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/idioms_reused,3
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/memory-lowering_executed,7
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/optimize_executed,7
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/refine_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/refine_reused,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.lower/types_executed,7
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.preparation_failure_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.preparation_result_executed,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.stock_load_executed,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,operations.stock_load_reused,4
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,parent,results/wk-20261012T115821Z
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.field_authority_sha256,ba170635262db291e198fce495331e2caef873eaaa5c107ab8d11cda02a76f07
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.guest_cpus,4
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.guest_memory_mb,4096
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.guest_sysfs,mounted before loading
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.section_layout,ordinary BPF sections
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,protocol.verifier_log_level,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,required_real_units,5
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,revision,348f4d5321ffa10b87b840d1cc4a09afa1713510
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows.length,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].compiled,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.admitted,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.blocking_callees.length,0
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.compiled,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.compiler_message,
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.compiler_stage,compiled
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.errno,13
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.failed_subprogram,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.global_functions,0
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.global_root_verified,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.id,15345
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.input_ir_hash,92140a82204e2c3e8c04990178e323845865b255382d7cac88b96a7a87a3e82f
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.instructions,35
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.load_instructions,207
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.load_verification,verifier_failure
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.load_verifier_class,other
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.load_verifier_instruction,24
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.load_verifier_message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted.length,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[0],_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.loaded_global_bodies_not_admitted[1],rep_movs_alternative
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.normalized_cause,other: # type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.instruction,24
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.load_id,15345
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_evidence.verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.own_body_verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.rc,-13
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.shared_state_external,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.stage,load
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.stock_verifier_attempted,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts.length,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].function,_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].instruction,24
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].raw_function,__wk_btf_5f636f70795f66726f6d5f75736572
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].subprogram,1
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.subprogram_verdicts[0].verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verdict_cache_key,42b2aa7859cd16772616ac66040aabd3222f53b3c35e453d7be351a3aac50208
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verdict_cache_origin.archive,0.tar.gz
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verdict_cache_origin.load_id,15345
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verdict_cache_origin.run,/workspaces/repository/results/wk-hubs-20261012T121823070440Z
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verdict_cached,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verification,verifier_failure
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_class,other
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_instruction,24
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_log_bytes,33002
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_log_capacity,8388608
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_log_full,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].measurement.verifier_message,R3 type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].own_body_verdict,rejected
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].owner,P
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[0].reason,other: # type=scalar expected=fp
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].compiled,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].function,copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.admitted,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.blocking_callees.length,0
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.compiled,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.compiler_message,
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.compiler_stage,compiled
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.errno,28
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.failed_subprogram,null
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.function,copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.global_functions,0
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.global_root_verified,false
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.id,11038
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.input_ir_hash,494d9579f76ef6a600be5892a024c9004e8c7c4ab607aa242c4d00c8622888c8
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.instructions,115
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.load_instructions,150
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.load_verification,verifier_failure
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.load_verifier_class,verifier_limit
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.load_verifier_instruction,47
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.load_verifier_message,The sequence of 8193 jumps is too complex.
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted.length,3
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[0],copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[1],copy_from_kernel_nofault_allowed
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.loaded_global_bodies_not_admitted[2],do_no_restart_syscall
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.normalized_cause,verifier_limit: The sequence of # jumps is too complex.
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.own_body_verdict,not_checked
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.rc,-28
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.shared_state_external,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.stage,load
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.stock_verifier_attempted,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.subprogram_verdicts.length,0
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verdict_cache_key,01bf3fc85f3019fc4afba4a0fc2105e3006677d0d9aec5ceec3fc4cc36ff6813
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verification,not_checked
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_class,load_entry
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_instruction,null
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_log_bytes,67108863
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_log_capacity,67108864
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_log_full,true
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].measurement.verifier_message,The sequence of 8193 jumps is too complex.
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].own_body_verdict,not checked
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].owner,V (U storage)
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,rows[1].reason,verifier_limit: The sequence of # jumps is too complex.
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,scope_names.length,2
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,scope_names[0],_copy_from_user
+v-buffer-mov-20261012/wk-scoped-repair.json.gz,0,json,scope_names[1],copy_from_kernel_nofault
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,6,observation,text,stock verdict cache: 4 reused; 1 need KVM
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,7,observation,text,KVM batch complete; admitted 2
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,observation,text,"hub scoped result {""scope_names"": [""_copy_from_user"", ""copy_from_kernel_nofault""], ""revision"": ""348f4d5321ffa10b87b840d1cc4a09afa1713510"", ""parent"": ""results/wk-20261012T115821Z"", ""rows"": [{""function"": ""_copy_from_user"", ""compiled"": true, ""own_body_verdict"": ""rejected"", ""reason"": ""other: # type=scalar expected=fp"", ""owner"": ""P"", ""measurement"": {""id"": 15345, ""function"": ""_copy_from_user"", ""compiled"": true, ""compiler_stage"": ""compiled"", ""compiler_message"": """", ""instructions"": 35, ""admitted"": false, ""verification"": ""verifier_failure"", ""shared_state_external"": true, ""input_ir_hash"": ""92140a82204e2c3e8c04990178e323845865b255382d7cac88b96a7a87a3e82f"", ""own_body_verdict"": ""rejected"", ""blocking_callees"": [], ""rc"": -13, ""errno"": 13, ""stage"": ""load"", ""load_instructions"": 207, ""global_functions"": 0, ""verifier_log_capacity"": 8388608, ""verifier_log_bytes"": 33002, ""verifier_log_full"": false, ""global_root_verified"": false, ""stock_verifier_attempted"": true, ""verifier_message"": ""R3 type=scalar expected=fp"", ""verifier_instruction"": 24, ""verifier_class"": ""other"", ""load_verification"": ""verifier_failure"", ""load_verifier_message"": ""R3 type=scalar expected=fp"", ""load_verifier_instruction"": 24, ""load_verifier_class"": ""other"", ""subprogram_verdicts"": [{""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24}], ""failed_subprogram"": ""_copy_from_user"", ""verdict_cached"": true, ""verdict_cache_key"": ""42b2aa7859cd16772616ac66040aabd3222f53b3c35e453d7be351a3aac50208"", ""verdict_cache_origin"": {""archive"": ""0.tar.gz"", ""load_id"": 15345, ""run"": ""/workspaces/repository/results/wk-hubs-20261012T121823070440Z""}, ""own_body_evidence"": {""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24, ""load_id"": 15345}, ""normalized_cause"": ""other: # type=scalar expected=fp"", ""loaded_global_bodies_not_admitted"": [""_copy_from_user"", ""rep_movs_alternative""]}}, {""function"": ""copy_from_kernel_nofault"", ""compiled"": true, ""own_body_verdict"": ""not checked"", ""reason"": ""verifier_limit: The sequence of # jumps is too complex."", ""owner"": ""V (U storage)"", ""measurement"": {""id"": 11038, ""function"": ""copy_from_kernel_nofault"", ""compiled"": true, ""compiler_stage"": ""compiled"", ""compiler_message"": """", ""instructions"": 115, ""admitted"": false, ""verification"": ""not_checked"", ""shared_state_external"": true, ""input_ir_hash"": ""494d9579f76ef6a600be5892a024c9004e8c7c4ab607aa242c4d00c8622888c8"", ""own_body_verdict"": ""not_checked"", ""blocking_callees"": [], ""verdict_cache_key"": ""01bf3fc85f3019fc4afba4a0fc2105e3006677d0d9aec5ceec3fc4cc36ff6813"", ""rc"": -28, ""errno"": 28, ""stage"": ""load"", ""load_instructions"": 150, ""global_functions"": 0, ""verifier_log_capacity"": 67108864, ""verifier_log_bytes"": 67108863, ""verifier_log_full"": true, ""global_root_verified"": false, ""stock_verifier_attempted"": true, ""verifier_message"": ""The sequence of 8193 jumps is too complex."", ""verifier_instruction"": null, ""verifier_class"": ""load_entry"", ""load_verification"": ""verifier_failure"", ""load_verifier_message"": ""The sequence of 8193 jumps is too complex."", ""load_verifier_instruction"": 47, ""load_verifier_class"": ""verifier_limit"", ""subprogram_verdicts"": [], ""failed_subprogram"": null, ""normalized_cause"": ""verifier_limit: The sequence of # jumps is too complex."", ""loaded_global_bodies_not_admitted"": [""copy_from_kernel_nofault"", ""copy_from_kernel_nofault_allowed"", ""do_no_restart_syscall""]}}], ""required_real_units"": 5, ""compiled"": 5, ""admitted"": 2, ""closure_complete"": 2, ""closed_names"": [""copy_from_kernel_nofault_allowed"", ""do_no_restart_syscall""], ""named_subprograms"": [{""function"": ""copy_from_kernel_nofault_allowed"", ""raw_function"": ""__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 2547}, {""function"": ""do_no_restart_syscall"", ""raw_function"": ""__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 3241}, {""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24, ""load_id"": 15345}, {""function"": ""rep_movs_alternative"", ""raw_function"": ""__wk_btf_7265705f6d6f76735f616c7465726e6174697665"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": """", ""instruction"": 23, ""diagnostic_note"": ""no terminating verifier diagnostic (last instruction: instruction)"", ""load_id"": 20980}], ""operations"": {""build/fences.so_executed"": 1, ""blob_decode_executed"": 38, ""build/clamp.so_executed"": 1, ""build/sections.so_reused"": 1, ""build/bindings.so_executed"": 1, ""build/kop-bindings.so_executed"": 1, ""build/assembly.so_executed"": 1, ""build/memory.so_executed"": 1, ""build/bounds.so_reused"": 1, ""build/cttz.so_reused"": 1, ""build/types.so_executed"": 1, ""build/abi.so_reused"": 1, ""build/arg-packets.so_executed"": 1, ""build/subprograms.so_reused"": 1, ""build/returns.so_reused"": 1, ""build/induction.so_reused"": 1, ""build/loop-counts.so_reused"": 1, ""build/offsets.so_reused"": 1, ""build/scaled.so_reused"": 1, ""build/rounded.so_reused"": 1, ""build/identities.so_reused"": 1, ""build/roundtrips.so_reused"": 1, ""build/scalar-switches.so_reused"": 1, ""build/tables.so_reused"": 1, ""build/wide-integers.so_reused"": 1, ""build/asm-files.so_executed"": 1, ""build/units_executed"": 1, ""build/driver_executed"": 1, ""build/field_authority_reused"": 1, ""build/field_authority_load_reused"": 1, ""build/loader_executed"": 1, ""build/field-tool_executed"": 1, ""build/result-codec_reused"": 1, ""build/compiled-calls_reused"": 1, ""build/linker_reused"": 1, ""image/assembly_executed"": 1, ""image/bindings_executed"": 1, ""image/prepare_executed"": 1, ""image/prepared-inventory_executed"": 1, ""hubs/extraction_executed"": 1, ""function_result_executed"": 5, ""function_prefix_executed"": 5, ""lower/idioms_executed"": 4, ""lower/assembly_executed"": 7, ""lower/optimize_executed"": 7, ""lower/memory-lowering_executed"": 7, ""function_prefix_saved_executed"": 5, ""lower/refine_executed"": 5, ""lower/types_executed"": 7, ""lower/assembly-requirements_executed"": 7, ""lower/codegen_executed"": 5, ""lower/idioms_reused"": 3, ""lower/refine_reused"": 2, ""lower/codegen_reused"": 2, ""blob_decode_reused"": 2, ""image/compiled-calls_executed"": 1, ""image/source-names_executed"": 1, ""image/field-authority_executed"": 1, ""preparation_result_executed"": 5, ""preparation_failure_executed"": 5, ""link/source_executed"": 2, ""link/driver_executed"": 5, ""leaf_symbols_reused"": 3, ""link/codegen_reused"": 2, ""link/codegen_executed"": 1, ""stock_load_reused"": 4, ""stock_load_executed"": 1}, ""image"": ""b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc"", ""btf"": ""944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f"", ""loader"": ""0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad"", ""protocol"": {""verifier_log_level"": 2, ""section_layout"": ""ordinary BPF sections"", ""guest_sysfs"": ""mounted before loading"", ""guest_cpus"": 4, ""guest_memory_mb"": 4096, ""field_authority_sha256"": ""ba170635262db291e198fce495331e2caef873eaaa5c107ab8d11cda02a76f07""}, ""entries_executed"": false}"
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-repair-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/identity-repair.json,0,json,.build/v-buffer-mov-20261012/assembly-repair.so,9506f0edc29ccf197f985ccb4935e52c288faeb83f9feee7360c25702d174247
+v-buffer-mov-20261012/identity-repair.json,0,json,.build/v-buffer-mov-20261012/memory-repair.so,e5b3fd054ae55d10dbdbff70e777852af981731e6502774c58a8b4b1037560c5
+v-buffer-mov-20261012/identity-repair.json,0,json,.build/v-buffer-mov-20261012/control-repair.bpf.bc,64490b5988ff0cb38f79c3baa3ea77f4eccb0485863030f5250352762cca78cd
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,entry,copy_fixed_width
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,paired_cases,8192
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,differences,0
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,writer_address_input_mask,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,scalar_input_limit,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,observation_start,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,observation_selector,false
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,writer_view,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,distinct_results.length,1591
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,first_argument_range.length,2
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,first_argument_range[0],0
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,first_argument_range[1],64
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,vcpus,4
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,input_seed_stride,1
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,scalar_global_words.length,0
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,linker_map,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,linker_map_sha256,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control3.source.bc
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,bpf_unit,null
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control-repair.bpf.bc
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,image,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-mov-20261012/differential-repair/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,.length,8
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].argv.length,4
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/native.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/bpf.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/bpf.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/fixed.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/fixed.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/program.o
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/native.bc
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/native
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/bpf
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/native-initramfs.gz
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential-repair/bpf-initramfs.gz
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential-repair/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential-repair/stock-verifier.log.gz,14323,observation,text,processed 1631 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-buffer-mov-20261012/differential-repair/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=421
+v-buffer-mov-20261012/differential-repair/bpf-kvm.log.gz,13,field,btf,13
+v-buffer-mov-20261012/differential-repair/bpf-kvm.log.gz,13,field,functions,2
+v-buffer-mov-20261012/differential-repair/bpf-kvm.log.gz,13,field,globals,2
+v-buffer-mov-20261012/differential-repair/bpf-kvm.log.gz,13,field,instructions,421
+v-buffer-mov-20261012/metadata-loss.json,0,json,missing_call_identity,3
+v-buffer-mov-20261012/metadata-loss.json,0,json,calls.length,3
+v-buffer-mov-20261012/metadata-loss.json,0,json,calls[0],"  %17 = call { i64, ptr, i64, i64, i64 } asm sideeffect "".byte 0xb7,0x30,0x50,0xdd,0x06,0x00,0x00,0x00\0A.byte 0x85,0x40,0x00,0x00,0xd5,0x6d,0x00,0x00\0A# $1 $2"", ""={r0},={r1},={r2},={r3},={r4},1,2,3,4,~{r5},~{memory}""(ptr %0, i64 %2, i64 %buffer.offset, i64 %15) #9, !dbg !410587"
+v-buffer-mov-20261012/metadata-loss.json,0,json,calls[1],"  %35 = call { i64, ptr, i64, i64, i64 } asm sideeffect "".byte 0xb7,0x30,0x40,0xdd,0x06,0x00,0x00,0x00\0A.byte 0x85,0x40,0x00,0x00,0xd4,0x6d,0x00,0x00\0A# $1 $2"", ""={r0},={r1},={r2},={r3},={r4},1,2,3,4,~{r5},~{memory}""(ptr %0, i64 %2, i64 %buffer.offset5, i64 %34) #9, !dbg !410594"
+v-buffer-mov-20261012/metadata-loss.json,0,json,calls[2],"  %53 = call { i64, ptr, i64, i64, i64 } asm sideeffect "".byte 0xb7,0x30,0x30,0xdd,0x06,0x00,0x00,0x00\0A.byte 0x85,0x40,0x00,0x00,0xd3,0x6d,0x00,0x00\0A# $1 $2"", ""={r0},={r1},={r2},={r3},={r4},1,2,3,4,~{r5},~{memory}""(ptr %0, i64 %2, i64 %buffer.offset7, i64 %52) #9, !dbg !410600"
+v-buffer-mov-20261012/metadata-loss.json,0,json,scope,"two-function selected diagnostic, before repair"
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,entry,copy_fixed_width
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,paired_cases,8192
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,differences,0
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,writer_address_input_mask,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,scalar_input_limit,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,observation_start,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,observation_selector,false
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,writer_view,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f70795f66697865645f7769647468
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,distinct_results.length,1591
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,first_argument_range.length,2
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,first_argument_range[0],0
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,first_argument_range[1],64
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,vcpus,4
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,input_seed_stride,1
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,scalar_global_words.length,0
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,linker_map,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,linker_map_sha256,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control3.source.bc
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,bpf_unit,null
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-mov-20261012/control3.bpf.bc
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,image,/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-mov-20261012/differential3/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,.length,8
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].label,native-source
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].argv.length,4
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[0].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[1].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/fixed.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[2].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/fixed.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/program.o
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[3].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native.bc
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[4].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[5].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/native-initramfs.gz
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-mov-20261012/differential3/bpf-initramfs.gz
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].returncode,0
+v-buffer-mov-20261012/differential3/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-mov-20261012/differential3/stock-verifier.log.gz,14323,observation,text,processed 1631 insns (limit 1000000) max_states_per_insn 5 total_states 54 peak_states 45 mark_read 0
+v-buffer-mov-20261012/differential3/bpf-kvm.log.gz,12,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=421
+v-buffer-mov-20261012/differential3/bpf-kvm.log.gz,12,field,btf,13
+v-buffer-mov-20261012/differential3/bpf-kvm.log.gz,12,field,functions,2
+v-buffer-mov-20261012/differential3/bpf-kvm.log.gz,12,field,globals,2
+v-buffer-mov-20261012/differential3/bpf-kvm.log.gz,12,field,instructions,421
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,6,observation,text,stock verdict cache: 0 reused; 4 need KVM
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,7,observation,text,KVM batch complete; admitted 2
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,observation,text,"hub scoped result {""scope_names"": [""_copy_from_user"", ""copy_from_kernel_nofault""], ""revision"": ""713a9ebf083da4d1112abf6e84317fdd733153c1"", ""parent"": ""results/wk-20261012T115821Z"", ""rows"": [{""function"": ""_copy_from_user"", ""compiled"": true, ""own_body_verdict"": ""rejected"", ""reason"": ""other: # type=scalar expected=fp"", ""owner"": ""P"", ""measurement"": {""id"": 15345, ""function"": ""_copy_from_user"", ""compiled"": true, ""compiler_stage"": ""compiled"", ""compiler_message"": """", ""instructions"": 35, ""admitted"": false, ""verification"": ""verifier_failure"", ""shared_state_external"": true, ""input_ir_hash"": ""afd41226a7116c76e1711d50241e2ea4620c7310023b01de3ab02f9e7a819c82"", ""own_body_verdict"": ""rejected"", ""blocking_callees"": [], ""verdict_cache_key"": ""42b2aa7859cd16772616ac66040aabd3222f53b3c35e453d7be351a3aac50208"", ""rc"": -13, ""errno"": 13, ""stage"": ""load"", ""load_instructions"": 207, ""global_functions"": 0, ""verifier_log_capacity"": 8388608, ""verifier_log_bytes"": 33002, ""verifier_log_full"": false, ""global_root_verified"": false, ""stock_verifier_attempted"": true, ""verifier_message"": ""R3 type=scalar expected=fp"", ""verifier_instruction"": 24, ""verifier_class"": ""other"", ""load_verification"": ""verifier_failure"", ""load_verifier_message"": ""R3 type=scalar expected=fp"", ""load_verifier_instruction"": 24, ""load_verifier_class"": ""other"", ""subprogram_verdicts"": [{""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24}], ""failed_subprogram"": ""_copy_from_user"", ""own_body_evidence"": {""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24, ""load_id"": 15345}, ""normalized_cause"": ""other: # type=scalar expected=fp"", ""loaded_global_bodies_not_admitted"": [""_copy_from_user"", ""rep_movs_alternative""]}}, {""function"": ""copy_from_kernel_nofault"", ""compiled"": false, ""own_body_verdict"": ""not compiled"", ""reason"": ""assembly: constraints: unsupported operand constraint"", ""owner"": ""V (U storage)"", ""measurement"": {""id"": 11038, ""function"": ""copy_from_kernel_nofault"", ""compiled"": false, ""compiler_stage"": ""assembly-requirements"", ""compiler_message"": ""error: unlowered x86 assembly: constraints: unsupported operand constraint in copy_from_kernel_nofault"", ""instructions"": null, ""admitted"": false, ""verification"": ""not_compiled"", ""shared_state_external"": true, ""input_ir_hash"": ""494d9579f76ef6a600be5892a024c9004e8c7c4ab607aa242c4d00c8622888c8"", ""own_body_verdict"": ""not_compiled"", ""compiler_cause"": ""assembly: constraints: unsupported operand constraint"", ""compiler_diagnostic"": ""constraints: unsupported operand constraint"", ""normalized_cause"": ""assembly: constraints: unsupported operand constraint""}}], ""required_real_units"": 5, ""compiled"": 4, ""admitted"": 2, ""closure_complete"": 2, ""closed_names"": [""copy_from_kernel_nofault_allowed"", ""do_no_restart_syscall""], ""named_subprograms"": [{""function"": ""copy_from_kernel_nofault_allowed"", ""raw_function"": ""__wk_btf_636f70795f66726f6d5f6b65726e656c5f6e6f6661756c745f616c6c6f776564"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 2547}, {""function"": ""do_no_restart_syscall"", ""raw_function"": ""__wk_btf_646f5f6e6f5f726573746172745f73797363616c6c"", ""subprogram"": 1, ""verdict"": ""admitted"", ""load_id"": 3241}, {""function"": ""_copy_from_user"", ""raw_function"": ""__wk_btf_5f636f70795f66726f6d5f75736572"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": ""R3 type=scalar expected=fp"", ""instruction"": 24, ""load_id"": 15345}, {""function"": ""rep_movs_alternative"", ""raw_function"": ""__wk_btf_7265705f6d6f76735f616c7465726e6174697665"", ""subprogram"": 1, ""verdict"": ""rejected"", ""message"": """", ""instruction"": 23, ""diagnostic_note"": ""no terminating verifier diagnostic (last instruction: instruction)"", ""load_id"": 20980}], ""operations"": {""build/sections.so_executed"": 1, ""build/clamp.so_executed"": 1, ""build/fences.so_executed"": 1, ""build/bindings.so_executed"": 1, ""build/kop-bindings.so_executed"": 1, ""build/assembly.so_executed"": 1, ""build/memory.so_executed"": 1, ""build/bounds.so_executed"": 1, ""build/cttz.so_executed"": 1, ""build/types.so_executed"": 1, ""build/abi.so_executed"": 1, ""build/arg-packets.so_executed"": 1, ""build/subprograms.so_executed"": 1, ""build/returns.so_executed"": 1, ""build/induction.so_executed"": 1, ""build/loop-counts.so_executed"": 1, ""build/offsets.so_executed"": 1, ""build/scaled.so_executed"": 1, ""build/rounded.so_executed"": 1, ""build/identities.so_executed"": 1, ""build/roundtrips.so_executed"": 1, ""build/tables.so_executed"": 1, ""build/scalar-switches.so_executed"": 1, ""build/wide-integers.so_executed"": 1, ""build/asm-files.so_executed"": 1, ""build/units_executed"": 1, ""build/driver_executed"": 1, ""build/field_authority_executed"": 1, ""build/field_authority_load_executed"": 1, ""build/loader_executed"": 1, ""build/field-tool_executed"": 1, ""build/result-codec_executed"": 1, ""build/compiled-calls_executed"": 1, ""build/linker_executed"": 1, ""image/assembly_executed"": 1, ""image/bindings_executed"": 1, ""image/prepare_executed"": 1, ""image/prepared-inventory_executed"": 1, ""hubs/extraction_executed"": 1, ""function_result_executed"": 5, ""function_prefix_executed"": 5, ""lower/idioms_executed"": 6, ""lower/assembly_executed"": 6, ""lower/optimize_executed"": 6, ""lower/memory-lowering_executed"": 6, ""function_prefix_saved_executed"": 5, ""lower/refine_executed"": 6, ""lower/types_executed"": 6, ""lower/assembly-requirements_executed"": 6, ""lower/codegen_executed"": 5, ""blob_decode_executed"": 8, ""image/compiled-calls_executed"": 1, ""image/source-names_executed"": 1, ""image/field-authority_executed"": 1, ""preparation_result_executed"": 4, ""preparation_failure_executed"": 4, ""leaf_symbols_reused"": 2, ""link/source_executed"": 1, ""link/driver_executed"": 4, ""link/codegen_executed"": 3, ""leaf_symbols_executed"": 1, ""stock_load_executed"": 4}, ""image"": ""b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc"", ""btf"": ""944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f"", ""loader"": ""0bb8ddaa0cd240e5e0ff2e459f404bf27093814f1812e059188605a75dd3f6ad"", ""protocol"": {""verifier_log_level"": 2, ""section_layout"": ""ordinary BPF sections"", ""guest_sysfs"": ""mounted before loading"", ""guest_cpus"": 4, ""guest_memory_mb"": 4096, ""field_authority_sha256"": ""ba170635262db291e198fce495331e2caef873eaaa5c107ab8d11cda02a76f07""}, ""entries_executed"": false}"
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,type,scalar
+v-buffer-mov-20261012/wk-scoped-first-controller.log.gz,8,field,expected,"fp"","
+v-buffer-mov-20261012.tar.gz:artifact-counts,0,json,regular_files,53
+v-buffer-mov-20261012.tar.gz:artifact-counts,0,json,member_bytes,38453210
+v-buffer-mov-20261012.tar.gz:artifact-counts,0,json,extensions..gz,50
+v-buffer-mov-20261012.tar.gz:artifact-counts,0,json,extensions..json,3

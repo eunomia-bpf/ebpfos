@@ -1,0 +1,332 @@
+member,line_in_preview,record,key,value
+u-subtraction-followup-20261012/native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE_ORACLE"", ""/workspaces/repository/tests/typed-kernel-memory/subtraction_execute.cpp"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/native.o"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/native""], ""rc"": 0}"
+u-subtraction-followup-20261012/native-executor.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/after-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-source-instruction-writers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/after/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-subtraction-followup/after/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-subtraction-followup/after/fields"", ""--report"", ""/workspaces/repository/.build/u-subtraction-followup/after/sites""], ""rc"": 0}"
+u-subtraction-followup-20261012/after-fields.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/initial-compiler-pair.json.gz,0,json,before_pair_same_elf,true
+u-subtraction-followup-20261012/initial-compiler-pair.json.gz,0,json,before_sha256,a24eef29722e3de496fa6910892ab76af0d5792ef5753e7cff90725d7fdcf241
+u-subtraction-followup-20261012/initial-compiler-pair.json.gz,0,json,after_sha256,661bff91b5ad289b7f0cd676045496cd95f9267cea7bf9c78d1e869c0edf610c
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,rows,1026
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns.length,9
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[0],cpu
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[1],case
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[2],dividend
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[3],divisor
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[4],quotient
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[5],remainder
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[6],input_guard
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[7],output_guard
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,columns[8],errors
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,malformed_rows,0
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,header_recognized,true
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,preface.length,0
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,schema_known,true
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,schema_source,named header
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,outcomes.length,0
+u-subtraction-followup-20261012/corrected-bpf-records.csv.gz,0,json,small_rows.length,0
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,rows,1026
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns.length,9
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[0],cpu
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[1],case
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[2],dividend
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[3],divisor
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[4],quotient
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[5],remainder
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[6],input_guard
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[7],output_guard
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,columns[8],errors
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,malformed_rows,0
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,header_recognized,true
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,preface.length,0
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,schema_known,true
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,schema_source,named header
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,outcomes.length,0
+u-subtraction-followup-20261012/bpf-records.csv.gz,0,json,small_rows.length,0
+u-subtraction-followup-20261012/fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-source-instruction-writers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/fields"", ""--report"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/sites""], ""rc"": 0}"
+u-subtraction-followup-20261012/fields.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,rc,-7
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,errno,7
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,load_instructions,18
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,global_functions,0
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,verifier_log_capacity,65536
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,verifier_log_bytes,207
+u-subtraction-followup-20261012/stats-before.json.gz,0,json,verifier_log_full,false
+u-subtraction-followup-20261012/constant-compat-final.log.gz,3,observation,text,Ran 1 test in 11.579s
+u-subtraction-followup-20261012/constant-compat-final.log.gz,5,observation,text,OK
+u-subtraction-followup-20261012/corrected-bpf-before.json.gz,0,json,rc,-28
+u-subtraction-followup-20261012/corrected-bpf-before.json.gz,0,json,errno,28
+u-subtraction-followup-20261012/corrected-bpf-before.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/corrected-bpf-before.json.gz,0,json,load_instructions,18
+u-subtraction-followup-20261012/corrected-bpf-before.json.gz,0,json,global_functions,0
+u-subtraction-followup-20261012/bpf-after.json.gz,0,json,rc,0
+u-subtraction-followup-20261012/bpf-after.json.gz,0,json,errno,22
+u-subtraction-followup-20261012/bpf-after.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/bpf-after.json.gz,0,json,load_instructions,23
+u-subtraction-followup-20261012/bpf-after.json.gz,0,json,global_functions,2
+u-subtraction-followup-20261012/before-disassemble.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-subtraction-followup/before/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/before/optimize.ll""], ""rc"": 0}"
+u-subtraction-followup-20261012/before-disassemble.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/exact-compat-final.log.gz,7,observation,text,Ran 1 test in 11.491s
+u-subtraction-followup-20261012/exact-compat-final.log.gz,9,observation,text,OK
+u-subtraction-followup-20261012/driver-after.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/after/types.bc"", ""--entry"", ""iter_div_u64_rem"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-subtraction-followup/after/driver.bc""], ""rc"": 0}"
+u-subtraction-followup-20261012/driver-after.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/stats.log.gz,5,repeated_observation,occurrences,2
+u-subtraction-followup-20261012/stats.log.gz,5,repeated_observation,last_source_line,14
+u-subtraction-followup-20261012/stats.log.gz,3,observation,text,BPF program is too large. Processed 1000001 insn
+u-subtraction-followup-20261012/stats.log.gz,5,observation,text,stack depth 0+0
+u-subtraction-followup-20261012/stats.log.gz,6,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 12503 peak_states 12503 mark_read 0
+u-subtraction-followup-20261012/stats.log.gz,10,observation,text,infinite loop detected at insn 14
+u-subtraction-followup-20261012/stats.log.gz,15,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+u-subtraction-followup-20261012/build-driver.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/tests/typed-kernel-memory/subtraction_driver.cpp"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/driver""], ""rc"": 0}"
+u-subtraction-followup-20261012/build-driver.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/build-driver.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/build-driver.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/build-before-pair.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-subtraction-followup/before-snapshot/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/before-products/loop-counts.so""], ""rc"": 0}"
+u-subtraction-followup-20261012/build-before-pair.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/build-before-pair.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/build-before-pair.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/after-disassemble.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/.build/u-subtraction-followup/after/optimize.bc"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/after/optimize.ll""], ""rc"": 0}"
+u-subtraction-followup-20261012/after-disassemble.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/native-body.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-unknown-linux-gnu"", ""-relocation-model=pic"", ""-filetype=obj"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/native.bc"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/native.o""], ""rc"": 0}"
+u-subtraction-followup-20261012/native-body.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/native-body.log.gz,1,field,mtriple,"x86_64-unknown-linux-gnu"","
+u-subtraction-followup-20261012/native-body.log.gz,1,field,relocation-model,"pic"","
+u-subtraction-followup-20261012/native-body.log.gz,1,field,filetype,"obj"","
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv.length,16
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[2],-cpu
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[3],host
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[4],-smp
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[5],4
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[6],-m
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[7],1024
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[8],-kernel
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[10],-initrd
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-subtraction-followup/subtraction-corrected-native-initramfs.gz
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[12],-append
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[14],-nographic
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,argv[15],-no-reboot
+u-subtraction-followup-20261012/subtraction-corrected-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-subtraction-followup-20261012/driver-before.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/before/types.bc"", ""--entry"", ""iter_div_u64_rem"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-subtraction-followup/before/driver.bc""], ""rc"": 0}"
+u-subtraction-followup-20261012/driver-before.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv.length,16
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[2],-cpu
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[3],host
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[4],-smp
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[5],4
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[6],-m
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[7],1024
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[8],-kernel
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[10],-initrd
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-subtraction-followup/subtraction-bpf-initramfs.gz
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[12],-append
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[14],-nographic
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-subtraction-followup-20261012/subtraction-bpf-command.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+u-subtraction-followup-20261012/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-shared"", ""-fPIC"", ""-Wl,-z,defs"", ""/workspaces/repository/.build/u-subtraction-followup/snapshot/tools/componentizer/idioms/constant_loop_counts.cpp"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/products/loop-counts.so""], ""rc"": 0}"
+u-subtraction-followup-20261012/build.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/build.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/build.log.gz,1,field,std,"c++17"","
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,observation,text,"before b'{""rc"":-28,""errno"":28,""stage"":""load"",""load_instructions"":18,""global_functions"":0}\n' b'umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n13: R0=0x3d08b R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n;  @ math64.h:16\n13: (04) w0 += 1                      ; R0=0x3d08c\n;  @ math64.h:15\n14: (1f) r1 -= r2                     ; R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n;  @ math64.h:10\n15: (3d) if r1 >= r2 goto pc-3        ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R2=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n16: safe\n\nfrom 15 to 13: R0=0x3d08c R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n13: R0=0x3d08c R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n;  @ math64.h:16\n13: (04) w0 += 1                      ; R0=0x3d08d\n;  @ math64.h:15\n14: (1f) r1 -= r2                     ; R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n;  @ math64.h:10\n15: (3d) if r1 >= r2 goto pc-3        ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R2=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\nBPF program is too large. Processed 1000001 insn\nprocessed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 12503 peak_states 12503 mark_read 0\n'"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,umax,"0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R10,fp0\n13:
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R0,0x3d08b
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R10,fp0\n;
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R0,0x3d08c\n;
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,"scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R0,0x3d08c
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R10,fp0\n13:
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R0,0x3d08c
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R10,fp0\n;
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R0,0x3d08d\n;
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R1,"scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0;"
+u-subtraction-followup-20261012/diff-corrected.log.gz,10,field,R2,"scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,rows,1026
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns.length,9
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[0],cpu
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[1],case
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[2],dividend
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[3],divisor
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[4],quotient
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[5],remainder
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[6],input_guard
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[7],output_guard
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,columns[8],errors
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,malformed_rows,0
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,header_recognized,true
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,preface.length,0
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,schema_known,true
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,schema_source,named header
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,outcomes.length,0
+u-subtraction-followup-20261012/native-records.csv.gz,0,json,small_rows.length,0
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,rc,-22
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,errno,22
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,load_instructions,22
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,global_functions,0
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,verifier_log_capacity,65536
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,verifier_log_bytes,230
+u-subtraction-followup-20261012/stats-after.json.gz,0,json,verifier_log_full,false
+u-subtraction-followup-20261012/compiler-pair.json.gz,0,json,before_pair_same_elf,true
+u-subtraction-followup-20261012/compiler-pair.json.gz,0,json,before_sha256,a24eef29722e3de496fa6910892ab76af0d5792ef5753e7cff90725d7fdcf241
+u-subtraction-followup-20261012/compiler-pair.json.gz,0,json,after_sha256,2cc978dd11a5cb132eb0f5407bcddac995e9f930b5329e6a9894d2552efdc1ef
+u-subtraction-followup-20261012/compiler-pair.json.gz,0,json,static_positive_sha256,27a504fd3f691caee51231c88ec96df4124e7e00609e5d2b9ef7086f20cecfa4
+u-subtraction-followup-20261012/compiler-pair.json.gz,0,json,initial_global_withdrawn,true
+u-subtraction-followup-20261012/pair-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-cpu-link-repair/driver"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/before-pair/types.bc"", ""--entry"", ""iter_div_u64_rem"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--out"", ""/workspaces/repository/.build/u-subtraction-followup/before-pair/driver.bc""], ""rc"": 0}"
+u-subtraction-followup-20261012/pair-driver.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DSTATIC_DIAGNOSTIC"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/subtraction_execute.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-subtraction-followup/products/field_authority.o"", ""/workspaces/repository/.build/u-subtraction-followup/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/bpf""], ""rc"": 0}"
+u-subtraction-followup-20261012/bpf-executor.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv.length,16
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[2],-cpu
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[3],host
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[4],-smp
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[5],4
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[6],-m
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[7],1024
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[8],-kernel
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[10],-initrd
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-subtraction-followup/subtraction-corrected-bpf-initramfs.gz
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[12],-append
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[14],-nographic
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-subtraction-followup-20261012/subtraction-corrected-bpf-command.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+u-subtraction-followup-20261012/context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-subtraction-followup/driver"", ""/workspaces/repository/.build/u-subtraction-followup/after/driver.bc"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/source.bc"", ""static-positive""], ""rc"": 0}"
+u-subtraction-followup-20261012/context.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/initial-diff.log.gz,10,observation,text,"before b'{""rc"":-28,""errno"":28,""stage"":""load"",""load_instructions"":18,""global_functions"":0}\n' b'umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n13: R0=0x3d08b R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n;  @ math64.h:16\n13: (04) w0 += 1                      ; R0=0x3d08c\n;  @ math64.h:15\n14: (1f) r1 -= r2                     ; R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n;  @ math64.h:10\n15: (3d) if r1 >= r2 goto pc-3        ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R2=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n16: safe\n\nfrom 15 to 13: R0=0x3d08c R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n13: R0=0x3d08c R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=8) R10=fp0\n;  @ math64.h:16\n13: (04) w0 += 1                      ; R0=0x3d08d\n;  @ math64.h:15\n14: (1f) r1 -= r2                     ; R1=scalar() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\n;  @ math64.h:10\n15: (3d) if r1 >= r2 goto pc-3        ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) R2=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))\nBPF program is too large. Processed 1000001 insn\nprocessed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 12503 peak_states 12503 mark_read 0\n'"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,umax,"0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R10,fp0\n13:
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R0,0x3d08b
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R10,fp0\n;
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R0,0x3d08c\n;
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,"scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R0,0x3d08c
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R10,fp0\n13:
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R0,0x3d08c
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R3,mem(sz=8)
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R10,fp0\n;
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R0,0x3d08d\n;
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,scalar()
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R1,"scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0;"
+u-subtraction-followup-20261012/initial-diff.log.gz,10,field,R2,"scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0;"
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/products/loop-counts.so,47bf05752707c4e5827375d547597e50e7eb97d5e3d0233f3809c74a41f94627
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/before-products/loop-counts.so,4aea1ef46a8eddb53ca3a5b248310fd706f80d399db0c4522383fff47d7a7d10
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/stats-loader,5fd4ea51bd6f552294bee9101639bc3e27328bdad6f939a4db9b274d55c74b55
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/differential-corrected/bpf,b57d7f6058fd2a904e0d15b4c43b6b5dbd78249917a97cbb391bb0cf42d75de2
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/differential-corrected/native,89f666ba927b834b1f4af2dd821f95169871eaf2d9fda23fc9e80d8b7cfd9d6b
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/u-subtraction-followup/source/15435.bc,bc92d15aa5205517f7ff8c9c987bc929e1f85935228d0f6068f62e7dc3e86ca6
+u-subtraction-followup-20261012/identities.json.gz,0,json,tools/componentizer/idioms/subtraction_loops.h,1a156f2e4789d5910bd1922e21ff1ab2e843eb2eca23ec9d61df3f3de911fba8
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+u-subtraction-followup-20261012/identities.json.gz,0,json,.build/v-buffer-contract-20261012/image/vmlinux,944e70d9adeb8629b99db6711193c18cc927207e926b55430ece48c584e8ef6f
+u-subtraction-followup-20261012/identities.json.gz,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-subtraction-followup-20261012/stats-loader-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include"", ""-I"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/include/uapi"", ""/workspaces/repository/.build/u-subtraction-followup/stats-loader.cpp"", ""/workspaces/repository/.build/u-core-cpu/kernel-source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""/workspaces/repository/.build/u-subtraction-followup/products/field_authority.o"", ""/workspaces/repository/.build/u-subtraction-followup/products/field_authority_load.o"", ""-o"", ""/workspaces/repository/.build/u-subtraction-followup/stats-loader""], ""rc"": 0}"
+u-subtraction-followup-20261012/stats-loader-build.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/before-fields.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-source-instruction-writers/field-tool"", ""--input"", ""/workspaces/repository/.build/u-subtraction-followup/before/load/types.bc"", ""--btf"", ""/workspaces/repository/.build/v-buffer-contract-20261012/image/vmlinux"", ""--table"", ""/workspaces/repository/.build/u-subtraction-followup/before/scalar"", ""--load-table"", ""/workspaces/repository/.build/u-subtraction-followup/before/fields"", ""--report"", ""/workspaces/repository/.build/u-subtraction-followup/before/sites""], ""rc"": 0}"
+u-subtraction-followup-20261012/before-fields.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv.length,16
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[1],-enable-kvm
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[2],-cpu
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[3],host
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[4],-smp
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[5],4
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[6],-m
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[7],1024
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[8],-kernel
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[9],/workspaces/repository/.build/v-buffer-contract-20261012/image/arch/x86/boot/bzImage
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[10],-initrd
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-subtraction-followup/subtraction-stats-initramfs.gz
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[12],-append
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[14],-nographic
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,argv[15],-no-reboot
+u-subtraction-followup-20261012/subtraction-stats-command.json.gz,0,json,image_sha256,b50432c09d3abed1adf8f01cf06aa01922f6dcd138ef30f03f95d3a783734dbc
+u-subtraction-followup-20261012/bpf-before.json.gz,0,json,rc,-28
+u-subtraction-followup-20261012/bpf-before.json.gz,0,json,errno,28
+u-subtraction-followup-20261012/bpf-before.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/bpf-before.json.gz,0,json,load_instructions,18
+u-subtraction-followup-20261012/bpf-before.json.gz,0,json,global_functions,0
+u-subtraction-followup-20261012/corrected-bpf-after.json.gz,0,json,rc,-22
+u-subtraction-followup-20261012/corrected-bpf-after.json.gz,0,json,errno,22
+u-subtraction-followup-20261012/corrected-bpf-after.json.gz,0,json,stage,load
+u-subtraction-followup-20261012/corrected-bpf-after.json.gz,0,json,load_instructions,22
+u-subtraction-followup-20261012/corrected-bpf-after.json.gz,0,json,global_functions,0
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv.length,16
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[2],-cpu
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[3],host
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[4],-smp
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[5],4
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[6],-m
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[7],1024
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[8],-kernel
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[10],-initrd
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-subtraction-followup/subtraction-native-initramfs.gz
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[12],-append
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[14],-nographic
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,argv[15],-no-reboot
+u-subtraction-followup-20261012/subtraction-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-subtraction-followup-20261012/native-projection.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/u-subtraction-followup/driver"", ""/workspaces/repository/.build/u-subtraction-followup/source/15435.bc"", ""/workspaces/repository/.build/u-subtraction-followup/differential-corrected/native.bc"", ""native""], ""rc"": 0}"
+u-subtraction-followup-20261012/native-projection.log.gz,1,json_log_field,rc,0
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,rows,1026
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns.length,9
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[0],cpu
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[1],case
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[2],dividend
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[3],divisor
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[4],quotient
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[5],remainder
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[6],input_guard
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[7],output_guard
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,columns[8],errors
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,malformed_rows,0
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,header_recognized,true
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,preface.length,0
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,schema_known,true
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,schema_source,named header
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,outcomes.length,0
+u-subtraction-followup-20261012/corrected-native-records.csv.gz,0,json,small_rows.length,0
+u-subtraction-followup-20261012.tar.gz:artifact-counts,0,json,regular_files,142
+u-subtraction-followup-20261012.tar.gz:artifact-counts,0,json,member_bytes,4590105
+u-subtraction-followup-20261012.tar.gz:artifact-counts,0,json,extensions..gz,142

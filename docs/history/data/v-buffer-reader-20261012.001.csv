@@ -1,0 +1,883 @@
+member,line_in_preview,record,key,value
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,.length,26
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[0].function,LZ4_decompress_fast_usingDict
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[0].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[0].reader_callees.length,0
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[0].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[1].function,LZ4_decompress_safe_usingDict
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[1].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[1].reader_callees.length,0
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[1].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[2].function,__control_devkmsg
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[2].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[2].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[2].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[2].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[3].function,acpi_get_subtable_type
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[3].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[3].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[3].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[3].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[4].function,acpi_tb_get_rsdp_length
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[4].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[4].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[4].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[4].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[5].function,acpi_tb_validate_rsdp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[5].cause,other: # type=scalar expected=fp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[5].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[5].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[5].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[6].function,bcmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[6].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[6].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[6].reader_callees[0],memcmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[6].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[7].function,bpf_strcasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[7].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[7].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[7].reader_callees[0],__bpf_strncasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[7].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[8].function,bpf_strcasestr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[8].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[8].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[8].reader_callees[0],__bpf_strnstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[8].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[9].function,bpf_strcmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[9].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[9].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[9].reader_callees[0],__bpf_strncasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[9].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[10].function,bpf_strncasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[10].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[10].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[10].reader_callees[0],__bpf_strncasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[10].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[11].function,bpf_strncasestr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[11].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[11].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[11].reader_callees[0],__bpf_strnstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[11].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[12].function,bpf_strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[12].cause,"offset_bounds: # unbounded memory access, use '<symbol>' or '<symbol>'"
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[12].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[12].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[12].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[13].function,bpf_strnstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[13].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[13].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[13].reader_callees[0],__bpf_strnstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[13].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[14].function,bpf_strstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[14].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[14].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[14].reader_callees[0],__bpf_strnstr
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[14].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[15].function,check_attach_modify_return
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[15].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[15].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[15].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[15].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[16].function,cpufreq_parse_policy
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[16].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[16].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[16].reader_callees[0],strncasecmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[16].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[17].function,eprobe_dyn_event_match
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[17].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[17].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[17].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[17].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[18].function,pnpacpi_setup
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[18].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[18].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[18].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[18].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[19].function,probe_sched_switch
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[19].cause,other: [#] TYPE_TAG rcu type_id=#
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[19].reader_callees.length,0
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[19].own_body,not_checked
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[20].function,regex_match_front
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[20].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[20].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[20].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[20].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[21].function,regex_match_full
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[21].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[21].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[21].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[21].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[22].function,serial_base_match
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[22].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[22].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[22].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[22].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[23].function,special_hex_number
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[23].cause,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[23].reader_callees.length,0
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[23].own_body,rejected
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[24].function,tracing_record_tgid
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[24].cause,other: [#] TYPE_TAG rcu type_id=#
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[24].reader_callees.length,0
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[24].own_body,not_checked
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[25].function,trackpoint_is_dt_capable
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[25].cause,btf_prototype: arg## byte buffer cannot erase untrusted provenance
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[25].reader_callees.length,1
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[25].reader_callees[0],strncmp
+v-buffer-reader-20261012/loss-readback.json.gz,0,json,[25].own_body,rejected
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,call_parameters,3
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,container_relations,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,field_accesses,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,forward_enums,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,pointer_values,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,prototypes,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,read_chain_loads,2
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-reader-20261012/control-types-bounded.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-reader-20261012/control-asm.log.gz,1,observation,text,opt-18: .build/v-buffer-reader-20261012/control.bound.bc: error: Could not open input file: No such file or directory
+v-buffer-reader-20261012/differential-corrected.log.gz,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-buffer-reader-20261012/control-types-retry.log.gz,1,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,call_parameters,1
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,container_relations,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,field_accesses,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,forward_enums,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,pointer_values,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,prototypes,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,read_chain_loads,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-reader-20261012/control-types-retry.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,.length,6
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].label,source
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv.length,10
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[1],-O2
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[2],-g
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[3],-fno-delete-null-pointer-checks
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[4],-DBUFFER_COMPARE_READERS=1
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[5],-emit-llvm
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[6],-c
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[7],experiments/v-verifier/buffer-mov-control.c
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[8],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].argv[9],.build/v-buffer-reader-20261012/control.bounded.source.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[0].rc,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].label,bind
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv.length,7
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,verify"
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[4],.build/v-buffer-reader-20261012/control.bounded.source.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[5],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].argv[6],.build/v-buffer-reader-20261012/control.bounded.bound.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[1].rc,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].label,asm
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv.length,7
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/assembly.so
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[3],"-passes=p-x86-lower,verify"
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[4],.build/v-buffer-reader-20261012/control.bounded.bound.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[5],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].argv[6],.build/v-buffer-reader-20261012/control.bounded.asm.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[2].rc,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].label,windows
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv.length,7
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/memory.so
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[4],.build/v-buffer-reader-20261012/control.bounded.asm.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].argv[6],.build/v-buffer-reader-20261012/control.bounded.windows.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[3].rc,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].label,optimize
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv.length,6
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[0],opt-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[2],"-passes=default<O2>,verify"
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[3],.build/v-buffer-reader-20261012/control.bounded.windows.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[4],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].argv[5],.build/v-buffer-reader-20261012/control.bounded.lower.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[4].rc,0
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].label,types
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv.length,7
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[0],opt-18
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[4],.build/v-buffer-reader-20261012/control.bounded.lower.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[5],-o
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].argv[6],.build/v-buffer-reader-20261012/control.bounded.bpf.bc
+v-buffer-reader-20261012/bounded-commands.json.gz,0,json,[5].rc,0
+v-buffer-reader-20261012/differential.log.gz,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,.length,2
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].label,previous
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv.length,6
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[1],-load-pass-plugin=.build/v-buffer-reader-20261012/previous-types.so
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[3],.build/v-buffer-reader-20261012/source-readers.bc
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[4],-o
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].argv[5],.build/v-buffer-reader-20261012/six-readers.previous.bc
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[0].rc,0
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].label,candidate
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv.length,6
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[3],.build/v-buffer-reader-20261012/source-readers.bc
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[4],-o
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].argv[5],.build/v-buffer-reader-20261012/six-readers.candidate.bc
+v-buffer-reader-20261012/six-reader-commands.json.gz,0,json,[1].rc,0
+v-buffer-reader-20261012/identity.json.gz,0,json,source_revision,8221f023445fc0e614a50a79e9eddbef8b4c6b83
+v-buffer-reader-20261012/identity.json.gz,0,json,owned_paths.length,2
+v-buffer-reader-20261012/identity.json.gz,0,json,owned_paths[0],tools/componentizer/idioms/buffer_size_arguments.h
+v-buffer-reader-20261012/identity.json.gz,0,json,owned_paths[1],tools/componentizer/idioms/test_buffer_size_arguments.py
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction.length,10
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[0],llvm-extract-18
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[1],--func=memcmp
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[2],--func=strncmp
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[3],--func=bcmp
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[4],--func=__bpf_strncasecmp
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[5],--func=__bpf_strnstr
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[6],--func=strncasecmp
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[7],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[8],-o
+v-buffer-reader-20261012/identity.json.gz,0,json,canonical_extraction[9],.build/v-buffer-reader-20261012/source-readers.bc
+v-buffer-reader-20261012/identity.json.gz,0,json,compiler_sha256.types.so,932300f802261a4c545a32abfd084acc0d331f7c3a3ad8ef6a5c96493407e106
+v-buffer-reader-20261012/identity.json.gz,0,json,compiler_sha256.memory.so,81f065c427279f96846fde6a311fc7a0186f7f0dbb9cf3b562a294b24a8aa669
+v-buffer-reader-20261012/identity.json.gz,0,json,compiler_sha256.assembly.so,d763b2676f91956678d0911ec0e67c4b4cc65ba34de4d127ad3524009f048697
+v-buffer-reader-20261012/identity.json.gz,0,json,compiler_sha256.previous-types.so,e3f1eeb2a03c5852b53d20aa6412a62ab9cfe1f445e398de9457227a55101ee9
+v-buffer-reader-20261012/control-bind.log.gz,1,observation,text,LLVM ERROR: EBPFOS_TYPE_BTF required for KOperation bindings
+v-buffer-reader-20261012/control-bind.log.gz,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so -passes=ebpfos-koperation-bindings,verify .build/v-buffer-reader-20261012/control.source.bc -o .build/v-buffer-reader-20261012/control.bound.bc"
+v-buffer-reader-20261012/control-bind.log.gz,4,field,load-pass-plugin,.build/v-buffer-mov-20261012/bindings.so
+v-buffer-reader-20261012/control-bind.log.gz,4,field,passes,"ebpfos-koperation-bindings,verify"
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,call_parameters,3
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,container_relations,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,field_accesses,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,fixed_memory_equalities,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,forward_enums,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,global_storage_roots,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,import_prototypes,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,integer_pointer_values,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,koperation_pointer_results,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,loop_pointer_values,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,pointer_exchanges,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,pointer_values,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,prototypes,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,read_chain_loads,2
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,same_object_pointer_differences,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,typed_object_parameters,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,unused_pointer_operands,0
+v-buffer-reader-20261012/control-types-corrected.log.gz,1,json_log_field,user_address_copies,0
+v-buffer-reader-20261012/control-optimize.log.gz,1,observation,text,opt-18: .build/v-buffer-reader-20261012/control.windows.bc: error: Could not open input file: No such file or directory
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,.length,4
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].label,asm
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv.length,7
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/assembly.so
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[3],"-passes=p-x86-lower,verify"
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[4],.build/v-buffer-reader-20261012/control.bound.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[5],-o
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].argv[6],.build/v-buffer-reader-20261012/control.asm-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[0].rc,0
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].label,windows
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv.length,7
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/memory.so
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[4],.build/v-buffer-reader-20261012/control.asm-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[5],-o
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].argv[6],.build/v-buffer-reader-20261012/control.windows-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[1].rc,0
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].label,optimize
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv.length,6
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[2],"-passes=default<O2>,verify"
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[3],.build/v-buffer-reader-20261012/control.windows-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[4],-o
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].argv[5],.build/v-buffer-reader-20261012/control.lower-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[2].rc,0
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].label,types
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv.length,7
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[4],.build/v-buffer-reader-20261012/control.lower-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].argv[6],.build/v-buffer-reader-20261012/control.bpf-corrected.bc
+v-buffer-reader-20261012/corrected-commands.json.gz,0,json,[3].rc,0
+v-buffer-reader-20261012/control-types.log.gz,1,observation,text,opt-18: .build/v-buffer-reader-20261012/control.lower.bc: error: Could not open input file: No such file or directory
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,.length,5
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].label,bind
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv.length,7
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[2],-load-pass-plugin=.build/v-buffer-mov-20261012/bindings.so
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[3],"-passes=ebpfos-koperation-bindings,verify"
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[4],.build/v-buffer-reader-20261012/control.source.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[5],-o
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].argv[6],.build/v-buffer-reader-20261012/control.bound.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[0].rc,0
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].label,asm
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv.length,7
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[2],-load-pass-plugin=.build/v-copy-nullability-20261012/assembly.so
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[3],"-passes=p-x86-lower,verify"
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[4],.build/v-buffer-reader-20261012/control.bound.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[5],-o
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].argv[6],.build/v-buffer-reader-20261012/control.asm.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[1].rc,0
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].label,windows
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv.length,7
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/memory.so
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-memory-loops,verify"
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[4],.build/v-buffer-reader-20261012/control.asm.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[5],-o
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].argv[6],.build/v-buffer-reader-20261012/control.windows.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[2].rc,0
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].label,optimize
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv.length,6
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[2],"-passes=default<O2>,verify"
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[3],.build/v-buffer-reader-20261012/control.windows.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[4],-o
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].argv[5],.build/v-buffer-reader-20261012/control.lower.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[3].rc,0
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].label,types
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv.length,7
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[0],opt-18
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[2],-load-pass-plugin=.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[3],"-passes=ebpfos-btf-types,verify"
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[4],.build/v-buffer-reader-20261012/control.lower.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[5],-o
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].argv[6],.build/v-buffer-reader-20261012/control.bpf.bc
+v-buffer-reader-20261012/lower-commands.json.gz,0,json,[4].rc,0
+v-buffer-reader-20261012/control-windows.log.gz,1,observation,text,opt-18: .build/v-buffer-reader-20261012/control.asm.bc: error: Could not open input file: No such file or directory
+v-buffer-reader-20261012/differential-bounded.log.gz,1,observation,text,"{""entry"": ""compare_bytes"", ""paired_cases"": 2048, ""differences"": 0, ""distinct_results"": 883}"
+v-buffer-reader-20261012/differential-bounded.log.gz,1,json_log_field,entry,compare_bytes
+v-buffer-reader-20261012/differential-bounded.log.gz,1,json_log_field,paired_cases,2048
+v-buffer-reader-20261012/differential-bounded.log.gz,1,json_log_field,differences,0
+v-buffer-reader-20261012/differential-bounded.log.gz,1,json_log_field,distinct_results,883
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,.length,8
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].label,native-source
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].argv.length,4
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential/native.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[0].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential/bpf.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[1].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential/bpf.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential/fixed.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[2].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-reader-20261012/differential/fixed.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-reader-20261012/differential/program.o
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[3].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential/native.bc
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential/native
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[4].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-reader-20261012/differential/bpf
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[5].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential/native-initramfs.gz
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential/bpf-initramfs.gz
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].returncode,0
+v-buffer-reader-20261012/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-reader-20261012/differential/stock-verifier.log.gz,14840,observation,text,R2 invalid mem access 'rdonly_mem_or_null'
+v-buffer-reader-20261012/differential/stock-verifier.log.gz,14841,observation,text,processed 1661 insns (limit 1000000) max_states_per_insn 5 total_states 56 peak_states 47 mark_read 0
+v-buffer-reader-20261012/differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-buffer-reader-20261012/differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-buffer-reader-20261012/differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-buffer-reader-20261012/host/legacy-ir.log.gz,211,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-reader-20261012/host/legacy-ir.log.gz,232,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-reader-20261012/host/commands.json.gz,0,json,.length,8
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].label,source
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv.length,12
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[0],clang-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[1],-target
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[2],bpf
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[3],-O1
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[4],-g
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[5],-fvisibility=hidden
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[6],-fno-delete-null-pointer-checks
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[7],-emit-llvm
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[8],-c
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[9],results/v-buffer-reader-20261012/host/source.c
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[10],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].argv[11],results/v-buffer-reader-20261012/host/source.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[0].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].label,describe
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv.length,6
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[3],results/v-buffer-reader-20261012/host/source.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[4],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].argv[5],results/v-buffer-reader-20261012/host/described.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[1].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].label,instructions
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].argv.length,3
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].argv[0],llvm-diff-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].argv[1],results/v-buffer-reader-20261012/host/source.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].argv[2],results/v-buffer-reader-20261012/host/described.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[2].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].label,repeat
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv.length,6
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[0],opt-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[3],results/v-buffer-reader-20261012/host/described.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[4],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].argv[5],results/v-buffer-reader-20261012/host/twice.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[3].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].label,described-ir
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].argv.length,4
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].argv[0],llvm-dis-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].argv[1],results/v-buffer-reader-20261012/host/described.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].argv[2],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].argv[3],-
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[4].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].label,twice-ir
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].argv.length,4
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].argv[0],llvm-dis-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].argv[1],results/v-buffer-reader-20261012/host/twice.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].argv[2],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].argv[3],-
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[5].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].label,legacy-image
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv.length,6
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[0],opt-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-buffer-reader-20261012/types.so
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-btf-call-types,verify"
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[3],results/v-buffer-reader-20261012/host/source.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[4],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].argv[5],results/v-buffer-reader-20261012/host/legacy.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[6].rc,0
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].label,legacy-ir
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].argv.length,4
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].argv[0],llvm-dis-18
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].argv[1],results/v-buffer-reader-20261012/host/legacy.bc
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].argv[2],-o
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].argv[3],-
+v-buffer-reader-20261012/host/commands.json.gz,0,json,[7].rc,0
+v-buffer-reader-20261012/host/described-ir.log.gz,211,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-reader-20261012/host/described-ir.log.gz,232,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-reader-20261012/host/summary.json.gz,0,json,positive_functions,2
+v-buffer-reader-20261012/host/summary.json.gz,0,json,excluded_functions,7
+v-buffer-reader-20261012/host/summary.json.gz,0,json,instructions_identical,true
+v-buffer-reader-20261012/host/summary.json.gz,0,json,idempotent,true
+v-buffer-reader-20261012/host/summary.json.gz,0,json,user_address_nondereferenceable_contract,true
+v-buffer-reader-20261012/host/twice-ir.log.gz,211,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !2, splitDebugInlining: false, nameTableKind: None)"
+v-buffer-reader-20261012/host/twice-ir.log.gz,232,observation,text,"!21 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,entry,compare_bytes
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,paired_cases,2048
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,differences,0
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,writer_address_input_mask,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,scalar_input_limit,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,observation_start,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,observation_selector,false
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,writer_view,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,verifier_entry,__wk_btf_636f6d706172655f6279746573
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,distinct_results.length,883
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,first_argument_range.length,2
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,first_argument_range[0],0
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,first_argument_range[1],64
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,vcpus,4
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,input_seed_stride,1
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,scalar_global_words.length,0
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,linker_map,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,linker_map_sha256,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/buffer-mov-control.c
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-buffer-reader-20261012/control.bounded.source.bc
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,bpf_unit,null
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-buffer-reader-20261012/control.bounded.bpf.bc
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,image,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,image_sha256,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-buffer-reader-20261012/differential-bounded/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,.length,8
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].label,native-source
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].argv.length,4
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/native.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[0].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/bpf.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[1].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/bpf.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/fixed.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[2].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/fixed.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/program.o
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[3].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/native.bc
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/native
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[4].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/bpf
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[5].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/native-initramfs.gz
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential-bounded/bpf-initramfs.gz
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].returncode,0
+v-buffer-reader-20261012/differential-bounded/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-reader-20261012/differential-bounded/stock-verifier.log.gz,19136,observation,text,processed 3206 insns (limit 1000000) max_states_per_insn 5 total_states 77 peak_states 67 mark_read 0
+v-buffer-reader-20261012/differential-bounded/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=4 globals=4 instructions=478
+v-buffer-reader-20261012/differential-bounded/bpf-kvm.log.gz,13,field,btf,13
+v-buffer-reader-20261012/differential-bounded/bpf-kvm.log.gz,13,field,functions,4
+v-buffer-reader-20261012/differential-bounded/bpf-kvm.log.gz,13,field,globals,4
+v-buffer-reader-20261012/differential-bounded/bpf-kvm.log.gz,13,field,instructions,478
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,.length,8
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].label,native-source
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].argv.length,4
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].argv[0],opt-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/native.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[0].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].label,bpf-source
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].argv.length,4
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].argv[0],opt-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/bpf.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[1].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv.length,8
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[0],opt-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-buffer-stos-20261012/subprograms.so
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/bpf.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[6],-o
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/fixed.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[2].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].label,bpf-object
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv.length,7
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[0],llc-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/fixed.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[5],-o
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/program.o
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[3].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].label,native-runner
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv.length,8
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[0],clang-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[1],-O2
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[2],-static
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/native.bc
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[6],-o
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/native
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[4].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].label,bpf-runner
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv.length,14
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[0],clang-18
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[1],-O2
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[2],-static
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[4],-I
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[6],-I
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[9],-lelf
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[10],-lz
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[12],-o
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/bpf
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[5].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].label,native-kvm
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv.length,16
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[2],-cpu
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[3],host
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[4],-smp
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[5],4
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[6],-m
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[7],1024
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[8],-kernel
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[10],-initrd
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/native-initramfs.gz
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[12],-append
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[14],-nographic
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].label,bpf-kvm
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv.length,16
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[2],-cpu
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[3],host
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[4],-smp
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[5],4
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[6],-m
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[7],1024
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[8],-kernel
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[10],-initrd
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-buffer-reader-20261012/differential-corrected/bpf-initramfs.gz
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[12],-append
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[14],-nographic
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].returncode,0
+v-buffer-reader-20261012/differential-corrected/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-buffer-reader-20261012/differential-corrected/stock-verifier.log.gz,302057,observation,text,processed 190075 insns (limit 1000000) max_states_per_insn 5 total_states 1883 peak_states 1874 mark_read 0
+v-buffer-reader-20261012/differential-corrected/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -E2BIG
+v-buffer-reader-20261012/differential-corrected/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -E2BIG
+v-buffer-reader-20261012/differential-corrected/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-buffer-reader-20261012:artifact-counts,0,json,regular_files,95
+v-buffer-reader-20261012:artifact-counts,0,json,member_bytes,17337225
+v-buffer-reader-20261012:artifact-counts,0,json,extensions..gz,95

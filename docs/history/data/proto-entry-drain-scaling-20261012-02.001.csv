@@ -1,0 +1,276 @@
+member,line_in_preview,record,key,value
+proto-entry-drain-scaling-20261012-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source/control.cpp"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/native.o"", ""/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/control""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/control-build.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/control-build.log.gz,1,field,std,"c++17"","
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,4,observation,text,Thread model: posix
+proto-entry-drain-scaling-20261012-02/compiler-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv.length,16
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[3],host
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[5],4
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/compiled-guest/initramfs.gz
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-entry-drain-scaling-20261012-02/compiled-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,image,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,library,/workspaces/repository/.build/u-cpu-image-172/source/tools/lib/bpf/libbpf.a
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.execution.c,5199512dc637e6a74cb0a43efec90f40a0121082c614384651b41c49d84f21a0
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.execution.h,221f6f5878f18442f7d85e488cb2bb5ae7082b60332cbdbf8a41bb1fc24723ec
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.execution_writer.h,8749868e91e402d080bf310a3959c956d65cc9979b2183fbf7723726c36998e1
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.drain.c,ea5210fac56a70485d02220a4b5424ea9d029ec79b06ef97d0d74f0c6977427c
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.drain.h,d8a8d7b702cf391c78bc922ae80abbc2aef2aaa38d1164305ac2c9d47b38f511
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,runtime.link.h,df8fd9ccd4cf84e741c381a166013ce45f0270d87055cc1f0bea7471fdca4e20
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,entries.length,3
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,entries[0],8
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,entries[1],32
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,entries[2],128
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,loads,3
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,trials,101
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,warmups,10
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,cpus,4
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,guest_memory_mb,1024
+proto-entry-drain-scaling-20261012-02/context.json.gz,0,json,limit_changes,false
+proto-entry-drain-scaling-20261012-02/bpf-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/scaling.o""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/bpf-disassembly.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv.length,16
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[3],host
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[4],-smp
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[5],4
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[6],-m
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[7],1024
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/native-guest/initramfs.gz
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[12],-append
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-entry-drain-scaling-20261012-02/native-command.json.gz,0,json,image_sha256,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/scaling.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,515,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !31, globals: !34, splitDebugInlining: false, nameTableKind: None)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,596,observation,text,"!83 = !DIDerivedType(tag: DW_TAG_member, name: ""error"", scope: !75, file: !6, line: 23, baseType: !33, size: 32, offset: 320)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,598,observation,text,"!85 = !DIDerivedType(tag: DW_TAG_member, name: ""result"", scope: !44, file: !22, line: 15, baseType: !33, size: 32, offset: 49664)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,609,observation,text,"!96 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,623,observation,text,"!110 = !DILocalVariable(name: ""result"", scope: !97, file: !37, line: 26, type: !33)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,720,observation,text,"!207 = !DILocalVariable(name: ""error"", arg: 5, scope: !200, file: !189, line: 7, type: !33)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,830,observation,text,"!317 = !DILocalVariable(name: ""error"", scope: !307, file: !171, line: 45, type: !33)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,831,observation,text,"!318 = !DILocalVariable(name: ""result"", scope: !307, file: !171, line: 47, type: !32)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,927,observation,text,"!414 = !DILocalVariable(name: ""error"", scope: !408, file: !171, line: 58, type: !33)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,963,observation,text,"!450 = !DILocalVariable(name: ""error"", scope: !441, file: !171, line: 84, type: !33)"
+proto-entry-drain-scaling-20261012-02/bpf-ir.log.gz,1002,observation,text,"!489 = !DILocalVariable(name: ""error"", scope: !482, file: !171, line: 69, type: !33)"
+proto-entry-drain-scaling-20261012-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-entry-drain-scaling-20261012-02/native-serial.log.gz,1610,observation,text,PROTO_RESULTS_END
+proto-entry-drain-scaling-20261012-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-entry-drain-scaling-20261012-02/compiled-serial.log.gz,163,observation,text,PROTO_RESULTS_END
+proto-entry-drain-scaling-20261012-02/bpf-source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-I"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source"", ""-I/usr/include/x86_64-linux-gnu"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source/fixture.c"", ""-o"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source.bc""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/bpf-source.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/bpf-source.log.gz,1,field,mcpu,"v3"","
+proto-entry-drain-scaling-20261012-02/native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-I"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source"", ""-I/usr/include/x86_64-linux-gnu"", ""-DPROTO_NATIVE"", ""-Dscaling_data=native_scaling_data"", ""-Dscaling_entry=native_scaling_entry"", ""-c"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source/fixture.c"", ""-o"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/native.o""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/native-object.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/native-object.log.gz,1,field,Dscaling_data,"native_scaling_data"","
+proto-entry-drain-scaling-20261012-02/native-object.log.gz,1,field,Dscaling_entry,"native_scaling_entry"","
+proto-entry-drain-scaling-20261012-02/bpf-object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/scaling.bc"", ""-o"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/scaling.o""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/bpf-object.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/bpf-object.log.gz,1,field,mtriple,"bpf"","
+proto-entry-drain-scaling-20261012-02/bpf-object.log.gz,1,field,mcpu,"v3"","
+proto-entry-drain-scaling-20261012-02/bpf-object.log.gz,1,field,filetype,"obj"","
+proto-entry-drain-scaling-20261012-02/bpf-inline.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,globaldce,default<O2>,verify"", ""-internalize-public-api-list=scaling_entry,scaling_data,scaling_license"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-entry-drain-scaling-20261012-02/work/scaling.bc""], ""rc"": 0}"
+proto-entry-drain-scaling-20261012-02/bpf-inline.log.gz,1,json_log_field,rc,0
+proto-entry-drain-scaling-20261012-02/bpf-inline.log.gz,1,field,passes,"internalize,globaldce,default<O2>,verify"","
+proto-entry-drain-scaling-20261012-02/bpf-inline.log.gz,1,field,internalize-public-api-list,"scaling_entry,scaling_data,scaling_license"","
+proto-entry-drain-scaling-20261012-02/failure.log.gz,3,observation,text,if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' guest failed')
+proto-entry-drain-scaling-20261012-02/failure.log.gz,5,observation,text,RuntimeError: compiled guest failed
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,rows,1
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns.length,14
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows.length,1
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0].length,14
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][0],copy
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][1],entries
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][2],held
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][3],trial
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][4],phase
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][5],result
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][6],generation
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][7],closed
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][8],holders
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][9],remaining
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][10],blockers
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][11],finished
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][12],scan_error
+proto-entry-drain-scaling-20261012-02/compiled/cases.csv.gz,0,json,small_rows[0][13],errors
+proto-entry-drain-scaling-20261012-02/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+proto-entry-drain-scaling-20261012-02/compiled/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-entry-drain-scaling-20261012-02/compiled/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,rows,2
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns.length,5
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows.length,2
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0].length,5
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][0],copy
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][1],load_rc
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][2],instructions
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1].length,5
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-entry-drain-scaling-20261012-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-entry-drain-scaling-20261012-02/compiled/verifier-0.log.gz,586,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 25 total_states 36884 peak_states 250 mark_read 0
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,rows,1
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns.length,6
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,columns[5],column_6
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows.length,1
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0].length,6
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][0],copy
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][1],entries
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][2],held
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][3],trial
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][4],phase
+proto-entry-drain-scaling-20261012-02/compiled/timings.csv.gz,0,json,small_rows[0][5],elapsed_ns
+proto-entry-drain-scaling-20261012-02/compiled/control.log.gz,1,observation,text,libbpf: prog 'scaling_entry': BPF program load failed: -E2BIG
+proto-entry-drain-scaling-20261012-02/compiled/control.log.gz,2,observation,text,libbpf: prog 'scaling_entry': failed to load: -E2BIG
+proto-entry-drain-scaling-20261012-02/compiled/control.log.gz,3,observation,text,libbpf: failed to load object '/scaling.o'
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,rows,13636
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns.length,14
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[5],column_6
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[6],column_7
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[7],column_8
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[8],column_9
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[9],column_10
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[10],column_11
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[11],column_12
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[12],column_13
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,columns[13],column_14
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/native/cases.csv.gz,0,json,small_rows.length,0
+proto-entry-drain-scaling-20261012-02/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct 11 23:48:08 UTC 2026"
+proto-entry-drain-scaling-20261012-02/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-entry-drain-scaling-20261012-02/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,rows,1
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns.length,5
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows.length,1
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0].length,5
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0][0],copy
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0][1],load_rc
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0][2],instructions
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-entry-drain-scaling-20261012-02/native/admission.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,rows,13636
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns.length,6
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[2],column_3
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[3],column_4
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[4],column_5
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,columns[5],column_6
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/native/timings.csv.gz,0,json,small_rows.length,0
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,rows,2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,columns.length,2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,columns[0],column_1
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,columns[1],column_2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,malformed_rows,0
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,header_recognized,false
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,preface.length,0
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,schema_known,false
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,schema_source,unknown
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,outcomes.length,0
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows.length,2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[0][0],observations
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[1][0],13635
+proto-entry-drain-scaling-20261012-02/native/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-entry-drain-scaling-20261012-02:artifact-counts,0,json,regular_files,52
+proto-entry-drain-scaling-20261012-02:artifact-counts,0,json,member_bytes,2504049
+proto-entry-drain-scaling-20261012-02:artifact-counts,0,json,extensions..gz,52

@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/source.bc.length,2
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/source.bc[0],9220376
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/source.bc[1],b262e03edd95d0e0412da1041599eb860c8b80f3b31ed4c7b15320a6ff86032b
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/run.py.length,2
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/run.py[0],5558
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/run.py[1],6eb29a7ebe4c8e3d2381bb562aa29fa546104980c553b63391aa284bbf86c3b4
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/shape.cpp.length,2
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/shape.cpp[0],5476
+proto-continuation-caller-local-output-20261012-01/scratch-manifest.json.gz,0,json,work/sources/continuation-caller-local-output/shape.cpp[1],feb250396278295f8b653d3ff6c0355e85aa52e9f219c8c60fc6f8d139ec143e
+proto-continuation-caller-local-output-20261012-01/failure.log.gz,1,observation,text,Setup failed before build or KVM: control.cpp had not yet been written; run.py freezing sources raised FileNotFoundError. Only two source files were frozen. Scoped source.bc had been extracted during source inspection.
+proto-continuation-caller-local-output-20261012-01.tar.gz:artifact-counts,0,json,regular_files,6
+proto-continuation-caller-local-output-20261012-01.tar.gz:artifact-counts,0,json,member_bytes,4598796
+proto-continuation-caller-local-output-20261012-01.tar.gz:artifact-counts,0,json,extensions..gz,6
