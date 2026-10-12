@@ -230,3 +230,8 @@ Continue the existing implementation into the actual BusyBox/KVM execution path 
 ## 2026-10-12: WK kernel image build retention
 
 > Disk: keep at most the two newest kernel image build trees (.build/wk-typed-store-*) plus any one in active use; remove the others once a newer image is verified (they are rebuildable from the committed kernel pin).
+
+
+---
+
+Coordinator: 23 of your KVM guests (kernel .build/p-l1-image-852c2c8c4) were left running for 28-62 minutes after their controller had exited (parent PID 1), holding about 20 GB and causing 16 single-process OOM kills in an hour; I killed them. Make every guest you start bounded and owned: a wall-clock timeout on the guest, guest power-off at the end of the test, and the guest killed when its controller exits (process group or parent-death signal). Apply this to your test harness generically, record the trap in docs/lessons/, and check no other lane's harness has the same gap (tell the coordinator through your report if one does). Commit what you have first.

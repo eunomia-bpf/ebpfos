@@ -1213,6 +1213,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A controller timeout did not own its KVM guest](lessons/orphaned-kvm-guests.md) — Controller death orphaned QEMU; independently timed, parent-owned guests and bounded shutdown reclaim them.
+
 - [BTF fields append to the last record](lessons/btf-builder-appends-last-record.md) — Interleaved struct construction left the first control record empty; finish its fields before adding another type.
 
 - [Inline MSR reads add their own exception records](lessons/inline-msr-reads-add-exception-records.md) — A two-record host expectation omitted inline RDMSR recovery entries and failed after a successful guest, requiring an audit repair rather than another run.

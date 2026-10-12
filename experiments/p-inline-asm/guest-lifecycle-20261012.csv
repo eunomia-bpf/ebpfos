@@ -1,0 +1,13 @@
+control,count,verdict,seconds,rc,source
+operator incident,23,operator-reported orphaned guests; not independently reproduced,28-62 minutes,,coordinator message 2026-10-12
+operator OOM,16,operator-reported single-process OOM kills,one hour,,coordinator message 2026-10-12
+KVM poweroff,1,guest requested poweroff; image halted; host reclaimed after grace,6.728,0,poweroff.serial.log
+KVM timeout,1,bounded timeout,20.096,124,timeout.serial.log
+KVM controller-death,1,zero guest/timeout survivors after controller SIGKILL,1.182,-9,controller-death.serial.log
+host lifecycle,7,pass,6.425,0,host-controls.log
+WK scoped host,64,pass,2.203,0,wk-host-controls.log
+P launcher syntax,18,pass,,0,syntax.log
+source launchers fixed,19,18 P; 1 WK; loaded controllers require refresh,,,launcher-audit.csv
+source QEMU mentions,256,"237 without visible ownership markers; review inventory, not execution proof",,,launcher-audit.csv
+initial poweroff control,1,image halted; independent timeout reclaimed; exit expectation corrected,60,124,poweroff-initial.serial.log
+initial controller-death control,1,cleanup passed; timeout supervisor killed itself; exit expectation corrected,,-9,kvm-controls-initial.log

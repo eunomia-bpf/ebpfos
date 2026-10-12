@@ -9,6 +9,9 @@ import shutil
 import subprocess
 import tarfile
 import time
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
 
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
@@ -106,7 +109,9 @@ if [ -f /verifier.log ]; then
  echo VERIFIER_END
 fi
 echo ASM_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('ARG','--load-only' if mode.startswith('admission') else '').replace(
         '/run  > /execution.log 2>&1',
         "/bin/busybox dmesg | /bin/busybox sed -n 's/^.*CASE /CASE /p' > /execution.log\n/bin/busybox dmesg | /bin/busybox grep -q NATIVE_DONE"
@@ -128,11 +133,11 @@ while true; do /bin/busybox sleep 60; done
     commands.append(dict(label=mode+'-kvm',argv=argv));(out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     path=out/(mode+'-kvm.log')
     with path.open('w') as log:
-        process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+        process=GuestProcess(argv, timeout=300,stdout=log,stderr=subprocess.STDOUT)
         try:
             deadline=time.monotonic()+300
             while process.poll() is None and time.monotonic()<deadline:
-                if 'ASM_RC=' in path.read_text():break
+                if 'ASM_RC=' in path.read_text():process.shutdown(); break
                 time.sleep(.2)
         finally:
             process.terminate()

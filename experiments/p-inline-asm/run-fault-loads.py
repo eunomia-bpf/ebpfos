@@ -15,6 +15,9 @@ import shlex
 import shutil
 import subprocess
 import time
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -60,7 +63,7 @@ def guest(name, image, object_path=None, rejected=None):
         for kind in ('execution', 'verifier'):
             script += f'echo {kind.upper()}_BEGIN\n/bin/busybox gzip -c /{kind}.log | /bin/busybox base64\necho {kind.upper()}_END\n'
         script += 'echo ASM_RC=$status\n'
-    script += 'echo GUEST_DONE\nwhile true; do /bin/busybox sleep 60; done\n'
+    script += 'echo GUEST_DONE\n/bin/busybox sync\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n'
     (fs/'init').write_text(script)
     (fs/'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -75,11 +78,12 @@ def guest(name, image, object_path=None, rejected=None):
     (args.out/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
     path = args.out/(name+'-kvm.log')
     with path.open('w') as log:
-        process = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+        process = GuestProcess(argv, timeout=300, stdout=log, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic()+300
             while process.poll() is None and time.monotonic()<deadline:
                 if 'GUEST_DONE' in path.read_text():
+                    process.shutdown()
                     break
                 time.sleep(.2)
         finally:

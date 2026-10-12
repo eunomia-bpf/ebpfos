@@ -56,7 +56,7 @@ def main():
         subprocess.run(['bash', '-o', 'pipefail', '-c',
                         'find . -print0 | cpio --null -o -H newc | gzip -1'],
                        cwd=rootfs, stdout=target, check=True)
-    command = ['timeout', '240', 'qemu-system-x86_64', '-enable-kvm',
+    command = ['python3', str(ROOT/'tools/kvm_guest.py'), '--timeout', '240', 'qemu-system-x86_64', '-enable-kvm',
                '-machine', 'q35', '-cpu', 'host', '-smp', '4', '-m', '2048',
                '-kernel', str(image), '-initrd', str(initramfs), '-append',
                'console=ttyS0 init=/init panic=-1', '-nographic', '-no-reboot']

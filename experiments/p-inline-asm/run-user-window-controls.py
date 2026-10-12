@@ -8,6 +8,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--image',type=Path,required=True)
@@ -41,7 +44,9 @@ echo VERIFIER_BEGIN
 /bin/busybox gzip -c /verifier.log | /bin/busybox base64
 echo VERIFIER_END
 echo CONTROLS_RC=$rc
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
 listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
 archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
@@ -50,11 +55,11 @@ argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','
 commands.append(dict(label='load-controls-kvm',argv=argv));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
 path=a.out/'kvm.log'
 with path.open('w') as log:
-    guest=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT)
+    guest=GuestProcess(argv, timeout=120,stdout=log,stderr=subprocess.STDOUT)
     try:
         deadline=time.monotonic()+120
         while guest.poll() is None and time.monotonic()<deadline:
-            if 'CONTROLS_RC=' in path.read_text():break
+            if 'CONTROLS_RC=' in path.read_text():guest.shutdown(); break
             time.sleep(.2)
     finally:
         guest.terminate()

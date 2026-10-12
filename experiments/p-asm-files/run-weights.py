@@ -8,6 +8,9 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -215,7 +218,9 @@ if [ -f /verifier.log ]; then
  echo VERIFIER_END
 fi
 echo ASM_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('RUN_ARGUMENT','--load-only' if mode=='admission' else ''))
         (fs/'init').chmod(0o755)
         listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
@@ -228,11 +233,11 @@ while true; do /bin/busybox sleep 60; done
         (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         path=run/(mode+'-kvm.log')
         with path.open('w') as log:
-            process=subprocess.Popen(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+            process=GuestProcess(argv, timeout=600,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
             try:
                 deadline=time.monotonic()+600
                 while process.poll() is None and time.monotonic()<deadline:
-                    if 'ASM_RC=' in path.read_text(): break
+                    if 'ASM_RC=' in path.read_text(): process.shutdown(); break
                     time.sleep(.2)
             finally:
                 process.terminate()

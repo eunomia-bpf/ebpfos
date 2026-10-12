@@ -36,6 +36,11 @@ Increasing all guests’ memory can move pressure to the host and does not solve
 
 ## Notice it early
 
+The [orphaned KVM guest lesson](orphaned-kvm-guests.md) records the October 12
+operator incident and scoped ownership repair. A live QEMU with PPID 1 can
+retain memory after its controller's OOM death; controller cleanup alone
+cannot reclaim it. Inspect guest ownership alongside cgroup kill scope.
+
 Inspect cgroup memory events and kill scope after failure. Distinguish compiler rejection from host/Workspace resource loss and retry only missing measurements.
 
 ## Related lessons

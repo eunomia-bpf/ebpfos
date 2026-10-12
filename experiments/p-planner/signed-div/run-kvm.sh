@@ -42,7 +42,7 @@ test -e "$out/rootfs/dev/null" || mknod "$out/rootfs/dev/null" c 1 3
 git -C "$root/kernel" rev-parse HEAD > "$out/kernel-head.txt"
 sha256sum "$image" > "$out/kernel-image.sha256"
 set +e
-timeout 240 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
+python3 "$root/tools/kvm_guest.py" --timeout 240 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x04 -kernel "$image" \
 	-initrd "$out/initramfs.cpio.gz" -append 'console=ttyS0 init=/init panic=-1' \
 	-nographic -no-reboot > "$out/guest.log" 2>&1

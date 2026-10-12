@@ -10,6 +10,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from kvm_guest import GuestProcess
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -75,7 +78,9 @@ echo KERNEL_BEGIN
 /bin/busybox dmesg | /bin/busybox gzip -c | /bin/busybox base64
 echo KERNEL_END
 echo TRAP_RC=$status
-while true; do /bin/busybox sleep 60; done
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''.replace('ARG', '--native' if mode == 'native' else '--load-only' if args.load_only else ''))
     (fs / 'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -91,11 +96,12 @@ while true; do /bin/busybox sleep 60; done
     (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
     path = out / (mode + '-kvm.log')
     with path.open('w') as log:
-        process = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+        process = GuestProcess(argv, timeout=300, stdout=log, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 300
             while process.poll() is None and time.monotonic() < deadline:
                 if 'TRAP_RC=' in path.read_text():
+                    process.shutdown()
                     break
                 time.sleep(.2)
         finally:
