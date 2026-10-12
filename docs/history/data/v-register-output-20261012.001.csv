@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+v-register-output-20261012/archive.json,0,json,files,1936
+v-register-output-20261012/archive.json,0,json,expanded_bytes,56580471
+v-register-output-20261012/archive.json,0,json,archive_bytes,27652924
+v-register-output-20261012/archive.json,0,json,sha256,7b077c3f4b715dff8567c1f459bfa242f7cfd9d24025b638f237820ca9ab6d7f
+v-register-output-20261012:artifact-counts,0,json,regular_files,2
+v-register-output-20261012:artifact-counts,0,json,member_bytes,27653083
+v-register-output-20261012:artifact-counts,0,json,extensions..gz,1
+v-register-output-20261012:artifact-counts,0,json,extensions..json,1

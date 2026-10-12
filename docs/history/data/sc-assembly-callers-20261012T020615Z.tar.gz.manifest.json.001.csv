@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json,0,json,archive,results/sc-assembly-callers-20261012T020615Z.tar.gz
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json,0,json,sha256,04b366ab1af9398fb85782b738fc6bf70f91727e3f170691afabaff204c15b4a
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json,0,json,bytes,24186543
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json,0,json,verified_members,2349
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json:artifact-counts,0,json,regular_files,1
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json:artifact-counts,0,json,member_bytes,200
+sc-assembly-callers-20261012T020615Z.tar.gz.manifest.json:artifact-counts,0,json,extensions..json,1

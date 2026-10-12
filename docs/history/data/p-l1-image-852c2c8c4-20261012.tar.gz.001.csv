@@ -1,0 +1,516 @@
+member,line_in_preview,record,key,value
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv.length,8
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[0],make
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[1],-C
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[2],/workspaces/repository/.build/p-user-window-20261011/source
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[3],O=/workspaces/repository/.build/p-user-window-20261011/image
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[4],LLVM=-18
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[6],-j4
+p-l1-image-852c2c8c4-20261012/build-command.json,0,json,argv[7],bzImage
+p-l1-image-852c2c8c4-20261012/build.log,4725,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#12)
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,.length,2
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].label,build
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv.length,13
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[0],clang-18
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[1],-O2
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[2],-static
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[3],-Ikernel/tools/lib
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[4],-Ikernel/tools/include
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[5],-Ikernel/tools/include/uapi
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[6],/workspaces/repository/experiments/p-inline-asm/protected_call_controls.c
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[7],.build/wk-typed-store-3fde97bea/source/tools/lib/bpf/libbpf.a
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[8],-lelf
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[9],-lz
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[10],-lzstd
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[11],-o
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[0].argv[12],.build/p-l1-image-852c2c8c4-controls/run
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].label,load-controls-kvm
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv.length,16
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[0],qemu-system-x86_64
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[1],-enable-kvm
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[2],-cpu
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[3],host
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[4],-smp
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[5],4
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[6],-m
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[7],1024
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[8],-kernel
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[9],.build/p-user-window-20261011/image/arch/x86/boot/bzImage
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[10],-initrd
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[11],.build/p-l1-image-852c2c8c4-controls/initrd.gz
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[12],-append
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[14],-nographic
+p-l1-image-852c2c8c4-20261012/call-controls/commands.json,0,json,[1].argv[15],-no-reboot
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,1,observation,text,"CONTROL,initialized_joined_read,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,4,observation,text,"CONTROL,fault_skips_stack_initialization,rejected,13,""R0 invalid mem access 'scalar'"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28067 cannot be called as a kernel function"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,14,observation,text,"CONTROL,ordinary_forward_may_cycle,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,15,observation,text,"CONTROL,annotated_forward_may_cycle,rejected,22,""direct-CALL exception branch at insn 4 participates in a CFG cycle"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,16,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls/controls.log.gz,17,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,451,repeated_observation,occurrences,2
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,451,repeated_observation,last_source_line,565
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,458,repeated_observation,occurrences,9
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,458,repeated_observation,last_source_line,671
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,observation,text,CONTROL_BEGIN initialized_joined_read admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,field,admitted,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,field,errno,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,field,expected,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,field,instructions,17
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,2,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,99,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,observation,text,CONTROL_BEGIN nested_annotations admitted=1 errno=0 expected=1 instructions=22 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,field,admitted,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,field,errno,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,field,expected,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,field,instructions,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,102,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,251,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,observation,text,CONTROL_BEGIN nonmain_annotation admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,field,admitted,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,field,errno,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,field,expected,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,field,instructions,17
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,254,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,377,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,observation,text,CONTROL_BEGIN fault_skips_stack_initialization admitted=0 errno=13 expected=0 instructions=16 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,field,errno,13
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,field,instructions,16
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,380,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,450,observation,text,R0 invalid mem access 'scalar'
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,451,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_may admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,field,instructions,15
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,454,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,458,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,460,observation,text,CONTROL_END entry_bypasses_annotation_to_may
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,observation,text,CONTROL_BEGIN entry_bypasses_annotation_to_call admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,field,instructions,15
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,461,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,467,observation,text,CONTROL_END entry_bypasses_annotation_to_call
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,observation,text,CONTROL_BEGIN cross_function_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,field,instructions,11
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,468,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,observation,text,CONTROL_BEGIN backward_recovery admitted=0 errno=22 expected=0 instructions=11 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,field,instructions,11
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,474,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,observation,text,CONTROL_BEGIN wrong_exception_data admitted=0 errno=22 expected=0 instructions=14 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,field,instructions,14
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,480,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,observation,text,CONTROL_BEGIN missing_branch admitted=0 errno=22 expected=0 instructions=10 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,field,instructions,10
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,486,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,observation,text,CONTROL_BEGIN missing_real_call admitted=0 errno=2 expected=0 instructions=7 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,field,errno,2
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,field,instructions,7
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,492,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,observation,text,CONTROL_BEGIN ordinary_descriptor_kfunc admitted=0 errno=13 expected=0 instructions=4 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,field,errno,13
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,field,instructions,4
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,497,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,observation,text,CONTROL_BEGIN real_callee_bad_argument admitted=0 errno=13 expected=0 instructions=12 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,field,errno,13
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,field,instructions,12
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,502,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,564,observation,text,R1 invalid mem access 'scalar'
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,observation,text,CONTROL_BEGIN ordinary_forward_may_cycle admitted=1 errno=0 expected=1 instructions=13 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,field,admitted,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,field,errno,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,field,expected,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,field,instructions,13
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,568,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,662,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 2 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,observation,text,CONTROL_BEGIN annotated_forward_may_cycle admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,field,instructions,15
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,665,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,observation,text,CONTROL_BEGIN irq_cleanup_on_both_paths admitted=1 errno=0 expected=1 instructions=17 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,field,admitted,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,field,errno,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,field,expected,1
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,field,instructions,17
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,674,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,783,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,observation,text,CONTROL_BEGIN fault_skips_callee_irq_cleanup admitted=0 errno=22 expected=0 instructions=15 executed=0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,field,admitted,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,field,errno,22
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,field,expected,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,field,instructions,15
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,786,field,executed,0
+p-l1-image-852c2c8c4-20261012/call-controls/verifier.log.gz,866,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,1,observation,text,"CONTROL,initialized_joined_read,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,2,observation,text,"CONTROL,nested_annotations,accepted,0,""processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,3,observation,text,"CONTROL,nonmain_annotation,accepted,0,""processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,4,observation,text,"CONTROL,fault_skips_stack_initialization,rejected,13,""R0 invalid mem access 'scalar'"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,5,observation,text,"CONTROL,entry_bypasses_annotation_to_may,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,6,observation,text,"CONTROL,entry_bypasses_annotation_to_call,rejected,22,""branch bypasses direct-CALL exception annotation at insn 4"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,7,observation,text,"CONTROL,cross_function_recovery,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,8,observation,text,"CONTROL,backward_recovery,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,9,observation,text,"CONTROL,wrong_exception_data,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,10,observation,text,"CONTROL,missing_branch,rejected,22,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,11,observation,text,"CONTROL,missing_real_call,rejected,2,""func#0 @0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,12,observation,text,"CONTROL,ordinary_descriptor_kfunc,rejected,13,""KOperation btf_id 28067 cannot be called as a kernel function"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,13,observation,text,"CONTROL,real_callee_bad_argument,rejected,13,""R1 invalid mem access 'scalar'"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,14,observation,text,"CONTROL,ordinary_forward_may_cycle,accepted,0,""processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,15,observation,text,"CONTROL,annotated_forward_may_cycle,rejected,22,""direct-CALL exception branch at insn 4 participates in a CFG cycle"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,16,observation,text,"CONTROL,irq_cleanup_on_both_paths,accepted,0,""processed 18 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0"""
+p-l1-image-852c2c8c4-20261012/call-controls-run.log,17,observation,text,"CONTROL,fault_skips_callee_irq_cleanup,rejected,22,""BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region"""
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv.length,7
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[0],opt-18
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/p-protected-call/bindings.so
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[2],"-passes=ebpfos-koperation-bindings,verify"
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[3],-S
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[4],results/p-l1-image-852c2c8c4-20261012/descriptor-input.ll
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[5],-o
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,argv[6],results/p-l1-image-852c2c8c4-20261012/descriptor-bindings.ll
+p-l1-image-852c2c8c4-20261012/descriptor-command.json,0,json,btf,/workspaces/repository/.build/p-user-window-20261011/image/vmlinux
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,atomic32,28056
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,atomic64,28057
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,bit64,28058
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,clflush,28059
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,clflushopt,28060
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,cli_save,28061
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,clwb,28062
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,compiler_barrier,28064
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,cpuid,28065
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_call,28067
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_mov16,28068
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_mov32,28069
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_mov64,28070
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_mov8,28071
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_movzx16rm8,28072
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_movzx32rm16,28073
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_movzx32rm8,28074
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_movzx64rm16,28075
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_movzx64rm8,28076
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_ntstore32,28077
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_ntstore64,28078
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_rep_movsb,28079
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_rep_movsq,28080
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_store16,28081
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_store32,28082
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_store64,28083
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,fault_store8,28084
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,frame_address0,28085
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,in16,28086
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,in32,28087
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,in8,28088
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,ins16,28089
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,ins32,28090
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,ins8,28091
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,invlpg,28092
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,irq_restore_if,28093
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,lfence,28094
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,load32,28095
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_add32,28096
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_add64,28097
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_and16,28098
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_and32,28099
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_and64,28100
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_and8,28101
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_bit64_carry,28102
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_btc64,28103
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_cmpxchg32,28104
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_cmpxchg64,28105
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_or16,28106
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_or32,28107
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_or64,28108
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,local_or8,28109
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_and16,28110
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_and8,28111
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_or16,28112
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_or8,28113
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_xchg16,28114
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_xchg8,28115
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_xor16,28116
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,locked_xor8,28117
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,ntstore32,28118
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,ntstore64,28119
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,out16,28120
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,out32,28121
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,out8,28122
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,outs16,28123
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,outs32,28124
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,outs8,28125
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_add16,28126
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_add32,28127
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_add64,28128
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_add8,28129
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_and16,28130
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_and32,28131
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_and64,28132
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_and8,28133
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_add16,28134
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_add32,28135
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_add64,28136
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_add8,28137
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_and16,28138
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_and32,28139
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_and64,28140
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_and8,28141
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_dec16,28142
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_dec32,28143
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_dec64,28144
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_dec8,28145
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_inc16,28146
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_inc32,28147
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_inc64,28148
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_inc8,28149
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_or16,28150
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_or32,28151
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_or64,28152
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_or8,28153
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_read16,28154
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_read32,28155
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_read64,28156
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_read8,28157
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_regstore16,28158
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_regstore32,28159
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_regstore64,28160
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_regstore8,28161
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_store16,28162
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_store32,28163
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_store64,28164
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_store8,28165
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_sub16,28166
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_sub32,28167
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_sub64,28168
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_sub8,28169
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xadd32,28170
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xadd64,28171
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xor16,28172
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xor32,28173
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xor64,28174
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_area_xor8,28175
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_dec16,28176
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_dec32,28177
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_dec64,28178
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_dec8,28179
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_inc16,28180
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_inc32,28181
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_inc64,28182
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_inc8,28183
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_or16,28184
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_or32,28185
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_or64,28186
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_or8,28187
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_read16,28188
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_read32,28189
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_read64,28190
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_read8,28191
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_regstore16,28192
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_regstore32,28193
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_regstore64,28194
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_regstore8,28195
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_store16,28196
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_store32,28197
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_store64,28198
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_store8,28199
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_sub16,28200
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_sub32,28201
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_sub64,28202
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_sub8,28203
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xadd32,28204
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xadd64,28205
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xor16,28206
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xor32,28207
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xor64,28208
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,percpu_xor8,28209
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,popf64_restore,28210
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,prefetcht0,28211
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,prefetchw,28212
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,pushf64,28214
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdfsbase32,28215
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdfsbase64,28216
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdmsr,28217
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdmsr_unchecked,28218
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdrand64,28219
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdseed64,28220
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdtsc,28221
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,rdtscp,28222
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_cr0,28223
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_cr2,28224
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_cr3,28225
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_cr4,28226
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_cs,28227
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_ds,28228
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_es,28229
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_fs,28230
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_gs,28231
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,read_selector_ss,28232
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,reload_cr3,28233
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,return_address0,28234
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,sfence,28235
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,sti_restore,28236
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,user_access_close,28238
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,user_access_open,28239
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,wbinvd,28240
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,wbnoinvd,28241
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,wrmsr,28242
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,wrmsr_unchecked,28243
+p-l1-image-852c2c8c4-20261012/descriptor-ids.json,0,json,xadd64,28244
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,queued,true
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,request.kernel_build,/workspaces/repository/.build/p-l1-image-852c2c8c4/image
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,request.pin,852c2c8c41ad025748f959e481bb9b685ef2f28c
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,previous_running_request.kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,previous_running_request.pin,35c68d729ed4398a4f3ecce1bfabdf58bb9da4e0
+p-l1-image-852c2c8c4-20261012/handoff.json,0,json,boundary,sole WK controller completed named audit/timing boundary; no additional controller launched
+p-l1-image-852c2c8c4-20261012/image.json,0,json,kernel_pin,852c2c8c41ad025748f959e481bb9b685ef2f28c
+p-l1-image-852c2c8c4-20261012/image.json,0,json,source_base,3fde97bea
+p-l1-image-852c2c8c4-20261012/image.json,0,json,build,/workspaces/repository/.build/p-l1-image-852c2c8c4/image
+p-l1-image-852c2c8c4-20261012/image.json,0,json,artifact_sha256.arch/x86/boot/bzImage,2038aa1b6991d03d5d5d8f901e7a4fa3d714cebcac92de40d6d705cef5ab9f8f
+p-l1-image-852c2c8c4-20261012/image.json,0,json,artifact_sha256.vmlinux,aa7ead319e35566706765c45770e0f0c4ab97147ad5075a63b7f35a5c25d9476
+p-l1-image-852c2c8c4-20261012/image.json,0,json,artifact_sha256..config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-l1-image-852c2c8c4-20261012/image.json,0,json,pahole,v1.31
+p-l1-image-852c2c8c4-20261012/image.json,0,json,build_rc,0
+p-l1-image-852c2c8c4-20261012/image.json,0,json,private_fixture_symbols.length,0
+p-l1-image-852c2c8c4-20261012/image.json,0,json,scope,one committed L1 image; affected protected CALL/IRQ load controls only; no full batch
+p-l1-image-852c2c8c4-20261012/image.json,0,json,guest_uname,Linux (none) 7.1.8 #12 SMP PREEMPT Mon Oct 12 02:54:48 UTC 2026 x86_64 GNU/Linux
+p-l1-image-852c2c8c4-20261012/image.json,0,json,load_controls,17
+p-l1-image-852c2c8c4-20261012/image.json,0,json,control_failures,0
+p-l1-image-852c2c8c4-20261012/image.json,0,json,entries_executed,0
+p-l1-image-852c2c8c4-20261012/image.json,0,json,initial_pahole_version,1.25 (observed CONFIG_PAHOLE_VERSION=125 before rebuilding)
+p-l1-image-852c2c8c4-20261012/image.json,0,json,initial_source_difference,kernel/ebpfos/percpu_arithmetic.c
+p-l1-image-852c2c8c4-20261012/image.json,0,json,descriptors_matching,185
+p-l1-image-852c2c8c4-20261012/previous-image.json,0,json,.build/p-user-window-20261011/image/arch/x86/boot/bzImage,1c8675508356cd35ba5b9e23ef6df74b5b5851b47d2f80d2feeec409fd38e38f
+p-l1-image-852c2c8c4-20261012/previous-image.json,0,json,.build/p-user-window-20261011/image/vmlinux,9d40ccd7ca4f57bfaf505db2542e795863453e944326af6483ad5f3b0adaede4
+p-l1-image-852c2c8c4-20261012/previous-image.json,0,json,.build/p-user-window-20261011/image/.config,b4443ef57542ef491f73e8f4f262887388f24f180977e8b07990074f6fb8c485
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,paths.length,3
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,paths[0],experiments/p-asm-files/l1-image-852c2c8c4-20261012.md
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,paths[1],experiments/p-asm-files/l1-image-852c2c8c4-20261012.csv
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,paths[2],docs/lessons/interrupted-build-intermediates.md
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,file_sha256.experiments/p-asm-files/l1-image-852c2c8c4-20261012.md,6565c50655b87f580b102007570a6fdc20636b597a5683439285a30dde688408
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,file_sha256.experiments/p-asm-files/l1-image-852c2c8c4-20261012.csv,75ae80115560e232e49227103e13b1368d75f36e22fcd26130c3218346980c87
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,file_sha256.docs/lessons/interrupted-build-intermediates.md,8c1e8941d16d71bf9e20ebc117fbbb88fabacea6fcf693a5723120b39172b0d5
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,commit,68fe5cd61be39a1cf7141b20545d514e87fae19f
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_paths.length,3
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_paths[0],experiments/p-asm-files/l1-image-852c2c8c4-20261012.md
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_paths[1],experiments/p-asm-files/l1-image-852c2c8c4-20261012.csv
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_paths[2],docs/implementation.md
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_file_sha256.experiments/p-asm-files/l1-image-852c2c8c4-20261012.md,bb7ab596d231973e59857f1956f1dadf652206c83381c0b74322692fe5e79743
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_file_sha256.experiments/p-asm-files/l1-image-852c2c8c4-20261012.csv,2edccae7ff8bd4872a794176dde0deb389e521f95c05b44e1dbd52c5d580ced8
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_file_sha256.docs/implementation.md,0ca28ff96543dc21e920f792b9fabf38b1d7200519a76026959b18dd75a6e625
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,handoff_commit,0fd34c8f9818e0778fbd0c4f847dc09ca74ea355
+p-l1-image-852c2c8c4-20261012/publication.json,0,json,analysis_and_key_csv_pushed,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,base,3fde97bea
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,pin,852c2c8c41ad025748f959e481bb9b685ef2f28c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths.length,18
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[0].path,arch/x86/net/bpf_jit_comp.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[0].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[0].previous_sha256,3a45aa8822deb7c37cac3a0fcb3b3344df3266244fde03f5cf99076ad7170767
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[0].committed_sha256,3a45aa8822deb7c37cac3a0fcb3b3344df3266244fde03f5cf99076ad7170767
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[1].path,include/linux/bpf.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[1].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[1].previous_sha256,48512b1f5ad91fe42731ece6c5a9d8ae0cd25617db232054f6503c4f5d0332c8
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[1].committed_sha256,48512b1f5ad91fe42731ece6c5a9d8ae0cd25617db232054f6503c4f5d0332c8
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[2].path,include/linux/bpf_verifier.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[2].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[2].previous_sha256,a833b63ece84f0a331a4328787dc8ce826177f9960209b7946d53890bb6bec2c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[2].committed_sha256,a833b63ece84f0a331a4328787dc8ce826177f9960209b7946d53890bb6bec2c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[3].path,kernel/bpf/btf.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[3].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[3].previous_sha256,45a8532a47fe3825969bb393cbddf0909d268e5f62f68b039112bedfc4c0adb0
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[3].committed_sha256,45a8532a47fe3825969bb393cbddf0909d268e5f62f68b039112bedfc4c0adb0
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[4].path,kernel/bpf/fixups.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[4].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[4].previous_sha256,e0e827461c60d3d8acccaf8d2b9eb4f500abd73ee3733ff212e568ab69ffe212
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[4].committed_sha256,e0e827461c60d3d8acccaf8d2b9eb4f500abd73ee3733ff212e568ab69ffe212
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[5].path,kernel/bpf/verifier.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[5].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[5].previous_sha256,3e65ad31ffa34b2beac3aa4a613675791a9dd43fda0d351b08106c8b5f3c9f86
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[5].committed_sha256,3e65ad31ffa34b2beac3aa4a613675791a9dd43fda0d351b08106c8b5f3c9f86
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[6].path,kernel/ebpfos/Makefile
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[6].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[6].previous_sha256,755b9985b1fc6a524a101b6e2e7c515b7987b14a851754e2942d68eda613bdbc
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[6].committed_sha256,755b9985b1fc6a524a101b6e2e7c515b7987b14a851754e2942d68eda613bdbc
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[7].path,kernel/ebpfos/fault_call.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[7].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[7].previous_sha256,42324b23d70c20697f6d778b8de813ee4c99332929d40dff1f58513620e90acd
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[7].committed_sha256,42324b23d70c20697f6d778b8de813ee4c99332929d40dff1f58513620e90acd
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[8].path,kernel/ebpfos/irq_restore_if.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[8].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[8].previous_sha256,d0b2e66356647e33838f3a9f6c9a588f9b2a3167977216a3aad2e0d95ab24193
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[8].committed_sha256,d0b2e66356647e33838f3a9f6c9a588f9b2a3167977216a3aad2e0d95ab24193
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[9].path,kernel/ebpfos/koperation_fault_rep.generated.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[9].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[9].previous_sha256,9520cdb920726e036751dae39fed3fdbbebc889375425579bc8a31e0d0c17906
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[9].committed_sha256,9520cdb920726e036751dae39fed3fdbbebc889375425579bc8a31e0d0c17906
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[10].path,kernel/ebpfos/koperation_irq_restore_if.generated.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[10].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[10].previous_sha256,a5572f5b82c88943b8133f0112eb91e5e25cd46452e8299bebab428486ad1cf4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[10].committed_sha256,a5572f5b82c88943b8133f0112eb91e5e25cd46452e8299bebab428486ad1cf4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[11].path,kernel/ebpfos/koperation_rdmsr_unchecked.generated.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[11].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[11].previous_sha256,76c0a81a80a4b88e918d86ca78e140a61154a070456450ba9320b11f7ad79f18
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[11].committed_sha256,76c0a81a80a4b88e918d86ca78e140a61154a070456450ba9320b11f7ad79f18
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[12].path,kernel/ebpfos/koperation_user_window.generated.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[12].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[12].previous_sha256,31a23a158301fca9afe10ae59adb6c1778d065bb2634aee97cc29a79521dedf4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[12].committed_sha256,31a23a158301fca9afe10ae59adb6c1778d065bb2634aee97cc29a79521dedf4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[13].path,kernel/ebpfos/koperation_wrmsr_unchecked.generated.h
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[13].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[13].previous_sha256,086173f690f9e29a4a2a4b00de63bbc6b9c1906cd7b5d76841c33d2e08dfd6b4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[13].committed_sha256,086173f690f9e29a4a2a4b00de63bbc6b9c1906cd7b5d76841c33d2e08dfd6b4
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[14].path,kernel/ebpfos/percpu_arithmetic.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[14].matching,false
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[14].previous_sha256,336f2c92bcb3ea95a6fb13b8959ee51e10d62ee66913c2fe3a957144d0b2ef4f
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[14].committed_sha256,5cd933c442885b2b4513ef9089223a8040b6b0995545d00f0c03dbf078f732e1
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[15].path,kernel/ebpfos/rdmsr.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[15].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[15].previous_sha256,c6d4d552649f847770235e498094e327961766121601dab81a8ed0acb0e30ca5
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[15].committed_sha256,c6d4d552649f847770235e498094e327961766121601dab81a8ed0acb0e30ca5
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[16].path,kernel/ebpfos/user_access_window.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[16].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[16].previous_sha256,b82d084f67bbf14b860ff12b2b00a8aea7d73fa786b30f81e1387aa6890ffee3
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[16].committed_sha256,b82d084f67bbf14b860ff12b2b00a8aea7d73fa786b30f81e1387aa6890ffee3
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[17].path,kernel/ebpfos/wrmsr.c
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[17].matching,true
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[17].previous_sha256,32c46baa0cfabf2d327d756b056878e6849d23f57a8968f71f286554a540ba96
+p-l1-image-852c2c8c4-20261012/source-delta.json,0,json,paths[17].committed_sha256,32c46baa0cfabf2d327d756b056878e6849d23f57a8968f71f286554a540ba96
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,regular_files,21
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,member_bytes,457755
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,extensions..json,10
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,extensions..log,5
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,extensions..gz,2
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,extensions..ll,2
+p-l1-image-852c2c8c4-20261012.tar.gz:artifact-counts,0,json,extensions..txt,2

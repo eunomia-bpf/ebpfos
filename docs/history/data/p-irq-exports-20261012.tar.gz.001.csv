@@ -1,0 +1,347 @@
+member,line_in_preview,record,key,value
+p-irq-exports-20261012/admission-missing-irq-restore-execution.log,3,observation,text,libbpf: prog 'write_closure_driver': BPF program load failed: -EINVAL
+p-irq-exports-20261012/admission-missing-irq-restore-execution.log,4,observation,text,libbpf: prog 'write_closure_driver': failed to load: -EINVAL
+p-irq-exports-20261012/admission-missing-irq-restore-execution.log,5,observation,text,libbpf: failed to load object '/closure.o'
+p-irq-exports-20261012/admission-missing-irq-restore-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #12 SMP PREEMPT Mon Oct 12 02:54:48 UTC 2026"
+p-irq-exports-20261012/admission-missing-irq-restore-kernel.log,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-irq-exports-20261012/admission-missing-irq-restore-kernel.log,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-irq-exports-20261012/admission-missing-irq-restore-verifier.log,97,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+p-irq-exports-20261012/bpf-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #12 SMP PREEMPT Mon Oct 12 02:54:48 UTC 2026"
+p-irq-exports-20261012/bpf-kernel.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-irq-exports-20261012/bpf-kernel.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-irq-exports-20261012/bpf-verifier.log,1,observation,text,processed 104 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
+p-irq-exports-20261012/commands.json,0,json,.length,10
+p-irq-exports-20261012/commands.json,0,json,[0].label,driver
+p-irq-exports-20261012/commands.json,0,json,[0].argv.length,11
+p-irq-exports-20261012/commands.json,0,json,[0].argv[0],clang-18
+p-irq-exports-20261012/commands.json,0,json,[0].argv[1],-target
+p-irq-exports-20261012/commands.json,0,json,[0].argv[2],x86_64-linux-gnu
+p-irq-exports-20261012/commands.json,0,json,[0].argv[3],-O2
+p-irq-exports-20261012/commands.json,0,json,[0].argv[4],-g
+p-irq-exports-20261012/commands.json,0,json,[0].argv[5],-DIRQ_EXPORT_DRIVER
+p-irq-exports-20261012/commands.json,0,json,[0].argv[6],-emit-llvm
+p-irq-exports-20261012/commands.json,0,json,[0].argv[7],-c
+p-irq-exports-20261012/commands.json,0,json,[0].argv[8],/workspaces/repository/experiments/p-inline-asm/irq_region_driver.c
+p-irq-exports-20261012/commands.json,0,json,[0].argv[9],-o
+p-irq-exports-20261012/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/p-irq-exports/family/driver.bc
+p-irq-exports-20261012/commands.json,0,json,[1].label,lift
+p-irq-exports-20261012/commands.json,0,json,[1].argv.length,7
+p-irq-exports-20261012/commands.json,0,json,[1].argv[0],opt-18
+p-irq-exports-20261012/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-protected-call/bindings.so
+p-irq-exports-20261012/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-irq-exports/assembly.so
+p-irq-exports-20261012/commands.json,0,json,[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-exports-20261012/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/p-irq-exports/family/driver.bc
+p-irq-exports-20261012/commands.json,0,json,[1].argv[5],-o
+p-irq-exports-20261012/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/p-irq-exports/family/lifted.bc
+p-irq-exports-20261012/commands.json,0,json,[2].label,codegen
+p-irq-exports-20261012/commands.json,0,json,[2].argv.length,7
+p-irq-exports-20261012/commands.json,0,json,[2].argv[0],llc-18
+p-irq-exports-20261012/commands.json,0,json,[2].argv[1],-mtriple=bpf
+p-irq-exports-20261012/commands.json,0,json,[2].argv[2],-mcpu=v3
+p-irq-exports-20261012/commands.json,0,json,[2].argv[3],-filetype=obj
+p-irq-exports-20261012/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/p-irq-exports/family/lifted.bc
+p-irq-exports-20261012/commands.json,0,json,[2].argv[5],-o
+p-irq-exports-20261012/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/p-irq-exports/family/closure.o
+p-irq-exports-20261012/commands.json,0,json,[3].label,runner
+p-irq-exports-20261012/commands.json,0,json,[3].argv.length,14
+p-irq-exports-20261012/commands.json,0,json,[3].argv[0],clang-18
+p-irq-exports-20261012/commands.json,0,json,[3].argv[1],-O2
+p-irq-exports-20261012/commands.json,0,json,[3].argv[2],-static
+p-irq-exports-20261012/commands.json,0,json,[3].argv[3],-I
+p-irq-exports-20261012/commands.json,0,json,[3].argv[4],/workspaces/repository/kernel/tools/lib
+p-irq-exports-20261012/commands.json,0,json,[3].argv[5],-I
+p-irq-exports-20261012/commands.json,0,json,[3].argv[6],/workspaces/repository/kernel/tools/include
+p-irq-exports-20261012/commands.json,0,json,[3].argv[7],/workspaces/repository/experiments/u-imports/write_closure_runner.c
+p-irq-exports-20261012/commands.json,0,json,[3].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+p-irq-exports-20261012/commands.json,0,json,[3].argv[9],-lelf
+p-irq-exports-20261012/commands.json,0,json,[3].argv[10],-lz
+p-irq-exports-20261012/commands.json,0,json,[3].argv[11],-lzstd
+p-irq-exports-20261012/commands.json,0,json,[3].argv[12],-o
+p-irq-exports-20261012/commands.json,0,json,[3].argv[13],/workspaces/repository/.build/p-irq-exports/family/runner
+p-irq-exports-20261012/commands.json,0,json,[4].label,native-kvm
+p-irq-exports-20261012/commands.json,0,json,[4].argv.length,16
+p-irq-exports-20261012/commands.json,0,json,[4].argv[0],qemu-system-x86_64
+p-irq-exports-20261012/commands.json,0,json,[4].argv[1],-enable-kvm
+p-irq-exports-20261012/commands.json,0,json,[4].argv[2],-cpu
+p-irq-exports-20261012/commands.json,0,json,[4].argv[3],host
+p-irq-exports-20261012/commands.json,0,json,[4].argv[4],-smp
+p-irq-exports-20261012/commands.json,0,json,[4].argv[5],4
+p-irq-exports-20261012/commands.json,0,json,[4].argv[6],-m
+p-irq-exports-20261012/commands.json,0,json,[4].argv[7],2048
+p-irq-exports-20261012/commands.json,0,json,[4].argv[8],-kernel
+p-irq-exports-20261012/commands.json,0,json,[4].argv[9],.build/p-irq-export-native/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/commands.json,0,json,[4].argv[10],-initrd
+p-irq-exports-20261012/commands.json,0,json,[4].argv[11],/workspaces/repository/.build/p-irq-exports/family/native-initramfs.gz
+p-irq-exports-20261012/commands.json,0,json,[4].argv[12],-append
+p-irq-exports-20261012/commands.json,0,json,[4].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init p_irq_region_native
+p-irq-exports-20261012/commands.json,0,json,[4].argv[14],-nographic
+p-irq-exports-20261012/commands.json,0,json,[4].argv[15],-no-reboot
+p-irq-exports-20261012/commands.json,0,json,[5].label,bpf-kvm
+p-irq-exports-20261012/commands.json,0,json,[5].argv.length,16
+p-irq-exports-20261012/commands.json,0,json,[5].argv[0],qemu-system-x86_64
+p-irq-exports-20261012/commands.json,0,json,[5].argv[1],-enable-kvm
+p-irq-exports-20261012/commands.json,0,json,[5].argv[2],-cpu
+p-irq-exports-20261012/commands.json,0,json,[5].argv[3],host
+p-irq-exports-20261012/commands.json,0,json,[5].argv[4],-smp
+p-irq-exports-20261012/commands.json,0,json,[5].argv[5],4
+p-irq-exports-20261012/commands.json,0,json,[5].argv[6],-m
+p-irq-exports-20261012/commands.json,0,json,[5].argv[7],2048
+p-irq-exports-20261012/commands.json,0,json,[5].argv[8],-kernel
+p-irq-exports-20261012/commands.json,0,json,[5].argv[9],.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/commands.json,0,json,[5].argv[10],-initrd
+p-irq-exports-20261012/commands.json,0,json,[5].argv[11],/workspaces/repository/.build/p-irq-exports/family/bpf-initramfs.gz
+p-irq-exports-20261012/commands.json,0,json,[5].argv[12],-append
+p-irq-exports-20261012/commands.json,0,json,[5].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-irq-exports-20261012/commands.json,0,json,[5].argv[14],-nographic
+p-irq-exports-20261012/commands.json,0,json,[5].argv[15],-no-reboot
+p-irq-exports-20261012/commands.json,0,json,[6].label,missing-irq-restore-driver
+p-irq-exports-20261012/commands.json,0,json,[6].argv.length,12
+p-irq-exports-20261012/commands.json,0,json,[6].argv[0],clang-18
+p-irq-exports-20261012/commands.json,0,json,[6].argv[1],-target
+p-irq-exports-20261012/commands.json,0,json,[6].argv[2],x86_64-linux-gnu
+p-irq-exports-20261012/commands.json,0,json,[6].argv[3],-O2
+p-irq-exports-20261012/commands.json,0,json,[6].argv[4],-g
+p-irq-exports-20261012/commands.json,0,json,[6].argv[5],-DIRQ_EXPORT_MISSING_RESTORE
+p-irq-exports-20261012/commands.json,0,json,[6].argv[6],-DIRQ_EXPORT_DRIVER
+p-irq-exports-20261012/commands.json,0,json,[6].argv[7],-emit-llvm
+p-irq-exports-20261012/commands.json,0,json,[6].argv[8],-c
+p-irq-exports-20261012/commands.json,0,json,[6].argv[9],/workspaces/repository/experiments/p-inline-asm/irq_region_driver.c
+p-irq-exports-20261012/commands.json,0,json,[6].argv[10],-o
+p-irq-exports-20261012/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/p-irq-exports/family/missing-irq-restore.bc
+p-irq-exports-20261012/commands.json,0,json,[7].label,missing-irq-restore-lift
+p-irq-exports-20261012/commands.json,0,json,[7].argv.length,7
+p-irq-exports-20261012/commands.json,0,json,[7].argv[0],opt-18
+p-irq-exports-20261012/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-protected-call/bindings.so
+p-irq-exports-20261012/commands.json,0,json,[7].argv[2],-load-pass-plugin=/workspaces/repository/.build/p-irq-exports/assembly.so
+p-irq-exports-20261012/commands.json,0,json,[7].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-exports-20261012/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/p-irq-exports/family/missing-irq-restore.bc
+p-irq-exports-20261012/commands.json,0,json,[7].argv[5],-o
+p-irq-exports-20261012/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/p-irq-exports/family/missing-irq-restore-lifted.bc
+p-irq-exports-20261012/commands.json,0,json,[8].label,missing-irq-restore-codegen
+p-irq-exports-20261012/commands.json,0,json,[8].argv.length,7
+p-irq-exports-20261012/commands.json,0,json,[8].argv[0],llc-18
+p-irq-exports-20261012/commands.json,0,json,[8].argv[1],-mtriple=bpf
+p-irq-exports-20261012/commands.json,0,json,[8].argv[2],-mcpu=v3
+p-irq-exports-20261012/commands.json,0,json,[8].argv[3],-filetype=obj
+p-irq-exports-20261012/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/p-irq-exports/family/missing-irq-restore-lifted.bc
+p-irq-exports-20261012/commands.json,0,json,[8].argv[5],-o
+p-irq-exports-20261012/commands.json,0,json,[8].argv[6],/workspaces/repository/.build/p-irq-exports/family/missing-irq-restore.o
+p-irq-exports-20261012/commands.json,0,json,[9].label,admission-missing-irq-restore-kvm
+p-irq-exports-20261012/commands.json,0,json,[9].argv.length,16
+p-irq-exports-20261012/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+p-irq-exports-20261012/commands.json,0,json,[9].argv[1],-enable-kvm
+p-irq-exports-20261012/commands.json,0,json,[9].argv[2],-cpu
+p-irq-exports-20261012/commands.json,0,json,[9].argv[3],host
+p-irq-exports-20261012/commands.json,0,json,[9].argv[4],-smp
+p-irq-exports-20261012/commands.json,0,json,[9].argv[5],4
+p-irq-exports-20261012/commands.json,0,json,[9].argv[6],-m
+p-irq-exports-20261012/commands.json,0,json,[9].argv[7],2048
+p-irq-exports-20261012/commands.json,0,json,[9].argv[8],-kernel
+p-irq-exports-20261012/commands.json,0,json,[9].argv[9],/workspaces/repository/.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/commands.json,0,json,[9].argv[10],-initrd
+p-irq-exports-20261012/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/p-irq-exports/family/admission-missing-irq-restore-initramfs.gz
+p-irq-exports-20261012/commands.json,0,json,[9].argv[12],-append
+p-irq-exports-20261012/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-irq-exports-20261012/commands.json,0,json,[9].argv[14],-nographic
+p-irq-exports-20261012/commands.json,0,json,[9].argv[15],-no-reboot
+p-irq-exports-20261012/compiler-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-irq-exports-20261012/compiler-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+p-irq-exports-20261012/compiler-version.txt,3,observation,text,Thread model: posix
+p-irq-exports-20261012/compiler-version.txt,4,observation,text,InstalledDir: /usr/bin
+p-irq-exports-20261012/native-build-command.json,0,json,argv.length,8
+p-irq-exports-20261012/native-build-command.json,0,json,argv[0],make
+p-irq-exports-20261012/native-build-command.json,0,json,argv[1],-C
+p-irq-exports-20261012/native-build-command.json,0,json,argv[2],/workspaces/repository/.build/p-user-window-20261011/source
+p-irq-exports-20261012/native-build-command.json,0,json,argv[3],O=/workspaces/repository/.build/p-irq-export-native/image
+p-irq-exports-20261012/native-build-command.json,0,json,argv[4],LLVM=-18
+p-irq-exports-20261012/native-build-command.json,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-irq-exports-20261012/native-build-command.json,0,json,argv[6],-j4
+p-irq-exports-20261012/native-build-command.json,0,json,argv[7],bzImage
+p-irq-exports-20261012/native-build-command.json,0,json,private_cache,/workspaces/repository/.build/p-l1-image-852c2c8c4/image
+p-irq-exports-20261012/native-build-command.json,0,json,copied_files,4000
+p-irq-exports-20261012/native-build-command.json,0,json,copied_bytes,258513498
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files.length,43
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[0],.tmp_vmlinux2
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[1],.tmp_vmlinux1
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[2],.tmp_vmlinux0.syms
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[3],.vmlinux.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[4],.tmp_vmlinux2.kallsyms.S
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[5],.vmlinux.unstripped.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[6],.vmlinux.export.c
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[7],.tmp_vmlinux.nm-sort
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[8],vmlinux.unstripped
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[9],.vmlinux.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[10],.vmlinux.symvers.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[11],..vmlinux.export.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[12],vmlinux.a
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[13],.tmp_vmlinux1.BTF_ids
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[14],.tmp_vmlinux1.syms
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[15],System.map
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[16],vmlinux
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[17],.tmp_vmlinux1.kallsyms.S
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[18],.tmp_vmlinux1.btf.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[19],.tmp_vmlinux2.kallsyms.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[20],.tmp_vmlinux1.kallsyms.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[21],vmlinux.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[22],.tmp_vmlinux0.kallsyms.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[23],.vmlinux.export.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[24],.vmlinux.a.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[25],vmlinux.symvers
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[26],.tmp_vmlinux2.syms
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[27],.tmp_vmlinux0.kallsyms.S
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[28],arch/x86/kernel/vmlinux.lds
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[29],arch/x86/kernel/.vmlinux.lds.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[30],arch/x86_64/boot/bzImage
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[31],kernel/bpf/btf_relocate.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[32],kernel/bpf/.btf_iter.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[33],kernel/bpf/btf.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[34],kernel/bpf/.btf.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[35],kernel/bpf/sysfs_btf.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[36],kernel/bpf/check_btf.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[37],kernel/bpf/.sysfs_btf.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[38],kernel/bpf/btf_iter.o
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[39],kernel/bpf/.btf_relocate.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[40],kernel/bpf/.check_btf.o.cmd
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[41],include/config/PAHOLE_HAS_BTF_TAG
+p-irq-exports-20261012/native-build-command.json,0,json,excluded_files[42],include/config/DEBUG_INFO_BTF
+p-irq-exports-20261012/native-build-command.json,0,json,source_Makefile_before_sha256,755b9985b1fc6a524a101b6e2e7c515b7987b14a851754e2942d68eda613bdbc
+p-irq-exports-20261012/native-build-command.json,0,json,source_Makefile_used_sha256,a377945b15c80687899372175805395d2dfc02e9adde4891ccfc79a808f5bb79
+p-irq-exports-20261012/native-build-command.json,0,json,oracle_sha256,8c2b630a69801445abdc9ccfee33bc34f459d7a84ead279b6aea380793fca3b5
+p-irq-exports-20261012/native-build-command.json,0,json,returncode,0
+p-irq-exports-20261012/native-build-command.json,0,json,image_sha256,7b1fbc8a33723e7b24fd0f47e9356f278a41e7c5ff0282ec98ef3937afb31950
+p-irq-exports-20261012/native-build-command.json,0,json,image_bytes,2876416
+p-irq-exports-20261012/native-build-command.json,0,json,Makefile_restored,true
+p-irq-exports-20261012/native-build-command.json,0,json,oracle_restored,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv.length,8
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[0],make
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[1],-C
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[2],/workspaces/repository/.build/p-user-window-20261011/source
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[3],O=/workspaces/repository/.build/p-irq-export-native/image
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[4],LLVM=-18
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[6],-j4
+p-irq-exports-20261012/native-build-final-command.json,0,json,argv[7],bzImage
+p-irq-exports-20261012/native-build-final-command.json,0,json,source_variant,ordinary unsigned long pointer and private flag slots
+p-irq-exports-20261012/native-build-final-command.json,0,json,family_source_sha256,2b69d39bacc276b62b4477a0df41230e364d9d8a37e5b149888c1d766c0ee51f
+p-irq-exports-20261012/native-build-final-command.json,0,json,oracle_source_sha256,c3ef01301532ebc864154b7f9d470367c9b9827820ce4bbccf953eb710d258e4
+p-irq-exports-20261012/native-build-final-command.json,0,json,supersedes_build,native-build-command.json; prior image never handed off for execution
+p-irq-exports-20261012/native-build-final-command.json,0,json,returncode,0
+p-irq-exports-20261012/native-build-final-command.json,0,json,image_sha256,4ef2b1abc0e4da518797b7904826a3bd75d63c6a4934841dbd0cb53628e287c6
+p-irq-exports-20261012/native-build-final-command.json,0,json,image_bytes,2876416
+p-irq-exports-20261012/native-build-final-command.json,0,json,Makefile_restored,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,oracle_restored,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,Makefile_matches_original,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,oracle_matches_original,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,config_equal_private_cache,true
+p-irq-exports-20261012/native-build-final-command.json,0,json,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-irq-exports-20261012/native-build-final-command.json,0,json,image_path,/workspaces/repository/.build/p-irq-export-native/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/native-build-final-command.json,0,json,config_delta,none versus private fixture-free cache; optional builtin IRQ oracle is the source/Makefile delta
+p-irq-exports-20261012/native-build-final-command.json,0,json,build_version,"#define UTS_MACHINE		""x86_64""
+#define LINUX_COMPILE_BY	""root""
+#define LINUX_COMPILE_HOST	""coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv""
+#define LINUX_COMPILER		""Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3""
+"
+p-irq-exports-20261012/native-build-final-command.json,0,json,oracle_object_sha256,ef835094c89aedd4deadb1abdf61e4569179ce0016216ab9d22ddd80c4166597
+p-irq-exports-20261012/native-kernel-build.log,14662,repeated_observation,occurrences,36
+p-irq-exports-20261012/native-kernel-build.log,14662,repeated_observation,last_source_line,18122
+p-irq-exports-20261012/native-kernel-build.log,13726,observation,text,CC      arch/x86/boot/compressed/error.o
+p-irq-exports-20261012/native-kernel-build.log,14662,observation,text,In file included from /workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c:7:
+p-irq-exports-20261012/native-kernel-build.log,15293,observation,text,/workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c:7:
+p-irq-exports-20261012/native-kernel-build.log,15391,observation,text,"571 |         EXTEND_CLASS_COND(_name, _eIn file included from x/workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.ct:,7 :"
+p-irq-exports-20261012/native-kernel-build.log,15534,observation,text,88 | class_rwsem_iniIn file included from t/workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c_:c7on:
+p-irq-exports-20261012/native-kernel-build.log,17882,observation,text,294 | static __always_inline class_##_name##_t class_##_name##ext##_constructIn file included from o/workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c:r7:
+p-irq-exports-20261012/native-kernel-build.log,17966,observation,text,168 | # define __aIn file included from c/workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.cq:u7:
+p-irq-exports-20261012/native-kernel-build.log,18009,observation,text,/workspaces/repository/.build/p-user-window-20261011/source/include/linux/cleanup.h:500:42: In file included from note: /workspaces/repository/.build/p-user-window-20261011/source/arch/x86/boot/compressed/error.c:expanded from macro '\
+p-irq-exports-20261012/native-kernel-build.log,24179,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#13)
+p-irq-exports-20261012/native-kernel-final-build.log,3095,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#14)
+p-irq-exports-20261012/native-kernel.log,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Mon Oct 12 03:37:13 UTC 2026"
+p-irq-exports-20261012/native-kernel.log,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-irq-exports-20261012/native-kernel.log,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-irq-exports-20261012/original-commands.json,0,json,.length,8
+p-irq-exports-20261012/original-commands.json,0,json,[0].length,4
+p-irq-exports-20261012/original-commands.json,0,json,[0][0],llvm-dis-18
+p-irq-exports-20261012/original-commands.json,0,json,[0][1],.build/p-irq-exports/originals/8881.bc
+p-irq-exports-20261012/original-commands.json,0,json,[0][2],-o
+p-irq-exports-20261012/original-commands.json,0,json,[0][3],results/p-irq-exports-20261012/8881-source.ll
+p-irq-exports-20261012/original-commands.json,0,json,[1].length,7
+p-irq-exports-20261012/original-commands.json,0,json,[1][0],opt-18
+p-irq-exports-20261012/original-commands.json,0,json,[1][1],-load-pass-plugin=.build/p-protected-call/bindings.so
+p-irq-exports-20261012/original-commands.json,0,json,[1][2],-load-pass-plugin=.build/p-irq-exports/assembly.so
+p-irq-exports-20261012/original-commands.json,0,json,[1][3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-exports-20261012/original-commands.json,0,json,[1][4],.build/p-irq-exports/originals/8881.bc
+p-irq-exports-20261012/original-commands.json,0,json,[1][5],-o
+p-irq-exports-20261012/original-commands.json,0,json,[1][6],.build/p-irq-exports/originals/8881-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[2].length,4
+p-irq-exports-20261012/original-commands.json,0,json,[2][0],llvm-dis-18
+p-irq-exports-20261012/original-commands.json,0,json,[2][1],.build/p-irq-exports/originals/8881-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[2][2],-o
+p-irq-exports-20261012/original-commands.json,0,json,[2][3],results/p-irq-exports-20261012/8881-lifted.ll
+p-irq-exports-20261012/original-commands.json,0,json,[3].length,7
+p-irq-exports-20261012/original-commands.json,0,json,[3][0],llc-18
+p-irq-exports-20261012/original-commands.json,0,json,[3][1],-mtriple=bpf
+p-irq-exports-20261012/original-commands.json,0,json,[3][2],-mcpu=v3
+p-irq-exports-20261012/original-commands.json,0,json,[3][3],-filetype=obj
+p-irq-exports-20261012/original-commands.json,0,json,[3][4],.build/p-irq-exports/originals/8881-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[3][5],-o
+p-irq-exports-20261012/original-commands.json,0,json,[3][6],.build/p-irq-exports/originals/8881.o
+p-irq-exports-20261012/original-commands.json,0,json,[4].length,4
+p-irq-exports-20261012/original-commands.json,0,json,[4][0],llvm-dis-18
+p-irq-exports-20261012/original-commands.json,0,json,[4][1],.build/p-irq-exports/originals/8882.bc
+p-irq-exports-20261012/original-commands.json,0,json,[4][2],-o
+p-irq-exports-20261012/original-commands.json,0,json,[4][3],results/p-irq-exports-20261012/8882-source.ll
+p-irq-exports-20261012/original-commands.json,0,json,[5].length,7
+p-irq-exports-20261012/original-commands.json,0,json,[5][0],opt-18
+p-irq-exports-20261012/original-commands.json,0,json,[5][1],-load-pass-plugin=.build/p-protected-call/bindings.so
+p-irq-exports-20261012/original-commands.json,0,json,[5][2],-load-pass-plugin=.build/p-irq-exports/assembly.so
+p-irq-exports-20261012/original-commands.json,0,json,[5][3],"-passes=ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"
+p-irq-exports-20261012/original-commands.json,0,json,[5][4],.build/p-irq-exports/originals/8882.bc
+p-irq-exports-20261012/original-commands.json,0,json,[5][5],-o
+p-irq-exports-20261012/original-commands.json,0,json,[5][6],.build/p-irq-exports/originals/8882-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[6].length,4
+p-irq-exports-20261012/original-commands.json,0,json,[6][0],llvm-dis-18
+p-irq-exports-20261012/original-commands.json,0,json,[6][1],.build/p-irq-exports/originals/8882-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[6][2],-o
+p-irq-exports-20261012/original-commands.json,0,json,[6][3],results/p-irq-exports-20261012/8882-lifted.ll
+p-irq-exports-20261012/original-commands.json,0,json,[7].length,7
+p-irq-exports-20261012/original-commands.json,0,json,[7][0],llc-18
+p-irq-exports-20261012/original-commands.json,0,json,[7][1],-mtriple=bpf
+p-irq-exports-20261012/original-commands.json,0,json,[7][2],-mcpu=v3
+p-irq-exports-20261012/original-commands.json,0,json,[7][3],-filetype=obj
+p-irq-exports-20261012/original-commands.json,0,json,[7][4],.build/p-irq-exports/originals/8882-lifted.bc
+p-irq-exports-20261012/original-commands.json,0,json,[7][5],-o
+p-irq-exports-20261012/original-commands.json,0,json,[7][6],.build/p-irq-exports/originals/8882.o
+p-irq-exports-20261012/summary.json,0,json,paired_cases,1024
+p-irq-exports-20261012/summary.json,0,json,differences,0
+p-irq-exports-20261012/summary.json,0,json,family,irq-regions
+p-irq-exports-20261012/summary.json,0,json,comparison,paired output values
+p-irq-exports-20261012/summary.json,0,json,inline_call_alternatives,false
+p-irq-exports-20261012/summary.json,0,json,late_memory,false
+p-irq-exports-20261012/summary.json,0,json,following_alignment,false
+p-irq-exports-20261012/summary.json,0,json,atomic_witness,false
+p-irq-exports-20261012/summary.json,0,json,plain_offsets,false
+p-irq-exports-20261012/summary.json,0,json,instructions.length,3
+p-irq-exports-20261012/summary.json,0,json,instructions[0],PUSHF64
+p-irq-exports-20261012/summary.json,0,json,instructions[1],CLI
+p-irq-exports-20261012/summary.json,0,json,instructions[2],STI
+p-irq-exports-20261012/summary.json,0,json,canonical_stock_load,false
+p-irq-exports-20261012/summary.json,0,json,stock_load,true
+p-irq-exports-20261012/summary.json,0,json,admission_btf,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/vmlinux
+p-irq-exports-20261012/summary.json,0,json,admission_image,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/summary.json,0,json,execution_image,/workspaces/repository/.build/p-l1-image-852c2c8c4/image/arch/x86/boot/bzImage
+p-irq-exports-20261012/summary.json,0,json,verifier,Linux L1
+p-irq-exports-20261012/summary.json,0,json,irq_exports,true
+p-irq-exports-20261012/summary.json,0,json,native_oracle,original local and nested IRQ source family built into separate native Linux guest
+p-irq-exports-20261012/summary.json,0,json,observables,IF before/disabled/restored; unchanged outer entry IF; complete XOR data; 512 initially enabled and 512 nested initially disabled regions; arithmetic flags are caller-clobbered
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,regular_files,58
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,member_bytes,2798624
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..log,32
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..ll,5
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..o,2
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..json,5
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..c,4
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..used,2
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..before,1
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,extensions..sha256,1
+p-irq-exports-20261012.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
