@@ -47,3 +47,13 @@ round 4 inventory,selected_rows,2332
 round 4 inventory,candidate_files,4664
 round 4 inventory,candidate_allocated_bytes,506765312
 round 4 inventory,linking,pending publication
+round 4 outcome,linked,4664
+round 4 outcome,already_linked,0
+round 4 outcome,missing_blob,0
+round 4 outcome,invalid_blob,0
+round 4 outcome,released_bytes,487661568
+round 4 outcome,decoded_link_readbacks,4664
+round 4 outcome,after_used_percent,83.14108951001023
+four disjoint subsets,selected_rows,15770
+four disjoint subsets,linked_inputs,31540
+four disjoint subsets,net_reclaimed_bytes,5659246592
