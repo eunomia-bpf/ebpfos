@@ -147,5 +147,5 @@
       "reason": "linked assembly: typed CPU/context storage binding required"
     }
   ],
-  "note": "Pushed rules `f386a3a0650e`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T002758326639Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
+  "note": "Pushed rules `1a5acc105789`; [scoped evidence/CSV](../../docs/history/wk-runs/wk-hubs-20261012T004257742890Z.md). Full batch continues; four CPUs/4 GiB, unchanged limits."
 }
