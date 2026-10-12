@@ -31,15 +31,19 @@ complete trace. 4,466 separate-native LCM records and guards match. DMA's
 sentinel-array extent/publication remains the outstanding measured regression;
 next containing WK measurement pending, annotations +0 / total 1.
 
-Latest completed WK `210138Z`: **17,643 compiled / 3,002 own-body admitted /
-2,776 closure-complete**; sixteen own-body losses versus `175901Z`, without
-per-rule attribution. Regressions take priority. [Cursor-mask repair/CSV](bitmap-cpu-regressions-20261012.md)
+Latest completed WK `235356Z`: **17,650 compiled / 3,015 own-body admitted /
+2,782 closure-complete**; +7/+13/+6 and no new losses versus `210138Z`, across
+changed compiler/image context. [Named readback/CSV](wk-235356-readback-20261012.md)
+confirms `llc_count_cores` newly admits and closes; `gcd`, `int_sqrt` and
+`account_system_time` remain admitted and closed. DMA and both remote CPU
+regressions persist; `lcm` still returns ENOSPC in this pre-retry run.
+Regressions take priority. [Cursor-mask repair/CSV](bitmap-cpu-regressions-20261012.md)
 newly admits ten original CPU-scan bodies in a focused same-image KVM pair;
 full loads improve 2 to 12 of 14, and 2,048 separate-native traces match.
 DMA's real-callee complexity remains open; the later log-capacity check above resolves `lcm`'s unmeasured context.
-The earlier core-count repair and two other bitmap roots already admit in
-this focused context. Next containing full WK measurement pending; active
-`235356Z` adopted the fixture-free image before this new patch. Annotation
+The earlier core-count repair is now confirmed by WK as described above.
+The ten later cursor-mask repairs and the log retry await a containing full
+measurement; `235356Z` started before those patches. Annotation
 total 1, added 0. Historical `175901Z` results below retain their original scope.
 
 | Rule | Functions newly admitted | Differential test |

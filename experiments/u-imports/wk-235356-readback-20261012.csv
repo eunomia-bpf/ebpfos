@@ -1,0 +1,21 @@
+function,id,old_own,new_own,old_closed,new_closed,stage,errno,diagnostic,load_diagnostic
+ZSTD_checkContinuity,15697,False,True,False,True,load,22,,
+ZSTD_insertBlock,15631,False,True,False,True,load,22,,
+account_system_time,4685,True,True,True,True,load,22,,
+acpi_get_resource_memory,16144,False,True,False,True,load,22,,
+cppc_perf_ctrs_in_pcc,17399,False,True,False,False,load,22,,math between map_value pointer and register with unbounded min value is not allowed
+dma_get_required_mask,6063,False,False,False,False,load,28,The sequence of 8193 jumps is too complex.,The sequence of 8193 jumps is too complex.
+eprobe_dyn_event_match,7914,False,True,False,False,load,22,,infinite loop detected at insn 224
+gcd,15420,True,True,True,True,load,22,,
+get_total_entries,7291,False,True,False,True,load,22,,
+init_cea_offsets,2542,False,False,False,False,load,22,math between map_value pointer and register with unbounded min value is not allowed,math between map_value pointer and register with unbounded min value is not allowed
+int_sqrt,15426,True,True,True,True,load,22,,
+lcm,15422,False,False,False,False,load,28,,
+llc_count_cores,3543,False,True,False,True,load,22,,
+match_hex,15102,False,True,False,False,load,22,,invalid variable-offset write to stack R5 var_off=(0x0; 0xffffffffffffffff) off=0 size=1
+match_int,15101,False,True,False,False,load,22,,invalid variable-offset write to stack R5 var_off=(0x0; 0xffffffffffffffff) off=0 size=1
+match_octal,15099,False,True,False,False,load,22,,invalid variable-offset write to stack R5 var_off=(0x0; 0xffffffffffffffff) off=0 size=1
+match_u64,15095,False,True,False,False,load,28,,The sequence of 8193 jumps is too complex.
+match_uint,15094,False,True,False,False,load,28,,The sequence of 8193 jumps is too complex.
+nr_processes,2725,False,False,False,False,load,22,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_output_sample_regs,10539,False,True,False,False,load,28,,R1 invalid mem access 'mem_or_null'
