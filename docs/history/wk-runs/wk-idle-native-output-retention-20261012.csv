@@ -16,3 +16,10 @@ retained,/workspaces/repository/.build/p-idtr-20261012/image/.config,sha256,758a
 retained,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,sha256,51f0cf8811216ed33a240076079596237e506f67752bef25a304360b3b7b5d2c
 retained,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,sha256,2cffa37004034ee9a6616682550743ec0af061af34ca0c3ba19150d71773997a
 retained,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,sha256,607b30ec17229bb61eed18a165dbfc9c1c40badf8df44a4d37d3c90f427a1fc9
+outcome,,removed_files,9638
+outcome,,removed_allocated_bytes,1610829824
+outcome,,retained_asset_hashes_unchanged,True
+outcome,,active_references_before_removal,0
+outcome,,disk_used_percent,85.27947055934112
+outcome,,compiler_calls,0
+outcome,,kvm_calls,0
