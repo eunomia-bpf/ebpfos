@@ -1,0 +1,27 @@
+scope,item,value,detail
+host,source_forms,54,54 source/operand forms; new pointer fallback and exact duplicate address cases
+host,compatibility_assertions,558,existing local effects C++ assertions; not558 distinct programs
+regression,canonical_functions_extracted,1,account_system_index_time id4681 only
+regression,prior_compiler,assembly-requirements,segmented ADD64mr; typed CPU/context storage binding required
+regression,repaired_compiler,compiled,original signed index retained
+regression,compiled_recoveries,1,focused pair; next WK containing measurement pending
+regression,own_body_admission_gains,0,actual load rejects unbounded signed CPU index
+kvm,core_processed,17,fixture-free537 image; load only; unbounded min value
+kvm,core_entry_body_instructions,24,no independent global body admission
+kvm,private_family_processed,156,five total/peak states; original source zero-index branch
+kvm,unchecked_processed,85,variable percpu_ptr_ access var_off=(0x0;0x38) disallowed; never executed
+differential,records,1024,same input/output/return bytes versus separately booted native Linux
+differential,cpus,4,same input/output/return bytes versus separately booted native Linux
+differential,updates,512,same input/output/return bytes versus separately booted native Linux
+differential,skipped_nonzero_indices,512,same input/output/return bytes versus separately booted native Linux
+differential,zero_results,64,same input/output/return bytes versus separately booted native Linux
+differential,wrapping_additions,144,same input/output/return bytes versus separately booted native Linux
+differential,differences,0,same input/output/return bytes versus separately booted native Linux
+identity,private_image,8a43f55e115292eb409f54402961660538baea37f7d2c7319299bfd3dcd5ad69,SHA-256; images reused in place
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256; images reused in place
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256; images reused in place
+identity,fixture,93dcae7e525d7dc8b109a6516bfa9bbf63c716b4441fe0957618eb13e5406424,SHA-256; images reused in place
+final_object,core,0bc227e98336b8c12c44cfba0818388540c40e28e3a410ce00092eb8490e2d6e,byte-identical to actual KVM object
+final_object,checked,93dcae7e525d7dc8b109a6516bfa9bbf63c716b4441fe0957618eb13e5406424,byte-identical to actual KVM object
+final_object,unchecked,9759f64399efee8e5197b0a06e5d60ed99329f43b904b4a614b96fd62112a5b2,byte-identical to actual KVM object
+annotations,added,0,manual product annotation total1

@@ -406,6 +406,17 @@ field span or pointer lifetime. The original cache body compiles but its real
 slow-path callee is missing from the standalone load, so its own admission
 remains unmeasured. Initial products and rejection logs remain compressed.
 
+[Indexed arithmetic regression/CSV](../../experiments/u-imports/indexed-cpu-arithmetic-20261012.md)
+finds the same split in GS RMW: finite source-choice lowering existed, but
+the pointer fallback refused a bound original global. Reusing the store's
+constant-payload/variable-operand rule restores compilation without certifying
+the index. The real original still rejects signed unbounded CPU arithmetic;
+the source-guarded private family matches 1,024 separate-native records, while
+its unchecked variant rejects and never executes. Identical pure GEPs in
+read/write constraints may bind before CSE; different offsets or separate
+volatile loads cannot share that equality. Keep a compilation recovery
+separate from own-body admission and call-graph closure.
+
 ### A constructor store is not a publication proof, 2026-10-12
 
 [Normal-return analysis and CSV](../../experiments/u-imports/constructor-postconditions-20261012.md)

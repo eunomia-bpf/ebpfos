@@ -66,3 +66,8 @@ annotations,added,0,manual product annotation total1; explicit host-only argumen
 identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
 identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
 identity,fixture,ced736f6e62fc6813eec358185875551a66e202c342343c352c3470f9779c853,SHA-256
+wk_containing,revision,1c60a5f0ffb5,contains15a39fb5e; no isolated attribution
+wk_containing,selected_hub_delta,0/0/0,matched image/BTF and selected population
+wk_containing,required_units_emitted,13,13 real required units;5 own bodies;4 recorded closures
+wk_containing,diagnostic_changes,0,zone/ring nullable-pointer refusals unchanged
+wk_containing,image,9534c876d19e1576a0aaec17a153b7ee8ded0d156b170ea121e9138b3f75ec73,SHA-256

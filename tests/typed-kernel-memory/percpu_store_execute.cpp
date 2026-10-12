@@ -80,6 +80,16 @@ int main(int argc,char **argv) {
     for(unsigned n=0;n<256;++n) {
       alignas(8) unsigned char io[64];
       for(unsigned j=0;j<64;++j)io[j]=static_cast<unsigned char>(j*17+n*13+cpu*19);
+#ifdef INDEXED_ARITHMETIC_CONTROL
+      uint64_t indexedBefore,indexedFull;
+      memcpy(&indexedBefore,io,8);indexedBefore=(indexedBefore&~7ULL)|(n&1);
+      if((n&31)<3) {
+        indexedBefore=(n&31)==1 ? 1 : 0;
+        indexedFull=(n&31)==0 ? 0 : (n&31)==1 ? ~0ULL : 0x8000000000000000ULL;
+        memcpy(io+16,&indexedFull,8);
+      }
+      memcpy(io,&indexedBefore,8);
+#endif
 #ifdef FINITE_CHOICE_CONTROL
       if((n&31)<3) {
         uint64_t before=(n&31)==0 ? 0 : (n&31)==1 ? 1 : 3;
@@ -110,7 +120,13 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef INDEXED_STORE_CONTROL
+#ifdef INDEXED_ARITHMETIC_CONTROL
+      uint64_t before,full;memcpy(&before,io,8);memcpy(&full,io+16,8);
+      bool updated=!(before&7);
+      if(updated)full+=before^full;
+      memcpy(expected+16,&full,8);
+      unsigned expectedAnswer=static_cast<unsigned>(full)^(updated&&full==0);
+#elif defined(INDEXED_STORE_CONTROL)
       uint64_t before,full;memcpy(&before,io,8);memcpy(&full,io+16,8);
       if(!(before&7)) {
         uint64_t value=before^full;

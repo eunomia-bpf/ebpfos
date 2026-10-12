@@ -42,8 +42,17 @@ inline bool lowerGsLocalArithmetic(CallBase &call) {
         if (!value->getType()->isPointerTy() || !type ||
             (!type->isIntegerTy(8) && !type->isIntegerTy(16) &&
              !type->isIntegerTy(32) && !type->isIntegerTy(64)) ||
-            (memory && memory->stripPointerCasts() != value->stripPointerCasts()) ||
             (bits && bits != type->getIntegerBitWidth())) return false;
+        Value *current=value->stripPointerCasts();
+        Value *previous=memory ? memory->stripPointerCasts():nullptr;
+        auto *currentGep=dyn_cast<GetElementPtrInst>(current);
+        auto *previousGep=dyn_cast_or_null<GetElementPtrInst>(previous);
+        // The read and write constraints can contain duplicate pure address
+        // calculations before CSE. Exact GEP operands/flags prove equality;
+        // distinct loads, calls or merely aliasing objects do not.
+        bool same=!previous || previous==current ||
+            (currentGep && previousGep && currentGep->isIdenticalTo(previousGep));
+        if (!same)return false;
         memory = value; bits = type->getIntegerBitWidth(); operand.text = "(%r11)";
       } else {
         bool immediate = constraint.Codes.size() == 1 &&

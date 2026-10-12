@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL) || defined(GS_COMPARE_CONTROL) || defined(INDEXED_STORE_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL) || defined(FINITE_CHOICE_CONTROL) || defined(GS_COMPARE_CONTROL) || defined(INDEXED_STORE_CONTROL) || defined(INDEXED_ARITHMETIC_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,19 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef INDEXED_STORE_CONTROL
+#ifdef INDEXED_ARITHMETIC_CONTROL
+  unsigned long index=io->input.before & 7;
+  unsigned long amount=io->input.before ^ io->input.full;
+  unsigned char zero=0;
+#ifndef UNCHECKED_INDEXED_ARITHMETIC_CONTROL
+  if (!index)
+#endif
+  {
+    asm volatile("addq %2,%%gs:%0":
+        "=m"(*(&ebpfos_percpu_store_sample.full+index)),"=@ccz"(zero):
+        "re"(amount),"m"(*(&ebpfos_percpu_store_sample.full+index)));
+  }
+#elif defined(INDEXED_STORE_CONTROL)
   unsigned long index=io->input.before & 7;
   unsigned long value=io->input.before ^ io->input.full;
   if (!index) {
@@ -146,7 +158,7 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
 #ifdef GS_COMPARE_CONTROL
   return old8 ^ ((unsigned)old16<<16) ^ old32 ^ (unsigned)old64 ^
       (unsigned)(old64>>32) ^ (ok8 | (unsigned)ok16<<1 | (unsigned)ok32<<2 | (unsigned)ok64<<3);
-#elif defined(FINITE_CHOICE_CONTROL)
+#elif defined(FINITE_CHOICE_CONTROL) || defined(INDEXED_ARITHMETIC_CONTROL)
   return (unsigned)io->output.full ^ zero;
 #elif defined(XADD_CONTROL)
   return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32)

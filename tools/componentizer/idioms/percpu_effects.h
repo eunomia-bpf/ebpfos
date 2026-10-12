@@ -381,11 +381,16 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
                                   Value *amount,StringRef operation,unsigned flag) {
   auto *module=source.getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field) {
-    auto operand=cpuPointerOperand(address,module->getDataLayout());
+  auto pointerArithmetic=[&]() -> Value * {
     unsigned id=koperation_data::descriptorId(*module,"percpu_area_"+operation.str()+std::to_string(bits));
-    if (!operand || !id || flag>2)return nullptr;
+    if (!id || flag>2)return nullptr;
     IRBuilder<> builder(&source);builder.SetCurrentDebugLocation(source.getDebugLoc());
+    // A variable original-global index is still an address expression. Reuse
+    // the original-layout area binding and keep every index in the operand;
+    // the stock CPU-selection proof and field access decide its legality.
+    // Only exact finite source choices need the dispatch below.
+    auto operand=cpuStorePointerOperand(builder,address,24);
+    if (!operand)return nullptr;
     auto *result=koperation_data::emitKoperation(builder,id,
         (uint64_t(flag)<<24)|operand->offset,
         {operand->root,builder.CreateZExtOrBitCast(amount,builder.getInt64Ty())},64,true,0,false,true);
@@ -394,7 +399,8 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
     return result;
-  }
+  };
+  if (!field)return pointerArithmetic();
   bool area=cpuAreaBound(*field->global);
   unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_":"percpu_")+operation.str()+std::to_string(bits));
   if (!id || field->last+cpuAreaNumber(*field->global,2)>(area?0xffffff:32767) || flag>2 ||
@@ -437,10 +443,10 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
   };
   auto choice=std::make_unique<Choice>();choice->offset=field->first;
   if (!field->indices.empty()) {
-    if (field->indices.size()!=1)return nullptr;
+    if (field->indices.size()!=1)return pointerArithmetic();
     auto [index,scale]=*field->indices.begin();
     choice=choose(index,scale);
-    if (!choice)return nullptr;
+    if (!choice)return pointerArithmetic();
   }
   exposeCpuSymbol(*field->global);
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;

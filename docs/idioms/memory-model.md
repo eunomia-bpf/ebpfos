@@ -68,7 +68,9 @@ do not establish a writer or caller obligation. The complete source reports
 1,178 argument candidates; every effective field fact remains nullable.
 The positive private-storage fixture matches 2,048 separate-native KVM records.
 Zone CPU allocation and ring construction/publication remain unresolved;
-original gains 0, annotations added 0 / total 1, WK acceptance pending.
+original gains 0, annotations added 0 / total 1. Containing WK1c60a5f0ffb5
+checks13 real units on9534c876d19e with fixed-hub delta0/0/0 and no diagnostic
+changes; zone/ring nullable rejections remain, without isolated attribution.
 
 ## Current decisive control
 

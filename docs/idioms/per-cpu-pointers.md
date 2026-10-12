@@ -92,3 +92,13 @@ condition admits the bounded test path; the compiler adds no condition.
 The original local-storage cache body now compiles, with its real slow-path
 callee still required before admission can be measured. Pointer lifetime,
 field nullability and the source's lock/counter invariants remain obligations.
+
+[Indexed original-global arithmetic](../../experiments/u-imports/indexed-cpu-arithmetic-20261012.md)
+uses the same displacement/variable-operand rule for scalar GS RMW when a
+finite address choice is unavailable. Exact duplicate GEP memory operands
+bind before CSE; different offsets and distinct loads do not. The lost
+`account_system_index_time` compilation is recovered, but the actual verifier
+still rejects its unbounded signed index. A source-guarded private GS addition
+matches 1,024 separate-native records; removing that source check rejects.
+CPU selection, field authority and source preemption/interrupt discipline
+remain independent obligations. Annotations added 0 / total 1.
