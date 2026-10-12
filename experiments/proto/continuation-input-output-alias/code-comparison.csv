@@ -1,0 +1,11 @@
+correct,negative,function,correct_bytes,negative_bytes,body_equal,elf_binding,elf_visibility
+101,201,parser_parent,840,840,0,1,0
+101,201,parser_child,1272,1272,1,1,0
+101,201,probe_read,368,368,1,1,0
+101,201,probe_store,432,432,1,1,0
+101,201,probe_call,240,240,1,1,0
+116,216,parser_parent,840,840,0,1,0
+116,216,parser_child,1272,1272,1,1,0
+116,216,probe_read,368,368,1,1,0
+116,216,probe_store,432,432,1,1,0
+116,216,probe_call,240,240,1,1,0

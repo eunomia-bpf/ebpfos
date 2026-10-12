@@ -543,8 +543,17 @@ versus 531/689 negative, with unchanged limits. Records use 72 caller plus
 are retained; names are assigned before descriptions in the final run.
 Typed input lifetime, aliasing, source faults, concurrent resumes and compiled
 re-entry remain open.
-Next compiler question: preserve source input/output aliasing across suspended
-caller/callee steps.
+The [input/output-alias prototype](../experiments/proto/continuation-input-output-alias/README.md)
+forwards the real parser output pointer across suspension. All 520 correct
+comparisons match separate native Linux, including 416 outputs in the input
+area and 200 overlapping actual reads. Safe redirection to a separate word
+also verifies and preserves all numeric returns/reads, but loses 416 requested
+outputs and full memory images. All 1,040 completions and 3,120 completed
+re-entries have zero unexpected errors. Stock work is 550/619 correct versus
+541/620 negative at unchanged limits; records remain 72+272 bytes. The first
+controller build failure and successful KVM attempt remain compressed.
+Next compiler question: retain a caller-local output object while its real
+callee suspends, then execute the caller's original load of that object.
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed

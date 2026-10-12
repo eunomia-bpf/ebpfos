@@ -1,0 +1,5 @@
+variant,cases,numeric_result_matches,output_matches,memory_image_matches,store_destination_matches,reads,stores,calls,source_entries,pending,maximum_pending,completed_entries,errors,raw
+101,260,260,260,260,260,7840,260,260,7840,7580,255,780,0,results/proto-continuation-input-output-alias-20261012-02
+116,260,260,260,260,260,7840,260,260,680,420,15,780,0,results/proto-continuation-input-output-alias-20261012-02
+201,260,260,52,52,52,7840,260,260,7840,7580,255,780,0,results/proto-continuation-input-output-alias-20261012-02
+216,260,260,52,52,52,7840,260,260,680,420,15,780,0,results/proto-continuation-input-output-alias-20261012-02

@@ -1,0 +1,3 @@
+attempt,native_rc,compiled_rc,cases,errors,diagnostic,raw
+1,not_run,not_run,0,not_measured,case generator misleading indentation; build rejected before execution,results/proto-continuation-input-output-alias-20261012-01
+2,0,0,1040,0,separate native and compiled KVM runs; full memory images and effect streams compared,results/proto-continuation-input-output-alias-20261012-02

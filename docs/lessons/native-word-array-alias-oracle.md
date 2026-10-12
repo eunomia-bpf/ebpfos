@@ -59,6 +59,19 @@ matched cases. Keep corrected-source evidence separate from older attempt logs;
 a note reporting a repair is not evidence that its revised fixture ran.
 This follows the [recovery analysis](../history/data/p-byte-regions-20261009.tar.gz.md).
 
+## Measured source-valid alias case (2026-10-12)
+
+The [suspended parser experiment](../../experiments/proto/continuation-input-output-alias/analysis.md)
+uses an array of live eight-byte word objects, initializes their word members,
+and places text through the character representation of the entire array.
+The native parser writes through the address of a real word member while
+reading through a character pointer into that array. All 520 correct compiled
+comparisons match separate native Linux, including 200 outputs overlapping
+bytes actually read. Redirecting the callee to a separate valid output word
+preserves all numeric returns and reads but loses 416 requested outputs and
+full memory images. This supplies a measured source-valid alias control for
+this specific sequential parser, not a proof for arbitrary C aliasing.
+
 ## Related lessons
 
 - [Narrow assembly inputs retain upper register bits](narrow-asm-input-upper-register-bits.md).
