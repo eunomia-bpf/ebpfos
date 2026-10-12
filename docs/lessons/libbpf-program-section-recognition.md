@@ -4,6 +4,20 @@ An ELF containing source instructions is not necessarily a program the loader ca
 
 ## What happened
 
+The October 12 [scheduler-clock prototype](../../experiments/proto/sched-clock-verified-steps/analysis.md)
+emits a generated record adapter cloned from `native_sched_clock`.
+Its inherited `.noinstr.text` is still a native function section, not a
+libbpf BPF subprogram section: the guest reports `bad call relo against
+'clock_step' in section '.noinstr.text'`, return -4005, before any verifier
+analysis. Moving only the generated adapter to `.text` lets stock checking
+reach the actual body. The original native section stays intact. A later
+diagnostic-reader rejection remains separate; the final fixture admits both
+returning forms and matches 3,304 native-recorded comparisons. This does not
+establish the original kernel no-instrumentation context or a typed GS import.
+[Attempts CSV](../../experiments/proto/sched-clock-verified-steps/attempts.csv)
+retains raw `results/proto-sched-clock-verified-steps-20261012-02/` through
+`-04/`, including the loader's empty verifier logs.
+
 On October 2 at 04:04 UTC, [8a451495](https://github.com/eunomia-bpf/ebpfos/commit/8a4514957e191d49ca04ccd87082fb578e079029) recorded the typed file-entry trial. The earlier three-object package had no submitted program: `bad_file_open` was an untyped `.text` entry, and the debugfs/tracefs objects contained maps only. Compiling the source read/write callbacks and frame wrappers supplied entries, but libbpf reported the generated section unrecognized and the program type missing. Raw: `results/u-imports-guest-c-kvm-20261002/guest.log` and `results/u-imports-typed-entry-20261002/kvm/guest.log`. [Whole trial report](https://github.com/eunomia-bpf/ebpfos/blob/8a4514957e191d49ca04ccd87082fb578e079029/experiments/u-imports/P-TYPED-ENTRY-ADMISSION.md).
 
 Diagnostic objects used the supported `syscall` section with the same source methods and frame code. Four-vCPU KVM on Linux `7.1.8-00193-g72237ebe70b9-dirty`, built with Clang/LLD 18.1.3, admitted the debugfs and tracefs read/write adapters after 51 processed instructions each. Neither was called or installed as a native method; external `noop_llseek` and the unpublished open adapter stayed outside the package. P's source BTF and the later guest image differed, so no layout-identity or complete replacement claim follows. Raw: `results/u-imports-typed-entry-20261002/kvm/guest-syscall.log`. [Original scope](https://github.com/eunomia-bpf/ebpfos/blob/8a4514957e191d49ca04ccd87082fb578e079029/experiments/u-imports/P-TYPED-ENTRY-ADMISSION.md), [recovered analysis and both attempts](../history/data/u-imports-typed-entry-20261002.tar.gz.md).

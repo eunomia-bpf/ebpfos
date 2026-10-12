@@ -349,7 +349,20 @@ visibility preserves instruction bytes and reduces sixteen-call work from
 2,060 to 271; step/group verify independently with unchanged limits. The
 earlier caller-checked run and first host build failure are retained. Live
 BPF port operations, device authority, timing and compiled re-entry remain
-open. Next unmeasured ranked question: `native_sched_clock`
+open.
+The [scheduler-clock returning steps](../experiments/proto/sched-clock-verified-steps/README.md)
+retain `native_sched_clock`'s single pre-loop counter across per-CPU sequence
+retries, plus its full multiply/shift result and jiffies branch. All 3,304
+native-recorded/JIT comparisons preserve 612,748 source events, zero errors.
+A 136-byte record retains the result sentinel through 62,592 pending returns;
+144 histories per form retry despite unchanged sequence parity. The original
+native leaf runs on each final fixture: fourteen jiffies results match exactly,
+and TSC results match their own counter intervals; 596 fresh results differ
+from the saved-counter observation. Step/group verify independently at
+716/768 processed instructions, limits unchanged. Constructor, native-section
+and diagnostic-reader failures are retained. Live BPF counter operations,
+typed per-CPU imports, CPU retention, concurrent ordering and compiled
+re-entry remain open. Next unmeasured ranked question: `parse_option_str`
 (12,263 overlapping compiled callers).
 
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)

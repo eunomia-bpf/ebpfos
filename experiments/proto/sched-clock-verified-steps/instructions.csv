@@ -1,0 +1,4 @@
+instruction,operand_bits,segment,count
+RDTSC,64,none,1
+MOV32rm,32,GS,4
+MOV64rm,64,GS,1

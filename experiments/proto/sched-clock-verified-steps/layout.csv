@@ -1,0 +1,5 @@
+field,offset,bytes
+cyc2ns,0,40
+data0,0,16
+data1,16,16
+sequence,32,4

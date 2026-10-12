@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,source_loops,remaining_loops,cuts,spills,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,tsc_cases,jiffies_cases,reads,counter_reads,gs_reads,pending,calls,same_parity_retry_cases,maximum_retries,fresh_original_different,errors,rejection,raw
+0,-22,0,0,0,48,1,1,0,0,104,1000000,8,8,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 18,results/proto-sched-clock-verified-steps-20261012-04
+1,0,344,1822,197888,136,1,0,1,11,716,1000000,51,50,4,1,0,1652,1638,14,306374,1638,303070,58976,63932,144,1024,596,0,,results/proto-sched-clock-verified-steps-20261012-04
+16,0,407,2107,197888,136,1,0,1,11,768,1000000,58,57,4,1,1,1652,1638,14,306374,1638,303070,3616,8572,144,1024,596,0,,results/proto-sched-clock-verified-steps-20261012-04

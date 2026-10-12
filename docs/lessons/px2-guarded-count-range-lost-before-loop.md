@@ -7,6 +7,20 @@ than the intended count threshold.
 
 ## What happened
 
+The October 12 [scheduler-clock prototype](../../experiments/proto/sched-clock-verified-steps/analysis.md)
+repeats the checked-operand loss in its diagnostic field reader. Clang combines
+`offset < 64` and four-byte alignment into a test of `offset & ~60`.
+The stock state narrows that temporary to zero while leaving the register
+used in the map address unbounded. The returning program rejects after 647
+processed instructions, with `math between map_value pointer and register
+with unbounded min value is not allowed`. Bounding the reader's local
+eight-word index explicitly repairs the private-array proof while retaining
+the invalid-offset checks; it changes no Linux loop count or field selection.
+The unchanged native object/controller are reused. Final 3,304 native-recorded
+comparisons preserve all reads and results. [Attempts CSV](../../experiments/proto/sched-clock-verified-steps/attempts.csv)
+and raw `results/proto-sched-clock-verified-steps-20261012-03/`, `-04/`
+retain the failure and repair. This supplies no typed kernel GS authority.
+
 On 2026-10-10, [6b1baea1](https://github.com/eunomia-bpf/ebpfos/commit/6b1baea1)
 published the six KVM load verdicts, separate native checks and guard states.
 

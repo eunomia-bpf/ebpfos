@@ -1,0 +1,5 @@
+attempt,failed_stage,stage_rc,controller_build_rc,native_rc,native_reused,compiled_rc,diagnostic,raw
+1,shape-0,-6,,,0,,dead per-CPU address GEPs retain unresolved source global; no BPF object or guest,results/proto-sched-clock-verified-steps-20261012-01
+2,libbpf-relocation,-4005,0,0,0,4,cloned native .noinstr.text is not a BPF subprogram section; no verifier analysis,results/proto-sched-clock-verified-steps-20261012-02
+3,verifier,-22,0,0,1,4,diagnostic GS-field reader loses index range after combined range/alignment test,results/proto-sched-clock-verified-steps-20261012-03
+4,,,0,0,1,0,native result and separate stock-JIT guest pass,results/proto-sched-clock-verified-steps-20261012-04
