@@ -60,6 +60,16 @@ promise, is checked at every typed store/KOperation proof, and requires a
 matching static initializer in compiler bindings. No read promotion or general
 phase proof is added; qualified pointees are refused to preserve RCU/address-space tags.
 
+[The shared source proof/CSV](../../experiments/u-imports/field-source-nonnull-20261012.md)
+now governs both stored values and arguments. It follows actual earlier NULL
+branches and their Boolean conditions, including independently checked
+selected values. Optimization-only LLVM non-null attributes and assumptions
+do not establish a writer or caller obligation. The complete source reports
+1,178 argument candidates; every effective field fact remains nullable.
+The positive private-storage fixture matches 2,048 separate-native KVM records.
+Zone CPU allocation and ring construction/publication remain unresolved;
+original gains 0, annotations added 0 / total 1, WK acceptance pending.
+
 ## Current decisive control
 
 The 2026-10-10 strict matrix: four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:

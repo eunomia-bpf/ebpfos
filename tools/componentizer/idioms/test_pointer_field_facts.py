@@ -12,14 +12,16 @@ p.add_argument('--out', type=Path, required=True)
 a = p.parse_args()
 out = a.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
-prefix = '''struct node { struct node *next; unsigned count; };
-void live(struct node *n, struct node *v __attribute__((nonnull))) { n->next=v; }
-'''
-# Use the function attribute: parameter nonnull is a clang declaration
-# attribute, not a parameter-type annotation.
-prefix = prefix.replace('void live(', '__attribute__((nonnull(2))) void live(').replace(' __attribute__((nonnull))', '')
+record = 'struct node { struct node *next; unsigned count; };\n'
+prefix = record + 'void live(struct node *n, struct node *v) { if(v) n->next=v; }\n'
 cohorts = {
     'nonnull': prefix,
+    'optimizer-only': record + '__attribute__((nonnull(2))) void live(struct node *n, struct node *v) { n->next=v; }\n',
+    'checked-btf': record + 'void live(struct node *n, struct node *v __attribute__((btf_decl_tag("arg:nonnull")))) { n->next=v; }\n',
+    'private-callers': record + '__attribute__((noinline)) static void live(struct node *n, struct node *v) { n->next=v; }\n'
+        'void root(struct node *n, struct node *v) { if(v) live(n,v); }\n',
+    'private-null-caller': record + '__attribute__((noinline)) static void live(struct node *n, struct node *v) { n->next=v; }\n'
+        'void root(struct node *n, struct node *v) { if(v) live(n,v); live(n,0); }\n',
     'null-writer': prefix + 'void clear(struct node *n) { n->next=0; }\n',
     'poison': prefix + 'void poison(struct node *n) { n->next=(struct node *)0xdead000000000100UL; }\n',
     'poison-select': prefix + '__attribute__((nonnull(2))) void mixed(struct node *n, struct node *v, int c) { n->next=c?v:(struct node *)0xdead000000000100UL; }\n',
@@ -27,6 +29,7 @@ cohorts = {
     'poison-return': prefix + '__attribute__((returns_nonnull,noinline)) struct node *bad_return(void) { return (struct node *)0xdead000000000100UL; }\n'
         'void returned(struct node *n) { n->next=bad_return(); }\n',
     'source-select': prefix + '__attribute__((nonnull(2,3))) void mixed(struct node *n, struct node *v, struct node *w, int c) { n->next=c?v:w; }\n',
+    'guarded-select': prefix + 'void mixed(struct node *n, struct node *v, struct node *w, int c) { if(v && w) n->next=c?v:w; }\n',
     'guarded-source': prefix + 'void checked(struct node *n, struct node *v) { if(v) n->next=v; }\n',
     'guarded-source-return': prefix + 'void checked(struct node *n, struct node *v) { if(!v) return; n->next=v; }\n',
     'guarded-wrong-value': prefix + 'void checked(struct node *n, struct node *v, struct node *w) { if(v) n->next=w; }\n',
@@ -103,13 +106,23 @@ for name, source in cohorts.items():
     if name in ssa:
         ll = out / (name + '.ll')
         ll.write_text('target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"\n'
-                      'define void @live(ptr %n, ptr nonnull %v) { store ptr %v, ptr %n\n ret void }\n'
-                      'define void @mixed(ptr %n, ptr nonnull %v, i32 %c) {\nentry:\n' + ssa[name] + '\n}\n'
+                      'define void @live(ptr %n, ptr %v) { %ok=icmp ne ptr %v,null\n br i1 %ok,label %yes,label %done\n'
+                      'yes: store ptr %v,ptr %n\n br label %done\ndone:ret void }\n'
+                      'define void @mixed(ptr %n, ptr %v, i32 %c) {\nentry:\n' + ssa[name] + '\n}\n'
                       'declare nonnull ptr @opaque_return()\n!0 = !{}\n')
         command(name + '-ir', ['llvm-as-18', ll, '-o', ir])
     else:
         flags = ['-fno-delete-null-pointer-checks'] if name == 'guarded-null-valid' else []
-        command(name + '-ir', ['clang-18', '-O1', '-g', *flags, '-emit-llvm', '-c', c, '-o', ir])
+        if name.startswith('private-'):
+            # Keep the caller graph and physical signature in this control;
+            # target-specific constant-argument specialization differs in the
+            # native IR and the BTF fixture and would test a different ABI.
+            initial = out / (name + '-input.bc')
+            command(name + '-ir', ['clang-18', '-O1', '-Xclang', '-disable-llvm-passes',
+                                  '-g', '-emit-llvm', '-c', c, '-o', initial])
+            command(name + '-ssa', ['opt-18', '-passes=mem2reg', initial, '-o', ir])
+        else:
+            command(name + '-ir', ['clang-18', '-O1', '-g', *flags, '-emit-llvm', '-c', c, '-o', ir])
     # The BTF view describes the same source record and live() signature.
     # The module-level writer is x86 assembly, so obtain that view without
     # asking the BPF assembler to assemble an unrelated instruction set.
@@ -117,7 +130,8 @@ for name, source in cohorts.items():
     if name.startswith('module-asm-'):
         btf_source = out / (name + '-btf.c')
         btf_source.write_text(prefix)
-    command(name + '-btf', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', btf_source, '-o', image])
+    command(name + '-btf', ['clang-18', '-target', 'bpf', '-O0' if name.startswith('private-') else '-O1',
+                           '-g', '-c', btf_source, '-o', image])
     before = hashlib.sha256(ir.read_bytes()).hexdigest()
     args = [a.tool.resolve(), '--input', ir, '--btf', image,
             '--table', out / (name + '-scalar.tsv'), '--report', out / (name + '-writes.tsv'),
@@ -127,8 +141,12 @@ for name, source in cohorts.items():
     facts = list(csv.DictReader((out / (name + '-facts.tsv')).open(), delimiter='\t'))
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
-    guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid')
-    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select', 'module-asm-empty') or guarded_source)), (name, f)
+    guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select')
+    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty') or guarded_source)), (name, f)
+    if name == 'optimizer-only':
+        assert f['nonnull_candidates'] == '0' and f['maybe'] == '1', f
+    if name == 'source-select':
+        assert f['nonnull_candidates'] == '1' and f['maybe'] == '1', f
     if guarded_source:
         assert f['writes'] == '2' and f['nonnull_candidates'] == '2' and f['maybe'] == '0', f
     if name.startswith('guarded-') and not guarded_source:

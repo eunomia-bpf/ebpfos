@@ -1,0 +1,68 @@
+scope,item,value,detail
+host,argument_controls,74,passed; raw commands and outputs retained
+host,field_controls,36,passed; raw commands and outputs retained
+host,constructor_return_controls,25,passed; raw commands and outputs retained
+host,actual_constructor_controls,8,passed; raw commands and outputs retained
+host,field_identity_controls,5,passed; raw commands and outputs retained
+host,assembly_controls,29,passed; raw commands and outputs retained
+host,argument_emitter_controls,13,passed; raw commands and outputs retained
+host,global_cell_controls,56,passed; raw commands and outputs retained
+host,integrated_cell_caller_controls,9,passed; raw commands and outputs retained
+optimizer_counterexample,old_nonnull_candidates,1,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,old_maybe,0,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,old_candidate_nonnull,1,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,old_effective_nullable,1,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,new_nonnull_candidates,0,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,new_maybe,1,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,new_candidate_nonnull,0,identical source and BTF inputs; host diagnostic only
+optimizer_counterexample,new_effective_nullable,1,identical source and BTF inputs; host diagnostic only
+constructor,resolved_source_values,10,exact values retained
+constructor,nonzero_address_candidates,1,nine optimization-only address claims withdrawn
+fixture,argument_facts,3,two private writer arguments and one global reader
+fixture,generated_global_tags,1,actual BTF nonnull role; existing untrusted role retained
+kvm,processed_instructions,118,11 total/peak states; unchanged budget
+differential,source_verdicts,2048,return0 and two input words match separately booted native Linux
+differential,both_nonnull_paths,513,original source branch executes store and reader
+differential,nullable_skip_paths,1535,actual nullable producer states preserved
+source,pointer_argument_candidates,1178,complete source; 29820 pointer formals; previous813
+source,fixed_point_rounds,12,grounded caller facts
+source,pointer_fields,1643,all effective_nullable=1
+source,unknown_writers,99336,conservative unresolved writer count
+source,unresolved_destination_sites,41239,original whole-image field destination analysis
+source,field_nonnull_candidates,499,source address evidence only
+source,field_candidate_nonnull,0,source address evidence only
+source,field_effective_nullable,1643,source address evidence only
+priority_field,zone.per_cpu_pageset.writes,3,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.nulls,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.maybe,1,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.nonnull_candidates,2,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.initializers,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.candidate_nonnull,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_pageset.effective_nullable,1,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.writes,3,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.nulls,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.maybe,1,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.nonnull_candidates,2,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.initializers,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.candidate_nonnull,0,all-writer and construction/publication obligations remain
+priority_field,zone.per_cpu_zonestats.effective_nullable,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.writes,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.nulls,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.maybe,2,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.nonnull_candidates,0,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.initializers,2,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.candidate_nonnull,0,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.descs.effective_nullable,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.writes,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.nulls,1,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.maybe,2,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.nonnull_candidates,0,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.initializers,2,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.candidate_nonnull,0,all-writer and construction/publication obligations remain
+priority_field,prb_desc_ring.infos.effective_nullable,1,all-writer and construction/publication obligations remain
+source,read_promotions,0,all effective fields nullable
+originals,admission_gains,0,next containing WK check pending
+annotations,added,0,manual product annotation total1; explicit host-only argument control separate
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,ced736f6e62fc6813eec358185875551a66e202c342343c352c3470f9779c853,SHA-256

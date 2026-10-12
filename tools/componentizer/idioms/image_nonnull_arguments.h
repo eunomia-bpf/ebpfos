@@ -125,19 +125,58 @@ inline bool sourceOrigin(llvm::Value *value,
   return result;
 }
 
+inline bool nonnullCondition(llvm::Value *value, llvm::Value *condition, bool truth,
+                            llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+  using namespace llvm;
+  if (!active.insert(condition).second) return false;
+  bool result = false;
+  if (auto *comparison = dyn_cast<ICmpInst>(condition)) {
+    Value *left = comparison->getOperand(0), *right = comparison->getOperand(1);
+    if (isa<ConstantPointerNull>(left)) std::swap(left, right);
+    if (left == value && isa<ConstantPointerNull>(right))
+      result = (comparison->getPredicate() == CmpInst::ICMP_NE && truth) ||
+          (comparison->getPredicate() == CmpInst::ICMP_EQ && !truth);
+  } else if (auto *operation = dyn_cast<BinaryOperator>(condition)) {
+    if (operation->getType()->isIntegerTy(1)) {
+      if ((operation->getOpcode() == Instruction::And && truth) ||
+          (operation->getOpcode() == Instruction::Or && !truth))
+        result = nonnullCondition(value,operation->getOperand(0),truth,active) ||
+            nonnullCondition(value,operation->getOperand(1),truth,active);
+      else if (operation->getOpcode() == Instruction::Xor)
+        for (unsigned i = 0; i < 2; ++i)
+          if (auto *constant = dyn_cast<ConstantInt>(operation->getOperand(i)))
+            result |= nonnullCondition(value,operation->getOperand(1-i),
+                truth != !constant->isZero(),active);
+    }
+  }
+  active.erase(condition);
+  return result;
+}
+// Read the actual source branch edges, including earlier NULL comparisons
+// and conjunctions. Optimization attributes and assumptions are not inputs.
+inline bool sourceNonnullByBranch(llvm::Value *value, llvm::Instruction &site,
+                                  llvm::DominatorTree &dominance) {
+  using namespace llvm;
+  for (auto *node = dominance.getNode(site.getParent()); node; node = node->getIDom()) {
+    BasicBlock *block = node->getBlock();
+    auto *branch = dyn_cast<BranchInst>(block->getTerminator());
+    if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) continue;
+    for (unsigned edge = 0; edge < 2; ++edge) {
+      if (!dominance.dominates(BasicBlockEdge(block,branch->getSuccessor(edge)),site.getParent())) continue;
+      SmallPtrSet<Value *,16> active;
+      if (nonnullCondition(value,branch->getCondition(),edge == 0,active)) return true;
+    }
+  }
+  return false;
+}
 inline bool nonzeroIncomingEdge(llvm::Value *value, llvm::BasicBlock &from,
                                 llvm::BasicBlock &to) {
   using namespace llvm;
   auto *branch = dyn_cast<BranchInst>(from.getTerminator());
   if (!branch || !branch->isConditional() || branch->getSuccessor(0) == branch->getSuccessor(1)) return false;
-  auto *comparison = dyn_cast<ICmpInst>(branch->getCondition());
-  if (!comparison || (comparison->getPredicate() != CmpInst::ICMP_EQ &&
-                      comparison->getPredicate() != CmpInst::ICMP_NE)) return false;
-  Value *left = comparison->getOperand(0), *right = comparison->getOperand(1);
-  if (isa<ConstantPointerNull>(left)) std::swap(left, right);
-  if (left != value || !isa<ConstantPointerNull>(right)) return false;
-  unsigned nonzeroSuccessor = comparison->getPredicate() == CmpInst::ICMP_NE ? 0 : 1;
-  return branch->getSuccessor(nonzeroSuccessor) == &to;
+  SmallPtrSet<Value *,16> active;
+  unsigned edge = branch->getSuccessor(0) == &to ? 0 : 1;
+  return branch->getSuccessor(edge) == &to && nonnullCondition(value,branch->getCondition(),edge == 0,active);
 }
 
 // Evaluate source byte offsets in wider signed arithmetic rather than GEP's
@@ -289,12 +328,18 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
   SmallPtrSet<Value *, 16> active;
   if (!image_nonnull_detail::sourceOrigin(value, active))
     return image_nonnull_detail::dominatingObjectEquality(value,site,dominance);
-  auto implied = isImpliedByDomCondition(CmpInst::ICMP_NE, value,
-      ConstantPointerNull::get(cast<PointerType>(value->getType())), &site, layout);
-  if (implied && *implied) return true;
+  if (image_nonnull_detail::sourceNonnullByBranch(value,site,dominance)) return true;
   std::function<bool(Value *)> prove = [&](Value *candidate) {
     if (!active.insert(candidate).second) return false;
     bool result = false;
+    if (isa<Argument>(candidate) || isa<LoadInst>(candidate) || isa<CallBase>(candidate)) {
+      // A select may combine several independently source-checked values.
+      // Check each exact operand at this use, rather than requiring a new
+      // source comparison of the selected value itself.
+      if (image_nonnull_detail::sourceNonnullByBranch(candidate,site,dominance)) {
+        active.erase(candidate);return true;
+      }
+    }
     if (auto *argument = dyn_cast<Argument>(candidate))
       result = inferred.count(argument) || checkedNonnullArgument(*argument) ||
           (options.checkedNonnull && options.checkedNonnull(*argument));

@@ -460,3 +460,15 @@ bits; the saved trace and final control retain that valid admission. Unresolved
 external calls cannot be waived by optimizer memory attributes. Volatile loads
 and fences require their actual read/ordering semantics, while nonordinary
 accesses to the cell itself remain refused.
+
+The [shared store/caller source proof and CSV](../../experiments/u-imports/field-source-nonnull-20261012.md)
+found another recurrence of the same gap: the old field table accepted an
+optimization-only LLVM `nonnull` formal as field evidence, although the caller
+rule refused it. Both now use exact source branches, checked argument roles and
+closed caller/cell facts. The counterexample changes from one non-null candidate
+to a maybe-NULL writer. Nine optimization-only normal-return address claims
+are withdrawn while all ten exact source values remain resolved. Earlier NULL
+checks must be followed through the dominator tree; the nearest condition alone
+misses independently checked select operands. Boolean implications preserve
+edge truth, and a new load cannot reuse an older load's check. No field read,
+publication, lifetime or trust fact follows from these address candidates.

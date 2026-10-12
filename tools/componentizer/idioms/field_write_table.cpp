@@ -7,6 +7,9 @@
 #include "locked_bits_footprint.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
+#include "image_nonnull_arguments.h"
+#include "image_nonnull_assembly.h"
+#include "image_global_pointer_cells.h"
 #include "../plan/asm_lifter.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
@@ -30,6 +33,8 @@ static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
     Nullability("nullability", cl::init("")), LoadTable("load-table", cl::init(""));
 static cl::opt<std::string> Postconditions("postconditions", cl::init(""));
 static cl::opt<std::string> ConstructionCalls("construction-calls", cl::init(""));
+static cl::opt<bool> CompleteImage("complete-image", cl::init(false),
+    cl::desc("close argument caller graphs only within this complete source image"));
 
 struct Leaf { std::string name, reason; unsigned id=0; };
 // A declaration names one scalar member and precisely the source access span.
@@ -460,16 +465,12 @@ struct PointerFact {
   unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0, integerAddresses=0;
 };
 static bool nonzeroAtStore(Value *value, Instruction &store,
-                           const DataLayout &layout, DominatorTree &dominance) {
-  if (isKnownNonZero(value,layout,0,nullptr,&store,&dominance))return true;
-  if (!value->getType()->isPointerTy())return false;
-  // Linux permits address zero in LLVM's memory model. That blocks generic
-  // nonnull inference even when the source explicitly compares this value
-  // with NULL. The comparison still establishes nonzero address bits at this
-  // store, never a pointee, lifetime, publication or destination permission.
-  auto implied=isImpliedByDomCondition(CmpInst::ICMP_NE,value,
-      ConstantPointerNull::get(cast<PointerType>(value->getType())),&store,layout);
-  return implied && *implied;
+                           DominatorTree &dominance,
+                           const SmallPtrSetImpl<const Argument *> &arguments,
+                           const ebpfos::ImageNonnullOptions &options) {
+  // Stores and calls share source evidence. LLVM nonnull/dereferenceable
+  // optimization attributes are not checked interface/field obligations.
+  return ebpfos::sourceNonnullAt(value,store,dominance,arguments,options);
 }
 // A field has one nullability fact regardless of the enclosing view used by
 // a writer. In particular, T.member and outer.embedded.member must not become
@@ -526,6 +527,19 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (PointerTable.empty() || Nullability.empty()) {
     errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
   }
+  ebpfos::ImageNonnullOptions nonnullOptions;
+  nonnullOptions.completeImage=CompleteImage;
+  auto assembly=ebpfos::collectImageNonnullAssembly(module);
+  nonnullOptions.openCallers=[&](const Function &function) {return assembly.opens(function);};
+  ebpfos::ImageGlobalCellOptions cellOptions;cellOptions.completeImage=CompleteImage;
+  auto cells=ebpfos::collectImageGlobalPointerCells(module,cellOptions);
+  nonnullOptions.nonnullGlobalLoad=[&](const LoadInst &load) {return ebpfos::globalCellNonnullAt(load,cells);};
+  auto inferred=ebpfos::inferImageNonnullArguments(module,nonnullOptions);
+  SmallPtrSet<const Argument *,32> nonnullArguments;
+  for (const auto &argument:inferred.arguments)
+    if (argument.inferred)nonnullArguments.insert(argument.function->getArg(argument.argument));
+  outs()<<"FIELD_NONNULL_SOURCE arguments="<<inferred.inferred<<" rounds="<<inferred.rounds
+        <<" complete_image="<<unsigned(CompleteImage)<<'\n';
   std::error_code ec;
   raw_fd_ostream table(PointerTable,ec);
   if (ec) { errs()<<ec.message()<<'\n';return 1; }
@@ -646,7 +660,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
                   nonzero=result.returns && origin==PointerOrigin::Source;
                   for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
                     if (dominance.isReachableFromEntry(&block))
-                      nonzero &= nonzeroAtStore(result.value,*ret,layout,dominance);
+                      nonzero &= nonzeroAtStore(result.value,*ret,dominance,nonnullArguments,nonnullOptions);
                 }
               }
               *postconditions<<function.getName()<<'\t'
@@ -694,7 +708,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
             if (first) { ++fact->maybe;++fact->integerAddresses; }
             obligation="integer_address_not_pointee";
           } else if (origin==PointerOrigin::Source &&
-                     nonzeroAtStore(value,instruction,layout,dominance)) {
+                     nonzeroAtStore(value,instruction,dominance,nonnullArguments,nonnullOptions)) {
             if (first) ++fact->candidates;
             obligation="verify_nonnull_pointee";
           } else {

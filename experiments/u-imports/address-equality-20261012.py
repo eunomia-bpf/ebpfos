@@ -27,7 +27,8 @@ def command(name, arguments):
     return result.stdout
 
 
-def main(source_name='image_address_equality_source.c', label='address-equality', optimize=False):
+def main(source_name='image_address_equality_source.c', label='address-equality', optimize=False,
+         expected_arguments=1, return_only=False):
     BUILD.mkdir(parents=True, exist_ok=True)
     RAW.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'tests/typed-kernel-memory'
@@ -45,7 +46,7 @@ def main(source_name='image_address_equality_source.c', label='address-equality'
         '-o', BUILD / 'ssa.bc'])
     command('prepare-build', ['clang++-18', *flags, '-std=c++17', '-O2', *includes,
         fixture / 'image_nonnull_prepare.cpp', '-l:libbpf.so.1', '-o', BUILD / 'prepare'])
-    command('prepare', [BUILD / 'prepare', BUILD / 'ssa.bc', BUILD / 'contract.bc'])
+    command('prepare', [BUILD / 'prepare', BUILD / 'ssa.bc', BUILD / 'contract.bc', expected_arguments])
     generated = BUILD / 'contract.bc'
     if optimize:
         command('unoptimized-codegen', ['llc-18', '-mtriple=bpf', '-filetype=obj',
@@ -56,7 +57,7 @@ def main(source_name='image_address_equality_source.c', label='address-equality'
     command('codegen', ['llc-18', '-mtriple=bpf', '-filetype=obj',
         generated, '-o', BUILD / 'fixture.o'])
     command('native-source-build', ['clang-18', '-O2', '-c', source, '-o', BUILD / 'native.o'])
-    result_mode = ['-DRETURN_ONLY'] if optimize else []
+    result_mode = ['-DRETURN_ONLY'] if optimize or return_only else []
     command('native-build', ['clang++-18', '-std=c++17', '-O2', '-static', '-DNATIVE',
         *result_mode, fixture / 'image_nonnull_execute.cpp', BUILD / 'native.o', '-o', BUILD / 'native'])
     command('execute-build', ['clang++-18', '-std=c++17', '-O2', '-static', *includes,

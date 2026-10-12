@@ -1,8 +1,17 @@
 # U — generic effect compiler rules
 
+[Shared store/caller source proof/CSV](field-source-nonnull-20261012.md) removes
+optimization-only field claims and follows earlier source NULL branches and
+Boolean conditions. Complete source: 1,178 argument candidates, 1,643 fields
+still nullable, zero read promotions. 74 argument / 36 field / 25 constructor
+controls and compatibility checks pass; 2,048 fresh separate-native KVM
+private-storage verdicts match (118 processed). Zone nullable CPU allocation,
+ring construction/publication and physical caller closure remain open.
+Original gains 0; annotations +0 / total 1; next containing WK check pending.
+
 [Generic image nullability/CSV](image-nonnull-20261012.md): argument facts now
 cross extraction into checked BTF contracts; physical assembler callers stay
-accounted. Linked source has 813 candidates; zone/copy interfaces and ring
+accounted. Initial linked source analysis had 813 candidates; zone/copy interfaces and ring
 fields remain unresolved. 47 argument / 29 MC / 13 emitter controls, 31 real KVM
 loads and 2,048 separate-native source records pass. Kernel `c51102437`, fixture-free
 image `537ff7025036`; zero original gains, annotations +0 / total 1. WK acceptance

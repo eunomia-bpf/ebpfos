@@ -52,7 +52,10 @@ def main():
  positive={'initialize','same_branches','other_field','disjoint','readonly_call','atomic_store','loop_same','unreachable','two_returns','guarded_return'}
  for name,row in head.items():
   assert row['read_promotion']=='0',row
-  assert row['nonzero_address']==str(int(name in positive)),(name,row)
+  # The ordinary LLVM nonnull attribute on %v is not a checked caller
+  # contract. It does not change the exact returned field value, but only
+  # the explicit source guard on %w proves a nonzero return address here.
+  assert row['nonzero_address']==str(int(name=='guarded_return')),(name,row)
   if name in positive:assert row['return_value']=='source',row
   elif name=='late_null':assert row['return_value']=='null',row
   elif name=='poison':assert row['return_value']=='integer_address',row
@@ -67,6 +70,6 @@ def main():
  # Optional analysis must leave the existing writer and nullability tables exact.
  originals={n:(a.out/n).read_bytes() for n in ('scalar.tsv','writes.tsv','pointers.tsv','facts.tsv')}
  run('ordinary',args[:-2]);assert all((a.out/n).read_bytes()==v for n,v in originals.items())
- (a.out/'summary.json').write_text(json.dumps(dict(cases=len(bodies),nonzero_candidates=len(positive),read_promotions=0,input_unchanged=True),indent=2))
+ (a.out/'summary.json').write_text(json.dumps(dict(cases=len(bodies),resolved_source_values=len(positive),nonzero_candidates=1,read_promotions=0,input_unchanged=True),indent=2))
  print((a.out/'summary.json').read_text())
 if __name__=='__main__':main()

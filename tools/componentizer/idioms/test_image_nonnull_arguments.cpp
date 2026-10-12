@@ -171,6 +171,65 @@ join: %p = phi ptr [@g, %left], [@h, %right] call void @sink(ptr %p) ret void
 define internal void @sink(ptr %p) {ret void}
 define void @root() {%p = load ptr, ptr @g call void @sink(ptr %p) ret void}
 )",{});
+  test("select of independently source-guarded formals",R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %a, ptr %b, i1 %choose) null_pointer_is_valid {
+entry: %ok_a=icmp ne ptr %a,null
+ br i1 %ok_a,label %check_b,label %done
+check_b: %ok_b=icmp ne ptr %b,null
+ br i1 %ok_b,label %yes,label %done
+yes: %p=select i1 %choose,ptr %a,ptr %b
+ call void @sink(ptr %p) br label %done
+done: ret void
+}
+)",{"sink:0"});
+  test("select with an unchecked optimization-only formal",R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %a, ptr nonnull %b, i1 %choose) null_pointer_is_valid {
+entry: %ok_a=icmp ne ptr %a,null
+ br i1 %ok_a,label %yes,label %done
+yes: %p=select i1 %choose,ptr %a,ptr %b
+ call void @sink(ptr %p) br label %done
+done: ret void
+}
+)",{});
+  test("select cannot reuse a different load guard",R"(
+@cell=global ptr null
+define internal void @sink(ptr %p) {ret void}
+define void @root(i1 %choose) null_pointer_is_valid {
+entry: %first=load ptr,ptr @cell
+ %ok=icmp ne ptr %first,null
+ br i1 %ok,label %yes,label %done
+yes: %again=load ptr,ptr @cell
+ %p=select i1 %choose,ptr %first,ptr %again
+ call void @sink(ptr %p) br label %done
+done: ret void
+}
+)",{});
+  auto booleanGuard = [&](StringRef name, StringRef compare, StringRef combine,
+                          StringRef edges, bool expected) {
+    std::string source = "define internal void @sink(ptr %p) {ret void}\n"
+        "define void @root(ptr %a,ptr %b,i1 %choose) null_pointer_is_valid {\nentry:\n" +
+        compare.str() + "\n" + combine.str() + "\n" + edges.str() +
+        "\nyes: %p=select i1 %choose,ptr %a,ptr %b\ncall void @sink(ptr %p)\nbr label %done\n"
+        "done:ret void\n}\n";
+    test(name,source,expected ? std::set<std::string>{"sink:0"} : std::set<std::string>{});
+  };
+  StringRef nonnulls = "%ca=icmp ne ptr %a,null\n%cb=icmp ne ptr %b,null";
+  StringRef nulls = "%ca=icmp eq ptr %a,null\n%cb=icmp eq ptr %b,null";
+  booleanGuard("true source AND",nonnulls,"%ok=and i1 %ca,%cb",
+      "br i1 %ok,label %yes,label %done",true);
+  booleanGuard("false source AND is insufficient",nonnulls,"%ok=and i1 %ca,%cb",
+      "br i1 %ok,label %done,label %yes",false);
+  booleanGuard("false source OR of NULL tests",nulls,"%ok=or i1 %ca,%cb",
+      "br i1 %ok,label %done,label %yes",true);
+  booleanGuard("true source OR is insufficient",nonnulls,"%ok=or i1 %ca,%cb",
+      "br i1 %ok,label %yes,label %done",false);
+  booleanGuard("arbitrary XOR is insufficient",nonnulls,"%ok=xor i1 %ca,%cb",
+      "br i1 %ok,label %yes,label %done",false);
+  booleanGuard("source inverted NULL disjunction",nulls,
+      "%either=or i1 %ca,%cb\n%ok=xor i1 %either,true",
+      "br i1 %ok,label %yes,label %done",true);
   test("unknown call",R"(
 declare nonnull ptr @produce()
 define internal void @sink(ptr %p) {ret void}

@@ -99,6 +99,18 @@ to expose assembly writes; the original-image analysis reports its unresolved
 writers honestly. [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
 [SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).
 
+Stores and normal-return address facts use the same source proof as argument
+contracts: actual dominating NULL branch edges, bounded object addresses,
+checked BTF argument roles, closed caller facts and closed global pointer cells.
+Earlier NULL checks and Boolean conjunctions apply to each exact selected SSA
+value; a different load cannot reuse the check. LLVM optimization-only
+`nonnull`, `dereferenceable` and assumption metadata supply no proof.
+Add `--complete-image` only for the complete source image; otherwise caller
+closure is limited to private definitions. Physical calls and unresolved
+machine writers remain accounted. `FIELD_NONNULL_SOURCE` reports argument
+facts and fixed-point rounds, without changing effective field nullability.
+[Shared source proof, counterexample and CSV](../../../experiments/u-imports/field-source-nonnull-20261012.md).
+
 ## Construction values at normal return
 
 `--postconditions FILE` (with `--pointer-table` and `--nullability`) reports
