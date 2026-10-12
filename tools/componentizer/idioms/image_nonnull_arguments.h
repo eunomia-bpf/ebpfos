@@ -116,10 +116,12 @@ inline bool sourceOrigin(llvm::Value *value,
   else if (auto *gep = dyn_cast<GEPOperator>(value))
     result = sourceOrigin(gep->getPointerOperand(), active);
   else if (auto *select = dyn_cast<SelectInst>(value))
-    result = sourceOrigin(select->getTrueValue(), active) && sourceOrigin(select->getFalseValue(), active);
+    result = (isa<ConstantPointerNull>(select->getTrueValue()) || sourceOrigin(select->getTrueValue(), active)) &&
+             (isa<ConstantPointerNull>(select->getFalseValue()) || sourceOrigin(select->getFalseValue(), active));
   else if (auto *phi = dyn_cast<PHINode>(value)) {
     result = phi->getNumIncomingValues() != 0;
-    for (Value *incoming : phi->incoming_values()) result &= sourceOrigin(incoming, active);
+    for (Value *incoming : phi->incoming_values())
+      result &= isa<ConstantPointerNull>(incoming) || sourceOrigin(incoming, active);
   }
   active.erase(value);
   return result;
@@ -345,6 +347,9 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
     const ImageNonnullOptions &options = {}) {
   using namespace llvm;
   const DataLayout &layout = site.getModule()->getDataLayout();
+  // A NULL alternative is an eligible source origin inside a join, so the
+  // source may check that joined value. Literal NULL never proves non-null.
+  if (isa<ConstantPointerNull>(value)) return false;
   SmallPtrSet<Value *, 16> active;
   if (!image_nonnull_detail::sourceOrigin(value, active))
     return image_nonnull_detail::dominatingObjectEquality(value,site,dominance);

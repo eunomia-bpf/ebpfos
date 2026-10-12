@@ -139,6 +139,49 @@ done: ret void
 define internal void @sink(ptr %p) {ret void}
 define void @root(i1 %b) {%p = select i1 %b, ptr @g, ptr null call void @sink(ptr %p) ret void}
 )",{});
+  auto checkedNullableJoin = [&](StringRef name,StringRef expression,StringRef branch,
+                                 bool expected) {
+    test(name,"define internal void @sink(ptr %p) {ret void}\n"
+        "define void @root(ptr %input,i1 %choose) null_pointer_is_valid {\nentry:\n"+
+        expression.str()+"\n%ok=icmp ne ptr %p,null\n"+branch.str()+
+        "\nyes:call void @sink(ptr %p) br label %done\ndone:ret void\n}\n",
+        expected ? std::set<std::string>{"sink:0"}:std::set<std::string>{});
+  };
+  checkedNullableJoin("source check of NULL select",
+      "%p=select i1 %choose,ptr %input,ptr null",
+      "br i1 %ok,label %yes,label %done",true);
+  checkedNullableJoin("source check of NULL PHI",
+      "br i1 %choose,label %left,label %right\nleft:br label %join\n"
+      "right:br label %join\njoin:%p=phi ptr [%input,%left],[null,%right]",
+      "br i1 %ok,label %yes,label %done",true);
+  checkedNullableJoin("NULL select opposite edge",
+      "%p=select i1 %choose,ptr %input,ptr null",
+      "br i1 %ok,label %done,label %yes",false);
+  checkedNullableJoin("NULL select unchecked alternative",
+      "%p=select i1 %choose,ptr %input,ptr null\n%input_ok=icmp ne ptr %input,null",
+      "br i1 %input_ok,label %yes,label %done",false);
+  checkedNullableJoin("NULL select integer alternative",
+      "%p=select i1 %choose,ptr inttoptr (i64 7 to ptr),ptr null",
+      "br i1 %ok,label %yes,label %done",false);
+  checkedNullableJoin("NULL select poison alternative",
+      "%p=select i1 %choose,ptr poison,ptr null",
+      "br i1 %ok,label %yes,label %done",false);
+  checkedNullableJoin("nested NULL selection checked at use",
+      "%inner=select i1 %choose,ptr %input,ptr null\n"
+      "%p=select i1 %choose,ptr %inner,ptr null",
+      "br i1 %ok,label %yes,label %done",true);
+  checkedNullableJoin("NULL-based arithmetic cannot create a source pointer",
+      "%p=getelementptr i8,ptr null,i64 8",
+      "br i1 %ok,label %yes,label %done",false);
+  test("literal NULL impossible edge supplies no fact",R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root() null_pointer_is_valid {
+entry: %ok=icmp ne ptr null,null
+ br i1 %ok,label %yes,label %done
+yes: call void @sink(ptr null) br label %done
+done: ret void
+}
+)",{});
   test("nonnull select",R"(
 @g = global i64 0
 @h = global i64 1

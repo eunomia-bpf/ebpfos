@@ -297,6 +297,12 @@ remain unproved. Arguments, stored-value and normal-return address candidates
 share that source implication rule. [Conditional-check evidence and CSV](../../experiments/u-imports/null-select-20261012.md)
 record fourteen additional source formals, no field promotion and zero measured
 original admission gains; next containing WK acceptance remains pending.
+A NULL arm inside a pointer PHI or selection remains a valid original
+alternative: an exact source NULL check can refine the joined value, while
+an unchecked join or NULL-based arithmetic stays unproved.
+[NULL-join evidence and CSV](../../experiments/u-imports/null-joins-20261012.md)
+record the shared argument/field-origin repair, fourteen further source
+formals, zero field promotions and pending WK admission measurement.
 Forty-seven argument,
 29 assembler and 13 emitter controls, 31 KVM load controls and 2,048
 separate-native source observations pass. Ring construction and zone/copy

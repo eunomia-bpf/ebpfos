@@ -1,0 +1,58 @@
+scope,item,value,detail
+host,argument_controls,99,9 new; instructions preserved; contracts recomputed
+host,field_controls,44,4 new; deterministic; source unchanged; effective fields nullable
+host,constructor_return_controls,25,10 source values;1 nonzero address;0 read promotions
+host,emitter_controls,13,source instructions and prior contracts preserved
+host,cell_controls,56,9 integrated controls; passed
+counterexample,old_argument_fact,0,source PHI with NULL arm and exact NULL check
+counterexample,new_argument_fact,1,same source PHI and NULL check
+counterexample,old_field_nonnull_candidates,1,one checked writer and one maybe writer
+counterexample,new_field_nonnull_candidates,2,both original writer values checked; effective_nullable1
+source,before_argument_candidates,1192,29820 pointer formals; prior pushed table reused
+source,after_argument_candidates,1206,29820 pointer formals;12 rounds
+source,gained_formals,14,source evidence only
+source,lost_formals,0,source evidence only
+source,busybox_gained_formals,1,prep_new_page arg0;463 trace events; prior WK already admits
+fixture,generated_global_nonnull_tags,1,original untrusted role retained
+kvm,processed_instructions,66,4 total and peak states; unchanged1000000 limit
+differential,source_verdicts,2048,return0 and two input words; separately booted native Linux
+differential,nonnull_reads,1046,1046 actual checked reads and stack pointer stores/reloads
+differential,null_skip_paths,1002,NULL alternatives preserved
+originals,admission_gains,0,next containing WK check pending
+originals,field_read_promotions,0,phase publication lifetime obligations remain
+annotations,added,0,manual product total1; fixture-only untrusted role1
+operations,new_KOperation_descriptors,0,native-stage plan followed
+identity,candidate_image,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,SHA-256
+identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,SHA-256
+identity,fixture,22926839014786913642f6785c3f60322e7a36f7a3e34832881b5a06bf549868,SHA-256
+gained_formal,free_resource:0,1,3 source callers; actual calls remain checked
+gained_formal,call_cpuidle:0,1,3 source callers; actual calls remain checked
+gained_formal,irq_domain_fix_revmap:0,1,2 source callers; actual calls remain checked
+gained_formal,put_task_struct.8487:0,1,1 source callers; actual calls remain checked
+gained_formal,unit_free:1,1,6 source callers; actual calls remain checked
+gained_formal,unit_free_rcu:1,1,6 source callers; actual calls remain checked
+gained_formal,rotate_ctx:1,1,2 source callers; actual calls remain checked
+gained_formal,attach_task_ctx_data:1,1,4 source callers; actual calls remain checked
+gained_formal,prep_new_page:0,1,2 source callers; actual calls remain checked
+gained_formal,__prefill_sheaf_pfmemalloc:1,1,2 source callers; actual calls remain checked
+gained_formal,refill_sheaf:1,1,3 source callers; actual calls remain checked
+gained_formal,ipipe_prep:0,1,2 source callers; actual calls remain checked
+gained_formal,__kobject_del:0,1,4 source callers; actual calls remain checked
+gained_formal,kobj_kset_leave:0,1,2 source callers; actual calls remain checked
+prior_wk_115821,free_resource,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'phys_base' [31] section: -2
+prior_wk_115821,call_cpuidle,not_compiled,:
+prior_wk_115821,_prb_read_valid,rejected,"pointer_provenance: R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prior_wk_115821,irq_domain_fix_revmap,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '__radix_tree_lookup' [58] section: -2
+prior_wk_115821,put_task_struct.8487,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '__put_task_struct_rcu_cb' [320] section: -2
+prior_wk_115821,unit_free,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'irq_work_queue' [58] section: -2
+prior_wk_115821,unit_free_rcu,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'irq_work_queue' [58] section: -2
+prior_wk_115821,rotate_ctx,rejected,pointer_provenance: R7 invalid mem access 'mem_or_null'
+prior_wk_115821,attach_task_ctx_data,not_compiled,:
+prior_wk_115821,__mod_zone_page_state,rejected,pointer_provenance: R1 invalid mem access 'mem_or_null'
+prior_wk_115821,prep_new_page,admitted,:
+prior_wk_115821,__prefill_sheaf_pfmemalloc,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'gfp_pfmemalloc_allowed' [57] section: -2
+prior_wk_115821,refill_sheaf,not_compiled,:
+prior_wk_115821,ipipe_prep,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'pipe_lock' [133] section: -2
+prior_wk_115821,__kobject_del,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern 'sysfs_remove_groups' [180] section: -2
+prior_wk_115821,kobj_kset_leave,not_checked,unresolved_symbol: libbpf: failed to find BTF for extern '_raw_spin_lock': -2
+fixture,field_table_rows,0,private stack slot; no native-field writer identity established

@@ -450,7 +450,10 @@ static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &activ
     if (!incoming.empty()) {
       result=PointerOrigin::Source;
       for (Value *input:incoming) {
-        auto origin=pointerOrigin(input,active);
+        // NULL is a legal alternative of an original pointer join. The
+        // shared use-site proof must exclude it before claiming nonzero;
+        // literal NULL stores and NULL-based arithmetic keep their cases.
+        auto origin=isa<ConstantPointerNull>(input) ? PointerOrigin::Source : pointerOrigin(input,active);
         if (origin==PointerOrigin::IntegerAddress) result=origin;
         else if (origin==PointerOrigin::Unknown && result!=PointerOrigin::IntegerAddress)
           result=origin;

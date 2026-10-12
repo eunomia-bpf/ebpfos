@@ -8,6 +8,20 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
+[Source checks of nullable joins/CSV](null-joins-20261012.md) admits NULL
+alternatives to origin analysis, then requires the exact joined value's
+source check. The field-origin walk now agrees; unchecked alternatives,
+integer/poison and NULL arithmetic refuse. 99 argument / 44 field / 25
+constructor / 56 cell plus9 integrated / 13 emitter controls pass; actual
+NULL-PHI fixture source facts0/1, KVM66 processed /4 states and2048 separate
+native matches. Source candidates1192 to1206, fourteen gained/no losses;
+prep_new_page arg0 appears on463 BusyBox trace events but already admits in
+prior WK. Original gains0, no field promotion, next containing WK check
+pending. Zone/ring allocation, publication and caller closure remain open.
+Annotations+0/total1; new KOperations0. Latest CPU-arithmetic containing
+hub checkc16434c57b6c reports13/5/4 real units and fixed-hub0/0/0 on9534c876d19e;
+its regression's affected original is outside that scoped hub population.
+
 [Conditional source NULL checks/CSV](null-select-20261012.md) follows every
 possible arm of a Boolean selection in the shared caller/store proof. An
 unchecked arm or different reload refuses. 90 argument / 40 field / 25

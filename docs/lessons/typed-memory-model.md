@@ -495,3 +495,14 @@ not exercise the new case. Disabling optimization-only noundef analysis
 produces the actual selected condition; old/new source facts are0/1 and
 2,048 separate-native records match. Inspect the fixture's actual source IR
 before assigning a successful run to a new inference rule.
+
+The [nullable-join follow-up/CSV](../../experiments/u-imports/null-joins-20261012.md)
+finds an earlier refusal: an original PHI/select with a NULL arm failed
+origin eligibility before its actual NULL branch was examined. The field
+table's separate origin classification repeated that refusal after the
+shared proof was repaired. Both now retain the valid nullable alternative,
+then require the exact use-site source check. An unchecked NULL arm remains
+nullable and literal NULL never becomes non-null. All44 field controls stay
+effectively nullable; the66-instruction global fixture matches2048 separate
+native records. A new BusyBox-traced argument fact belongs to an already
+admitted body, so it cannot be counted as a new admission.

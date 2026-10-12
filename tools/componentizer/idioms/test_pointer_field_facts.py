@@ -54,6 +54,37 @@ cohorts = {
 # The BTF fixture describes the same node and function signature, not a
 # verifier contract or a Linux closure. None of these functions is executed.
 ssa = {
+    'guarded-null-join': '''%take = icmp ne i32 %c, 0
+ %p = select i1 %take, ptr %v, ptr null
+ %ok = icmp ne ptr %p, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-null-phi': '''%take = icmp ne i32 %c, 0
+ br i1 %take, label %left, label %right
+left: br label %join
+right: br label %join
+join: %p = phi ptr [%v, %left], [null, %right]
+ %ok = icmp ne ptr %p, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-null-unchecked-arm': '''%take = icmp ne i32 %c, 0
+ %p = select i1 %take, ptr %v, ptr null
+ %ok = icmp ne ptr %v, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %done
+done: ret void''',
+    'guarded-null-integer': '''%take = icmp ne i32 %c, 0
+ %p = select i1 %take, ptr inttoptr (i64 7 to ptr), ptr null
+ %ok = icmp ne ptr %p, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %done
+done: ret void''',
     'guarded-boolean-select': '''%take = icmp ne i32 %c, 0
  %checked = icmp ne ptr %v, null
  %ok = select i1 %take, i1 %checked, i1 false
@@ -172,7 +203,8 @@ for name, source in cohorts.items():
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
     guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select',
-                             'guarded-boolean-select', 'guarded-boolean-select-false')
+                             'guarded-boolean-select', 'guarded-boolean-select-false',
+                             'guarded-null-join', 'guarded-null-phi')
     assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty') or guarded_source)), (name, f)
     if name == 'optimizer-only':
         assert f['nonnull_candidates'] == '0' and f['maybe'] == '1', f
