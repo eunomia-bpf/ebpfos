@@ -22,6 +22,8 @@ import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from kvm_guest import GuestProcess
 HERE = Path(__file__).resolve().parent
 TOOLS = ROOT / 'tools/componentizer'
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
@@ -743,9 +745,11 @@ echo WK_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | {compress} | /bin/busybox base64
 echo WK_RESULTS_END
 echo WK_COMPLETE
-# Let the host stop QEMU after receiving the full stream. Canonical poweroff
-# halts with queued tty bytes and can interleave printk into the archive.
-while :; do /bin/busybox sleep 1; done
+# Flush the completed transport before requesting power-off. The host reclaims
+# images that only halt, and owns the guest even if the controller is killed.
+/bin/busybox sync
+/bin/busybox sleep 1
+/bin/busybox poweroff -f
 '''); (fs/'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
     cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
@@ -756,25 +760,24 @@ while :; do /bin/busybox sleep 1; done
         'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
     serial = folder/'serial.log'
     with serial.open('wb') as stream:
-        process = subprocess.Popen(list(map(str,argv)), stdout=stream, stderr=subprocess.STDOUT)
+        process = GuestProcess(list(map(str,argv)), timeout=1800, stdout=stream, stderr=subprocess.STDOUT)
         started=time.monotonic();deadline=started+1800
         booted=False
-        while process.poll() is None and time.monotonic() < deadline:
-            with serial.open('rb') as reader:
-                reader.seek(max(0, serial.stat().st_size-8192)); tail = reader.read()
-                if not booted:
-                    reader.seek(0);booted=b'WK_CPUS=' in reader.read(65536)
-            booted |= b'WK_CPUS=' in tail
-            if b'WK_COMPLETE' in tail: break
-            # Observed guest 90 spun before Linux output for over eight minutes.
-            # Bound transport startup, retaining its raw serial and retrying
-            # its loads; this never labels a body as verifier-rejected.
-            if not booted and time.monotonic()-started>120: break
-            time.sleep(.5)
-        if process.poll() is None:
-            process.terminate()
-            try: process.wait(timeout=10)
-            except subprocess.TimeoutExpired: process.kill(); process.wait()
+        try:
+            while process.poll() is None and time.monotonic() < deadline:
+                with serial.open('rb') as reader:
+                    reader.seek(max(0, serial.stat().st_size-8192)); tail = reader.read()
+                    if not booted:
+                        reader.seek(0);booted=b'WK_CPUS=' in reader.read(65536)
+                booted |= b'WK_CPUS=' in tail
+                if b'WK_COMPLETE' in tail:
+                    process.shutdown()
+                    break
+                # Bound transport startup, retaining raw serial for retry.
+                if not booted and time.monotonic()-started>120: break
+                time.sleep(.5)
+        finally:
+            process.shutdown(grace=0)
     rc = process.returncode; text = serial.read_text(errors='replace')
     packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
     if 'WK_COMPLETE' not in text:
