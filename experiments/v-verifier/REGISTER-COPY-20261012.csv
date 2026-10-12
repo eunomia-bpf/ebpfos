@@ -117,3 +117,29 @@ wk_scoped_qualified,rep_role_callee,R1 type=scalar expected=fp @55,wk-scoped-qua
 wk_scoped_qualified,copy_from_kernel_nofault,not_checked:8193 jumps; log saturated,wk-scoped-qualified.json.gz
 wk_scoped_qualified,entries_executed,False,wk-scoped-qualified.json.gz
 wk_scoped_qualified,verdict_cache_key,5f9fa026691724874a28b067cf41f18ebf4bf86e7a0924a25c244cad7cdb24ac,wk-scoped-qualified.json.gz
+runtime_site_control,plain_immediate,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,plain_placeholder_literal,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,runtime_ptr_alpha,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,runtime_ptr_beta,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,runtime_shift_gamma,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,partial_record,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,unrelated_section,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,patched_extent,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,other_extent,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,direction_only,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,shift_extent,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,active_replacement,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,inactive_replacement,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,unreachable_site,pass: 1,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,actual_user_copy,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+runtime_site_control,linked_merged_group,pass: 0,runtime-sites.tar.gz:runtime-sites-final.csv
+sha256,runtime-sites-proof-frozen,e3ef0200a82091a15f8db74b46cd7b86bd0933724b191689714fbbe7d7ba7e09,runtime-sites.tar.gz
+sha256,assembly-runtime-frozen.so,0acc2e2375f3b88fff1b3c9b101b383fac7ff5199bf80d1e8363c34121b5518a,runtime-sites.tar.gz
+runtime_source_pipeline,"p-x86-lower,verify",0,runtime-sites.tar.gz:runtime-hubs-final.log
+runtime_source_pipeline,p-x86-require-lowered,1,runtime-sites.tar.gz:runtime-hubs-require.log
+runtime_source_pipeline,_copy_from_user,MOV64ri: captured-value binding required,runtime-sites.tar.gz:runtime-hubs-require.log
+runtime_encoding,movq_19_bytes,7,runtime-sites.tar.gz:runtime-small-immediate-encoding.txt
+runtime_encoding,movabsq_19_bytes,10,runtime-sites.tar.gz:runtime-small-immediate-encoding.txt
+sha256,runtime-hubs-final.bc,a3689af9ab707685da95dd24ab19df8510699984c161366fdeee45cd465b2be1,runtime-sites.tar.gz
+shared_hook,concurrent_commit,5edbfcd28,runtime-sites.tar.gz:stage-interleaving-commit.txt
+shared_hook,duplicate_cached_delta,removed before commit; live source preserved,runtime-sites.tar.gz:stage-interleaving.diff
