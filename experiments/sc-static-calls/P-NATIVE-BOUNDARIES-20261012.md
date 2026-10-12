@@ -1,0 +1,14 @@
+# P to SC/WK: native assembly boundaries
+
+[Boundary table and source CSV](../p-asm-files/native-boundaries-20261012.md)
+cover hardware and computational assembly under the current
+[native-set stage](../../docs/native-set.md). Use original C prototypes and
+original inline bodies; select the source C call-site sequence for REP,
+get/put-user, page and other custom register ABIs. Keep the source FPU envelope
+for SIMD calls. Stack-switch, tracing, architectural and boot entries are
+marked for ABI/context selection, not guessed ordinary C registration.
+
+SC resolves these interfaces and dispatch targets; WK registers the selected
+entries and records measured counts in the declared set. APIC continues through
+the already selected `__SCT__apic_call_read/write` interfaces. No new
+KOperations, lifting, registration or verifier result accompanies this handoff.

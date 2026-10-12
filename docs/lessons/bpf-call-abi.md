@@ -187,3 +187,16 @@ separate native/eBPF KVM comparison matches 8,192 pairs with NULL, aliases,
 offset arguments and decoded writes. Raw:
 `results/v-argument-symbol-results-20261011.tar.gz`; actual Linux admission is
 still WK's pending measurement.
+
+## Native assembly boundaries retain the real call ABI, 2026-10-12
+
+The [P/SC native-boundary inventory/CSV](../../experiments/p-asm-files/native-boundaries-20261012.md)
+records the distinction in `asm/uaccess_64.h`: `rep_movs_alternative` has a
+C declaration, but `copy_user_generic` invokes it through original inline
+assembly with RCX holding and returning the remaining count. Registering the
+.S name from its declaration alone would omit that source call contract.
+The proposed boundary is the original complete body behind the user-typed
+`raw_copy_from_user`/`raw_copy_to_user` entry, retaining STAC, alternatives,
+fixups and CLAC. Page helpers, user scalar accesses and special context entries
+are separately marked for their real call-site ABI. This is a source review,
+not a new registration, KOperation or KVM result.

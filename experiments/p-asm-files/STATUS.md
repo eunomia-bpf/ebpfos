@@ -1,15 +1,16 @@
-# Assembly-file functions
+# Assembly lane
 
-Current all-body and whole-image results: [assembly batch](BATCH.md).
+Current stage: [declared native set](../../docs/native-set.md). No new lifting
+or KOperations; landed KOperations remain. P identifies the smallest original
+native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
-[Runtime capture repair/CSV](runtime-capture-20261012.md): `_copy_from_user`
-again compiles (36 instructions); WK measures admission. Seven boot groups
-bind through source capture cells. V continues user MOV/REP current-mm and
-fault-prefix contracts. [SGDT/CSV](sgdt-20261012.md) newly compiles three
-segment helpers; original admission awaits WK.
-[LGDT/CSV](lgdt-20261012.md) newly compiles three GDT helpers; exception
-initialization next stops at LTR, and CPU initialization at segment recovery.
-Fixture-free #23 with SGDT/LGDT is ready at
-`.build/p-file-user-window-native/image`.
+[Boundary handoff/CSV](native-boundaries-20261012.md): 181 source records across
+50 families, including 69 source-associated WK assembly symbols. Custom
+register, FPU, user-address and architectural-entry obligations are explicit;
+no new admission or execution is claimed.
 
-Earlier closure pilots are retained in git history.
+[Stopped RDPMC diagnostics/CSV](rdpmc-20261012.md) are pushed; the unfinished
+extension and oracle selection are withdrawn, with zero KVM runs. Raw is
+compressed. Fixture-free #23's image is unchanged at
+`.build/p-file-user-window-native/image`. Earlier lifting evidence remains in
+[assembly batch](BATCH.md) and git history.
