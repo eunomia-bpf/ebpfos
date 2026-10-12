@@ -1,0 +1,6 @@
+build,files,allocated_bytes,state,evidence
+.build/wk-typed-store-3fde97bea,3363,498372608,inventoried; not removed,kbuild-intermediate-retention/inventory.json.gz
+.build/wk-typed-store-5c4c21634,3361,497659904,inventoried; not removed,kbuild-intermediate-retention/inventory.json.gz
+.build/wk-typed-store-9613b4be0,3361,497557504,inventoried; not removed,kbuild-intermediate-retention/inventory.json.gz
+.build/wk-typed-store-abcf8e9b6,3361,497750016,inventoried; not removed,kbuild-intermediate-retention/inventory.json.gz
+.build/wk-typed-store-c6e040983,3361,497614848,inventoried; not removed,kbuild-intermediate-retention/inventory.json.gz
