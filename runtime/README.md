@@ -268,3 +268,12 @@ migration and old-descriptor retirement. One private object has no escaping
 aliases; both inactive storage allocations stay resident. Complete Linux object
 and producer discovery, pointer rebasing, physical reclamation, compiled ELF/BTF
 preparation and live BusyBox-path routing remain open.
+
+[Independent mapping-accounting loading/CSVs](../experiments/rt-component-runtime/vm-loaded-analysis.md)
+now exercise the same compiled reference/effect policy on original Linux
+`vm_stat_account`, extending it beyond allocator hints. Actual old BPF syscalls
+hold nonzero accounting while replacement loading and publication refusal leave
+all 1,216 owned bytes intact. The next compatible graph shares the same typed
+map; source calls access it directly and old-reference retirement preserves the
+new exports. This remains one private object under BusyBox workload, with live
+kernel entries and complete caller/context closure still open.

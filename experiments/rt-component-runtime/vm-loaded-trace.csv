@@ -1,0 +1,7 @@
+mode,function,task,calls,retained,written
+native,vm_stat_account,busybox,9238,9284,9284
+native,vm_stat_account,control,36,9284,9284
+native,vm_stat_account,workload,10,9284,9284
+compiled,vm_stat_account,busybox,11818,11868,11868
+compiled,vm_stat_account,control,40,11868,11868
+compiled,vm_stat_account,workload,10,11868,11868

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-#include "reference_fixture.h"
+#include "reference_call.h"
 #if defined(RT_REFERENCE_LAYOUT) && RT_REFERENCE_VARIANT==2
 extern void v2_pcpu_block_update(struct pcpu_block_md_v2 *,int,int);
 #define RT_OWNED rt_reference_owned_v2

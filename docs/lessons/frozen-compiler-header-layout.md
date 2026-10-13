@@ -508,3 +508,13 @@ tree or canonical input is unpacked. Runs 03/04 and the effect-only regression
 complete separate KVM comparisons with the retained compiler and source bodies.
 Run 01 separately records the authored runtime file's missing errno include,
 fixed by including its actual dependency; neither setup failure ran a guest.
+
+The [independently loaded accounting comparison/CSVs](../../experiments/rt-component-runtime/vm-loaded-analysis.md)
+find another header-order recurrence: the generic loader's tools UAPI include
+path precedes actual kernel declarations in its new entry's preprocessing.
+`BITS_PER_LONG` and page-flag definitions fail in host run
+`rt-vm-loaded-20261012-01`, before any guest. Kernel preprocessing now uses the
+configured kernel include order; runtime/controller compilation keeps the
+project UAPI. Complete preprocessed entry declarations are retained, and
+`rt-vm-loaded-20261013-02` plus the allocator layout regression pass separate
+KVM. No type annotation or verifier behavior changes to cover the mismatch.

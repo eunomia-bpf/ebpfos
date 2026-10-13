@@ -1,0 +1,3 @@
+run,mode,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,migration_cancelled_copies,migration_reverse_refusals,migration_stale_commands,migration_publications,migration_failures
+rt-loaded-layout-20261013-05,native,9,8,272,9,7,7,16,9,0,8,4,32,8,0
+rt-loaded-layout-20261013-05,compiled,9,8,272,9,7,7,16,9,0,8,4,32,8,0

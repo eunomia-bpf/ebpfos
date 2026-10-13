@@ -5,12 +5,16 @@ from pathlib import Path
 from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retained_blob,retained_work_members
 from run_pcpu import guest_launch
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');a=p.parse_args()
+ if a.vm:
+  if a.layout:p.error('--vm uses the unchanged mm_struct layout')
+  a.effects=True
  if a.layout:a.effects=True
  if a.effects:a.references=True
  out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
-  extra=[HERE/n for n in ('reference_fixture.h','reference_fixture.c','reference_control.cpp','pcpu_reference_entry.c')] if a.references else []
+  extra=[HERE/n for n in ('reference_fixture.h','reference_fixture.c','reference_control.cpp','reference_call.h','pcpu_reference_entry.c')] if a.references else []
+  if a.vm:extra.append(HERE/'vm_reference_entry.c')
   if a.references:extra += [ROOT/'runtime/compiled'/n for n in ('program.h','program.c','execution.h','execution.c','execution_writer.h','drain.h','drain.c','link.c')]
   if a.effects:extra += [ROOT/'runtime/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
   if a.layout:extra += [ROOT/'runtime/compiled'/n for n in ('program_migration.h','program_migration.c','migration.h','migration.c')]+[HERE/'layout_schema.c',HERE/'pcpu_native.c']+[ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')]
@@ -24,15 +28,23 @@ def main():
    command(out,['clang++-18',*flags,'-std=c++17','-O2',*(['-fPIC','-shared'] if name=='prepare' else []),path,'-o',work/(name+'.so' if name=='prepare' else name)],'build-'+name)
   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,link/'elf_link.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'elf-link'],'build-link')
   # Restore only the selected provider and native reference; no canonical copy.
-  prepared=ROOT/'results/rt-busybox-pcpu-20261012-03'
-  for name in (('v1.o','v2.o') if a.layout else ('v1.o',)):
+  prepared=ROOT/('results/rt-busybox-vm-20261012-06' if a.vm else 'results/rt-busybox-pcpu-20261012-03')
+  for name in (('v1.o','v2.o') if a.layout or a.vm else ('v1.o',)):
    if name.endswith('.o'):(work/name).write_bytes(gzip.decompress(retained_blob(prepared,name+'.gz')))
-  wanted=('v1-named.bc','v1-native.o','v2-named.bc','v2-native.o') if a.layout else ('v1-named.bc','v1-native.o')
+  wanted=('v1-named.bc','v1-native.o','v2-named.bc','v2-native.o') if a.layout or a.vm else ('v1-named.bc','v1-native.o')
   for name,blob in retained_work_members(prepared,wanted).items():(work/name).write_bytes(blob)
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(ROOT/'.build/u-cpu-image-172/fixture-free-image/vmlinux'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
    EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',ROOT/'kernel/tools/include/uapi']
   if a.effects:common.append('-DRT_REFERENCE_EFFECTS')
+  if a.vm:common.append('-DRT_REFERENCE_VM')
+  kernel_common=common.copy()
+  uapi_index=kernel_common.index(ROOT/'kernel/tools/include/uapi');del kernel_common[uapi_index-1:uapi_index+1]
+  kernel_flags=[]
+  if a.vm:
+   build=ROOT/'.build/u-cpu-image-172/fixture-free-image';headers=build.parent/'source'
+   kernel_flags=['-D__KERNEL__','-DMODULE','-DKBUILD_MODNAME="rt_vm_reference"','-include',headers/'include/linux/kconfig.h','-include',headers/'include/linux/compiler_types.h']
+   for path in (headers/'arch/x86/include',build/'arch/x86/include/generated',headers/'include',build/'include',headers/'arch/x86/include/uapi',build/'arch/x86/include/generated/uapi',headers/'include/uapi',build/'include/generated/uapi'):kernel_flags+=['-I',path]
   if a.layout:
    common.append('-DRT_REFERENCE_LAYOUT')
    command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,'-DRT_LAYOUT_PCPU','-DRT_LAYOUT_TYPES_HEADER="pcpu_types.h"','-c',HERE/'layout_schema.c','-o',work/'schema.o'],'schema')
@@ -50,9 +62,12 @@ def main():
   variants=(1,2) if a.references else (0,)
   for variant in variants:
    name='entry'+(str(variant) if variant else '');component='component'+(str(variant) if variant else '')
-   source=HERE/('pcpu_reference_entry.c' if a.references else 'pcpu_load_entry.c')
-   command(out,[*common,'-DRT_PCPU_SOURCE=v1_pcpu_block_update',f'-DRT_REFERENCE_VARIANT={variant}','-emit-llvm','-c',source,'-o',work/(name+'.bc')],name+'-source')
-   provider='v'+str(variant) if a.layout else 'v1'
+   source=HERE/('vm_reference_entry.c' if a.vm else ('pcpu_reference_entry.c' if a.references else 'pcpu_load_entry.c'))
+   if a.vm:
+    preprocessed=command(out,[*kernel_common,*kernel_flags,f'-DRT_VM_SOURCE=v{variant}_vm_stat_account',f'-DRT_REFERENCE_VARIANT={variant}','-E',source],name+'-preprocess');packed(out/(name+'.i.gz'),preprocessed);(work/(name+'.i')).write_bytes(preprocessed)
+    command(out,[*common,'-x','c','-emit-llvm','-c',work/(name+'.i'),'-o',work/(name+'.bc')],name+'-source')
+   else:command(out,[*common,'-DRT_PCPU_SOURCE=v1_pcpu_block_update',f'-DRT_REFERENCE_VARIANT={variant}','-emit-llvm','-c',source,'-o',work/(name+'.bc')],name+'-source')
+   provider='v'+str(variant) if a.layout or a.vm else 'v1'
    current=lower(name,work/(name+'.bc'));bound=work/(name+'-bound.bc');command(out,[work/'imports',current,bound,work/(provider+'-named.bc')],name+'-imports');emit(name,bound)
    command(out,[work/'elf-link',work/(component+'.o'),work/(provider+'.o'),work/(name+'.o')],'link-'+component);packed(out/(component+'.o.gz'),(work/(component+'.o')).read_bytes())
   units=[];native=[]
@@ -70,32 +85,37 @@ def main():
   if a.references:
    for variant in (1,2):
     target=work/f'native-worker-{variant}.o'
-    command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-DRT_REFERENCE_VARIANT={variant}',f'-Drt_pcpu_reference=native_reference_worker_{variant}',
+    command(out,[*(kernel_common if a.vm else common),*kernel_flags,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-DRT_REFERENCE_VARIANT={variant}',*([f'-DRT_VM_SOURCE=v{variant}_vm_stat_account','-Drt_vm_reference_owned=native_vm_reference_owned'] if a.vm else []),f'-D{"rt_vm_reference" if a.vm else "rt_pcpu_reference"}=native_reference_worker_{variant}',
      '-Drt_reference_hold=native_reference_hold','-Drt_reference_owned=native_reference_owned',*(['-Drt_reference_owned_v2=native_reference_owned_v2'] if a.layout else []),f'-Drt_reference_entry_license=native_entry_license_{variant}',
-     '-c',HERE/'pcpu_reference_entry.c','-o',target],f'native-worker-{variant}');native.append(target)
-   (work/'contract.bin').write_bytes(gzip.decompress(retained_blob(prepared,'contract-v1-min.bin.gz')))
+     '-c',HERE/('vm_reference_entry.c' if a.vm else 'pcpu_reference_entry.c'),'-o',target],f'native-worker-{variant}');native.append(target)
+   (work/'contract.bin').write_bytes(gzip.decompress(retained_blob(prepared,'contract-v1.bin.gz' if a.vm else 'contract-v1-min.bin.gz')))
+  if a.vm:native.append(work/'v2-native.o')
   if a.layout:
    command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native += [work/'oracle.o',work/'v2-native.o']
    for variant in (1,2):(work/f'contract{variant}.bin').write_bytes(gzip.decompress(retained_blob(prepared,f'contract-v{variant}-min.bin.gz')))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
   image=ROOT/'.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage'
   scope='Compiled C reference publication/removal; real held allocator entry; shared private owned state; bootstrap ELF/BTF preparation; no live Linux route.' if a.references else 'Compiled C program load/close; bootstrap ELF/BTF preparation; independent private allocator program instances; no live route.'
   if a.effects:scope='Compiled C loaded-reference/effect publication, rollback and removal; real held allocator entry; private owned state and two typed runtime exports; bootstrap ELF/BTF preparation; no live Linux route.'
   if a.layout:scope='Independently loaded C allocator versions; compiled reference/migration/effect policy; generated 32-to-40-byte BTF migration and inverse; actual held old syscall and owned map state; bootstrap ELF/BTF/map preparation; no live Linux route.'
-  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,effects=a.effects,layout=a.layout,scope=scope),indent=2).encode())
+  if a.vm:scope='Independently loaded original Linux mapping-accounting versions; compiled reference/effect/quiescence policy; shared private full mm_struct; actual held old syscalls under BusyBox workload; bootstrap ELF/BTF/maps; no live Linux route.'
+  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,scope=scope),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v if v else ""}.o':work/f'component{v if v else ""}.o' for v in variants}}
    if a.references:files['contract.bin']=work/'contract.bin'
    if a.layout:files.update({f'contract{variant}.bin':work/f'contract{variant}.bin' for variant in (1,2)})
    if mode=='compiled':files[manager+'.o']=work/(manager+'.o')
-   transport.guest(out,work,image,files,guest_launch(mode),mode)
+   launch=guest_launch(mode)
+   if a.vm:launch=launch.replace('pcpu_block_update','vm_stat_account').replace('pcpu_alloc_noprof','do_mmap')
+   transport.guest(out,work,image,files,launch,mode)
    if gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(mode+' controller failed')
    print(mode+' KVM complete',flush=True)
   comparisons=('cases.csv','policy.csv','inflight.csv') if a.references else ('cases.csv','verdict.csv')
   if a.effects:comparisons+=('effects.csv','effect-verdict.csv')
   if a.layout:comparisons+=('migrations.csv','migration-verdict.csv')
+  if a.vm:comparisons+=('held-state.csv',)
   for name in comparisons:
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   print(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode(),flush=True)

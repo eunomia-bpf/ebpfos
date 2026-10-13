@@ -528,3 +528,17 @@ owned map directly. Live BusyBox-path replacement remains zero.
 python3 experiments/rt-component-runtime/run_load.py --layout --out results/rt-loaded-layout-NEW
 python3 experiments/rt-component-runtime/extract_loaded_layout.py
 ```
+
+[Independently loaded mapping accounting](vm-loaded-analysis.md) applies that
+loading, quiescence and registration protocol to admitted Linux
+`vm_stat_account`. One full private `mm_struct` stays shared between independently
+loaded versions; its nonzero accounting state survives loading, failed
+publication and old-descriptor retirement. Separate native/eBPF KVM matches
+272 source calls, eight switches and complete storage under 128 acknowledged
+BusyBox workloads. The allocator layout regression passes. Live Linux routing
+and the measured replaceable share remain unchanged.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --vm --out results/rt-vm-loaded-NEW
+python3 experiments/rt-component-runtime/extract_vm_loaded.py
+```

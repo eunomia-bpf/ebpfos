@@ -1,0 +1,4 @@
+run,mode,diagnostic,control_rc,workload_rc,loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures,effect_partial_rollbacks,effect_removed_ledgers,effect_inverse_refusals,effect_failures
+rt-vm-loaded-20261012-01,host,tools UAPI precedes actual kernel headers; no guest,,,,,,,,,,,,,,,
+rt-vm-loaded-20261013-02,native,actual loaded mm_struct programs,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0
+rt-vm-loaded-20261013-02,compiled,actual loaded mm_struct programs,0,0,9,8,272,9,7,7,16,9,0,8,9,1,0

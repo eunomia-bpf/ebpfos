@@ -3,7 +3,7 @@
 #define RT_REFERENCE_FIXTURE_H
 #include "load_fixture.h"
 #include "../../runtime/compiled/program.h"
-#include "pcpu_types.h"
+#include "reference_call.h"
 #ifdef RT_REFERENCE_EFFECTS
 #include "../../runtime/compiled/program_effects.h"
 #endif
@@ -37,12 +37,7 @@ enum rt_reference_operation { RT_REF_LOAD,RT_REF_SELECT,RT_REF_CLOSE,RT_REF_SCAN
  RT_REF_LEDGER_PREPARE,RT_REF_LEDGER_DAMAGE,RT_REF_LEDGER_REPAIR,RT_REF_LEDGER_REMOVE,
  RT_REF_REGISTRY_DAMAGE,RT_REF_MIG_COPY,RT_REF_MIG_ABORT,RT_REF_MIG_PUBLISH,RT_REF_MIG_PREFIX };
 struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected; };
-struct rt_reference_hold { unsigned long long entered,stop,turns,timed_out; };
-struct rt_reference_call { struct pcpu_block_md block; unsigned int start,end,hold,before,after; };
 extern struct rt_reference_data rt_reference_data;
-extern volatile struct rt_reference_hold rt_reference_hold;
-extern struct pcpu_block_md rt_reference_owned;
-extern struct pcpu_block_md_v2 rt_reference_owned_v2;
 int rt_reference_manager(const struct rt_reference_request *);
 static inline struct ebpfos_program_reference *rt_reference_program(struct rt_reference_data *data,unsigned int index)
 {

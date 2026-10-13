@@ -20,7 +20,12 @@ extern "C" {
 int native_reference_manager(const rt_reference_request *);
 extern struct rt_reference_data native_reference_data;
 volatile struct rt_reference_hold native_reference_hold;
+#ifdef RT_REFERENCE_VM
+unsigned int rt_vm_reference_extent(void);
+void rt_vm_reference_snapshot(void *);
+#else
 struct pcpu_block_md native_reference_owned;
+#endif
 #ifdef RT_REFERENCE_LAYOUT
 struct pcpu_block_md_v2 native_reference_owned_v2;
 #endif
@@ -106,6 +111,12 @@ int main(int argc,char **argv)
  std::ifstream contract("/contract.bin",std::ios::binary);contract.read((char *)&data.contract,sizeof(data.contract));if(!contract)return 6;write();
 #endif
  bpf_object *objects[2]={};Blob holds[2],owned[2];int fds[2]={-1,-1},previous_fds[2]={-1,-1};unsigned variants[2]={};ebpfos_u64 previous_handles[2]={};
+#ifdef RT_REFERENCE_VM
+ const unsigned owned_extent=rt_vm_reference_extent();
+ auto owned_snapshot=[&](unsigned index){std::vector<unsigned char> bytes(owned_extent);if(compiled)owned[index].read(bytes.data(),owned_extent);else rt_vm_reference_snapshot(bytes.data());return bytes;};
+ std::ofstream held_state("/output/held-state.csv");held_state<<"trial,event,flags,pages,complete_mm_storage\n";
+ auto observe_owned=[&](unsigned trial,const char *event,unsigned index,const rt_reference_call &request){auto bytes=owned_snapshot(index);held_state<<trial<<','<<event<<','<<request.flags<<','<<request.pages<<',';static const char digits[]="0123456789abcdef";for(auto byte:bytes)held_state<<digits[byte>>4]<<digits[byte&15];held_state<<'\n';held_state.flush();};
+#endif
  std::vector<char> child_log(8192);std::ofstream programs("/output/programs.csv"),timings("/output/timings.csv"),ordinary("/output/ordinary.csv"),inflight("/output/inflight.csv");
  programs<<"load,index,variant,fd,program_id,btf_id,slots,jit_bytes,functions\n";timings<<"trial,load_ns,publication_ns,retirement_ns,close_to_publication_ns,release_to_join_ns\n";ordinary<<"iteration,entry_and_call_ns\n";
  inflight<<"trial,event,old_handle,syscall_returned,entered,stop,timed_out\n";
@@ -115,7 +126,10 @@ int main(int argc,char **argv)
   int other=index^1;
   // reuse_fd adopts the kernel's short display name. Retain the source map
   // object rather than searching its possibly renamed display name later.
-#ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_VM
+  auto *map=bpf_object__find_map_by_name(objects[index],".data.vmowned");auto *control_map=bpf_object__find_map_by_name(objects[index],".data.reference");if(!map || !control_map)std::exit(7);
+  if(objects[other] && (bpf_map__reuse_fd(map,owned[other].fd) || bpf_map__reuse_fd(control_map,holds[other].fd)))std::exit(7);
+#elif defined(RT_REFERENCE_LAYOUT)
   const char *section=variant==1?".data.layout.old":".data.layout.new";
   auto *map=bpf_object__find_map_by_name(objects[index],section);auto *control_map=bpf_object__find_map_by_name(objects[index],".data.reference");if(!map || !control_map)std::exit(7);
   if(compiled && bpf_map__reuse_fd(map,layout_memory[variant-1].fd))std::exit(7);
@@ -126,14 +140,23 @@ int main(int argc,char **argv)
 #endif
   if(bpf_object__prepare(objects[index]))std::exit(7);
   holds[index].locate(objects[index],control_map,".data.reference","rt_reference_hold",sizeof(rt_reference_hold));
-#ifdef RT_REFERENCE_LAYOUT
+#ifdef RT_REFERENCE_VM
+  owned[index].locate(objects[index],map,".data.vmowned","rt_vm_reference_owned",owned_extent);
+#elif defined(RT_REFERENCE_LAYOUT)
   owned[index].locate(objects[index],map,section,variant==1?"rt_reference_owned":"rt_reference_owned_v2",variant==1?sizeof(pcpu_block_md):sizeof(pcpu_block_md_v2));
 #else
   owned[index].locate(objects[index],map,".bss","rt_reference_owned",sizeof(rt_reference_owned));
 #endif
   if(objects[other] && (holds[index].size!=holds[other].size || holds[index].offset!=holds[other].offset || owned[index].offset!=owned[other].offset))std::exit(7);
+#ifndef RT_REFERENCE_VM
   if(!load_number){pcpu_block_md initial={};initial.first_free=128;initial.nr_bits=128;owned[index].write(&initial,sizeof(initial));native_reference_owned=initial;}
-  auto *program=bpf_object__find_program_by_name(objects[index],"rt_pcpu_reference");if(!program)std::exit(7);read();data.load={};
+#endif
+#ifdef RT_REFERENCE_VM
+  auto *program=bpf_object__find_program_by_name(objects[index],"rt_vm_reference");
+#else
+  auto *program=bpf_object__find_program_by_name(objects[index],"rt_pcpu_reference");
+#endif
+  if(!program)std::exit(7);read();data.load={};
 #ifdef RT_REFERENCE_LAYOUT
   data.contract=contracts[variant-1];
 #endif
@@ -155,15 +178,30 @@ int main(int argc,char **argv)
   bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);int result=bpf_prog_test_run_opts(fds[index],&run);return result?result:(int)run.retval;
  };
  auto output=[&](const std::string &event,unsigned trial,unsigned index,const rt_reference_call &request){
+#ifdef RT_REFERENCE_VM
+  printf("%s,%u,%u,%u,%u,%llu,%lld,%llu,%llu,%llu,%llu\n",event.c_str(),trial,variants[index],request.before,request.after,request.flags,request.pages,request.block.total,request.block.exec,request.block.stack,request.block.data);
+  failures+=request.block.total!=101 || request.block.exec!=13 || request.block.stack!=17 || request.block.data!=19;
+#else
   printf("%s,%u,%u,%u,%u,%d,%d,%d,%d,%d,%d,%d,%d\n",event.c_str(),trial,variants[index],request.before,request.after,request.block.scan_hint,request.block.scan_hint_start,request.block.contig_hint,request.block.contig_hint_start,request.block.left_free,request.block.right_free,request.block.first_free,request.block.nr_bits);
+#endif
   failures+=request.before!=variants[index] || request.after!=variants[index];calls+=2;
  };
  load(0,1,0);expect(invoke(RT_REF_INITIALIZE,0),0,"bootstrap");unsigned current=0;
+#ifdef RT_REFERENCE_VM
+ printf("event,trial,variant,before,after,flags,pages,total,exec,stack,data\n");
+#else
  printf("event,trial,variant,before,after,scan,scan_start,contig,contig_start,left,right,first,bits\n");
+#endif
  for(unsigned trial=0;trial<8;++trial){unsigned candidate=current^1;ebpfos_u64 old_handle=(*rt_reference_program(&data,current)).handle;int old_fd=fds[current];
   auto incarnation=invoke(RT_REF_BEGIN,0);if(incarnation<=0)return 9;expect(invoke(RT_REF_CHANGE,0,incarnation,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute old");
   struct rt_reference_hold hold={};if(compiled)holds[current].write(&hold,sizeof(hold));else {native_reference_hold.entered=0;native_reference_hold.stop=0;native_reference_hold.turns=0;native_reference_hold.timed_out=0;}
-  rt_reference_call request={};request.start=trial*8;request.end=request.start+8;request.hold=1;int worker_result=-1;
+  rt_reference_call request={};
+#ifdef RT_REFERENCE_VM
+  unsigned long long classes[4]={4,256,2,0};request.flags=classes[trial%4];request.pages=trial+1;
+#else
+  request.start=trial*8;request.end=request.start+8;
+#endif
+  request.hold=1;int worker_result=-1;
   std::atomic<bool> worker_done{false};std::thread worker([&](){worker_result=call(current,request);worker_done.store(true);});
   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
   for(;;){if(compiled)holds[current].read(&hold,sizeof(hold));else hold.entered=__sync_val_compare_and_swap(&native_reference_hold.entered,0,0);
@@ -171,17 +209,26 @@ int main(int argc,char **argv)
   auto held=[&](const char *event){if(compiled)holds[current].read(&hold,sizeof(hold));else {hold.entered=__sync_val_compare_and_swap(&native_reference_hold.entered,0,0);hold.stop=__sync_val_compare_and_swap(&native_reference_hold.stop,0,0);hold.timed_out=native_reference_hold.timed_out;}
    bool done=worker_done.load();inflight<<trial<<','<<event<<','<<old_handle<<','<<done<<','<<hold.entered<<','<<hold.stop<<','<<hold.timed_out<<'\n';inflight.flush();failures+=done || !hold.entered || hold.stop || hold.timed_out;};
   held("before_load");
+#ifdef RT_REFERENCE_VM
+  auto active_mm=owned_snapshot(current);observe_owned(trial,"before_load",current,request);
+#endif
   auto loaded_ns=load(candidate,3-variants[current],trial+1);observe(trial,"loaded_during_old_call");
 #ifdef RT_REFERENCE_EFFECTS
   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"prepare candidate exports");observe_effects(trial,"prepared");
 #endif
   held("after_load");
+#ifdef RT_REFERENCE_VM
+  failures+=owned_snapshot(current)!=active_mm;observe_owned(trial,"after_load",current,request);
+#endif
   if(previous_handles[candidate]){expect(invoke(RT_REF_RELEASE,candidate,previous_handles[candidate]),-116,"stale release after reuse");++stale;reused+=fds[candidate]==previous_fds[candidate];failures+=!alive(fds[candidate]);observe(trial,"stale_release_preserved_candidate");}
   expect(invoke(RT_REF_RELEASE,current,old_handle),-16,"current reference release");++blocked;failures+=!alive(old_fd);
   auto switch_started=std::chrono::steady_clock::now();expect(invoke(RT_REF_CLOSE),0,"close entries");expect(invoke(RT_REF_BEGIN,1),-11,"park new entry");
   expect(invoke(RT_REF_SCAN,0,old_handle),-16,"live old drain");expect(invoke(RT_REF_SELECT,candidate),0,"select candidate");
   expect(invoke(RT_REF_PUBLISH,candidate),-16,"publish during old call");++blocked;observe(trial,"publication_refused_with_old_stack");
   held("after_publication_refusal");
+#ifdef RT_REFERENCE_VM
+  failures+=owned_snapshot(current)!=active_mm;observe_owned(trial,"after_publication_refusal",current,request);
+#endif
   auto release_started=std::chrono::steady_clock::now();
   if(compiled){holds[current].read(&hold,sizeof(hold));hold.stop=1;holds[current].write(&hold,sizeof(hold));}else __sync_val_compare_and_swap(&native_reference_hold.stop,0,1);
   worker.join();auto release_to_join_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-release_started).count();expect(worker_result,0,"old source return");output("held",trial,current,request);
@@ -222,14 +269,23 @@ int main(int argc,char **argv)
    rt_reference_program(&data,candidate)->state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);observe_migration(trial,"publication_rollback_preserved_old_state");observe_effects(trial,"rolled_back_with_loaded_candidate");
   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"prepare final migration");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh scan after migration rollback");
 #elif defined(RT_REFERENCE_EFFECTS)
+#ifdef RT_REFERENCE_VM
+  auto before_registry=(*rt_reference_registry(&data));auto completed=owned_snapshot(current);
+#else
   auto before_registry=(*rt_reference_registry(&data));pcpu_block_md completed={};if(compiled)owned[current].read(&completed,sizeof(completed));else completed=native_reference_owned;
+#endif
   expect(invoke(RT_REF_LEDGER_DAMAGE,candidate),0,"damage second inverse predecessor");
   expect(invoke(RT_REF_PUBLISH,candidate),-116,"partial effect publication rollback");++rollbacks;
   failures+=memcmp(&before_registry,&(*rt_reference_registry(&data)),sizeof(before_registry))!=0 ||
    data.registrations[candidate].ledger.state!=EBPFOS_EFFECT_ROLLED_BACK || data.registrations[candidate].ledger.applied ||
    data.registrations[candidate].reference.state!=EBPFOS_PROGRAM_PREPARED || !alive(fds[candidate]);
+#ifdef RT_REFERENCE_VM
+  failures+=owned_snapshot(current)!=completed;observe_owned(trial,"after_rollback",current,request);
+#else
   pcpu_block_md after_rollback={};if(compiled)owned[current].read(&after_rollback,sizeof(after_rollback));else after_rollback=native_reference_owned;
-  failures+=memcmp(&completed,&after_rollback,sizeof(completed))!=0;observe_effects(trial,"rolled_back_with_loaded_candidate");
+  failures+=memcmp(&completed,&after_rollback,sizeof(completed))!=0;
+#endif
+  observe_effects(trial,"rolled_back_with_loaded_candidate");
   expect(invoke(RT_REF_LEDGER_PREPARE,candidate),0,"reprepare effects");expect(invoke(RT_REF_SCAN,0,old_handle),0,"fresh scan after rollback");
 #endif
   auto started=std::chrono::steady_clock::now();
@@ -265,7 +321,13 @@ int main(int argc,char **argv)
   timings<<trial<<','<<loaded_ns<<','<<publication_ns<<','<<retirement_ns<<','<<switch_ns<<','<<release_to_join_ns<<'\n';
   for(unsigned i=0;i<16;++i){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+i+1)return 12;
    started=std::chrono::steady_clock::now();auto token=invoke(RT_REF_BEGIN,0);if(token<=0)return 12;expect(invoke(RT_REF_CHANGE,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"ordinary begin");
-   rt_reference_call input={};input.start=(seed%8)*16;input.end=input.start+8+seed%8;expect(call(current,input),0,"ordinary source call");
+   rt_reference_call input={};
+#ifdef RT_REFERENCE_VM
+   input.flags=classes[iteration%4];input.pages=seed;
+#else
+   input.start=(seed%8)*16;input.end=input.start+8+seed%8;
+#endif
+   expect(call(current,input),0,"ordinary source call");
    expect(invoke(RT_REF_CHANGE,0,token,EBPFOS_EXECUTING,0),0,"ordinary return");
    ordinary<<iteration<<','<<std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count()<<'\n';
    output(std::to_string(iteration),trial,current,input);std::ofstream("/ack")<<iteration;

@@ -1,0 +1,5 @@
+field,offset,bits,source
+total_vm,296,64,prepared entry LLVM debug layout
+exec_vm,328,64,prepared entry LLVM debug layout
+stack_vm,336,64,prepared entry LLVM debug layout
+data_vm,320,64,prepared entry LLVM debug layout
