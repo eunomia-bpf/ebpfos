@@ -327,9 +327,53 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
   if(previous_claimant[index]){expect(invoke(RT_SET_ARRIVAL_COMPLETE,index,0,previous_claimant[index]),-ESTALE,"delayed old completion refuses");++stale_completions;}
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0 || source_count!=outer_calls;
   observe_arrival(trial,"stale_commands_preserved_input",index);};
- auto begin_operation=[&](unsigned trial,unsigned index){stale_operation(trial,index);auto result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);if(result<=0)std::exit(15);claimant[index]=result;
+#ifdef RT_REFERENCE_CLAIMS
+ unsigned claim_pairs=0,claim_winners=0,claim_busy=0;
+ std::ofstream claim_attempts("/output/claim-attempts.csv"),claim_states("/output/claim-states.csv");
+ claim_attempts<<"trial,actor,operation,acceptance,result,attempts\n";
+ claim_states<<"trial,operation,acceptance,binding,generation_before,generation_after,incarnation_before,incarnation_after,holders,source_calls_before,source_calls_after,record_before,record_after,slot_before,slot_after\n";
+ auto race_claim=[&](unsigned trial,unsigned index){
+  auto before=data.arrivals[index];auto slot=data.slots[index];auto generation=rt_set_inventory(&data)->generation;unsigned source_before=outer_calls;
+  std::atomic<unsigned> ready{0};std::atomic<bool> go{false};long long answers[2]={};unsigned attempts[2]={};
+  auto contender=[&](unsigned actor){
+   cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET((trial+actor)%RT_PCPU_CPUS,&affinity);
+   if(pthread_setaffinity_np(pthread_self(),sizeof(affinity),&affinity))std::exit(18);
+   ready.fetch_add(1);while(!go.load())std::this_thread::yield();
+   auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+   do{answers[actor]=private_command(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);++attempts[actor];
+    if(answers[actor]!=-EAGAIN)break;std::this_thread::yield();
+   }while(std::chrono::steady_clock::now()<deadline);
+  };
+  std::thread threads[2]={std::thread(contender,0),std::thread(contender,1)};
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while(ready.load()!=2 && std::chrono::steady_clock::now()<deadline)std::this_thread::yield();
+  if(ready.load()!=2)std::exit(19);go=true;threads[0].join();threads[1].join();read();
+  unsigned winners=(answers[0]>0)+(answers[1]>0),busy=(answers[0]==-EBUSY)+(answers[1]==-EBUSY);
+  if(winners!=1 || busy!=1)std::exit(19);++claim_pairs;claim_winners+=winners;claim_busy+=busy;
+  long long result=answers[0]>0?answers[0]:answers[1];
+  auto expected=before;expected.claimant=result;expected.state=EBPFOS_ARRIVAL_CLAIMED;
+  failures+=memcmp(&expected,&data.arrivals[index],sizeof(expected))!=0 || rt_set_inventory(&data)->generation!=generation+4 ||
+   (ebpfos_u64)result!=generation+1 || data.slots[index].incarnation!=slot.incarnation+1 ||
+   data.slots[index].record.holders!=EBPFOS_PENDING_ENTRY || data.slots[index].record.kind!=EBPFOS_TASK_SEGMENT ||
+   data.slots[index].record.code_version!=rt_set_binding(&data)->code_version || source_before!=outer_calls;
+  for(unsigned actor=0;actor<2;++actor)claim_attempts<<trial<<','<<actor<<','<<operation[index]<<','<<acceptance[index]<<','<<answers[actor]<<','<<attempts[actor]<<'\n';
+  claim_attempts.flush();
+  claim_states<<trial<<','<<operation[index]<<','<<acceptance[index]<<','<<rt_set_binding(&data)->code_version<<','<<generation<<','<<rt_set_inventory(&data)->generation<<','<<slot.incarnation<<','<<data.slots[index].incarnation<<','<<data.slots[index].record.holders<<','<<source_before*2<<','<<outer_calls*2;
+  auto hex=[&](const void *pointer,unsigned size){claim_states<<',';auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)claim_states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  hex(&before,sizeof(before));hex(&data.arrivals[index],sizeof(before));hex(&slot,sizeof(slot));hex(&data.slots[index],sizeof(slot));claim_states<<'\n';claim_states.flush();
+  return result;
+ };
+#endif
+ auto begin_operation=[&](unsigned trial,unsigned index){stale_operation(trial,index);long long result=0;bool contended=false;
+#ifdef RT_REFERENCE_CLAIMS
+  unsigned sequence=operation[index]&0xffffffff;
+  contended=index==0 && sequence==1001+trial*3;
+  if(contended)result=race_claim(trial,index);
+#endif
+  if(!contended)result=invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]);
+  if(result<=0)std::exit(15);claimant[index]=result;
   failures+=data.arrivals[index].state!=EBPFOS_ARRIVAL_CLAIMED || data.arrivals[index].claimant!=claimant[index] || data.slots[index].record.code_version!=rt_set_binding(&data)->code_version;
-  auto conserved=data.arrivals[index];auto slot=data.slots[index];expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),-EBUSY,"claimed operation refuses duplicate entry");++occupied_refusals;
+  auto conserved=data.arrivals[index];auto slot=data.slots[index];if(!contended)expect(invoke(RT_SET_ARRIVAL_BEGIN,index,0,acceptance[index]),-EBUSY,"claimed operation refuses duplicate entry");++occupied_refusals;
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
   observe_arrival(trial,"claimed_in_published_set",index);return data.slots[index].incarnation;};
  auto complete_operation=[&](unsigned trial,unsigned index,unsigned entry,unsigned variant,const rt_reference_call &call){
@@ -858,6 +902,9 @@ auto *map=bpf_object__find_map_by_name(candidate,section);
 #endif
 #ifdef RT_REFERENCE_RACING
  std::ofstream("/output/offer-verdict.csv")<<"pairs,blocked_offers,accepted,completed,source_calls,failures\n"<<raced_pairs<<','<<blocked_offers<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_CLAIMS
+ std::ofstream("/output/claim-verdict.csv")<<"pairs,winners,busy,accepted,completed,source_calls,failures\n"<<claim_pairs<<','<<claim_winners<<','<<claim_busy<<','<<accepted<<','<<completed_operations<<','<<outer_calls*2<<','<<failures<<'\n';
 #endif
  bpf_object__close(active_object);
 #ifdef RT_REFERENCE_HANDOVER

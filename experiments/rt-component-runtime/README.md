@@ -786,3 +786,25 @@ results/rt-racing-arrivals-20261013-01` to retain the earlier diagnostic and
 incomplete transfer. Producer tickets can be assigned in either order; the
 extract compares their identity and complete preservation within each guest
 and retains both full unprojected histories.
+
+[Concurrent claims after allocator layout publication/CSVs](racing-claims-analysis.md)
+replace the queued input's sequential claim/duplicate check with two callers
+on different CPUs. Both KVM guests obtain one claim and one busy refusal in
+each of eight pairs. One pending reservation survives both old descriptor closes,
+then executes and completes once. All preceding component state streams remain
+equal with the existing producer-ticket projection. Source objects are
+byte-identical; manager executable sections match. Live BusyBox binding and
+claims through distinct execution slots remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --racing-claims --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+  --run results/NEW-RUN --state-baseline results/rt-racing-arrivals-20261013-02 \
+  --regression results/rt-racing-runtime-regression-20261013-01 \
+  --baseline results/rt-percpu-runtime-20261013-03 \
+  --attempts results/rt-racing-claims-20261013-01 --prefix racing-claims
+```
+
+The regression argument here rechecks retained manager-handover evidence;
+it does not run a new guest. Complete object bytes can differ through generated
+migration debug directories even when executable sections match.

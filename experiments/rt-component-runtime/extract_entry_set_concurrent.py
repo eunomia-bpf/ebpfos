@@ -18,6 +18,24 @@ STREAMS = ('cases.csv', 'sets.csv', 'state.csv', 'verdict.csv', 'effects.csv',
            'cpu-calls.csv', 'percpu-verdict.csv')
 
 
+def executable_sections(blob):
+    """Report actual ELF code and its relocations without directory debug data."""
+    assert blob[:6] == b'\x7fELF\x02\x01'
+    offset = struct.unpack_from('<Q', blob, 40)[0]
+    stride, count, names_index = struct.unpack_from('<HHH', blob, 58)
+    headers = [struct.unpack_from('<IIQQQQIIQQ', blob, offset + i * stride) for i in range(count)]
+    names_header = headers[names_index]
+    names = blob[names_header[4]:names_header[4] + names_header[5]]
+    selected = {i for i, header in enumerate(headers) if header[2] & 4}
+    result = {}
+    for index, header in enumerate(headers):
+        if index in selected or (header[1] in (4, 9) and header[7] in selected):
+            name = names[header[0]:].split(b'\0', 1)[0].decode()
+            result[name] = blob[header[4]:header[4] + header[5]]
+    assert result
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)
@@ -30,6 +48,7 @@ def main():
     parser.add_argument('--response-counterexample', type=Path)
     parser.add_argument('--response-first', type=Path)
     parser.add_argument('--interrupted', type=Path)
+    parser.add_argument('--state-baseline', type=Path)
     args = parser.parse_args()
 
     def write(suffix, records):
@@ -48,10 +67,13 @@ def main():
         concurrent = configuration.get('concurrent', False)
         runtime = configuration['runtime_handover']
         racing = configuration.get('racing_arrivals', False)
+        claims = configuration.get('racing_claims', False)
         count = 168 if racing else (160 if concurrent else 152)
         streams = STREAMS + (('concurrent.csv', 'concurrent-verdict.csv') if concurrent else ())
         if racing:
             streams += ('offer-verdict.csv',)
+        if claims:
+            streams += ('claim-states.csv', 'claim-verdict.csv')
         if runtime:
             streams += ('runtime.csv', 'runtime-verdict.csv', 'handover.csv')
         for name in streams:
@@ -87,6 +109,10 @@ def main():
                 record = rows(directory, 'offer-verdict.csv')[0]
                 assert [int(record[k]) for k in ('pairs', 'blocked_offers', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 16, 168, 168, 336, 0]
                 results.append(dict(run=run.name, mode=mode, stream='offer-verdict.csv', **record))
+            if claims:
+                record = rows(directory, 'claim-verdict.csv')[0]
+                assert [int(record[k]) for k in ('pairs', 'winners', 'busy', 'accepted', 'completed', 'source_calls', 'failures')] == [8, 8, 8, 168, 168, 336, 0]
+                results.append(dict(run=run.name, mode=mode, stream='claim-verdict.csv', **record))
             programs.extend(dict(run=run.name, mode=mode, **r) for r in rows(directory, 'programs.csv'))
             for path in sorted(directory.glob('entry-*.log.gz')):
                 log = gzip.decompress(path.read_bytes()).decode()
@@ -160,6 +186,20 @@ def main():
             assert raw(args.regression / mode, name) == raw(previous / mode, name), (mode, name)
             regression.append(dict(run=args.regression.name, baseline=previous.name, mode=mode, stream=name,
                                    complete_stream_equal=True))
+    if args.state_baseline:
+        configuration = json.loads(raw(args.run, 'context.json'))
+        assert configuration.get('racing_claims') and configuration.get('racing_arrivals')
+        for mode in ('native', 'compiled'):
+            for name in STREAMS + ('concurrent.csv', 'concurrent-verdict.csv', 'offer-verdict.csv'):
+                current_text = raw(args.run / mode, name)
+                previous_text = raw(args.state_baseline / mode, name)
+                projected = name in ('arrivals.csv', 'operations.csv')
+                if projected:
+                    assert projected_rows(name, current_text) == projected_rows(name, previous_text), (mode, name)
+                else:
+                    assert current_text == previous_text, (mode, name)
+                regression.append(dict(run=args.run.name, baseline=args.state_baseline.name, mode=mode, stream=name,
+                                       complete_stream_equal=not projected, opaque_acceptance_projection=projected))
     if args.runtime_regression:
         previous = ROOT / 'results/rt-entry-set-runtime-20261013-03'
         streams = STREAMS[:-2] + ('runtime.csv', 'runtime-verdict.csv')
@@ -254,6 +294,18 @@ def main():
     for name in ('v1.o', 'v2.o'):
         assert restored[name] == gzip.decompress(retained_blob(provider, name + '.gz'))
         metadata.append(dict(object=name, byte_identical=True, baseline=provider.name))
+    if args.state_baseline:
+        name = 'manager.o.gz'
+        current = gzip.decompress((args.run / name).read_bytes())
+        previous = gzip.decompress((args.state_baseline / name).read_bytes())
+        same_code = executable_sections(current) == executable_sections(previous)
+        assert same_code
+        metadata.append(dict(object=name, byte_identical=current == previous,
+                             executable_sections_and_relocations_equal=same_code,
+                             difference='generated migration debug source directory', baseline=args.state_baseline.name))
+        for name in ('component1.o.gz', 'component2.o.gz'):
+            assert gzip.decompress((args.run / name).read_bytes()) == gzip.decompress((args.state_baseline / name).read_bytes())
+            metadata.append(dict(object=name, byte_identical=True, baseline=args.state_baseline.name))
     if racing or json.loads(raw(args.run, 'context.json'))['runtime_handover']:
         previous = ROOT / 'results/rt-entry-set-concurrent-20261013-04'
         for name in ('component1.o.gz', 'component2.o.gz'):
@@ -309,6 +361,47 @@ def main():
         assert gzip.decompress((args.run / 'runtime-contract1.bin.gz').read_bytes()) == gzip.decompress((args.run / 'runtime-contract2.bin.gz').read_bytes())
         write('contracts', contracts)
     attempts = []
+    if json.loads(raw(args.run, 'context.json')).get('racing_claims'):
+        all_attempts, all_claims = [], []
+        for mode in ('native', 'compiled'):
+            directory = args.run / mode
+            claim_attempts = rows(directory, 'claim-attempts.csv')
+            claim_states = rows(directory, 'claim-states.csv')
+            assert len(claim_attempts) == 16 and len(claim_states) == 8
+            for state in claim_states:
+                trial = int(state['trial'])
+                pair = [r for r in claim_attempts if int(r['trial']) == trial]
+                assert len(pair) == 2 and {r['actor'] for r in pair} == {'0', '1'}
+                assert all(r['operation'] == state['operation'] and r['acceptance'] == state['acceptance'] and int(r['attempts']) >= 1 for r in pair)
+                answers = [int(r['result']) for r in pair]
+                assert sum(r > 0 for r in answers) == 1 and answers.count(-16) == 1
+                before, after = bytes.fromhex(state['record_before']), bytes.fromhex(state['record_after'])
+                assert len(before) == len(after) == 48
+                previous = struct.unpack('<QQQQQII', before)
+                claimed = struct.unpack('<QQQQQII', after)
+                winner = next(r for r in answers if r > 0)
+                assert previous[2] == int(state['operation']) and previous[3] == int(state['acceptance']) and previous[4:6] == (0, 1)
+                assert claimed == previous[:4] + (winner, 2, previous[6])
+                generation = int(state['generation_before'])
+                assert not generation & 1 and winner == generation + 1 and int(state['generation_after']) == generation + 4
+                slot_before = struct.unpack('<QIIQ', bytes.fromhex(state['slot_before']))
+                slot_after = struct.unpack('<QIIQ', bytes.fromhex(state['slot_after']))
+                assert slot_before[1] == 0 and slot_after[:3] == (int(state['binding']), 4, 2)
+                assert slot_after[3] == slot_before[3] + 1 == int(state['incarnation_after'])
+                assert slot_before[3] == int(state['incarnation_before']) and state['holders'] == '4'
+                assert state['source_calls_before'] == state['source_calls_after']
+                observations = [r for r in rows(directory, 'arrivals.csv') if r['operation'] == state['operation']]
+                published = next(r for r in observations if r['event'] == 'claimed_in_published_set')
+                retained = next(r for r in observations if r['event'] == 'new_pending_survives_all_old_closes')
+                assert published['complete_record'] == retained['complete_record'] == after.hex()
+                assert published['holders'] == retained['holders'] == '4' and published['slot_version'] == retained['slot_version'] == state['binding']
+                completed = [r for r in rows(directory, 'operations.csv') if r['operation'] == state['operation']]
+                assert len(completed) == 1 and completed[0]['claimant'] == str(winner)
+                assert int(completed[0]['source_calls']) == int(state['source_calls_before']) + 2
+            all_attempts.extend(dict(mode=mode, **r) for r in claim_attempts)
+            all_claims.extend(dict(mode=mode, **r) for r in claim_states)
+        write('claim-attempts', all_attempts)
+        write('claim-states', all_claims)
     if racing:
         offers = []
         for mode in ('native', 'compiled'):

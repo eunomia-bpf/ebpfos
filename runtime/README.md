@@ -419,6 +419,14 @@ existing claim check refuses it without losing input. Source objects and product
 arrival policy are unchanged. General producer discovery and live BusyBox entry
 binding remain open.
 
+[Concurrent claims after layout publication/CSVs](../experiments/rt-component-runtime/racing-claims-analysis.md)
+exercise two callers for the same input and logical entry slot on distinct CPUs.
+The existing compiled bound-claim operation admits one caller and refuses the
+other; one pending reservation survives old descriptor closure and completes
+once. Both KVM guests finish 168 inputs/336 original Linux calls with complete
+state matching the preceding producer test. Source objects remain unchanged.
+Claims through distinct slots and live BusyBox entry binding remain open.
+
 [Runtime handover over CPU-local allocator records/CSVs](../experiments/rt-component-runtime/percpu-runtime-analysis.md)
 combine actual manager replacement with two retained source pointers and the
 four-record layout epoch. Four saved manager continuations complete successful

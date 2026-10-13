@@ -93,6 +93,15 @@ and a separate close repair only controller layout. Run `-02/` completes 528
 native requests and 1,488 compiled comparisons with zero errors; the earlier
 build remains a build failure, not a verifier rejection or executed control.
 
+The October 13 [concurrent allocator-claim test/CSVs](../../experiments/rt-component-runtime/racing-claims-analysis.md)
+repeats the host C++ warning. Run `rt-racing-claims-20261013-01` leaves a
+conditional compilation branch's `else` above an assignment and unconditional
+check on one line. Clang rejects the misleading indentation before any guest.
+Separate explicit conditions and an unconditional check repair the controller;
+run `-02` then executes both KVM guests with eight single-winner claim pairs and
+168 inputs/336 original calls. Warning policy remains unchanged, and the first
+attempt remains a build failure rather than an execution or verifier result.
+
 [Double-shift defined counts](double-shift-width-and-defined-count.md) records
 the successful native experiment;
 [analysis failure versus a collected run](analysis-failure-versus-collected-run.md)
