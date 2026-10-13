@@ -229,8 +229,15 @@ int main(int argc,char **argv)
   observe_arrival(trial,"executing",index);auto conserved=data.arrivals[index];auto slot=data.slots[index];
   if(previous_claimant[index]){expect(invoke(RT_REF_ARRIVAL_COMPLETE,index,previous_claimant[index]),-116,"old completion cannot finish executing successor");++stale_completions;}
   failures+=memcmp(&conserved,&data.arrivals[index],sizeof(conserved))!=0 || memcmp(&slot,&data.slots[index],sizeof(slot))!=0;
-  rt_reference_call input={};input.start=data.arrivals[index].arguments.first;input.end=data.arrivals[index].arguments.second;
-  failures+=input.start!=first[index] || input.end!=second[index] || rt_reference_program(&data,component)->handle!=data.slots[index].record.code_version;
+  rt_reference_call input={};
+#ifdef RT_REFERENCE_VM
+  input.flags=data.arrivals[index].arguments.first;input.pages=data.arrivals[index].arguments.second;input.retain=1;
+  failures+=input.flags!=first[index] || input.pages!=second[index];expected_accounting.total+=input.pages;expected_accounting.data+=input.pages;
+#else
+  input.start=data.arrivals[index].arguments.first;input.end=data.arrivals[index].arguments.second;
+  failures+=input.start!=first[index] || input.end!=second[index];
+#endif
+  failures+=rt_reference_program(&data,component)->handle!=data.slots[index].record.code_version;
   expect(call(component,input),0,"accepted original Linux source call");output(event,trial,component,input);
   expect(invoke(RT_REF_ARRIVAL_COMPLETE,index,claimant[index]),0,"complete accepted operation");++completed_operations;
   expect(invoke(RT_REF_ARRIVAL_COMPLETE,index,claimant[index]),-114,"duplicate completion refuses");++occupied_refusals;
@@ -242,7 +249,7 @@ int main(int argc,char **argv)
  storage_states<<"trial,event,owner,storage_handle,storage_live,binding,closed,reference_handle,reference_state,expected_total,expected_exec,expected_stack,expected_data,source_calls,complete_mm_storage\n";
  storage_meta<<"trial,event,map_id,map_fd,program_fd,stored_map_id,storage_fd\n";
  storage_times<<"trial,remove_ns,load_ns,activation_ns,absent_ns,storage_reacquire_ns\n";
- auto map_id=[&](int fd){bpf_map_info info={};unsigned size=sizeof(info);if(bpf_map_get_info_by_fd(fd,&info,&size))std::exit(16);return info.id;};
+ auto map_id=[&](int fd){bpf_map_info info={};unsigned size=sizeof(info);if(bpf_map_get_info_by_fd(fd,&info,&size)){fprintf(stderr,"map metadata fd %d errno %d\n",fd,errno);std::exit(16);}return info.id;};
  auto observe_storage=[&](unsigned trial,const char *event){read();std::vector<unsigned char> bytes;
   if(objects[current])bytes=owned_snapshot(current);
   else if(data.storage.handle){bytes.resize(owned_extent);if(compiled){Blob retained=owned[current];retained.fd=data.storage.fd;retained.read(bytes.data(),owned_extent);}else rt_vm_reference_snapshot(bytes.data());}
@@ -267,6 +274,13 @@ int main(int argc,char **argv)
 #endif
  observe_storage(0,"initial_storage");
 #endif
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ unsigned pending_data_refusals=0,stale_data_scans=0,stale_data_handles=0,ended_input_refusals=0;
+ std::ofstream data_scans("/output/data-scan.csv");data_scans<<"trial,event,generation,storage_handle,scan_handle,execution_generation,execution_remaining,execution_blockers,arrival_remaining,pending,finished,error,binding,closed,source_calls,complete_scan\n";
+ auto observe_data_scan=[&](unsigned trial,const char *event){read();auto &scan=data.data_scan;
+  data_scans<<trial<<','<<event<<','<<rt_reference_inventory(&data)->generation<<','<<data.storage.handle<<','<<scan.storage_handle<<','<<scan.executions.inventory_generation<<','<<scan.executions.remaining<<','<<scan.executions.blockers<<','<<scan.remaining<<','<<scan.pending<<','<<scan.finished<<','<<scan.error<<','<<rt_reference_binding(&data)->code_version<<','<<rt_reference_binding(&data)->closed<<','<<calls<<',';
+  auto *bytes=(const unsigned char *)&scan;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<sizeof(scan);++i)data_scans<<digits[bytes[i]>>4]<<digits[bytes[i]&15];data_scans<<'\n';data_scans.flush();};
+#endif
 #ifdef RT_REFERENCE_VM
  printf("event,trial,variant,before,after,flags,pages,total,exec,stack,data\n");
 #else
@@ -290,7 +304,11 @@ int main(int argc,char **argv)
    bool done=worker_done.load();inflight<<trial<<','<<event<<','<<old_handle<<','<<done<<','<<hold.entered<<','<<hold.stop<<','<<hold.timed_out<<'\n';inflight.flush();failures+=done || !hold.entered || hold.stop || hold.timed_out;};
   held("before_load");
 #ifdef RT_REFERENCE_ARRIVALS
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  accept_operation(trial,0,1000+trial*2,2,trial+1);auto conserved_input=data.arrivals[0];
+#else
   accept_operation(trial,0,1000+trial*2,trial*8,trial*8+8);auto conserved_input=data.arrivals[0];
+#endif
 #endif
 #ifdef RT_REFERENCE_VM
   auto active_mm=owned_snapshot(current);observe_owned(trial,"before_load",current,request);
@@ -410,7 +428,7 @@ int main(int argc,char **argv)
 #ifdef RT_REFERENCE_LAYOUT
   observe_migration(trial,"published_loaded_layout");
 #endif
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REFERENCE_ARRIVALS) && !defined(RT_REFERENCE_DATA_ARRIVALS)
   auto pending=begin_operation(trial,0);++parked;
 #else
   auto pending=invoke(RT_REF_BEGIN,1);if(pending<=0)return 11;
@@ -427,7 +445,7 @@ int main(int argc,char **argv)
   failures+=memcmp(&new_registry,&(*rt_reference_registry(&data)),sizeof(new_registry))!=0;observe_effects(trial,"duplicate_removal_refused");
 #endif
   bpf_object__close(objects[current]);objects[current]=nullptr;
-#ifdef RT_REFERENCE_ARRIVALS
+#if defined(RT_REFERENCE_ARRIVALS) && !defined(RT_REFERENCE_DATA_ARRIVALS)
   failures+=memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;observe_arrival(trial,"new_pending_survives_old_descriptor_close",0);
   finish_operation(trial,0,candidate,pending,"parked0");auto second_pending=begin_operation(trial,1);finish_operation(trial,1,candidate,second_pending,"parked1");++parked;
 #else
@@ -453,17 +471,37 @@ int main(int argc,char **argv)
   bpf_object__close(objects[current]);objects[current]=nullptr;
   observe_storage(trial,"all_component_and_bootstrap_descriptors_closed");
   expect(invoke(RT_REF_BEGIN,0),-11,"absent entry remains closed");
-#ifdef RT_REFERENCE_UNPINNED
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0;observe_arrival(trial,"waiting_with_no_component_code",0);
+  expect(invoke(RT_REF_DATA_SCAN),-16,"waiting input blocks data scan despite zero frames");observe_data_scan(trial,"pending_input_without_frames");
+  failures+=data.data_scan.executions.blockers || data.data_scan.pending!=1 || !data.data_scan.finished;
+  auto retained_reference=data.storage;
+#ifdef RT_REFERENCE_UNSAFE_DATA_END
+  expect(invoke(RT_REF_STORAGE_RELEASE,0,data.storage.handle),0,"control ends data lifetime without inspecting pending input");++storage_releases;
   if(await_map_removal(old_map_id))++unowned_losses;else ++failures;
 #else
+  expect(invoke(RT_REF_DATA_REMOVE,0,data.storage.handle),-16,"conserved input retains owned object");++pending_data_refusals;
+  failures+=memcmp(&retained_reference,&data.storage,sizeof(retained_reference))!=0 || fcntl(data.storage.fd,F_GETFD)<0;
+#endif
+  (void)retained_reference;observe_storage(trial,"data_removal_with_waiting_input");
+#endif
+#ifdef RT_REFERENCE_UNPINNED
+  if(await_map_removal(old_map_id))++unowned_losses;else ++failures;
+#elif !defined(RT_REFERENCE_UNSAFE_DATA_END)
   failures+=map_id(data.storage.fd)!=old_map_id;
 #endif
   auto reloaded_ns=load(current,3-variants[current],9+trial);
+#ifdef RT_REFERENCE_UNSAFE_DATA_END
+  acquire_storage(map_id(owned[current].fd));
+#endif
   failures+=owned_snapshot(current)!=completed_storage;
-#ifndef RT_REFERENCE_UNPINNED
+#if !defined(RT_REFERENCE_UNPINNED) && !defined(RT_REFERENCE_UNSAFE_DATA_END)
   failures+=map_id(owned[current].fd)!=old_map_id;
 #endif
   observe_storage(trial,"fresh_code_loaded_over_owned_data");
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  accept_operation(trial,1,1001+trial*2,2,trial+2);auto second_input=data.arrivals[1];
+#endif
   expect(invoke(RT_REF_RELEASE,current,removed_handle),-116,"removed code command cannot close fresh load");++stale;reused+=fds[current]==removed_fd;
   expect(invoke(RT_REF_LEDGER_PREPARE,current),0,"prepare absent exports");expect(invoke(RT_REF_SELECT,current),0,"select fresh compatible accounting");
   expect(invoke(RT_REF_SCAN_ABSENT),0,"scan absent domain");expect(invoke(RT_REF_LEDGER_DAMAGE,current),0,"damage absent predecessor");
@@ -471,6 +509,10 @@ int main(int argc,char **argv)
   failures+=rt_reference_binding(&data)->code_version || !rt_reference_binding(&data)->closed;
   for(auto &cell:rt_reference_registry(&data)->cells)failures+=cell.owner || cell.target || cell.incarnation;
   observe_effects(trial,"absent_publication_rollback");observe_storage(trial,"absent_publication_rollback_preserves_data");
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  failures+=memcmp(&conserved_input,&data.arrivals[0],sizeof(conserved_input))!=0 || memcmp(&second_input,&data.arrivals[1],sizeof(second_input))!=0;
+  observe_arrival(trial,"absent_rollback_retains_input",0);observe_arrival(trial,"absent_rollback_retains_input",1);
+#endif
   expect(invoke(RT_REF_LEDGER_PREPARE,current),0,"prepare repaired absent exports");expect(invoke(RT_REF_SCAN_ABSENT),0,"fresh absent scan");
   auto activation_started=std::chrono::steady_clock::now();expect(invoke(RT_REF_ACTIVATE,current),0,"activate new code over retained storage");
   auto activation_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-activation_started).count();
@@ -479,11 +521,15 @@ int main(int argc,char **argv)
   rt_reference_call probe={};auto probe_entry=invoke(RT_REF_BEGIN,0);if(probe_entry<=0)return 16;
   expect(invoke(RT_REF_CHANGE,0,probe_entry,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute state probe");expect(call(current,probe),0,"original source observes retained counters");
   output("reloaded",trial,current,probe);expect(invoke(RT_REF_CHANGE,0,probe_entry,EBPFOS_EXECUTING,0),0,"finish state probe");
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  auto queued0=begin_operation(trial,0);finish_operation(trial,0,current,queued0,"queued0");
+  auto queued1=begin_operation(trial,1);finish_operation(trial,1,current,queued1,"queued1");parked+=2;
+#endif
   long long storage_reacquire_ns=0;
 #ifndef RT_REFERENCE_UNPINNED
   auto storage_handle=data.storage.handle;int storage_fd=data.storage.fd;auto reacquire_started=std::chrono::steady_clock::now();
   expect(invoke(RT_REF_STORAGE_RELEASE,0,storage_handle),0,"release old storage ownership while new code holds data");++storage_releases;
-  failures+=fcntl(storage_fd,F_GETFD)>=0;acquire_storage(old_map_id);storage_fd_reuse+=data.storage.fd==(unsigned)storage_fd;
+  failures+=fcntl(storage_fd,F_GETFD)>=0;acquire_storage(map_id(owned[current].fd));storage_fd_reuse+=data.storage.fd==(unsigned)storage_fd;
   storage_reacquire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-reacquire_started).count();
   auto conserved=data.storage;expect(invoke(RT_REF_STORAGE_RELEASE,0,storage_handle),-116,"stale storage release cannot close new owner");++stale_storage;
   failures+=memcmp(&conserved,&data.storage,sizeof(conserved))!=0 || fcntl(data.storage.fd,F_GETFD)<0;
@@ -494,7 +540,11 @@ int main(int argc,char **argv)
   for(unsigned i=0;i<16;++i){unsigned iteration,seed;if(scanf("%u %u",&iteration,&seed)!=2 || iteration!=trial*16+i+1)return 12;
    started=std::chrono::steady_clock::now();
 #ifdef RT_REFERENCE_ARRIVALS
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+   accept_operation(trial,0,iteration,2,seed);auto token=begin_operation(trial,0);finish_operation(trial,0,current,token,std::to_string(iteration));
+#else
    accept_operation(trial,0,iteration,(seed%8)*16,(seed%8)*16+8+seed%8);auto token=begin_operation(trial,0);finish_operation(trial,0,current,token,std::to_string(iteration));
+#endif
 #else
    auto token=invoke(RT_REF_BEGIN,0);if(token<=0)return 12;expect(invoke(RT_REF_CHANGE,0,token,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"ordinary begin");
    rt_reference_call input={};
@@ -513,6 +563,16 @@ int main(int argc,char **argv)
    std::ofstream("/ack")<<iteration;
   }
  }
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ /* Source has returned, but its client has not completed the claimed input.
+  * The execution holder can end while the accepted-operation holder remains. */
+ accept_operation(8,0,9000,2,1);auto final_entry=begin_operation(8,0);
+ expect(invoke(RT_REF_CHANGE,0,final_entry,EBPFOS_PENDING_ENTRY,EBPFOS_EXECUTING),0,"execute final accepted source call");
+ rt_reference_call final_input={};final_input.flags=data.arrivals[0].arguments.first;final_input.pages=data.arrivals[0].arguments.second;final_input.retain=1;
+ expect(call(current,final_input),0,"source returns before client completion");++expected_accounting.total;++expected_accounting.data;
+ output("pending_completion",8,current,final_input);
+ expect(invoke(RT_REF_CHANGE,0,final_entry,EBPFOS_EXECUTING,0),0,"source frame ends before acknowledgement");observe_arrival(8,"claimed_after_source_frame_ends",0);
+#endif
  auto final_handle=(*rt_reference_program(&data,current)).handle;int final_fd=fds[current];
  expect(invoke(RT_REF_CLOSE),0,"close final");expect(invoke(RT_REF_SCAN,0,final_handle),0,"final drain");
 #ifdef RT_REFERENCE_EFFECTS
@@ -535,20 +595,42 @@ int main(int argc,char **argv)
 #ifdef RT_REFERENCE_LAYOUT
  std::ofstream("/output/migration-verdict.csv")<<"cancelled_copies,reverse_refusals,stale_commands,publications,failures\n"<<cancelled_copies<<','<<reverse_refusals<<','<<stale_migrations<<','<<publications<<','<<failures<<'\n';
 #endif
-#ifdef RT_REFERENCE_ARRIVALS
- std::ofstream("/output/arrival-verdict.csv")<<"accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,closed_entry_refusals,parked,failures\n"<<accepted<<','<<completed_operations<<','<<occupied_refusals<<','<<stale_entries<<','<<stale_completions<<','<<deferred<<','<<closed_entry_refusals<<','<<parked<<','<<failures<<'\n';
-#endif
  bpf_object__close(objects[current]);objects[current]=nullptr;
 #ifdef RT_REFERENCE_STORAGE
  observe_storage(8,"final_code_removed_data_retained");
 #ifndef RT_REFERENCE_UNPINNED
  unsigned final_map_id=data.storage.map_id;auto last_storage_handle=data.storage.handle;int last_storage_fd=data.storage.fd;
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ expect(invoke(RT_REF_DATA_SCAN),-16,"claimed input blocks destruction with no source code or frames");observe_data_scan(8,"claimed_completion_without_frames");
+ failures+=data.data_scan.executions.blockers || data.data_scan.pending!=1;
+ expect(invoke(RT_REF_DATA_REMOVE,0,last_storage_handle),-16,"client completion retains object");++pending_data_refusals;
+ expect(invoke(RT_REF_ARRIVAL_COMPLETE,0,claimant[0]),0,"complete final client operation");++completed_operations;observe_arrival(8,"completed_once",0);
+ expect(invoke(RT_REF_DATA_SCAN),0,"complete final object scan");observe_data_scan(8,"complete_zero_scan");
+ expect(invoke(RT_REF_DATA_REMOVE,0,last_storage_handle-1),-116,"obsolete storage owner cannot destroy current object");++stale_data_handles;
+ expect(invoke(RT_REF_DATA_SCAN),0,"refresh after rejected ownership command");
+ expect(invoke(RT_REF_ARRIVAL_COMPLETE,0,claimant[0]),-114,"duplicate completion changes inspection generation");
+ expect(invoke(RT_REF_DATA_REMOVE,0,last_storage_handle),-116,"changed zero data scan refuses");++stale_data_scans;
+ failures+=fcntl(last_storage_fd,F_GETFD)<0;observe_data_scan(8,"stale_zero_scan_preserves_storage");
+ expect(invoke(RT_REF_DATA_SCAN),0,"fresh data scan after delayed completion");
+ expect(invoke(RT_REF_DATA_REMOVE,0,last_storage_handle),0,"end fully drained object lifetime");++storage_releases;
+#else
  expect(invoke(RT_REF_STORAGE_RELEASE,0,last_storage_handle),0,"end owned data lifetime");++storage_releases;
+#endif
  failures+=fcntl(last_storage_fd,F_GETFD)>=0 || !await_map_removal(final_map_id);
  expect(invoke(RT_REF_STORAGE_RELEASE,0,last_storage_handle),-116,"duplicate data release refuses");++stale_storage;
 #endif
  observe_storage(8,"data_lifetime_ended");
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ auto ended_record=data.arrivals[0];auto ended_slot=data.slots[0];
+ expect(invoke(RT_REF_ARRIVAL_ACCEPT,0,9001,2,1),-19,"destroyed object rejects future input");++ended_input_refusals;
+ failures+=memcmp(&ended_record,&data.arrivals[0],sizeof(ended_record))!=0 || memcmp(&ended_slot,&data.slots[0],sizeof(ended_slot))!=0;
+ observe_data_scan(8,"destroyed_object_refuses_input");
+ std::ofstream("/output/data-verdict.csv")<<"pending_refusals,stale_scans,stale_handles,ended_input_refusals,failures\n"<<pending_data_refusals<<','<<stale_data_scans<<','<<stale_data_handles<<','<<ended_input_refusals<<','<<failures<<'\n';
+#endif
  std::ofstream("/output/storage-verdict.csv")<<"reactivations,storage_acquisitions,storage_releases,stale_storage_refusals,storage_fd_reuse,unowned_map_losses,failures\n"<<reactivations<<','<<storage_acquisitions<<','<<storage_releases<<','<<stale_storage<<','<<storage_fd_reuse<<','<<unowned_losses<<','<<failures<<'\n';
+#endif
+#ifdef RT_REFERENCE_ARRIVALS
+ std::ofstream("/output/arrival-verdict.csv")<<"accepted,completed,occupied_refusals,stale_entries,stale_completions,deferred,closed_entry_refusals,parked,failures\n"<<accepted<<','<<completed_operations<<','<<occupied_refusals<<','<<stale_entries<<','<<stale_completions<<','<<deferred<<','<<closed_entry_refusals<<','<<parked<<','<<failures<<'\n';
 #endif
  if(manager_object)bpf_object__close(manager_object);
  std::ofstream("/output/verdict.csv")<<"loads,publications,source_calls,closed_references,stale_release_refusals,numeric_fd_reuse,live_refusals,failed_loads,failures\n"<<loads<<','<<publications<<','<<calls<<','<<closed<<','<<stale<<','<<reused<<','<<blocked<<','<<failed_loads<<','<<failures<<'\n';

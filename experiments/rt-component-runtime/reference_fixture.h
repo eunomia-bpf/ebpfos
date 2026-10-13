@@ -7,6 +7,9 @@
 #ifdef RT_REFERENCE_STORAGE
 #include "../../runtime/compiled/storage.h"
 #endif
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+#include "../../runtime/compiled/storage_arrivals.h"
+#endif
 #ifdef RT_REFERENCE_ARRIVALS
 #include "../../runtime/compiled/arrival.h"
 #endif
@@ -22,6 +25,9 @@ struct rt_reference_data {
 #ifdef RT_REFERENCE_STORAGE
  struct ebpfos_storage_owner storage_owner;
  struct ebpfos_storage_reference storage;
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ struct ebpfos_storage_scan data_scan;
+#endif
 #endif
 #ifdef RT_REFERENCE_EFFECTS
  struct ebpfos_program_registration registrations[2];
@@ -50,7 +56,8 @@ enum rt_reference_operation { RT_REF_LOAD,RT_REF_SELECT,RT_REF_CLOSE,RT_REF_SCAN
  RT_REF_LEDGER_PREPARE,RT_REF_LEDGER_DAMAGE,RT_REF_LEDGER_REPAIR,RT_REF_LEDGER_REMOVE,
  RT_REF_REGISTRY_DAMAGE,RT_REF_MIG_COPY,RT_REF_MIG_ABORT,RT_REF_MIG_PUBLISH,RT_REF_MIG_PREFIX,
  RT_REF_ARRIVAL_ACCEPT,RT_REF_ARRIVAL_BEGIN,RT_REF_ARRIVAL_COMPLETE,
- RT_REF_STORAGE_ACQUIRE,RT_REF_STORAGE_RELEASE,RT_REF_SCAN_ABSENT,RT_REF_ACTIVATE };
+ RT_REF_STORAGE_ACQUIRE,RT_REF_STORAGE_RELEASE,RT_REF_SCAN_ABSENT,RT_REF_ACTIVATE,
+ RT_REF_DATA_SCAN,RT_REF_DATA_REMOVE };
 struct rt_reference_request { unsigned int operation,index,from,to;ebpfos_u64 expected; };
 extern struct rt_reference_data rt_reference_data;
 int rt_reference_manager(const struct rt_reference_request *);

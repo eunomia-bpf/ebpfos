@@ -574,3 +574,22 @@ python3 experiments/rt-component-runtime/run_load.py --vm --storage-unpinned --o
 The second command is the expected counterexample: the compiled controller
 reports lost accounting. See the analysis and `extract_owned_storage.py` for
 its separate failed-host, no-reference, repaired and regression records.
+
+[Pending inputs protect data lifetime](data-arrivals-analysis.md) joins the
+compiled storage owner to accepted operations. A zero execution drain still
+has unread or claimed input; checked data destruction retains its object.
+Separate native/eBPF KVM matches 145 accepted/completed operations, 338 Linux
+calls and eight complete code-removal/reactivation intervals. Object-bound
+acceptance refuses after destruction, while stale scans and ownership refuse.
+The unsafe reference-only control reproduces lost completed state despite
+once-only input completion. Both allocator-arrival and storage-only modes pass.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --data-arrivals --out results/rt-data-arrivals-NEW
+python3 experiments/rt-component-runtime/run_load.py --unsafe-data-end --out results/rt-data-arrivals-unsafe-NEW
+```
+
+The unsafe command intentionally reports the compiled source mismatch. See
+`extract_data_arrivals.py` and the analysis for its failed setup, counterexample,
+repaired run and two regressions. Private execution does not increase the live
+BusyBox replacement share.

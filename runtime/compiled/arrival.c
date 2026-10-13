@@ -1,20 +1,14 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "arrival.h"
 #include "execution_writer.h"
+#include "arrival_writer.h"
 long long ebpfos_arrival_accept(struct ebpfos_execution_inventory *inventory,
  struct ebpfos_arrival_record *record, ebpfos_u64 operation, const struct ebpfos_arrival_arguments *arguments)
 {
  if(!inventory || !record || !arguments || !operation)return -EINVAL;
  ebpfos_u64 first=arguments->first,second=arguments->second,generation;
  int error=claim(inventory,&generation);if(error)return error;
- long long result;
- if(record->state==EBPFOS_ARRIVAL_WAITING || record->state==EBPFOS_ARRIVAL_CLAIMED)result=-EBUSY;
- else if(record->state!=EBPFOS_ARRIVAL_EMPTY && record->state!=EBPFOS_ARRIVAL_DONE)result=-EINVAL;
- else {
-  record->arguments.first=first;record->arguments.second=second;
-  record->operation=operation;record->acceptance=generation+1;record->claimant=0;
-  record->state=EBPFOS_ARRIVAL_WAITING;result=generation+1;
- }
+ long long result=accept_record(record,operation,first,second,generation);
  release(inventory,generation);return result;
 }
 long long ebpfos_arrival_claim(struct ebpfos_execution_inventory *inventory,

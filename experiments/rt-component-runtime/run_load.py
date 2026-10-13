@@ -5,10 +5,14 @@ from pathlib import Path
 from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retained_blob,retained_work_members
 from run_pcpu import guest_launch
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');p.add_argument('--data-arrivals',action='store_true');p.add_argument('--unsafe-data-end',action='store_true');a=p.parse_args()
+ if a.unsafe_data_end:a.data_arrivals=True
+ if a.data_arrivals:
+  if a.storage_unpinned:p.error('--data-arrivals retains storage until removal')
+  a.vm=True;a.storage=True;a.arrivals=True
  if a.storage_unpinned:a.storage=True
  if a.storage and not a.vm:p.error('--storage currently requires --vm')
- if a.arrivals and not a.layout:p.error('--arrivals currently requires --layout')
+ if a.arrivals and not (a.layout or a.data_arrivals):p.error('--arrivals requires --layout or --data-arrivals')
  if a.vm:
   if a.layout:p.error('--vm uses the unchanged mm_struct layout')
   a.effects=True
@@ -17,8 +21,9 @@ def main():
  out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
   extra=[HERE/n for n in ('reference_fixture.h','reference_fixture.c','reference_control.cpp','reference_call.h','pcpu_reference_entry.c')] if a.references else []
+  if a.data_arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('storage_arrivals.h','storage_arrivals.c')]
   if a.storage:extra += [ROOT/'runtime/compiled'/n for n in ('storage.h','storage.c')]
-  if a.arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('arrival.h','arrival.c')]
+  if a.arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('arrival.h','arrival.c','arrival_writer.h')]
   if a.vm:extra.append(HERE/'vm_reference_entry.c')
   if a.references:extra += [ROOT/'runtime/compiled'/n for n in ('program.h','program.c','execution.h','execution.c','execution_writer.h','drain.h','drain.c','link.c')]
   if a.effects:extra += [ROOT/'runtime/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
@@ -43,6 +48,8 @@ def main():
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',ROOT/'kernel/tools/include/uapi']
   if a.effects:common.append('-DRT_REFERENCE_EFFECTS')
   if a.arrivals:common.append('-DRT_REFERENCE_ARRIVALS')
+  if a.data_arrivals:common.append('-DRT_REFERENCE_DATA_ARRIVALS')
+  if a.unsafe_data_end:common.append('-DRT_REFERENCE_UNSAFE_DATA_END')
   if a.storage:common.append('-DRT_REFERENCE_STORAGE')
   if a.storage_unpinned:common.append('-DRT_REFERENCE_UNPINNED')
   if a.vm:common.append('-DRT_REFERENCE_VM')
@@ -80,6 +87,7 @@ def main():
    command(out,[work/'elf-link',work/(component+'.o'),work/(provider+'.o'),work/(name+'.o')],'link-'+component);packed(out/(component+'.o.gz'),(work/(component+'.o')).read_bytes())
   units=[];native=[]
   sources=[('load',ROOT/'runtime/compiled/load.c'),('fixture',HERE/('reference_fixture.c' if a.references else 'load_fixture.c'))]
+  if a.data_arrivals:sources += [('storage_arrivals',ROOT/'runtime/compiled/storage_arrivals.c')]
   if a.storage:sources += [('storage',ROOT/'runtime/compiled/storage.c')]
   if a.arrivals:sources += [('arrival',ROOT/'runtime/compiled/arrival.c')]
   if a.references:sources += [(name,ROOT/'runtime/compiled'/(name+'.c')) for name in ('program','link','drain','execution')]
@@ -103,7 +111,7 @@ def main():
   if a.layout:
    command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native += [work/'oracle.o',work/'v2-native.o']
    for variant in (1,2):(work/f'contract{variant}.bin').write_bytes(gzip.decompress(retained_blob(prepared,f'contract-v{variant}-min.bin.gz')))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_DATA_ARRIVALS'] if a.data_arrivals else []),*(['-DRT_REFERENCE_UNSAFE_DATA_END'] if a.unsafe_data_end else []),*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
   image=ROOT/'.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage'
   scope='Compiled C reference publication/removal; real held allocator entry; shared private owned state; bootstrap ELF/BTF preparation; no live Linux route.' if a.references else 'Compiled C program load/close; bootstrap ELF/BTF preparation; independent private allocator program instances; no live route.'
@@ -112,7 +120,8 @@ def main():
   if a.vm:scope='Independently loaded original Linux mapping-accounting versions; compiled reference/effect/quiescence policy; shared private full mm_struct; actual held old syscalls under BusyBox workload; bootstrap ELF/BTF/maps; no live Linux route.'
   if a.arrivals:scope+=' Accepted layout-independent scalar operations remain in stable records until bound dispatch; no source continuation transfer.'
   if a.storage:scope+=' Runtime-owned map reference preserves completed accounting after all component programs and bootstrap map descriptors close; compatible absent-domain activation.'
-  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,scope=scope),indent=2).encode())
+  if a.data_arrivals:scope+=' Object-bound acceptance and complete execution/arrival inspection protect data removal through absent-code intervals.'
+  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,data_arrivals=a.data_arrivals,unsafe_data_end=a.unsafe_data_end,scope=scope),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v if v else ""}.o':work/f'component{v if v else ""}.o' for v in variants}}
@@ -130,6 +139,7 @@ def main():
   if a.vm:comparisons+=('held-state.csv',)
   if a.arrivals:comparisons+=('arrivals.csv','arrival-verdict.csv')
   if a.storage:comparisons+=('storage.csv','storage-verdict.csv')
+  if a.data_arrivals:comparisons+=('data-scan.csv','data-verdict.csv')
   for name in comparisons:
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   print(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode(),flush=True)

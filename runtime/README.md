@@ -305,3 +305,19 @@ complete code removals and fresh-code reactivations. Absent publication rollback
 preserves completed data. Explicit final data release eventually removes the
 map ID. The previous accounting mode passes; real caller/context closure and
 live BusyBox binding remain open.
+
+`compiled/storage_arrivals.c` checks object destruction against both execution
+holders and associated accepted operations. Its streaming scan counts waiting
+or claimed input even with no active frame. Removal requires absent/closed
+entries, a complete fresh zero scan and the saved storage ownership handle.
+Object-bound acceptance shares that writer and refuses when the reference has
+ended. Raw descriptor release remains separate and requires caller lifetime
+obligations, including during reference rotation. These operations grant no
+pointer/layout facts; complete object-user and producer membership is supplied.
+[Data lifetime and input analysis/CSVs](../experiments/rt-component-runtime/data-arrivals-analysis.md)
+reproduce state loss when pending input is omitted. The repaired separate
+native/eBPF KVM pair preserves 145 accepted operations and 338 original accounting
+calls across eight code removals/reactivations. A claimed client completion also
+retains data after source code and frames are gone. Stale scans, stale ownership
+and post-destruction input refuse. Both preceding modes pass. Data inspection is
+management work; ordinary Linux calls remain unchanged, with live integration open.

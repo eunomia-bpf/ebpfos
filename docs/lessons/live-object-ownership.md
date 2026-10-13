@@ -55,3 +55,17 @@ The primitive grants no typed pointer or layout/alias proof. One explicitly
 inventoried private object is covered; general Linux object/producer discovery,
 real process-mm lifetime and live BusyBox entry binding remain open. Design
 owns the existing lifetime and preservation obligations; no new rule is added.
+
+The [subsequent accepted-input differential](../../experiments/rt-component-runtime/data-arrivals-analysis.md)
+shows that holding a data descriptor is only part of its lifecycle. An owner-only
+release closes it with one waiting input and zero code frames. All 144 accepted
+operations still complete once, but every fresh compiled map resets completed
+accounting to 101/19. Conserved input counts do not establish object preservation.
+Compiled data destruction now inspects all supplied execution and accepted-input
+records under the acceptance writer. Waiting or claimed input blocks it; after
+fresh zero inspection, destruction clears the reference and object-bound
+acceptance refuses ENODEV. Separate native/eBPF KVM matches 145 completed inputs
+and 338 source calls, including nine pending-only destruction refusals with no
+component code/frames. A claimed operation can still await client completion
+after its source frame ends. Full external alias/producer discovery remains open;
+the rule remains Design Safety rather than a new descriptor or provenance gate.

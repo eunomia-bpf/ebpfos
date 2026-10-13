@@ -55,6 +55,17 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
 #ifdef RT_REFERENCE_STORAGE
  case RT_REF_STORAGE_ACQUIRE:result=ebpfos_storage_acquire(&data->storage_owner,&data->storage,request->from);break;
  case RT_REF_STORAGE_RELEASE:result=ebpfos_storage_release(&data->storage,request->expected);break;
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+ case RT_REF_DATA_SCAN:{
+  long long generation=ebpfos_execution_snapshot(rt_reference_inventory(data));
+  if(generation<0){result=generation;break;}
+  result=ebpfos_storage_scan_begin(&data->data_scan,data->storage.handle,generation,2,2);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_storage_scan_execution(&data->data_scan,&data->slots[i].record,generation);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_storage_scan_arrival(&data->data_scan,&data->arrivals[i],generation);
+  if(!result)result=ebpfos_storage_scan_finish(&data->data_scan,ebpfos_execution_snapshot(rt_reference_inventory(data)));break;
+ }
+ case RT_REF_DATA_REMOVE:result=ebpfos_storage_remove(rt_reference_inventory(data),rt_reference_binding(data),&data->data_scan,&data->storage,request->expected);break;
+#endif
  case RT_REF_SCAN_ABSENT:{
   long long generation=ebpfos_execution_snapshot(rt_reference_inventory(data));
   if(generation<0){result=generation;break;}
@@ -105,7 +116,11 @@ SEC("syscall") int rt_reference_manager(const struct rt_reference_request *reque
 #ifdef RT_REFERENCE_ARRIVALS
  case RT_REF_ARRIVAL_ACCEPT:{
   struct ebpfos_arrival_arguments arguments={request->from,request->to};
+#ifdef RT_REFERENCE_DATA_ARRIVALS
+  result=ebpfos_storage_arrival_accept(rt_reference_inventory(data),&data->storage,&data->arrivals[index],request->expected,&arguments);break;
+#else
   result=ebpfos_arrival_accept(rt_reference_inventory(data),&data->arrivals[index],request->expected,&arguments);break;
+#endif
  }
  case RT_REF_ARRIVAL_BEGIN:{
   struct ebpfos_arrival_entry entry={request->expected,EBPFOS_TASK_SEGMENT};
