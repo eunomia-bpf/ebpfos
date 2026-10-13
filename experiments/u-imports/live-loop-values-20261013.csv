@@ -1,0 +1,64 @@
+kind,name,before,after,scope,detail
+record bytes,_find_next_bit,56,24,compiler metadata,required bytes; not measured kernel allocation savings
+record bytes,find_next_clump8,96,48,compiler metadata,required bytes; not measured kernel allocation savings
+record bytes,pcpu_next_md_free_region,176,64,compiler metadata,required bytes; not measured kernel allocation savings
+record bytes,pcpu_chunk_refresh_hint,424,168,compiler metadata,required bytes; not measured kernel allocation savings
+record bytes,strnlen,72,40,compiler metadata,required bytes; not measured kernel allocation savings
+record bytes,strcmp,96,48,compiler metadata,required bytes; not measured kernel allocation savings
+KVM named body,_find_next_bit.step,1,1,paired same image loads,load only; real callees retained
+KVM slots,_find_next_bit.step,143,139,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,_find_next_bit.step,177,285,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,_find_next_bit.step,15,24,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,_find_next_bit.step,15,24,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM named body,find_next_clump8.step,1,1,paired same image loads,load only; real callees retained
+KVM slots,find_next_clump8.step,215,206,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,find_next_clump8.step,274,376,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,find_next_clump8.step,23,32,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,find_next_clump8.step,23,32,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM named body,find_next_clump8.group,1,1,paired same image loads,load only; real callees retained
+KVM slots,find_next_clump8.group,342,333,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,find_next_clump8.group,401,503,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,find_next_clump8.group,39,48,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,find_next_clump8.group,39,48,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM named body,pcpu_next_md_free_region.step,1,1,paired same image loads,load only; real callees retained
+KVM slots,pcpu_next_md_free_region.step,198,179,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,pcpu_next_md_free_region.step,231,211,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,pcpu_next_md_free_region.step,12,12,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,pcpu_next_md_free_region.step,12,12,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM named body,pcpu_chunk_refresh_hint.step,1,1,paired same image loads,load only; real callees retained
+KVM slots,pcpu_chunk_refresh_hint.step,467,442,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,pcpu_chunk_refresh_hint.step,1042,999,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,pcpu_chunk_refresh_hint.step,85,83,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,pcpu_chunk_refresh_hint.step,83,81,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM named body,pcpu_chunk_refresh_hint.group,1,1,paired same image loads,load only; real callees retained
+KVM slots,pcpu_chunk_refresh_hint.group,562,537,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM processed,pcpu_chunk_refresh_hint.group,1137,1094,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM total states,pcpu_chunk_refresh_hint.group,95,93,paired same image loads,limit unchanged at 1000000 processed instructions
+KVM peak states,pcpu_chunk_refresh_hint.group,93,91,paired same image loads,limit unchanged at 1000000 processed instructions
+differential,strings before,,2048,separate native and candidate KVM,complete result/guard stream matches; source arrays unchanged
+execution counters,strings before,,pass,candidate KVM,"COMPLETED,2048,pending,10273,entries,14369,errors,0"
+differential,strings after,,2048,separate native and candidate KVM,complete result/guard stream matches; source arrays unchanged
+execution counters,strings after,,pass,candidate KVM,"COMPLETED,2048,pending,10273,entries,14369,errors,0"
+integrated verifier processed,strings,414,388,paired same image loads,fixture global step/group bodies explicitly safe
+differential,bitmap before,,512,separate native and candidate KVM,complete result/guard stream matches; source arrays unchanged
+execution counters,bitmap before,,pass,candidate KVM,"COMPLETED,512,pending,12742,entries,14278,idempotence,512,invalid_phases,512,errors,0"
+differential,bitmap after,,512,separate native and candidate KVM,complete result/guard stream matches; source arrays unchanged
+execution counters,bitmap after,,pass,candidate KVM,"COMPLETED,512,pending,12742,entries,14278,idempotence,512,invalid_phases,512,errors,0"
+integrated verifier processed,bitmap-,288,396,paired same image loads,fixture global step/group bodies explicitly safe
+host controls,live pointers,,1500,host diagnostics,all pass; separate from KVM execution
+host controls,ordinary loops,,1200,host diagnostics,all pass; separate from KVM execution
+host controls,nested calls,,800,host diagnostics,all pass; separate from KVM execution
+host controls,relative cursors,,2400,host diagnostics,all pass; separate from KVM execution
+host controls,resumed NULL checks,,3000,host diagnostics,all pass; separate from KVM execution
+host controls,source prefix objects,,3600,host diagnostics,all pass; separate from KVM execution
+identity,candidate image,,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,reused input,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+identity,native image,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,reused input,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+identity,original bitmap source,,1520afa96f05d3ccc55a248848c288d42db50ce83774ddcaa5e4925c019db051,reused input,/workspaces/repository/.build/u-loop-candidates/units/15259.bc
+identity,prepared bitmap caller,,826947f926383dda881736edc8fde308c9bd38f2cdcc2bc741726ade2e2d89ce,reused input,/workspaces/repository/.build/u-returning-calls/find/types.bc
+identity,prepared allocator caller,,68005aaf9e2f7a924b5a8ba601db74d3ed94f0de9c19c8a0abeb18261a756e48,reused input,/workspaces/repository/.build/u-returning-calls/pcpu/types.bc
+identity,baseline tool,,b058f2ac46824f4ebc886b9645c3d1ed27045ecd6ea45ff7a6bac70a2c95c649,built tool,/workspaces/repository/.build/u-live-loop-values/before-tool
+identity,measured tool,,e45e18496cddad8bb67704d2c8b8acd042e27981bc184e048d18965891d38d50,built tool,/workspaces/repository/.build/u-live-loop-values/after-tool
+annotations,manual total,1,1,product,containing WK and original returning-call integration remain pending
+KOperations,new descriptors,0,0,product,containing WK and original returning-call integration remain pending
+original admissions,gain,0,0,product,containing WK and original returning-call integration remain pending
+BusyBox closure,gain,0,0,product,containing WK and original returning-call integration remain pending

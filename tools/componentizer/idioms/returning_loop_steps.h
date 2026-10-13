@@ -185,6 +185,33 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   SmallVector<Instruction *, 64> values;
   SmallVector<PHINode *, 16> phis;
   SmallPtrSet<PHINode *, 16> localPhis;
+  // Model every possible re-entry without emitting it yet. A value needs
+  // persistent storage only if a resume can reach one of its uses without
+  // executing its definition. PHI operands are used on predecessor edges;
+  // an iteration's next value need not be saved twice before a header PHI.
+  auto withResumeDominance = [&](auto analyze) {
+    auto *root = BasicBlock::Create(function.getContext(), "step.analysis", &function,
+                                   &function.getEntryBlock());
+    IRBuilder<> entry(root);
+    auto *dispatch = entry.CreateSwitch(entry.getInt64(0), originalEntry, headers.size());
+    for (unsigned i = 0; i < headers.size(); ++i)
+      dispatch->addCase(entry.getInt64(i + 1), headers[i]);
+    DominatorTree resumedDominance(function);
+    analyze(resumedDominance);
+    root->eraseFromParent();
+  };
+  auto survivesCut = [&](Instruction &definition, DominatorTree &tree) {
+    for (Use &operand : definition.uses()) {
+      auto *use = dyn_cast<Instruction>(operand.getUser());
+      if (use && isa<DbgInfoIntrinsic>(use)) continue;
+      if (!use) return true;
+      BasicBlock *block = use->getParent();
+      if (auto *phi = dyn_cast<PHINode>(use))
+        block = phi->getIncomingBlock(operand.getOperandNo());
+      if (!tree.dominates(definition.getParent(), block)) return true;
+    }
+    return false;
+  };
   auto prefixOnly = [&](Instruction &inst) {
     if (resumed.contains(inst.getParent())) return false;
     for (User *user : inst.users()) {
@@ -194,31 +221,30 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     }
     return true;
   };
-  // An unresumed join with only ordinary same-block uses stays in registers.
-  // Its incoming edges still supply the SSA values. Spilling such a pointer
-  // would invent persistent storage even though it never crosses a cut.
-  for (BasicBlock &block : function) for (PHINode &phi : block.phis()) {
-    bool local = !llvm::is_contained(headers, &block);
-    for (User *user : phi.users()) {
-      auto *use = dyn_cast<Instruction>(user);
-      local &= use && use->getParent() == &block && !isa<PHINode>(use);
+  // Non-header joins remain in SSA when they survive no cut. Their incoming
+  // edges still supply the original values within each finite traversal.
+  withResumeDominance([&](DominatorTree &tree) {
+    for (BasicBlock &block : function) for (PHINode &phi : block.phis()) {
+      bool local = !llvm::is_contained(headers, &block) && !survivesCut(phi, tree);
+      if (local || prefixOnly(phi)) localPhis.insert(&phi);
+      else phis.push_back(&phi);
     }
-    if (local || prefixOnly(phi)) localPhis.insert(&phi);
-    else phis.push_back(&phi);
-  }
+  });
   auto collect = [&](bool includePhiUses) {
     values.clear();
-    for (BasicBlock &block : function) for (Instruction &inst : block) {
-      if (isa<PHINode>(inst) || inst.getType()->isVoidTy() || isa<AllocaInst>(inst)) continue;
-      if (prefixOnly(inst)) continue;
-      bool cross = false;
-      for (Use &operand : inst.uses()) if (auto *use = dyn_cast<Instruction>(operand.getUser())) {
-        auto *phi = dyn_cast<PHINode>(use);
-        if (phi && localPhis.contains(phi) && phi->getIncomingBlock(operand.getOperandNo()) == &block) continue;
-        cross |= use->getParent() != &block || (includePhiUses && phi);
+    withResumeDominance([&](DominatorTree &tree) {
+      for (BasicBlock &block : function) for (Instruction &inst : block) {
+        if (isa<PHINode>(inst) || inst.getType()->isVoidTy() || isa<AllocaInst>(inst)) continue;
+        if (prefixOnly(inst)) continue;
+        bool cross = false;
+        for (Use &operand : inst.uses()) if (auto *use = dyn_cast<Instruction>(operand.getUser())) {
+          auto *phi = dyn_cast<PHINode>(use);
+          if (phi && localPhis.contains(phi) && phi->getIncomingBlock(operand.getOperandNo()) == &block) continue;
+          cross |= use->getParent() != &block || (includePhiUses && phi);
+        }
+        if (cross && survivesCut(inst, tree)) values.push_back(&inst);
       }
-      if (cross) values.push_back(&inst);
-    }
+    });
   };
   collect(true);
   for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);

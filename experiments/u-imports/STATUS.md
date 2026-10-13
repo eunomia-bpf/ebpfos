@@ -8,7 +8,16 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current compiler step: [cyclic source pointers/CSV](cyclic-pointer-20261013.md).
+Current compiler step: [values surviving a cut/CSV](live-loop-values-20261013.md).
+Bitmap child/caller records56/96 to24/48 bytes; allocator child/caller176/424
+to64/168. All six finite implementations retain paired named KVM admission.
+The actual bitmap scan and original string controls give5120 separate-native
+before/after matches;12500 host comparisons pass. Bitmap verifier work rises
+and allocator work falls. Annotations+0/total1; original admission/BusyBox
+gains0. Returning-call integration, typed captured values and containing WK
+acceptance remain open.
+
+Previous source-nullability step: [cyclic source pointers/CSV](cyclic-pointer-20261013.md).
 Calls and stores share grounded source-origin analysis; exact source checks
 still prove non-null, and proof cycles, integer addresses, poison and undefined
 values refuse. Canonical argument facts1213 to1223;119 argument/55 field

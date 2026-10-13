@@ -85,8 +85,17 @@ backedge into a pending return. The C++ tool `whole_kernel/returning_steps.cpp`
 emits that implementation and optional groups of up to sixteen finite calls;
 it leaves the original function and its callers intact.
 
-The compiler spills values used across blocks, including PHIs and exit
-values, into a private invocation record. PHI edge stores run before a cut;
+The compiler spills only values that survive a cut into a private invocation
+record. It models dispatch to every resume header and checks whether each
+definition still dominates its uses; a PHI operand is used on its predecessor
+edge. Header PHIs retain persistent state, while other joins and transient
+values stay in SSA when every traversal executes their definitions before use.
+The temporary analysis entry is removed before emitting code. This preserves
+iteration-local loaded pointers without inventing pointer storage; captured
+pointers and values used after an inner-loop resume still need their original
+typed storage. [Live-value evidence](../../experiments/u-imports/live-loop-values-20261013.md)
+retains the scoped bitmap/allocator checks and separate-native comparisons.
+PHI edge stores run before a cut;
 the compiler recomputes latch edges after demotion splits critical edges.
 Resumption dispatches to the original header, so initial reads and effects
 run once, nested-loop state survives, and source exits save the exact result.
