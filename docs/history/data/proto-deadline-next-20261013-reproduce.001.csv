@@ -1,0 +1,116 @@
+member,line_in_preview,record,key,value
+proto-deadline-next-20261013-reproduce/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/0.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/shape-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reduced.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/source.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-deadline-next-20261013-reproduce/reader.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/proto/deadline-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reader.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/reader.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/0.o""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/codegen-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-deadline-next-20261013-reproduce/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-deadline-next-20261013-reproduce/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-reproduce/scoped-source-extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/members"", ""--entry"", ""pick_next_pushable_dl_task"", ""--out"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/graph.tsv""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/scoped-source-extraction.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/source.bc"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/combined.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/reader-link.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/experiments/proto/deadline-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-reproduce/work/shape""], ""rc"": 0}"
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/experiments/proto/deadline-next-verified-steps/shape.cpp:3:
+proto-deadline-next-20261013-reproduce/shape-build.log.gz,3,observation,text,/workspaces/repository/experiments/proto/deadline-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,first_check,full ELF equality failed; debug paths differ
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,final_check,all .text and tc bytes match fresh extraction
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections.length,12
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].quantum,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].section,.text
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].fresh_bytes,1256
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].measured_bytes,1256
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[0].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].quantum,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].section,tc
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].fresh_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].measured_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[1].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].quantum,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].section,.BTF
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].fresh_bytes,1703
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].measured_bytes,1738
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[2].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].quantum,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].section,.BTF.ext
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].fresh_bytes,632
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].measured_bytes,632
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[3].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].quantum,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].section,.text
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].fresh_bytes,1584
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].measured_bytes,1584
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[4].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].quantum,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].section,tc
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].fresh_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].measured_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[5].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].quantum,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].section,.BTF
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].fresh_bytes,1984
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].measured_bytes,2019
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[6].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].quantum,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].section,.BTF.ext
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].fresh_bytes,648
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].measured_bytes,648
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[7].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].quantum,16
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].section,.text
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].fresh_bytes,2088
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].measured_bytes,2088
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[8].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].quantum,16
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].section,tc
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].identical,1
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].fresh_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].measured_bytes,32
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[9].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].quantum,16
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].section,.BTF
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].fresh_bytes,2032
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].measured_bytes,2067
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[10].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].quantum,16
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].section,.BTF.ext
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].identical,0
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].fresh_bytes,688
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].measured_bytes,688
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].scope,host fresh extraction; no execution
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,sections[11].raw,results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-reproduce/reproduction.json.gz,0,json,new_KVM_runs,0
+proto-deadline-next-20261013-reproduce:artifact-counts,0,json,regular_files,22
+proto-deadline-next-20261013-reproduce:artifact-counts,0,json,member_bytes,45523
+proto-deadline-next-20261013-reproduce:artifact-counts,0,json,extensions..gz,22

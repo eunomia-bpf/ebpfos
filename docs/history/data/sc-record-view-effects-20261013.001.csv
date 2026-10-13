@@ -1,0 +1,26 @@
+member,line_in_preview,record,key,value
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,commit,5efdbbde0782e35cb5ab9c1c79a09c3e7f8076c3
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,prior_head,ffe588c09d41f61079f2b58905e64b9410ea2ed9
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths.length,7
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[0],docs/idioms/function-pointer-calls.md
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[1],docs/implementation.md
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[2],docs/lessons/record-stride-wrap.md
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/record-view-effects-20261013.csv
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[5],tools/componentizer/static_calls/indirect_calls.h
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,paths[6],tools/componentizer/static_calls/test_object_types.cpp
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/indirect_calls.h,3848f4a8ccd39d66f46be6e366a7e5c842a5c76b74503d2c9063189746bced2e
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/test_object_types.cpp,b3c7228406cc4f6bffeee6059b3ac63734404082cc284fe76bef6c920915e930
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/idioms/function-pointer-calls.md,2ec388ba981d15939f28458feacfe160ffc5d434cd135a1de10583cc52d95d22
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/record-stride-wrap.md,e843320aad8ae96a346f6178e6e4520de194b7f0cd517ee8b9c269fe730dc399
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,aabfdfa99439ab366c4a977ffef9d70df08a1088851364dae58b1b941cbb1b45
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md,fb9b01780df25747f1c046d3b93d8b0ad6c3290b57eb6ad85253df8d97a1a2fd
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/record-view-effects-20261013.csv,1743728bca9400bd97e708db8db0254351efb20356709c055614d89d5e6547e9
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-record-view-effects-20261013/parent-publication.json.gz,0,json,kernel_gitlink,0c5966e526501339ed59d82dd66e76e910d1ae50
+sc-record-view-effects-20261013:artifact-counts,0,json,regular_files,3
+sc-record-view-effects-20261013:artifact-counts,0,json,member_bytes,8554055
+sc-record-view-effects-20261013:artifact-counts,0,json,extensions..gz,3

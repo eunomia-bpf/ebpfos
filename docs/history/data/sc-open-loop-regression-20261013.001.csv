@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,commit,1b42f5ddc4da59fa521b12081299fdd58b5e7fd6
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,prior_head,84d394d5be632848b615d21a7ec5dc19781b10e0
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths.length,6
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[0],docs/lessons/eager-image-reading-for-selected-functions.md
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/indirect-callx.md
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/open-loop-regression-20261013.csv
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[4],tools/componentizer/idioms/finite_loop_calls.h
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,paths[5],tools/componentizer/idioms/test_finite_loop_calls.py
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/idioms/finite_loop_calls.h,f433fa0c1cff5785149499e16a70e0ebe7c8d8c9936b934e6d7f482f28797303
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/idioms/test_finite_loop_calls.py,ebcff0ced0692ddc9a7913088f4573f96c6c3674ca72b6c9b8e170b639abec73
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/indirect-callx.md,232fba3eb4edb2b011d8af1910d2267dbd322f556a89ebc608e191022e3ba25b
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/eager-image-reading-for-selected-functions.md,3d1117e05e72f14dfc5a11d5df63324979a587d12d2e493d44721a8f57923c94
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md,cb840fb12c38b26fd63267b208808cad24efae318f76820e47e0765f75302197
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/open-loop-regression-20261013.csv,fa9a0072b91dcdd741ec07092b9c930f17486bfecb0220e40b1267c3d9c3351e
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-open-loop-regression-20261013/parent-publication.json.gz,0,json,kernel_gitlink,0c5966e526501339ed59d82dd66e76e910d1ae50
+sc-open-loop-regression-20261013:artifact-counts,0,json,regular_files,3
+sc-open-loop-regression-20261013:artifact-counts,0,json,member_bytes,585852
+sc-open-loop-regression-20261013:artifact-counts,0,json,extensions..gz,3

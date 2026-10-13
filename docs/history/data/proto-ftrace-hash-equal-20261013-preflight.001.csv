@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,rows,0
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,columns.length,3
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,columns[0],caller
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,columns[1],callee
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,columns[2],kind
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,malformed_rows,0
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,header_recognized,true
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,preface.length,0
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,schema_known,true
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,schema_source,named header
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,outcomes.length,0
+proto-ftrace-hash-equal-20261013-preflight/graph.tsv,0,json,small_rows.length,0
+proto-ftrace-hash-equal-20261013-preflight/extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-ftrace-hash-equal-20261013-preflight/members"", ""--entry"", ""ops_equal"", ""--out"", ""results/proto-ftrace-hash-equal-20261013-preflight/source.bc"", ""--graph"", ""results/proto-ftrace-hash-equal-20261013-preflight/graph.tsv""], ""rc"": 0}"
+proto-ftrace-hash-equal-20261013-preflight/extraction.log.gz,1,json_log_field,rc,0
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,regular_files,5
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,member_bytes,71760297
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,extensions..bc,1
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,extensions..tsv,1
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,extensions.[no suffix],2
+proto-ftrace-hash-equal-20261013-preflight:artifact-counts,0,json,extensions..gz,1

@@ -1,0 +1,1765 @@
+member,line_in_preview,record,key,value
+proto-deadline-next-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/1.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-deadline-next-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-deadline-next-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-deadline-next-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/0.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,rows,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns.length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows.length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0].length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][2],native
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][3],compiled
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[0][4],raw
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1].length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][0],preflight
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][1],"one leaf extracted, source layouts checked, debug and unused declarations removed"
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][2],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][3],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[1][4],results/proto-deadline-next-20261013-preflight
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2].length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][0],01
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][1],unrelated translation-unit assembly prevents BPF codegen
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][2],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][3],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[2][4],results/proto-deadline-next-20261013-01
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3].length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][0],02
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][1],separate native and compiled KVM completed
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][2],0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][3],0
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[3][4],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4].length,5
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][0],reproduce
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][1],host full-object equality fails on debug paths; instruction sections match
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][2],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][3],unrun
+proto-deadline-next-20261013-02/published-attempts.csv.gz,0,json,small_rows[4][4],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,rows,13
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns.length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[5],column_6
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,columns[6],column_7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows.length,13
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][0],quantum
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][1],section
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][2],identical
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][3],fresh_bytes
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][4],measured_bytes
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][5],scope
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[0][6],raw
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][0],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][1],.text
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][3],1256
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][4],1256
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[1][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][0],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][1],tc
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][3],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][4],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[2][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][0],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][1],.BTF
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][3],1703
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][4],1738
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[3][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][0],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][1],.BTF.ext
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][3],632
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][4],632
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[4][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][0],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][1],.text
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][3],1584
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][4],1584
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[5][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][0],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][1],tc
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][3],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][4],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[6][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][0],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][1],.BTF
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][3],1984
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][4],2019
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[7][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][0],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][1],.BTF.ext
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][3],648
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][4],648
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[8][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][0],16
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][1],.text
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][3],2088
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][4],2088
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[9][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][0],16
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][1],tc
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][2],1
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][3],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][4],32
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[10][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][0],16
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][1],.BTF
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][3],2032
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][4],2067
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[11][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12].length,7
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][0],16
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][1],.BTF.ext
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][2],0
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][3],688
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][4],688
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][5],host fresh extraction; no execution
+proto-deadline-next-20261013-02/published-reproduction.csv.gz,0,json,small_rows[12][6],results/proto-deadline-next-20261013-reproduce
+proto-deadline-next-20261013-02/published-README.md.gz,12,observation,text,`rb_next`. Reuse the parser's [C++ backedge cut](../integer-parser-verified-steps/shape.cpp)
+proto-deadline-next-20261013-02/published-README.md.gz,20,observation,text,**Result.** Unsplit rejects at instruction 45 after 53 processed instructions.
+proto-deadline-next-20261013-02/published-README.md.gz,26,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-deadline-next-20261013-02/published-README.md.gz,33,observation,text,invalid-control entries leave all storage unchanged. The existing full-width
+proto-deadline-next-20261013-02/published-README.md.gz,45,observation,text,the original WK function is still rejected. The test image is Linux
+proto-deadline-next-20261013-02/published-README.md.gz,53,observation,text,under `results/proto-deadline-next-20261013-02/`; failed preparation remains
+proto-deadline-next-20261013-02/published-README.md.gz,62,observation,text,python3 experiments/proto/deadline-next-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-deadline-next-20261013-02/published-README.md.gz,63,observation,text,python3 experiments/proto/deadline-next-verified-steps/extract.py --raw results/<fresh-run>
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,rows,1
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns.length,9
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[0],function
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[3],compiled_callers
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[4],all_recorded_callers
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[5],cause
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[6],original_admitted
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[7],original_admission_gain
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,columns[8],new_operations
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,counts.cause.loop_bound: infinite loop detected at insn #,1
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,outcomes.length,1
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,outcomes[0].function,pick_next_pushable_dl_task
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,outcomes[0].cause,loop_bound: infinite loop detected at insn #
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows.length,1
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0].length,9
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][0],pick_next_pushable_dl_task
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][3],12944
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][4],15416
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][5],loop_bound: infinite loop detected at insn #
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][7],0
+proto-deadline-next-20261013-02/published-priority.csv.gz,0,json,small_rows[0][8],0
+proto-deadline-next-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/native-ir.log.gz,117,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,rows,300
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns.length,15
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[0],id
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[2],pattern
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[3],cpu
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[4],nodes
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[5],result
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[6],visited
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[7],validation_reads
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[8],on_cpu_skips
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[9],outer_backedges
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[10],left_backedges
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[11],parent_backedges
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[12],empty_node_exit
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[13],events
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,columns[14],raw
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.0,16
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.1,80
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.2,64
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.3,64
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.4,64
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.5,2
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.6,2
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.7,2
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.kind.8,6
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.0,100
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294971392,64
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294973760,48
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294976128,6
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294985600,10
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294980864,8
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295042432,10
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294978496,20
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4294983232,8
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295118208,10
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295006912,4
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295040064,4
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295044800,4
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,counts.result.4295115840,4
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,outcomes.length,300
+proto-deadline-next-20261013-02/published-native-edges.csv.gz,0,json,small_rows.length,300
+proto-deadline-next-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-deadline-next-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/control""], ""rc"": 0}"
+proto-deadline-next-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-02/published-analysis.md.gz,9,observation,text,"17,134 reads and complete input images; all error columns are zero."
+proto-deadline-next-20261013-02/published-analysis.md.gz,15,observation,text,rejects at instruction 45 after 53 processed instructions. These forms have
+proto-deadline-next-20261013-02/published-analysis.md.gz,17,observation,text,compiler delta. The split primitive verifies independently after 333 processed
+proto-deadline-next-20261013-02/published-analysis.md.gz,24,observation,text,The source already contains three loops. The outer backedge follows a failed
+proto-deadline-next-20261013-02/published-analysis.md.gz,30,observation,text,executed outer/left/parent continuations. No pending prefix publishes a result.
+proto-deadline-next-20261013-02/published-analysis.md.gz,32,observation,text,entry executes. Finished and invalid-phase calls change nothing.
+proto-deadline-next-20261013-02/published-analysis.md.gz,45,observation,text,including native return thunks. LLVM BPF reports `invalid register/token name`
+proto-deadline-next-20261013-02/published-analysis.md.gz,50,observation,text,source layouts before reducing metadata; an initial `strip-debug` pass spelling
+proto-deadline-next-20261013-02/published-analysis.md.gz,56,observation,text,exactly; it supplies no new KVM result. Its first full-object equality assertion
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,rows,601
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns.length,23
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[5],column_6
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[6],column_7
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[7],column_8
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[8],column_9
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[9],column_10
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[10],column_11
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[11],column_12
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[12],column_13
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[13],column_14
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[14],column_15
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[15],column_16
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[16],column_17
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[17],column_18
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[18],column_19
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[19],column_20
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[20],column_21
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[21],column_22
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,columns[22],column_23
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-cases.csv.gz,0,json,small_rows.length,601
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,rows,4
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns.length,28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[23],column_24
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[24],column_25
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[25],column_26
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[26],column_27
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,columns[27],column_28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0].length,28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][8],remaining_loops
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][9],cuts
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][10],processed
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][11],limit
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][12],total_states
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][13],peak_states
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][14],max_states_per_insn
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][15],independently_verified_step
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][16],independently_verified_group
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][17],cases
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][18],events
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][19],writes
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][20],calls
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][21],pending
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][22],maximum_pending
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][23],errors
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][24],rejection
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][25],log_bytes
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][26],raw
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[0][27],execution_raw
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1].length,28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][1],-22
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][7],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][8],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][9],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][10],53
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][11],1000000
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][12],5
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][13],5
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][21],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][22],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][23],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][24],infinite loop detected at insn 45
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][25],17045
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][26],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[1][27],unrun
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2].length,28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][2],202
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][3],1102
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][4],203488
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][5],168
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][6],15
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][7],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][8],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][9],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][10],333
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][11],1000000
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][12],25
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][13],25
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][14],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][15],1
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][16],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][17],300
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][18],17134
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][19],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][20],5456
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][21],4556
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][22],124
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][23],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][24],
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][25],66321
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][26],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[2][27],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3].length,28
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][2],265
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][3],1387
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][4],203488
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][5],168
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][6],15
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][7],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][8],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][9],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][10],396
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][11],1000000
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][12],33
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][13],33
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][14],3
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][15],1
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][16],1
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][17],300
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][18],17134
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][19],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][20],1112
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][21],212
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][22],7
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][23],0
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][24],
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][25],77250
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][26],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-measurements.csv.gz,0,json,small_rows[3][27],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/ir-16.log.gz,175,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-deadline-next-20261013-02/ir-16.log.gz,391,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-deadline-next-20261013-02/ir-16.log.gz,554,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-deadline-next-20261013-02/ir-16.log.gz,555,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-16.log.gz,560,observation,text,"!8 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7c531b6402fed8cb777a498bdf80a6ee"")"
+proto-deadline-next-20261013-02/ir-16.log.gz,565,observation,text,"!13 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-16.log.gz,590,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-02/ir-16.log.gz,603,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-deadline-next-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-deadline-next-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-deadline-next-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/ir-1.log.gz,175,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-deadline-next-20261013-02/ir-1.log.gz,391,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-deadline-next-20261013-02/ir-1.log.gz,427,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-deadline-next-20261013-02/ir-1.log.gz,428,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-1.log.gz,433,observation,text,"!8 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7c531b6402fed8cb777a498bdf80a6ee"")"
+proto-deadline-next-20261013-02/ir-1.log.gz,438,observation,text,"!13 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-1.log.gz,463,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-02/ir-1.log.gz,476,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-deadline-next-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/16.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-deadline-next-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-deadline-next-20261013-02/work/compiled-guest/initramfs.gz
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-deadline-next-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-deadline-next-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/ir-0.log.gz,149,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !135"
+proto-deadline-next-20261013-02/ir-0.log.gz,254,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-deadline-next-20261013-02/ir-0.log.gz,260,observation,text,"switch i64 %63, label %invalid ["
+proto-deadline-next-20261013-02/ir-0.log.gz,288,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !10, splitDebugInlining: false, nameTableKind: None)"
+proto-deadline-next-20261013-02/ir-0.log.gz,289,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-0.log.gz,294,observation,text,"!8 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""7c531b6402fed8cb777a498bdf80a6ee"")"
+proto-deadline-next-20261013-02/ir-0.log.gz,299,observation,text,"!13 = !DIFile(filename: ""results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""8bb88694cf28b926ef13566c5c8deb06"")"
+proto-deadline-next-20261013-02/ir-0.log.gz,324,observation,text,"!38 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-02/ir-0.log.gz,337,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-deadline-next-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/0.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-deadline-next-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-deadline-next-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[3],565061
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-deadline-next-20261013-02/work/native-guest/initramfs.gz
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-deadline-next-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],565061
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-deadline-next-20261013-02/work/compiled-guest/initramfs.gz
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-deadline-next-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-deadline-next-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/native.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-deadline-next-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-deadline-next-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-deadline-next-20261013-02/context.json.gz,0,json,source,/workspaces/repository/results/proto-deadline-next-20261013-preflight/leaf.bc.gz
+proto-deadline-next-20261013-02/context.json.gz,0,json,function,pick_next_pushable_dl_task
+proto-deadline-next-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-deadline-next-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-deadline-next-20261013-02/context.json.gz,0,json,scope,"First non-running scheduler task through nested successor; private source objects, no registration or full batch"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,.length,54
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].argv.length,3
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].argv[1],branch
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].argv[2],--show-current
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].stdout,"main
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[0].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].argv.length,3
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].argv[1],rev-parse
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].argv[2],HEAD
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].stdout,"5efdbbde0782e35cb5ab9c1c79a09c3e7f8076c3
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[1].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].argv[1],diff
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].argv[2],--cached
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].argv[3],--name-only
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[2].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv.length,20
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[1],add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[2],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[3],experiments/proto/deadline-next-verified-steps/README.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[4],experiments/proto/deadline-next-verified-steps/analysis.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[5],experiments/proto/deadline-next-verified-steps/attempts.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[6],experiments/proto/deadline-next-verified-steps/boundaries.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[7],experiments/proto/deadline-next-verified-steps/cases.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[8],experiments/proto/deadline-next-verified-steps/control.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[9],experiments/proto/deadline-next-verified-steps/coverage.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[10],experiments/proto/deadline-next-verified-steps/extract.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[11],experiments/proto/deadline-next-verified-steps/fixture.h
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[12],experiments/proto/deadline-next-verified-steps/measurements.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[13],experiments/proto/deadline-next-verified-steps/native-edges.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[14],experiments/proto/deadline-next-verified-steps/native.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[15],experiments/proto/deadline-next-verified-steps/priority.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[16],experiments/proto/deadline-next-verified-steps/reader.bpf.c
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[17],experiments/proto/deadline-next-verified-steps/reproduction.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[18],experiments/proto/deadline-next-verified-steps/run.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].argv[19],experiments/proto/deadline-next-verified-steps/shape.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[3].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].argv.length,3
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].argv[1],show
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].argv[2],HEAD:docs/implementation.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].stdout,"Linux source into verified eBPF components, boots and runs BusyBox with no
+`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
+functions (every member of the call closure admitted, no external native
+59 to 98 of 21,462, and nothing compiled and verified the whole image. From
+instructions with a 176-byte record. Private uncut reaches 1,000,001 processed.
+is not compiled. First builds/guests pass. No state refinement, cap, new"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[4].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].argv[1],hash-object
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].argv[2],-w
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].argv[3],--stdin
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].stdout,"a8a2365b72def115e97a713c6dbece3903fe8309
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[5].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[5],a8a2365b72def115e97a713c6dbece3903fe8309
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].argv[6],docs/implementation.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[6].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].argv[1],add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].argv[2],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].argv[3],docs/lessons/assembly-backend-residue.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[7].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv.length,6
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[1],diff
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[2],--cached
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[3],--numstat
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[4],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].argv[5],docs/lessons/assembly-backend-residue.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].stdout,"13	0	docs/lessons/assembly-backend-residue.md
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[8].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].argv[1],diff
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].argv[2],--cached
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].argv[3],--name-only
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].stdout,"experiments/proto/deadline-next-verified-steps/README.md
+experiments/proto/deadline-next-verified-steps/analysis.md
+experiments/proto/deadline-next-verified-steps/attempts.csv
+experiments/proto/deadline-next-verified-steps/boundaries.csv
+experiments/proto/deadline-next-verified-steps/run.py
+experiments/proto/deadline-next-verified-steps/shape.cpp"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[9].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].argv[1],diff
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].argv[2],--cached
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].argv[3],--check
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[10].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].argv.length,3
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].argv[1],rev-parse
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].argv[2],HEAD
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].stdout,"5efdbbde0782e35cb5ab9c1c79a09c3e7f8076c3
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[11].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].argv[1],commit
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].argv[2],-m
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].argv[3],proto: preserve deadline candidate search across verified loop steps
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].stdout,"[main b39a25e70] proto: preserve deadline candidate search across verified loop steps
+create mode 100644 experiments/proto/deadline-next-verified-steps/README.md
+create mode 100644 experiments/proto/deadline-next-verified-steps/analysis.md
+create mode 100644 experiments/proto/deadline-next-verified-steps/attempts.csv
+create mode 100644 experiments/proto/deadline-next-verified-steps/run.py
+create mode 100644 experiments/proto/deadline-next-verified-steps/shape.cpp"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[12].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].argv.length,3
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].argv[1],rev-parse
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].argv[2],HEAD
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].stdout,"b39a25e701f357a46e0674b29ecdc6ba800377ec
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[13].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv.length,6
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[1],diff-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[2],--no-commit-id
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[3],--name-only
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[4],-r
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].argv[5],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].stdout,"experiments/proto/deadline-next-verified-steps/README.md
+experiments/proto/deadline-next-verified-steps/analysis.md
+experiments/proto/deadline-next-verified-steps/attempts.csv
+experiments/proto/deadline-next-verified-steps/boundaries.csv
+experiments/proto/deadline-next-verified-steps/run.py
+experiments/proto/deadline-next-verified-steps/shape.cpp"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[14].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].argv[4],experiments/proto/deadline-next-verified-steps/README.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].stdout,"100644 blob 3575f418a295c80e4f183134b76a50e053299881	experiments/proto/deadline-next-verified-steps/README.md
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[15].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[5],3575f418a295c80e4f183134b76a50e053299881
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].argv[6],experiments/proto/deadline-next-verified-steps/README.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[16].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].argv[4],experiments/proto/deadline-next-verified-steps/analysis.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].stdout,"100644 blob ac32adc49a186b2a96e28db52733c5f064f2da19	experiments/proto/deadline-next-verified-steps/analysis.md
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[17].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[5],ac32adc49a186b2a96e28db52733c5f064f2da19
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].argv[6],experiments/proto/deadline-next-verified-steps/analysis.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[18].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].argv[4],experiments/proto/deadline-next-verified-steps/attempts.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].stdout,"100644 blob fd3c26b371cccaf3932a2fe3a97a4e19e5e28d44	experiments/proto/deadline-next-verified-steps/attempts.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[19].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[5],fd3c26b371cccaf3932a2fe3a97a4e19e5e28d44
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].argv[6],experiments/proto/deadline-next-verified-steps/attempts.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[20].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].argv[4],experiments/proto/deadline-next-verified-steps/boundaries.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].stdout,"100644 blob c4b086719a0dc0abaf943563de39773e02ffa34b	experiments/proto/deadline-next-verified-steps/boundaries.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[21].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[5],c4b086719a0dc0abaf943563de39773e02ffa34b
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].argv[6],experiments/proto/deadline-next-verified-steps/boundaries.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[22].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].argv[4],experiments/proto/deadline-next-verified-steps/cases.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].stdout,"100644 blob f053b03f38cf23975699f6dcec40702231ed79d2	experiments/proto/deadline-next-verified-steps/cases.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[23].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[5],f053b03f38cf23975699f6dcec40702231ed79d2
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].argv[6],experiments/proto/deadline-next-verified-steps/cases.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[24].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].argv[4],experiments/proto/deadline-next-verified-steps/control.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].stdout,"100644 blob 3b9151b3f68dd3261dc061e0a2c6906c6010dee5	experiments/proto/deadline-next-verified-steps/control.cpp
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[25].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[5],3b9151b3f68dd3261dc061e0a2c6906c6010dee5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].argv[6],experiments/proto/deadline-next-verified-steps/control.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[26].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].argv[4],experiments/proto/deadline-next-verified-steps/coverage.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].stdout,"100644 blob 34591ba69d53ad7c67a6ef3ad30f11b4706abb6a	experiments/proto/deadline-next-verified-steps/coverage.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[27].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[5],34591ba69d53ad7c67a6ef3ad30f11b4706abb6a
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].argv[6],experiments/proto/deadline-next-verified-steps/coverage.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[28].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].argv[4],experiments/proto/deadline-next-verified-steps/extract.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].stdout,"100644 blob 4ae06862f630f899b79d2ff8d62ba83069e4c00e	experiments/proto/deadline-next-verified-steps/extract.py
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[29].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[5],4ae06862f630f899b79d2ff8d62ba83069e4c00e
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].argv[6],experiments/proto/deadline-next-verified-steps/extract.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[30].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].argv[4],experiments/proto/deadline-next-verified-steps/fixture.h
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].stdout,"100644 blob cefce95daf23f43d451f239a616fbd32a6d74572	experiments/proto/deadline-next-verified-steps/fixture.h
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[31].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[5],cefce95daf23f43d451f239a616fbd32a6d74572
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].argv[6],experiments/proto/deadline-next-verified-steps/fixture.h
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[32].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].argv[4],experiments/proto/deadline-next-verified-steps/measurements.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].stdout,"100644 blob 48c14913cbe44986cca0ee5be1bad81f4f682882	experiments/proto/deadline-next-verified-steps/measurements.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[33].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[5],48c14913cbe44986cca0ee5be1bad81f4f682882
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].argv[6],experiments/proto/deadline-next-verified-steps/measurements.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[34].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].argv[4],experiments/proto/deadline-next-verified-steps/native-edges.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].stdout,"100644 blob 63ad4711974f8215dc2b5a50b397bc1edd2103a2	experiments/proto/deadline-next-verified-steps/native-edges.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[35].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[5],63ad4711974f8215dc2b5a50b397bc1edd2103a2
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].argv[6],experiments/proto/deadline-next-verified-steps/native-edges.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[36].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].argv[4],experiments/proto/deadline-next-verified-steps/native.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].stdout,"100644 blob 87d5db2b526f4f26c97b6c8551bfc722e803cf78	experiments/proto/deadline-next-verified-steps/native.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[37].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[5],87d5db2b526f4f26c97b6c8551bfc722e803cf78
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].argv[6],experiments/proto/deadline-next-verified-steps/native.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[38].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].argv[4],experiments/proto/deadline-next-verified-steps/priority.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].stdout,"100644 blob fcb2976e09cfccc14f7204244b1cc5fa5a75c9fd	experiments/proto/deadline-next-verified-steps/priority.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[39].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[5],fcb2976e09cfccc14f7204244b1cc5fa5a75c9fd
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].argv[6],experiments/proto/deadline-next-verified-steps/priority.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[40].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].argv[4],experiments/proto/deadline-next-verified-steps/reader.bpf.c
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].stdout,"100644 blob b491f839b3e87566536ccd42082f653d6ea2e987	experiments/proto/deadline-next-verified-steps/reader.bpf.c
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[41].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[5],b491f839b3e87566536ccd42082f653d6ea2e987
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].argv[6],experiments/proto/deadline-next-verified-steps/reader.bpf.c
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[42].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].argv[4],experiments/proto/deadline-next-verified-steps/reproduction.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].stdout,"100644 blob 3e6fdbad229b8dfd92b70255b19422092da5647a	experiments/proto/deadline-next-verified-steps/reproduction.csv
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[43].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[5],3e6fdbad229b8dfd92b70255b19422092da5647a
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].argv[6],experiments/proto/deadline-next-verified-steps/reproduction.csv
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[44].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].argv[4],experiments/proto/deadline-next-verified-steps/run.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].stdout,"100644 blob cad5514591952258e3d29838c2c3acf1554ed26c	experiments/proto/deadline-next-verified-steps/run.py
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[45].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[5],cad5514591952258e3d29838c2c3acf1554ed26c
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].argv[6],experiments/proto/deadline-next-verified-steps/run.py
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[46].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].argv[4],experiments/proto/deadline-next-verified-steps/shape.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].stdout,"100644 blob 9f87aabd8514b7eeb7d45c19015ddef6e792a31d	experiments/proto/deadline-next-verified-steps/shape.cpp
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[47].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[5],9f87aabd8514b7eeb7d45c19015ddef6e792a31d
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].argv[6],experiments/proto/deadline-next-verified-steps/shape.cpp
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[48].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].argv[4],docs/lessons/assembly-backend-residue.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].stdout,"100644 blob cdcfdf1b5b509a87cd6b0577eaa0182a36371f2d	docs/lessons/assembly-backend-residue.md
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[49].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[5],cdcfdf1b5b509a87cd6b0577eaa0182a36371f2d
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].argv[6],docs/lessons/assembly-backend-residue.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[50].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv.length,5
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv[1],ls-tree
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv[2],b39a25e701f357a46e0674b29ecdc6ba800377ec
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv[3],--
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].argv[4],docs/implementation.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].stdout,"100644 blob a8a2365b72def115e97a713c6dbece3903fe8309	docs/implementation.md
+"
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[51].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv.length,7
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[1],update-index
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[2],--add
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[3],--cacheinfo
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[4],100644
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[5],a8a2365b72def115e97a713c6dbece3903fe8309
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].argv[6],docs/implementation.md
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[52].stderr,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].argv.length,4
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].argv[0],git
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].argv[1],diff
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].argv[2],--cached
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].argv[3],--name-only
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].rc,0
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].stdout,
+proto-deadline-next-20261013-02/publication.json.gz,0,json,[53].stderr,
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-deadline-next-20261013-02/work/native-guest/initramfs.gz
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-deadline-next-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-deadline-next-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/source-ir.log.gz,1453,observation,text,"module asm "".lto_discard __probestub_x86_fpu_after_save, __probestub_x86_fpu_before_save, __probestub_x86_fpu_copy_dst, __probestub_x86_fpu_dropped, __probestub_x86_fpu_regs_activated, __probestub_x86_fpu_regs_deactivated, __probestub_x86_fpu_xstate_check_failed, __traceiter_x86_fpu_after_save, __traceiter_x86_fpu_before_save, __traceiter_x86_fpu_copy_dst, __traceiter_x86_fpu_dropped, __traceiter_x86_fpu_regs_activated, __traceiter_x86_fpu_regs_deactivated, __traceiter_x86_fpu_xstate_check_failed, __tracepoint_x86_fpu_after_save, __tracepoint_x86_fpu_before_save, __tracepoint_x86_fpu_copy_dst, __tracepoint_x86_fpu_dropped, __tracepoint_x86_fpu_regs_activated, __tracepoint_x86_fpu_regs_deactivated, __tracepoint_x86_fpu_xstate_check_failed, irq_fpu_usable, kernel_fpu_begin_mask, kernel_fpu_end"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1564,observation,text,"module asm ""\09.long \09__tracepoint_x86_fpu_xstate_check_failed - .\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1567,observation,text,"module asm ""\09 .quad __probestub_x86_fpu_xstate_check_failed"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1572,observation,text,"module asm "".globl __SCT__tp_func_x86_fpu_xstate_check_failed\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1573,observation,text,"module asm ""__SCT__tp_func_x86_fpu_xstate_check_failed:\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1575,observation,text,"module asm "".byte 0xe9; .long __traceiter_x86_fpu_xstate_check_failed - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1577,observation,text,"module asm "".type __SCT__tp_func_x86_fpu_xstate_check_failed, @function\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,1578,observation,text,"module asm "".size __SCT__tp_func_x86_fpu_xstate_check_failed, . - __SCT__tp_func_x86_fpu_xstate_check_failed """
+proto-deadline-next-20261013-02/source-ir.log.gz,2158,observation,text,"module asm "".lto_discard __initstub__kmod_panic__364_221_kernel_panic_sysctls_init7, __initstub__kmod_panic__366_249_kernel_panic_sysfs_init7, __initstub__kmod_panic__378_898_alloc_taint_buf2, add_taint, nmi_panic, panic, panic_blink, panic_in_progress, panic_notifier_list, panic_on_other_cpu, panic_on_this_cpu, panic_reset, panic_timeout, panic_try_start, test_taint, vpanic"""
+proto-deadline-next-20261013-02/source-ir.log.gz,2177,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_panic: ; .asciz \22\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad panic ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,4680,observation,text,"module asm "".lto_discard __initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly, __initstub__kmod_tree__724_50_init_rcu_stall_sysctl4, __initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7, __initstub__kmod_tree__740_159_check_cpu_stall_initearly, __initstub__kmod_tree__840_1121_rcu_sysrq_initearly, call_rcu, cond_synchronize_rcu, cond_synchronize_rcu_expedited, cond_synchronize_rcu_expedited_full, cond_synchronize_rcu_full, get_completed_synchronize_rcu_full, get_state_synchronize_rcu, get_state_synchronize_rcu_full, poll_state_synchronize_rcu, poll_state_synchronize_rcu_full, rcu_all_qs, rcu_barrier, rcu_check_boost_fail, rcu_exp_batches_completed, rcu_exp_jiffies_till_stall_check, rcu_force_quiescent_state, rcu_fwd_progress_check, rcu_get_gp_kthreads_prio, rcu_get_gp_seq, rcu_get_gpwrap_count, rcu_gp_set_torture_wait, rcu_gp_slow_register, rcu_gp_slow_unregister, rcu_is_watching, rcu_jiffies_till_stall_check, rcu_momentary_eqs, rcu_note_context_switch, rcu_read_unlock_strict, rcu_scheduler_active, rcu_set_gpwrap_lag, rcutorture_format_gp_seqs, rcutorture_gather_gp_seqs, rcutorture_get_gp_data, show_rcu_gp_kthreads, start_poll_synchronize_rcu, start_poll_synchronize_rcu_expedited, start_poll_synchronize_rcu_expedited_full, start_poll_synchronize_rcu_full, synchronize_rcu, synchronize_rcu_expedited"""
+proto-deadline-next-20261013-02/source-ir.log.gz,4726,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_rcu_check_boost_fail: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad rcu_check_boost_fail ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6467,observation,text,"module asm "".lto_discard __SCK__tp_func_xdp_bulk_tx, __SCK__tp_func_xdp_exception, __bpf_call_base, __initstub__kmod_core__548_1103_bpf_jit_charge_init0, __initstub__kmod_core__565_3442_bpf_global_ma_init7, __probestub_bpf_xdp_link_attach_failed, __probestub_mem_connect, __probestub_mem_disconnect, __probestub_xdp_bulk_tx, __probestub_xdp_cpumap_enqueue, __probestub_xdp_cpumap_kthread, __probestub_xdp_devmap_xmit, __probestub_xdp_exception, __probestub_xdp_redirect, __probestub_xdp_redirect_err, __traceiter_bpf_xdp_link_attach_failed, __traceiter_mem_connect, __traceiter_mem_disconnect, __traceiter_xdp_bulk_tx, __traceiter_xdp_cpumap_enqueue, __traceiter_xdp_cpumap_kthread, __traceiter_xdp_devmap_xmit, __traceiter_xdp_exception, __traceiter_xdp_redirect, __traceiter_xdp_redirect_err, __tracepoint_bpf_xdp_link_attach_failed, __tracepoint_mem_connect, __tracepoint_mem_disconnect, __tracepoint_xdp_bulk_tx, __tracepoint_xdp_cpumap_enqueue, __tracepoint_xdp_cpumap_kthread, __tracepoint_xdp_devmap_xmit, __tracepoint_xdp_exception, __tracepoint_xdp_redirect, __tracepoint_xdp_redirect_err, bpf_empty_prog_array, bpf_event_output, bpf_prog_alloc, bpf_prog_free, bpf_prog_select_runtime, bpf_stats_enabled_key"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6657,observation,text,"module asm ""\09.long \09__tracepoint_bpf_xdp_link_attach_failed - .\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6660,observation,text,"module asm ""\09 .quad __probestub_bpf_xdp_link_attach_failed"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6665,observation,text,"module asm "".globl __SCT__tp_func_bpf_xdp_link_attach_failed\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6666,observation,text,"module asm ""__SCT__tp_func_bpf_xdp_link_attach_failed:\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6668,observation,text,"module asm "".byte 0xe9; .long __traceiter_bpf_xdp_link_attach_failed - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6670,observation,text,"module asm "".type __SCT__tp_func_bpf_xdp_link_attach_failed, @function\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,6671,observation,text,"module asm "".size __SCT__tp_func_bpf_xdp_link_attach_failed, . - __SCT__tp_func_bpf_xdp_link_attach_failed """
+proto-deadline-next-20261013-02/source-ir.log.gz,8926,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result__537186 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8927,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result__537186, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8928,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result__537186, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8929,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result__537186:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,8934,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8935,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8936,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8937,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_pointer_result__538187:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,8942,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result_pair__539188 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8943,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result_pair__539188, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8944,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result_pair__539188, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8945,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result_pair__539188:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,8953,observation,text,"module asm "".local ebpfos_result_service_ids;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8954,observation,text,"module asm ""ebpfos_result_service_ids:;                                      """
+proto-deadline-next-20261013-02/source-ir.log.gz,8957,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result__540192 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8958,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result__540192, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8959,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result__540192, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8960,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result__540192:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,8964,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8965,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8966,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8967,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_pointer_result__541193:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,8971,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result_pair__542194 ;                          """
+proto-deadline-next-20261013-02/source-ir.log.gz,8972,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result_pair__542194, STT_OBJECT;               """
+proto-deadline-next-20261013-02/source-ir.log.gz,8973,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result_pair__542194, 4;                        """
+proto-deadline-next-20261013-02/source-ir.log.gz,8974,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result_pair__542194:                                     """
+proto-deadline-next-20261013-02/source-ir.log.gz,11368,observation,text,"module asm "".lto_discard __initstub__kmod_vmscan__730_7700_kswapd_init6, __probestub_mm_shrink_slab_end, __probestub_mm_shrink_slab_start, __probestub_mm_vmscan_direct_reclaim_begin, __probestub_mm_vmscan_direct_reclaim_end, __probestub_mm_vmscan_kswapd_clear_hopeless, __probestub_mm_vmscan_kswapd_reclaim_fail, __probestub_mm_vmscan_kswapd_sleep, __probestub_mm_vmscan_kswapd_wake, __probestub_mm_vmscan_lru_isolate, __probestub_mm_vmscan_lru_shrink_active, __probestub_mm_vmscan_lru_shrink_inactive, __probestub_mm_vmscan_node_reclaim_begin, __probestub_mm_vmscan_node_reclaim_end, __probestub_mm_vmscan_reclaim_pages, __probestub_mm_vmscan_throttled, __probestub_mm_vmscan_wakeup_kswapd, __probestub_mm_vmscan_write_folio, __traceiter_mm_shrink_slab_end, __traceiter_mm_shrink_slab_start, __traceiter_mm_vmscan_direct_reclaim_begin, __traceiter_mm_vmscan_direct_reclaim_end, __traceiter_mm_vmscan_kswapd_clear_hopeless, __traceiter_mm_vmscan_kswapd_reclaim_fail, __traceiter_mm_vmscan_kswapd_sleep, __traceiter_mm_vmscan_kswapd_wake, __traceiter_mm_vmscan_lru_isolate, __traceiter_mm_vmscan_lru_shrink_active, __traceiter_mm_vmscan_lru_shrink_inactive, __traceiter_mm_vmscan_node_reclaim_begin, __traceiter_mm_vmscan_node_reclaim_end, __traceiter_mm_vmscan_reclaim_pages, __traceiter_mm_vmscan_throttled, __traceiter_mm_vmscan_wakeup_kswapd, __traceiter_mm_vmscan_write_folio, __tracepoint_mm_shrink_slab_end, __tracepoint_mm_shrink_slab_start, __tracepoint_mm_vmscan_direct_reclaim_begin, __tracepoint_mm_vmscan_direct_reclaim_end, __tracepoint_mm_vmscan_kswapd_clear_hopeless, __tracepoint_mm_vmscan_kswapd_reclaim_fail, __tracepoint_mm_vmscan_kswapd_sleep, __tracepoint_mm_vmscan_kswapd_wake, __tracepoint_mm_vmscan_lru_isolate, __tracepoint_mm_vmscan_lru_shrink_active, __tracepoint_mm_vmscan_lru_shrink_inactive, __tracepoint_mm_vmscan_node_reclaim_begin, __tracepoint_mm_vmscan_node_reclaim_end, __tracepoint_mm_vmscan_reclaim_pages, __tracepoint_mm_vmscan_throttled, __tracepoint_mm_vmscan_wakeup_kswapd, __tracepoint_mm_vmscan_write_folio, check_move_unevictable_folios"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11641,observation,text,"module asm ""\09.long \09__tracepoint_mm_vmscan_kswapd_reclaim_fail - .\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11644,observation,text,"module asm ""\09 .quad __probestub_mm_vmscan_kswapd_reclaim_fail"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11649,observation,text,"module asm "".globl __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11650,observation,text,"module asm ""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail:\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11652,observation,text,"module asm "".byte 0xe9; .long __traceiter_mm_vmscan_kswapd_reclaim_fail - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11654,observation,text,"module asm "".type __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail, @function\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11655,observation,text,"module asm "".size __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail, . - __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail """
+proto-deadline-next-20261013-02/source-ir.log.gz,11787,observation,text,"module asm "".lto_discard __initstub__kmod_percpu__565_3388_percpu_enable_async4, __probestub_percpu_alloc_percpu, __probestub_percpu_alloc_percpu_fail, __probestub_percpu_create_chunk, __probestub_percpu_destroy_chunk, __probestub_percpu_free_percpu, __traceiter_percpu_alloc_percpu, __traceiter_percpu_alloc_percpu_fail, __traceiter_percpu_create_chunk, __traceiter_percpu_destroy_chunk, __traceiter_percpu_free_percpu, __tracepoint_percpu_alloc_percpu, __tracepoint_percpu_alloc_percpu_fail, __tracepoint_percpu_create_chunk, __tracepoint_percpu_destroy_chunk, __tracepoint_percpu_free_percpu, free_percpu, pcpu_alloc_noprof"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11826,observation,text,"module asm ""\09.long \09__tracepoint_percpu_alloc_percpu_fail - .\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11829,observation,text,"module asm ""\09 .quad __probestub_percpu_alloc_percpu_fail"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11834,observation,text,"module asm "".globl __SCT__tp_func_percpu_alloc_percpu_fail\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11835,observation,text,"module asm ""__SCT__tp_func_percpu_alloc_percpu_fail:\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11837,observation,text,"module asm "".byte 0xe9; .long __traceiter_percpu_alloc_percpu_fail - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11839,observation,text,"module asm "".type __SCT__tp_func_percpu_alloc_percpu_fail, @function\09"""
+proto-deadline-next-20261013-02/source-ir.log.gz,11840,observation,text,"module asm "".size __SCT__tp_func_percpu_alloc_percpu_fail, . - __SCT__tp_func_percpu_alloc_percpu_fail """
+proto-deadline-next-20261013-02/source-ir.log.gz,13010,observation,text,"module asm "".lto_discard iget_failed, is_bad_inode, make_bad_inode"""
+proto-deadline-next-20261013-02/source-ir.log.gz,13013,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_iget_failed: ; .asciz \22\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad iget_failed ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,14471,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_ZSTD_isError: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad ZSTD_isError ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,14677,observation,text,"module asm "".lto_discard acpi_check_dsm, acpi_dev_found, acpi_dev_get_first_match_dev, acpi_dev_get_next_match_dev, acpi_dev_present, acpi_dev_uid_to_integer, acpi_device_dep, acpi_evaluate_dsm, acpi_evaluate_integer, acpi_evaluate_ost, acpi_evaluate_reference, acpi_evaluate_reg, acpi_evaluation_failure_warn, acpi_execute_simple_method, acpi_extract_package, acpi_get_local_address, acpi_get_local_u64_address, acpi_get_physical_device_location, acpi_get_subsystem_id, acpi_handle_list_equal, acpi_handle_list_free, acpi_handle_list_replace, acpi_handle_printk, acpi_has_method, acpi_match_platform_list, acpi_reduced_hardware, acpi_video_backlight_string"""
+proto-deadline-next-20261013-02/source-ir.log.gz,14691,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_acpi_evaluation_failure_warn: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad acpi_evaluation_failure_warn ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,15013,observation,text,"module asm "".lto_discard acpi_active_trip_temp, acpi_critical_trip_temp, acpi_hot_trip_temp, acpi_passive_trip_temp, thermal_acpi_active_trip_temp, thermal_acpi_critical_trip_temp, thermal_acpi_hot_trip_temp, thermal_acpi_passive_trip_temp"""
+proto-deadline-next-20261013-02/source-ir.log.gz,15015,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_acpi_passive_trip_temp: ; .asciz \22GPL\22 ; .ascii \22ACPI_THERMAL\22 \22\\0\22 ; .balign 8 ; .quad acpi_passive_trip_temp ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,15019,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_thermal_acpi_passive_trip_temp: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad thermal_acpi_passive_trip_temp ; .previous"""
+proto-deadline-next-20261013-02/source-ir.log.gz,16791,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape""], ""rc"": 0}"
+proto-deadline-next-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/shape.cpp:3:
+proto-deadline-next-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-deadline-next-20261013-02/work/sources/deadline-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-deadline-next-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/16.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-deadline-next-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-deadline-next-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-deadline-next-20261013-02/native-serial.log.gz,439,observation,text,PROTO_RESULTS_END
+proto-deadline-next-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-deadline-next-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-deadline-next-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-deadline-next-20261013-02/compiled-serial.log.gz,584,observation,text,PROTO_RESULTS_END
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,rows,15
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns.length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[0],category
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[1],cases
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[2],visited
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[3],validation_reads
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[4],on_cpu_skips
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[5],outer_backedges
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[6],left_backedges
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[7],parent_backedges
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[8],events
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,columns[9],raw
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.found,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.absent,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.complete_balanced,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.left_chain,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.right_chain,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.alternating_chain,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.last_eligible,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.running_skips,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.first_idle,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.empty_root_with_cache,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.null_cached_first,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.marked_empty_node,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.packed_parent_tags,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.cpu63,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,counts.category.63_tasks,1
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows.length,15
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][0],found
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][1],200
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][2],1458
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][3],400
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][4],1258
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][5],1258
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][6],302
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][7],220
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][8],7364
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[0][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][0],absent
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][1],100
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][2],1704
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][4],1704
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][5],1624
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][6],342
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][7],810
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][8],9770
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[1][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][0],complete_balanced
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][1],80
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][2],796
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][3],112
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][4],740
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][5],716
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][6],258
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][7],322
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][8],4560
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[2][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][0],left_chain
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][1],64
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][2],774
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][3],96
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][4],726
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][5],710
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][7],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][8],3886
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[3][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][0],right_chain
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][1],64
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][2],774
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][3],96
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][4],726
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][5],710
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][7],396
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][8],3968
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[4][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][0],alternating_chain
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][1],64
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][2],774
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][3],96
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][4],726
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][5],710
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][6],380
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][7],294
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][8],4450
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[5][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][0],last_eligible
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][1],36
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][2],828
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][3],68
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][4],794
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][5],794
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][6],168
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][7],174
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][8],4262
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[6][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][0],running_skips
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][1],36
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][2],828
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][4],828
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][5],794
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][6],168
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][7],396
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][8],4740
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[7][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][0],first_idle
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][1],36
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][2],34
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][3],68
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][4],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][5],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][7],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][8],172
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[8][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][0],empty_root_with_cache
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][1],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][2],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][4],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][5],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][7],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][8],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[9][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][0],null_cached_first
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][1],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][2],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][4],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][5],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][7],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][8],4
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[10][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][0],marked_empty_node
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][1],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][2],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][4],2
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][5],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][6],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][7],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][8],8
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[11][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][0],packed_parent_tags
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][1],6
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][2],42
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][3],0
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][4],42
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][5],36
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][6],6
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][7],18
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][8],240
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[12][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][0],cpu63
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][1],150
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][2],1581
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][3],200
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][4],1481
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][5],1441
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][6],322
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][7],515
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][8],8567
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[13][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14].length,10
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][0],63_tasks
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][1],64
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][2],1816
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][3],96
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][4],1768
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][5],1752
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][6],422
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][7],640
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][8],9892
+proto-deadline-next-20261013-02/published-coverage.csv.gz,0,json,small_rows[14][9],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/source-loop-analysis.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=print<loops>"", ""-disable-output"", ""/tmp/tmp3fj7gnej.bc""], ""rc"": 0, ""scope"": ""retained selected unrestricted unit""}"
+proto-deadline-next-20261013-02/source-loop-analysis.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/source-loop-analysis.log.gz,1,json_log_field,scope,retained selected unrestricted unit
+proto-deadline-next-20261013-02/source-loop-analysis.log.gz,1,field,passes,"print<loops>"","
+proto-deadline-next-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.function,pick_next_pushable_dl_task
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 49
+proto-deadline-next-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-deadline-next-20261013-02/selection.json.gz,0,json,blocker.callee,pick_next_pushable_dl_task
+proto-deadline-next-20261013-02/selection.json.gz,0,json,blocker.functions,838
+proto-deadline-next-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-deadline-next-20261013-02/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-deadline-next-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-deadline-next-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-deadline-next-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-deadline-next-20261013-02/status-addition.json.gz,0,json,status,"[Deadline scheduler candidates/CSV](../experiments/proto/deadline-next-verified-steps/README.md): unchanged three-loop cut admits private step/group at 333/396 processed instructions; 600 separate-native KVM comparisons and 34,268 ordered reads match, zero errors. Original WK blocker spans 838 overlapping BusyBox paths; no original admission gain. Existing 8/32/128-entry RT timings reused. "
+proto-deadline-next-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-02/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/extract.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/deadline-next-verified-steps/extract.py"", ""--raw"", ""results/proto-deadline-next-20261013-02""], ""rc"": 0}"
+proto-deadline-next-20261013-02/extract.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,rows,3
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns.length,7
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[1],source_loop
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[2],header
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[3],original_loop_depth
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[4],executed_backedges
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[5],cases
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,columns[6],raw
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows.length,3
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0].length,7
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][1],test_saved_successor_candidate_on_cpu
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][2],pick_next_pushable_dl_task.bb.2
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][3],1
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][4],2882
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][5],198
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[0][6],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1].length,7
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][1],descend_saved_left_child
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][2],pick_next_pushable_dl_task.bb.5
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][3],2
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][4],644
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][5],64
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[1][6],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2].length,7
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][1],continue_with_saved_parent
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][2],pick_next_pushable_dl_task.bb.6
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][3],2
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][4],1030
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][5],68
+proto-deadline-next-20261013-02/published-boundaries.csv.gz,0,json,small_rows[2][6],results/proto-deadline-next-20261013-02
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,rows,300
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns.length,13
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[0],id
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[1],tree
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[2],kind
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[3],pattern
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[4],cpu
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[5],tag
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[6],nodes
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[7],result
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[8],traced
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[9],expected
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[10],events
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[11],input_errors
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,columns[12],errors
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.0,16
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.1,80
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.2,64
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.3,64
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.4,64
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.5,2
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.6,2
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.7,2
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.kind.8,6
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.0,100
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294971392,64
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294973760,48
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294976128,6
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294985600,10
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294980864,8
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295042432,10
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294978496,20
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4294983232,8
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295118208,10
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295006912,4
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295040064,4
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295044800,4
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,counts.result.4295115840,4
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,outcomes.length,300
+proto-deadline-next-20261013-02/published-native.csv.gz,0,json,small_rows.length,300
+proto-deadline-next-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-deadline-next-20261013-02/work/1.o""], ""rc"": 0}"
+proto-deadline-next-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-02/compiled/1-verifier.log.gz,1210,observation,text,stack depth 0+0+0+0
+proto-deadline-next-20261013-02/compiled/1-verifier.log.gz,1211,observation,text,processed 333 insns (limit 1000000) max_states_per_insn 3 total_states 25 peak_states 25 mark_read 0
+proto-deadline-next-20261013-02/compiled/0-verifier.log.gz,561,observation,text,infinite loop detected at insn 45
+proto-deadline-next-20261013-02/compiled/0-verifier.log.gz,565,observation,text,stack depth 0+0+0+0
+proto-deadline-next-20261013-02/compiled/0-verifier.log.gz,566,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,rows,601
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns.length,23
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,601
+proto-deadline-next-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-deadline-next-20261013-02/compiled/kernel.log.gz,349,observation,text,"[    1.316008] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-deadline-next-20261013-02/compiled/kernel.log.gz,356,observation,text,[    1.329823] busybox (68) used greatest stack depth: 13848 bytes left
+proto-deadline-next-20261013-02/compiled/kernel.log.gz,357,observation,text,[    1.341345] busybox (70) used greatest stack depth: 13808 bytes left
+proto-deadline-next-20261013-02/compiled/kernel.log.gz,360,observation,text,[    3.286293] control (73) used greatest stack depth: 13008 bytes left
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],202
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1102
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],203488
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],265
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1387
+proto-deadline-next-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],203488
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],600
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-deadline-next-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-deadline-next-20261013-02/compiled/control.log.gz,59,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-deadline-next-20261013-02/compiled/control.log.gz,76,observation,text,libbpf: prog 'deadline_entry': BPF program load failed: -EINVAL
+proto-deadline-next-20261013-02/compiled/control.log.gz,77,observation,text,libbpf: prog 'deadline_entry': failed to load: -EINVAL
+proto-deadline-next-20261013-02/compiled/control.log.gz,78,observation,text,libbpf: failed to load object '/0.o'
+proto-deadline-next-20261013-02/compiled/control.log.gz,137,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-deadline-next-20261013-02/compiled/control.log.gz,229,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-deadline-next-20261013-02/compiled/16-verifier.log.gz,1548,observation,text,stack depth 0+0+0+0+0
+proto-deadline-next-20261013-02/compiled/16-verifier.log.gz,1549,observation,text,processed 396 insns (limit 1000000) max_states_per_insn 3 total_states 33 peak_states 33 mark_read 0
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,rows,300
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns.length,13
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[1],tree
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[2],kind
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[3],pattern
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[4],cpu
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[5],tag
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[6],nodes
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[7],result
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[8],traced
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[9],expected
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[10],events
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,columns[12],errors
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,16
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,80
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,64
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,64
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.4,64
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.5,2
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.6,2
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.7,2
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.kind.8,6
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.0,100
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971392,64
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294973760,48
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294976128,6
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294985600,10
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294980864,8
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295042432,10
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294978496,20
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4294983232,8
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295118208,10
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295006912,4
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295040064,4
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295044800,4
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,counts.result.4295115840,4
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,outcomes.length,300
+proto-deadline-next-20261013-02/native/cases.csv.gz,0,json,small_rows.length,300
+proto-deadline-next-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-deadline-next-20261013-02/native/kernel.log.gz,349,observation,text,"[    1.401688] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-deadline-next-20261013-02/native/kernel.log.gz,356,observation,text,[    1.414839] busybox (68) used greatest stack depth: 13848 bytes left
+proto-deadline-next-20261013-02/native/kernel.log.gz,357,observation,text,[    1.430279] busybox (71) used greatest stack depth: 13808 bytes left
+proto-deadline-next-20261013-02/native/kernel.log.gz,358,observation,text,[    1.450240] control (73) used greatest stack depth: 13680 bytes left
+proto-deadline-next-20261013-02:artifact-counts,0,json,regular_files,98
+proto-deadline-next-20261013-02:artifact-counts,0,json,member_bytes,3138031
+proto-deadline-next-20261013-02:artifact-counts,0,json,extensions..gz,98

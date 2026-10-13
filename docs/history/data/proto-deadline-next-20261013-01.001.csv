@@ -1,0 +1,410 @@
+member,line_in_preview,record,key,value
+proto-deadline-next-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-deadline-next-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-deadline-next-20261013-01/work/shape"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-deadline-next-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-deadline-next-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/sources/deadline-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/0.o""], ""rc"": -6}"
+proto-deadline-next-20261013-01/codegen-0.log.gz,1,json_log_field,rc,-6
+proto-deadline-next-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-deadline-next-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-deadline-next-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-deadline-next-20261013-01/codegen-0.log.gz,2,observation,text,<inline asm>:100:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,5,observation,text,<inline asm>:100:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,8,observation,text,<inline asm>:100:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,11,observation,text,<inline asm>:100:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,14,observation,text,<inline asm>:100:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,17,observation,text,<inline asm>:110:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,20,observation,text,<inline asm>:110:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,23,observation,text,<inline asm>:110:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,26,observation,text,<inline asm>:110:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,29,observation,text,<inline asm>:110:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,32,observation,text,<inline asm>:120:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,35,observation,text,<inline asm>:120:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,38,observation,text,<inline asm>:120:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,41,observation,text,<inline asm>:120:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,44,observation,text,<inline asm>:120:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,47,observation,text,<inline asm>:130:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,50,observation,text,<inline asm>:130:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,53,observation,text,<inline asm>:130:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,56,observation,text,<inline asm>:130:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,59,observation,text,<inline asm>:130:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,62,observation,text,<inline asm>:140:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,65,observation,text,<inline asm>:140:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,68,observation,text,<inline asm>:140:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,71,observation,text,<inline asm>:140:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,74,observation,text,<inline asm>:140:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,77,observation,text,<inline asm>:150:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,80,observation,text,<inline asm>:150:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,83,observation,text,<inline asm>:150:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,86,observation,text,<inline asm>:150:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,89,observation,text,<inline asm>:150:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,92,observation,text,<inline asm>:160:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,95,observation,text,<inline asm>:160:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,98,observation,text,<inline asm>:160:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,101,observation,text,<inline asm>:160:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,104,observation,text,<inline asm>:160:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,107,observation,text,<inline asm>:170:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,110,observation,text,<inline asm>:170:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,113,observation,text,<inline asm>:170:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,116,observation,text,<inline asm>:170:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,119,observation,text,<inline asm>:170:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,122,observation,text,<inline asm>:180:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,125,observation,text,<inline asm>:180:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,128,observation,text,<inline asm>:180:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,131,observation,text,<inline asm>:180:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,134,observation,text,<inline asm>:180:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,137,observation,text,<inline asm>:190:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,140,observation,text,<inline asm>:190:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,143,observation,text,<inline asm>:190:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,146,observation,text,<inline asm>:190:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,149,observation,text,<inline asm>:190:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,152,observation,text,<inline asm>:200:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,155,observation,text,<inline asm>:200:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,158,observation,text,<inline asm>:200:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,161,observation,text,<inline asm>:200:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,164,observation,text,<inline asm>:200:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,167,observation,text,<inline asm>:210:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,170,observation,text,<inline asm>:210:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,173,observation,text,<inline asm>:210:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,176,observation,text,<inline asm>:210:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,179,observation,text,<inline asm>:210:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,182,observation,text,<inline asm>:220:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,185,observation,text,<inline asm>:220:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,188,observation,text,<inline asm>:220:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,191,observation,text,<inline asm>:220:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,194,observation,text,<inline asm>:220:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,197,observation,text,<inline asm>:230:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,200,observation,text,<inline asm>:230:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,203,observation,text,<inline asm>:230:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,206,observation,text,<inline asm>:230:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,209,observation,text,<inline asm>:230:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,212,observation,text,<inline asm>:240:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,215,observation,text,<inline asm>:240:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,218,observation,text,<inline asm>:240:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,221,observation,text,<inline asm>:240:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,224,observation,text,<inline asm>:240:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,227,observation,text,<inline asm>:250:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,230,observation,text,<inline asm>:250:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,233,observation,text,<inline asm>:250:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,236,observation,text,<inline asm>:250:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,239,observation,text,<inline asm>:250:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,242,observation,text,<inline asm>:260:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,245,observation,text,<inline asm>:260:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,248,observation,text,<inline asm>:260:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,251,observation,text,<inline asm>:260:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,254,observation,text,<inline asm>:260:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,257,observation,text,<inline asm>:270:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,260,observation,text,<inline asm>:270:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,263,observation,text,<inline asm>:270:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,266,observation,text,<inline asm>:270:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,269,observation,text,<inline asm>:270:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,272,observation,text,<inline asm>:280:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,275,observation,text,<inline asm>:280:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,278,observation,text,<inline asm>:280:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,281,observation,text,<inline asm>:280:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,284,observation,text,<inline asm>:280:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,287,observation,text,<inline asm>:290:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,290,observation,text,<inline asm>:290:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,293,observation,text,<inline asm>:290:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,296,observation,text,<inline asm>:290:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,299,observation,text,<inline asm>:290:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,302,observation,text,<inline asm>:300:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,305,observation,text,<inline asm>:300:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,308,observation,text,<inline asm>:300:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,311,observation,text,<inline asm>:300:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,314,observation,text,<inline asm>:300:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,317,observation,text,<inline asm>:310:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,320,observation,text,<inline asm>:310:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,323,observation,text,<inline asm>:310:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,326,observation,text,<inline asm>:310:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,329,observation,text,<inline asm>:310:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,332,observation,text,<inline asm>:320:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,335,observation,text,<inline asm>:320:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,338,observation,text,<inline asm>:320:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,341,observation,text,<inline asm>:320:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,344,observation,text,<inline asm>:320:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,347,observation,text,<inline asm>:330:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,350,observation,text,<inline asm>:330:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,353,observation,text,<inline asm>:330:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,356,observation,text,<inline asm>:330:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,359,observation,text,<inline asm>:330:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,362,observation,text,<inline asm>:340:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,365,observation,text,<inline asm>:340:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,368,observation,text,<inline asm>:340:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,371,observation,text,<inline asm>:340:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,374,observation,text,<inline asm>:340:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,377,observation,text,<inline asm>:350:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,380,observation,text,<inline asm>:350:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,383,observation,text,<inline asm>:350:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,386,observation,text,<inline asm>:350:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,389,observation,text,<inline asm>:350:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,392,observation,text,<inline asm>:360:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,395,observation,text,<inline asm>:360:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,398,observation,text,<inline asm>:360:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,401,observation,text,<inline asm>:360:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,404,observation,text,<inline asm>:360:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,407,observation,text,<inline asm>:400:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,410,observation,text,<inline asm>:400:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,413,observation,text,<inline asm>:400:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,416,observation,text,<inline asm>:400:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,419,observation,text,<inline asm>:400:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,422,observation,text,<inline asm>:420:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,425,observation,text,<inline asm>:420:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,428,observation,text,<inline asm>:420:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,431,observation,text,<inline asm>:420:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,434,observation,text,<inline asm>:420:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,437,observation,text,<inline asm>:430:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,440,observation,text,<inline asm>:430:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,443,observation,text,<inline asm>:430:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,446,observation,text,<inline asm>:430:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,449,observation,text,<inline asm>:430:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,452,observation,text,<inline asm>:452:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,455,observation,text,<inline asm>:452:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,458,observation,text,<inline asm>:452:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,461,observation,text,<inline asm>:452:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,464,observation,text,<inline asm>:452:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,467,observation,text,<inline asm>:482:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,470,observation,text,<inline asm>:482:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,473,observation,text,<inline asm>:482:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,476,observation,text,<inline asm>:482:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,479,observation,text,<inline asm>:482:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,482,observation,text,<inline asm>:492:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,485,observation,text,<inline asm>:492:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,488,observation,text,<inline asm>:492:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,491,observation,text,<inline asm>:492:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,494,observation,text,<inline asm>:492:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,497,observation,text,<inline asm>:1368:2: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,500,observation,text,<inline asm>:1370:2: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,503,observation,text,<inline asm>:1379:2: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,506,observation,text,<inline asm>:1379:8: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,509,observation,text,<inline asm>:1379:13: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,512,observation,text,<inline asm>:1379:18: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,515,observation,text,<inline asm>:1379:23: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,518,observation,text,<inline asm>:1380:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,521,observation,text,<inline asm>:1387:2: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,524,observation,text,<inline asm>:1388:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,527,observation,text,<inline asm>:1428:2: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,530,observation,text,<inline asm>:1428:7: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,533,observation,text,<inline asm>:1441:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,536,observation,text,<inline asm>:1441:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,539,observation,text,<inline asm>:1441:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,542,observation,text,<inline asm>:1441:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,545,observation,text,<inline asm>:1441:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,548,observation,text,<inline asm>:1756:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,551,observation,text,<inline asm>:1756:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,554,observation,text,<inline asm>:1756:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,557,observation,text,<inline asm>:1756:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,560,observation,text,<inline asm>:1756:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,563,observation,text,<inline asm>:1766:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,566,observation,text,<inline asm>:1766:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,569,observation,text,<inline asm>:1766:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,572,observation,text,<inline asm>:1766:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,575,observation,text,<inline asm>:1766:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,578,observation,text,<inline asm>:1776:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,581,observation,text,<inline asm>:1776:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,584,observation,text,<inline asm>:1776:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,587,observation,text,<inline asm>:1776:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,590,observation,text,<inline asm>:1776:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,593,observation,text,<inline asm>:1786:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,596,observation,text,<inline asm>:1786:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,599,observation,text,<inline asm>:1786:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,602,observation,text,<inline asm>:1786:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,605,observation,text,<inline asm>:1786:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,608,observation,text,<inline asm>:1796:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,611,observation,text,<inline asm>:1796:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,614,observation,text,<inline asm>:1796:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,617,observation,text,<inline asm>:1796:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,620,observation,text,<inline asm>:1796:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,623,observation,text,<inline asm>:1806:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,626,observation,text,<inline asm>:1806:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,629,observation,text,<inline asm>:1806:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,632,observation,text,<inline asm>:1806:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,635,observation,text,<inline asm>:1806:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,638,observation,text,<inline asm>:1816:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,641,observation,text,<inline asm>:1816:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,644,observation,text,<inline asm>:1816:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,647,observation,text,<inline asm>:1816:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,650,observation,text,<inline asm>:1816:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,653,observation,text,<inline asm>:1826:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,656,observation,text,<inline asm>:1826:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,659,observation,text,<inline asm>:1826:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,662,observation,text,<inline asm>:1826:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,665,observation,text,<inline asm>:1826:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,668,observation,text,<inline asm>:1836:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,671,observation,text,<inline asm>:1836:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,674,observation,text,<inline asm>:1836:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,677,observation,text,<inline asm>:1836:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,680,observation,text,<inline asm>:1836:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,683,observation,text,<inline asm>:1846:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,686,observation,text,<inline asm>:1846:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,689,observation,text,<inline asm>:1846:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,692,observation,text,<inline asm>:1846:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,695,observation,text,<inline asm>:1846:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,698,observation,text,<inline asm>:1856:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,701,observation,text,<inline asm>:1856:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,704,observation,text,<inline asm>:1856:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,707,observation,text,<inline asm>:1856:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,710,observation,text,<inline asm>:1856:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,713,observation,text,<inline asm>:1866:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,716,observation,text,<inline asm>:1866:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,719,observation,text,<inline asm>:1866:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,722,observation,text,<inline asm>:1866:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,725,observation,text,<inline asm>:1866:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,728,observation,text,<inline asm>:1876:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,731,observation,text,<inline asm>:1876:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,734,observation,text,<inline asm>:1876:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,737,observation,text,<inline asm>:1876:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,740,observation,text,<inline asm>:1876:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,743,observation,text,<inline asm>:1886:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,746,observation,text,<inline asm>:1886:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,749,observation,text,<inline asm>:1886:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,752,observation,text,<inline asm>:1886:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,755,observation,text,<inline asm>:1886:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,758,observation,text,<inline asm>:1896:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,761,observation,text,<inline asm>:1896:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,764,observation,text,<inline asm>:1896:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,767,observation,text,<inline asm>:1896:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,770,observation,text,<inline asm>:1896:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,773,observation,text,<inline asm>:1934:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,776,observation,text,<inline asm>:1935:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,779,observation,text,<inline asm>:1936:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,782,observation,text,<inline asm>:1937:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,785,observation,text,<inline asm>:1938:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,788,observation,text,<inline asm>:1941:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,791,observation,text,<inline asm>:1942:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,794,observation,text,<inline asm>:1943:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,797,observation,text,<inline asm>:1944:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,800,observation,text,<inline asm>:1951:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,803,observation,text,<inline asm>:1952:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,806,observation,text,<inline asm>:1953:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,809,observation,text,<inline asm>:1954:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,812,observation,text,<inline asm>:1955:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,815,observation,text,<inline asm>:1956:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,818,observation,text,<inline asm>:1957:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,821,observation,text,<inline asm>:1958:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,824,observation,text,<inline asm>:1959:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,827,observation,text,<inline asm>:1960:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,830,observation,text,<inline asm>:6468:1: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,833,observation,text,<inline asm>:6468:6: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,836,observation,text,<inline asm>:6468:12: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,839,observation,text,<inline asm>:6468:17: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,842,observation,text,<inline asm>:6468:22: error: invalid register/token name
+proto-deadline-next-20261013-01/codegen-0.log.gz,845,observation,text,LLVM ERROR: unable to write nop sequence of 1 bytes
+proto-deadline-next-20261013-01/codegen-0.log.gz,848,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -stack-size-section -filetype=obj /workspaces/repository/results/proto-deadline-next-20261013-01/work/0.bc -o /workspaces/repository/results/proto-deadline-next-20261013-01/work/0.o
+proto-deadline-next-20261013-01/codegen-0.log.gz,848,field,mtriple,bpf
+proto-deadline-next-20261013-01/codegen-0.log.gz,848,field,mcpu,v3
+proto-deadline-next-20261013-01/codegen-0.log.gz,848,field,filetype,obj
+proto-deadline-next-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-deadline-next-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-deadline-next-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/source-ir.log.gz,1453,observation,text,"module asm "".lto_discard __probestub_x86_fpu_after_save, __probestub_x86_fpu_before_save, __probestub_x86_fpu_copy_dst, __probestub_x86_fpu_dropped, __probestub_x86_fpu_regs_activated, __probestub_x86_fpu_regs_deactivated, __probestub_x86_fpu_xstate_check_failed, __traceiter_x86_fpu_after_save, __traceiter_x86_fpu_before_save, __traceiter_x86_fpu_copy_dst, __traceiter_x86_fpu_dropped, __traceiter_x86_fpu_regs_activated, __traceiter_x86_fpu_regs_deactivated, __traceiter_x86_fpu_xstate_check_failed, __tracepoint_x86_fpu_after_save, __tracepoint_x86_fpu_before_save, __tracepoint_x86_fpu_copy_dst, __tracepoint_x86_fpu_dropped, __tracepoint_x86_fpu_regs_activated, __tracepoint_x86_fpu_regs_deactivated, __tracepoint_x86_fpu_xstate_check_failed, irq_fpu_usable, kernel_fpu_begin_mask, kernel_fpu_end"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1564,observation,text,"module asm ""\09.long \09__tracepoint_x86_fpu_xstate_check_failed - .\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1567,observation,text,"module asm ""\09 .quad __probestub_x86_fpu_xstate_check_failed"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1572,observation,text,"module asm "".globl __SCT__tp_func_x86_fpu_xstate_check_failed\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1573,observation,text,"module asm ""__SCT__tp_func_x86_fpu_xstate_check_failed:\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1575,observation,text,"module asm "".byte 0xe9; .long __traceiter_x86_fpu_xstate_check_failed - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1577,observation,text,"module asm "".type __SCT__tp_func_x86_fpu_xstate_check_failed, @function\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,1578,observation,text,"module asm "".size __SCT__tp_func_x86_fpu_xstate_check_failed, . - __SCT__tp_func_x86_fpu_xstate_check_failed """
+proto-deadline-next-20261013-01/source-ir.log.gz,2158,observation,text,"module asm "".lto_discard __initstub__kmod_panic__364_221_kernel_panic_sysctls_init7, __initstub__kmod_panic__366_249_kernel_panic_sysfs_init7, __initstub__kmod_panic__378_898_alloc_taint_buf2, add_taint, nmi_panic, panic, panic_blink, panic_in_progress, panic_notifier_list, panic_on_other_cpu, panic_on_this_cpu, panic_reset, panic_timeout, panic_try_start, test_taint, vpanic"""
+proto-deadline-next-20261013-01/source-ir.log.gz,2177,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_panic: ; .asciz \22\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad panic ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,4680,observation,text,"module asm "".lto_discard __initstub__kmod_tree__719_4615_rcu_spawn_gp_kthreadearly, __initstub__kmod_tree__724_50_init_rcu_stall_sysctl4, __initstub__kmod_tree__726_70_kernel_rcu_stall_sysfs_init7, __initstub__kmod_tree__740_159_check_cpu_stall_initearly, __initstub__kmod_tree__840_1121_rcu_sysrq_initearly, call_rcu, cond_synchronize_rcu, cond_synchronize_rcu_expedited, cond_synchronize_rcu_expedited_full, cond_synchronize_rcu_full, get_completed_synchronize_rcu_full, get_state_synchronize_rcu, get_state_synchronize_rcu_full, poll_state_synchronize_rcu, poll_state_synchronize_rcu_full, rcu_all_qs, rcu_barrier, rcu_check_boost_fail, rcu_exp_batches_completed, rcu_exp_jiffies_till_stall_check, rcu_force_quiescent_state, rcu_fwd_progress_check, rcu_get_gp_kthreads_prio, rcu_get_gp_seq, rcu_get_gpwrap_count, rcu_gp_set_torture_wait, rcu_gp_slow_register, rcu_gp_slow_unregister, rcu_is_watching, rcu_jiffies_till_stall_check, rcu_momentary_eqs, rcu_note_context_switch, rcu_read_unlock_strict, rcu_scheduler_active, rcu_set_gpwrap_lag, rcutorture_format_gp_seqs, rcutorture_gather_gp_seqs, rcutorture_get_gp_data, show_rcu_gp_kthreads, start_poll_synchronize_rcu, start_poll_synchronize_rcu_expedited, start_poll_synchronize_rcu_expedited_full, start_poll_synchronize_rcu_full, synchronize_rcu, synchronize_rcu_expedited"""
+proto-deadline-next-20261013-01/source-ir.log.gz,4726,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_rcu_check_boost_fail: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad rcu_check_boost_fail ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6467,observation,text,"module asm "".lto_discard __SCK__tp_func_xdp_bulk_tx, __SCK__tp_func_xdp_exception, __bpf_call_base, __initstub__kmod_core__548_1103_bpf_jit_charge_init0, __initstub__kmod_core__565_3442_bpf_global_ma_init7, __probestub_bpf_xdp_link_attach_failed, __probestub_mem_connect, __probestub_mem_disconnect, __probestub_xdp_bulk_tx, __probestub_xdp_cpumap_enqueue, __probestub_xdp_cpumap_kthread, __probestub_xdp_devmap_xmit, __probestub_xdp_exception, __probestub_xdp_redirect, __probestub_xdp_redirect_err, __traceiter_bpf_xdp_link_attach_failed, __traceiter_mem_connect, __traceiter_mem_disconnect, __traceiter_xdp_bulk_tx, __traceiter_xdp_cpumap_enqueue, __traceiter_xdp_cpumap_kthread, __traceiter_xdp_devmap_xmit, __traceiter_xdp_exception, __traceiter_xdp_redirect, __traceiter_xdp_redirect_err, __tracepoint_bpf_xdp_link_attach_failed, __tracepoint_mem_connect, __tracepoint_mem_disconnect, __tracepoint_xdp_bulk_tx, __tracepoint_xdp_cpumap_enqueue, __tracepoint_xdp_cpumap_kthread, __tracepoint_xdp_devmap_xmit, __tracepoint_xdp_exception, __tracepoint_xdp_redirect, __tracepoint_xdp_redirect_err, bpf_empty_prog_array, bpf_event_output, bpf_prog_alloc, bpf_prog_free, bpf_prog_select_runtime, bpf_stats_enabled_key"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6657,observation,text,"module asm ""\09.long \09__tracepoint_bpf_xdp_link_attach_failed - .\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6660,observation,text,"module asm ""\09 .quad __probestub_bpf_xdp_link_attach_failed"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6665,observation,text,"module asm "".globl __SCT__tp_func_bpf_xdp_link_attach_failed\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6666,observation,text,"module asm ""__SCT__tp_func_bpf_xdp_link_attach_failed:\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6668,observation,text,"module asm "".byte 0xe9; .long __traceiter_bpf_xdp_link_attach_failed - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6670,observation,text,"module asm "".type __SCT__tp_func_bpf_xdp_link_attach_failed, @function\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,6671,observation,text,"module asm "".size __SCT__tp_func_bpf_xdp_link_attach_failed, . - __SCT__tp_func_bpf_xdp_link_attach_failed """
+proto-deadline-next-20261013-01/source-ir.log.gz,8926,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result__537186 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8927,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result__537186, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8928,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result__537186, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8929,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result__537186:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,8934,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8935,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8936,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_pointer_result__538187, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8937,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_pointer_result__538187:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,8942,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result_pair__539188 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8943,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result_pair__539188, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8944,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result_pair__539188, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8945,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result_pair__539188:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,8953,observation,text,"module asm "".local ebpfos_result_service_ids;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8954,observation,text,"module asm ""ebpfos_result_service_ids:;                                      """
+proto-deadline-next-20261013-01/source-ir.log.gz,8957,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result__540192 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8958,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result__540192, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8959,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result__540192, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8960,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result__540192:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,8964,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8965,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8966,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_pointer_result__541193, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8967,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_pointer_result__541193:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,8971,observation,text,"module asm "".local __BTF_ID__func__bpf_ebpfos_component_result_pair__542194 ;                          """
+proto-deadline-next-20261013-01/source-ir.log.gz,8972,observation,text,"module asm "".type  __BTF_ID__func__bpf_ebpfos_component_result_pair__542194, STT_OBJECT;               """
+proto-deadline-next-20261013-01/source-ir.log.gz,8973,observation,text,"module asm "".size  __BTF_ID__func__bpf_ebpfos_component_result_pair__542194, 4;                        """
+proto-deadline-next-20261013-01/source-ir.log.gz,8974,observation,text,"module asm ""__BTF_ID__func__bpf_ebpfos_component_result_pair__542194:                                     """
+proto-deadline-next-20261013-01/source-ir.log.gz,11368,observation,text,"module asm "".lto_discard __initstub__kmod_vmscan__730_7700_kswapd_init6, __probestub_mm_shrink_slab_end, __probestub_mm_shrink_slab_start, __probestub_mm_vmscan_direct_reclaim_begin, __probestub_mm_vmscan_direct_reclaim_end, __probestub_mm_vmscan_kswapd_clear_hopeless, __probestub_mm_vmscan_kswapd_reclaim_fail, __probestub_mm_vmscan_kswapd_sleep, __probestub_mm_vmscan_kswapd_wake, __probestub_mm_vmscan_lru_isolate, __probestub_mm_vmscan_lru_shrink_active, __probestub_mm_vmscan_lru_shrink_inactive, __probestub_mm_vmscan_node_reclaim_begin, __probestub_mm_vmscan_node_reclaim_end, __probestub_mm_vmscan_reclaim_pages, __probestub_mm_vmscan_throttled, __probestub_mm_vmscan_wakeup_kswapd, __probestub_mm_vmscan_write_folio, __traceiter_mm_shrink_slab_end, __traceiter_mm_shrink_slab_start, __traceiter_mm_vmscan_direct_reclaim_begin, __traceiter_mm_vmscan_direct_reclaim_end, __traceiter_mm_vmscan_kswapd_clear_hopeless, __traceiter_mm_vmscan_kswapd_reclaim_fail, __traceiter_mm_vmscan_kswapd_sleep, __traceiter_mm_vmscan_kswapd_wake, __traceiter_mm_vmscan_lru_isolate, __traceiter_mm_vmscan_lru_shrink_active, __traceiter_mm_vmscan_lru_shrink_inactive, __traceiter_mm_vmscan_node_reclaim_begin, __traceiter_mm_vmscan_node_reclaim_end, __traceiter_mm_vmscan_reclaim_pages, __traceiter_mm_vmscan_throttled, __traceiter_mm_vmscan_wakeup_kswapd, __traceiter_mm_vmscan_write_folio, __tracepoint_mm_shrink_slab_end, __tracepoint_mm_shrink_slab_start, __tracepoint_mm_vmscan_direct_reclaim_begin, __tracepoint_mm_vmscan_direct_reclaim_end, __tracepoint_mm_vmscan_kswapd_clear_hopeless, __tracepoint_mm_vmscan_kswapd_reclaim_fail, __tracepoint_mm_vmscan_kswapd_sleep, __tracepoint_mm_vmscan_kswapd_wake, __tracepoint_mm_vmscan_lru_isolate, __tracepoint_mm_vmscan_lru_shrink_active, __tracepoint_mm_vmscan_lru_shrink_inactive, __tracepoint_mm_vmscan_node_reclaim_begin, __tracepoint_mm_vmscan_node_reclaim_end, __tracepoint_mm_vmscan_reclaim_pages, __tracepoint_mm_vmscan_throttled, __tracepoint_mm_vmscan_wakeup_kswapd, __tracepoint_mm_vmscan_write_folio, check_move_unevictable_folios"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11641,observation,text,"module asm ""\09.long \09__tracepoint_mm_vmscan_kswapd_reclaim_fail - .\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11644,observation,text,"module asm ""\09 .quad __probestub_mm_vmscan_kswapd_reclaim_fail"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11649,observation,text,"module asm "".globl __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11650,observation,text,"module asm ""__SCT__tp_func_mm_vmscan_kswapd_reclaim_fail:\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11652,observation,text,"module asm "".byte 0xe9; .long __traceiter_mm_vmscan_kswapd_reclaim_fail - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11654,observation,text,"module asm "".type __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail, @function\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11655,observation,text,"module asm "".size __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail, . - __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail """
+proto-deadline-next-20261013-01/source-ir.log.gz,11787,observation,text,"module asm "".lto_discard __initstub__kmod_percpu__565_3388_percpu_enable_async4, __probestub_percpu_alloc_percpu, __probestub_percpu_alloc_percpu_fail, __probestub_percpu_create_chunk, __probestub_percpu_destroy_chunk, __probestub_percpu_free_percpu, __traceiter_percpu_alloc_percpu, __traceiter_percpu_alloc_percpu_fail, __traceiter_percpu_create_chunk, __traceiter_percpu_destroy_chunk, __traceiter_percpu_free_percpu, __tracepoint_percpu_alloc_percpu, __tracepoint_percpu_alloc_percpu_fail, __tracepoint_percpu_create_chunk, __tracepoint_percpu_destroy_chunk, __tracepoint_percpu_free_percpu, free_percpu, pcpu_alloc_noprof"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11826,observation,text,"module asm ""\09.long \09__tracepoint_percpu_alloc_percpu_fail - .\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11829,observation,text,"module asm ""\09 .quad __probestub_percpu_alloc_percpu_fail"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11834,observation,text,"module asm "".globl __SCT__tp_func_percpu_alloc_percpu_fail\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11835,observation,text,"module asm ""__SCT__tp_func_percpu_alloc_percpu_fail:\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11837,observation,text,"module asm "".byte 0xe9; .long __traceiter_percpu_alloc_percpu_fail - (. + 4)\09\09\09\09\09\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11839,observation,text,"module asm "".type __SCT__tp_func_percpu_alloc_percpu_fail, @function\09"""
+proto-deadline-next-20261013-01/source-ir.log.gz,11840,observation,text,"module asm "".size __SCT__tp_func_percpu_alloc_percpu_fail, . - __SCT__tp_func_percpu_alloc_percpu_fail """
+proto-deadline-next-20261013-01/source-ir.log.gz,13010,observation,text,"module asm "".lto_discard iget_failed, is_bad_inode, make_bad_inode"""
+proto-deadline-next-20261013-01/source-ir.log.gz,13013,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_iget_failed: ; .asciz \22\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad iget_failed ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,14471,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_ZSTD_isError: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad ZSTD_isError ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,14677,observation,text,"module asm "".lto_discard acpi_check_dsm, acpi_dev_found, acpi_dev_get_first_match_dev, acpi_dev_get_next_match_dev, acpi_dev_present, acpi_dev_uid_to_integer, acpi_device_dep, acpi_evaluate_dsm, acpi_evaluate_integer, acpi_evaluate_ost, acpi_evaluate_reference, acpi_evaluate_reg, acpi_evaluation_failure_warn, acpi_execute_simple_method, acpi_extract_package, acpi_get_local_address, acpi_get_local_u64_address, acpi_get_physical_device_location, acpi_get_subsystem_id, acpi_handle_list_equal, acpi_handle_list_free, acpi_handle_list_replace, acpi_handle_printk, acpi_has_method, acpi_match_platform_list, acpi_reduced_hardware, acpi_video_backlight_string"""
+proto-deadline-next-20261013-01/source-ir.log.gz,14691,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_acpi_evaluation_failure_warn: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad acpi_evaluation_failure_warn ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,15013,observation,text,"module asm "".lto_discard acpi_active_trip_temp, acpi_critical_trip_temp, acpi_hot_trip_temp, acpi_passive_trip_temp, thermal_acpi_active_trip_temp, thermal_acpi_critical_trip_temp, thermal_acpi_hot_trip_temp, thermal_acpi_passive_trip_temp"""
+proto-deadline-next-20261013-01/source-ir.log.gz,15015,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_acpi_passive_trip_temp: ; .asciz \22GPL\22 ; .ascii \22ACPI_THERMAL\22 \22\\0\22 ; .balign 8 ; .quad acpi_passive_trip_temp ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,15019,observation,text,"module asm "".section \22.export_symbol\22,\22a\22 ; __export_symbol_thermal_acpi_passive_trip_temp: ; .asciz \22GPL\22 ; .ascii \22\22 \22\\0\22 ; .balign 8 ; .quad thermal_acpi_passive_trip_temp ; .previous"""
+proto-deadline-next-20261013-01/source-ir.log.gz,16791,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-deadline-next-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/sources/deadline-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-deadline-next-20261013-01/work/shape""], ""rc"": 0}"
+proto-deadline-next-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-deadline-next-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-deadline-next-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-deadline-next-20261013-01/work/sources/deadline-next-verified-steps/shape.cpp:3:
+proto-deadline-next-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-deadline-next-20261013-01/work/sources/deadline-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-deadline-next-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.function,pick_next_pushable_dl_task
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.verifier_class,loop_bound
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.verifier_message,infinite loop detected at insn 49
+proto-deadline-next-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-deadline-next-20261013-01/selection.json.gz,0,json,blocker.callee,pick_next_pushable_dl_task
+proto-deadline-next-20261013-01/selection.json.gz,0,json,blocker.functions,838
+proto-deadline-next-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-deadline-next-20261013-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-deadline-next-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-deadline-next-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-deadline-next-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-deadline-next-20261013-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/deadline-next-verified-steps/run.py"", line 36, in main"
+proto-deadline-next-20261013-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/deadline-next-verified-steps/run.py"", line 10, in command"
+proto-deadline-next-20261013-01/failure.log.gz,7,observation,text,RuntimeError: codegen-0: 22: error: invalid register/token name
+proto-deadline-next-20261013-01/failure.log.gz,10,observation,text,LLVM ERROR: unable to write nop sequence of 1 bytes
+proto-deadline-next-20261013-01/failure.log.gz,13,observation,text,0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -stack-size-section -filetype=obj /workspaces/repository/results/proto-deadline-next-20261013-01/work/0.bc -o /workspaces/repository/results/proto-deadline-next-20261013-01/work/0.o
+proto-deadline-next-20261013-01/failure.log.gz,13,field,mtriple,bpf
+proto-deadline-next-20261013-01/failure.log.gz,13,field,mcpu,v3
+proto-deadline-next-20261013-01/failure.log.gz,13,field,filetype,obj
+proto-deadline-next-20261013-01:artifact-counts,0,json,regular_files,19
+proto-deadline-next-20261013-01:artifact-counts,0,json,member_bytes,625490
+proto-deadline-next-20261013-01:artifact-counts,0,json,extensions..gz,19
