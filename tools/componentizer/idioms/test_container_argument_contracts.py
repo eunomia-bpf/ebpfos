@@ -37,6 +37,7 @@ word *read_return_member(struct node *a) {
 word *read_return_unknown(struct node *a) {
  struct zero_owner *x=(void *)a;consume(x);return x->aggregate ? &x->aggregate : &x->member.key;
 }
+void late_region(struct node *a) {struct zero_owner *x=(void *)a;x->aggregate=x->member.key;}
 '''
 IMAGE=r'''
 typedef unsigned long word;
@@ -78,6 +79,23 @@ def main():
    run('repeat-instructions',['llvm-diff-18',bc,again])
   states[name]=dict(contracts=sorted(wanted),original_source_instructions_preserved=True)
  run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
+ # A prepared enclosing view is not a proof that its stronger nominal
+ # precondition is still needed after instruction lowering/inlining.
+ prepared=run('prepared-ir',['llvm-dis-18',a.out/'prepared/linked.bc','-o','-'])
+ zero=next(l for l in prepared.splitlines() if l.startswith('define ') and '@zero(' in l)
+ view=re.search(r'!ebpfos.container.arguments (!\d+)',zero).group(1)
+ first=re.search(r'^'+re.escape(view)+r' = !\{(!\d+)',prepared,re.M).group(1)
+ fresh=max(map(int,re.findall(r'^!(\d+) =',prepared,re.M)))+1
+ late=next(l for l in prepared.splitlines() if l.startswith('define ') and '@late_region(' in l)
+ revised=prepared.replace(late,late[:-1]+' !ebpfos.container.arguments !'+str(fresh)+' {')+'\n!'+str(fresh)+' = !{'+first+'}\n'
+ (a.out/'late-view.ll').write_text(revised)
+ env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'matching.o').resolve()))
+ run('late-view',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-types,verify',a.out/'late-view.ll','-o',a.out/'late-view.bc'],env)
+ late=run('late-view-ir',['llvm-dis-18',a.out/'late-view.bc','-o','-'])
+ header=next(l for l in late.splitlines() if l.startswith('define ') and '@late_region(' in l)
+ assert 'ebpfos.container.contract' not in header and 'ebpfos.enclosing.writer.extent' in header,header
+ header=next(l for l in late.splitlines() if l.startswith('define ') and '@zero(' in l)
+ assert 'ebpfos.container.contract' in header,header
  run('extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--out',a.out/'units'])
  import csv
  rows=list(csv.DictReader((a.out/'units/functions-0.tsv').open(),delimiter='\t'))
@@ -92,6 +110,6 @@ def main():
  declaration=run('reader-declaration-ir',['llvm-dis-18',a.out/'reader-declaration.bc','-o','-'])
  header=next(l for l in declaration.splitlines() if l.startswith('declare ') and '@read_parent(' in l)
  assert 'ebpfos.read.graph' in header and 'ebpfos.container.contract' not in header,header
- summary=dict(extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0','read_return_member'],retained_obligations=['mixed:arg1','read_unknown','escape_parent','read_return_unknown'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
+ summary=dict(late_writer_region_rechecked=True,late_unknown_call_retains_contract=True,extracted_declaration_contract=True,extracted_reader_profile=True,images=states,closed_readers=['read_parent','read_through_call','mixed:arg0','read_return_member'],retained_obligations=['mixed:arg1','read_unknown','escape_parent','read_return_unknown'],negative_views=['bad_offset','dynamic_offset','standalone'],repeat_verified=True,kvm_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

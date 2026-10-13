@@ -42,3 +42,15 @@ bodies close five further earlier reader proofs; the refcount writer retains
 its obligation. A ten-root/twelve-callee source check and 2,048 separate-native
 pairs pass, with no original admission claim. Returned bits grant no pointer
 capability; bare escaping views and writes remain outside this selection.
+
+The [late-writer repair/CSV](../../experiments/v-verifier/LATE-ENCLOSING-WRITERS-20261013.md)
+finds the remaining selection trap: whole-image preparation sees an unresolved
+atomic use and marks a nominal container view, but existing instruction binding
+later closes the bounded writer graph. Re-check that proof at type selection;
+the refcount writer establishes 504 bytes and keeps unchanged instructions.
+Declarations without bodies retain the prepared obligation. A generic atomic
+family needs the actual native field types: a same-width `word` typedef did not
+match native `unsigned long`, so its first matching differential did not exercise
+baseline nominal selection. Corrected source selects the old contract only on
+baseline; 2,048 separate-native pairs match and the 40-byte map caller rejects.
+Raw retains both source versions, initial comparison and final verdicts.

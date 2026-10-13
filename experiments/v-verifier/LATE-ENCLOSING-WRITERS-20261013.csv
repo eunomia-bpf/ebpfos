@@ -1,0 +1,37 @@
+kind,item,value,raw_member
+rule,late enclosing writer selection,scoped source contract; admission pending,typed-root.log
+wk_baseline,internal_container_klist_get,caller rejected; body not checked,results/wk-20261013T025513Z/per-function.jsonl.gz
+source,early writer extent,0,early.csv
+source,late writer extent,504,late.csv
+source,baseline nominal contracts,1,baseline-root.log
+source,candidate nominal contracts,0,typed-root.log
+source,candidate memory bytes,504,typed-root.ll
+source,original instructions unchanged,true,root-instructions.log
+source,matching family instructions unchanged,true,matching-control-instructions.log
+differential,paired cases,2048,differential-matching-logs/comparison.json
+differential,differences,0,differential-matching-logs/comparison.json
+differential,distinct results,2048,differential-matching-logs/comparison.json
+verifier,safe globals,8,differential-matching-logs/stock-verifier.log
+verifier,processed instructions,560,differential-matching-logs/stock-verifier.log
+verifier,unchanged instruction limit,1000000,differential-matching-logs/stock-verifier.log
+negative,baseline caller,offset 0 required; zero BPF execution,negative-baseline-logs/stock-verifier.log
+negative,baseline processed,68,negative-baseline-logs/stock-verifier.log
+negative,40-byte map caller,48 bytes required; zero BPF execution,negative-short-map-logs/stock-verifier.log
+negative,short-map processed,67,negative-short-map-logs/stock-verifier.log
+diagnostic,stack offset caller,"admitted; 64 intentional variant pairs, 63 differences; no negative credit",negative-short-logs/comparison.json
+diagnostic,initial family,"2048 pairs, 0 differences; typedef did not match native nominal type",differential-logs/comparison.json
+diagnostic,initial comparison,unrelated reader lowering differed; corrected matching family instructions equal,control-instructions.log
+diagnostic,MC without operation bindings,XADD32rm unmapped,lift-root.log
+diagnostic,unexported scoped root,root absent; no source credit,lift-final.log
+host,late writer rechecked,true,controls/summary.json
+host,unknown call retains nominal contract,true,controls/summary.json
+host,extracted declaration retains contract,true,controls/summary.json
+host,default reader returned modes unchanged,true,unchanged-modes.json
+identity,frozen baseline,d7f1eb9c328dceb6c87a8538c6eed7b14f90b535,baseline.sha
+identity,L1 image,11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2,differential-matching-logs/comparison.json
+identity,native image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-matching-logs/comparison.json
+identity,types.so,5bb065af0a53a6114c4a4cfd6df5098a0e593d49820fb061864f36cfebfe4ede,types.so
+identity,types-baseline.so,cd686cdfe9a72ebbc181166d4af1f4dcdb4d2dfba7556a06d3a9831b14c80a34,types-baseline.so
+identity,assembly.so,f706062809b8fd5206cef49d74ec7adc4f570f3eb4e85342a83d3e233dbe898d,assembly.so
+identity,kop-bindings.so,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569,kop-bindings.so
+identity,subprograms.so,d420cdebd0d2bb246562e4e3786c030f9581ecff3c809b11d19059c6f5793e2b,subprograms.so

@@ -112,6 +112,12 @@ inline unsigned describeContainerArguments(llvm::Module &module,ImageTypes &type
     DenseMap<unsigned,ContainerArgument> views;
     for(Argument &argument:function.args()) {
       auto view=containerArgument(argument);
+      // Preparation can precede instruction lowering. A decoded operation
+      // may now close the existing bounded writer proof; keep its checked
+      // memory ABI instead of adding a stronger nominal precondition. A
+      // declaration still carries its prepared contract, never a new proof.
+      if(view && !function.isDeclaration() &&
+          writableEnclosingRecordExtent(argument,scalarArgumentSource(argument)))continue;
       if(view && argument.getType()->isPointerTy() &&
           !argument.getType()->getPointerAddressSpace() && containerObject(types,*view))
         views.insert({argument.getArgNo()+1,*view});

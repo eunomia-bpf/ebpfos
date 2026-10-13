@@ -120,3 +120,12 @@ load as admission of a WK component body. Native permission controls and
 the original APIC caller continue to use the component context unchanged.
 
 The [October 13 scalar-contract check/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md) first rejects the original APIC caller at its diagnostic entry: a zero-initialized mutable map input still has an unknown verifier range. The generic entry now checks its volatile scalar against the actual emitted maximum and returns before an out-of-domain call. It changes no Linux body bytes and is never executed. Independent body verification uses the declared full domain; every real caller must independently satisfy that precondition. Raw initial and final caller checks remain in `results/sc-global-scalar-20261013/`.
+
+The [late-writer control/CSV](../../experiments/v-verifier/LATE-ENCLOSING-WRITERS-20261013.md)
+initially moved a 48-byte writer's caller eight bytes into a stack object. Stock
+checking admitted the call because initialized stack storage continued beyond
+that C object; the deliberate compiled variant differed from the valid native
+oracle in 63 of 64 cases. This is no short-object rejection and no source
+boundary proof. The corrected negative supplies a real 40-byte map value and
+rejects the required 48-byte range at the call, before execution. Both controls
+remain compressed under `results/v-late-enclosing-writers-20261013/`.

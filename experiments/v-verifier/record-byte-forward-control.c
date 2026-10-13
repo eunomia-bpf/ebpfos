@@ -1,6 +1,15 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_LATE_ATOMIC
+struct rb_node { unsigned long __rb_parent_color;struct rb_node *rb_right,*rb_left; };
+struct interval_tree_node { struct rb_node rb;unsigned long start,last,__subtree_last; };
+__attribute__((noinline)) word update_tree_counter(struct rb_node *node,word delta) {
+ struct interval_tree_node *tree=(void *)node;word old=delta;
+ asm volatile("lock xaddq %0,%1" : "+r"(old), "+m"(tree->__subtree_last) : : "memory","cc");
+ return old;
+}
+#endif
 #ifdef RECORD_CONTAINER_READ
 struct rb_node;
 struct rb_root { struct rb_node *rb_node; };
@@ -48,8 +57,9 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
-#ifdef RECORD_CONTAINER_READ
+#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC)
  word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
+#ifdef RECORD_CONTAINER_READ
  struct rb_root_cached cached;
  cached.rb_root.rb_node=(struct rb_node *)((a&255)+1);
  cached.rb_leftmost=(struct rb_node *)((b&255)+1);
@@ -58,6 +68,12 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
 #ifdef RECORD_RETURNED_READ
  struct rb_node **selected=read_selected_root(&cached.rb_root);
  result^=(word)*selected*8191;
+#endif
+#endif
+#ifdef RECORD_LATE_ATOMIC
+ struct interval_tree_node tree={0};tree.__subtree_last=a;
+ word old=update_tree_counter(&tree.rb,b);
+ result^=old^(tree.__subtree_last*65537);
 #endif
  return result;
 #else
