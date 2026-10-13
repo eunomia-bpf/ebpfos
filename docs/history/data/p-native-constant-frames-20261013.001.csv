@@ -1,0 +1,1227 @@
+member,line_in_preview,record,key,value
+p-native-constant-frames-20261013/compiled.guest.json.gz,0,json,complete,true
+p-native-constant-frames-20261013/compiled.guest.json.gz,0,json,returncode,0
+p-native-constant-frames-20261013/compiled.guest.json.gz,0,json,elapsed_seconds,7.535563821904361
+p-native-constant-frames-20261013/compiled.guest.json.gz,0,json,host_reclaimed,true
+p-native-constant-frames-20261013/compiled.guest.json.gz,0,json,source_admission_claim,false
+p-native-constant-frames-20261013/family-readback.log.gz,483,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !31, splitDebugInlining: false, nameTableKind: None)"
+p-native-constant-frames-20261013/family-readback.log.gz,538,observation,text,"!57 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-constant-frames-20261013/host-tests-complete.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,3,observation,text,native_inline_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,4,observation,text,native_inline_flags_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,5,observation,text,native_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,13,observation,text,native_inline_unused_result_preserves_complete_effect PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,28,observation,text,native_inline_scalar_argument_recovered_multiblock_unchanged PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,29,observation,text,native_inline_repeated_formal_must_have_one_actual_value PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,30,observation,text,native_inline_computational_scalar_frame_keeps_existing_lowering PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,31,observation,text,native_inline_constant_specialization_and_discarded_effect PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,32,observation,text,native_inline_discarded_result_must_have_nontrapping_suffix PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,33,observation,text,native_inline_constant_false_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,34,observation,text,native_inline_constant_changed_assembly_operand_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,35,observation,text,native_inline_constant_missing_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,36,observation,text,native_inline_constant_discarded_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,37,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,38,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,39,observation,text,configured_count_zero_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,40,observation,text,configured_count_negative_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,41,observation,text,configured_count_mismatched_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,42,observation,text,configured_count_overflow_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,43,observation,text,disabled_noop PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,44,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,44,field,positives,3
+p-native-constant-frames-20261013/host-tests-complete.log.gz,44,field,excluded,15
+p-native-constant-frames-20261013/host-tests-complete.log.gz,45,observation,text,static_call_schema PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,46,observation,text,renamed_mapping_existing_native_definition PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,47,observation,text,no_debug_input_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,48,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,49,observation,text,width_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,50,observation,text,space_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,51,observation,text,aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,52,observation,text,variadic_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,53,observation,text,callsite_abi_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,54,observation,text,native_initializer_pointer_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,55,observation,text,native_initializer_aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,56,observation,text,native_initializer_integer_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,57,observation,text,native_initializer_llvm.used_retention PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,58,observation,text,native_initializer_llvm.compiler.used_retention PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,59,observation,text,fastcc_width_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,60,observation,text,target_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,61,observation,text,fastcc_byval_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,62,observation,text,fastcc_inreg_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,63,observation,text,fastcc_address_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,64,observation,text,fastcc_musttail_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,65,observation,text,fastcc_call_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,66,observation,text,missing_tag_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,67,observation,text,missing_user_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,68,observation,text,sentinel_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,69,observation,text,missing_function_refusal PASS
+p-native-constant-frames-20261013/host-tests-complete.log.gz,70,observation,text,grammar_refusal PASS
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,.length,58
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].function,x86_perf_event_set_period
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].id,163
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].input_ir_hash,e160d8e982d4f79f72ac19a6748c3afb5a1e87e06a305bc2d5e1d9678e61077e
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[0].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].function,x86_pmu_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].id,206
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].input_ir_hash,f27fe4bdf8b5dd0352099c65bce8d1fb0f54897c4064840820dba6061f9e3664
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[1].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].function,perf_clear_dirty_counters
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].id,221
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].input_ir_hash,92c07e902d5cdbfaf99b01c8b4937162f34a3cbfa132d28609bba3f44dd2caeb
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[2].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].function,amd_pmu_v2_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].id,242
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].input_ir_hash,de4b0fa3e1e5d1b3d0b7be9e3751d2fe364af7e80fd03f437cc75881b1118458
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[3].instructions,18
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].function,amd_pmu_v2_handle_irq
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].id,244
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].input_ir_hash,364d82ee2de7772957c2d60b9a5b5cb881f412b98b897bd3af3faeaada2cc609
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[4].instructions,361
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].function,amd_pmu_v2_snapshot_branch_stack
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].id,249
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].input_ir_hash,7ceb13f8095fe2469bc715f38b1913c4c829d20a51218e0b1781e866dbee41c6
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[5].instructions,105
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].function,amd_pmu_disable_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].id,265
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].input_ir_hash,3fce85553ba8586d44a5e2fa5cad48417e76e528035c4af09889990efc1d4648
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[6].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].function,amd_pmu_cpu_starting
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].id,275
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].input_ir_hash,99f6a6a2eee5f22b2c4756022389ca95e851026f11d5e191cd0fd1a8cf1dbc5c
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[7].instructions,142
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].function,amd_pmu_lbr_reset
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].id,287
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].input_ir_hash,d432f1af0160f957ac39da29324c4b1a6bddca29808f1991893314772503d9b8
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[8].instructions,68
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].function,x86_pmu_amd_ibs_starting_cpu
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].id,298
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].input_ir_hash,f99563afafd4b57512a453a1d694039df700a8a5f4ecaeec49e8367b8305c06e
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[9].instructions,99
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].function,perf_ibs_start
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].id,306
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].input_ir_hash,6ee287a5542fea4402ae048e004f2e7a8fc6dd42b1cfcfd3c0356f777bbc5c3b
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[10].instructions,190
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].function,intel_pmu_save_and_restart
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].id,348
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].input_ir_hash,bc93c6d7c149621bc20898863fa9c295b8278879c7450bb26d184b67cd32e630
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[11].instructions,29
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].function,intel_pmu_nhm_enable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].id,354
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].input_ir_hash,050a4022de12d12b0a4500fab5999bb2c46f46f5dbf6dedb12ce6fda67ffd3b5
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[12].instructions,268
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].compiler_cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].compiler_diagnostic,opcode=RDPMC; effect instruction requires its lowering: RDPMC
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].compiler_message,error: unlowered x86 assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC in icl_update_topdown_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].compiler_stage,assembly-requirements
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].function,icl_update_topdown_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].id,373
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].input_ir_hash,793835623cf4ab1d7e9eb705364f31d5b276b224f37052017916dcedf62bc58a
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[13].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].function,icl_set_topdown_event_period
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].id,374
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].input_ir_hash,be00e313b0c5581395afd53e0bca825eaf0eb29194a31a02ba0de6d56889e679
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[14].instructions,77
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].function,intel_pmu_disable_event_ext
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].id,384
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].input_ir_hash,b5f987dec305e675ea7c0e0e237a3d1646c049638a63c61fe5a51d3fdf8a4a34
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[15].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].function,intel_pmu_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].id,389
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].input_ir_hash,17e2bae9c8011a8dd15e086c3e8df024b280dba7a8f0bb04bc5bcc790b535688
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[16].instructions,28
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].function,intel_pmu_snapshot_arch_branch_stack
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].id,390
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].input_ir_hash,c35c56a90656746bc862d2a25e175a9a530ea707c00aae7c1fbfcf7dc1de287c
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[17].instructions,43
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].function,intel_pmu_snapshot_branch_stack
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].id,391
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].input_ir_hash,65fedb7913a2ead0e08b48fc0be2e75797dba35a669340e3b75f2effd0cdf5fd
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[18].instructions,79
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].function,intel_pmu_handle_irq
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].id,461
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].input_ir_hash,2c8421be175769715c99cfb1af43e8f78f9443e7b85699c50e89d182a3a21c35
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[19].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].function,intel_pmu_disable_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].id,464
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].input_ir_hash,3df033af61ee3b40f1b51525a3d2aa9515a921d419c1055ac418f4cbec612837
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[20].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].function,intel_pmu_read_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].id,467
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].input_ir_hash,0a1b805a7e5b83303a24dc2a3772cf15023959106c0cc6471237e9e2f56d9551
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[21].instructions,129
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].function,x86_pmu_disable_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].id,485
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].input_ir_hash,579205bd332d4a89a3babf75e6cbff722367d319e2e58105a740d23295d83bf3
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[22].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].function,intel_pmu_pebs_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].id,549
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].input_ir_hash,a2ffd66998f7689ec025949c8b10c30cfc2c443eca35c1f950bf9a7d9b6706a6
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[23].instructions,21
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].function,intel_pmu_lbr_reset_32
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].id,579
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].input_ir_hash,0ffd65bc852f8c7dd4116a3132db86e112137321bcfae320e9e17018e9e726ac
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[24].instructions,26
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].function,intel_pmu_lbr_reset_64
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].id,580
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].input_ir_hash,3a5f121a02e36ccbf628b68bb822b93922dffd1719d44e391fc9842b5c3a69d0
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[25].instructions,59
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].function,intel_pmu_lbr_reset
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].id,581
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].input_ir_hash,22b8613994599193cd0bd4c726f4484634ebb67062eab1474eced6004c55f107
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[26].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].function,intel_pmu_lbr_restore
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].id,583
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].input_ir_hash,7ebe5c9aadd1fa9be95583bbe6db8a3bee3aba621d6635df57d9658538bf1bbe
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[27].instructions,282
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].function,intel_pmu_lbr_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].id,592
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].input_ir_hash,f97a74d39c4e0d004bc90976253531073d5993233e2efb1629dd4d9f0b74c4b0
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[28].instructions,64
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].function,pt_event_start
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].id,652
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].input_ir_hash,9715007d25a3a8710c546b995b86cd0ff3753f03e41f6fa5070d620db92438de
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[29].instructions,257
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].function,zhaoxin_pmu_disable_all
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].id,698
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].input_ir_hash,f838243beb37d979fa7bba2bd47d31b98bb902520e9a565242b9f019002959b4
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[30].instructions,15
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].function,zhaoxin_pmu_disable_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].id,701
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].input_ir_hash,d96f9e53cf009b5a52453a48fc357a37f3f9b0a7ee268b0b3977c7dd8869e811
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[31].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].compiler_cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].compiler_diagnostic,"opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].compiler_message,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].compiler_stage,assembly-requirements
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].function,__switch_to
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].id,744
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].input_ir_hash,6f4fbe9150eecfc381234c97056d0befcb3465fa79bc77c3cf80a18d3deb0aab
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[32].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].function,handle_xfd_event
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].id,809
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].input_ir_hash,06468e73e7446e423d98cb7b1d8ccc50b6a915e23c0252bde997b6fa05d5c746
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[33].instructions,2
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].function,mask_and_ack_8259A
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].id,1045
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].input_ir_hash,c8fef189fd8846ed5b9c101bf8114cc77ba73077df8715956be0cc2f36a23716
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[34].instructions,135
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].function,native_calibrate_cpu_early
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].id,1256
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].input_ir_hash,379947185da386cc43baa172fc42232279d4ed7fe5447a5057285e4374bdf700
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[35].instructions,218
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].function,cet_disable
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].id,1500
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].input_ir_hash,12ee7073c3b7ee4132dc196db195d2c288bc050d4d7edb6b83f36bd49430389c
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[36].instructions,1
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].compiler_cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].compiler_diagnostic,"opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].compiler_message,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3 in check_null_seg_clears_base at line 1695241"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].compiler_stage,assembly-requirements
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].function,check_null_seg_clears_base
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].id,1520
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].input_ir_hash,1e5dadd952fa50ab6587f87827021fb70d0fa64aeb82adaf0bea10783b9c758e
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[37].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].function,identify_cpu
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].id,1522
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].input_ir_hash,abe9d59e189ac8b4514df2a4fa94fe94c8ec5c27f2b99a94712de55b85f3e253
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[38].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].function,syscall_init
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].id,1524
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].input_ir_hash,a2790f38de9299192363554f3e877e0e2abd70b7659e0dbbd35c1c2173b0a65a
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[39].instructions,109
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].compiler_cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].compiler_diagnostic,"opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].compiler_message,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3 in cpu_init"
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].compiler_stage,assembly-requirements
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].function,cpu_init
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].id,1527
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].input_ir_hash,dff3a38756b3fee6b7d70d2862ef95b8031913a1e6880d0119952071d790f6a1
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[40].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].function,x86_amd_ssb_disable
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].id,1567
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].input_ir_hash,f65c88ef09fc9bc9463fa5a4fb67616b5bd75128a57ccf37e057d2e7d88f2967
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[41].instructions,49
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].function,init_ia32_feat_ctl
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].id,1692
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].input_ir_hash,3af8a2aa8296be3f58481375a7a6cc876195328b6f57e342ad50b543ac87cdb6
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[42].instructions,333
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].function,early_init_intel
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].id,1694
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].input_ir_hash,55f645193a3223ba6867888ce2cfff1ecc783e16f4132947f341c4ef4d3fb652
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[43].instructions,557
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].function,intel_collect_cpu_info
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].id,1745
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].input_ir_hash,c4e5c9d30a73a054ba02b3c22383b59a1440ac8f9267382ffe64f9256b0c0e43
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[44].instructions,38
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].function,__apply_microcode
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].id,1754
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].input_ir_hash,bb13fbfe4cb8b9215df2052e71bbf7a4e4c461c3b262e047020db4b2556ac771
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[45].instructions,65
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].function,native_play_dead
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].id,1948
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].input_ir_hash,997d746398fda2d1b09bb41c5e8a519e564e30fd55bb7400d7ce33d7071ded15
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[46].instructions,3
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].function,tsc_store_and_check_tsc_adjust
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].id,1954
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].input_ir_hash,529ef4cf9e89808ea92d15ba1e23ec9caa672daba004046c4febf910246ac631
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[47].instructions,262
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].function,lapic_timer_shutdown
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].id,2012
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].input_ir_hash,2ffc73adaa9f4830b8ababe6bbfd3be9d1fc5f14b06fb0f08f277d59137ae804
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[48].instructions,30
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].function,print_PIC
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].id,2102
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].input_ir_hash,32bdde90d048698e0488a94012823883b718dbc87b81ca1d8ea9f1b83773344a
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[49].instructions,58
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].function,l1d_flush_evaluate
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].id,2512
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].input_ir_hash,694c9f918a5b07f6fb862ad0c1caacaf4893a1e7de1157fcd7a832512f9fdbaa
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[50].instructions,40
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].function,vgacon_startup
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].id,15835
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].input_ir_hash,bec05ce4886c4bcecd04058c1b7db4e92d4cebf0c8681df14d20560e7e1a138f
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[51].instructions,857
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].function,vgacon_do_font_op
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].id,15855
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].input_ir_hash,e62dc2f9fab0db0527b12873c4e615bd33de2187c63b2f91a0498c5baf02f002
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[52].instructions,240
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].function,io_idle
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].id,17253
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].input_ir_hash,eb31f4ffe9bd6c049f075765a9e4f01ac4e108d703510bbd347ead32d2d31d6a
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[53].instructions,21
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].function,serial8250_config_port
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].id,18313
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].input_ir_hash,48cff76e1f5adf01d475f4417db989b6221bf4cd69225b1c1b4be27db6c69829
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[54].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].function,serial8250_do_shutdown
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].id,18325
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].input_ir_hash,e81f67c2a34cd2072a6eb77a5dda34fe2d7da07a9e4d77ac07c410845469e09a
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[55].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].compiled,false
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].compiler_diagnostic,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].compiler_stage,types
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].function,serial8250_do_startup
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].id,18326
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].input_ir_hash,56130be2f8beb5157ac088c7262d2fc04ec52f6160b018769b9fd1af7bc6700b
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[56].instructions,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].compiled,true
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].compiler_cause,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].compiler_diagnostic,null
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].compiler_message,
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].compiler_stage,compiled
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].function,mc146818_set_time
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].id,19615
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].input_ir_hash,d22681b9a730bee7583d3548a47009a5ee413d4c29cc1d8bedc5fd7adf24d0fd
+p-native-constant-frames-20261013/prior-scoped-wk.json.gz,0,json,[57].instructions,308
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,.length,6
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[0].label,family-source
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[0].argv.length,118
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[0].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[0].rc,0
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].label,family-control-import
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv.length,6
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/tmp/p-native-constant-frames-20261013/btf-types-control.so
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[3],/tmp/p-native-constant-frames-20261013/family.raw.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[4],-o
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].argv[5],/tmp/p-native-constant-frames-20261013/family.control.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[1].rc,0
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].label,family-candidate-import
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv.length,6
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[0],opt-18
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[1],-load-pass-plugin=/tmp/p-native-constant-frames-20261013/btf-types-candidate.so
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[2],"-passes=ebpfos-native-set,verify"
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[3],/tmp/p-native-constant-frames-20261013/family.raw.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[4],-o
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].argv[5],/tmp/p-native-constant-frames-20261013/family.candidate.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].cwd,/workspaces/repository
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[2].rc,0
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].label,family-readback
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].argv.length,4
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].argv[0],llvm-dis-18
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].argv[1],/tmp/p-native-constant-frames-20261013/family.candidate.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].argv[2],-o
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].argv[3],-
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].cwd,/workspaces/repository
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[3].rc,0
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].label,family-codegen
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv.length,7
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[0],llc-18
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[2],-mcpu=v3
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[3],-filetype=obj
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[4],/tmp/p-native-constant-frames-20261013/family.candidate.bc
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[5],-o
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].argv[6],/tmp/p-native-constant-frames-20261013/family.o
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[4].rc,0
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].label,oracle-module
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv.length,9
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[0],make
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[1],-s
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[2],-C
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[3],/var/tmp/sc-native-user-window-oracle/source
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[4],O=/var/tmp/sc-native-user-window-oracle/image
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[5],M=/tmp/p-native-constant-frames-20261013/module
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[6],KERNELRELEASE=7.1.8-00269-gb809cfaaf37b-dirty
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[7],-j2
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].argv[8],modules
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-native-constant-frames-20261013/family-commands.json.gz,0,json,[5].rc,0
+p-native-constant-frames-20261013/compiler-head.json.gz,0,json,head,6c52ef431db32cf4302092a46c1b61e3cf5d04e5
+p-native-constant-frames-20261013/compiler-head.json.gz,0,json,foreign_hunks_excluded,true
+p-native-constant-frames-20261013/published-check.json.gz,0,json,head,c4151c22b00e1aff134b82abe7d25b6001020943
+p-native-constant-frames-20261013/published-check.json.gz,0,json,cohort_identical,true
+p-native-constant-frames-20261013/published-check.json.gz,0,json,executed_family_object_identical,true
+p-native-constant-frames-20261013/published-check.json.gz,0,json,foreign_worktree_hunks_excluded,true
+p-native-constant-frames-20261013/host-tests.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+p-native-constant-frames-20261013/host-tests.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,3,observation,text,native_inline_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,4,observation,text,native_inline_flags_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,5,observation,text,native_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests.log.gz,21,observation,text,"AssertionError: ('missing_result_use', '')"
+p-native-constant-frames-20261013/attempts.json.gz,0,json,host_initial_failure,old unused-result refusal expectation; updated for preserved volatile effect
+p-native-constant-frames-20261013/attempts.json.gz,0,json,family_initial_failure,discarded scalar tail left original RDMSR assembly; exact non-trapping suffix support follows
+p-native-constant-frames-20261013/attempts.json.gz,0,json,guest_failures,0
+p-native-constant-frames-20261013/attempts.json.gz,0,json,full_batches_started,0
+p-native-constant-frames-20261013/attempts.json.gz,0,json,execution_object_sha256,813696f024f4364b44db63ff998d018a2a1bbf7d6c914399b769fa6fdf5b3427
+p-native-constant-frames-20261013/host-tests-final.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,3,observation,text,native_inline_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,4,observation,text,native_inline_flags_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,5,observation,text,native_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,13,observation,text,native_inline_unused_result_preserves_complete_effect PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,28,observation,text,native_inline_scalar_argument_recovered_multiblock_unchanged PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,29,observation,text,native_inline_repeated_formal_must_have_one_actual_value PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,30,observation,text,native_inline_computational_scalar_frame_keeps_existing_lowering PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,31,observation,text,native_inline_constant_specialization_and_discarded_effect PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,32,observation,text,native_inline_constant_false_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,33,observation,text,native_inline_constant_changed_assembly_operand_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,34,observation,text,native_inline_constant_missing_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,35,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,36,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,37,observation,text,configured_count_zero_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,38,observation,text,configured_count_negative_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,39,observation,text,configured_count_mismatched_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,40,observation,text,configured_count_overflow_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,41,observation,text,disabled_noop PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,42,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,42,field,positives,3
+p-native-constant-frames-20261013/host-tests-final.log.gz,42,field,excluded,15
+p-native-constant-frames-20261013/host-tests-final.log.gz,43,observation,text,static_call_schema PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,44,observation,text,renamed_mapping_existing_native_definition PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,45,observation,text,no_debug_input_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,46,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,47,observation,text,width_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,48,observation,text,space_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,49,observation,text,aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,50,observation,text,variadic_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,51,observation,text,callsite_abi_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,52,observation,text,native_initializer_pointer_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,53,observation,text,native_initializer_aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,54,observation,text,native_initializer_integer_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,55,observation,text,native_initializer_llvm.used_retention PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,56,observation,text,native_initializer_llvm.compiler.used_retention PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,57,observation,text,fastcc_width_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,58,observation,text,target_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,59,observation,text,fastcc_byval_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,60,observation,text,fastcc_inreg_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,61,observation,text,fastcc_address_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,62,observation,text,fastcc_musttail_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,63,observation,text,fastcc_call_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,64,observation,text,missing_tag_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,65,observation,text,missing_user_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,66,observation,text,sentinel_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,67,observation,text,missing_function_refusal PASS
+p-native-constant-frames-20261013/host-tests-final.log.gz,68,observation,text,grammar_refusal PASS
+p-native-constant-frames-20261013/pairs.json.gz,0,json,pairs,4096
+p-native-constant-frames-20261013/pairs.json.gz,0,json,mismatches,0
+p-native-constant-frames-20261013/pairs.json.gz,0,json,invalid_msr_reads,1024
+p-native-constant-frames-20261013/pairs.json.gz,0,json,constant_fault_writes,12288
+p-native-constant-frames-20261013/pairs.json.gz,0,json,discarded_fault_reads,4096
+p-native-constant-frames-20261013/pairs.json.gz,0,json,cpu_affinity,0
+p-native-constant-frames-20261013/pairs.json.gz,0,json,original_admission_measured,false
+p-native-constant-frames-20261013/changes.json.gz,0,json,changed_functions,58
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions.length,58
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[0].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[0].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[0].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[0].function,x86_perf_event_set_period
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[1].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[1].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[1].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[1].function,x86_pmu_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[2].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[2].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[2].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[2].function,perf_clear_dirty_counters
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[3].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[3].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[3].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[3].function,amd_pmu_v2_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[4].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[4].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[4].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[4].function,amd_pmu_v2_handle_irq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[5].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[5].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[5].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[5].function,amd_pmu_v2_snapshot_branch_stack
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[6].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[6].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[6].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[6].function,amd_pmu_disable_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[7].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[7].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[7].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[7].function,amd_pmu_cpu_starting
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[8].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[8].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[8].calls,3
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[8].function,amd_pmu_lbr_reset
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[9].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[9].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[9].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[9].function,x86_pmu_amd_ibs_starting_cpu
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[10].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[10].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[10].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[10].function,perf_ibs_start
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[11].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[11].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[11].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[11].function,intel_pmu_save_and_restart
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[12].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[12].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[12].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[12].function,intel_pmu_nhm_enable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[13].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[13].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[13].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[13].function,icl_update_topdown_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[14].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[14].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[14].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[14].function,icl_set_topdown_event_period
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[15].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[15].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[15].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[15].function,intel_pmu_disable_event_ext
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[16].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[16].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[16].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[16].function,intel_pmu_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[17].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[17].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[17].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[17].function,intel_pmu_snapshot_arch_branch_stack
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[18].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[18].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[18].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[18].function,intel_pmu_snapshot_branch_stack
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[19].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[19].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[19].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[19].function,intel_pmu_handle_irq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[20].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[20].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[20].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[20].function,intel_pmu_disable_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[21].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[21].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[21].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[21].function,intel_pmu_read_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[22].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[22].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[22].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[22].function,x86_pmu_disable_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[23].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[23].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[23].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[23].function,intel_pmu_pebs_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[24].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[24].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[24].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[24].function,intel_pmu_lbr_reset_32
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[25].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[25].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[25].calls,3
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[25].function,intel_pmu_lbr_reset_64
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[26].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[26].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[26].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[26].function,intel_pmu_lbr_reset
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[27].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[27].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[27].calls,3
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[27].function,intel_pmu_lbr_restore
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[28].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[28].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[28].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[28].function,intel_pmu_lbr_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[29].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[29].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[29].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[29].function,pt_event_start
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[30].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[30].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[30].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[30].function,zhaoxin_pmu_disable_all
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[31].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[31].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[31].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[31].function,zhaoxin_pmu_disable_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[32].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[32].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[32].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[32].function,__switch_to
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[33].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[33].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[33].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[33].function,handle_xfd_event
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[34].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[34].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[34].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[34].function,mask_and_ack_8259A
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[35].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[35].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[35].calls,8
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[35].function,native_calibrate_cpu_early
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[36].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[36].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[36].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[36].function,cet_disable
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[37].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[37].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[37].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[37].function,check_null_seg_clears_base
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[38].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[38].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[38].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[38].function,identify_cpu
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[39].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[39].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[39].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[39].function,syscall_init
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[40].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[40].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[40].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[40].function,cpu_init
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[41].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[41].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[41].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[41].function,x86_amd_ssb_disable
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[42].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[42].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[42].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[42].function,init_ia32_feat_ctl
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[43].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[43].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[43].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[43].function,early_init_intel
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[44].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[44].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[44].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[44].function,intel_collect_cpu_info
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[45].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[45].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[45].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[45].function,__apply_microcode
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[46].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[46].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[46].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[46].function,native_play_dead
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[47].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[47].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[47].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[47].function,tsc_store_and_check_tsc_adjust
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[48].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[48].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[48].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[48].function,lapic_timer_shutdown
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[49].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[49].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[49].calls,8
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[49].function,print_PIC
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[50].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[50].boundaries[0],__wrmsrq
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[50].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[50].function,l1d_flush_evaluate
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[51].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[51].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[51].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[51].function,vgacon_startup
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[52].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[52].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[52].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[52].function,vgacon_do_font_op
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[53].boundaries.length,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[53].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[53].boundaries[1],__inl
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[53].calls,2
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[53].function,io_idle
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[54].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[54].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[54].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[54].function,serial8250_config_port
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[55].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[55].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[55].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[55].function,serial8250_do_shutdown
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[56].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[56].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[56].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[56].function,serial8250_do_startup
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[57].boundaries.length,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[57].boundaries[0],__inb
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[57].calls,1
+p-native-constant-frames-20261013/changes.json.gz,0,json,functions[57].function,mc146818_set_time
+p-native-constant-frames-20261013/changes.json.gz,0,json,lost_native_call_counts,0
+p-native-constant-frames-20261013/changes.json.gz,0,json,new_calls,94
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv.length,16
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[2],-cpu
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[3],host
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[4],-smp
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[5],4
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[6],-m
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[7],1024
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[8],-kernel
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[10],-initrd
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[11],/tmp/p-native-constant-frames-20261013/oracle.initramfs.gz
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[12],-append
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[14],-nographic
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,argv[15],-no-reboot
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,inputs.execute,555432e7f879bee86179c263e17698d677c5733f374511084c3ccdd763c4a57e
+p-native-constant-frames-20261013/oracle.command.json.gz,0,json,inputs.oracle.ko,7e5433d946427648de516472d99c5958b6e7f2b5f22cd1991458a7f44f5d8ee0
+p-native-constant-frames-20261013/publication.json.gz,0,json,parent,7d12d679a487e94e17ad4e7b36128b624cf22604
+p-native-constant-frames-20261013/publication.json.gz,0,json,commit,465df5d422fb641bf68451efb96b402d159229e3
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs.length,10
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[0],tools/componentizer/native_set/test_native_set.py
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[1],tools/componentizer/native_set/user_window_caller.c
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[2],tools/componentizer/native_set/user_window_oracle.c
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[3],experiments/p-asm-files/STATUS.md
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[4],experiments/p-asm-files/constant-native-frames-20261013.md
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[5],experiments/p-asm-files/constant-native-frames-20261013.csv
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[6],experiments/p-asm-files/constant-native-frames-20261013-callers.csv
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[7],experiments/p-asm-files/constant-native-frames-20261013-pairs.csv
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[8],docs/lessons/bpf-call-abi.md
+p-native-constant-frames-20261013/publication.json.gz,0,json,pathspecs[9],tools/componentizer/btf_type_pass.cpp
+p-native-constant-frames-20261013/publication.json.gz,0,json,foreign_index_entries,preserved
+p-native-constant-frames-20261013/publication.json.gz,0,json,shared_compiler_hunks,preserved unstaged
+p-native-constant-frames-20261013/control-cohort.log.gz,124,repeated_observation,occurrences,2
+p-native-constant-frames-20261013/control-cohort.log.gz,124,repeated_observation,last_source_line,125
+p-native-constant-frames-20261013/control-cohort.log.gz,128,repeated_observation,occurrences,8
+p-native-constant-frames-20261013/control-cohort.log.gz,128,repeated_observation,last_source_line,135
+p-native-constant-frames-20261013/control-cohort.log.gz,259,repeated_observation,occurrences,8
+p-native-constant-frames-20261013/control-cohort.log.gz,259,repeated_observation,last_source_line,266
+p-native-constant-frames-20261013/control-cohort.log.gz,276,repeated_observation,occurrences,2
+p-native-constant-frames-20261013/control-cohort.log.gz,276,repeated_observation,last_source_line,277
+p-native-constant-frames-20261013/control-cohort.log.gz,124,observation,text,native inline __inb in mask_and_ack_8259A: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,128,observation,text,native inline __inb in native_calibrate_cpu_early: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,259,observation,text,native inline __inb in print_PIC: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,275,observation,text,native inline __inb in vgacon_startup: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,276,observation,text,native inline __inb in vgacon_do_font_op: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,278,observation,text,native inline __inb in io_idle: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,279,observation,text,native inline __inl in io_idle: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,281,observation,text,native inline __inb in serial8250_config_port: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,282,observation,text,native inline __inb in serial8250_do_shutdown: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,283,observation,text,native inline __inb in serial8250_do_startup: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/control-cohort.log.gz,284,observation,text,native inline __inb in mc146818_set_time: refused frame: inline scalar boundary has no external result use
+p-native-constant-frames-20261013/cohort-input.json.gz,0,json,input,results/p-native-scalar-frames-20261013/scope.bc.gz
+p-native-constant-frames-20261013/cohort-input.json.gz,0,json,selection,"NATIVE_INLINE_FUNCTION(__inb, __inb, 0)
+NATIVE_INLINE_FUNCTION(__inl, __inl, 0)
+NATIVE_INLINE_FUNCTION(__inw, __inw, 0)
+NATIVE_INLINE_FUNCTION(__loadsegment_fs, __loadsegment_fs, 0)
+NATIVE_INLINE_FUNCTION(__mwait, __mwait, 0)
+NATIVE_INLINE_FUNCTION(__mwaitx, __mwaitx, 0)
+NATIVE_INLINE_FUNCTION(__outb, __outb, 0)
+NATIVE_INLINE_FUNCTION(__outl, __outl, 0)
+NATIVE_INLINE_FUNCTION(__outw, __outw, 0)
+NATIVE_INLINE_FUNCTION(__rdmsr, __rdmsr, 0)
+NATIVE_INLINE_FUNCTION(__sti_mwait, __sti_mwait, 0)
+NATIVE_INLINE_FUNCTION(__wrmsrq, __wrmsrq, 0)
+NATIVE_INLINE_FUNCTION(native_write_cr2, native_write_cr2, 0)
+NATIVE_INLINE_FUNCTION(native_write_cr3, native_write_cr3, 0)
+NATIVE_INLINE_FUNCTION(wrpkru, wrpkru, 0)
+"
+p-native-constant-frames-20261013/cohort-input.json.gz,0,json,cohort_size,344
+p-native-constant-frames-20261013/cohort-input.json.gz,0,json,prior_wk,wk-20261013T025513Z
+p-native-constant-frames-20261013/cohort-input.json.gz,0,json,losses_in_call_counts,0
+p-native-constant-frames-20261013/oracle.guest.json.gz,0,json,complete,true
+p-native-constant-frames-20261013/oracle.guest.json.gz,0,json,returncode,0
+p-native-constant-frames-20261013/oracle.guest.json.gz,0,json,elapsed_seconds,3.2727013621479273
+p-native-constant-frames-20261013/oracle.guest.json.gz,0,json,host_reclaimed,false
+p-native-constant-frames-20261013/oracle.guest.json.gz,0,json,source_admission_claim,false
+p-native-constant-frames-20261013/host-tests-published.log.gz,1,observation,text,native_inline_exact_graph_source_identity_outer_body_relocation_noop_idempotence PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,2,observation,text,native_inline_opcode_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,3,observation,text,native_inline_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,4,observation,text,native_inline_flags_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,5,observation,text,native_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,6,observation,text,native_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,7,observation,text,native_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,8,observation,text,native_inline_source_type_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,9,observation,text,native_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,10,observation,text,native_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,11,observation,text,native_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,12,observation,text,native_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,13,observation,text,native_inline_unused_result_preserves_complete_effect PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,14,observation,text,native_inline_template_calling_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,15,observation,text,native_inline_mixed_module_restores_match_and_preserves_refused_frame PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,16,observation,text,native_inline_missing_template_unequal_names_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,17,observation,text,native_void_inline_exact_effects_outer_calls_btf_relocation_idempotence PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,18,observation,text,native_void_inline_assembly_tail_hint_is_not_a_C_tail_transfer PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,19,observation,text,native_void_inline_effect_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,20,observation,text,native_void_inline_memory_clobber_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,21,observation,text,native_void_inline_checksum_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,22,observation,text,native_void_inline_incomplete_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,23,observation,text,native_void_inline_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,24,observation,text,native_void_inline_foreign_instruction_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,25,observation,text,native_void_inline_split_frame_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,26,observation,text,native_void_inline_explicit_notail_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,27,observation,text,native_void_cloned_complete_blocks_preserve_caller_branch PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,28,observation,text,native_inline_scalar_argument_recovered_multiblock_unchanged PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,29,observation,text,native_inline_repeated_formal_must_have_one_actual_value PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,30,observation,text,native_inline_computational_scalar_frame_keeps_existing_lowering PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,31,observation,text,native_inline_constant_specialization_and_discarded_effect PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,32,observation,text,native_inline_discarded_result_must_have_nontrapping_suffix PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,33,observation,text,native_inline_unfolded_constant_graph_remains_supported PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,34,observation,text,native_inline_constant_false_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,35,observation,text,native_inline_constant_changed_assembly_operand_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,36,observation,text,native_inline_constant_missing_debug_constant_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,37,observation,text,native_inline_constant_discarded_intermediate_escape_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,38,observation,text,unchanged_scalar_forwarding_preserves_actual_parameter_bound PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,39,observation,text,imports_aliases_body_edges_bool_type_tag_relocations_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,40,observation,text,configured_count_zero_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,41,observation,text,configured_count_negative_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,42,observation,text,configured_count_mismatched_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,43,observation,text,configured_count_overflow_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,44,observation,text,disabled_noop PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,45,observation,text,forwarded_user_addresses positives=3 excluded=15 source_types_and_bodies_preserved PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,45,field,positives,3
+p-native-constant-frames-20261013/host-tests-published.log.gz,45,field,excluded,15
+p-native-constant-frames-20261013/host-tests-published.log.gz,46,observation,text,static_call_schema PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,47,observation,text,renamed_mapping_existing_native_definition PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,48,observation,text,no_debug_input_extern_btf PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,49,observation,text,fastcc_native_boundary_normalizes_only_callee_and_outgoing_call PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,50,observation,text,width_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,51,observation,text,space_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,52,observation,text,aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,53,observation,text,variadic_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,54,observation,text,callsite_abi_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,55,observation,text,native_initializer_pointer_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,56,observation,text,native_initializer_aggregate_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,57,observation,text,native_initializer_integer_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,58,observation,text,native_initializer_llvm.used_retention PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,59,observation,text,native_initializer_llvm.compiler.used_retention PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,60,observation,text,fastcc_width_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,61,observation,text,target_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,62,observation,text,fastcc_byval_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,63,observation,text,fastcc_inreg_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,64,observation,text,fastcc_address_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,65,observation,text,fastcc_musttail_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,66,observation,text,fastcc_call_convention_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,67,observation,text,missing_tag_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,68,observation,text,missing_user_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,69,observation,text,sentinel_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,70,observation,text,missing_function_refusal PASS
+p-native-constant-frames-20261013/host-tests-published.log.gz,71,observation,text,grammar_refusal PASS
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv.length,16
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[2],-cpu
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[3],host
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[4],-smp
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[5],4
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[6],-m
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[7],1024
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[8],-kernel
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-user-copy-20261013/image/arch/x86/boot/bzImage
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[10],-initrd
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[11],/tmp/p-native-constant-frames-20261013/compiled.initramfs.gz
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[12],-append
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[14],-nographic
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,argv[15],-no-reboot
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,image_sha256,1cebc902817833ff2a21f3c67377b87f5ee236dc9c539e70a147043d5905d7df
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,inputs.execute,555432e7f879bee86179c263e17698d677c5733f374511084c3ccdd763c4a57e
+p-native-constant-frames-20261013/compiled.command.json.gz,0,json,inputs.caller.o,813696f024f4364b44db63ff998d018a2a1bbf7d6c914399b769fa6fdf5b3427
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,rows,4096
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns.length,8
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[0],case
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[1],operation
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[2],count
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[3],offset
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[4],returned
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[5],guard_before
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[6],guard_after
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,columns[7],destination
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,malformed_rows,0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,header_recognized,true
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,preface.length,0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,schema_known,true
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,schema_source,named header
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,outcomes.length,0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,numeric.count.count,4096
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,numeric.count.min,0.0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,numeric.count.max,0.0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,numeric.count.sum,0.0
+p-native-constant-frames-20261013/oracle/cases.csv.gz,0,json,small_rows.length,0
+p-native-constant-frames-20261013/oracle/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+p-native-constant-frames-20261013/oracle/kernel.log.gz,349,observation,text,"[    0.492143] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-native-constant-frames-20261013/oracle/kernel.log.gz,356,observation,text,[    0.494098] busybox (72) used greatest stack depth: 13848 bytes left
+p-native-constant-frames-20261013/oracle/kernel.log.gz,357,observation,text,[    0.496817] busybox (74) used greatest stack depth: 13808 bytes left
+p-native-constant-frames-20261013/oracle/kernel.log.gz,359,observation,text,[    0.511052] unchecked MSR access error: WRMSR to 0xdeadbeef (tried to write 0x0000000000000000) at rIP: 0xffffffffc04001b7 (user_window_ioctl+0x1a7/0x290 [user_window_oracle])
+p-native-constant-frames-20261013/oracle/kernel.log.gz,374,observation,text,[    0.511534] unchecked MSR access error: RDMSR from 0xdeadbeef at rIP: 0xffffffffc04001ce (user_window_ioctl+0x1be/0x290 [user_window_oracle])
+p-native-constant-frames-20261013/oracle/kernel.log.gz,390,observation,text,[    0.740749] execute (78) used greatest stack depth: 13512 bytes left
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,rows,4096
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns.length,8
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[0],case
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[1],operation
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[2],count
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[3],offset
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[4],returned
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[5],guard_before
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[6],guard_after
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,columns[7],destination
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,malformed_rows,0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,header_recognized,true
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,preface.length,0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,schema_known,true
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,schema_source,named header
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,outcomes.length,0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,numeric.count.count,4096
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,numeric.count.min,0.0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,numeric.count.max,0.0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,numeric.count.sum,0.0
+p-native-constant-frames-20261013/compiled/cases.csv.gz,0,json,small_rows.length,0
+p-native-constant-frames-20261013/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-constant-frames-20261013/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-constant-frames-20261013/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-constant-frames-20261013/compiled/kernel.log.gz,186,observation,text,unchecked MSR access error: WRMSR to 0xdeadbeef (tried to write 0x0000000000000000) at rIP: 0xffffffff813a1270 (__wrmsrq+0x10/0x20)
+p-native-constant-frames-20261013/compiled/kernel.log.gz,199,observation,text,unchecked MSR access error: RDMSR from 0xdeadbeef at rIP: 0xffffffff813a1296 (__rdmsr+0x6/0x10)
+p-native-constant-frames-20261013:artifact-counts,0,json,regular_files,92
+p-native-constant-frames-20261013:artifact-counts,0,json,member_bytes,54275780
+p-native-constant-frames-20261013:artifact-counts,0,json,extensions..gz,92
