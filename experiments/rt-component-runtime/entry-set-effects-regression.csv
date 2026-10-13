@@ -1,0 +1,5 @@
+run,stream,rows,native_compiled_equal,previous_run,complete_stream_equal
+rt-entry-set-effects-regression-20261013-01,cases.csv,128,True,rt-entry-set-20261013-06,True
+rt-entry-set-effects-regression-20261013-01,sets.csv,34,True,rt-entry-set-20261013-06,True
+rt-entry-set-effects-regression-20261013-01,state.csv,42,True,rt-entry-set-20261013-06,True
+rt-entry-set-effects-regression-20261013-01,verdict.csv,1,True,rt-entry-set-20261013-06,True

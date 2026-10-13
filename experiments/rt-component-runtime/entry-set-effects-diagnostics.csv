@@ -1,0 +1,2 @@
+run,mode,control_rc,workload_rc,failures,compiled_guest,reason
+rt-entry-set-effects-unsafe-20261013-01,native,12,143,2,not run,expected negative controller exit triggered producer cleanup; corrected launch waits for BusyBox

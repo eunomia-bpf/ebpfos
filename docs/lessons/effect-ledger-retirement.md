@@ -254,3 +254,24 @@ predecessor creates an unknown handle. Using an actual known export as the wrong
 predecessor preserves the intended partial-apply refusal; the native failure
 and absence of a compiled run are retained separately.
 The design and frozen switching obligations retain the requirements.
+
+## Every loaded entry must outlive its registrations, October 13
+
+[RT's complete-entry journal differential](../../experiments/rt-component-runtime/entry-set-effects-analysis.md)
+publishes two distinct admitted program targets under one component version.
+Its no-registration retirement control deliberately omits the old interface's
+required external removal: both real descriptors close, but two export cells
+still name their cleared member references. Separate native/eBPF KVM reproduces
+the two residual-target failures; no stale target is invoked.
+
+The new compiled interface retains the set with its actual journal, removes
+registrations under the fresh entry writer, then makes the members closable.
+An unavailable current inverse preserves both descriptors and closed admission;
+close cannot bypass a published or partially applied journal. Eight partial
+publications reverse to the complete predecessor; eight old removals preserve
+new targets, and current removal clears both before either descriptor closes.
+Nine repeated inverses refuse EALREADY. The repaired pair matches 288 original
+Linux source calls and all 50 object/36 journal observations. Source objects and
+the unsafe/repaired manager are byte-identical. Actual source timer/work/callback
+registration pairs and producer discovery remain open; the journal owns runtime
+exports here. Design Safety and the frozen obligations remain the rule location.

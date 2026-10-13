@@ -1,40 +1,89 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "entry_set_fixture.h"
 #include <linux/errno.h>
+#ifdef RT_SET_EFFECTS
+#include "../../runtime/compiled/execution_writer.h"
+#endif
 struct rt_entry_set_data rt_entry_set_data;
 __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct rt_entry_set_request *request)
 {
  if(!request || request->index>1)return -EINVAL;
  struct rt_entry_set_data *data=&rt_entry_set_data;
- struct ebpfos_entry_set *set=request->active?&data->active:&data->loader.set;
+ struct ebpfos_entry_set *set=request->active?rt_set_active(data):rt_set_candidate(data);
+#ifdef RT_SET_EFFECTS
+ struct ebpfos_entry_set_registration *registration=request->active?&data->active_registration:&data->candidate_registration;
+#endif
  struct ebpfos_entry_set_member *member=request->active?&data->active_members[request->index]:&data->members[request->index];
  long long result=-EINVAL;
  switch(request->operation){
  case RT_SET_BEGIN:result=ebpfos_entry_set_begin(&data->loader,2);break;
  case RT_SET_LOAD:result=ebpfos_entry_set_load(&data->loader,member,&data->description,data->instructions,data->functions);break;
- case RT_SET_FINISH:result=ebpfos_entry_set_finish(set,request->expected);break;
+ case RT_SET_FINISH:
+  result=ebpfos_entry_set_finish(set,request->expected);
+#ifdef RT_SET_EFFECTS
+  if(!result){data->candidate_registration.set=*set;data->loader.set=(struct ebpfos_entry_set){0};}
+#endif
+  break;
  case RT_SET_SELECT:
   ebpfos_link_begin(&data->selection,&data->contract,1);
   result=ebpfos_link_consider(&data->selection,&data->contract,set->handle);
   if(!result)result=ebpfos_link_finish(&data->selection);break;
- case RT_SET_PUBLISH:result=ebpfos_entry_set_publish(set,&data->inventory,&data->binding,&data->scan,&data->selection);break;
+ case RT_SET_PUBLISH:
+#ifdef RT_SET_EFFECTS
+  if(set==&data->loader.set){result=set->error?set->error:-EAGAIN;break;}
+  result=ebpfos_entry_set_publish_effects(&data->domain,&data->scan,&data->selection,registration,&data->registry);break;
+#else
+  result=ebpfos_entry_set_publish(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,&data->selection);break;
+#endif
  case RT_SET_SAVE:
-  if(data->active.state || data->loader.set.state!=EBPFOS_SET_PUBLISHED){result=-EBUSY;break;}
-  data->active=data->loader.set;data->active_members[0]=data->members[0];data->active_members[1]=data->members[1];
+  if(rt_set_active(data)->state || rt_set_candidate(data)->state!=EBPFOS_SET_PUBLISHED){result=-EBUSY;break;}
+#ifdef RT_SET_EFFECTS
+  data->active_registration=data->candidate_registration;data->candidate_registration=(struct ebpfos_entry_set_registration){0};
+#else
+  data->active=data->loader.set;
+#endif
+  data->active_members[0]=data->members[0];data->active_members[1]=data->members[1];
   data->loader.set=(struct ebpfos_entry_set){0};data->members[0]=(struct ebpfos_entry_set_member){0};data->members[1]=(struct ebpfos_entry_set_member){0};result=0;break;
- case RT_SET_CLOSE:result=ebpfos_entry_set_close(set,member,request->expected);break;
- case RT_SET_CLEAR:result=ebpfos_entry_set_clear(set,request->expected);break;
- case RT_SET_GATE:result=ebpfos_execution_close(&data->inventory,&data->binding);break;
- case RT_SET_REOPEN:result=ebpfos_execution_reopen(&data->inventory,&data->binding,request->expected);break;
+ case RT_SET_CLOSE:
+#ifdef RT_SET_EFFECTS
+  if(!request->from && set!=&data->loader.set){result=ebpfos_entry_set_close_effects(registration,member,request->expected);break;}
+#endif
+  result=ebpfos_entry_set_close(set,member,request->expected);break;
+ case RT_SET_CLEAR:
+#ifdef RT_SET_EFFECTS
+  if(!request->from && set!=&data->loader.set){result=ebpfos_entry_set_clear_effects(registration,request->expected);break;}
+#endif
+  result=ebpfos_entry_set_clear(set,request->expected);break;
+ case RT_SET_GATE:result=ebpfos_execution_close(rt_set_inventory(data),rt_set_binding(data));break;
+ case RT_SET_REOPEN:result=ebpfos_execution_reopen(rt_set_inventory(data),rt_set_binding(data),request->expected);break;
  case RT_SET_SCAN:{
-  long long generation=ebpfos_execution_snapshot(&data->inventory);if(generation<0){result=generation;break;}
+  long long generation=ebpfos_execution_snapshot(rt_set_inventory(data));if(generation<0){result=generation;break;}
   result=request->expected?ebpfos_drain_begin(&data->scan,request->expected,2,generation):ebpfos_drain_begin_absent(&data->scan,2,generation);
   for(unsigned i=0;i<2 && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
-  if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(&data->inventory));break;
+  if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(rt_set_inventory(data)));break;
  }
- case RT_SET_RETIRE:result=ebpfos_entry_set_retire(set,&data->inventory,&data->binding,&data->scan,request->expected);break;
- case RT_SET_ENTER:result=ebpfos_execution_begin_bound(&data->inventory,&data->slots[request->index],&data->binding,EBPFOS_TASK_SEGMENT);break;
- case RT_SET_CHANGE:result=ebpfos_execution_change(&data->inventory,&data->slots[request->index],request->expected,request->from,request->to);break;
+ case RT_SET_RETIRE:
+#ifdef RT_SET_EFFECTS
+  result=ebpfos_entry_set_retire_effects(&data->domain,&data->scan,registration,&data->registry,request->expected);break;
+ case RT_SET_LEDGER_PREPARE:
+  result=ebpfos_effect_begin(&registration->ledger,set->handle,2);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&registration->ledger,&data->registry,i,
+   request->active?data->active_members[i].program.handle:data->members[i].program.handle);break;
+ case RT_SET_LEDGER_DAMAGE:registration->ledger.records[1].before.target^=1;result=0;break;
+ case RT_SET_REGISTRY_DAMAGE:data->registry.cells[1].target^=1;result=0;break;
+ case RT_SET_LEDGER_REPEAT:{
+  ebpfos_u64 generation;result=claim(rt_set_inventory(data),&generation);
+  if(!result){result=ebpfos_effect_remove(&registration->ledger,&data->registry);release(rt_set_inventory(data),generation);}break;
+ }
+ case RT_SET_RETIRE_RAW:
+  /* Diagnostic violation of the no-registration precondition. Capture stale
+   * targets after closing; never invoke them or reopen this absent binding. */
+  result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
+#else
+  result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
+#endif
+ case RT_SET_ENTER:result=ebpfos_execution_begin_bound(rt_set_inventory(data),&data->slots[request->index],rt_set_binding(data),EBPFOS_TASK_SEGMENT);break;
+ case RT_SET_CHANGE:result=ebpfos_execution_change(rt_set_inventory(data),&data->slots[request->index],request->expected,request->from,request->to);break;
  }
  data->result=result;return 0;
 }

@@ -613,3 +613,24 @@ python3 experiments/rt-component-runtime/run_load.py --data-arrivals --out resul
 
 `extract_entry_set.py` retains full state, program shapes, verifier failures,
 timings, regression comparisons and all five failed setup/diagnostic attempts.
+
+[Registrations before entry retirement](entry-set-effects-analysis.md) connects
+the complete loaded set to its actual retained effect journal. The control that
+omits journal removal leaves two targets after both descriptors close. The
+protected separate native/eBPF KVM pair matches 26 loads/closes, nine publications
+and 288 original Linux calls, with eight partial-publication reversals and nine
+journal removals. A failed current inverse retains both descriptors and closed
+admission; removing old journals preserves replacement targets. Both source
+objects and the unsafe/repaired manager are byte-identical. The preceding
+loading mode passes and all four complete streams match its pushed run.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --effects --out results/rt-entry-set-effects-NEW
+python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-remove --out results/rt-entry-set-effects-unsafe-NEW
+```
+
+The unsafe command completes both negative boots with expected residual-target
+failures. `extract_entry_set_effects.py` records the complete journals, program
+shapes, costs, regression and the first launch's producer cleanup failure. These
+are runtime export registrations; source callback/timer/work discovery and live
+BusyBox binding remain open.

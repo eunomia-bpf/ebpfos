@@ -333,3 +333,16 @@ compare two actual roots per accounting object in separate native/eBPF KVM,
 including real second-entry rejection and actual held old calls. Source calls
 remain direct. Complete entry/caller discovery, effect/layout integration and
 live BusyBox binding remain open; the preceding data-lifetime mode passes.
+
+`compiled/entry_set_effects.c` retains a complete loaded set with its actual
+registration journal. Typed publication applies all entry targets under the
+existing shared writer and reverses partial failure. Retirement removes that
+journal before making any member closable; inverse refusal preserves every
+descriptor and the closed current binding. Detached old removal preserves new
+registrations. Close and clear cannot bypass a published or partially applied
+journal. [Entry registration analysis/CSVs](../experiments/rt-component-runtime/entry-set-effects-analysis.md)
+compare real two-entry accounting objects in separate native/eBPF KVM, including
+eight partial-publication reversals, a retained failed inverse and nine removals.
+The no-registration retirement control leaves two stale exports after closing
+their references. The preceding loading mode passes. These are supplied runtime
+exports; source registration/producer discovery and live BusyBox binding stay open.

@@ -1,0 +1,13 @@
+run,mode,measure,samples,minimum,median,maximum,unit
+rt-entry-set-effects-20261013-01,native,failed_preparation_ns,8,4361031,17499925.5,21604440,ns
+rt-entry-set-effects-20261013-01,native,complete_preparation_ns,8,9836921,13521461.5,50201231,ns
+rt-entry-set-effects-20261013-01,native,publication_ns,8,820,840.0,22690,ns
+rt-entry-set-effects-20261013-01,native,closed_to_publication_ns,8,116766,190403.5,296017,ns
+rt-entry-set-effects-20261013-01,native,retirement_ns,8,55813,63443.0,80560,ns
+rt-entry-set-effects-20261013-01,native,ordinary_entry_ns,128,2880,7111.0,283320,ns
+rt-entry-set-effects-20261013-01,compiled,failed_preparation_ns,8,4030736,5613920.5,13551369,ns
+rt-entry-set-effects-20261013-01,compiled,complete_preparation_ns,8,5831034,6392556.0,14688023,ns
+rt-entry-set-effects-20261013-01,compiled,publication_ns,8,3691,3755.0,4490,ns
+rt-entry-set-effects-20261013-01,compiled,closed_to_publication_ns,8,220565,258111.0,455770,ns
+rt-entry-set-effects-20261013-01,compiled,retirement_ns,8,68671,80681.5,208105,ns
+rt-entry-set-effects-20261013-01,compiled,ordinary_entry_ns,128,14580,23145.5,1035722,ns

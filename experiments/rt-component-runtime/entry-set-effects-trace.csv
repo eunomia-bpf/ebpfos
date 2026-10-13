@@ -1,0 +1,7 @@
+run,mode,target,calls,busybox_calls,lost
+rt-entry-set-effects-unsafe-20261013-02,native,vm_stat_account,9461,9398,False
+rt-entry-set-effects-unsafe-20261013-02,compiled,vm_stat_account,10085,10018,False
+rt-entry-set-effects-20261013-01,native,vm_stat_account,9861,9798,False
+rt-entry-set-effects-20261013-01,compiled,vm_stat_account,11645,11578,False
+rt-entry-set-effects-regression-20261013-01,native,vm_stat_account,9781,9718,False
+rt-entry-set-effects-regression-20261013-01,compiled,vm_stat_account,11305,11238,False

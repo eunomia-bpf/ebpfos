@@ -1,0 +1,7 @@
+run,mode,control_rc,workload_rc,loaded_entries,closed_entries,rejected_second_entries,publications,source_calls,outer_calls,refusals,reused_failed_entry_fds,failures,partial_rollbacks,inverse_refusals,removed_journals,repeated_removals,target_checks,residual_targets
+rt-entry-set-effects-unsafe-20261013-02,native,12,0,26,26,8,9,288,144,88,8,2,8,1,8,8,137,2
+rt-entry-set-effects-unsafe-20261013-02,compiled,12,0,26,26,8,9,288,144,88,8,2,8,1,8,8,137,2
+rt-entry-set-effects-20261013-01,native,0,0,26,26,8,9,288,144,88,8,0,8,1,9,9,137,0
+rt-entry-set-effects-20261013-01,compiled,0,0,26,26,8,9,288,144,88,8,0,8,1,9,9,137,0
+rt-entry-set-effects-regression-20261013-01,native,0,0,26,26,8,9,288,144,88,8,0,,,,,,
+rt-entry-set-effects-regression-20261013-01,compiled,0,0,26,26,8,9,288,144,88,8,0,,,,,,

@@ -1,0 +1,4 @@
+object,unsafe_run,repaired_run,byte_identical,previous_run,previous_byte_identical
+manager.o,rt-entry-set-effects-unsafe-20261013-02,rt-entry-set-effects-20261013-01,True,,not compared
+component1.o,rt-entry-set-effects-unsafe-20261013-02,rt-entry-set-effects-20261013-01,True,rt-entry-set-20261013-06,True
+component2.o,rt-entry-set-effects-unsafe-20261013-02,rt-entry-set-effects-20261013-01,True,rt-entry-set-20261013-06,True
