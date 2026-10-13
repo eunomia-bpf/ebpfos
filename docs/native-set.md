@@ -68,6 +68,13 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[Checked user-store caller handoff/CSVs](../experiments/p-asm-files/native-user-write-20261013.md):
+all 192 declarations processed, 135 registered in image `7d62b346d571`,
+57 preparation failures. Four original checked macro boundaries add 14 native
+sites in six callers; two original bodies newly compile. Thirty caller controls,
+nine read-regression controls and one KVM registration boot pass; WK admission
+pending, no native-entry differential.
+
 [Self-IRET caller handoff/CSVs](../experiments/p-asm-files/native-iret-callers-20261013.md):
 all 188 declarations processed; 131 registered in image `1efb1060a403`, with
 57 preparation failures. Original `iret_to_self` uses the existing exact-frame
@@ -295,6 +302,10 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | `ebpfos_native_get_user_2` | Original checked `do_get_user_call` macro for 2-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
 | `ebpfos_native_get_user_4` | Original checked `do_get_user_call` macro for 4-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
 | `ebpfos_native_get_user_8` | Original checked `do_get_user_call` macro for 8-byte values, emitted as a C-callable status/sized-output boundary around the unchanged custom RAX/RDX `.S` entry; user address is opaque to eBPF; syscall/exec small-return frontier | P / SC |
+| `ebpfos_native_put_user_1` | Original checked `do_put_user_call` macro for 1-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
+| `ebpfos_native_put_user_2` | Original checked `do_put_user_call` macro for 2-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
+| `ebpfos_native_put_user_4` | Original checked `do_put_user_call` macro for 4-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
+| `ebpfos_native_put_user_8` | Original checked `do_put_user_call` macro for 8-byte values, retaining Linux range checks and fault status; C value/user-address boundary for compiled callers | P / SC |
 
 WK extends this table from its ranking, staying within the 200-function target.
 

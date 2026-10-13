@@ -7,7 +7,50 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/ADT/SmallPtrSet.h"
+#include <functional>
 namespace ebpfos::native_set {
+// The register macro exposes a C int through a tied pointer constraint.
+// Accept only observations of those defined low 32 bits, including SSA joins.
+inline bool status32Consumers(llvm::Value &status) {
+ using namespace llvm;
+ SmallPtrSet<Value *,16> visited;
+ std::function<bool(Value *)> integerUses=[&](Value *value) {
+  if (!visited.insert(value).second) return true;
+  for (User *use:value->users()) {
+   if (isa<DbgInfoIntrinsic>(use)) continue;
+   if (auto *truncate=dyn_cast<TruncInst>(use);truncate &&
+       truncate->getType()->getIntegerBitWidth()<=32) continue;
+   if (auto *mask=dyn_cast<BinaryOperator>(use);mask && mask->getOpcode()==Instruction::And) {
+    auto *constant=dyn_cast<ConstantInt>(mask->getOperand(0));
+    if (!constant) constant=dyn_cast<ConstantInt>(mask->getOperand(1));
+    if (constant && constant->getValue().getActiveBits()<=32) continue;
+   }
+   if ((isa<PHINode>(use) || isa<SelectInst>(use) || isa<FreezeInst>(use)) &&
+       integerUses(cast<Value>(use))) continue;
+   return false;
+  }
+  return true;
+ };
+ for (User *use:status.users()) {
+  if (isa<DbgInfoIntrinsic>(use)) continue;
+  if (auto *compare=dyn_cast<ICmpInst>(use);compare && compare->isEquality() &&
+      (isa<ConstantPointerNull>(compare->getOperand(0)) ||
+       isa<ConstantPointerNull>(compare->getOperand(1)))) continue;
+  auto *integer=dyn_cast<PtrToIntInst>(use);
+  if (!integer || (integer->getType()->getIntegerBitWidth()>32 && !integerUses(integer))) return false;
+ }
+ return true;
+}
+inline bool registerStatus32(llvm::CallInst &call) {
+ using namespace llvm;
+ for (User *use:call.users()) {
+  auto *field=dyn_cast<ExtractValueInst>(use);
+  if (!field || field->getNumIndices()!=1 || field->getIndices()[0]>1) return false;
+  if (field->getIndices()[0]==0 && !status32Consumers(*field)) return false;
+ }
+ return true;
+}
 inline unsigned bindUserReadResults(llvm::Module &module,const List &list) {
  using namespace llvm;
  SmallVector<CallInst *,16> calls;
@@ -34,36 +77,7 @@ inline unsigned bindUserReadResults(llvm::Module &module,const List &list) {
       !tuple->getElementType(0)->isPointerTy() ||
       tuple->getElementType(0)->getPointerAddressSpace()!=0 ||
       !tuple->getElementType(1)->isIntegerTy(width*8)) continue;
-  bool status32=true;
-  for (User *use:call->users()) {
-   auto *field=dyn_cast<ExtractValueInst>(use);
-   if (!field || field->getNumIndices()!=1 || field->getIndices()[0]>1) {status32=false;break;}
-   if (field->getIndices()[0]!=0) continue;
-   for (User *statusUse:field->users()) {
-    if (auto *compare=dyn_cast<ICmpInst>(statusUse)) {
-     if (compare->isEquality() && (isa<ConstantPointerNull>(compare->getOperand(0)) ||
-                                 isa<ConstantPointerNull>(compare->getOperand(1)))) continue;
-    }
-    auto *integer=dyn_cast<PtrToIntInst>(statusUse);
-    if (!integer) {status32=false;break;}
-    if (integer->getType()->getIntegerBitWidth()<=32) continue;
-    for (User *integerUse:integer->users()) {
-     if (isa<DbgInfoIntrinsic>(integerUse)) continue;
-     if (auto *truncate=dyn_cast<TruncInst>(integerUse);truncate &&
-         truncate->getType()->getIntegerBitWidth()<=32) continue;
-     auto *mask=dyn_cast<BinaryOperator>(integerUse);
-     if (mask && mask->getOpcode()==Instruction::And) {
-      auto *constant=dyn_cast<ConstantInt>(mask->getOperand(0));
-      if (!constant) constant=dyn_cast<ConstantInt>(mask->getOperand(1));
-      if (constant && constant->getValue().getActiveBits()<=32) continue;
-     }
-     status32=false;break;
-    }
-    if (!status32) break;
-   }
-   if (!status32) break;
-  }
-  if (!status32) continue;
+  if (!registerStatus32(*call)) continue;
   std::string native="ebpfos_native_get_user_"+std::to_string(width);
   auto entry=list.sources.find(native);
   if (entry==list.sources.end() || entry->second!=native) continue;

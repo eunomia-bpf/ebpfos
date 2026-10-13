@@ -285,7 +285,8 @@ inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
 // leaf must be a stack read, every use of those leaves must be transport to
 // this one write, and every path between read and write must preserve RSP.
 // The proof is over IR values/CFG edges, not source assembly spellings.
-inline unsigned closeMergedStackIdentities(Function &function) {
+inline unsigned closeMergedStackIdentities(Function &function,
+    ArrayRef<CallInst *> sourceStackIdentities={}) {
   auto stack=isStackRegisterIntrinsic;
   using Path=std::vector<unsigned>;
   using State=std::pair<Value *,Path>;
@@ -387,6 +388,10 @@ inline unsigned closeMergedStackIdentities(Function &function) {
             auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
             if (assembly && assembly->getAsmString().empty() && call->arg_empty() &&
                 (assembly->getConstraintString().empty() || assembly->getConstraintString()=="~{memory}")) continue;
+            // A complete source-macro import may carry a per-call proof of
+            // its returning stack identity. The caller supplies only imports
+            // whose full frame/ABI was checked, never an arbitrary callee.
+            if (llvm::is_contained(sourceStackIdentities,call)) continue;
             auto *target=call->getCalledFunction();
             if (target && target->hasFnAttribute("ebpfos.asm.stack-identity") && target->hasFnAttribute(Attribute::AlwaysInline)) continue;
             return finish(false);

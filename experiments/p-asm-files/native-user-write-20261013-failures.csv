@@ -1,0 +1,58 @@
+function,status,reason
+__clear_user,failed,missing unique original FUNC prototype
+__mb,failed,missing unique original FUNC prototype
+__monitor,failed,missing unique original FUNC prototype
+__monitorx,failed,missing unique original FUNC prototype
+__next_mem_range,failed,more than five physical BPF arguments
+__next_mem_range_rev,failed,more than five physical BPF arguments
+__perf_event_stop,failed,void-pointer extent has no BTF contract
+__rmb,failed,missing unique original FUNC prototype
+__vfs_getxattr,failed,variable buffer/string extent has no BTF contract
+__vfs_removexattr,failed,variable buffer/string extent has no BTF contract
+__wake_up_common,failed,void-pointer extent has no BTF contract
+__wmb,failed,missing unique original FUNC prototype
+arch___change_bit,failed,missing unique original FUNC prototype
+arch___clear_bit,failed,missing unique original FUNC prototype
+arch___set_bit,failed,missing unique original FUNC prototype
+arch_clear_bit,failed,missing unique original FUNC prototype
+arch_get_random_longs,failed,missing unique original FUNC prototype
+arch_get_random_seed_longs,failed,missing unique original FUNC prototype
+arch_set_bit,failed,missing unique original FUNC prototype
+arch_test_and_clear_bit,failed,missing unique original FUNC prototype
+arch_test_and_set_bit,failed,missing unique original FUNC prototype
+blake2s_compress,failed,variable buffer/string extent has no BTF contract
+clflush,failed,missing unique original FUNC prototype
+clflushopt,failed,missing unique original FUNC prototype
+clwb,failed,missing unique original FUNC prototype
+copy_mc_enhanced_fast_string,failed,missing unique original FUNC prototype
+copy_page,failed,void-pointer extent has no BTF contract
+copy_to_nontemporal,failed,void-pointer extent has no BTF contract
+csum_partial_copy_generic,failed,void-pointer extent has no BTF contract
+event_triggers_call,failed,void-pointer extent has no BTF contract
+filter_match_preds,failed,void-pointer extent has no BTF contract
+fwnode_property_present,failed,variable buffer/string extent has no BTF contract
+fwnode_property_read_int_array,failed,variable buffer/string extent has no BTF contract
+insb,failed,missing unique original FUNC prototype
+insl,failed,missing unique original FUNC prototype
+insw,failed,missing unique original FUNC prototype
+kallsyms_lookup_names,failed,variable buffer/string extent has no BTF contract
+memcpy,failed,void-pointer extent has no BTF contract
+memmove,failed,void-pointer extent has no BTF contract
+memset,failed,void-pointer extent has no BTF contract
+memset16,failed,missing unique original FUNC prototype
+memset32,failed,missing unique original FUNC prototype
+memset64,failed,missing unique original FUNC prototype
+native_flush_tlb_global,failed,missing unique original FUNC prototype
+native_set_ldt,failed,missing unique original FUNC prototype
+outsb,failed,missing unique original FUNC prototype
+outsl,failed,missing unique original FUNC prototype
+outsw,failed,missing unique original FUNC prototype
+raw_copy_from_user,failed,missing unique original FUNC prototype
+rdmsr_safe_regs,failed,assembly pointer extent has no source contract
+sha256_blocks_avx,failed,variable buffer/string extent has no BTF contract
+sha256_blocks_avx2,failed,variable buffer/string extent has no BTF contract
+sha256_blocks_ni,failed,variable buffer/string extent has no BTF contract
+sha256_blocks_ssse3,failed,variable buffer/string extent has no BTF contract
+sha256_finup_2x_arch,failed,missing unique original FUNC prototype
+text_poke,failed,void-pointer extent has no BTF contract
+wrmsr_safe_regs,failed,assembly pointer extent has no source contract

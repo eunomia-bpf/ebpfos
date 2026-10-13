@@ -1,0 +1,35 @@
+scope,function_or_metric,before,after,detail,raw_evidence
+metric,declared,188,192,,selection.json.gz
+metric,registered,131,135,,registration/execution.log.gz
+metric,failed_preparation,57,57,,selection.json.gz
+metric,native_call_sites,16,30,,before-native-set.log.gz;after-native-set.log.gz
+metric,originals_compiled,0,2,,scoped-compile-results.json.gz
+metric,originals_newly_admitted,0,0,no caller KVM loads; WK admission pending,identity.json.gz
+metric,caller_controls,0,30,,controls.log.gz
+metric,read_regression_controls,0,9,,read-regression-controls.log.gz
+metric,KVM_registration_rc,,0,,registration/execution.rc.gz
+metric,guest_host_reclaimed,,True,,registration.guest.json.gz
+metric,image_sha256,,7d62b346d57102ae1f4ad13b56d8ac70af315c8e41c0734b9b04c87643d722ed,,identity.json.gz
+metric,kernel_commit,,f37bb9351a217bc92a5ea39d2672e6e2d32fdca7,,identity.json.gz
+compiler,__emulate_vsyscall,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __emulate_vsyscall at line 2149186901,scoped-compile-results.json.gz
+compiler,amd_ibs_init,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in amd_ibs_init at line 2158567797,scoped-compile-results.json.gz
+compiler,do_arch_prctl_64,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in do_arch_prctl_64,scoped-compile-results.json.gz
+compiler,flush_tlb_mm_range,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_mm_range at line 2157338617,scoped-compile-results.json.gz
+compiler,flush_tlb_kernel_range,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_kernel_range at line 2148362566,scoped-compile-results.json.gz
+compiler,arch_tlbbatch_flush,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in arch_tlbbatch_flush at line 2157404079,scoped-compile-results.json.gz
+compiler,copy_process,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_process,scoped-compile-results.json.gz
+compiler,kernel_clone,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kernel_clone,scoped-compile-results.json.gz
+compiler,__x64_sys_capget,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __x64_sys_capget,scoped-compile-results.json.gz
+compiler,bpf_uprobe_multi_link_fill_link_info,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in bpf_uprobe_multi_link_fill_link_info at line 2149309817,scoped-compile-results.json.gz
+compiler,bpf_task_fd_query_copy,assembly-requirements,compiled,,scoped-compile-results.json.gz
+compiler,__x64_sys_sendfile,assembly-requirements,compiled,,scoped-compile-results.json.gz
+compiler,kpage_read,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI in kpage_read,scoped-compile-results.json.gz
+compiler,tty_jobctrl_ioctl,assembly-requirements,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in tty_jobctrl_ioctl,scoped-compile-results.json.gz
+WK084455_source_reach,__emulate_vsyscall,15416,838,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+WK084455_source_reach,do_arch_prctl_64,15416,838,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+WK084455_source_reach,bpf_uprobe_multi_link_fill_link_info,13,0,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+WK084455_source_reach,bpf_task_fd_query_copy,12,0,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+WK084455_source_reach,kpage_read,5,0,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+WK084455_source_reach,__x64_sys_sendfile,1,0,overlapping source roots/trace membership; not admission predictions,source-ranking.json.gz
+remaining_callees,bpf_task_fd_query_copy,,"bpf_copy_to_user,strlen",ordinary eBPF dependencies retained,after-manifest.tsv.gz
+remaining_callees,__x64_sys_sendfile,,do_sendfile,ordinary eBPF dependencies retained,after-manifest.tsv.gz

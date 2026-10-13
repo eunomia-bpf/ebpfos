@@ -30,6 +30,7 @@
 #include "plan/koperation_result.h"
 #include "native_set/declarations.h"
 #include "native_set/register_results.h"
+#include "native_set/user_write_results.h"
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/initializer_references.h"
@@ -770,6 +771,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
     unsigned registerResults=ebpfos::native_set::bindUserReadResults(module,list);
+    unsigned userWrites=ebpfos::native_set::bindUserWriteResults(module,list);
     unsigned stockReads=ebpfos::native_set::importStockHelperReads(module,imagePath,types.image);
     unsigned inlineRefusals=0;
     unsigned inlineFrames=restoreNativeInlineFrames(module,types,list,inlineRefusals);
@@ -931,6 +933,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto *inventory=module.getOrInsertNamedMetadata("ebpfos.native.entries");
     auto *sourceCalls=module.getOrInsertNamedMetadata("ebpfos.native.source.calls");
     unsigned bodies=0,calls=0,nativeMemoryFree=0;
+    if(userWrites) outs()<<"{\"native_user_write_calls\":"<<userWrites<<"}\n";
     if(registerResults) outs()<<"{\"native_register_result_calls\":"<<registerResults<<"}\n";
     ebpfos::native_set::NativeAddressParameters addressParameters;
     ebpfos::native_set::ScalarBounds scalarBounds;

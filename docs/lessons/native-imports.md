@@ -171,3 +171,17 @@ imports before LTO, while its saved canonical inline frame remains unchanged.
 Registration is no retrospective repair of already-inlined source logic. Raw:
 `results/p-native-user-copy-20261013/`; the initial kernel-pointer diagnostic-label
 failure remains alongside its correct verifier refusal.
+
+## Returning native macro imports retain Clang stack hints, 2026-10-13
+
+The [checked user-store caller check/CSVs](../../experiments/p-asm-files/native-user-write-20261013.md)
+first removed the assembly CALL barrier but reached LLVM's “Named registers
+not implemented for this target”: a merged RSP write remained because the
+existing identity proof did not recognize the newly imported C call. Carry
+only the complete checked source macro's per-call stack identity into that
+same CFG/SSA proof; retain an intervening unproved call and all observed stack
+values. Thirty caller controls cover the binding and that refusal, and nine
+read-boundary controls still pass. Dead aggregate stack reads disappear in
+ordinary DCE after the write closes. Two original callers compile; their
+ordinary dependencies and WK admission remain open. Raw initial/final compiler
+logs and the owned registration boot: `results/p-native-user-write-20261013/`.

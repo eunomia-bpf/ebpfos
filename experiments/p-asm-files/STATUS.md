@@ -4,6 +4,13 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Checked user stores/CSVs](native-user-write-20261013.md): 14 additional native
+imports in six callers; `bpf_task_fd_query_copy` and `__x64_sys_sendfile` newly
+compile, zero original admissions measured. Thirty caller controls and nine
+read-regression controls pass. Bulk 192 declarations / 135 registered / 57
+failures; one bounded registration boot, no native-entry differentials.
+WK next-boundary image `7d62b346d571`; remaining ordinary dependencies stay open.
+
 [Self-IRET callers/CSVs](native-iret-callers-20261013.md): existing exact-frame
 import clears all seven PUSH compilation failures; original `do_sync_core`
 newly admits in scoped KVM. Two further native-only callers stop at an unsupported
