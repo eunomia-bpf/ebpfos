@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,original_admitted,original_admission_gain,new_operations
+will_become_orphaned_pgrp,wk-20261013T140427Z,841,loop_bound: infinite loop detected at insn #,0,0,0

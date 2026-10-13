@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,0,200,1000000,18,18,0,0,0,0,0,0,0,0,infinite loop detected at insn 28,results/proto-orphaned-group-20261013-02
+1,0,219,1153,1690672,120,9,1,1,307,1000000,22,22,1,0,2307,121251,0,16649,256,0,,results/proto-orphaned-group-20261013-02
+16,0,282,1438,1690672,120,9,1,1,361,1000000,30,30,1,1,2307,121251,0,1020,16,0,,results/proto-orphaned-group-20261013-02

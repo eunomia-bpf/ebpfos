@@ -1,0 +1,4 @@
+attempt,stage,result,raw
+inspection,scoped source/layout inspection,extraction succeeded; printed-signature lookup corrected; no KVM,results/proto-orphaned-group-inspect-20261013
+01,host controller build,inherited fixture fields after failed host edit; no KVM,results/proto-orphaned-group-20261013-01
+02,build and separate native/eBPF KVM,unsplit rejection; both finite forms admit and all comparisons match,results/proto-orphaned-group-20261013-02

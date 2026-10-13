@@ -1,0 +1,16 @@
+category,cases,reads,backedges,orphaned,raw
+null_group,1,0,0,1,results/proto-orphaned-group-20261013-02
+empty_group,14,14,0,14,results/proto-orphaned-group-20261013-02
+ignored,1143,67745,9848,1143,results/proto-orphaned-group-20261013-02
+exited_empty,300,28998,4718,284,results/proto-orphaned-group-20261013-02
+parent_init,209,25906,4703,194,results/proto-orphaned-group-20261013-02
+same_group,425,70114,9436,393,results/proto-orphaned-group-20261013-02
+other_session,209,36820,4446,193,results/proto-orphaned-group-20261013-02
+negative_exit_signal,376,33359,4443,297,results/proto-orphaned-group-20261013-02
+leader_nonempty,296,37607,4443,233,results/proto-orphaned-group-20261013-02
+witness_first,201,2017,0,0,results/proto-orphaned-group-20261013-02
+witness_middle,28,8237,1197,0,results/proto-orphaned-group-20261013-02
+witness_last,28,16204,2394,0,results/proto-orphaned-group-20261013-02
+ignored_witness,105,48077,7182,105,results/proto-orphaned-group-20261013-02
+257_tasks,60,83339,12672,39,results/proto-orphaned-group-20261013-02
+gated_null_fields,12,5772,1088,12,results/proto-orphaned-group-20261013-02

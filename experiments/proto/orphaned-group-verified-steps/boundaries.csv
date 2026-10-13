@@ -1,0 +1,2 @@
+phase,source_edge,header,executed_backedges,cases,saved_state,resume,source_writes,raw
+1,will_become_orphaned_pgrp.bb.9 -> will_become_orphaned_pgrp.bb.2,will_become_orphaned_pgrp.bb.2,16649,204,already loaded next link %72 and containing task %74 assigned to PHI %16; original group %3 and ignored task %6,compare saved next task with ignored task then follow original exit/parent/group/session gates; never reread prior link,0,results/proto-orphaned-group-20261013-02
