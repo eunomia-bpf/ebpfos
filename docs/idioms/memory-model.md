@@ -165,6 +165,14 @@ results remain unresolved because later calls may write the slots. All-writer,
 lifetime, exclusive construction and publication obligations stay open.
 No read promotion or annotation is added.
 
+[Source-call field effects/CSV](../../experiments/u-imports/source-field-effects-20261013.md)
+preserve an established sequential field value only when exact source writes,
+mapped to actual caller storage, exclude the slot. Loaded-child aliases and
+opaque allocations remain unknown. The allocator caller's helpers preserve
+its metadata pointer slot, but its incoming nullability, metadata ranges,
+lifetime and publication are still unproved. Every effective field remains
+nullable; no concurrent read guarantee follows.
+
 [Callback buffer requirements/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
 preserve the existing numeric writable-object ABI before stores are outlined.
 Every call still checks non-NULLness and the complete incoming extent; NULL

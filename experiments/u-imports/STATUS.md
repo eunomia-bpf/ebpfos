@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[Source-call effects/CSV](source-field-effects-20261013.md): actual allocator
+helpers preserve the md_blocks slot; loaded-child aliases keep constructors
+unresolved.36 new controls and existing suites pass;2048 helper-writing
+constructor records match separate native Linux. One four-original KVM group
+retains bitmap430/caller433; allocator nullable arithmetic60 and caller restart53
+remain. Zero gains, annotations+0/total1. WK140427 now reports allocator846/845
+BusyBox blockers and three U registration losses; regression checking follows.
+
 [Returned-field summary/CSV](returned-field-progress-20261013.md): source
 root/NULL returns are separated in the existing constructor analysis.
 Seven/six allocator field results remain unresolved across later calls;

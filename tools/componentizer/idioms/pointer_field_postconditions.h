@@ -12,6 +12,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/TargetParser/Triple.h"
+#include "source_call_field_writes.h"
 
 namespace ebpfos {
 // A sequential normal-return value is only one construction obligation.
@@ -71,8 +72,10 @@ inline PointerFieldResult pointerFieldResult(llvm::StoreInst &representative,
         // An opaque instruction can write without an LLVM memory clobber.
         state.value=nullptr;
       } else if (instruction.mayWriteToMemory() &&
-                 isModSet(aliases.getModRefInfo(&instruction,field)))
-        state.value=nullptr;
+                 isModSet(aliases.getModRefInfo(&instruction,field))) {
+        auto *call=dyn_cast<CallBase>(&instruction);
+        if (!call || sourceCallMayWriteField(*call,field,aliases,layout))state.value=nullptr;
+      }
     }
     return state;
   };
