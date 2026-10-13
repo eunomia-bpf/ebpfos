@@ -26,4 +26,6 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `0
 | [Inlined scalar output register ABI](REGISTER-OUTPUT-ABI-20261012.md) | Pending next containing WK run; four measured helpers gain eight-byte output prototypes, unchanged executable bytes | 8,192 pairs, zero differences; NULL/scalar callers reject |
 | Largest memory-null type cluster | No new rule; sampled source/L1 layouts differ | Source diagnostics only |
 
+[Largest core ABI check/CSV](CORE-ABI-CHECK-20261013.md): existing preparation, reader and packet rules emit `__next_mem_range` in the two-definition source graph; its 13,379 saved blocked dependencies await WK. No new rule or execution.
+
 Priority: the largest whole-image type causes, beginning with 355 `mem_or_null` failures. Required memory contracts extend U's shared nullability code at the coordinator's direction; original gains await WK. Container/xattr containing-run gains are zero; newer buffer and object rules remain pending. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.

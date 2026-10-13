@@ -51,3 +51,10 @@ initial IR/codegen log is retained compressed. Extraction also explicitly
 retains the output global definition, rather than leaving an external reference.
 The corrected separate guests match all 4,096 read-boundary observations;
 that execution result does not credit original-body admission.
+
+The [October 13 core ABI source check/CSV](../../experiments/v-verifier/CORE-ABI-CHECK-20261013.md)
+repeats this trap: direct packet/type/ABI lowering reaches five arguments but
+bare codegen retains `FENTRY_CALL` and aborts. ABI debug cleanup alone does not
+remove it. Including the existing instruction stage emits `__next_mem_range`
+and its actual helper without another rule. This is scoped host emission,
+with no original admission or KVM claim; failed and corrected stages remain raw.

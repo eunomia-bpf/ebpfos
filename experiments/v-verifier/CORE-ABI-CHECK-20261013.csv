@@ -1,0 +1,18 @@
+kind,item,value,raw_member
+wk,__next_mem_range,codegen: unsupported argument ABI,results/wk-20261013T025513Z/per-function.jsonl.gz
+wk,blocked compiled functions,13379,experiments/wk-whole-kernel/STATUS.md
+scope,original definitions,__next_mem_range; should_skip_region,source-small.bc
+prepare,private parameter projections,1,prepare.log
+prepare,reader/address profiles,4,prepare.log
+packet,root converted reader inputs,2,packet-full.log
+packet,physical root memory inputs,4,final-full.bc
+packet,physical root arguments,5,final-full.bc
+packet,packed functions,2,packet-full.log
+host,BPF object emission,pass,program-full.o
+diagnostic,missing instruction stage,MCInst 26: native FENTRY_CALL,emit.log
+diagnostic,ABI alone does not strip instrumentation,MCInst 26,emit-abi.log
+diagnostic,wrong finalizer name,unknown pass; corrected,finalize.log
+execution,original load / KVM / full batch,0 / 0 / 0,source-context.json
+identity,llvm,18.1.3,source-context.json
+identity,arg-packets.so,8f68f9890265ca1f71193fb548ac825d2675ba2c62664afdcf4505d4ab90c5c7,arg-packets.so
+identity,abi.so,03fa180b2869debf273602de61b63eea5efcc705b657279d59fadc30c46a3fdc,abi.so
