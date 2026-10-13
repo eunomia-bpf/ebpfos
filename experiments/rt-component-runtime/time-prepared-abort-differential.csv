@@ -1,0 +1,52 @@
+run,stream,rows,comparison,verdict
+rt-time-prepared-abort-20261013-01,cases.csv,160,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,ownership.csv,111,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,held.csv,8,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,verdict.csv,1,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,effects.csv,444,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,entries.csv,320,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,migrations.csv,111,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,arrivals.csv,247,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,arrival-verdict.csv,1,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,load-failures.csv,32,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,load-failure-verdict.csv,1,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,prepared-aborts.csv,88,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-20261013-01,prepared-abort-verdict.csv,1,complete fresh native/eBPF stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,cases.csv,160,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,ownership.csv,111,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,held.csv,8,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,verdict.csv,1,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,effects.csv,444,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,entries.csv,320,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,migrations.csv,111,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,arrivals.csv,223,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,arrival-verdict.csv,1,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,load-failures.csv,32,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-load-regression-20261013-01,load-failure-verdict.csv,1,complete fresh preceding failed-load native/eBPF and retained stream,pass
+rt-time-prepared-abort-20261013-01,cases.csv,160,complete source inputs/results/versions unchanged through prepared abort,pass
+rt-time-prepared-abort-20261013-01,manager.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-20261013-01,v1.o,1,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-20261013-01,v2.o,1,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-20261013-01,component1.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-20261013-01,component2.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-20261013-01,generated.c,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-20261013-01,relayout.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-20261013-01,migration.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-20261013-01,contract1.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-20261013-01,contract2.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-20261013-01,source.bc,1,unchanged selected original and prepared IR,pass
+rt-time-prepared-abort-20261013-01,linux-time-native.bc,1,unchanged selected original and prepared IR,pass
+rt-time-prepared-abort-20261013-01,workload,128,byte-identical BusyBox producer,pass
+rt-time-prepared-abort-load-regression-20261013-01,manager.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-load-regression-20261013-01,v1.o,1,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-load-regression-20261013-01,v2.o,1,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-load-regression-20261013-01,component1.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-load-regression-20261013-01,component2.o,2,unchanged admitted runtime/source/component executable,pass
+rt-time-prepared-abort-load-regression-20261013-01,generated.c,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-load-regression-20261013-01,relayout.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-load-regression-20261013-01,migration.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-load-regression-20261013-01,contract1.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-load-regression-20261013-01,contract2.json,1,unchanged generated migration/source relayout/BTF contract,pass
+rt-time-prepared-abort-load-regression-20261013-01,source.bc,1,unchanged selected original and prepared IR,pass
+rt-time-prepared-abort-load-regression-20261013-01,linux-time-native.bc,1,unchanged selected original and prepared IR,pass
+rt-time-prepared-abort-load-regression-20261013-01,workload,128,byte-identical BusyBox producer,pass

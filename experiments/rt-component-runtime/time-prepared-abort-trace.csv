@@ -1,0 +1,5 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-prepared-abort-20261013-01,native,set_normalized_timespec64,3945,native kernel BusyBox activity; private component requests are separate
+rt-time-prepared-abort-20261013-01,compiled,set_normalized_timespec64,4076,native kernel BusyBox activity; private component requests are separate
+rt-time-prepared-abort-load-regression-20261013-01,native,set_normalized_timespec64,3995,native kernel BusyBox activity; private component requests are separate
+rt-time-prepared-abort-load-regression-20261013-01,compiled,set_normalized_timespec64,3991,native kernel BusyBox activity; private component requests are separate

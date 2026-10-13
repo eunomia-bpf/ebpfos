@@ -1,0 +1,15 @@
+run,mode,stream,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures,accepted,deferred,completed,acknowledged,rejected_loads,discarded,reopened
+rt-time-prepared-abort-20261013-01,native,verdict.csv,17,17,9,160,8,333,8,9,0,,,,,,,
+rt-time-prepared-abort-20261013-01,native,arrival-verdict.csv,,,,8,,,,,0,8,16,8,8,,,
+rt-time-prepared-abort-20261013-01,native,load-failure-verdict.csv,,,,,,,,,0,,,,,8,,
+rt-time-prepared-abort-20261013-01,native,prepared-abort-verdict.csv,,,,,,,,,0,,,,,,8,8
+rt-time-prepared-abort-20261013-01,compiled,verdict.csv,17,17,9,160,8,333,8,9,0,,,,,,,
+rt-time-prepared-abort-20261013-01,compiled,arrival-verdict.csv,,,,8,,,,,0,8,16,8,8,,,
+rt-time-prepared-abort-20261013-01,compiled,load-failure-verdict.csv,,,,,,,,,0,,,,,8,,
+rt-time-prepared-abort-20261013-01,compiled,prepared-abort-verdict.csv,,,,,,,,,0,,,,,,8,8
+rt-time-prepared-abort-load-regression-20261013-01,native,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,,,
+rt-time-prepared-abort-load-regression-20261013-01,native,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,,,
+rt-time-prepared-abort-load-regression-20261013-01,native,load-failure-verdict.csv,,,,,,,,,0,,,,,8,,
+rt-time-prepared-abort-load-regression-20261013-01,compiled,verdict.csv,9,9,9,160,8,237,8,9,0,,,,,,,
+rt-time-prepared-abort-load-regression-20261013-01,compiled,arrival-verdict.csv,,,,8,,,,,0,8,8,8,8,,,
+rt-time-prepared-abort-load-regression-20261013-01,compiled,load-failure-verdict.csv,,,,,,,,,0,,,,,8,,

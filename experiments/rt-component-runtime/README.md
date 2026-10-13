@@ -1493,3 +1493,27 @@ python3 experiments/rt-component-runtime/run_time.py --load-failure --out result
 python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-load-failure-regression-new
 python3 experiments/rt-component-runtime/extract_time_load_failure.py --run results/rt-time-load-failure-new --regression results/rt-time-load-failure-regression-new --attempt results/rt-time-load-failure-arrivals-regression-20261013-01
 ```
+
+## Discarding a prepared time component while old calls finish
+
+`run_time.py --prepared-abort` extends the failed-load schedule: an admitted
+candidate's supplied layout version fails typed linking, then the compiled
+runtime discards that unpublished code while an old entry remains active.
+Reopening the unchanged old entries lets the accepted BusyBox input reserve
+its old target. It relinquishes that unexecuted reservation before a fresh
+candidate is prepared; source work waits for the original active entry to
+return. The retained request then survives the existing migration/rollback
+schedule and executes once in the new layout. Stale discard/reopen commands
+refuse, including when the fresh candidate reuses the discarded descriptor.
+
+[Analysis and sixteen CSVs](time-prepared-abort-analysis.md) retain four passing
+KVM guests and 51 comparisons, including the unchanged preceding failed-load
+regression. Source and admitted runtime executable sections remain unchanged.
+BusyBox FIFO calls still use private entries; live Linux entry routing remains
+open. No new kernel primitive is built.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --prepared-abort --out results/rt-time-prepared-abort-new
+python3 experiments/rt-component-runtime/run_time.py --load-failure --out results/rt-time-prepared-abort-regression-new
+python3 experiments/rt-component-runtime/extract_time_prepared_abort.py --run results/rt-time-prepared-abort-new --regression results/rt-time-prepared-abort-regression-new
+```

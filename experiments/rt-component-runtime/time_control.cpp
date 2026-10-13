@@ -100,7 +100,7 @@ int main(int argc,char **argv)
 #ifdef RT_TIME_LOAD_FAILURE
 #include "time_load_failure_control.h"
 #endif
- auto prepare=[&](unsigned trial,unsigned next){auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
+ auto prepare=[&](unsigned trial,unsigned next,bool inject_failure=true){(void)inject_failure;auto started=std::chrono::steady_clock::now();objects[next]=bpf_object__open_file(next?"/component2.o":"/component1.o",nullptr);if(libbpf_get_error(objects[next]))std::exit(6);
 #ifdef RT_TIME_LAYOUT
   auto *component_owned=bpf_object__find_map_by_name(objects[next],next?".data.time.new":".data.time.old");hold_maps[next]=bpf_object__find_map_by_name(objects[next],".data.time.hold");
   if(!component_owned||!hold_maps[next]||bpf_map__reuse_fd(component_owned,bpf_map__fd(owned_maps[next]))||bpf_map__reuse_fd(hold_maps[next],bpf_map__fd(shared_hold)))std::exit(6);
@@ -110,11 +110,11 @@ int main(int argc,char **argv)
   if(bpf_object__prepare(objects[next]))std::exit(6);
   auto *p=bpf_object__find_program_by_name(objects[next],"rt_time_entry");if(!p)std::exit(6);read();data.description={(unsigned)bpf_program__type(p),bpf_program__flags(p)|BPF_F_SLEEPABLE,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[next])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};if(data.description.instructions>RT_RUNTIME_INSTRUCTIONS || data.description.functions>64)std::exit(6);memcpy(data.instructions,bpf_program__insns(p),data.description.instructions*sizeof(bpf_insn));memcpy(data.functions,bpf_program__func_info(p),data.description.functions*sizeof(bpf_func_info));data.contracts[next]=contracts[next];write();
 #ifdef RT_TIME_LOAD_FAILURE
-  if(trial!=99)reject_candidate(trial,next);
+  if(trial!=99 && inject_failure)reject_candidate(trial,next);
 #endif
   memset(log.data(),0,log.size());expect(invoke(RT_RUNTIME_LOAD,next),0,"owned load");++loads;std::ofstream("/output/component-"+std::to_string(data.references[next].handle)+"-verifier.log")<<log.data();
 #ifdef RT_TIME_LOAD_FAILURE
-  if(trial!=99)rejected_record(trial,"valid_retry_loaded",0,next);
+  if(trial!=99 && inject_failure)rejected_record(trial,"valid_retry_loaded",0,next);
 #endif
   bpf_prog_info info={};unsigned size=sizeof(info);if(bpf_prog_get_info_by_fd(data.references[next].fd,&info,&size))std::exit(6);bpf_map_info mi={};size=sizeof(mi);if(bpf_map_get_info_by_fd(bpf_map__fd(owned_maps[next]),&mi,&size))std::exit(6);programs<<trial<<','<<next+1<<','<<data.references[next].handle<<','<<data.references[next].fd<<','<<info.id<<','<<mi.id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
 #ifndef RT_TIME_LAYOUT
@@ -143,6 +143,9 @@ int main(int argc,char **argv)
 
 #ifdef RT_OWNER_ARRIVALS
 #include "time_arrival_control.h"
+#endif
+#ifdef RT_TIME_PREPARED_ABORT
+#include "time_prepared_abort_control.h"
 #endif
 
 #ifdef RT_OWNER_EFFECTS
@@ -180,6 +183,11 @@ int main(int argc,char **argv)
 #ifdef RT_TIME_LOAD_FAILURE
   auto prepared_ns=prepare(trial,next);
   preserve_pending(trial,"load_retry_preserves_input");
+#endif
+#ifdef RT_TIME_PREPARED_ABORT
+  abort_prepared(trial,next);
+  prepared_ns+=prepare(trial,next,false);
+  refuse_discarded_handle(trial,next);
 #endif
  auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"held call blocks drain");
 #ifdef RT_TIME_LAYOUT
@@ -261,6 +269,9 @@ int main(int argc,char **argv)
 #ifdef RT_OWNER_ARRIVALS
  preserve_pending(trial,"publication_preserves_input");
 #endif
+#ifdef RT_TIME_PREPARED_ABORT
+ refuse_old_reopen(trial);
+#endif
  auto published_value=value();failures+=memcmp(&state,&published_value,sizeof(state));rt_time_request continued={};continued.seconds=state.tv_sec;continued.nanoseconds=state.tv_nsec+1000000000LL;unsigned new_route=0;
 #ifdef RT_OWNER_EFFECTS
  new_route=1;
@@ -280,6 +291,9 @@ int main(int argc,char **argv)
 #ifdef RT_OWNER_EFFECTS
  for(const auto &cell:data.registry.cells)failures+=cell.owner || cell.target || cell.incarnation;
  for(const auto &ref:data.references)failures+=ref.handle || ref.fd || ref.state || ref.ledger.state!=EBPFOS_EFFECT_REMOVED || ref.ledger.applied;
+#ifdef RT_TIME_PREPARED_ABORT
+ failures+=prepared_aborts!=8 || abort_reopens!=8;
+#endif
  std::ofstream("/output/verdict.csv")<<"loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,failures\n"<<loads<<','<<closes<<','<<publications<<','<<calls<<",8,"<<refusals<<','<<rollbacks<<','<<inverse_refusals<<','<<failures<<'\n';
 #else
  std::ofstream("/output/verdict.csv")<<"loads,closes,publications,source_calls,held_calls,refusals,failures\n"<<loads<<','<<closes<<','<<publications<<','<<calls<<",8,"<<refusals<<','<<failures<<'\n';
@@ -290,6 +304,9 @@ int main(int argc,char **argv)
 #ifdef RT_TIME_LOAD_FAILURE
  failures+=rejected_loads!=8;
  std::ofstream("/output/load-failure-verdict.csv")<<"rejected_loads,failures\n"<<rejected_loads<<','<<failures<<'\n';
+#endif
+#ifdef RT_TIME_PREPARED_ABORT
+ std::ofstream("/output/prepared-abort-verdict.csv")<<"discarded,reopened,failures\n"<<prepared_aborts<<','<<abort_reopens<<','<<failures<<'\n';
 #endif
  bpf_object__close(objects[current]);if(manager)bpf_object__close(manager);return failures?12:0;
 }
