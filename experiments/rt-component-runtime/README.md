@@ -1280,3 +1280,42 @@ zero-instruction opcode refusal from one-instruction unreadable-register
 refusal. Compiled publication median is 33.540 us, including transport.
 Twenty-three CSVs retain the evidence; live BusyBox entry replacement remains
 open.
+
+## Runtime-owner entry registrations, 2026-10-13
+
+[Analysis and 20 CSVs](owner-effects-analysis.md) apply the existing compiled
+program/effect and registered-entry policy to the management, parking and
+independent code owners. Each owner journals its two entry routes, selects the
+route under the execution writer, publishes both registrations with the new
+binding, and removes only its own registration identities before closing code.
+The two owner implementations use matching BTF prototypes and owned layouts.
+These are runtime entry routes, not Linux callback or timer registrations.
+
+Eight partial publications per guest apply the first route and refuse a stale
+second record. The inverse restores both old routes and retains closed
+admission and the prepared candidate. Fresh preparation and drain allow retry;
+old-code retirement preserves the new routes, and final removal clears both.
+Actual held owner calls, saved child tickets and complete accounting state
+remain intact. The compiled owner processes 6,552 instructions within the
+unchanged 1,000,000 limit. Both builds and all four KVM guests pass; all 143
+comparisons pass, including unchanged source/input histories and a fresh
+regression of the preceding owner implementation. Publication median is
+35.130 us for compiled execution, including transport. Ordinary accounting,
+management and parking executable bodies remain unchanged.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py \
+  --out results/rt-owner-effects-20261013-01 --owner-effects \
+  --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+python3 experiments/rt-component-runtime/run_load.py \
+  --out results/rt-owner-effects-regression-20261013-01 --owner-handover \
+  --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
+python3 experiments/rt-component-runtime/extract_owner_effects.py \
+  --run results/rt-owner-effects-20261013-01 \
+  --regression results/rt-owner-effects-regression-20261013-01
+```
+
+Both raw roots retain compressed output and work archives. The component still
+uses private state under a BusyBox workload; live BusyBox replacement remains
+unverified. This step changes no owned layout during execution, discovers no
+additional Linux callers or producers, and adds no original function admission.

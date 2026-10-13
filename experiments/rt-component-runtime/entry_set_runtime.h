@@ -2,12 +2,32 @@
 #ifndef RT_ENTRY_SET_RUNTIME_H
 #define RT_ENTRY_SET_RUNTIME_H
 #include "../../runtime/compiled/program.h"
+#ifdef RT_OWNER_EFFECTS
+#include "../../runtime/compiled/program_effects.h"
+#include "../../runtime/compiled/registered_entry.h"
+/* Preserve the test transport's reference view of the owned registration. */
+struct rt_runtime_registration {
+ union {
+  struct ebpfos_program_registration registration;
+  struct {ebpfos_u64 handle;unsigned int fd,state;struct ebpfos_effect_ledger ledger;};
+ };
+};
+#endif
 #define RT_RUNTIME_INSTRUCTIONS 8192
 struct rt_runtime_owner {
  struct ebpfos_program_owner owner;
+#ifdef RT_OWNER_EFFECTS
+ struct rt_runtime_registration references[2];
+ union {
+  struct ebpfos_program_effect_domain domain;
+  struct {struct ebpfos_execution_inventory inventory;struct ebpfos_entry_binding binding;};
+ };
+ struct ebpfos_effect_registry registry;
+#else
  struct ebpfos_program_reference references[2];
  struct ebpfos_execution_inventory inventory;
  struct ebpfos_entry_binding binding;
+#endif
  struct ebpfos_execution_slot slots[2];
  struct ebpfos_drain_scan scan;
  struct ebpfos_link_scan selection;

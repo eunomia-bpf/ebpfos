@@ -13,6 +13,9 @@ struct OwnerOwner {
 #ifdef RT_OWNER_LOAD_FAILURE
  unsigned rejected_loads=0;std::ofstream rejected{"/output/owner-load-failure.csv"},rejected_times{"/output/owner-load-failure-timings.csv"};
 #endif
+#ifdef RT_OWNER_EFFECTS
+ unsigned effect_rollbacks=0;std::ofstream effects{"/output/owner-effects.csv"};
+#endif
  OwnerOwner(bool mode,std::atomic<unsigned> *errors):compiled(mode),failures(errors){
   states<<"trial,event,current,generation,binding,closed,handle0,state0,handle1,state1,holder0,holder1,complete_control_state\n";programs<<"trial,variant,handle,fd,program_id,slots,jit_bytes,functions,state_map_id\n";timings<<"trial,prepare_ns,publish_ns,retire_ns\n";markers<<"event,variant,before,after,operation,index,result\n";children<<"trial,event,owner_version,child_version,holder,ticket,complete_control_state\n";
 #ifdef RT_OWNER_ABORT
@@ -20,6 +23,9 @@ struct OwnerOwner {
 #endif
 #ifdef RT_OWNER_LOAD_FAILURE
   rejected<<"trial,event,result,current,binding,closed,holder,next_handle,candidate_handle,candidate_state,complete_control_state\n";rejected_times<<"trial,rejected_load_ns\n";
+#endif
+#ifdef RT_OWNER_EFFECTS
+  effects<<"trial,event,result,binding,closed,handle0,reference_state0,ledger_owner0,ledger_state0,applied0,handle1,reference_state1,ledger_owner1,ledger_state1,applied1,cell0_owner,cell0_target,cell0_inc,cell1_owner,cell1_target,cell1_inc,complete_effect_storage\n";
 #endif
   for(unsigned v=1;v<=2;++v){std::ifstream f("/owner-contract"+std::to_string(v)+".bin",std::ios::binary);f.read((char *)&contracts[v-1],sizeof(contracts[0]));if(!f)std::exit(33);}
   if(compiled){outer=bpf_object__open_file("/runtime-owner.o",nullptr);if(libbpf_get_error(outer))std::exit(33);auto *program=bpf_object__find_program_by_name(outer,"rt_runtime_manager");if(!program)std::exit(33);
@@ -34,6 +40,9 @@ struct OwnerOwner {
  }
  void observe(unsigned trial,const char *event){read();auto normalized=data;for(auto &ref:normalized.references)ref.fd=0;states<<trial<<','<<event<<','<<current+1<<','<<data.inventory.generation<<','<<data.binding.code_version<<','<<data.binding.closed;
   for(auto &ref:data.references)states<<','<<ref.handle<<','<<ref.state;states<<','<<data.slots[0].record.holders<<','<<data.slots[1].record.holders<<',';auto *bytes=(const unsigned char *)&normalized;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)states<<digits[bytes[i]>>4]<<digits[bytes[i]&15];states<<'\n';states.flush();
+#ifdef RT_OWNER_EFFECTS
+  effect_record(trial,event,0);
+#endif
  }
  int fd()const{return data.references[current].fd;}
  void child(unsigned trial,const char *event,struct rt_runtime_owner state){children<<trial<<','<<event<<','<<current+1<<','<<state.binding.code_version<<','<<state.slots[1].record.holders<<','<<state.slots[1].incarnation<<',';for(auto &ref:state.references)ref.fd=0;auto *bytes=(const unsigned char *)&state;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<offsetof(struct rt_runtime_owner,description);++i)children<<digits[bytes[i]>>4]<<digits[bytes[i]&15];children<<'\n';children.flush();}
@@ -81,8 +90,31 @@ struct OwnerOwner {
  }
  void reclosed(unsigned trial,unsigned next){expect(invoke(RT_RUNTIME_GATE),0,"close resumed owner for a fresh candidate");++reentries;abort_record(trial,"resumed_old_owner_reclosed",0,next);}
 #endif
+#ifdef RT_OWNER_EFFECTS
+ void effect_record(unsigned trial,const char *event,long long result){read();effects<<trial<<','<<event<<','<<result<<','<<data.binding.code_version<<','<<data.binding.closed;
+  for(auto &reference:data.references)effects<<','<<reference.handle<<','<<reference.state<<','<<reference.ledger.owner<<','<<reference.ledger.state<<','<<reference.ledger.applied;
+  for(unsigned i=0;i<2;++i){auto &cell=data.registry.cells[i];effects<<','<<cell.owner<<','<<cell.target<<','<<cell.incarnation;}
+  auto hex=[&](const void *pointer,unsigned size){auto *bytes=(const unsigned char *)pointer;static const char digits[]="0123456789abcdef";for(unsigned i=0;i<size;++i)effects<<digits[bytes[i]>>4]<<digits[bytes[i]&15];};
+  effects<<',';hex(&data.registry,sizeof(data.registry));for(auto &reference:data.references)hex(&reference.ledger,sizeof(reference.ledger));effects<<'\n';effects.flush();
+ }
+ void rollback_effects(unsigned trial,unsigned next){auto registry=data.registry;auto binding=data.binding;auto reference=data.references[next].registration.reference;
+  // A stale second registration is discovered after the first was applied.
+  data.references[next].ledger.records[1].before.target^=1;write();effect_record(trial,"before_partial_effect_publication",0);
+  expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"partial owner registration publication rolls back");++effect_rollbacks;++refusals;
+  *failures+=memcmp(&registry,&data.registry,sizeof(registry)) || memcmp(&binding,&data.binding,sizeof(binding)) || memcmp(&reference,&data.references[next].registration.reference,sizeof(reference));
+  auto &ledger=data.references[next].ledger;*failures+=ledger.state!=EBPFOS_EFFECT_ROLLED_BACK || ledger.applied || ledger.records[0].state!=EBPFOS_EFFECT_REVERSED || ledger.records[1].state!=EBPFOS_EFFECT_PENDING;
+  effect_record(trial,"first_registration_reversed_old_routes_preserved",-ESTALE);
+  expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"rolled-back publication keeps owner admission closed");++refusals;
+  expect(invoke(RT_RUNTIME_SELECT,next),0,"reprepare both typed owner registrations after rollback");effect_record(trial,"both_registrations_reprepared",0);
+  expect(invoke(RT_RUNTIME_SCAN,0,binding.code_version),0,"fresh drain after registration rollback");
+ }
+#endif
  void close_held(unsigned trial,unsigned next){auto old=data.references[current].handle;expect(invoke(RT_RUNTIME_GATE),0,"close owner-code admission");expect(invoke(RT_RUNTIME_SCAN,0,old),-EBUSY,"active owner code blocks drain");expect(invoke(RT_RUNTIME_PUBLISH,next),-EBUSY,"active owner code blocks publication");expect(invoke(RT_RUNTIME_RELEASE,current,old),-EBUSY,"active owner code blocks retirement");expect(invoke(RT_RUNTIME_ENTER,1),-EAGAIN,"closed owner code refuses new entry");refusals+=4;++held;observe(trial,"held_owner_code_refuses");}
- void publish(unsigned trial,unsigned next,long long prepared_ns){auto old=data.references[current].handle;unsigned retiring=current;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"returned owner code drains");expect(invoke(RT_RUNTIME_CHANGE,1,~0ULL,EBPFOS_SAVED_RETURN,EBPFOS_EXECUTING),-ESTALE,"stale owner-code completion refuses");expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"expired owner-code zero scan refuses");refusals+=2;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"refresh owner-code drain");auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_PUBLISH,next),0,"publish replacement owner code");auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++publications;current=next;
+ void publish(unsigned trial,unsigned next,long long prepared_ns){auto old=data.references[current].handle;unsigned retiring=current;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"returned owner code drains");expect(invoke(RT_RUNTIME_CHANGE,1,~0ULL,EBPFOS_SAVED_RETURN,EBPFOS_EXECUTING),-ESTALE,"stale owner-code completion refuses");expect(invoke(RT_RUNTIME_PUBLISH,next),-ESTALE,"expired owner-code zero scan refuses");refusals+=2;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"refresh owner-code drain");
+#ifdef RT_OWNER_EFFECTS
+  rollback_effects(trial,next);
+#endif
+  auto started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_PUBLISH,next),0,"publish replacement owner code");auto publish_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();++publications;current=next;
   auto pending=invoke(RT_RUNTIME_ENTER,1);if(pending<=0)std::exit(33);observe(trial,"new_owner_code_pending");expect(invoke(RT_RUNTIME_RELEASE,retiring,old),-ESTALE,"new prelude invalidates old owner-code scan");++refusals;expect(invoke(RT_RUNTIME_SCAN,0,old),0,"new owner code does not pin old code");int retired_fd=data.references[retiring].fd;started=std::chrono::steady_clock::now();expect(invoke(RT_RUNTIME_RELEASE,retiring,old),0,"retire old owner-code descriptor");++closes;auto retire_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-started).count();
   rt_runtime_request request={};bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);expect(bpf_prog_test_run_opts(retired_fd,&run),-EBADF,"retired owner descriptor refuses execution");++refusals;expect(invoke(RT_RUNTIME_RELEASE,current,old),-ESTALE,"old handle cannot close new owner code");++refusals;expect(invoke(RT_RUNTIME_CHANGE,1,pending,EBPFOS_PENDING_ENTRY,0),0,"finish new owner-code prelude");bpf_object__close(objects[retiring]);objects[retiring]=nullptr;
 #ifdef RT_OWNER_ABORT
@@ -96,6 +128,10 @@ struct OwnerOwner {
 #endif
 #ifdef RT_OWNER_LOAD_FAILURE
   std::ofstream("/output/owner-load-failure-verdict.csv")<<"rejected_loads,successful_loads,closes,publications,failures\n"<<rejected_loads<<','<<loads<<','<<closes<<','<<publications<<','<<*failures<<'\n';
+#endif
+#ifdef RT_OWNER_EFFECTS
+  struct ebpfos_effect_registry empty={};*failures+=memcmp(&empty,&data.registry,sizeof(empty))!=0;
+  std::ofstream("/output/owner-effect-verdict.csv")<<"partial_rollbacks,publications,closes,failures\n"<<effect_rollbacks<<','<<publications<<','<<closes<<','<<*failures<<'\n';
 #endif
   bpf_object__close(objects[current]);objects[current]=nullptr;if(outer)bpf_object__close(outer);}
 };

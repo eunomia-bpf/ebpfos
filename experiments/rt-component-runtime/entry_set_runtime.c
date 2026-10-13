@@ -42,15 +42,29 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
  request->before=RT_OWNER_VARIANT;
 #endif
  struct rt_runtime_owner *data=&rt_runtime_owner;
+#ifdef RT_OWNER_EFFECTS
+ struct ebpfos_program_registration *registration=&data->references[request->index].registration;
+ struct ebpfos_program_reference *reference=&registration->reference;
+#else
  struct ebpfos_program_reference *reference=&data->references[request->index];
+#endif
  long long result=-22;
  switch(request->operation){
  case RT_RUNTIME_LOAD:result=ebpfos_program_reference_load(&data->owner,reference,&data->description,data->instructions,data->functions);break;
  case RT_RUNTIME_SELECT:
   ebpfos_link_begin(&data->selection,&data->required,1);
   result=ebpfos_link_consider(&data->selection,&data->contracts[request->index],reference->handle);
-  if(!result)result=ebpfos_link_finish(&data->selection);break;
+  if(!result)result=ebpfos_link_finish(&data->selection);
+#ifdef RT_OWNER_EFFECTS
+  if(!result)result=ebpfos_effect_begin(&registration->ledger,reference->handle,2);
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&registration->ledger,&data->registry,i,reference->handle);
+#endif
+  break;
+#ifdef RT_OWNER_EFFECTS
+ case RT_RUNTIME_PUBLISH:result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,registration,&data->registry);break;
+#else
  case RT_RUNTIME_PUBLISH:result=ebpfos_program_reference_publish(&data->inventory,&data->binding,&data->scan,&data->selection,reference);break;
+#endif
  case RT_RUNTIME_GATE:result=ebpfos_execution_close(&data->inventory,&data->binding);break;
  case RT_RUNTIME_REOPEN:result=ebpfos_execution_reopen(&data->inventory,&data->binding,request->expected);break;
  case RT_RUNTIME_SCAN:{
@@ -59,10 +73,21 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
   for(unsigned i=0;i<2 && !result;++i)result=ebpfos_drain_consider(&data->scan,&data->slots[i].record,generation);
   if(!result)result=ebpfos_drain_finish(&data->scan,ebpfos_execution_snapshot(&data->inventory));break;
  }
- case RT_RUNTIME_ENTER:result=ebpfos_execution_begin_bound(&data->inventory,&data->slots[request->index],&data->binding,EBPFOS_TASK_SEGMENT);break;
+ case RT_RUNTIME_ENTER:
+#ifdef RT_OWNER_EFFECTS
+ {struct ebpfos_registered_entry entry={.slot=request->index,.kind=EBPFOS_TASK_SEGMENT};
+  result=ebpfos_execution_begin_registered(&data->inventory,&data->slots[request->index],&data->binding,&data->registry,&entry);break;}
+#else
+ result=ebpfos_execution_begin_bound(&data->inventory,&data->slots[request->index],&data->binding,EBPFOS_TASK_SEGMENT);break;
+#endif
  case RT_RUNTIME_CHANGE:result=ebpfos_execution_change(&data->inventory,&data->slots[request->index],request->expected,request->from,request->to);break;
+#ifdef RT_OWNER_EFFECTS
+ case RT_RUNTIME_RELEASE:result=ebpfos_program_release_effects(&data->domain,&data->scan,registration,&data->registry,request->expected);break;
+ case RT_RUNTIME_REMOVE:result=ebpfos_program_remove_effects(&data->domain,&data->scan,registration,&data->registry,request->expected);break;
+#else
  case RT_RUNTIME_RELEASE:result=ebpfos_program_reference_release(&data->inventory,&data->binding,&data->scan,reference,request->expected);break;
  case RT_RUNTIME_REMOVE:result=ebpfos_program_reference_remove(&data->inventory,&data->binding,&data->scan,reference,request->expected);break;
+#endif
  }
 #ifdef RT_LEGACY_OWNER_REPLY
  /* Diagnostic copy of the previous shared-reply transport. */

@@ -1,0 +1,13 @@
+run,mode,function,task,calls
+rt-owner-effects-20261013-01,native,vm_stat_account,busybox,30738
+rt-owner-effects-20261013-01,native,vm_stat_account,control,171
+rt-owner-effects-20261013-01,native,vm_stat_account,workload,10
+rt-owner-effects-20261013-01,compiled,vm_stat_account,busybox,30118
+rt-owner-effects-20261013-01,compiled,vm_stat_account,control,181
+rt-owner-effects-20261013-01,compiled,vm_stat_account,workload,10
+rt-owner-effects-regression-20261013-01,native,vm_stat_account,busybox,29778
+rt-owner-effects-regression-20261013-01,native,vm_stat_account,control,169
+rt-owner-effects-regression-20261013-01,native,vm_stat_account,workload,10
+rt-owner-effects-regression-20261013-01,compiled,vm_stat_account,busybox,26838
+rt-owner-effects-regression-20261013-01,compiled,vm_stat_account,control,178
+rt-owner-effects-regression-20261013-01,compiled,vm_stat_account,workload,10
