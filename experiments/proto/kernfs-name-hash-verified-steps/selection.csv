@@ -1,0 +1,3 @@
+function,decision,raw
+strstr,source inspection only; comparison-loop question already measured for strnstr; no compilation or guest repeated,results/proto-string-substring-20261013-preflight
+kernfs_name_hash,unmeasured namespace-salted string hash and full-width arithmetic,results/proto-kernfs-name-hash-20261013-01

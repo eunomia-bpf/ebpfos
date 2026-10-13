@@ -1,0 +1,17 @@
+cell,storage_bits,kind,source_value,source_statement,first_written_value,referenced_cell
+6,64,cross-block value,%capture.v2,inttoptr i64 %capture.v1 to ptr,%capture.v2,
+7,64,cross-block value,%capture.v5,inttoptr i64 %capture.v4 to ptr,%capture.v5,
+8,64,cross-block value,%kernfs_name_hash.bb.1.v2,"call i64 @probe_read(i64 %kernfs_name_hash.bb.1.v1, i64 8, i64 0)",%kernfs_name_hash.bb.1.v2,
+9,64,cross-block value,%strlen.bb.1.i.v5,"getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1",%strlen.bb.1.i.v5,
+10,64,cross-block value,%linux_name_hash_strlen.exit.v3,trunc i64 %linux_name_hash_strlen.exit.v2 to i32,%linux_name_hash_strlen.exit.v3,
+11,64,cross-block value,%kernfs_name_hash.bb.3.v3,"add i32 %kernfs_name_hash.bb.3.v0, -1",%kernfs_name_hash.bb.3.v3,
+12,64,cross-block value,%kernfs_name_hash.bb.3.v4,"getelementptr i8, ptr %kernfs_name_hash.bb.3.v2, i64 1",%kernfs_name_hash.bb.3.v4,
+13,64,cross-block value,%kernfs_name_hash.bb.3.v13,"mul i64 %kernfs_name_hash.bb.3.v12, 11",%kernfs_name_hash.bb.3.v13,
+14,64,PHI,%kernfs_name_hash.bb.2.v0,"phi i64 [ %kernfs_name_hash.bb.1.v2, %kernfs_name_hash.bb.1 ], [ 0, %kernfs_name_hash.bb.0 ]",0,
+15,64,PHI,%strlen.bb.1.i.v0,"phi ptr [ %capture.v2, %kernfs_name_hash.bb.2 ], [ %strlen.bb.1.i.v5, %strlen.bb.1.i ]",%10,
+16,64,PHI,%kernfs_name_hash.bb.3.v0,"phi i32 [ %kernfs_name_hash.bb.3.v3, %kernfs_name_hash.bb.3 ], [ %linux_name_hash_strlen.exit.v3, %linux_name_hash_strlen.exit ]",%33,
+17,64,PHI,%kernfs_name_hash.bb.3.v1,"phi i64 [ %kernfs_name_hash.bb.3.v13, %kernfs_name_hash.bb.3 ], [ %kernfs_name_hash.bb.2.v0, %linux_name_hash_strlen.exit ]",%36,
+18,64,PHI,%kernfs_name_hash.bb.3.v2,"phi ptr [ %kernfs_name_hash.bb.3.v4, %kernfs_name_hash.bb.3 ], [ %capture.v2, %linux_name_hash_strlen.exit ]",%31,
+19,64,PHI,%kernfs_name_hash.bb.4.v0,"phi i64 [ %kernfs_name_hash.bb.2.v0, %linux_name_hash_strlen.exit ], [ %kernfs_name_hash.bb.3.v13, %kernfs_name_hash.bb.3 ]",%38,
+20,64,generated PHI reload,%9,"load i64, ptr %state.slot23, align 8",%9,14
+21,64,generated PHI reload,%13,"load i64, ptr %state.slot24, align 8",%13,15

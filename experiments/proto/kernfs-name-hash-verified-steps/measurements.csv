@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,phase1,phase2,maximum_pending,reads,pending,errors,raw
+0,-7,BPF program is too large. Processed 1000001 insn,0,0,48,0,0,1000001,1000000,78291,994,0,0,0,0,0,0,0,0,0,results/proto-kernfs-name-hash-20261013-01
+1,0,,224,1163,176,16,2,342,1000000,24,24,1,0,950,157843,156940,8189,317279,314783,0,results/proto-kernfs-name-hash-20261013-01
+16,0,,287,1448,176,16,2,405,1000000,32,32,1,1,950,9614,9748,511,317279,19362,0,results/proto-kernfs-name-hash-20261013-01

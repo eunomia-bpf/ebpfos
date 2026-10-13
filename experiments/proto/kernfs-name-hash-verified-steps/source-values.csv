@@ -1,0 +1,49 @@
+value,instruction
+%capture.v0,"getelementptr i64, ptr %0, i64 1"
+%capture.v1,"load i64, ptr %capture.v0, align 8"
+%capture.v2,inttoptr i64 %capture.v1 to ptr
+%capture.v3,"getelementptr i64, ptr %0, i64 2"
+%capture.v4,"load i64, ptr %capture.v3, align 8"
+%capture.v5,inttoptr i64 %capture.v4 to ptr
+%kernfs_name_hash.bb.0.v0,"icmp eq ptr %capture.v5, null"
+%kernfs_name_hash.bb.1.v0,"getelementptr inbounds %struct.ns_common, ptr %capture.v5, i64 0, i32 5"
+%kernfs_name_hash.bb.1.v1,ptrtoint ptr %kernfs_name_hash.bb.1.v0 to i64
+%kernfs_name_hash.bb.1.v2,"call i64 @probe_read(i64 %kernfs_name_hash.bb.1.v1, i64 8, i64 0)"
+%kernfs_name_hash.bb.2.v0,"phi i64 [ %kernfs_name_hash.bb.1.v2, %kernfs_name_hash.bb.1 ], [ 0, %kernfs_name_hash.bb.0 ]"
+%strlen.bb.1.i.v0,"phi ptr [ %capture.v2, %kernfs_name_hash.bb.2 ], [ %strlen.bb.1.i.v5, %strlen.bb.1.i ]"
+%strlen.bb.1.i.v1,ptrtoint ptr %strlen.bb.1.i.v0 to i64
+%strlen.bb.1.i.v2,"call i64 @probe_read(i64 %strlen.bb.1.i.v1, i64 1, i64 0)"
+%strlen.bb.1.i.v3,trunc i64 %strlen.bb.1.i.v2 to i8
+%strlen.bb.1.i.v4,"icmp eq i8 %strlen.bb.1.i.v3, 0"
+%strlen.bb.1.i.v5,"getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1"
+%linux_name_hash_strlen.exit.v0,ptrtoint ptr %strlen.bb.1.i.v0 to i64
+%linux_name_hash_strlen.exit.v1,ptrtoint ptr %capture.v2 to i64
+%linux_name_hash_strlen.exit.v2,"sub i64 %linux_name_hash_strlen.exit.v0, %linux_name_hash_strlen.exit.v1"
+%linux_name_hash_strlen.exit.v3,trunc i64 %linux_name_hash_strlen.exit.v2 to i32
+%linux_name_hash_strlen.exit.v4,"icmp eq i32 %linux_name_hash_strlen.exit.v3, 0"
+%kernfs_name_hash.bb.3.v0,"phi i32 [ %kernfs_name_hash.bb.3.v3, %kernfs_name_hash.bb.3 ], [ %linux_name_hash_strlen.exit.v3, %linux_name_hash_strlen.exit ]"
+%kernfs_name_hash.bb.3.v1,"phi i64 [ %kernfs_name_hash.bb.3.v13, %kernfs_name_hash.bb.3 ], [ %kernfs_name_hash.bb.2.v0, %linux_name_hash_strlen.exit ]"
+%kernfs_name_hash.bb.3.v2,"phi ptr [ %kernfs_name_hash.bb.3.v4, %kernfs_name_hash.bb.3 ], [ %capture.v2, %linux_name_hash_strlen.exit ]"
+%kernfs_name_hash.bb.3.v3,"add i32 %kernfs_name_hash.bb.3.v0, -1"
+%kernfs_name_hash.bb.3.v4,"getelementptr i8, ptr %kernfs_name_hash.bb.3.v2, i64 1"
+%kernfs_name_hash.bb.3.v5,ptrtoint ptr %kernfs_name_hash.bb.3.v2 to i64
+%kernfs_name_hash.bb.3.v6,"call i64 @probe_read(i64 %kernfs_name_hash.bb.3.v5, i64 1, i64 0)"
+%kernfs_name_hash.bb.3.v7,trunc i64 %kernfs_name_hash.bb.3.v6 to i8
+%kernfs_name_hash.bb.3.v8,zext i8 %kernfs_name_hash.bb.3.v7 to i64
+%kernfs_name_hash.bb.3.v9,"shl nuw nsw i64 %kernfs_name_hash.bb.3.v8, 4"
+%kernfs_name_hash.bb.3.v10,"add i64 %kernfs_name_hash.bb.3.v9, %kernfs_name_hash.bb.3.v1"
+%kernfs_name_hash.bb.3.v11,"lshr i64 %kernfs_name_hash.bb.3.v8, 4"
+%kernfs_name_hash.bb.3.v12,"add i64 %kernfs_name_hash.bb.3.v10, %kernfs_name_hash.bb.3.v11"
+%kernfs_name_hash.bb.3.v13,"mul i64 %kernfs_name_hash.bb.3.v12, 11"
+%kernfs_name_hash.bb.3.v14,"icmp eq i32 %kernfs_name_hash.bb.3.v3, 0"
+%kernfs_name_hash.bb.4.v0,"phi i64 [ %kernfs_name_hash.bb.2.v0, %linux_name_hash_strlen.exit ], [ %kernfs_name_hash.bb.3.v13, %kernfs_name_hash.bb.3 ]"
+%kernfs_name_hash.bb.4.v1,"mul i64 %kernfs_name_hash.bb.4.v0, 7046029254386353131"
+%kernfs_name_hash.bb.4.v2,"lshr i64 %kernfs_name_hash.bb.4.v1, 32"
+%kernfs_name_hash.bb.4.v3,"and i64 %kernfs_name_hash.bb.4.v2, 2147483647"
+%kernfs_name_hash.bb.4.v4,"and i64 %kernfs_name_hash.bb.4.v1, 9223372028264841216"
+%kernfs_name_hash.bb.4.v5,"icmp eq i64 %kernfs_name_hash.bb.4.v4, 0"
+%kernfs_name_hash.bb.4.v6,"or disjoint i64 %kernfs_name_hash.bb.4.v3, 2"
+%kernfs_name_hash.bb.4.v7,"select i1 %kernfs_name_hash.bb.4.v5, i64 %kernfs_name_hash.bb.4.v6, i64 %kernfs_name_hash.bb.4.v3"
+%kernfs_name_hash.bb.4.v8,"tail call i64 @llvm.umin.i64(i64 %kernfs_name_hash.bb.4.v7, i64 2147483646)"
+%kernfs_name_hash.bb.4.v9,trunc i64 %kernfs_name_hash.bb.4.v8 to i32
+%kernfs_name_hash.bb.4.v10,zext i32 %kernfs_name_hash.bb.4.v9 to i64

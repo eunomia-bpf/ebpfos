@@ -1210,3 +1210,19 @@ partly scanned class state. First builds/guests pass. No state refinement,
 source cap, new KOperation, product edit, full run or admission gain; live
 pointer bounds/lifetimes, typed saved pointers and compiled re-entry remain
 open. Further selections require WK re-ranking and prior README review.
+
+PX2's [kernfs name hash prototype](../experiments/proto/kernfs-name-hash-verified-steps/README.md)
+uses canonical `kernfs_name_hash`, an unmeasured 838-path processing-limit
+blocker in completed WK `084455Z` (state `not_checked`). Actual `strlen`
+inlines before the unchanged two-edge cut; admission takes 342/405 processed
+instructions with a 176-byte record. Private uncut reaches 1,000,001 processed.
+All 1,900 separate-native/JIT comparisons preserve 634,558 ordered reads,
+exact u32 answers and input bytes, zero errors; 950 originals match an affine
+arithmetic model. Trace-derived length/hash edges 157,843/156,940 match
+single-step pending returns. Eighteen selected salts exercise reserved outputs;
+six aliases and all nonzero bytes agree. README gives U exact cuts, full cell
+mapping, namespace read before length, i32 count truncation and u64 rolling
+hash. Source-only `strstr` inspection repeats the prior `strnstr` question and
+is not compiled. First builds/guests pass. No state refinement, cap, new
+KOperation, product edit, full run or admission gain; live pointer bounds,
+namespace lifetime, typed saved pointers and compiled re-entry remain open.
