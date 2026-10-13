@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../idioms/global_read_address_cells.h"
+#include "../idioms/source_initializer_witnesses.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Operator.h"
 
@@ -89,6 +90,44 @@ inline bool scalarReadRegion(ebpfos::ImageTypes &types, unsigned id,
   return selected!=members.size() && scalarReadRegion(types,btf_members(native)[selected].type,
       members[selected]->getBaseType(),offset-members[selected]->getOffsetInBits()/8,bits);
 }
+inline llvm::SmallPtrSet<const btf_type *,16> persistentGlobalVariables(
+    ebpfos::ImageTypes &types) {
+  llvm::SmallPtrSet<const btf_type *,16> allocated;
+  for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+    auto *section=types.image.type(id);
+    if(!btf_is_datasec(section))continue;
+    std::string sectionName=types.image.name(id);
+    llvm::StringRef name(sectionName);
+    if(name.starts_with(".init") || name.starts_with(".exit") || name.contains("percpu"))continue;
+    for(unsigned i=0;i<btf_vlen(section);++i)
+      allocated.insert(types.image.type(btf_var_secinfos(section)[i].type));
+  }
+  return allocated;
+}
+// Shared allocation/layout requirements for external native global bindings.
+template<class StorageMatches>
+unsigned nativeGlobalDeclaration(llvm::GlobalVariable &global,
+    ebpfos::ImageTypes &types,
+    const llvm::SmallPtrSetImpl<const btf_type *> &allocated,
+    StorageMatches storageMatches,
+    llvm::SmallVectorImpl<llvm::DIGlobalVariableExpression *> &descriptions) {
+  if(!global.isDeclaration() || global.use_empty() ||
+      global.getAddressSpace() || global.isThreadLocal() ||
+      !global.hasExternalLinkage() || global.getSection()==".ksyms" ||
+      global.getSection().contains("percpu"))return 0;
+  auto ids=types.image.find(BTF_KIND_VAR,global.getName());
+  if(ids.size()!=1)return 0;
+  auto *variable=types.image.type(ids[0]);
+  if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
+      types.declarationTags.count(ids[0]) ||
+      !storageMatches(global.getValueType(),variable->type))return 0;
+  ebpfos::sourceGlobalDebug(global,descriptions);
+  if(descriptions.empty())return 0;
+  for(auto *expression:descriptions)
+    if(expression->getExpression()->getNumElements()!=0 ||
+        !expression->getVariable()->getType())return 0;
+  return ids[0];
+}
 // Bind an external source declaration to its actual allocated kernel VAR.
 // Only complete scalar reads are supported. A pointer escape, writer, dynamic
 // index or mismatching source layout leaves the original declaration intact.
@@ -96,35 +135,12 @@ template<class StorageMatches>
 unsigned importGlobalScalarReads(llvm::Module &module, ebpfos::ImageTypes &types,
                                  StorageMatches storageMatches) {
   using namespace llvm;
-  unsigned count=0;SmallPtrSet<const btf_type *,16> allocated;
-  for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
-    auto *section=types.image.type(id);
-    if(!btf_is_datasec(section))continue;
-    std::string sectionName=types.image.name(id);
-    StringRef name(sectionName);
-    if(name.starts_with(".init") || name.starts_with(".exit") || name.contains("percpu"))continue;
-    for(unsigned i=0;i<btf_vlen(section);++i)
-      allocated.insert(types.image.type(btf_var_secinfos(section)[i].type));
-  }
+  unsigned count=0;auto allocated=persistentGlobalVariables(types);
   for(GlobalVariable &global:module.globals()) {
-    if(!global.isDeclaration() || global.use_empty() ||
-       global.getAddressSpace() || global.isThreadLocal() ||
-       !global.hasExternalLinkage() || global.getSection()==".ksyms" ||
-       global.getSection().contains("percpu"))continue;
-    auto ids=types.image.find(BTF_KIND_VAR,global.getName());
-    if(ids.size()!=1)continue;
-    auto *variable=types.image.type(ids[0]);
-    if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
-       types.declarationTags.count(ids[0]) ||
-       !storageMatches(global.getValueType(),variable->type))continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;
-    ebpfos::sourceGlobalDebug(global,descriptions);
-    if(descriptions.empty())continue;
-    bool described=true;
-    for(auto *expression:descriptions)
-      described &= expression->getExpression()->getNumElements()==0 &&
-          expression->getVariable()->getType();
-    if(!described)continue;
+    unsigned id=nativeGlobalDeclaration(global,types,allocated,storageMatches,descriptions);
+    if(!id)continue;
+    auto *variable=types.image.type(id);
     SmallVector<Value *,8> pending{&global};SmallPtrSet<Value *,16> seen;
     unsigned reads=0;bool complete=true;
     while(!pending.empty() && complete) {

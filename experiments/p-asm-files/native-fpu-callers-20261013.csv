@@ -1,0 +1,120 @@
+kind,function,arm,verdict,count,detail
+WK BusyBox rank,save_fpregs_to_fpstate,084455Z,not compiled,839,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7"
+WK BusyBox rank,restore_fpregs_from_fpstate,084455Z,not compiled,838,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4"
+WK waiting native callers,save_fpregs_to_fpstate,084455Z,overlapping,613,Original assembly barrier in completed run; native entries already registered in handed-off image
+WK waiting native callers,restore_fpregs_from_fpstate,084455Z,overlapping,613,Original assembly barrier in completed run; native entries already registered in handed-off image
+native list,,unchanged image,declared,201,
+native list,,unchanged image,registered,144,
+native list,,unchanged image,unavailable,57,
+native sites,,without two FPU imports,,25,
+native sites,,with two FPU imports,,35,
+caller cohort,,,,9,"Only direct callers of the two source boundaries; canonical IR extracted, never copied"
+native import scope,__switch_to,before,assembly-requirements,1,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+native import scope,fpu_reset_from_exception_fixup,before,compiled,0,
+native import scope,fpu_sync_fpstate,before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+native import scope,fpu_clone,before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+native import scope,switch_fpu_return,before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+native import scope,fpregs_lock_and_load,before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+native import scope,copy_fpstate_to_sigframe,before,assembly-requirements,1,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082"
+native import scope,__xfd_enable_feature,before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+native import scope,fixup_exception,before,assembly-requirements,1,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+native import scope,__switch_to,after,assembly-requirements,1,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+native import scope,fpu_reset_from_exception_fixup,after,compiled,0,
+native import scope,fpu_sync_fpstate,after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+native import scope,fpu_clone,after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+native import scope,switch_fpu_return,after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+native import scope,fpregs_lock_and_load,after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+native import scope,copy_fpstate_to_sigframe,after,assembly-requirements,1,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082"
+native import scope,__xfd_enable_feature,after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+native import scope,fixup_exception,after,assembly-requirements,1,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+object binding scope,__switch_to,object-before,assembly-requirements,1,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+object binding scope,fpu_reset_from_exception_fixup,object-before,compiled,0,
+object binding scope,fpu_sync_fpstate,object-before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+object binding scope,fpu_clone,object-before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+object binding scope,switch_fpu_return,object-before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+object binding scope,fpregs_lock_and_load,object-before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+object binding scope,copy_fpstate_to_sigframe,object-before,assembly-requirements,1,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082"
+object binding scope,__xfd_enable_feature,object-before,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+object binding scope,fixup_exception,object-before,assembly-requirements,1,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+object binding scope,__switch_to,object-after,assembly-requirements,1,"error: unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to unlowered x86 assembly: opcode=WRFSBASE64; memory instruction requires its lowering: WRFSBASE64 in __switch_to unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __switch_to unlowered x86 assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0 in __switch_to at line 2148200225"
+object binding scope,fpu_reset_from_exception_fixup,object-after,compiled,0,
+object binding scope,fpu_sync_fpstate,object-after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_sync_fpstate at line 2148287016
+object binding scope,fpu_clone,object-after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpu_clone at line 2148287016
+object binding scope,switch_fpu_return,object-after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in switch_fpu_return at line 2148287016
+object binding scope,fpregs_lock_and_load,object-after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in fpregs_lock_and_load at line 2148287016
+object binding scope,copy_fpstate_to_sigframe,object-after,assembly-requirements,1,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=XSAVE64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_fpstate_to_sigframe unlowered x86 assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5 in copy_fpstate_to_sigframe at line 2148172082"
+object binding scope,__xfd_enable_feature,object-after,assembly-requirements,1,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __xfd_enable_feature at line 2148396573
+object binding scope,fixup_exception,object-after,assembly-requirements,1,error: unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception unlowered x86 assembly: segmented opcode=MOV32sr; typed CPU/context storage binding required in fixup_exception unlowered x86 assembly: opcode=MOV64ri; runtime-constant patch site requires captured-value binding: runtime_ptr_USER_PTR_MAX in fixup_exception at line 2158822011
+object bindings,copy_fpstate_to_sigframe,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,fpu_reset_from_exception_fixup,candidate,bound,1,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,__switch_to,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,fpu_clone,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,fixup_exception,candidate,bound,1,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,__xfd_enable_feature,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,fpu_sync_fpstate,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,switch_fpu_return,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+object bindings,fpregs_lock_and_load,candidate,bound,0,Only existing original VAR addresses; no field or lifetime authority inferred
+host object control,whole_object,candidate,PASS,1,
+host object control,constant_object,candidate,PASS,1,
+host object control,aliased_metadata,candidate,PASS,1,
+host object control,repeated_calls,candidate,PASS,1,
+host object control,unknown_call,candidate,PASS,1,
+host object control,other_pointee,candidate,PASS,1,
+host object control,opaque_pointee,candidate,PASS,1,
+host object control,user_address,candidate,PASS,1,
+host object control,field_address,candidate,PASS,1,
+host object control,offset_address,candidate,PASS,1,
+host object control,mixed_read,candidate,PASS,1,
+host object control,mixed_write,candidate,PASS,1,
+host object control,pointer_store,candidate,PASS,1,
+host object control,pointer_return,candidate,PASS,1,
+host object control,selected_pointer,candidate,PASS,1,
+host object control,init_storage,candidate,PASS,1,
+host object control,percpu_storage,candidate,PASS,1,
+host object control,missing_var,candidate,PASS,1,
+host object control,source_member_name,candidate,PASS,1,
+host object control,source_signedness,candidate,PASS,1,
+host object control,source_extent,candidate,PASS,1,
+host object control,stale_function,candidate,PASS,1,
+host object control,stale_prototype,candidate,PASS,1,
+host object control,missing_call_contract,candidate,PASS,1,
+host object control,no_debug,candidate,PASS,1,
+host scalar control,scalar_field,candidate,PASS,1,
+host scalar control,fixed_array,candidate,PASS,1,
+host scalar control,complete_array_pair,candidate,PASS,1,
+host scalar control,enum,candidate,PASS,1,
+host scalar control,volatile,candidate,PASS,1,
+host scalar control,unread_callback_prototype,candidate,PASS,1,
+host scalar control,partial_integer,candidate,PASS,1,
+host scalar control,pointer_cell,candidate,PASS,1,
+host scalar control,writer,candidate,PASS,1,
+host scalar control,escape,candidate,PASS,1,
+host scalar control,dynamic_array,candidate,PASS,1,
+host scalar control,atomic,candidate,PASS,1,
+host scalar control,member_name_mismatch,candidate,PASS,1,
+host scalar control,member_width_mismatch,candidate,PASS,1,
+host scalar control,missing_var,candidate,PASS,1,
+host scalar control,freed_init_storage,candidate,PASS,1,
+host scalar control,numeric_union_views,candidate,PASS,1,
+host scalar control,pointer_union_view,candidate,PASS,1,
+host scalar control,bitfield_cell,candidate,PASS,1,
+host scalar control,real_definition,candidate,PASS,1,
+KVM caller load,fpu_reset_from_exception_fixup,object-before,open,-95,"{""arm"": ""object-before"", ""errno"": 95, ""function"": ""fpu_reset_from_exception_fixup"", ""global_functions"": 0, ""id"": ""object-before-1"", ""load_instructions"": 0, ""rc"": -95, ""stage"": ""open"", ""verifier_log_bytes"": 0, ""verifier_log_capacity"": 8388608, ""verifier_log_full"": false, ""verifier_log_level"": 2}"
+KVM load instructions,fpu_reset_from_exception_fixup,object-before,,0,
+KVM verifier log bytes,fpu_reset_from_exception_fixup,object-before,,0,
+KVM caller load,fpu_reset_from_exception_fixup,object-after,load,-22,"{""arm"": ""object-after"", ""errno"": 22, ""function"": ""fpu_reset_from_exception_fixup"", ""global_functions"": 0, ""id"": ""object-after-1"", ""load_instructions"": 8, ""rc"": -22, ""stage"": ""load"", ""verifier_log_bytes"": 1885, ""verifier_log_capacity"": 8388608, ""verifier_log_full"": false, ""verifier_log_level"": 2}"
+KVM load instructions,fpu_reset_from_exception_fixup,object-after,,8,
+KVM verifier log bytes,fpu_reset_from_exception_fixup,object-after,,1885,
+KVM rejection,fpu_reset_from_exception_fixup,candidate,pointer trust,0,"R1 must be referenced or trusted; actual init_fpstate PTR_TO_BTF_ID, restore_fpregs_from_fpstate#55299; V contract remains"
+layout evidence,init_fpstate,actual image,complete source layout,1,"Original variable/type/extent match: VAR 46280, fpstate 44198, 4160 bytes. Physical LLVM union matcher refuses; only whole address is passed"
+layout evidence,init_fpstate,actual image,physical union matcher,0,Complete source describesParameter succeeds; matchesStorage refuses. Direct BPF reads keep the physical check
+executable LLVM graph,fpu_reset_from_exception_fixup,paired,equal,1,llvm-diff succeeds on complete before/after types modules; no caller instruction or native prototype rewrite
+guest,callers,KVM,powered off and reclaimed,9.068230411969125,240-second guest ownership/timeout; no caller execution
+guest,object-callers,KVM,powered off and reclaimed,6.536547372117639,240-second guest ownership/timeout; no caller execution
+image,/workspaces/repository/.build/p-native-gs-boundary-20261013/image,,existing matching L1,,9cd3b57d8af9df17d58614d1737056b5fe44396ae60952ae56a953063f124448
+compiler source,,frozen snapshot,,,629166a5ab48bbfd901f50be0a7a45bffb993bda
+new own admissions,,,,0,
+new compilations,,,,0,
+scoped compilation losses,,,,0,
+native entry differential tests,,,,0,
+full batches,,,,0,

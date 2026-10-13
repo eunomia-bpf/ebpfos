@@ -38,6 +38,7 @@
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
 #include "native_set/read_globals.h"
+#include "native_set/object_arguments.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -285,8 +286,10 @@ struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
     ImageTypes types(path,module.getDataLayout());
     unsigned count=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
-    outs()<<json::Value(json::Object{{"native_global_scalar_reads",count}})<<'\n';
-    return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    unsigned arguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
+    outs()<<json::Value(json::Object{{"native_global_scalar_reads",count},
+        {"native_global_object_arguments",arguments}})<<'\n';
+    return count || arguments ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 
@@ -1863,7 +1866,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     changed |= chainLoads!=0 || callTypes!=0 || unused!=0;
     unsigned globalReads=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
-    changed |= globalReads!=0;
+    unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
+    changed |= globalReads!=0 || globalArguments!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
@@ -1873,7 +1877,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"native_global_scalar_reads",globalReads},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
+        {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

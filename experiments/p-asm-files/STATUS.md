@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox FPU caller binding/CSV](native-fpu-callers-20261013.md): save/restore boundaries
+rank **839 / 838 overlapping BusyBox closures**, each with 613 waiting native
+callers in completed WK `084455Z`. Nine affected originals gain ten imports;
+45 host controls pass. Original object binding clears the caller's data extern;
+**0 newly admitted**: KVM rejects `init_fpstate` with “R1 must be referenced or
+trusted”. V: native pointee/type binding supplies no trust or FPU ownership.
+Current 201 / 144 / 57 image stays `9cd3b57d8af9`; WK full effect pending.
+
 [BusyBox GS boundary/CSV](native-gs-boundary-20261013.md): WK `084455Z` ranks the native
 selector boundary at **839 BusyBox closures / 614 waiting native-set callers**.
 Bulk 201 declared / 144 registered / 57 unavailable; five real callers gain

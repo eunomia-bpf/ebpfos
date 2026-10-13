@@ -73,3 +73,19 @@ allocated extents or field/pointee authority. The caller import accepts only
 complete scalar-read graphs, with no writer, pointer escape, init/exit or per-CPU
 binding. Twenty host controls pass; three actual callers reach U/V failures,
 with zero new admissions. Raw: `results/p-native-global-reads-20261013/`.
+
+## Whole original object at a native call, 2026-10-13
+
+The [BusyBox FPU caller binding/CSV](../../experiments/p-asm-files/native-fpu-callers-20261013.md)
+records `init_fpstate` with actual allocated VAR 46280 / `fpstate` type 44198,
+4,160-byte extent and matching complete source layout. LLVM's merged union
+storage representation fails the physical field matcher (`storage=0`, source
+`describesParameter=1`). A whole-address-only native argument supplies no BPF
+field offsets: the generic object binding checks the actual allocation/extent,
+complete source type and exact original native pointee, while rejecting reads,
+writes, offsets and escapes. Direct scalar reads retain their physical check.
+All 25 object and 20 scalar controls pass; the actual caller's paired KVM load
+clears libbpf `-95` but reaches `-22`, “R1 must be referenced or trusted”. A
+resolved persistent VAR address establishes neither trusted-pointer provenance
+nor dynamic FPU-state allocation/ownership. No verifier checks are relaxed and
+no caller executes. Compressed evidence: `results/p-native-fpu-callers-20261013/`.
