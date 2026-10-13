@@ -1,0 +1,36 @@
+scope,function_or_metric,before,after,detail,raw_evidence
+metric,declared,192,197,,selection.json.gz;postlink-selection.json.gz
+metric,registered,135,140,,registration/execution.log.gz;identity.json.gz
+metric,failed_preparation,57,57,,postlink-selection.json.gz
+metric,native_call_sites,6,12,,before-native-set.log.gz;after-native-set.log.gz
+metric,forwarded_scalar_bounds,0,6,,after-native-set.log.gz
+metric,new_original_admissions,0,0,,identity.json.gz
+metric,caller_KVM_loads,0,0,,identity.json.gz
+metric,header_preference_controls,,4,,selector-controls.log.gz
+metric,record_regression_controls,,7,,record-regression-controls.log.gz
+metric,initial_source_emission_rc,,1,,initial-source-emission-command.json.gz
+metric,corrected_source_emission_rc,,0,,source-emission-command.json.gz
+metric,initial_duplicate_header_link_rc,,1,,initial-linux-final-link.log.gz
+metric,final_native_link_rc,,0,,native-link-commands.json.gz
+metric,initial_native_mem_write_FUNC_count,1,0,,failed-image-BTF-readback.json.gz
+metric,final_native_mem_write_FUNC_count,,1,,identity.json.gz
+metric,image_sha256,,36307174e694308088504e3dc32a3da27ad9f00077a2491e9ff692fb97b1a9d1,,identity.json.gz
+metric,kernel_commit,,412d5c22e643f1705cdd08466dbcefd3d3cb49f8,,identity.json.gz
+WK084455_source_reach,__default_send_IPI_dest_field,3,840,direct callers; overlapping BusyBox source-path count,source-ranking.json.gz
+final_image_prototype,__default_send_IPI_dest_field,26052,15569,parameters=3,identity.json.gz
+WK084455_source_reach,__default_send_IPI_shortcut,3,838,direct callers; overlapping BusyBox source-path count,source-ranking.json.gz
+final_image_prototype,__default_send_IPI_shortcut,26053,15570,parameters=2,identity.json.gz
+WK084455_source_reach,apic_mem_wait_icr_idle,24,838,direct callers; overlapping BusyBox source-path count,source-ranking.json.gz
+final_image_prototype,apic_mem_wait_icr_idle,30949,823,parameters=0,identity.json.gz
+WK084455_source_reach,apic_mem_wait_icr_idle_timeout,26,840,direct callers; overlapping BusyBox source-path count,source-ranking.json.gz
+final_image_prototype,apic_mem_wait_icr_idle_timeout,30950,4172,parameters=0,identity.json.gz
+WK084455_source_reach,native_apic_mem_write,24,838,direct callers; overlapping BusyBox source-path count,source-ranking.json.gz
+final_image_prototype,native_apic_mem_write,43256,22244,parameters=2,identity.json.gz
+scoped_native_import,default_send_IPI_single_phys,0,1,"tail call void @__default_send_IPI_dest_field(i32 noundef %9, i32 noundef %1, i32 noundef 0) #3, !dbg !406814, !ebpfos.native.entry !406507",after-call-readback.json.gz
+scoped_native_import,default_send_IPI_mask_sequence_phys,0,1,"tail call void @__default_send_IPI_dest_field(i32 noundef %19, i32 noundef %1, i32 noundef 0) #3, !dbg !406904, !ebpfos.native.entry !406507",after-call-readback.json.gz
+scoped_native_import,default_send_IPI_mask_allbutself_phys,0,1,"tail call void @__default_send_IPI_dest_field(i32 noundef %25, i32 noundef %1, i32 noundef 0) #3, !dbg !406983, !ebpfos.native.entry !406507",after-call-readback.json.gz
+scoped_native_import,default_send_IPI_allbutself,0,1,"tail call void @__default_send_IPI_shortcut(i32 noundef 786432, i32 noundef %0) #3, !dbg !407003, !ebpfos.native.entry !406508",after-call-readback.json.gz
+scoped_native_import,default_send_IPI_all,0,1,"tail call void @__default_send_IPI_shortcut(i32 noundef 524288, i32 noundef %0) #3, !dbg !407018, !ebpfos.native.entry !406508",after-call-readback.json.gz
+scoped_native_import,default_send_IPI_self,0,1,"tail call void @__default_send_IPI_shortcut(i32 noundef 262144, i32 noundef %0) #3, !dbg !407024, !ebpfos.native.entry !406508",after-call-readback.json.gz
+guest,pre-U-registration,,0,host_reclaimed=True;elapsed=8.5349182151258,pre-U-registration.guest.json.gz
+guest,registration,,0,host_reclaimed=True;elapsed=8.536035334691405,registration.guest.json.gz

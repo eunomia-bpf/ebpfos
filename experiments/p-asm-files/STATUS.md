@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[BusyBox APIC boundaries/CSVs](native-busybox-ipi-20261013.md): destination-field,
+shortcut, ICR wait/timeout and MMIO write join the native set. All 197 declared /
+140 registered / 57 failures; six direct IPI callers gain six checked native
+sites. Final image `36307174e694` includes U's existing-service registration
+repair; registration boots pass, caller admission remains WK work.
+V: hardware-body scalar accesses are native; caller argument/lifetime/IRQ
+contracts remain checked. Priority follows 838–840 saved BusyBox paths.
+
 [Checked user stores/CSVs](native-user-write-20261013.md): 14 additional native
 imports in six callers; `bpf_task_fd_query_copy` and `__x64_sys_sendfile` newly
 compile, zero original admissions measured. Thirty caller controls and nine

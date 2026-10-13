@@ -68,6 +68,13 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[BusyBox APIC bulk handoff/CSVs](../experiments/p-asm-files/native-busybox-ipi-20261013.md):
+all 197 declarations processed, 140 registered in image `36307174e694`,
+57 preparation failures. Five original hardware boundaries include the
+BusyBox destination-field blocker; six direct callers gain checked native
+imports. Image-BTF preference avoids duplicate header emission. Final image
+includes U's existing-service registration repair; WK admission pending.
+
 [Checked user-store caller handoff/CSVs](../experiments/p-asm-files/native-user-write-20261013.md):
 all 192 declarations processed, 135 registered in image `7d62b346d571`,
 57 preparation failures. Four original checked macro boundaries add 14 native
@@ -133,6 +140,11 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | APIC mask-all-but-self binding (`__SCT__apic_call_send_IPI_mask_allbutself`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch excluding this CPU | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
 | `iret_to_self` | Original self-IRET serialization sequence; seven PUSH callers in WK `084455Z`, exact inline-frame import | P (SC prototype/dispatch) |
+| `__default_send_IPI_dest_field` | Original xAPIC ICR destination/vector writes and completion wait; WK BusyBox next-layer scalar-access blocker (coordinator: 845 paths; saved 084455Z: 840) | P / V / SC |
+| `__default_send_IPI_shortcut` | Original xAPIC shorthand IPI write and NMI wait selection; 838 saved WK BusyBox paths | P / V / SC |
+| `apic_mem_wait_icr_idle` | Original xAPIC ICR completion polling; 838 saved WK BusyBox paths | P / V / SC |
+| `apic_mem_wait_icr_idle_timeout` | Original xAPIC bounded NMI ICR completion polling with retry accounting; 840 saved WK source paths | P / V / SC |
+| `native_apic_mem_write` | Original configured MMIO MOV/XCHG alternative; 838 saved WK BusyBox paths; retain exact header body | P / V / SC |
 | `native_irq_disable` | IRQ disable: original inline body registered; one original caller admits in scoped KVM, WK pending | P (SC prototype/dispatch) |
 | `native_irq_enable` | IRQ enable: original inline body registered; three originals compile and balanced IRQ family matches; WK admission pending | P (SC prototype/dispatch) |
 | `native_local_irq_save` | IRQ flags and halt: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |

@@ -8,6 +8,7 @@
 #include <linux/bitops.h>
 #include <linux/string.h>
 #include <linux/uaccess.h>
+#include <asm/apic.h>
 #include <asm/archrandom.h>
 #include <asm/checksum.h>
 #include <asm/cpuid/api.h>
@@ -30,6 +31,7 @@ RETAIN(native_irq_enable);
 RETAIN(native_local_irq_save);
 RETAIN(native_local_irq_restore);
 RETAIN(iret_to_self);
+RETAIN(native_apic_mem_write);
 RETAIN(native_safe_halt);
 RETAIN(native_halt);
 RETAIN(native_read_cr0);

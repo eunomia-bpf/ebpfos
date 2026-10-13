@@ -206,3 +206,16 @@ read-boundary controls still pass. Dead aggregate stack reads disappear in
 ordinary DCE after the write closes. Two original callers compile; their
 ordinary dependencies and WK admission remain open. Raw initial/final compiler
 logs and the owned registration boot: `results/p-native-user-write-20261013/`.
+
+## Prefer an existing image function before retaining its header body, 2026-10-13
+
+The [BusyBox APIC bulk check/CSVs](../../experiments/p-asm-files/native-busybox-ipi-20261013.md)
+selected `native_apic_mem_write` from a diagnostic header object although the
+previous image already contained one unique FUNC and executable symbol. The
+extra header retention added a second local ELF copy; final BTF readback had
+zero matching FUNC records and the resolver refused the image. Prefer the
+existing image BTF/ELF function, and use header retention only when no image
+FUNC exists. Missing code or ambiguous image FUNC records still refuse rather
+than falling back to another prototype. The original selection, failing link,
+zero/one FUNC readbacks and both ELF names remain compressed under
+`results/p-native-busybox-ipi-20261013/`; selector controls cover all three paths.

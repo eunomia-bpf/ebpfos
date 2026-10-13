@@ -70,7 +70,13 @@ int main(int argc,char **argv) {
  unsigned admitted=0,failed=0;
  for (const auto &name:names) {
   json::Object row{{"function",name}};if (existing.count(name)) { row["status"]="existing";rows.push_back(std::move(row));continue; }
-  const ebpfos::BTF *b=headers.count(name)?&inlined:&image;auto ids=b->find(BTF_KIND_FUNC,name);std::string why;
+  // Prefer an already callable original image function. Retaining another
+  // copy of a header body can make pahole's consistent_func omit its FUNC.
+  // An ambiguous existing FUNC never falls back to a different header type.
+  auto original=image.find(BTF_KIND_FUNC,name);
+  bool header=headers.count(name) && original.empty();
+  const ebpfos::BTF *b=header?&inlined:&image;
+  auto ids=header?inlined.find(BTF_KIND_FUNC,name):original;std::string why;
   unsigned proto=ids.size()==1 ? b->type(ids.front())->type : 0;bool captured=false;
   // Only an absent FUNC can borrow a configured source declaration. Existing
   // ambiguity is never resolved by selecting another prototype.
@@ -85,7 +91,7 @@ int main(int argc,char **argv) {
    }
   }
   if (!proto) why="missing unique original FUNC prototype";
-  else if ((captured || !headers.count(name)) && !code.count(name)) why="missing original executable symbol";
+  else if ((captured || !header) && !code.count(name)) why="missing original executable symbol";
   else {
    why=unsupported(*b,proto);
    // A C array parameter decays to a pointer in FUNC_PROTO. For assembly,
@@ -100,7 +106,7 @@ int main(int argc,char **argv) {
   if (!why.empty()) { row["status"]="failed";row["reason"]=why;++failed; }
   else {
    auto *p=b->type(proto);auto *ret=b->type(b->strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
-   out<<(!captured && headers.count(name)?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
+   out<<(!captured && header?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
    if (captured) out<<"NATIVE_PROTOTYPE("<<name<<")\n";
    json::Array objects;
    for(unsigned i=0;i<btf_vlen(p);++i) {
@@ -108,7 +114,7 @@ int main(int argc,char **argv) {
     std::set<unsigned> seen;
     if(pointer && btf_is_ptr(pointer) && flexible(*b,pointer->type,seen)) objects.push_back(i);
    }
-   row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && headers.count(name));row["source_prototype"]=captured;row["typed_object_arguments"]=std::move(objects);++admitted;
+   row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && header);row["source_prototype"]=captured;row["typed_object_arguments"]=std::move(objects);++admitted;
   }
   rows.push_back(std::move(row));
  }

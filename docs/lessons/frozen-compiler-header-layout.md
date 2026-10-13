@@ -543,3 +543,15 @@ KVM checks. Keep each source snapshot immutable for the entire build and
 check, rather than restoring one header around a concurrent compiler. Raw
 attempts and stable source trees are retained in
 `results/sc-immutable-callbacks-20261013/host-checks.tar.gz`.
+
+## Replay only the saved command in a Kbuild command file, 2026-10-13
+
+The [APIC source-emission check/CSVs](../../experiments/p-asm-files/native-busybox-ipi-20261013.md)
+initially parsed the complete `.cmd` file as shell arguments, passing dependency
+records and literal newlines to Clang. Emission returned 1 before any body was
+produced. Use the first `savedcmd_... :=` assignment, preserving its shell
+quoting and Make pound expansion, as the existing image-relink helper does.
+The corrected emission returns 0. Exact failed/corrected arguments and stderr:
+`results/p-native-busybox-ipi-20261013/initial-source-emission-command.json.gz`
+and adjacent compressed logs. This is a diagnostic replay repair, not a new
+compiler or admission gate.
