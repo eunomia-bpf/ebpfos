@@ -1,0 +1,92 @@
+cause,owner,kind,own_body_state,functions,path_function_pairs
+dependency not compiled,P/U/V/SC (callees),body,not admitted,5913,4615217
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,body,not admitted,1025,791660
+unavailable body or binding,SC,external binding,unavailable,252,203536
+pointer_provenance: # invalid mem access 'scalar',V,body,not admitted,131,104339
+loop_bound: infinite loop detected at insn #,U,body,not admitted,73,59735
+pointer_provenance: # invalid mem access '<symbol>',V,body,not admitted,50,37864
+other: pointer store: destination is not writable,V,body,not admitted,43,36177
+koperation_registration: kfunc btf_id # is not registered as a KOperation,U,body,not admitted,39,31140
+pointer_provenance: # invalid mem access 'mem_or_null',V,body,not admitted,39,28622
+"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,body,not admitted,39,31974
+offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,body,not admitted,29,23553
+verifier_limit: The sequence of # jumps is too complex.,U,body,not admitted,28,21874
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,body,not admitted,26,18507
+codegen: BPF stack limit exceeded,U,body,not admitted,24,19344
+other: # type=scalar expected=fp,V,body,not admitted,24,19344
+offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,body,not admitted,18,15138
+no_diagnostic,V,body,not admitted,17,12624
+"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,body,not admitted,17,14306
+btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,body,not admitted,13,10101
+codegen: only small returns supported,V,body,not admitted,13,6738
+return_abi: At subprogram exit the register # is not a scalar value (map_value),V,body,not admitted,13,10933
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,body,not admitted,12,10092
+btf_prototype: arg## fixed memory cannot erase typed write authority,V,body,not admitted,12,10094
+field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,body,not admitted,11,9251
+"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,body,not admitted,9,7571
+codegen: aggregate returns are not supported,V,body,not admitted,8,5890
+assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,body,not admitted,7,5887
+assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,body,not admitted,7,5887
+assembly: typed CPU/context storage binding required,U,body,not admitted,7,5047
+memory_alignment: misaligned access off (#; #)+# size #,V,body,not admitted,7,5887
+memory_bounds: access beyond BTF type bounds,V,body,not admitted,7,5895
+"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,body,not admitted,7,5889
+ownership: # must be referenced or trusted,U,body,not admitted,7,5047
+codegen: unsupported argument ABI,V,body,not admitted,6,5046
+pointer_provenance: # #-bit pointer arithmetic prohibited,V,body,not admitted,6,5054
+call_structure: recursive call,SC,body,not admitted,5,4205
+offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,body,not admitted,5,4206
+assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,body,not admitted,4,845
+blocked_subprogram: verifier_limit,U,body,not admitted,4,2527
+other: [#] TYPE_TAG rcu type_id=#,V,body,not admitted,4,3364
+verifier_limit: BPF program is too large. Processed # insn,U,body,not admitted,4,3364
+assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,P,body,not admitted,3,2523
+assembly_lifting: symbolic data relocation requires typed data binding,P,external binding,unavailable,3,2523
+"memory_bounds: invalid access to map value, value_size=# off=# size=#",V,body,not admitted,3,2523
+"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,body,not admitted,3,2523
+"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",V,body,not admitted,3,1684
+assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,body,not admitted,2,842
+assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,P,body,not admitted,2,1682
+assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,P,body,not admitted,2,1682
+assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,P,body,not admitted,2,1682
+"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,body,not admitted,2,1682
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,body,not admitted,2,1682
+other: # is ptr_rb_node invalid negative access: off=-#,V,body,not admitted,2,1683
+pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,body,not admitted,2,1682
+assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,P,body,not admitted,1,841
+assembly: opcode=FARJMP32m; memory instruction requires its lowering: FARJMP32m,P,body,not admitted,1,841
+assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,P,body,not admitted,1,841
+assembly: opcode=INT3; memory instruction requires its lowering: INT3,P,body,not admitted,1,841
+assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,body,not admitted,1,842
+assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,P,body,not admitted,1,841
+assembly: opcode=LLDT16r; effect instruction requires its lowering: LLDT16r,P,body,not admitted,1,841
+"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",P,body,not admitted,1,841
+assembly: opcode=LTRr; effect instruction requires its lowering: LTRr,P,body,not admitted,1,841
+"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,body,not admitted,1,2
+assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,P,body,not admitted,1,841
+assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,V,body,not admitted,1,841
+"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,body,not admitted,1,841
+assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,P,body,not admitted,1,841
+"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,body,not admitted,1,2
+"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,body,not admitted,1,843
+assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,P,body,not admitted,1,841
+assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,P,body,not admitted,1,841
+assembly_abi: unsupported declared ABI,V,external binding,unavailable,1,841
+"assembly_decode: exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",P,external binding,unavailable,1,842
+assembly_lifting: function reads incoming state not bound by its caller ABI: unbound.register.4,P,external binding,unavailable,1,841
+btf_metadata: pointer store: stored value is not a BTF pointer,V,body,not admitted,1,841
+memory_bounds: access beyond the end of member store_type (mend:#) in struct ma_state with off # size #,V,body,not admitted,1,841
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,body,not admitted,1,842
+offset_bounds: math between fp pointer and register with unbounded min value is not allowed,V,body,not admitted,1,4
+offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,body,not admitted,1,841
+offset_bounds: value -# makes mem pointer be out of bounds,V,body,not admitted,1,841
+offset_bounds: value -# makes ptr_ pointer be out of bounds,V,body,not admitted,1,841
+other: # is not a scalar,V,body,not admitted,1,841
+"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",V,body,not admitted,1,841
+"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",V,body,not admitted,1,841
+pointer_provenance: # bitwise operator |= on pointer prohibited,V,body,not admitted,1,841
+pointer_provenance: # pointer arithmetic with >>= operator prohibited,V,body,not admitted,1,841
+return_abi: At subprogram exit the register # is not a scalar value (mem),V,body,not admitted,1,841
+return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,body,not admitted,1,841
+unresolved indirect source edge,SC,body,not admitted,1,841
+verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,U,body,not admitted,1,841

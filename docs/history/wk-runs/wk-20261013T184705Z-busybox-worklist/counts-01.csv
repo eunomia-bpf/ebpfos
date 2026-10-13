@@ -1,0 +1,36 @@
+metric,value
+run,wk-20261013T184705Z
+trace_paths,1012
+union_bodies,8639
+external_targets,258
+own_body_admitted,845
+own_body_not_admitted,7794
+native_provided,19
+non_native_own_not_admitted,7775
+original_bodies,8310
+auxiliary_bodies,329
+original_admitted,814
+auxiliary_admitted,31
+body_failures_by_owner,"{""P"": 37, ""P/U/V/SC (callees)"": 5913, ""SC"": 1031, ""U"": 198, ""V"": 596}"
+all_obligations_by_owner,"{""P"": 42, ""P/U/V/SC (callees)"": 5913, ""SC"": 1283, ""U"": 198, ""V"": 597}"
+open_admitted_functions,0
+baseline_closed,60
+native_trace_entries,"[""__ns_ref_active_get"", ""__ns_ref_active_put"", ""current_save_fsgs""]"
+target,810
+greedy_repairs,7475
+greedy_function_repairs,7227
+greedy_body_admissions,7227
+greedy_external_bindings,248
+greedy_open_admitted_functions,0
+greedy_paths,810
+mandatory_lower_bound,7461
+mandatory_functions,7213
+mandatory_external,248
+own_admission_only_ceiling,147
+removed,0
+mandatory_closed,796
+minimum_functions,7227
+minimum_total,7475
+minimum_proved,True
+distinct_path_witnesses,213
+source_indirect_functions,1264

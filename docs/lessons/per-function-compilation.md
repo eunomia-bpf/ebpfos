@@ -2,6 +2,24 @@
 
 Extracting and compiling every root’s whole call closure repeatedly makes one common callee block many roots before their own bodies can be measured.
 
+The [complete BusyBox worklist/CSV](../history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md)
+shows why a blocker label cannot stand in for a body verdict. Of 29 auxiliary
+functions labelled with an indirect source edge, one actually compiled; the
+initial all-uncompiled assertion stopped. Retained verifier receipts reproduce
+the completed run's 42 admitted auxiliaries, including 31 in the closure union.
+For 234 compiled originals, that source-edge label also hid the actual own-body
+dependency-not-compiled stop. The worklist records the body cause and the SC
+source-call obligation in separate columns, preserving both lane assignments.
+An empty blocker set also appears for three provided native trace roots:
+counting those as eBPF admissions would inflate the baseline from 60 to 63.
+The corrected worklist separates 845 own-body admissions, 7,775 bodies without
+admission, 19 native bodies, and 258 unavailable targets. Its recorded-graph
+80% plan needs both 7,227 function repairs and 248 binding repairs; fixing only
+body admission while retaining open source edges reaches at most 147 paths.
+The independent reverse fixed point and distinct-function lower-bound witnesses
+are reporting checks on existing KVM evidence, not new kernel execution or a
+promise about dependencies introduced by later compiler changes.
+
 The [October 13 focused type query/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
 initially adds `noinline` to an `alwaysinline` definition (`decode_bug`); LLVM
 refuses the contradictory attributes before emitting its scoped module. The

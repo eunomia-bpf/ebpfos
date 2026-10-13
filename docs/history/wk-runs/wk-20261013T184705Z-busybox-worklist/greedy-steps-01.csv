@@ -1,0 +1,16 @@
+step,action,added,new_paths,closed_paths,total_repairs
+0,mandatory,7461,736,796,7461
+1,greedy package,1,1,797,7462
+2,greedy package,1,1,798,7463
+3,greedy package,1,1,799,7464
+4,greedy package,1,1,800,7465
+5,greedy package,1,1,801,7466
+6,greedy package,1,1,802,7467
+7,greedy package,1,1,803,7468
+8,greedy package,1,1,804,7469
+9,greedy package,1,1,805,7470
+10,greedy package,1,1,806,7471
+11,greedy package,1,1,807,7472
+12,greedy package,1,1,808,7473
+13,greedy package,1,1,809,7474
+14,greedy package,1,1,810,7475
