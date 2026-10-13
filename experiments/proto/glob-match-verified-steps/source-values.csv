@@ -1,0 +1,122 @@
+value,instruction
+%capture.v0,"getelementptr i64, ptr %0, i64 1"
+%capture.v1,"load i64, ptr %capture.v0, align 8"
+%capture.v2,inttoptr i64 %capture.v1 to ptr
+%capture.v3,"getelementptr i64, ptr %0, i64 2"
+%capture.v4,"load i64, ptr %capture.v3, align 8"
+%capture.v5,inttoptr i64 %capture.v4 to ptr
+%capture.v6,"getelementptr i64, ptr %0, i64 3"
+%capture.v7,"load i64, ptr %capture.v6, align 8"
+%capture.v8,inttoptr i64 %capture.v7 to ptr
+%glob_match_str.bb.0.v0,"icmp eq ptr %capture.v8, null"
+%glob_match_str.bb.1.v0,"phi ptr [ %capture.v2, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v1, %glob_match_str.bb.21 ]"
+%glob_match_str.bb.1.v1,"phi ptr [ %capture.v5, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v2, %glob_match_str.bb.21 ]"
+%glob_match_str.bb.1.v2,"phi ptr [ null, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v0, %glob_match_str.bb.21 ]"
+%glob_match_str.bb.1.v3,"phi ptr [ null, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v3, %glob_match_str.bb.21 ]"
+%glob_match_str.bb.1.v4,"icmp ult ptr %glob_match_str.bb.1.v1, %capture.v8"
+%glob_match_str.bb.1.v5,"select i1 %glob_match_str.bb.0.v0, i1 true, i1 %glob_match_str.bb.1.v4"
+%glob_match_str.bb.2.v0,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v0, %glob_match_str.bb.1 ]"
+%glob_match_str.bb.2.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v2, %glob_match_str.bb.1 ]"
+%glob_match_str.bb.2.v2,"phi ptr [ %glob_match_str.bb.1.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v3, %glob_match_str.bb.1 ]"
+%glob_match_str.bb.3.v0,ptrtoint ptr %glob_match_str.bb.1.v1 to i64
+%glob_match_str.bb.3.v1,"call i64 @probe_read(i64 %glob_match_str.bb.3.v0, i64 1, i64 0)"
+%glob_match_str.bb.3.v2,trunc i64 %glob_match_str.bb.3.v1 to i8
+%glob_match_str.bb.4.v0,"phi i8 [ %glob_match_str.bb.3.v2, %glob_match_str.bb.3 ], [ 0, %glob_match_str.bb.2 ]"
+%glob_match_str.bb.4.v1,"getelementptr i8, ptr %glob_match_str.bb.2.v0, i64 1"
+%glob_match_str.bb.4.v2,ptrtoint ptr %glob_match_str.bb.2.v0 to i64
+%glob_match_str.bb.4.v3,"call i64 @probe_read(i64 %glob_match_str.bb.4.v2, i64 1, i64 0)"
+%glob_match_str.bb.4.v4,trunc i64 %glob_match_str.bb.4.v3 to i8
+%glob_match_str.bb.5.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.5.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.5.v2,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.5.v3,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.5.v4,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1"
+%glob_match_str.bb.5.v5,"icmp eq i8 %glob_match_str.bb.5.v0, 0"
+%glob_match_str.bb.6.v0,ptrtoint ptr %glob_match_str.bb.4.v1 to i64
+%glob_match_str.bb.6.v1,"call i64 @probe_read(i64 %glob_match_str.bb.6.v0, i64 1, i64 0)"
+%glob_match_str.bb.6.v2,trunc i64 %glob_match_str.bb.6.v1 to i8
+%glob_match_str.bb.6.v3,"icmp eq i8 %glob_match_str.bb.6.v2, 0"
+%glob_match_str.bb.7.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.7.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.7.v2,"phi ptr [ %glob_match_str.bb.2.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.7.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.7.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.7.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1"
+%glob_match_str.bb.7.v6,"icmp eq i8 %glob_match_str.bb.7.v0, 0"
+%glob_match_str.bb.8.v0,ptrtoint ptr %glob_match_str.bb.7.v1 to i64
+%glob_match_str.bb.8.v1,"call i64 @probe_read(i64 %glob_match_str.bb.8.v0, i64 1, i64 0)"
+%glob_match_str.bb.8.v2,trunc i64 %glob_match_str.bb.8.v1 to i8
+%glob_match_str.bb.8.v3,"icmp eq i8 %glob_match_str.bb.8.v2, 33"
+%glob_match_str.bb.8.v4,"getelementptr i8, ptr %glob_match_str.bb.7.v2, i64 2"
+%glob_match_str.bb.8.v5,"select i1 %glob_match_str.bb.8.v3, ptr %glob_match_str.bb.8.v4, ptr %glob_match_str.bb.7.v1"
+%glob_match_str.bb.8.v6,"getelementptr i8, ptr %glob_match_str.bb.8.v5, i64 1"
+%glob_match_str.bb.8.v7,ptrtoint ptr %glob_match_str.bb.8.v5 to i64
+%glob_match_str.bb.8.v8,"call i64 @probe_read(i64 %glob_match_str.bb.8.v7, i64 1, i64 0)"
+%glob_match_str.bb.8.v9,trunc i64 %glob_match_str.bb.8.v8 to i8
+%glob_match_str.bb.9.v0,"phi i8 [ 0, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v6, %glob_match_str.bb.13 ]"
+%glob_match_str.bb.9.v1,"phi ptr [ %glob_match_str.bb.8.v6, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v7, %glob_match_str.bb.13 ]"
+%glob_match_str.bb.9.v2,"phi i8 [ %glob_match_str.bb.8.v9, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v0, %glob_match_str.bb.13 ]"
+%glob_match_str.bb.9.v3,"icmp eq i8 %glob_match_str.bb.9.v2, 0"
+%glob_match_str.bb.10.v0,ptrtoint ptr %glob_match_str.bb.9.v1 to i64
+%glob_match_str.bb.10.v1,"call i64 @probe_read(i64 %glob_match_str.bb.10.v0, i64 1, i64 0)"
+%glob_match_str.bb.10.v2,trunc i64 %glob_match_str.bb.10.v1 to i8
+%glob_match_str.bb.10.v3,"icmp eq i8 %glob_match_str.bb.10.v2, 45"
+%glob_match_str.bb.11.v0,"getelementptr i8, ptr %glob_match_str.bb.9.v1, i64 1"
+%glob_match_str.bb.11.v1,ptrtoint ptr %glob_match_str.bb.11.v0 to i64
+%glob_match_str.bb.11.v2,"call i64 @probe_read(i64 %glob_match_str.bb.11.v1, i64 1, i64 0)"
+%glob_match_str.bb.11.v3,trunc i64 %glob_match_str.bb.11.v2 to i8
+%glob_match_str.bb.12.v0,"getelementptr i8, ptr %glob_match_str.bb.9.v1, i64 2"
+%glob_match_str.bb.12.v1,ptrtoint ptr %glob_match_str.bb.12.v0 to i64
+%glob_match_str.bb.12.v2,"call i64 @probe_read(i64 %glob_match_str.bb.12.v1, i64 1, i64 0)"
+%glob_match_str.bb.12.v3,trunc i64 %glob_match_str.bb.12.v2 to i8
+%glob_match_str.bb.13.v0,"phi i8 [ %glob_match_str.bb.12.v3, %glob_match_str.bb.12 ], [ 45, %glob_match_str.bb.11 ], [ %glob_match_str.bb.10.v2, %glob_match_str.bb.10 ]"
+%glob_match_str.bb.13.v1,"phi ptr [ %glob_match_str.bb.12.v0, %glob_match_str.bb.12 ], [ %glob_match_str.bb.9.v1, %glob_match_str.bb.11 ], [ %glob_match_str.bb.9.v1, %glob_match_str.bb.10 ]"
+%glob_match_str.bb.13.v2,"phi i8 [ %glob_match_str.bb.11.v3, %glob_match_str.bb.12 ], [ %glob_match_str.bb.9.v2, %glob_match_str.bb.11 ], [ %glob_match_str.bb.9.v2, %glob_match_str.bb.10 ]"
+%glob_match_str.bb.13.v3,"icmp ugt i8 %glob_match_str.bb.9.v2, %glob_match_str.bb.7.v0"
+%glob_match_str.bb.13.v4,"icmp ugt i8 %glob_match_str.bb.7.v0, %glob_match_str.bb.13.v2"
+%glob_match_str.bb.13.v5,"or i1 %glob_match_str.bb.13.v3, %glob_match_str.bb.13.v4"
+%glob_match_str.bb.13.v6,"select i1 %glob_match_str.bb.13.v5, i8 %glob_match_str.bb.9.v0, i8 1"
+%glob_match_str.bb.13.v7,"getelementptr i8, ptr %glob_match_str.bb.13.v1, i64 1"
+%glob_match_str.bb.13.v8,"icmp eq i8 %glob_match_str.bb.13.v0, 93"
+%glob_match_str.bb.14.v0,"phi i8 [ %glob_match_str.bb.13.v6, %glob_match_str.bb.13 ]"
+%glob_match_str.bb.14.v1,"phi ptr [ %glob_match_str.bb.13.v7, %glob_match_str.bb.13 ]"
+%glob_match_str.bb.14.v2,"and i8 %glob_match_str.bb.14.v0, 1"
+%glob_match_str.bb.14.v3,"icmp eq i8 %glob_match_str.bb.14.v2, 0"
+%glob_match_str.bb.14.v4,"xor i1 %glob_match_str.bb.8.v3, %glob_match_str.bb.14.v3"
+%glob_match_str.bb.15.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.15.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.15.v2,"phi ptr [ %glob_match_str.bb.2.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.15.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.15.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.15.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1"
+%glob_match_str.bb.15.v6,"getelementptr i8, ptr %glob_match_str.bb.15.v2, i64 2"
+%glob_match_str.bb.15.v7,ptrtoint ptr %glob_match_str.bb.15.v1 to i64
+%glob_match_str.bb.15.v8,"call i64 @probe_read(i64 %glob_match_str.bb.15.v7, i64 1, i64 0)"
+%glob_match_str.bb.15.v9,trunc i64 %glob_match_str.bb.15.v8 to i8
+%glob_match_str.bb.16.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.16.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.16.v2,"phi i8 [ %glob_match_str.bb.4.v4, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.16.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.16.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]"
+%glob_match_str.bb.16.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1"
+%glob_match_str.bb.17.v0,"phi i8 [ %glob_match_str.bb.15.v0, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v0, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v1,"phi ptr [ %glob_match_str.bb.15.v3, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v3, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v2,"phi ptr [ %glob_match_str.bb.15.v4, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v4, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v3,"phi ptr [ %glob_match_str.bb.15.v5, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v5, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v5, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v5, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v4,"phi ptr [ %glob_match_str.bb.15.v6, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v1, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v1, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v1, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v5,"phi i8 [ %glob_match_str.bb.15.v9, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v2, %glob_match_str.bb.16 ], [ 91, %glob_match_str.bb.9 ], [ 91, %glob_match_str.bb.11 ]"
+%glob_match_str.bb.17.v6,"icmp eq i8 %glob_match_str.bb.17.v0, %glob_match_str.bb.17.v5"
+%glob_match_str.bb.18.v0,"icmp eq i8 %glob_match_str.bb.17.v0, 0"
+%glob_match_str.bb.19.v0,"phi i8 [ %glob_match_str.bb.17.v0, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.14 ]"
+%glob_match_str.bb.19.v1,"phi ptr [ %glob_match_str.bb.17.v1, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.14 ]"
+%glob_match_str.bb.19.v2,"phi ptr [ %glob_match_str.bb.17.v2, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.14 ]"
+%glob_match_str.bb.19.v3,"icmp ne i8 %glob_match_str.bb.19.v0, 0"
+%glob_match_str.bb.19.v4,"icmp ne ptr %glob_match_str.bb.19.v1, null"
+%glob_match_str.bb.19.v5,"select i1 %glob_match_str.bb.19.v3, i1 %glob_match_str.bb.19.v4, i1 false"
+%glob_match_str.bb.20.v0,"getelementptr i8, ptr %glob_match_str.bb.19.v2, i64 1"
+%glob_match_str.bb.21.v0,"phi ptr [ %glob_match_str.bb.7.v3, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v2, %glob_match_str.bb.5 ], [ %glob_match_str.bb.19.v1, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v1, %glob_match_str.bb.18 ]"
+%glob_match_str.bb.21.v1,"phi ptr [ %glob_match_str.bb.14.v1, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v1, %glob_match_str.bb.5 ], [ %glob_match_str.bb.19.v1, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v4, %glob_match_str.bb.18 ]"
+%glob_match_str.bb.21.v2,"phi ptr [ %glob_match_str.bb.7.v5, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v4, %glob_match_str.bb.5 ], [ %glob_match_str.bb.20.v0, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v3, %glob_match_str.bb.18 ]"
+%glob_match_str.bb.21.v3,"phi ptr [ %glob_match_str.bb.7.v4, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v3, %glob_match_str.bb.5 ], [ %glob_match_str.bb.20.v0, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v2, %glob_match_str.bb.18 ]"
+%glob_match_str.bb.22.v0,"phi i1 [ true, %glob_match_str.bb.6 ], [ false, %glob_match_str.bb.5 ], [ false, %glob_match_str.bb.7 ], [ true, %glob_match_str.bb.18 ], [ false, %glob_match_str.bb.19 ]"
+%glob_match_str.bb.22.v1,zext i1 %glob_match_str.bb.22.v0 to i64

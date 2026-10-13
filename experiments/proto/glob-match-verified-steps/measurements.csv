@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,phase1,phase2,phase3,maximum_pending,reads,pending,errors,raw
+0,-7,The sequence of 8193 jumps is too complex.,0,0,48,0,0,221196,1000000,2200,2200,0,0,0,0,0,0,0,0,0,0,results/proto-glob-match-20261013-01
+1,0,,541,3206,784,92,3,737,1000000,39,39,1,0,2394,28806,2864,7314,3633,84327,38984,0,results/proto-glob-match-20261013-01
+16,0,,604,3491,784,92,3,857,1000000,50,50,1,1,2394,1704,160,440,227,84327,2304,0,results/proto-glob-match-20261013-01

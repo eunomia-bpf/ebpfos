@@ -1194,3 +1194,19 @@ resumption. No state refinement, cap, new KOperation, product edit, full run
 or admission gain; live authority, mutex/RCU lifetime and compiled re-entry
 remain open. Next unmeasured parsing candidate: `glob_match_str`, subject to
 its real helper closure and WK re-ranking.
+
+PX2's [glob matcher prototype](../experiments/proto/glob-match-verified-steps/README.md)
+uses canonical `glob_match_str`, an unmeasured 838-path verifier-limit blocker
+in completed WK `084455Z` (state `not_checked`). Private uncut entry rejects
+at 8,193 jumps/221,196 processed; the unchanged three-edge cut admits at
+737/857 processed with a 784-byte record. All 4,788 separate-native/JIT
+comparisons preserve 168,654 reads, exact Boolean results and input bytes,
+zero errors; all 2,394 originals match explicit expected answers, including
+64 Linux glob KUnit cases in both text modes. All three phases return/resume;
+native token/star/class edges 28,806/2,864/7,314 match single-step pending
+counts. Bounded text never reads at/past its end. README gives U the exact
+latches, full cell mapping, last-star retry pair, cached end predicate and
+partly scanned class state. First builds/guests pass. No state refinement,
+source cap, new KOperation, product edit, full run or admission gain; live
+pointer bounds/lifetimes, typed saved pointers and compiled re-entry remain
+open. Further selections require WK re-ranking and prior README review.

@@ -1,0 +1,2 @@
+function,wk_archive,busybox_paths,cause,new_operations
+glob_match_str,/workspaces/repository/results/wk-history/wk-20261013T084455Z.tar.gz,838,verifier_limit: The sequence of # jumps is too complex.,0
