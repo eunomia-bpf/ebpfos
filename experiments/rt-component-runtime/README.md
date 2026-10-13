@@ -1231,3 +1231,19 @@ four unchanged executable-section controls. Legacy cleanup uses observed test
 records and is confined to that diagnostic. Ordinary owner verifier work is
 1,391 with unchanged limits; publication medians include transport and do not
 isolate ordinary source-call cost. Live BusyBox entry replacement remains open.
+
+## Replacing the parking owner's implementation
+
+The next scoped test uses another instance of the compiled C runtime to own
+both versions of the parking owner itself. The old owner drains while a child
+parking reservation stays pending in shared owned storage; its returned ticket
+then completes that reservation through the new owner. The management and
+parking entry replacements continue with their source/input histories intact.
+Run `run_load.py --owner-handover` with the retained L1 image and explicit
+libbpf path; `--owner-replies` repeats the preceding private-reply protocol.
+[Analysis and CSV extracts](owner-handover-analysis.md) record the separate
+native/eBPF KVM outcomes: eight held owner replacements, 250 whole-call markers,
+153 completed inputs/354 Linux calls and 132 matching comparisons. All nine
+owner programs retain one shared owner-state map. Compiled publication median
+is 19.556 us, including transport. Nineteen CSVs retain the evidence; live
+BusyBox entry replacement remains open.

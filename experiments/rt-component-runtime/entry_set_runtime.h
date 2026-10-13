@@ -18,7 +18,11 @@ struct rt_runtime_owner {
  long long result;
 };
 /* Each invocation owns its reply; a concurrent command cannot overwrite it. */
-struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;long long response;};
+struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;long long response;
+#ifdef RT_OWNER_HANDOVER
+ unsigned before,after;
+#endif
+};
 enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH,
  RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE };
 extern struct rt_runtime_owner rt_runtime_owner;

@@ -3,34 +3,60 @@
 // The owner never calls the parking program or either management version.
 extern "C" {
 int native_parking_manager(rt_runtime_request *);
+#ifdef RT_OWNER_HANDOVER
+int native_parking_manager_2(rt_runtime_request *);
+#endif
 extern struct rt_runtime_owner native_parking_owner;
 int native_reference_park_2(rt_parking_request *);
 #ifdef RT_OWNER_REPLY_TEST
 extern volatile struct rt_owner_reply_hold native_parking_reply_hold;
 #endif
 }
+#ifdef RT_OWNER_HANDOVER
+#include "owner_owner_control.h"
+#endif
 struct ParkingOwner {
  bool compiled;unsigned current=0,loads=0,closes=0,publications=0,held_calls=0,refusals=0,frames=0;
  bpf_object *owner_object=nullptr,*objects[2]={};bpf_map *maps[2][2]={};int owner_fd=-1,state_fd,hold_fd;
  Blob memory,hold;struct rt_runtime_owner data={};ebpfos_link_contract contracts[2]={};ebpfos_u64 segment=0;
+#ifdef RT_OWNER_HANDOVER
+ OwnerOwner *code_owner=nullptr;
+#endif
  std::atomic<unsigned> *failures;std::vector<char> log=std::vector<char>(32<<20);
  std::ofstream states{"/output/parking-owner.csv"},programs{"/output/parking-owner-programs.csv"},timings{"/output/parking-owner-timings.csv"},markers{"/output/parking-owner-frames.csv"};
  ParkingOwner(bool mode,std::atomic<unsigned> *errors,int state,int control):compiled(mode),state_fd(state),hold_fd(control),failures(errors){
   states<<"trial,event,current,generation,binding,closed,handle0,state0,handle1,state1,holders0,holders1,result,complete_control_state\n";
   programs<<"trial,variant,handle,fd,program_id,slots,jit_bytes,functions\n";timings<<"trial,prepare_ns,publish_ns,retire_ns\n";markers<<"trial,event,variant,before,after,operation,result\n";
   for(unsigned v=1;v<=2;++v){std::ifstream f("/parking-contract"+std::to_string(v)+".bin",std::ios::binary);f.read((char *)&contracts[v-1],sizeof(contracts[0]));if(!f)std::exit(31);}
+#ifdef RT_OWNER_HANDOVER
+  code_owner=new OwnerOwner(compiled,failures);code_owner->bootstrap();rebind_owner();
+#else
   if(compiled){
    owner_object=bpf_object__open_file("/runtime-owner.o",nullptr);if(libbpf_get_error(owner_object))std::exit(31);auto *program=bpf_object__find_program_by_name(owner_object,"rt_runtime_manager");if(!program)std::exit(31);
    bpf_program__set_log_level(program,2);bpf_program__set_log_buf(program,log.data(),log.size());int error=bpf_object__load(owner_object);std::ofstream("/output/parking-owner-verifier.log")<<log.data();bpf_program__set_log_buf(program,nullptr,0);if(error)std::exit(31);
    owner_fd=bpf_program__fd(program);memory.locate(owner_object,bpf_object__find_map_by_name(owner_object,".bss"),".bss","rt_runtime_owner",sizeof(data));
   }
+#endif
   data.binding.closed=1;data.required=contracts[0];write();
  }
  void expect(long long result,long long wanted,const char *event){if(result!=wanted){fprintf(stderr,"parking %s: %lld expected %lld\n",event,result,wanted);++*failures;}}
  void read(){if(compiled)memory.read(&data,sizeof(data));else data=native_parking_owner;}
  void write(){if(compiled)memory.write(&data,sizeof(data));else native_parking_owner=data;}
+#ifdef RT_OWNER_HANDOVER
+ void rebind_owner(){owner_object=code_owner->object();owner_fd=code_owner->fd();if(compiled)memory.locate(owner_object,code_owner->maps[code_owner->current][0],".bss","rt_runtime_owner",sizeof(data));}
+#endif
  long long invoke(unsigned operation,unsigned index=0,ebpfos_u64 expected=0,unsigned from=0,unsigned to=0){rt_runtime_request request={};request.operation=operation;request.index=index;request.from=from;request.to=to;request.expected=expected;
-  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(owner_fd,&run)||run.retval)std::exit(31);}else if(native_parking_manager(&request))std::exit(31);read();
+#ifdef RT_OWNER_HANDOVER
+  auto owner_ticket=code_owner->enter(0);unsigned owner_version=code_owner->current+1;
+#endif
+  if(compiled){bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&request;run.ctx_size_in=sizeof(request);if(bpf_prog_test_run_opts(owner_fd,&run)||run.retval)std::exit(31);}
+#ifdef RT_OWNER_HANDOVER
+  else if(code_owner->current?native_parking_manager_2(&request):native_parking_manager(&request))std::exit(31);
+  code_owner->marker("owner_command",request,owner_version);code_owner->leave(0,owner_ticket);
+#else
+  else if(native_parking_manager(&request))std::exit(31);
+#endif
+  read();
 #ifdef RT_LEGACY_OWNER_REPLY
   return data.result;
 #else
@@ -83,6 +109,11 @@ struct ParkingOwner {
   expect(invoke(RT_RUNTIME_RELEASE,current,old),-ESTALE,"old parking handle cannot close replacement");++refusals;expect(invoke(RT_RUNTIME_CHANGE,1,pending,EBPFOS_PENDING_ENTRY,0),0,"finish new parking prelude");bpf_object__close(objects[retiring]);objects[retiring]=nullptr;hold.locate(object(),maps[current][1],".data.storage.hold","rt_storage_hold",sizeof(struct rt_storage_hold));observe(trial,"old_parking_closed_new_live");timings<<trial<<','<<prepared_ns<<','<<publish_ns<<','<<retire_ns<<'\n';timings.flush();
  }
  void finish(){expect(invoke(RT_RUNTIME_GATE),0,"close final parking admission");auto last=data.references[current].handle;expect(invoke(RT_RUNTIME_SCAN,0,last),0,"final parking drain");expect(invoke(RT_RUNTIME_REMOVE,current,last),0,"remove final parking reference");++closes;observe(8,"all_parking_descriptors_closed");
-  std::ofstream("/output/parking-owner-verdict.csv")<<"loads,closes,publications,held_calls,refusals,frames,failures\n"<<loads<<','<<closes<<','<<publications<<','<<held_calls<<','<<refusals<<','<<frames<<','<<*failures<<'\n';bpf_object__close(objects[current]);objects[current]=nullptr;if(owner_object)bpf_object__close(owner_object);
+  std::ofstream("/output/parking-owner-verdict.csv")<<"loads,closes,publications,held_calls,refusals,frames,failures\n"<<loads<<','<<closes<<','<<publications<<','<<held_calls<<','<<refusals<<','<<frames<<','<<*failures<<'\n';bpf_object__close(objects[current]);objects[current]=nullptr;
+#ifdef RT_OWNER_HANDOVER
+  code_owner->finish();delete code_owner;code_owner=nullptr;
+#else
+  if(owner_object)bpf_object__close(owner_object);
+#endif
  }
 };

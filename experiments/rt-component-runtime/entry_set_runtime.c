@@ -2,9 +2,20 @@
 /* Independent compiled handover: no call or data relocation into the runtime
  * program being replaced. Stable metadata and descriptor ownership live here. */
 #include "entry_set_runtime.h"
+#ifndef RT_OWNER_VARIANT
+#define RT_OWNER_VARIANT 1
+#endif
+#if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_OWNER_VARIANT==2
+extern struct rt_runtime_owner rt_runtime_owner;
+#else
 struct rt_runtime_owner rt_runtime_owner;
+#endif
 #ifdef RT_OWNER_REPLY_TEST
+#if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_OWNER_VARIANT==2
+extern volatile struct rt_owner_reply_hold rt_owner_reply_hold;
+#else
 volatile struct rt_owner_reply_hold rt_owner_reply_hold __attribute__((section(".data.reply.hold")))={0};
+#endif
 #ifdef EBPFOS_LOAD_NATIVE_ORACLE
 extern long rt_reference_native_loop(unsigned int,long (*)(unsigned int,void *),void *,unsigned long long);
 #define reply_loop rt_reference_native_loop
@@ -27,6 +38,9 @@ static void reply_hold(const struct rt_runtime_request *request)
 __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtime_request *request)
 {
  if(!request || request->index>1)return -22;
+#ifdef RT_OWNER_HANDOVER
+ request->before=RT_OWNER_VARIANT;
+#endif
  struct rt_runtime_owner *data=&rt_runtime_owner;
  struct ebpfos_program_reference *reference=&data->references[request->index];
  long long result=-22;
@@ -57,6 +71,9 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
 #endif
 #ifdef RT_OWNER_REPLY_TEST
  reply_hold(request);
+#endif
+#ifdef RT_OWNER_HANDOVER
+ request->after=RT_OWNER_VARIANT;
 #endif
  return 0;
 }
