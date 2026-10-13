@@ -4,6 +4,8 @@
 
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/ScopeExit.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -104,27 +106,55 @@ inline bool closedCalls(llvm::Value &value, llvm::Function &function,
 inline bool sourceOrigin(llvm::Value *value,
                         llvm::SmallPtrSetImpl<llvm::Value *> &active) {
   using namespace llvm;
-  if (!value->getType()->isPointerTy() || !active.insert(value).second) return false;
-  bool result = false;
-  if (isa<Argument>(value) || isa<AllocaInst>(value) || isa<GlobalVariable>(value) ||
-      isa<LoadInst>(value)) result = true;
-  else if (auto *call = dyn_cast<CallBase>(value)) {
-    auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-    result = callee && !callee->isIntrinsic();
-  } else if (auto *cast = dyn_cast<BitCastOperator>(value))
-    result = sourceOrigin(cast->getOperand(0), active);
-  else if (auto *gep = dyn_cast<GEPOperator>(value))
-    result = sourceOrigin(gep->getPointerOperand(), active);
-  else if (auto *select = dyn_cast<SelectInst>(value))
-    result = (isa<ConstantPointerNull>(select->getTrueValue()) || sourceOrigin(select->getTrueValue(), active)) &&
-             (isa<ConstantPointerNull>(select->getFalseValue()) || sourceOrigin(select->getFalseValue(), active));
-  else if (auto *phi = dyn_cast<PHINode>(value)) {
-    result = phi->getNumIncomingValues() != 0;
-    for (Value *incoming : phi->incoming_values())
-      result &= isa<ConstantPointerNull>(incoming) || sourceOrigin(incoming, active);
+  if (isa<ConstantPointerNull>(value) || active.contains(value)) return false;
+  SmallVector<Value *, 16> pending{value}, grounded;
+  SmallPtrSet<Value *, 16> seen, known;
+  DenseMap<Value *, SmallVector<Value *, 4>> parents;
+  auto edge = [&](Value *parent, Value *child, bool nullable) {
+    if (!child->getType()->isPointerTy() || active.contains(child)) return false;
+    if (isa<ConstantPointerNull>(child)) {
+      if (!nullable) return false;
+      if (known.insert(child).second) grounded.push_back(child);
+    }
+    parents[child].push_back(parent);
+    pending.push_back(child);
+    return true;
+  };
+  // Validate every alternative first. A backedge is an ordinary dependency,
+  // not evidence by itself; integer casts, poison and opaque leaves refuse.
+  for (unsigned i = 0; i < pending.size(); ++i) {
+    Value *candidate = pending[i];
+    if (!candidate->getType()->isPointerTy()) return false;
+    if (!seen.insert(candidate).second) continue;
+    bool leaf = isa<Argument>(candidate) || isa<AllocaInst>(candidate) ||
+        isa<GlobalVariable>(candidate) || isa<LoadInst>(candidate) ||
+        isa<ConstantPointerNull>(candidate);
+    if (auto *call = dyn_cast<CallBase>(candidate)) {
+      auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+      leaf = callee && !callee->isIntrinsic();
+    }
+    if (leaf) {
+      if (known.insert(candidate).second) grounded.push_back(candidate);
+    } else if (auto *cast = dyn_cast<BitCastOperator>(candidate)) {
+      if (!edge(candidate, cast->getOperand(0), false)) return false;
+    } else if (auto *gep = dyn_cast<GEPOperator>(candidate)) {
+      if (!edge(candidate, gep->getPointerOperand(), false)) return false;
+    } else if (auto *select = dyn_cast<SelectInst>(candidate)) {
+      if (!edge(candidate, select->getTrueValue(), true) ||
+          !edge(candidate, select->getFalseValue(), true)) return false;
+    } else if (auto *phi = dyn_cast<PHINode>(candidate)) {
+      if (!phi->getNumIncomingValues()) return false;
+      for (Value *incoming : phi->incoming_values())
+        if (!edge(candidate, incoming, true)) return false;
+    } else return false;
   }
-  active.erase(value);
-  return result;
+  // Every node must reach an established source leaf. This least fixed point
+  // accepts grounded loop joins without allowing one good alternative to
+  // conceal a separate ungrounded cycle. It proves origin, never non-null.
+  for (unsigned i = 0; i < grounded.size(); ++i)
+    for (Value *parent : parents.lookup(grounded[i]))
+      if (known.insert(parent).second) grounded.push_back(parent);
+  return llvm::all_of(seen, [&](Value *candidate) { return known.contains(candidate); });
 }
 
 inline bool nonnullCondition(llvm::Value *value, llvm::Value *condition, bool truth,
@@ -344,7 +374,8 @@ inline bool dominatingObjectEquality(llvm::Value *value,llvm::Instruction &site,
 inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
     llvm::DominatorTree &dominance,
     const llvm::SmallPtrSetImpl<const llvm::Argument *> &inferred,
-    const ImageNonnullOptions &options = {}) {
+    const ImageNonnullOptions &options = {},
+    llvm::SmallPtrSetImpl<llvm::Value *> *incomingPath = nullptr) {
   using namespace llvm;
   const DataLayout &layout = site.getModule()->getDataLayout();
   // A NULL alternative is an eligible source origin inside a join, so the
@@ -354,6 +385,12 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
   if (!image_nonnull_detail::sourceOrigin(value, active))
     return image_nonnull_detail::dominatingObjectEquality(value,site,dominance);
   if (image_nonnull_detail::sourceNonnullByBranch(value,site,dominance)) return true;
+  SmallPtrSet<Value *,16> localPath;
+  auto &path = incomingPath ? *incomingPath : localPath;
+  // An origin cycle is allowed, but a cycle of incoming-edge proofs cannot
+  // establish non-null without a source check. Share this path across edges.
+  if (!path.insert(value).second) return false;
+  auto leavePath = make_scope_exit([&] {path.erase(value);});
   std::function<bool(Value *)> prove = [&](Value *candidate) {
     if (!active.insert(candidate).second) return false;
     bool result = false;
@@ -394,7 +431,7 @@ inline bool sourceNonnullAt(llvm::Value *value, llvm::Instruction &site,
         Instruction &edge = *phi->getIncomingBlock(i)->getTerminator();
         if (input == candidate ||
             (!image_nonnull_detail::nonzeroIncomingEdge(input, *phi->getIncomingBlock(i), *phi->getParent()) &&
-             !sourceNonnullAt(input, edge, dominance, inferred, options))) {result = false; break;}
+             !sourceNonnullAt(input, edge, dominance, inferred, options, &path))) {result = false; break;}
       }
     } else {
       SmallPtrSet<Value *,16> path;

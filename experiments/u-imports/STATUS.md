@@ -8,7 +8,22 @@ The CPU arithmetic repair `c16434c57` reused the landed GS addition and
 added zero KOperation descriptors. The scope change itself added no execution
 or annotation.
 
-Current verified step: [source stack objects/CSV](prefix-locals-20261013.md).
+Current compiler step: [cyclic source pointers/CSV](cyclic-pointer-20261013.md).
+Calls and stores share grounded source-origin analysis; exact source checks
+still prove non-null, and proof cycles, integer addresses, poison and undefined
+values refuse. Canonical argument facts1213 to1223;119 argument/55 field
+controls pass. All33 KVM contracts pass;2048 source results match separate
+native Linux. Both primitive fixture versions already admit at210 processed;
+no original/BusyBox gain or field read promotion is claimed. Annotations+0,
+total1; next containing WK run remains pending. The active WK run has frozen
+its earlier compiler and continues independently.
+
+[Regression and loop screen/CSV](regression-and-loop-screen-20261013.md)
+distinguishes eight cached loss receipts and a scoped CPU bit-clear admission
+from same-context WK recovery. Six source loop queries establish no additional
+original admission; bitmap and allocator completion remain the BusyBox priority.
+
+Previous scoped step: [source stack objects/CSV](prefix-locals-20261013.md).
 The cut preserves fixed original objects whose address effects end before all
 resumptions; ACPI's diagnostic step/group each match 7,960 separate-native KVM
 results. All six priority implementations retain named admission; bitmap caller

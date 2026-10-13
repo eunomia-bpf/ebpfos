@@ -9,8 +9,9 @@
 #include <cstdlib>
 using namespace llvm;
 int main(int argc, char **argv) {
-    if (argc != 3 && argc != 4) return 2;
-    unsigned expected = argc == 4 ? std::strtoul(argv[3], nullptr, 10) : 1;
+    if (argc < 3 || argc > 5) return 2;
+    unsigned expected = argc >= 4 ? std::strtoul(argv[3], nullptr, 10) : 1;
+    unsigned expectedTags = argc == 5 ? std::strtoul(argv[4], nullptr, 10) : 1;
     LLVMContext context; SMDiagnostic error;
     auto module = parseIRFile(argv[1], error, context);
     if (!module) {error.print(argv[0], errs()); return 3;}
@@ -25,7 +26,7 @@ int main(int argc, char **argv) {
     for (const auto &cell : cells.cells)
         outs() << "GLOBAL_CELL name=" << cell.cell->getName()
                << " inferred=" << cell.inferred << " reason=" << cell.reason << '\n';
-    if (facts.inferred != expected || tags != 1 || verifyModule(*module, &errs())) return 4;
+    if (facts.inferred != expected || tags != expectedTags || verifyModule(*module, &errs())) return 4;
     std::error_code failure; raw_fd_ostream output(argv[2], failure);
     if (failure) return 5;
     WriteBitcodeToFile(*module, output);

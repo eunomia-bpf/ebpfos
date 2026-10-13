@@ -310,6 +310,14 @@ original admission gains; next containing WK acceptance remains pending.
 A NULL arm inside a pointer PHI or selection remains a valid original
 alternative: an exact source NULL check can refine the joined value, while
 an unchecked join or NULL-based arithmetic stays unproved.
+Loop-carried pointer joins use the same source-origin graph for calls and
+stores: every alternative must be eligible and every node must reach an
+established source leaf. This establishes origin only; a source NULL proof
+or checked caller fact is still required, and incoming-edge proof cycles
+cannot seed non-nullness. Integer addresses, poison, undefined values and
+unrooted cycles refuse. [Cyclic-pointer evidence/CSV](../../experiments/u-imports/cyclic-pointer-20261013.md)
+records ten additional argument contracts and zero field read promotions;
+construction, publication, pointee and modeled lifetime checks remain required.
 [NULL-join evidence and CSV](../../experiments/u-imports/null-joins-20261012.md)
 record the shared argument/field-origin repair, fourteen further source
 formals, zero field promotions and pending WK admission measurement.

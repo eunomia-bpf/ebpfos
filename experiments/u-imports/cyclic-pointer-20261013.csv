@@ -1,0 +1,385 @@
+kind,name,before,after,scope,detail
+argument,sched_balance_find_dst_cpu:0,0,1,canonical source,1 direct callers; every caller must satisfy L1
+argument,ftrace_free_pages:0,0,1,canonical source,3 direct callers; every caller must satisfy L1
+argument,free_htab_elem:1,0,1,canonical source,4 direct callers; every caller must satisfy L1
+argument,lruvec_unlock_irq:0,0,1,canonical source,2 direct callers; every caller must satisfy L1
+argument,drain_pages_zone:1,0,1,canonical source,5 direct callers; every caller must satisfy L1
+argument,__do_trace_mm_setup_per_zone_wmarks:0,0,1,canonical source,1 direct callers; every caller must satisfy L1
+argument,put_arg_page:0,0,1,canonical source,5 direct callers; every caller must satisfy L1
+argument,acpi_ps_free_field_list:0,0,1,canonical source,1 direct callers; every caller must satisfy L1
+argument,reserve_range:1,0,1,canonical source,2 direct callers; every caller must satisfy L1
+argument,hidinput_configure_usage:0,0,1,canonical source,1 direct callers; every caller must satisfy L1
+argument total,inferred formals,1213,1223,canonical source,29820 pointer formals; twelve rounds
+field store candidates,BTF#15@0,0,12,canonical BTF,btf_id=15; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#19@0,0,1,canonical BTF,btf_id=19; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#41@0,3,6,canonical BTF,btf_id=41; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tracepoint.funcs,0,1,canonical BTF,btf_id=99; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,list_head.next,118,166,canonical BTF,btf_id=112; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,list_head.prev,105,152,canonical BTF,btf_id=112; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,module_kobject.mp,0,1,canonical BTF,btf_id=115; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#117@0,0,1,canonical BTF,btf_id=117; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#147@0,3,6,canonical BTF,btf_id=147; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,super_block.s_fs_info,0,1,canonical BTF,btf_id=265; offset=848; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,fs_context.fs_private,0,4,canonical BTF,btf_id=276; offset=40; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,fs_context.s_fs_info,2,8,canonical BTF,btf_id=276; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,__filename_head.name,0,1,canonical BTF,btf_id=292; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,file.f_op,1,3,canonical BTF,btf_id=300; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,file.private_data,0,12,canonical BTF,btf_id=300; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,file.f_ebpfos_route,0,1,canonical BTF,btf_id=300; offset=160; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,percpu_ref.data,0,1,canonical BTF,btf_id=351; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#364@0,0,1,canonical BTF,btf_id=364; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vm_fault.page,0,1,canonical BTF,btf_id=382; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vm_area_struct.vm_private_data,0,1,canonical BTF,btf_id=388; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,maple_tree.ma_root,0,1,canonical BTF,btf_id=397; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.user_cpus_ptr,0,1,canonical BTF,btf_id=410; offset=800; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.mm,0,1,canonical BTF,btf_id=410; offset=984; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.active_mm,2,3,canonical BTF,btf_id=410; offset=992; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.worker_private,0,1,canonical BTF,btf_id=410; offset=1312; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.real_cred,0,1,canonical BTF,btf_id=410; offset=1424; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.cred,0,3,canonical BTF,btf_id=410; offset=1432; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.fs,0,2,canonical BTF,btf_id=410; offset=1464; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.files,0,2,canonical BTF,btf_id=410; offset=1472; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.pi_state_cache,1,2,canonical BTF,btf_id=410; offset=1776; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.perf_event_ctxp,0,3,canonical BTF,btf_id=410; offset=1816; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.splice_pipe,0,1,canonical BTF,btf_id=410; offset=1896; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.ret_stack,0,2,canonical BTF,btf_id=410; offset=1960; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#418@0,0,1,canonical BTF,btf_id=418; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rb_node_linked.prev,0,1,canonical BTF,btf_id=429; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rb_node_linked.next,0,1,canonical BTF,btf_id=429; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rb_root.rb_node,1,6,canonical BTF,btf_id=451; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,attr,0,1,canonical BTF,btf_id=506; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hlist_head.first,1,4,canonical BTF,btf_id=513; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#514@0,0,1,canonical BTF,btf_id=514; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hlist_node.pprev,7,39,canonical BTF,btf_id=515; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,xarray.xa_head,0,1,canonical BTF,btf_id=524; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#535@0,0,1,canonical BTF,btf_id=535; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#600@0,1,3,canonical BTF,btf_id=600; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#604@0,0,1,canonical BTF,btf_id=604; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog.bpf_func,0,1,canonical BTF,btf_id=763; offset=72; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.priv_stack_ptr,0,1,canonical BTF,btf_id=780; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.dst_trampoline,0,1,canonical BTF,btf_id=780; offset=128; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.attach_func_proto,0,1,canonical BTF,btf_id=780; offset=296; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.jit_data,0,1,canonical BTF,btf_id=780; offset=328; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.poke_tab,0,1,canonical BTF,btf_id=780; offset=336; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.kfunc_tab,0,1,canonical BTF,btf_id=780; offset=344; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.kfunc_btf_tab,0,1,canonical BTF,btf_id=780; offset=352; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_prog_aux.mod,0,1,canonical BTF,btf_id=780; offset=1176; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#781@0,0,2,canonical BTF,btf_id=781; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ftrace_ops_hash.filter_hash,4,5,canonical BTF,btf_id=799; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#801@0,0,5,canonical BTF,btf_id=801; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#823@0,0,1,canonical BTF,btf_id=823; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#993@0,0,1,canonical BTF,btf_id=993; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,llist_head.first,0,1,canonical BTF,btf_id=1165; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cred.user,0,1,canonical BTF,btf_id=1188; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cred.ucounts,0,1,canonical BTF,btf_id=1188; offset=104; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rb_root_cached.rb_leftmost,1,7,canonical BTF,btf_id=1246; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,mempool.elements,0,1,canonical BTF,btf_id=1339; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device.driver_data,0,6,canonical BTF,btf_id=1358; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device.dma_range_map,0,1,canonical BTF,btf_id=1358; offset=312; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device.groups,1,2,canonical BTF,btf_id=1358; offset=408; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#1419@0,0,1,canonical BTF,btf_id=1419; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,fwnode_handle.secondary,0,1,canonical BTF,btf_id=1428; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#1592@0,0,1,canonical BTF,btf_id=1592; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,perf_event_context.parent_ctx,0,1,canonical BTF,btf_id=1595; offset=184; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,uprobe_task.active_uprobe,0,1,canonical BTF,btf_id=1613; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,perf_output_handle.rb,0,4,canonical BTF,btf_id=1687; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hw_perf_event.addr_filters,0,1,canonical BTF,btf_id=1716; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_event_call.print_fmt,0,1,canonical BTF,btf_id=1772; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_event_call.perf_events,0,1,canonical BTF,btf_id=1772; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_iterator.private,0,1,canonical BTF,btf_id=1796; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_iterator.temp,1,2,canonical BTF,btf_id=1796; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_iterator.fmt,1,2,canonical BTF,btf_id=1796; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#1814@0,0,1,canonical BTF,btf_id=1814; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,linux_binprm.file,0,1,canonical BTF,btf_id=1830; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,linux_binprm.cred,0,1,canonical BTF,btf_id=1830; offset=72; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,uprobes_state.xol_area,0,1,canonical BTF,btf_id=1842; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#1885@0,0,4,canonical BTF,btf_id=1885; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,path.mnt,0,2,canonical BTF,btf_id=1992; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,path.dentry,0,1,canonical BTF,btf_id=1992; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,delayed_call.arg,0,3,canonical BTF,btf_id=2175; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,kernfs_node.name,0,2,canonical BTF,btf_id=2311; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_event_file.filter,0,1,canonical BTF,btf_id=2581; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_event_file.system,0,1,canonical BTF,btf_id=2581; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#2785@0,0,1,canonical BTF,btf_id=2785; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,pgrp,0,1,canonical BTF,btf_id=3420; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tty_struct.port,0,1,canonical BTF,btf_id=3421; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tty_struct.link,0,1,canonical BTF,btf_id=3421; offset=440; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tty_struct.disc_data,0,2,canonical BTF,btf_id=3421; offset=536; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tty_bufhead.head,0,1,canonical BTF,btf_id=3439; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpu_hw_events.shared_regs,0,1,canonical BTF,btf_id=3705; offset=6632; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpu_hw_events.excl_cntrs,0,1,canonical BTF,btf_id=3705; offset=6648; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,perf_ibs.pcpu,0,1,canonical BTF,btf_id=3945; offset=400; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,fpu_guest.fpstate,0,1,canonical BTF,btf_id=4258; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#4709@0,0,1,canonical BTF,btf_id=4709; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,irq_domain.name,0,1,canonical BTF,btf_id=4710; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,resource.child,0,1,canonical BTF,btf_id=4865; offset=56; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#5054@0,0,3,canonical BTF,btf_id=5054; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,sg_table.sgl,0,1,canonical BTF,btf_id=5095; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpufreq_policy.governor,1,2,canonical BTF,btf_id=5224; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpufreq_policy.governor_data,0,2,canonical BTF,btf_id=5224; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpufreq_policy.driver_data,0,3,canonical BTF,btf_id=5224; offset=704; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#5466@0,1,2,canonical BTF,btf_id=5466; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpio_data.data,0,1,canonical BTF,btf_id=5745; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#5747@0,0,1,canonical BTF,btf_id=5747; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#5833@0,0,2,canonical BTF,btf_id=5833; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.eoi,0,1,canonical BTF,btf_id=5964; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.native_eoi,0,1,canonical BTF,btf_id=5964; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.write,0,1,canonical BTF,btf_id=5964; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.read,0,1,canonical BTF,btf_id=5964; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI,0,1,canonical BTF,btf_id=5964; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI_mask,0,1,canonical BTF,btf_id=5964; offset=56; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI_mask_allbutself,0,1,canonical BTF,btf_id=5964; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI_allbutself,0,1,canonical BTF,btf_id=5964; offset=72; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI_all,0,1,canonical BTF,btf_id=5964; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.send_IPI_self,0,1,canonical BTF,btf_id=5964; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.icr_read,0,1,canonical BTF,btf_id=5964; offset=112; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.icr_write,0,1,canonical BTF,btf_id=5964; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.wakeup_secondary_cpu,0,1,canonical BTF,btf_id=5964; offset=192; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,apic.wakeup_secondary_cpu_64,0,1,canonical BTF,btf_id=5964; offset=200; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#6014@0,0,1,canonical BTF,btf_id=6014; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#6282@0,0,1,canonical BTF,btf_id=6282; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,pipe_inode_info.bufs,0,1,canonical BTF,btf_id=6455; offset=152; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#6519@0,0,1,canonical BTF,btf_id=6519; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,tasklet_head.tail,0,1,canonical BTF,btf_id=6530; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,workqueue_struct.rescuer,0,1,canonical BTF,btf_id=6774; offset=128; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,worker.current_work,0,1,canonical BTF,btf_id=6779; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#6786@0,0,1,canonical BTF,btf_id=6786; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpu_stop_work.arg,0,1,canonical BTF,btf_id=7169; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpuidle_device.kobj_dev,0,1,canonical BTF,btf_id=7430; offset=616; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,housekeeping.cpumasks[],0,2,canonical BTF,btf_id=7555; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#7565@0,0,1,canonical BTF,btf_id=7565; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rcu_node.exp_kworker,0,1,canonical BTF,btf_id=7982; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,rcu_state.srs_done_tail,0,1,canonical BTF,btf_id=7986; offset=1112; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,queues[],0,1,canonical BTF,btf_id=8499; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,futex_pi_state.owner,1,2,canonical BTF,btf_id=8510; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#8648@0,0,2,canonical BTF,btf_id=8648; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_array.current_trace,3,4,canonical BTF,btf_id=8654; offset=176; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_array.ops,1,2,canonical BTF,btf_id=8654; offset=432; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_array.gops,2,3,canonical BTF,btf_id=8654; offset=456; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_pid_list.upper_list,0,1,canonical BTF,btf_id=8664; offset=2088; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_pid_list.lower_list,0,1,canonical BTF,btf_id=8664; offset=2096; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,event_filter.filter_string,0,1,canonical BTF,btf_id=8701; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,event_subsystem.filter,0,1,canonical BTF,btf_id=8706; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#8725@0,5,6,canonical BTF,btf_id=8725; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ring_buffer_per_cpu.head_page,0,1,canonical BTF,btf_id=8794; offset=72; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ring_buffer_per_cpu.tail_page,0,1,canonical BTF,btf_id=8794; offset=80; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ring_buffer_per_cpu.commit_page,0,1,canonical BTF,btf_id=8794; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ring_buffer_per_cpu.reader_page,0,1,canonical BTF,btf_id=8794; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#8982@0,0,1,canonical BTF,btf_id=8982; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#9106@0,0,1,canonical BTF,btf_id=9106; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,trace_probe.entry_arg,0,1,canonical BTF,btf_id=9153; offset=40; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,insn_postorder,0,1,canonical BTF,btf_id=9193; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_env.prog,0,31,canonical BTF,btf_id=9194; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_env.head,0,2,canonical BTF,btf_id=9194; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_env.cur_state,0,1,canonical BTF,btf_id=9194; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_env.insn_aux_data,0,1,canonical BTF,btf_id=9194; offset=2160; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_state.parent,0,1,canonical BTF,btf_id=9211; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_verifier_state.jmp_history,0,1,canonical BTF,btf_id=9211; offset=144; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_dynptr_kern.data,0,1,canonical BTF,btf_id=9461; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_mem_alloc.caches,0,3,canonical BTF,btf_id=9729; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_mem_alloc.cache,0,1,canonical BTF,btf_id=9729; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_call_arg_meta.kptr_field,0,1,canonical BTF,btf_id=9991; offset=88; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_struct_ops_desc.arg_info,0,1,canonical BTF,btf_id=9999; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_kfunc_meta.proto,0,1,canonical BTF,btf_id=10039; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_iter_seq_task_vma_info.task,0,1,canonical BTF,btf_id=10376; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_iter_seq_task_vma_info.vma,0,1,canonical BTF,btf_id=10376; offset=40; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_iter_seq_task_file_info.task,0,1,canonical BTF,btf_id=10381; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_htab.extra_elems,0,1,canonical BTF,btf_id=10397; offset=768; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,bpf_local_storage_elem.local_storage,0,1,canonical BTF,btf_id=10553; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,btf.types,0,1,canonical BTF,btf_id=10621; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,btf.resolved_ids,0,1,canonical BTF,btf_id=10621; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,btf.resolved_sizes,0,1,canonical BTF,btf_id=10621; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,btf_verifier_env.visit_states,0,1,canonical BTF,btf_id=10749; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,kmem_cache_per_node_ptrs.node,0,2,canonical BTF,btf_id=10969; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ebpfos_executor_root_lease.binding,0,2,canonical BTF,btf_id=11046; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ebpfos_executor_root_lease.slot,2,3,canonical BTF,btf_id=11046; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#11084@0,0,1,canonical BTF,btf_id=11084; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,kobject.name,0,2,canonical BTF,btf_id=11165; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,kobject.parent,0,1,canonical BTF,btf_id=11165; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,dentry.d_fsdata,0,4,canonical BTF,btf_id=11222; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,super_block.s_op,2,3,canonical BTF,btf_id=11251; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,super_block.s_fs_info,0,1,canonical BTF,btf_id=11251; offset=848; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#11291@0,0,2,canonical BTF,btf_id=11291; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vm_area_struct.anon_vma,0,6,canonical BTF,btf_id=11292; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.sighand,0,1,canonical BTF,btf_id=11299; offset=1496; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,task_struct.utask,0,1,canonical BTF,btf_id=11299; offset=2000; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,file.f_op,1,2,canonical BTF,btf_id=11495; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,file.private_data,0,5,canonical BTF,btf_id=11495; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device.driver,0,1,canonical BTF,btf_id=11829; offset=104; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device.driver_data,0,2,canonical BTF,btf_id=11829; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,device_driver.p,0,1,canonical BTF,btf_id=11855; offset=136; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,fwnode_reference_args.fwnode,0,1,canonical BTF,btf_id=11904; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#12664@0,0,1,canonical BTF,btf_id=12664; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,follow_pfnmap_args.ptep,0,1,canonical BTF,btf_id=13666; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vma_remap_struct.vma,0,2,canonical BTF,btf_id=13744; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#13806@0,0,1,canonical BTF,btf_id=13806; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vma_prepare.remove,0,1,canonical BTF,btf_id=13850; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#13885@0,0,1,canonical BTF,btf_id=13885; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,nameidata.inode,0,6,canonical BTF,btf_id=14040; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,nameidata.stack,0,1,canonical BTF,btf_id=14040; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,pinned_mountpoint.mp,0,2,canonical BTF,btf_id=14373; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,proc_maps_locking_ctx.locked_vma,0,1,canonical BTF,btf_id=14766; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,ZSTD_DCtx_s.ddict,1,3,canonical BTF,btf_id=15437; offset=30184; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vc_data.vc_screenbuf,0,1,canonical BTF,btf_id=15730; offset=464; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vc_data.vc_uni_lines,0,1,canonical BTF,btf_id=15730; offset=800; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vc_data.vc_saved_screen,0,1,canonical BTF,btf_id=15730; offset=808; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#15740@0,0,4,canonical BTF,btf_id=15740; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#15833@0,0,2,canonical BTF,btf_id=15833; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_device.handler,0,1,canonical BTF,btf_id=15834; offset=568; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_device.driver_data,0,3,canonical BTF,btf_id=15834; offset=600; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_device_data.pointer,0,1,canonical BTF,btf_id=15865; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#15953@0,0,1,canonical BTF,btf_id=15953; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#15987@0,0,1,canonical BTF,btf_id=15987; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#15992@0,0,1,canonical BTF,btf_id=15992; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16062@0,0,1,canonical BTF,btf_id=16062; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16202@0,0,2,canonical BTF,btf_id=16202; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16344@0,0,25,canonical BTF,btf_id=16344; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16350@0,1,3,canonical BTF,btf_id=16350; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.operands[],0,1,canonical BTF,btf_id=16361; offset=872; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.control_state,0,1,canonical BTF,btf_id=16361; offset=968; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.op,0,4,canonical BTF,btf_id=16361; offset=1032; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.result_obj,0,5,canonical BTF,btf_id=16361; offset=1056; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.results,0,1,canonical BTF,btf_id=16361; offset=1064; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.return_desc,1,2,canonical BTF,btf_id=16361; offset=1072; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_walk_state.thread,0,1,canonical BTF,btf_id=16361; offset=1104; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_parse_state.start_node,1,2,canonical BTF,btf_id=16362; offset=48; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_parse_state.scope,0,2,canonical BTF,btf_id=16362; offset=56; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16363@0,0,6,canonical BTF,btf_id=16363; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16369@0,0,1,canonical BTF,btf_id=16369; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16389@0,0,1,canonical BTF,btf_id=16389; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16400@0,0,1,canonical BTF,btf_id=16400; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16402@0,0,3,canonical BTF,btf_id=16402; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_evaluate_info.parent_package,0,1,canonical BTF,btf_id=16452; offset=64; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16494@0,0,3,canonical BTF,btf_id=16494; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16497@0,0,1,canonical BTF,btf_id=16497; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_table_list.tables,1,2,canonical BTF,btf_id=16687; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16709@0,1,2,canonical BTF,btf_id=16709; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#16759@0,0,1,canonical BTF,btf_id=16759; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,input_dev.ff,0,1,canonical BTF,btf_id=16782; offset=248; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,input_dev.poller,0,1,canonical BTF,btf_id=16782; offset=256; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,input_dev.mt,0,1,canonical BTF,btf_id=16782; offset=320; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,input_dev.vals,0,1,canonical BTF,btf_id=16782; offset=1040; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,input_handle.handle_events,0,1,canonical BTF,btf_id=16835; offset=40; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,acpi_lpi_states_array.entries,0,1,canonical BTF,btf_id=16878; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,pnp_dev.data,0,1,canonical BTF,btf_id=17016; offset=696; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,vc_selection.buffer,0,1,canonical BTF,btf_id=17261; offset=32; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#17697@0,0,1,canonical BTF,btf_id=17697; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,component_match.compare,0,1,canonical BTF,btf_id=17698; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,class_dev_iter.sp,0,1,canonical BTF,btf_id=17809; offset=24; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,atkbd.dev,0,5,canonical BTF,btf_id=18063; offset=96; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,psmouse.private,1,4,canonical BTF,btf_id=18091; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,psmouse.dev,0,1,canonical BTF,btf_id=18091; offset=8; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,cpufreq_driver.attr,2,3,canonical BTF,btf_id=18314; offset=176; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,BTF#18398@0,0,1,canonical BTF,btf_id=18398; offset=0; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hid_parser.collection_stack,0,1,canonical BTF,btf_id=18464; offset=110816; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hid_device.rdesc,0,1,canonical BTF,btf_id=18471; offset=16; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hid_device.collection,0,1,canonical BTF,btf_id=18471; offset=40; effective_nullable=1; unknown_writers=96668; address evidence only
+field store candidates,hid_field.hidinput,0,1,canonical BTF,btf_id=18485; offset=120; effective_nullable=1; unknown_writers=96668; address evidence only
+field total,nonzero-address stores,599,1184,canonical source/BTF,zero reader promotions
+field total,effective nullable,2212,2212,canonical source/BTF,all 2212 fields nullable
+source preservation,scalar.tsv,,identical,canonical source/BTF,writer authority unchanged
+source preservation,writes.tsv,,identical,canonical source/BTF,writer authority unchanged
+field control,nonnull,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,optimizer-only,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,checked-btf,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,private-callers,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,private-null-caller,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,null-writer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-select,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-gep-select,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-return,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,source-select,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-select,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-source,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-source-return,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-wrong-value,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-other-path,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-after-store,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-null-valid,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-integer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-load,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-call,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,unknown-alias,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,partial,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,bulk,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,asm,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,module-asm-writer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,module-asm-empty,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,initializer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,external-initializer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,guarded-loop-join,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-loop-integer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,unchecked-loop-join,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,mutual-loop-joins,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,selected-source-fallback,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,selected-source-null-edge,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,selected-source-conjunction,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,selected-source-opposite-edge,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,selected-source-null-fallback,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,selected-source-unchecked-arm,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,selected-source-stale-load,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-null-join,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-null-phi,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-null-unchecked-arm,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-null-integer,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-boolean-select,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-boolean-select-false,,pass,host,candidate_nonnull=1; effective_nullable=1; unknown_writers=0
+field control,guarded-unchecked-select-arm,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,guarded-stale-select-load,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-phi,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-freeze,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,poison-gep,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,nonnull-load,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,nonnull-call,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=1
+field control,undef-freeze,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+field control,pointer-cycle,,pass,host,candidate_nonnull=0; effective_nullable=1; unknown_writers=0
+host,argument controls,,119,host,all pass; not execution
+host,contract emission,,13,host,all pass; not execution
+host,assembly scope,,29,host,all pass; not execution
+host,return summaries,,25,host,all pass; not execution
+host,constructor compatibility,,8,host,all pass; not execution
+KVM contract,primitive-null,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,primitive-scalar,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-null,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-scalar,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-task,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,primitive-task,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,primitive-stack,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,typed-stack,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-field-nullable,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-field-guarded,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,typed-selected-fallback,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,typed-selected-wrong-pointee,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-wrong-pointee,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-wrong-pointee-root,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-interior,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-wrong-space-user,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-wrong-space-percpu,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,typed-write,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,primitive-write,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,typed-nullable-reload,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,typed-guarded-reload,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,typed-untrusted-task,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,typed-null-cast,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,old-probe-null-forward,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,old-probe-scalar-forward,0,0,L1 KVM load only,errno=13; expected diagnostic=1; executed=0
+KVM contract,compat-primitive-null,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,compat-primitive-scalar,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,compat-typed-null,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,compat-typed-scalar,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,typed-contradictory-nullable,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,callback-null-context,0,0,L1 KVM load only,errno=22; expected diagnostic=1; executed=0
+KVM contract,freplace-target,1,1,L1 KVM load only,errno=0; expected diagnostic=1; executed=0
+KVM contract,freplace-nonnull,0,0,L1 KVM load only,errno=95; expected diagnostic=1; executed=0
+differential,complete result/input records,,2048,separate native KVM and eBPF KVM,exact CSV match; no original Linux entry execution
+admission,primitive probe reader,1,1,same L1 KVM,both before/after safe; 210 processed; 12 total/peak states
+fixture contract,inferred reader/tag,0,1,host preparation + KVM caller checks,not an original admission gain
+identity,canonical IR,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,reused input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+identity,canonical BTF ELF,,ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b,reused input,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+identity,candidate image,,537ff702503673968d16bad4a5c1b271692e0a2e397764b04bde88f31aa7a9b6,reused input,/workspaces/repository/.build/u-image-nonnull/image/arch/x86/boot/bzImage
+identity,native image,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,reused input,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+identity,BPF object,,9ef16774d289f64b5fddc5eeec3ed5170ea1d7fa1f9175d0988c6193ae39f2c3,measured artifact,/workspaces/repository/.build/u-cyclic-pointer-origins/differential/fixture.o
+annotations,manual annotations,1,1,product,zero added
+KOperations,new descriptors,0,0,product,zero added
+original gain,original own body / BusyBox closure,0,0,pending WK,next containing compiler run required

@@ -39,6 +39,63 @@ static void test(StringRef name, StringRef source, std::set<std::string> expecte
   ++cases;
 }
 int main() {
+  auto cyclic = [&](StringRef name, StringRef seed, StringRef alternative,
+                    bool checked, bool accepted) {
+    std::string text = R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %input,i32 %n,i1 %choice) {
+entry: br label %loop
+loop:
+ %p = phi ptr [ )" + seed.str() + R"(, %entry ], [ %next, %latch ]
+ %i = phi i32 [ 0,%entry ],[ %inc,%latch ]
+)";
+    if (checked) text += "%live = icmp ne ptr %p,null\nbr i1 %live,label %use,label %done\nuse:\n";
+    text += "call void @sink(ptr %p)\nbr label %latch\nlatch:\n%next = select i1 %choice,ptr %p,ptr " +
+        alternative.str() + "\n%inc = add i32 %i,1\n%again = icmp ult i32 %inc,%n\n"
+        "br i1 %again,label %loop,label %done\ndone: ret void\n}\n";
+    test(name,text,accepted ? std::set<std::string>{"sink:0"} : std::set<std::string>{});
+  };
+  cyclic("source checked loop join","%input","%input",true,true);
+  cyclic("checked nullable loop join","%input","null",true,true);
+  cyclic("unchecked loop join","%input","%input",false,false);
+  cyclic("poison backedge","%input","poison",true,false);
+  cyclic("undef backedge","%input","undef",true,false);
+  cyclic("integer-address backedge","%input","inttoptr (i64 42 to ptr)",true,false);
+  cyclic("undef initial value","undef","%input",true,false);
+  test("mutual joins do not seed nonnull",R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %a,ptr %b,i1 %again) {
+entry: br label %loop
+loop:
+ %p=phi ptr [%a,%entry],[%q,%latch]
+ %q=phi ptr [%b,%entry],[%p,%latch]
+ call void @sink(ptr %p)
+ br label %latch
+latch: br i1 %again,label %loop,label %done
+done: ret void
+}
+)",{});
+  // One grounded arm must not validate a separate cycle with no source leaf.
+  {
+    LLVMContext context;SMDiagnostic diagnostic;
+    auto module=parseAssemblyString(R"(
+@g = global i64 0
+define void @root(i1 %c) {
+entry: ret void
+unreachable:
+ %p = phi ptr [ %p,%unreachable ]
+ %mixed = select i1 %c,ptr @g,ptr %p
+ br label %unreachable
+}
+)",diagnostic,context);
+    if (!module || verifyModule(*module,&errs())) return 9;
+    Value *mixed=nullptr;
+    for (BasicBlock &block:*module->getFunction("root"))
+      for (Instruction &instruction:block)if(instruction.getName()=="mixed")mixed=&instruction;
+    SmallPtrSet<Value *,16> active;
+    if (!mixed || ebpfos::image_nonnull_detail::sourceOrigin(mixed,active) || !active.empty()) return 10;
+    ++cases;
+  }
   const char *global = R"(
 @g = global [16 x i8] zeroinitializer
 define internal void @sink(ptr %p) {ret void}

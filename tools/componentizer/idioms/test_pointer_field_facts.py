@@ -54,6 +54,49 @@ cohorts = {
 # The BTF fixture describes the same node and function signature, not a
 # verifier contract or a Linux closure. None of these functions is executed.
 ssa = {
+    'guarded-loop-join': '''br label %loop
+loop:
+ %p = phi ptr [%v, %entry], [%next, %latch]
+ %ok = icmp ne ptr %p, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %latch
+latch:
+ %keep = icmp ne i32 %c, 0
+ %next = select i1 %keep, ptr %p, ptr null
+ br i1 %keep, label %loop, label %done
+done: ret void''',
+    'guarded-loop-integer': '''br label %loop
+loop:
+ %p = phi ptr [%v, %entry], [inttoptr (i64 42 to ptr), %latch]
+ %ok = icmp ne ptr %p, null
+ br i1 %ok, label %write, label %done
+write: store ptr %p, ptr %n
+ br label %latch
+latch:
+ %again = icmp ne i32 %c, 0
+ br i1 %again, label %loop, label %done
+done: ret void''',
+    'unchecked-loop-join': '''br label %loop
+loop:
+ %p = phi ptr [%v, %entry], [%next, %latch]
+ store ptr %p, ptr %n
+ br label %latch
+latch:
+ %keep = icmp ne i32 %c, 0
+ %next = select i1 %keep, ptr %p, ptr null
+ br i1 %keep, label %loop, label %done
+done: ret void''',
+    'mutual-loop-joins': '''br label %loop
+loop:
+ %p = phi ptr [%v, %entry], [%q, %latch]
+ %q = phi ptr [%v, %entry], [%p, %latch]
+ store ptr %p, ptr %n
+ br label %latch
+latch:
+ %again = icmp ne i32 %c, 0
+ br i1 %again, label %loop, label %done
+done: ret void''',
     'selected-source-fallback': '''%fallback = alloca {ptr, i32}
  %ok = icmp ne ptr %v, null
  %p = select i1 %ok, ptr %v, ptr %fallback
@@ -243,17 +286,24 @@ for name, source in cohorts.items():
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
     guarded_source = name in ('guarded-source', 'guarded-source-return', 'guarded-null-valid', 'guarded-select',
+                             'guarded-loop-join', 'guarded-load', 'guarded-call',
                              'guarded-boolean-select', 'guarded-boolean-select-false',
                              'guarded-null-join', 'guarded-null-phi',
                              'selected-source-fallback', 'selected-source-null-edge',
                              'selected-source-conjunction')
-    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty') or guarded_source)), (name, f)
+    candidate = (name in ('nonnull', 'checked-btf', 'private-callers', 'guarded-select', 'module-asm-empty')
+                 or guarded_source) and name != 'guarded-call'
+    assert f['candidate_nonnull'] == str(int(candidate)), (name, f)
     if name == 'optimizer-only':
         assert f['nonnull_candidates'] == '0' and f['maybe'] == '1', f
     if name == 'source-select':
         assert f['nonnull_candidates'] == '1' and f['maybe'] == '1', f
     if guarded_source:
         assert f['writes'] == '2' and f['nonnull_candidates'] == '2' and f['maybe'] == '0', f
+    if name == 'guarded-call':
+        # The exact returned value is checked, but the opaque call may also
+        # write the field. Its unknown writer keeps the all-writer fact open.
+        assert f['unknown_writers'] == '1', f
     if name.startswith('guarded-') and not guarded_source:
         assert f['writes'] == '2' and f['nonnull_candidates'] == '1' and f['maybe'] == '1', f
     if name == 'guarded-integer':

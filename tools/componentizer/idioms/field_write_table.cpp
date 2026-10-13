@@ -424,12 +424,16 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
 enum class PointerOrigin { Source, IntegerAddress, Unknown };
 // Nonzero is an address-bit fact, not pointee provenance. Preserve integer
 // origins across pointer SSA operations, including mixed joins and freezes.
-// Unknown producers (loads/calls/recurrences) need their own checked contract;
-// neither !nonnull nor returns_nonnull supplies that contract here.
+// Source producers still need a use-site NULL proof and checked pointee,
+// lifetime and publication obligations; optimization attributes supply none.
 static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &active) {
   if (value->getType()->isIntegerTy()) return PointerOrigin::IntegerAddress;
-  if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0 ||
-      !active.insert(value).second) return PointerOrigin::Unknown;
+  if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)
+    return PointerOrigin::Unknown;
+  // Calls and stores share origin classification, never pointer permission.
+  SmallPtrSet<Value *,16> source;
+  if (ebpfos::image_nonnull_detail::sourceOrigin(value,source)) return PointerOrigin::Source;
+  if (!active.insert(value).second) return PointerOrigin::Unknown;
   PointerOrigin result=PointerOrigin::Unknown;
   auto *operation=dyn_cast<Operator>(value);
   if (operation && operation->getOpcode()==Instruction::IntToPtr)
