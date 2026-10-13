@@ -4,6 +4,14 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Fixed native scalar effects/CSV](native-scalar-effects-20261013.md): complete
+retained bodies supply fixed nonescaping parameter accesses; every caller
+storage domain still checks. Scoped 60-caller feedback removes 110 opaque
+calls and 440 private-slot writes across 57 bodies, with no new unknown site.
+45 host controls pass and caller instructions match; other writes keep fields
+open. No new KVM, native-entry test, registration or original admission;
+SC/WK consume the generic source-effect repair at their next boundary.
+
 [Native caller dependencies/CSV](native-caller-dependencies-20261013.md):
 1,663 missing dependencies reach the 179 waiting callers. Unresolved indirect
 targets lead: 1,144 dependencies / 178 callers; xattr blocks 176 callers and

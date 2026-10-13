@@ -4,6 +4,15 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+P's October 13 [fixed scalar effect check/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md)
+initially compares a previously prepared caller cohort with the current
+importer. LLVM comparison catches the already-landed stock CPU-read conversion,
+unrelated to memory-effect metadata. Preparing both control and candidate from
+the same current compiler snapshot restores identical caller instructions;
+only source-effect facts differ. The initial mismatch remains compressed as
+`results/p-native-scalar-effects-20261013/incomparable-body-check.log.gz`.
+This is a host comparison and contributes no new KVM or original admission.
+
 The [WK preparation checkpoint/CSV](../history/wk-runs/wk-load-preparation-20261013.md)
 retains a host-reader KeyError: its serialized counter map omits zero-valued
 `stock_load_reused`. The corrected reader checks the explicit zero-hit

@@ -958,6 +958,17 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       target->setMetadata("ebpfos.native.addressable-memory-free",
           noAddressableMemory ? MDNode::get(context,{}) : nullptr);
       nativeMemoryFree+=noAddressableMemory;
+      SmallVector<Metadata *,8> scalarAccesses;
+      if(auto accesses=nativeEffects.scalarMemory(entry.native,target->getFunctionType()))
+        for(auto &access:*accesses)
+          scalarAccesses.push_back(MDTuple::get(context,{
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),access.argument)),
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),access.offset,true)),
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),access.bytes)),
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt1Ty(context),access.reads)),
+            ConstantAsMetadata::get(ConstantInt::get(Type::getInt1Ty(context),access.writes))}));
+      target->setMetadata("ebpfos.native.scalar-memory",
+          scalarAccesses.empty() ? nullptr : MDTuple::get(context,scalarAccesses));
       // Body-derived optimization summaries must not describe an external
       // declaration. Parameter/return ABI attributes and callsites survive.
       target->setAttributes(target->getAttributes().removeFnAttributes(context));

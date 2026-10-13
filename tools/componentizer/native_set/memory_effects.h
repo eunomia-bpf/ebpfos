@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../indirect_calls/asm_memory_effects.h"
+#include "../idioms/native_memory_effects.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
+#include <functional>
 
 namespace ebpfos::native_set {
 // Retained bodies describe the actual imported native operation. This proof
@@ -48,6 +51,92 @@ public:
       } else if(instruction.mayReadOrWriteMemory())return false;
     }
     return true;
+  }
+  std::optional<std::vector<ebpfos::NativeScalarAccess>> scalarMemory(
+      llvm::StringRef name,llvm::FunctionType *signature) {
+    using namespace llvm;
+    auto *body=provider ? provider->getFunction(name) : nullptr;
+    if(!body || body->isDeclaration() || body->isVarArg() || signature->isVarArg() ||
+       body->arg_size()!=signature->getNumParams() ||
+       !sameType(body->getReturnType(),signature->getReturnType()))return std::nullopt;
+    for(Argument &argument:body->args())
+      if(!sameType(argument.getType(),signature->getParamType(argument.getArgNo())))return std::nullopt;
+    // This summary also permits fixed private caller slots to retain their
+    // nonescaping data classification. Check complete pointer uses, including
+    // unused projections, rather than relying on a nocapture attribute.
+    for(Argument &argument:body->args())if(argument.getType()->isPointerTy()) {
+      SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
+      while(!pending.empty()) {
+        auto *pointer=pending.pop_back_val();if(!seen.insert(pointer).second)continue;
+        for(User *user:pointer->users()) {
+          if(isa<DbgInfoIntrinsic>(user))continue;
+          if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+            APInt offset(64,0);
+            if(gep->getPointerOperand()!=pointer || gep->getPointerAddressSpace() ||
+               !gep->accumulateConstantOffset(provider->getDataLayout(),offset))return std::nullopt;
+            pending.push_back(gep);continue;
+          }
+          if(auto *load=dyn_cast<LoadInst>(user);load && load->getPointerOperand()==pointer)continue;
+          if(auto *store=dyn_cast<StoreInst>(user);store && store->getPointerOperand()==pointer &&
+             store->getValueOperand()!=pointer)continue;
+          return std::nullopt;
+        }
+      }
+    }
+    auto &layout=provider->getDataLayout();
+    std::vector<ebpfos::NativeScalarAccess> result;
+    SmallPtrSet<Value *,16> loads;
+    SmallVector<Value *,8> stored;
+    for(Instruction &instruction:instructions(body)) {
+      if(isa<DbgInfoIntrinsic>(instruction))continue;
+      Value *address=nullptr;Type *type=nullptr;bool reads=false,writes=false;
+      if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+        if(load->isAtomic())return std::nullopt;
+        address=load->getPointerOperand();type=load->getType();reads=true;
+      } else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+        if(store->isAtomic())return std::nullopt;
+        address=store->getPointerOperand();type=store->getValueOperand()->getType();writes=true;
+      } else if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        if(!call->isInlineAsm())return std::nullopt;
+        auto effects=ebpfos::assemblyMemoryEffects(*call);
+        if(!effects || effects->reads || effects->writes || effects->unknownReads ||
+           effects->unknownWrites || effects->requiresNoRedZone || !effects->accesses.empty())return std::nullopt;
+      } else if(instruction.mayReadOrWriteMemory())return std::nullopt;
+      if(!address)continue;
+      if(!type->isIntegerTy() || (type->getIntegerBitWidth()!=8 && type->getIntegerBitWidth()!=16 &&
+          type->getIntegerBitWidth()!=32 && type->getIntegerBitWidth()!=64) ||
+         !address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
+         layout.getIndexTypeSizeInBits(address->getType())!=64)return std::nullopt;
+      int64_t offset=0;
+      auto *argument=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(address,offset,layout));
+      if(!argument || argument->getParent()!=body)return std::nullopt;
+      result.push_back({argument->getArgNo(),offset,type->getIntegerBitWidth()/8,reads,writes});
+      if(reads)loads.insert(&instruction);
+      if(writes)stored.push_back(cast<StoreInst>(instruction).getValueOperand());
+    }
+    // Integer storage must not hide a source function or pointer address.
+    // CPU register results and ordinary scalar computation remain scalar;
+    // pointer casts, symbols, undef and unavailable producers stay opaque.
+    SmallPtrSet<Value *,32> seen;
+    std::function<bool(Value *)> scalar=[&](Value *value) {
+      if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return false;
+      if(isa<ConstantInt>(value) || isa<Argument>(value) || loads.count(value))return true;
+      if(!seen.insert(value).second)return true;
+      if(auto *call=dyn_cast<CallBase>(value))return call->isInlineAsm();
+      if(auto *extract=dyn_cast<ExtractValueInst>(value)) {
+        auto *call=dyn_cast<CallBase>(extract->getAggregateOperand());
+        return call && call->isInlineAsm();
+      }
+      auto *instruction=dyn_cast<Instruction>(value);
+      if(!instruction || (!isa<BinaryOperator>(instruction) && !isa<ICmpInst>(instruction) &&
+          !isa<SelectInst>(instruction) && !isa<PHINode>(instruction) &&
+          !isa<FreezeInst>(instruction) && !isa<CastInst>(instruction)))return false;
+      for(auto &operand:instruction->operands())if(!scalar(operand))return false;
+      return true;
+    };
+    for(auto *value:stored)if(!scalar(value))return std::nullopt;
+    if(result.empty())return std::nullopt;
+    return result;
   }
 };
 } // namespace ebpfos::native_set

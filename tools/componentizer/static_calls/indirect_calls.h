@@ -814,6 +814,15 @@ struct IndirectAnalysis {
     // Imported bodies retain their proven callback-storage effects even
     // after the native boundary becomes a declaration. Keep LLVM ordering.
     if(ebpfos::nativeAddressableMemoryFree(*call))return {false,false,{}};
+    if(auto accesses=ebpfos::nativeScalarMemory(*call)) {
+      bool reads=false,writes=false;
+      for(auto &access:*accesses) {
+        bool data=nonCodeSpan(call->getArgOperand(access.argument),access.bytes,access.offset,call);
+        reads |= access.reads && !data;
+        writes |= access.writes && !data;
+      }
+      return {reads,writes,{}};
+    }
     // The matched stock helper reads a scalar CPU number, not callback storage.
     // Keep LLVM's readonly effects and the invocation's source position.
     if(ebpfos::stockScalarHelperRead(*call))return {false,false,{}};
@@ -2088,6 +2097,15 @@ struct IndirectAnalysis {
     // Derive this private argument's complete address uses from its body.
     // A nocapture attribute alone says nothing about written code values or
     // access bounds. Unknown callees and pointer/value escapes stay open.
+    if(auto accesses=ebpfos::nativeScalarMemory(*call)) {
+      if(actualOffset<0 || uint64_t(actualOffset)>extent)return false;
+      uint64_t available=extent-uint64_t(actualOffset);
+      for(auto &access:*accesses)if(access.argument==index) {
+        if(access.offset<0 || uint64_t(access.offset)>available ||
+           access.bytes>available-uint64_t(access.offset))return false;
+      }
+      return true;
+    }
     auto *callee=function(call->getCalledOperand());
     if(!callee || !callee->hasLocalLinkage() || callee->isDeclaration() ||
        call->hasOperandBundles() || call->getFunctionType()!=callee->getFunctionType() ||

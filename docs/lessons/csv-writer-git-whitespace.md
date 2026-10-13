@@ -150,3 +150,5 @@ repeats default CRLF on October 13: the temporary commit index's whitespace
 check refuses all 126 lines. Explicit LF preserves parsed fields; the retry
 passes. `results/sc-callback-results-20261013/csv-newline-publication-refusal.log.gz`
 retains the refusal. This changes publication formatting, not compiler results.
+
+P's October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats the default CSV terminator: all 74 CRLF records fail the private-index whitespace check. Explicit LF endings preserve every parsed record. `results/p-native-scalar-effects-20261013/csv-initial.gz` and `csv-whitespace-failure.log.gz` retain the original extract and reproduced diagnostic; no measurement changes.

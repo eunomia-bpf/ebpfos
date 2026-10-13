@@ -109,3 +109,5 @@ standard module. Renaming the plugin to `producer-types.so` preserves its
 bytes and repairs lookup. The raw directory retains
 `python-types-shadowing-refusal.log.gz` and the rename digest; compiler tests
 already passed, and no guest or git mutation began in the failed import.
+
+The October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats `PyInit_types` before its scoped controller imports: `types.so` shares the script directory. Renaming it to `native-types.so` fixes lookup. The compressed failure is retained in `results/p-native-scalar-effects-20261013/import-failure.log.gz`; no guest starts.

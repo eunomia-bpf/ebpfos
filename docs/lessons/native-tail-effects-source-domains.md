@@ -4,6 +4,18 @@ A decoded assembly write address and one native tail prototype do not establish 
 
 ## What happened
 
+The October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md)
+retains complete source-body accesses after import without projecting away any
+caller storage domain. Fixed primitive footprints reduce 550 false writer
+obligations across 57 scoped callers, while short buffers and callback overlays
+remain possible writes. A host overlay control first placed its declaration at
+the call itself; that declaration did not dominate the access. Moving the
+source-view instruction before the call makes the intended refusal apply.
+The failed and corrected controls are retained under
+`results/p-native-scalar-effects-20261013/`. Forty-five host controls pass;
+caller instructions remain identical. Other writers stay open and no new
+admission or KVM result is claimed.
+
 On 2026-10-10 [95b9d689](https://github.com/eunomia-bpf/ebpfos/commit/95b9d68906263d2aeca1001828a2e7c3c63842f0) decoded canonical `__switch_to_asm` in place and checked only its `__schedule` caller at instruction 625. Both arguments have complete 2,368-byte source domains containing BTF identities 228, 54422 and 54423; the tail prototype selects 54422. The C++ candidate refuses to discard the other identities. All product edits are withdrawn; effects and closed target sets stay unchanged. Raw `results/sc-native-write-footprint-20261010.tar.gz` retains `scoped.jsonl`, commands, diagnostic sources, build logs and the withdrawn patch. [Analysis and small CSV](../../experiments/sc-static-calls/native-write-footprint.md).
 
 This is a host compiler diagnostic, with no KVM, verifier admission or differential execution. Existing WK `035509` APIC/clock ranks block 8,915/8,910 compiled closures; their overlapping counts are not predicted gains from this trial. [Recorded scope](../../experiments/sc-static-calls/native-write-footprint.md).

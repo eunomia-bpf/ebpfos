@@ -49,6 +49,31 @@ define void @unknown_assembly() { call void asm sideeffect ".byte 0x01", "~{memo
   ret void }
 define void @temporary_stack() { call void asm sideeffect "pushfq; popq %rax", "~{memory},~{rax}"()
   ret void }
+define void @fixed_io(ptr %input, ptr %output) {
+  %value = load volatile i64, ptr %input
+  %short = trunc i64 %value to i32
+  %next = getelementptr i8, ptr %output, i64 8
+  store volatile i32 %short, ptr %next
+  ret void }
+define void @escaping(ptr %input, ptr %output) {
+  %value = load i64, ptr %input
+  store i64 %value, ptr %output
+  %address = ptrtoint ptr %output to i64
+  store i64 %address, ptr %input
+  ret void }
+define void @dynamic(ptr %input, ptr %output, i64 %offset) {
+  %value = load i64, ptr %input
+  %next = getelementptr i8, ptr %output, i64 %offset
+  store i64 %value, ptr %next
+  ret void }
+define void @hidden_write(ptr %input, ptr %output) {
+  %value = load i64, ptr %input
+  store i64 %value, ptr %output
+  store i64 1, ptr @cell
+  ret void }
+define void @code_bits(ptr %input, ptr %output) {
+  store i64 ptrtoint (ptr @external to i64), ptr %output
+  ret void }
 )IR";
   }
   ebpfos::native_set::NativeMemoryEffects synthetic((folder/"vmlinux").c_str());
@@ -57,6 +82,23 @@ define void @temporary_stack() { call void asm sideeffect "pushfq; popq %rax", "
                  "unknown_assembly","temporary_stack","external","absent"})
     assert(!synthetic.addressableMemoryFree(name,nothing));
   outs()<<"memory accesses, incomplete bodies and stack effects: 12 controls pass\n";
+  auto *pointer=PointerType::get(context,0);
+  auto *pair=FunctionType::get(Type::getVoidTy(context),{pointer,pointer},false);
+  auto fixed=synthetic.scalarMemory("fixed_io",pair);
+  assert(fixed && fixed->size()==2);
+  assert((*fixed)[0].argument==0 && (*fixed)[0].offset==0 && (*fixed)[0].bytes==8 &&
+         (*fixed)[0].reads && !(*fixed)[0].writes);
+  assert((*fixed)[1].argument==1 && (*fixed)[1].offset==8 && (*fixed)[1].bytes==4 &&
+         !(*fixed)[1].reads && (*fixed)[1].writes);
+  assert(!synthetic.scalarMemory("escaping",pair));
+  auto *triple=FunctionType::get(Type::getVoidTy(context),{pointer,pointer,Type::getInt64Ty(context)},false);
+  assert(!synthetic.scalarMemory("dynamic",triple));
+  assert(!synthetic.scalarMemory("hidden_write",pair));
+  assert(!synthetic.scalarMemory("code_bits",pair));
+  for(auto name:{"atomic","opaque","unknown_assembly","temporary_stack"})
+    assert(!synthetic.scalarMemory(name,nothing));
+  assert(!synthetic.scalarMemory("fixed_io",nothing));
+  outs()<<"complete fixed scalar accesses; escapes, code bits, dynamic/global/atomic/opaque/stack effects and ABI mismatch refuse: 12 controls pass\n";
   // Consumers require a native declaration with the matching native entry,
   // exact physical call ABI and an empty producer marker.
   SMDiagnostic diagnostic;
