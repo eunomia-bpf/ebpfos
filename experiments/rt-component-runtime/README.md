@@ -634,3 +634,22 @@ failures. `extract_entry_set_effects.py` records the complete journals, program
 shapes, costs, regression and the first launch's producer cleanup failure. These
 are runtime export registrations; source callback/timer/work discovery and live
 BusyBox binding remain open.
+
+[Migration of every loaded entry](entry-set-layout-analysis.md) connects the
+allocator's admitted 32/40-byte layouts to the complete-entry journal runtime.
+Begin retains both members and its actual journal through generated copying,
+cancellation, rollback and publication. Separate native/eBPF KVM matches 288
+original Linux calls, eight cancellations after copying, eight partial
+publication reversals, four inverse-domain refusals and 32 stale/wrong-set
+commands. Both entries publish with one layout, and old journal retirement
+preserves new targets. The preceding accounting mode passes and all six streams
+match its pushed run. Live BusyBox replacement remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_entry_set.py --layout --out results/rt-entry-set-layout-NEW
+```
+
+`extract_entry_set_layout.py` retains complete objects, journals and transactions,
+the generated BTF plan, program admissions, costs and preceding regression. The
+source provider objects match the previously admitted allocator pair. One private
+object without aliases is covered; real per-CPU/user/producer discovery stays open.

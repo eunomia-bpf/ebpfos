@@ -63,7 +63,7 @@ int ebpfos_entry_set_close(struct ebpfos_entry_set *set,struct ebpfos_entry_set_
 {
  if(!set || !member)return -EINVAL;
  if(!handle || set->handle!=handle || member->set_handle!=handle || !member->program.handle)return -ESTALE;
- if(set->state==EBPFOS_SET_PUBLISHED)return -EBUSY;
+ if(set->state==EBPFOS_SET_PUBLISHED || set->state==EBPFOS_SET_MIGRATING)return -EBUSY;
  if(set->state!=EBPFOS_SET_LOADING && set->state!=EBPFOS_SET_READY && set->state!=EBPFOS_SET_CLOSING)return -EINVAL;
  if(!set->loaded || member->ordinal!=set->loaded-1)return -EBUSY;
  set->state=EBPFOS_SET_CLOSING;

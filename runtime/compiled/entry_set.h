@@ -3,7 +3,7 @@
 #define EBPFOS_COMPILED_ENTRY_SET_H
 #include "program.h"
 enum ebpfos_entry_set_state { EBPFOS_SET_EMPTY, EBPFOS_SET_LOADING,
- EBPFOS_SET_READY, EBPFOS_SET_PUBLISHED, EBPFOS_SET_CLOSING };
+ EBPFOS_SET_READY, EBPFOS_SET_PUBLISHED, EBPFOS_SET_CLOSING, EBPFOS_SET_MIGRATING };
 struct ebpfos_entry_set {
  ebpfos_u64 handle,expected,loaded;
  unsigned int state;

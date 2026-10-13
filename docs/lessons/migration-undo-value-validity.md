@@ -261,3 +261,17 @@ This costs one retained journal and preparation storage, with no new ordinary
 source-call operation. The eight-trial differential and layout regression are
 finite private-domain evidence; owner-death recovery, general holders and code
 retirement remain open. Existing design safety and AGENTS.md own the rules.
+
+The [complete loaded entry-set migration](../../experiments/rt-component-runtime/entry-set-layout-analysis.md)
+extends retained transaction ownership from one descriptor to both entries of
+an allocator component. Begin captures the actual set journal while reserving
+the closed/drained writer, then retains every member until commit or abort.
+Descriptor close refuses during copying. Eight actual copied cancellations and
+eight partial registration-publication reversals preserve post-drain source
+work, without restoring an earlier snapshot. Four nonzero-prefix inverse
+refusals preserve both current and inactive object bytes and the real ERANGE;
+32 stale-token/wrong-set commands preserve the active transaction. Both KVM
+guests match 288 original Linux calls and all 58 object/44 transaction states.
+The unchanged accounting regression passes. This covers one explicitly owned
+pointer-free object, not general alias discovery, owner-death recovery or source
+registration producers; Design Safety remains the rule location.

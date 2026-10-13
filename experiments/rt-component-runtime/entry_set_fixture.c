@@ -5,6 +5,10 @@
 #include "../../runtime/compiled/execution_writer.h"
 #endif
 struct rt_entry_set_data rt_entry_set_data;
+#ifdef RT_REFERENCE_LAYOUT
+struct pcpu_block_md rt_reference_owned __attribute__((section(".data.layout.old")))={.first_free=128,.nr_bits=128};
+struct pcpu_block_md_v2 rt_reference_owned_v2 __attribute__((section(".data.layout.new")))={0};
+#endif
 __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct rt_entry_set_request *request)
 {
  if(!request || request->index>1)return -EINVAL;
@@ -31,7 +35,7 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  case RT_SET_PUBLISH:
 #ifdef RT_SET_EFFECTS
   if(set==&data->loader.set){result=set->error?set->error:-EAGAIN;break;}
-  result=ebpfos_entry_set_publish_effects(&data->domain,&data->scan,&data->selection,registration,&data->registry);break;
+  result=ebpfos_entry_set_publish_effects(&data->domain,&data->scan,&data->selection,registration,rt_set_registry(data));break;
 #else
   result=ebpfos_entry_set_publish(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,&data->selection);break;
 #endif
@@ -64,21 +68,34 @@ __attribute__((section("syscall"),used)) int rt_entry_set_manager(const struct r
  }
  case RT_SET_RETIRE:
 #ifdef RT_SET_EFFECTS
-  result=ebpfos_entry_set_retire_effects(&data->domain,&data->scan,registration,&data->registry,request->expected);break;
+  result=ebpfos_entry_set_retire_effects(&data->domain,&data->scan,registration,rt_set_registry(data),request->expected);break;
  case RT_SET_LEDGER_PREPARE:
   result=ebpfos_effect_begin(&registration->ledger,set->handle,2);
-  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&registration->ledger,&data->registry,i,
+  for(unsigned i=0;i<2 && !result;++i)result=ebpfos_effect_record(&registration->ledger,rt_set_registry(data),i,
    request->active?data->active_members[i].program.handle:data->members[i].program.handle);break;
  case RT_SET_LEDGER_DAMAGE:registration->ledger.records[1].before.target^=1;result=0;break;
- case RT_SET_REGISTRY_DAMAGE:data->registry.cells[1].target^=1;result=0;break;
+ case RT_SET_REGISTRY_DAMAGE:rt_set_registry(data)->cells[1].target^=1;result=0;break;
  case RT_SET_LEDGER_REPEAT:{
   ebpfos_u64 generation;result=claim(rt_set_inventory(data),&generation);
-  if(!result){result=ebpfos_effect_remove(&registration->ledger,&data->registry);release(rt_set_inventory(data),generation);}break;
+  if(!result){result=ebpfos_effect_remove(&registration->ledger,rt_set_registry(data));release(rt_set_inventory(data),generation);}break;
  }
  case RT_SET_RETIRE_RAW:
   /* Diagnostic violation of the no-registration precondition. Capture stale
    * targets after closing; never invoke them or reopen this absent binding. */
   result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
+#ifdef RT_REFERENCE_LAYOUT
+ case RT_SET_MIG_BEGIN:
+  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
+  result=ebpfos_entry_set_migration_begin(&data->domain,&data->scan,&data->migration,registration);break;
+ case RT_SET_MIG_COPY:
+  if(data->migration.transaction.cursor.phase!=EBPFOS_MIGRATION_COPYING || data->migration.transaction.cursor.token!=request->expected ||
+     data->migration.transaction.cursor.selected_version!=set->handle || set->state!=EBPFOS_SET_MIGRATING){result=-ESTALE;break;}
+  result=request->from==2?rt_migrate_forward(&rt_reference_owned,&rt_reference_owned_v2):rt_migrate_reverse(&rt_reference_owned_v2,&rt_reference_owned);
+  if(!result)result=ebpfos_migration_advance(&data->migration.transaction.cursor,request->expected,0);break;
+ case RT_SET_MIG_PUBLISH:result=ebpfos_entry_set_migration_publish(&data->domain,&data->migration,registration,request->expected);break;
+ case RT_SET_MIG_ABORT:result=ebpfos_entry_set_migration_abort(&data->domain,&data->migration,registration,request->expected,-(int)(request->from?request->from:5));break;
+ case RT_SET_MIG_PREFIX:rt_reference_owned_v2.reserved^=1;result=0;break;
+#endif
 #else
   result=ebpfos_entry_set_retire(set,rt_set_inventory(data),rt_set_binding(data),&data->scan,request->expected);break;
 #endif

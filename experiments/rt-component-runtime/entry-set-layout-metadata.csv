@@ -1,0 +1,3 @@
+object,run,source_run,byte_identical,scope
+v1.o,rt-entry-set-layout-20261013-01,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider
+v2.o,rt-entry-set-layout-20261013-01,rt-busybox-pcpu-20261012-03,True,original/admitted layout-specific provider

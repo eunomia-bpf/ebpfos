@@ -6,13 +6,16 @@ from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retai
 from run_pcpu import guest_launch
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--effects',action='store_true');p.add_argument('--unsafe-remove',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--effects',action='store_true');p.add_argument('--unsafe-remove',action='store_true');p.add_argument('--layout',action='store_true');a=p.parse_args()
+ if a.layout:
+  if a.unsafe_remove:p.error('--layout requires protected journal removal')
+  a.effects=True
  if a.unsafe_remove:a.effects=True
  out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
- units=('entry_set','program','load','execution','drain','link')+(('entry_set_effects','effects','execution_effects') if a.effects else ())
+ units=('entry_set','program','load','execution','drain','link')+(('entry_set_effects','effects','execution_effects') if a.effects else ())+(('entry_set_migration','migration') if a.layout else ())
  try:
   inputs=[Path(__file__),HERE/'run_minmax.py',HERE/'run_pcpu.py',*[HERE/n for n in ('entry_set_fixture.h','entry_set_fixture.c','entry_set_control.cpp','entry_set_source.c','vm_reference_entry.c','reference_call.h')],
-   *[ROOT/'runtime/compiled'/(n+'.'+s) for n in units for s in ('c','h') if n!='execution_effects'],*[ROOT/'runtime/compiled'/n for n in ('execution_writer.h','program_effects.h')],*([ROOT/'runtime/compiled/execution_effects.c'] if a.effects else []),*[link/n for n in ('compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']
+   *[ROOT/'runtime/compiled'/(n+'.'+s) for n in units for s in ('c','h') if n!='execution_effects'],*[ROOT/'runtime/compiled'/n for n in ('execution_writer.h','program_effects.h')],*([ROOT/'runtime/compiled/execution_effects.c'] if a.effects else []),*([HERE/n for n in ('pcpu_reference_entry.c','pcpu_types.h','pcpu_native.c','layout_schema.c')] if a.layout else []),*([ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')] if a.layout else []),*[link/n for n in ('compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp')],ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h']
   for path in inputs:packed(out/(path.name+'.gz'),path.read_bytes())
   record=restore_compiler(ROOT/'results/rt-packed-reorder-20261012-03',work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils'],text=True))
@@ -20,16 +23,24 @@ def main():
   for name,path in [('prepare',link/'elf_prepare.cpp'),('imports',link/'compiled_imports.cpp')]:
    command(out,['clang++-18',*flags,'-std=c++17','-O2',*(['-fPIC','-shared'] if name=='prepare' else []),path,'-o',work/(name+'.so' if name=='prepare' else name)],'build-'+name)
   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,link/'elf_link.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'elf-link'],'build-link')
-  retained=ROOT/'results/rt-busybox-vm-20261012-06'
+  retained=ROOT/('results/rt-busybox-pcpu-20261012-03' if a.layout else 'results/rt-busybox-vm-20261012-06')
   for v in (1,2):(work/f'v{v}.o').write_bytes(gzip.decompress(retained_blob(retained,f'v{v}.o.gz')))
   for name,blob in retained_work_members(retained,('v1-named.bc','v2-named.bc','v1-native.o','v2-native.o')).items():(work/name).write_bytes(blob)
-  (work/'contract.bin').write_bytes(gzip.decompress(retained_blob(retained,'contract-v1.bin.gz')))
-  common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE']
+  if a.layout:
+   for v in (1,2):(work/f'contract{v}.bin').write_bytes(gzip.decompress(retained_blob(retained,f'contract-v{v}-min.bin.gz')))
+  else:(work/'contract.bin').write_bytes(gzip.decompress(retained_blob(retained,'contract-v1.bin.gz')))
+  common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,*(['-DRT_REFERENCE_LAYOUT'] if a.layout else ['-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE'])]
   if a.effects:common.append('-DRT_SET_EFFECTS')
   build=ROOT/'.build/u-cpu-image-172/fixture-free-image';headers=build.parent/'source'
   kernel=['-D__KERNEL__','-DMODULE','-DKBUILD_MODNAME="rt_entry_set"','-include',headers/'include/linux/kconfig.h','-include',headers/'include/linux/compiler_types.h']
   for path in (headers/'arch/x86/include',build/'arch/x86/include/generated',headers/'include',build/'include',headers/'arch/x86/include/uapi',build/'arch/x86/include/generated/uapi',headers/'include/uapi',build/'include/generated/uapi'):kernel+=['-I',path]
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+  if a.layout:
+   command(out,['clang-18','-target','bpf','-O2','-g','-I',HERE,'-DRT_LAYOUT_PCPU','-DRT_LAYOUT_TYPES_HEADER="pcpu_types.h"','-c',HERE/'layout_schema.c','-o',work/'schema.o'],'schema')
+   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,ROOT/'tools/componentizer/migrate/typed_migration.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'typed-migration'],'build-migration')
+   command(out,[work/'typed-migration',work/'schema.o','pcpu_block_md',work/'schema.o','pcpu_block_md_v2','pcpu_types.h','reserved=0',work/'generated.c',work/'migration.json'],'generate-migration')
+   for n in ('schema.o','generated.c','migration.json'):packed(out/(n+'.gz'),(work/n).read_bytes())
+   env['EBPFOS_TYPE_BTF']=str(work/'schema.o')
   def lower(name,current):
    for stage,plugins,passes in record['lowering_stages']:
     target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(work/'compiler'/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=env);current=target
@@ -40,32 +51,38 @@ def main():
   native=[]
   for v in (1,2):
    name=f'entry{v}';macros=[f'-DRT_VM_SOURCE=v{v}_vm_stat_account',f'-DRT_REFERENCE_VARIANT={v}']
-   blob=command(out,[*common,*kernel,*macros,'-E',HERE/'entry_set_source.c'],name+'-preprocess');packed(out/(name+'.i.gz'),blob);(work/(name+'.i')).write_bytes(blob)
+   blob=command(out,[*common,*([] if a.layout else kernel),*macros,'-E',HERE/'entry_set_source.c'],name+'-preprocess');packed(out/(name+'.i.gz'),blob);(work/(name+'.i')).write_bytes(blob)
    command(out,[*common,'-x','c','-emit-llvm','-c',work/(name+'.i'),'-o',work/(name+'.bc')],name+'-source')
    current=lower(name,work/(name+'.bc'));bound=work/(name+'-bound.bc');command(out,[work/'imports',current,bound,work/f'v{v}-named.bc'],name+'-imports');emit(name,bound)
    command(out,[work/'elf-link',work/f'component{v}.o',work/f'v{v}.o',work/(name+'.o')],f'link-component{v}');packed(out/f'component{v}.o.gz',(work/f'component{v}.o').read_bytes())
-   target=work/f'worker{v}-native.o';command(out,[*common,*kernel,*macros,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-Drt_entry_a=native_entry_a_{v}',f'-Drt_entry_b=native_entry_b_{v}',
-    '-Drt_vm_reference_owned=native_vm_reference_owned','-Drt_reference_hold=native_reference_hold',f'-Drt_reference_entry_license=native_license_{v}','-c',HERE/'entry_set_source.c','-o',target],f'native-worker{v}');native.append(target)
+   target=work/f'worker{v}-native.o';command(out,[*common,*([] if a.layout else kernel),*macros,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-Drt_entry_a=native_entry_a_{v}',f'-Drt_entry_b=native_entry_b_{v}',
+    '-Drt_vm_reference_owned=native_vm_reference_owned','-Drt_reference_owned=native_reference_owned','-Drt_reference_owned_v2=native_reference_owned_v2','-Drt_reference_hold=native_reference_hold',f'-Drt_reference_entry_license=native_license_{v}','-c',HERE/'entry_set_source.c','-o',target],f'native-worker{v}');native.append(target)
   sources=[(n,ROOT/'runtime/compiled'/(n+'.c')) for n in units]+[('fixture',HERE/'entry_set_fixture.c')];bitcode=[]
+  if a.layout:sources.append(('generated',work/'generated.c'))
   for name,path in sources:
    command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');bitcode.append(work/(name+'.bc'))
-   target=work/(name+'-native.o');command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_entry_set_data=native_set_data','-Drt_entry_set_manager=native_set_manager','-c',path,'-o',target],name+'-native');native.append(target)
+   target=work/(name+'-native.o');command(out,[*common,'-I',ROOT/'kernel/tools/include/uapi','-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_entry_set_data=native_set_data','-Drt_entry_set_manager=native_set_manager','-Drt_reference_owned=native_reference_owned','-Drt_reference_owned_v2=native_reference_owned_v2','-c',path,'-o',target],name+'-native');native.append(target)
+  if a.layout:
+   command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native.append(work/'oracle.o')
   current=work/'manager.bc';command(out,['llvm-link-18',*bitcode,'-o',current],'assemble-manager');emit('manager',lower('manager',current))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE',*(['-DRT_SET_EFFECTS'] if a.effects else []),*(['-DRT_SET_UNSAFE_REMOVE'] if a.unsafe_remove else []),'-I',HERE,*includes,HERE/'entry_set_control.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_LAYOUT'] if a.layout else ['-DRT_REFERENCE_VM','-DRT_REFERENCE_STORAGE']),*(['-DRT_SET_EFFECTS'] if a.effects else []),*(['-DRT_SET_UNSAFE_REMOVE'] if a.unsafe_remove else []),'-I',HERE,*includes,HERE/'entry_set_control.cpp',*native,work/'v1-native.o',work/'v2-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
   (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
-  image=build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],effects=a.effects,unsafe_remove=a.unsafe_remove,scope='One original accounting export, two entries per separately loaded component object; compiled complete-entry load/rollback/publication/retirement; real held old syscall; full private mm state; separate native oracle; live BusyBox replacement zero.'+(' Actual member-target entry journals; publication rollback and inverse-before-descriptor-close.' if a.effects else '')),indent=2).encode())
+  image=build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],effects=a.effects,unsafe_remove=a.unsafe_remove,layout=a.layout,scope=('Original allocator source, two entries per separately loaded 32/40-byte component object; compiled complete-entry migration with actual journal and data, cancellation/rollback/checked inverse; real held old syscalls; private object without aliases; separate unmodified native oracle; live BusyBox replacement zero.' if a.layout else 'One original accounting export, two entries per separately loaded component object; compiled complete-entry load/rollback/publication/retirement; real held old syscall; full private mm state; separate native oracle; live BusyBox replacement zero.')+(' Actual member-target entry journals; publication rollback and inverse-before-descriptor-close.' if a.effects else '')),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
-   files={'control':work/'control','workload':work/'workload','contract.bin':work/'contract.bin','component1.o':work/'component1.o','component2.o':work/'component2.o'}
+   files={'control':work/'control','workload':work/'workload','component1.o':work/'component1.o','component2.o':work/'component2.o'}
+   if a.layout:files.update({f'contract{v}.bin':work/f'contract{v}.bin' for v in (1,2)})
+   else:files['contract.bin']=work/'contract.bin'
    if mode=='compiled':files['manager.o']=work/'manager.o'
-   launch=guest_launch(mode).replace('pcpu_block_update','vm_stat_account').replace('pcpu_alloc_noprof','do_mmap')
+   launch=guest_launch(mode)
+   if not a.layout:launch=launch.replace('pcpu_block_update','vm_stat_account').replace('pcpu_alloc_noprof','do_mmap')
    if a.unsafe_remove:launch=launch.replace('if [ "$control_rc" -ne 0 ]; then kill "$producer"; fi','if [ "$control_rc" -ne 0 ] && [ "$control_rc" -ne 12 ]; then kill "$producer"; fi')
    transport.guest(out,work,image,files,launch,mode)
    for name in ('control','workload'):
     expected=b'12' if a.unsafe_remove and name=='control' else b'0'
     if gzip.decompress((out/mode/(name+'.rc.gz')).read_bytes()).strip()!=expected:raise RuntimeError(mode+' '+name+' failed')
    print(mode+' KVM complete',flush=True)
-  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ()):
+  for name in ('cases.csv','sets.csv','state.csv','verdict.csv')+(('effects.csv','effect-verdict.csv') if a.effects else ())+(('migrations.csv','migration-verdict.csv') if a.layout else ()):
    if gzip.decompress((out/'native'/(name+'.gz')).read_bytes())!=gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()):raise RuntimeError('differential mismatch: '+name)
   verdict=next(csv.DictReader(io.StringIO(gzip.decompress((out/'compiled/verdict.csv.gz').read_bytes()).decode())))
   if verdict['failures']!=('2' if a.unsafe_remove else '0'):raise RuntimeError('failed verdict')

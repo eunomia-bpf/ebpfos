@@ -346,3 +346,14 @@ eight partial-publication reversals, a retained failed inverse and nine removals
 The no-registration retirement control leaves two stale exports after closing
 their references. The preceding loading mode passes. These are supplied runtime
 exports; source registration/producer discovery and live BusyBox binding stay open.
+
+`compiled/entry_set_migration.c` reserves the existing migration writer for a
+complete ready set and its actual journal. Every member stays retained until
+generated copying and publication finish or the actual transaction aborts.
+Tokens and selected set reject delayed or wrong-set commands; completed journals
+are archived with the whole set. [Complete-entry layout analysis/CSVs](../experiments/rt-component-runtime/entry-set-layout-analysis.md)
+compare original allocator source in two-entry 32/40-byte objects under separate
+native/eBPF KVM. Eight cancellations, eight partial-publication reversals and
+four checked inverse refusals preserve post-drain state across 288 Linux calls.
+The prior accounting mode passes. Discovery, alias rebasing, source registration
+idioms and live BusyBox binding remain open; ordinary Linux calls are unchanged.

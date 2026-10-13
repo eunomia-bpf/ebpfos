@@ -1,0 +1,5 @@
+run,mode,target,calls,busybox_calls,lost
+rt-entry-set-layout-20261013-01,native,pcpu_block_update,8388,5433,False
+rt-entry-set-layout-20261013-01,compiled,pcpu_block_update,9033,6058,False
+rt-entry-set-layout-regression-20261013-01,native,vm_stat_account,9801,9738,False
+rt-entry-set-layout-regression-20261013-01,compiled,vm_stat_account,13125,13058,False
