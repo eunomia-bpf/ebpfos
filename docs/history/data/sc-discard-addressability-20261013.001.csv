@@ -1,0 +1,172 @@
+member,line_in_preview,record,key,value
+sc-discard-addressability-20261013/publish-import-fixed.log.gz,1,observation,text,isolated standard-library import PASS
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,rows,17
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns.length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns[0],kind
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns[1],name
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns[2],before
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns[3],after
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,columns[4],scope
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,malformed_rows,0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,header_recognized,true
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,preface.length,0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,schema_known,true
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,schema_source,named header
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,counts.kind.control,4
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,counts.kind.source,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,counts.kind.wk,3
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,counts.kind.wk feedback,4
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,counts.kind.host import,1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,outcomes.length,0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows.length,17
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0][0],control
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0][1],baseline positive
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[0][4],"host test exit; old importer defers, new imports"
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1][0],control
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1][1],native-set suite
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1][2],
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1][3],98
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[1][4],passing optimized host groups including 3 static-call integration groups; no admission or execution
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2][0],control
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2][1],new import/refusal controls
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2][2],
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2][3],15
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[2][4],passing host groups; 2 positive object emissions
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3][0],control
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3][1],lazy then complete source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3][2],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3][3],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[3][4],marker removals; instruction/operand identities unchanged
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4][0],source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4][1],__const_udelay
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[4][4],candidate markers; cleanup refuses lazy canonical module
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5][0],source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5][1],ktime_get_with_offset
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[5][4],candidate markers; cleanup refuses lazy canonical module
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6][0],source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6][1],ktime_get
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[6][4],candidate markers; cleanup refuses lazy canonical module
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7][0],source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7][1],ktime_get_ts64
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[7][4],candidate markers; cleanup refuses lazy canonical module
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8][0],source
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8][1],ktime_get_real_ts64
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[8][4],candidate markers; cleanup refuses lazy canonical module
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9][0],wk
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9][1],compiled
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9][2],18430
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9][3],18435
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[9][4],completed WK 084455 versus 140427; mixed compiler changes
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10][0],wk
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10][1],own-body admitted
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10][2],3185
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10][3],3231
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[10][4],"completed WK; mixed changes, no per-rule attribution"
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11][0],wk
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11][1],closure-complete
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11][2],2924
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11][3],2987
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[11][4],"completed WK; mixed changes, no per-rule attribution"
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12][0],wk feedback
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12][1],__irq_msi_compose_msg
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12][2],not_checked
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12][3],not_checked
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[12][4],libbpf: failed to find BTF for extern 'native_apic_mem_eoi': -2
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13][0],wk feedback
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13][1],irq_affinity_setup
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13][2],not_checked
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13][3],admitted
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[13][4],body admitted; closure still incomplete
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14][0],wk feedback
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14][1],x86_vector_select
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14][2],not_checked
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14][3],not_checked
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[14][4],libbpf: failed to find BTF for extern 'x86_fwspec_is_ioapic' [19] section: -2
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15][0],wk feedback
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15][1],i8042_wait_write
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15][2],closure-complete
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15][3],dependency not compiled
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[15][4],loss names __const_udelay; independent callee compilation stops at SC unresolved indirect targets
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16].length,5
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16][0],host import
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16][1],publication stdlib lookup
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16][2],1
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16][3],0
+sc-discard-addressability-20261013/csv-initial.csv.gz,0,json,small_rows[16][4],types.so shadows standard module; isolated import succeeds; failing import makes no git mutation
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,commit,5c30be91ce3d5f71b4cc7dd2b3205192bb254956
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,prior_head,edf4b23711b07665f16edba9e7ca589ca5845454
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths.length,14
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[0],docs/idioms/function-pointer-calls.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[1],docs/implementation.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[2],docs/lessons/csv-writer-git-whitespace.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[3],docs/lessons/linker-address-versus-storage.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[4],docs/lessons/llvm-diagnostic-printing-rebuilds-metadata-slots.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[5],docs/lessons/px2-prototype-helper-import-shadowing.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[6],experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[7],experiments/sc-static-calls/discarded-addressability-20261013.csv
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[8],experiments/sc-static-calls/target-barriers-completed-20261013.csv
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[9],tools/componentizer/btf_type_pass.cpp
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[10],tools/componentizer/native_set/initializer_references.h
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[11],tools/componentizer/native_set/test_discarded_addressability.cpp
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[12],tools/componentizer/native_set/test_discarded_addressability.py
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,paths[13],tools/componentizer/native_set/test_native_set.py
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,bfb85cbe3a0a1465de19ba1669c6351020dbbfefe50b91b482845e8bb2cd5c79
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/initializer_references.h,8dbb24f7d1a7e4cedaee4cea718bbf05fa07ccb0d1bc33b5e44503b9377ade21
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_native_set.py,92b19269c517b55fe02ef9eccee0d895b81cce654818c609476315749d64d8a3
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_discarded_addressability.py,d320f0ddba311e8fbc514c2880e263556348358c70a3a2ff49d295d697974450
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_discarded_addressability.cpp,b81c61165f4c7d04e737bdb80fb86318f34b427ca8ff2a02ae93af2ba47cde70
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/idioms/function-pointer-calls.md,684fac09f4d3b147186143f434fef20057df0266bcfb3afcbb4b9eab0cc13967
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/linker-address-versus-storage.md,da17bec04c9a9409205fc0f07aebf1abcde5b48e40d169901c313a89fa0ab4aa
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/llvm-diagnostic-printing-rebuilds-metadata-slots.md,bde52e9ffa1a04fe2f4c0566dca961e8e81e60b30ded09c87d875fe6d58c381c
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,ae631fe4524b9b38553d39ea926115b2c8d6b2f4a2f2acd2d192504998d2321e
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md,261cbd3ca37592e2d825871559324f45502fea566942169145cb04cccea49911
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/discarded-addressability-20261013.csv,aa12a21727d619e8a39beeb6abd693e87602a0d1f860aa01ac6583fd149aeb70
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/target-barriers-completed-20261013.csv,9990a16ce0b3e2ea934636d459d7fb9abb47480e6e8d5dded1544cbcf4b96d36
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/px2-prototype-helper-import-shadowing.md,81f1e9deaa284411fe5ae859f735b59271a2a7d280e46aec704c627da62ff70a
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/csv-writer-git-whitespace.md,5eeeeba9d69c632222175bc866bf09e87003cb316a9e5f22ce298704049d9404
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-discard-addressability-20261013/parent-publication.json.gz,0,json,kernel_gitlink,134d989fef429f763d4a683dbc5ddd1b5f1ae5e1
+sc-discard-addressability-20261013/csv-repair.json.gz,0,json,parsed_fields_equal,true
+sc-discard-addressability-20261013/csv-repair.json.gz,0,json,before_bytes,1770
+sc-discard-addressability-20261013/csv-repair.json.gz,0,json,after_bytes,1752
+sc-discard-addressability-20261013/csv-repair.json.gz,0,json,records,18
+sc-discard-addressability-20261013/csv-repair.json.gz,0,json,prior_check_rc,2
+sc-discard-addressability-20261013/publish-import-failure.log.gz,12,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+sc-discard-addressability-20261013/csv-whitespace-failure.log.gz,24,observation,text,"+wk,own-body admitted,3185,3231,""completed WK; mixed changes, no per-rule attribution"""
+sc-discard-addressability-20261013/csv-whitespace-failure.log.gz,28,observation,text,"+wk feedback,__irq_msi_compose_msg,not_checked,not_checked,libbpf: failed to find BTF for extern 'native_apic_mem_eoi': -2"
+sc-discard-addressability-20261013/csv-whitespace-failure.log.gz,30,observation,text,"+wk feedback,irq_affinity_setup,not_checked,admitted,body admitted; closure still incomplete"
+sc-discard-addressability-20261013/csv-whitespace-failure.log.gz,32,observation,text,"+wk feedback,x86_vector_select,not_checked,not_checked,libbpf: failed to find BTF for extern 'x86_fwspec_is_ioapic' [19] section: -2"
+sc-discard-addressability-20261013:artifact-counts,0,json,regular_files,8
+sc-discard-addressability-20261013:artifact-counts,0,json,member_bytes,8604068
+sc-discard-addressability-20261013:artifact-counts,0,json,extensions..gz,8

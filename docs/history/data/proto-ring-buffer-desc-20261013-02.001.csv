@@ -1,0 +1,417 @@
+member,line_in_preview,record,key,value
+proto-ring-buffer-desc-20261013-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/1.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-ring-buffer-desc-20261013-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-ring-buffer-desc-20261013-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-ring-buffer-desc-20261013-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/qemu.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/0.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/reduced.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/0.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/stack-0.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-ring-buffer-desc-20261013-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/native-ir.log.gz,76,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ring-buffer-desc-20261013-02/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/traced.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ring-buffer-desc-20261013-02/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-ring-buffer-desc-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native.o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/control""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/control-build.log.gz,1,field,std,"c++17"","
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,139,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,316,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,470,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,471,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,475,observation,text,"!7 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,481,observation,text,"!13 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""d271daeaed64e159033026e10b9d3308"")"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,504,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ring-buffer-desc-20261013-02/ir-16.log.gz,517,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ring-buffer-desc-20261013-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/1.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-ring-buffer-desc-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,139,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,316,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,343,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,344,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,348,observation,text,"!7 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,354,observation,text,"!13 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""d271daeaed64e159033026e10b9d3308"")"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,377,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ring-buffer-desc-20261013-02/ir-1.log.gz,390,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ring-buffer-desc-20261013-02/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/16.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/stack-16.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/compiler.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/compiled-guest/initramfs.gz
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-ring-buffer-desc-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ring-buffer-desc-20261013-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/reader.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,116,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !122"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,199,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,205,observation,text,"switch i64 %54, label %invalid ["
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,232,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,233,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,237,observation,text,"!7 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""73a70afbe9489b05150c1bdfef8a7931"")"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,243,observation,text,"!13 = !DIFile(filename: ""results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""d271daeaed64e159033026e10b9d3308"")"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,266,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ring-buffer-desc-20261013-02/ir-0.log.gz,279,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-ring-buffer-desc-20261013-02/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/traced.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/traced-shape.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/0.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-ring-buffer-desc-20261013-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-ring-buffer-desc-20261013-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[3],653898
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[7],240s
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native-guest/initramfs.gz
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ring-buffer-desc-20261013-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],653898
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/compiled-guest/initramfs.gz
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-ring-buffer-desc-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-ring-buffer-desc-20261013-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-ring-buffer-desc-20261013-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,function,ring_buffer_desc
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-ring-buffer-desc-20261013-02/context.json.gz,0,json,scope,Indexed descriptor hint followed by variable-length CPU descriptor scan; private source objects; no new operation or full batch
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv.length,16
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[3],host
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[4],-smp
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[5],4
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[6],-m
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[7],1024
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native-guest/initramfs.gz
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[12],-append
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-ring-buffer-desc-20261013-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-ring-buffer-desc-20261013-02/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T184705Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/members"", ""--entry"", ""ring_buffer_desc"", ""--out"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source-graph.tsv""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/source-extraction.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source.bc"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/combined.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/source-ir.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/source-ir.log.gz,76,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/shape.cpp:3:
+proto-ring-buffer-desc-20261013-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/sources/ring-buffer-desc-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-ring-buffer-desc-20261013-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/16.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-ring-buffer-desc-20261013-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-ring-buffer-desc-20261013-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-ring-buffer-desc-20261013-02/native-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-ring-buffer-desc-20261013-02/native-serial.log.gz,595,observation,text,PROTO_RESULTS_END
+proto-ring-buffer-desc-20261013-02/native-host-guest.json.gz,0,json,returncode,0
+proto-ring-buffer-desc-20261013-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-ring-buffer-desc-20261013-02/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-ring-buffer-desc-20261013-02/compiled-serial.log.gz,6165,observation,text,PROTO_RESULTS_END
+proto-ring-buffer-desc-20261013-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/16.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,wk_run,wk-20261013T140427Z
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.function,ring_buffer_desc
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.compiled,true
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.admitted,false
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.closure_complete,false
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.verifier_class,verifier_limit
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.verifier_message,The sequence of 8193 jumps is too complex.
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,blocker.callee,ring_buffer_desc
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,blocker.functions,841
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,blocker.state,rejected
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,blocker.owner,U
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-ring-buffer-desc-20261013-02/selection.json.gz,0,json,new_operations,0
+proto-ring-buffer-desc-20261013-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/shape"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/native.bc""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,observation,text,"{""original_native_calls"": 381, ""compiled_comparisons"": 762, ""reads"": 52864, ""backedges"": 12377, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-7"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 1, ""cuts"": 0, ""processed"": 163784, ""limit"": 1000000, ""total_states"": 1648, ""peak_states"": 1648, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""writes"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""The sequence of 8193 jumps is too complex."", ""raw"": ""results/proto-ring-buffer-desc-20261013-02""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""206"", ""jit_bytes"": ""1058"", ""map_bytes"": ""70832"", ""record_bytes"": 144, ""spills"": 12, ""source_loops"": 1, ""cuts"": 1, ""processed"": 271, ""limit"": 1000000, ""total_states"": 20, ""peak_states"": 20, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 381, ""reads"": 26432, ""writes"": 0, ""pending"": 12377, ""maximum_pending"": 256, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ring-buffer-desc-20261013-02""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""269"", ""jit_bytes"": ""1343"", ""map_bytes"": ""70832"", ""record_bytes"": 144, ""spills"": 12, ""source_loops"": 1, ""cuts"": 1, ""processed"": 326, ""limit"": 1000000, ""total_states"": 28, ""peak_states"": 28, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 381, ""reads"": 26432, ""writes"": 0, ""pending"": 753, ""maximum_pending"": 16, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-ring-buffer-desc-20261013-02""}]}"
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,json_log_field,original_native_calls,381
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,json_log_field,compiled_comparisons,762
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,json_log_field,reads,52864
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,json_log_field,backedges,12377
+proto-ring-buffer-desc-20261013-02/extract.log.gz,1,json_log_field,errors,0
+proto-ring-buffer-desc-20261013-02/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-ring-buffer-desc-20261013-02/work/1.o""], ""rc"": 0}"
+proto-ring-buffer-desc-20261013-02/stack-1.log.gz,1,json_log_field,rc,0
+proto-ring-buffer-desc-20261013-02/compiled/1-verifier.log.gz,1077,observation,text,stack depth 0+0+0
+proto-ring-buffer-desc-20261013-02/compiled/1-verifier.log.gz,1078,observation,text,processed 271 insns (limit 1000000) max_states_per_insn 1 total_states 20 peak_states 20 mark_read 0
+proto-ring-buffer-desc-20261013-02/compiled/0-verifier.log.gz,221605,observation,text,stack depth 0+8+0
+proto-ring-buffer-desc-20261013-02/compiled/0-verifier.log.gz,221606,observation,text,processed 163784 insns (limit 1000000) max_states_per_insn 4 total_states 1648 peak_states 1648 mark_read 0
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,rows,763
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns.length,16
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,preface.length,0
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,schema_known,false
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-ring-buffer-desc-20261013-02/compiled/cases.csv.gz,0,json,small_rows.length,763
+proto-ring-buffer-desc-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ring-buffer-desc-20261013-02/compiled/kernel.log.gz,351,observation,text,"[    0.482598] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ring-buffer-desc-20261013-02/compiled/kernel.log.gz,358,observation,text,[    0.485069] busybox (71) used greatest stack depth: 13848 bytes left
+proto-ring-buffer-desc-20261013-02/compiled/kernel.log.gz,359,observation,text,[    0.490315] busybox (74) used greatest stack depth: 13352 bytes left
+proto-ring-buffer-desc-20261013-02/compiled/kernel.log.gz,361,observation,text,[    1.283295] control (76) used greatest stack depth: 13032 bytes left
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,rows,4
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns.length,6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],206
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1058
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][5],70832
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][3],269
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][4],1343
+proto-ring-buffer-desc-20261013-02/compiled/admission.csv.gz,0,json,small_rows[3][5],70832
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,rows,2
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][0],762
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-ring-buffer-desc-20261013-02/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,52,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,63,observation,text,libbpf: prog 'descriptor_entry': BPF program load failed: -E2BIG
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,64,observation,text,libbpf: prog 'descriptor_entry': failed to load: -E2BIG
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,65,observation,text,libbpf: failed to load object '/0.o'
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,117,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ring-buffer-desc-20261013-02/compiled/control.log.gz,196,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-ring-buffer-desc-20261013-02/compiled/16-verifier.log.gz,1410,observation,text,stack depth 0+0+0+0
+proto-ring-buffer-desc-20261013-02/compiled/16-verifier.log.gz,1411,observation,text,processed 326 insns (limit 1000000) max_states_per_insn 1 total_states 28 peak_states 28 mark_read 0
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,rows,381
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns.length,14
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[0],id
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[1],kind
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[2],records
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[3],profile
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[4],ids
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[5],query
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[6],null_packet
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[7],short_end
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[8],result
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[9],traced_result
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[10],expected
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[11],events
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[12],input_errors
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,columns[13],errors
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,malformed_rows,0
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,header_recognized,true
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,preface.length,0
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,schema_known,true
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,schema_source,named header
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.kind.0,351
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.kind.1,15
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.kind.2,9
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.kind.3,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.kind.4,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.0,165
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967376,96
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967408,14
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967392,7
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967472,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967568,10
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967448,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967552,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967632,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967888,10
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967608,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967872,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968400,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969424,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294968376,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969408,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294969432,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971472,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294975568,8
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294971448,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294975552,4
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.result.4294967440,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.0,165
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967376,96
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967408,14
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967392,7
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967472,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967568,10
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967448,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967552,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967632,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967888,10
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967608,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967872,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294968400,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969424,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294968376,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969408,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294969432,5
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294971472,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294975568,8
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294971448,6
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294975552,4
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,counts.traced_result.4294967440,3
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,outcomes.length,381
+proto-ring-buffer-desc-20261013-02/native/cases.csv.gz,0,json,small_rows.length,381
+proto-ring-buffer-desc-20261013-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-ring-buffer-desc-20261013-02/native/kernel.log.gz,351,observation,text,"[    0.505057] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-ring-buffer-desc-20261013-02/native/kernel.log.gz,358,observation,text,[    0.507375] busybox (71) used greatest stack depth: 13848 bytes left
+proto-ring-buffer-desc-20261013-02:artifact-counts,0,json,regular_files,86
+proto-ring-buffer-desc-20261013-02:artifact-counts,0,json,member_bytes,3138202
+proto-ring-buffer-desc-20261013-02:artifact-counts,0,json,extensions..gz,86

@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+proto-ring-buffer-desc-20261013-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/ring-buffer-desc-verified-steps/run.py"", line 20, in main"
+proto-ring-buffer-desc-20261013-01/failure.log.gz,3,observation,text,summary=json.loads(gzip.decompress((wk/'summary.json.gz').read_bytes()))
+proto-ring-buffer-desc-20261013-01/failure.log.gz,3,field,summary,json.loads(gzip.decompress((wk/'summary.json.gz').read_bytes()))
+proto-ring-buffer-desc-20261013-01/failure.log.gz,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/results/wk-20261013T084455Z/summary.json.gz'
+proto-ring-buffer-desc-20261013-01:artifact-counts,0,json,regular_files,8
+proto-ring-buffer-desc-20261013-01:artifact-counts,0,json,member_bytes,15754
+proto-ring-buffer-desc-20261013-01:artifact-counts,0,json,extensions..gz,8

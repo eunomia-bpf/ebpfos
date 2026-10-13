@@ -1,0 +1,955 @@
+member,line_in_preview,record,key,value
+proto-power-supply-name-20261013-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/1.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-power-supply-name-20261013-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-power-supply-name-20261013-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-power-supply-name-20261013-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/qemu.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/0.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/reduced.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/0.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,rows,4
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns.length,6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[3],column_4
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[4],column_5
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,columns[5],column_6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows.length,4
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0].length,6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][0],attempt
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][1],stage
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][2],outcome
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][3],native_kvm
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][4],compiled_kvm
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[0][5],raw
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1].length,6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][0],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][1],scoped extraction and first build
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][2],original supply layout and real strcmp retained
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][3],0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][4],0
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[1][5],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2].length,6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][0],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][1],separate guests
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][2],650 native calls and 1300 compiled comparisons; zero errors
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][3],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][4],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[2][5],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3].length,6
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][0],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][1],report extraction
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][2],selected mode and ordered reads and all four phase counts match; zero errors
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][3],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][4],1
+proto-power-supply-name-20261013-01/published-attempts.csv.gz,0,json,small_rows[3][5],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-README.md.gz,6,observation,text,case and returns its result without falling back to the other list. WK
+proto-power-supply-name-20261013-01/published-README.md.gz,12,observation,text,actual body. Reuse the parser's [C++ cut](../integer-parser-verified-steps/shape.cpp)
+proto-power-supply-name-20261013-01/published-README.md.gz,17,observation,text,and observed native calls match an independent selected-list result model.
+proto-power-supply-name-20261013-01/published-README.md.gz,19,observation,text,"**Result.** Unsplit rejects its 8,193-jump sequence after 98,314 processed"
+proto-power-supply-name-20261013-01/published-README.md.gz,23,observation,text,prefixes match native while the result sentinel stays unpublished. Done and
+proto-power-supply-name-20261013-01/published-README.md.gz,24,observation,text,invalid-phase calls leave all storage unchanged.
+proto-power-supply-name-20261013-01/published-README.md.gz,26,observation,text,| Calls per entry | BPF slots / JIT bytes | Processed instructions / states | Pending returns |
+proto-power-supply-name-20261013-01/published-README.md.gz,63,observation,text,"| 32–36 | From index PHIs `%31`/`%32`, cursor PHIs `%37`/`%38`, comparison-result PHI `%51`. |"
+proto-power-supply-name-20261013-01/published-README.md.gz,64,observation,text,"| 37–41 | To index PHIs `%67`/`%68`, cursor PHIs `%73`/`%74`, comparison-result PHI `%87`. |"
+proto-power-supply-name-20261013-01/published-README.md.gz,65,observation,text,| 42 | Function-result PHI `%89`. |
+proto-power-supply-name-20261013-01/published-README.md.gz,71,observation,text,"Status is pending 0, complete 1, invalid phase/null record 2. A sixteen-call"
+proto-power-supply-name-20261013-01/published-README.md.gz,80,observation,text,mismatch advances the selected array; equality or exhaustion goes directly to
+proto-power-supply-name-20261013-01/published-README.md.gz,89,observation,text,is retained alongside both admitted forms.
+proto-power-supply-name-20261013-01/published-README.md.gz,96,observation,text,"unbounded-count proof is claimed. No product edit, original WK gain, new"
+proto-power-supply-name-20261013-01/published-README.md.gz,100,observation,text,python3 experiments/proto/power-supply-name-verified-steps/run.py --out results/<fresh-run> --linker .build/wk-whole-kernel/20261013T140427Z/linker
+proto-power-supply-name-20261013-01/published-README.md.gz,101,observation,text,python3 experiments/proto/power-supply-name-verified-steps/extract.py --raw results/<fresh-run>
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,rows,1
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns.length,7
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[0],function
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[1],wk_run
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[2],busybox_paths
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[3],cause
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[4],original_admitted
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[5],original_admission_gain
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,columns[6],new_operations
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,counts.cause.verifier_limit: The sequence of # jumps is too complex.,1
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,counts.original_admitted.0,1
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,outcomes.length,1
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,outcomes[0].function,__power_supply_is_supplied_by
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,outcomes[0].cause,verifier_limit: The sequence of # jumps is too complex.
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows.length,1
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0].length,7
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][0],__power_supply_is_supplied_by
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][1],wk-20261013T084455Z
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][2],838
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][3],verifier_limit: The sequence of # jumps is too complex.
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][4],0
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][5],0
+proto-power-supply-name-20261013-01/published-priority.csv.gz,0,json,small_rows[0][6],0
+proto-power-supply-name-20261013-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-power-supply-name-20261013-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/native-ir.log.gz,141,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,rows,650
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns.length,24
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[0],id
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[1],kind
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[2],mode
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[3],from_count
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[4],to_count
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[5],length
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[6],from_hit
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[7],to_hit
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[8],null_name
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[9],prefix
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[10],duplicate
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[11],alias_name
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[12],null_unused_desc
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[13],result
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[14],reads
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[15],selected
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[16],visited
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[17],first_match
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[18],from_array_backedges
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[19],from_string_backedges
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[20],to_array_backedges
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[21],to_string_backedges
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[22],reason
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,columns[23],raw
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.0,612
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.1,12
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.2,12
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.3,6
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.4,3
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.5,3
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.kind.6,2
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.result.0,404
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.result.1,246
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.miss,96
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.null_selected_name,306
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.match,246
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,counts.reason.no_lists,2
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,outcomes.length,650
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.miss,96
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.null_selected_name,306
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.match,246
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,outcomes.counts.reason.no_lists,2
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.from_count.count,650
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.from_count.min,0.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.from_count.max,257.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.from_count.sum,16392.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.to_count.count,650
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.to_count.min,0.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.to_count.max,257.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,numeric.to_count.sum,14340.0
+proto-power-supply-name-20261013-01/published-native-edges.csv.gz,0,json,small_rows.length,650
+proto-power-supply-name-20261013-01/traced-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/traced.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/traced.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/traced-codegen.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/traced-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-power-supply-name-20261013-01/traced-codegen.log.gz,1,field,filetype,"obj"","
+proto-power-supply-name-20261013-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native.o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/traced.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/control""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/control-build.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/control-build.log.gz,1,field,std,"c++17"","
+proto-power-supply-name-20261013-01/published-analysis.md.gz,9,observation,text,errors. Pending prefixes match native; done and invalid phases leave storage
+proto-power-supply-name-20261013-01/published-analysis.md.gz,13,observation,text,"The private unsplit form rejects its 8,193-jump sequence after 98,314 processed"
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,rows,1301
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns.length,19
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[3],column_4
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[4],column_5
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[5],column_6
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[6],column_7
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[7],column_8
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[8],column_9
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[9],column_10
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[10],column_11
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[11],column_12
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[12],column_13
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[13],column_14
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[14],column_15
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[15],column_16
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[16],column_17
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[17],column_18
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,columns[18],column_19
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/published-cases.csv.gz,0,json,small_rows.length,0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,rows,4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns.length,23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[3],column_4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[4],column_5
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[5],column_6
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[6],column_7
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[7],column_8
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[8],column_9
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[9],column_10
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[10],column_11
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[11],column_12
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[12],column_13
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[13],column_14
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[14],column_15
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[15],column_16
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[16],column_17
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[17],column_18
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[18],column_19
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[19],column_20
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[20],column_21
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[21],column_22
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,columns[22],column_23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows.length,4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0].length,23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][0],quantum
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][1],load_rc
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][2],instructions
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][3],jit_bytes
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][4],map_bytes
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][5],record_bytes
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][6],spills
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][7],source_loops
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][8],cuts
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][9],processed
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][10],limit
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][11],total_states
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][12],peak_states
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][13],independent_step
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][14],independent_group
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][15],cases
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][16],reads
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][17],writes
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][18],pending
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][19],maximum_pending
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][20],errors
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][21],rejection
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[0][22],raw
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1].length,23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][0],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][1],-7
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][2],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][3],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][4],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][5],48
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][6],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][7],4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][8],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][9],98314
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][10],1000000
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][11],1506
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][12],1506
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][13],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][14],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][15],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][16],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][17],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][18],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][19],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][20],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][21],The sequence of 8193 jumps is too complex.
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[1][22],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2].length,23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][0],1
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][1],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][2],353
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][3],1932
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][4],243296
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][5],392
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][6],43
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][7],4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][8],4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][9],468
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][10],1000000
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][11],34
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][12],34
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][13],1
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][14],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][15],650
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][16],90790
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][17],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][18],40680
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][19],2015
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][20],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][21],
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[2][22],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3].length,23
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][0],16
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][1],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][2],416
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][3],2217
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][4],243296
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][5],392
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][6],43
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][7],4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][8],4
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][9],531
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][10],1000000
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][11],42
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][12],42
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][13],1
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][14],1
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][15],650
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][16],90790
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][17],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][18],2403
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][19],125
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][20],0
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][21],
+proto-power-supply-name-20261013-01/published-measurements.csv.gz,0,json,small_rows[3][22],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/ir-16.log.gz,188,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-power-supply-name-20261013-01/ir-16.log.gz,581,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-power-supply-name-20261013-01/ir-16.log.gz,747,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-power-supply-name-20261013-01/ir-16.log.gz,748,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-16.log.gz,752,observation,text,"!7 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-16.log.gz,758,observation,text,"!13 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""93665dbd4bba41b0dad718c06d2757af"")"
+proto-power-supply-name-20261013-01/ir-16.log.gz,781,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-power-supply-name-20261013-01/ir-16.log.gz,794,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-power-supply-name-20261013-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/1.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-power-supply-name-20261013-01/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-power-supply-name-20261013-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/ir-1.log.gz,188,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-power-supply-name-20261013-01/ir-1.log.gz,581,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-power-supply-name-20261013-01/ir-1.log.gz,620,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-power-supply-name-20261013-01/ir-1.log.gz,621,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-1.log.gz,625,observation,text,"!7 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-1.log.gz,631,observation,text,"!13 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""93665dbd4bba41b0dad718c06d2757af"")"
+proto-power-supply-name-20261013-01/ir-1.log.gz,654,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-power-supply-name-20261013-01/ir-1.log.gz,667,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-power-supply-name-20261013-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/16.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/compiler.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv.length,16
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[3],host
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[5],4
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-power-supply-name-20261013-01/work/compiled-guest/initramfs.gz
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-power-supply-name-20261013-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-power-supply-name-20261013-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/reader.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/ir-0.log.gz,134,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !122"
+proto-power-supply-name-20261013-01/ir-0.log.gz,290,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-power-supply-name-20261013-01/ir-0.log.gz,296,observation,text,"switch i64 %94, label %invalid ["
+proto-power-supply-name-20261013-01/ir-0.log.gz,323,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-power-supply-name-20261013-01/ir-0.log.gz,324,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-0.log.gz,328,observation,text,"!7 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""22d9c3b97033e023816e0792263981e2"")"
+proto-power-supply-name-20261013-01/ir-0.log.gz,334,observation,text,"!13 = !DIFile(filename: ""results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""93665dbd4bba41b0dad718c06d2757af"")"
+proto-power-supply-name-20261013-01/ir-0.log.gz,357,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-power-supply-name-20261013-01/ir-0.log.gz,370,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-power-supply-name-20261013-01/traced-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source.bc"", ""traced"", ""0"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/traced.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/traced-shape.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/publication.log.gz,0,limitation,unread_bytes,oversized single log line
+proto-power-supply-name-20261013-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/0.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-power-supply-name-20261013-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-power-supply-name-20261013-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[3],646041
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native-guest/initramfs.gz
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-power-supply-name-20261013-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[3],646041
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-power-supply-name-20261013-01/work/compiled-guest/initramfs.gz
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-power-supply-name-20261013-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-power-supply-name-20261013-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-power-supply-name-20261013-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-power-supply-name-20261013-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-power-supply-name-20261013-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-power-supply-name-20261013-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-power-supply-name-20261013-01/context.json.gz,0,json,function,__power_supply_is_supplied_by
+proto-power-supply-name-20261013-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-power-supply-name-20261013-01/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-power-supply-name-20261013-01/context.json.gz,0,json,scope,"Selected supplied_from/supplied_to mode, precedence and string read order; private source objects; no new operation or full batch"
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv.length,16
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[3],host
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[4],-smp
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[5],4
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[6],-m
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[7],1024
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native-guest/initramfs.gz
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[12],-append
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-power-supply-name-20261013-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-power-supply-name-20261013-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261013T140427Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/members"", ""--entry"", ""__power_supply_is_supplied_by"", ""--out"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/original.bc"", ""--graph"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source-graph.tsv""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source.bc"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/combined.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/source-ir.log.gz,141,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-power-supply-name-20261013-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-power-supply-name-20261013-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-power-supply-name-20261013-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/shape.cpp:3:
+proto-power-supply-name-20261013-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-power-supply-name-20261013-01/work/sources/power-supply-name-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-power-supply-name-20261013-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/16.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-power-supply-name-20261013-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-power-supply-name-20261013-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-power-supply-name-20261013-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-power-supply-name-20261013-01/native-serial.log.gz,2089,observation,text,PROTO_RESULTS_END
+proto-power-supply-name-20261013-01/native-host-guest.json.gz,0,json,returncode,0
+proto-power-supply-name-20261013-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-power-supply-name-20261013-01/compiled-serial.log.gz,9,observation,text,PROTO_RESULTS_BEGIN
+proto-power-supply-name-20261013-01/compiled-serial.log.gz,5718,observation,text,PROTO_RESULTS_END
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,rows,12
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns.length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[0],category
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[1],cases
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[2],reads
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[3],from_array_backedges
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[4],from_string_backedges
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[5],to_array_backedges
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[6],to_string_backedges
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[7],positive
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,columns[8],raw
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.from_only,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.to_only,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.both_lists,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.from_miss_ignored_to_match,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.from_match_ignored_to_miss,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.no_lists,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.null_selected_name,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.long_common_prefix,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.duplicate_names,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.aliased_name,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.null_unused_descriptor,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,counts.category.257_names,1
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows.length,12
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][0],from_only
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][1],216
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][2],30190
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][3],1984
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][4],11576
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][7],82
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[0][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][0],to_only
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][1],216
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][2],30406
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][3],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][4],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][5],1984
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][6],11576
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][7],82
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[1][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][0],both_lists
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][1],216
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][2],30190
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][3],1984
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][4],11576
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][7],82
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[2][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][0],from_miss_ignored_to_match
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][1],32
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][2],11158
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][3],788
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][4],4294
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][7],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[3][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][0],from_match_ignored_to_miss
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][1],78
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][2],18600
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][3],1182
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][4],7254
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][7],78
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[4][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][0],no_lists
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][1],2
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][2],4
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][3],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][4],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][7],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[5][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][0],null_selected_name
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][1],306
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][2],1020
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][3],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][4],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][5],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][6],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][7],0
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[6][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][0],long_common_prefix
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][1],318
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][2],74284
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][3],1370
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][4],22142
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][5],685
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][6],11071
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][7],117
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[7][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][0],duplicate_names
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][1],6
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][2],200
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][3],16
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][4],28
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][5],8
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][6],14
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][7],6
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[8][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][0],aliased_name
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][1],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][2],91
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][3],6
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][4],14
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][5],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][6],7
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][7],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[9][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][0],null_unused_descriptor
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][1],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][2],91
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][3],6
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][4],14
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][5],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][6],7
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][7],3
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[10][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11].length,9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][0],257_names
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][1],12
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][2],5974
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][3],1280
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][4],42
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][5],640
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][6],21
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][7],9
+proto-power-supply-name-20261013-01/published-coverage.csv.gz,0,json,small_rows[11][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/16.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,wk_run,wk-20261013T084455Z
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.function,__power_supply_is_supplied_by
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.compiled,true
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.admitted,false
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.verification,verifier_failure
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.verifier_class,verifier_limit
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.verifier_message,The sequence of 8193 jumps is too complex.
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,per_function.compiler_stage,compiled
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,blocker.callee,__power_supply_is_supplied_by
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,blocker.functions,838
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,blocker.state,rejected
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,blocker.owner,U
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-power-supply-name-20261013-01/selection.json.gz,0,json,new_operations,0
+proto-power-supply-name-20261013-01/status-addition.json.gz,0,json,addition,"[Selected supply name list/CSV](../experiments/proto/power-supply-name-verified-steps/README.md): __power_supply_is_supplied_by cuts both array/string paths while retaining from-list precedence and opposite source byte-read order. Step/group admit at 468/531; 1,300 separate-native KVM comparisons preserve 181,580 reads, zero errors. Exact four edges and forty-three saved cells recorded for U; 838 overlapping BusyBox paths, original gain zero. Limits/encoding unchanged, no new KOperation. "
+proto-power-supply-name-20261013-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/shape"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/native.bc""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/extract.log.gz,1,observation,text,"{""original_native_calls"": 650, ""compiled_comparisons"": 1300, ""reads"": 181580, ""errors"": 0, ""measured"": [{""quantum"": 0, ""load_rc"": ""-7"", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""record_bytes"": 48, ""spills"": 0, ""source_loops"": 4, ""cuts"": 0, ""processed"": 98314, ""limit"": 1000000, ""total_states"": 1506, ""peak_states"": 1506, ""independent_step"": 0, ""independent_group"": 0, ""cases"": 0, ""reads"": 0, ""writes"": 0, ""pending"": 0, ""maximum_pending"": 0, ""errors"": 0, ""rejection"": ""The sequence of 8193 jumps is too complex."", ""raw"": ""results/proto-power-supply-name-20261013-01""}, {""quantum"": 1, ""load_rc"": ""0"", ""instructions"": ""353"", ""jit_bytes"": ""1932"", ""map_bytes"": ""243296"", ""record_bytes"": 392, ""spills"": 43, ""source_loops"": 4, ""cuts"": 4, ""processed"": 468, ""limit"": 1000000, ""total_states"": 34, ""peak_states"": 34, ""independent_step"": 1, ""independent_group"": 0, ""cases"": 650, ""reads"": 90790, ""writes"": 0, ""pending"": 40680, ""maximum_pending"": 2015, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-power-supply-name-20261013-01""}, {""quantum"": 16, ""load_rc"": ""0"", ""instructions"": ""416"", ""jit_bytes"": ""2217"", ""map_bytes"": ""243296"", ""record_bytes"": 392, ""spills"": 43, ""source_loops"": 4, ""cuts"": 4, ""processed"": 531, ""limit"": 1000000, ""total_states"": 42, ""peak_states"": 42, ""independent_step"": 1, ""independent_group"": 1, ""cases"": 650, ""reads"": 90790, ""writes"": 0, ""pending"": 2403, ""maximum_pending"": 125, ""errors"": 0, ""rejection"": """", ""raw"": ""results/proto-power-supply-name-20261013-01""}]}"
+proto-power-supply-name-20261013-01/extract.log.gz,1,json_log_field,original_native_calls,650
+proto-power-supply-name-20261013-01/extract.log.gz,1,json_log_field,compiled_comparisons,1300
+proto-power-supply-name-20261013-01/extract.log.gz,1,json_log_field,reads,181580
+proto-power-supply-name-20261013-01/extract.log.gz,1,json_log_field,errors,0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,rows,4
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns.length,9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[0],phase
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[1],source_edge
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[2],header
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[3],executed_backedges
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[4],cases
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[5],saved_state
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[6],resume
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[7],source_writes
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,columns[8],raw
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows.length,4
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0].length,9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][0],1
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][1],__power_supply_is_supplied_by.bb.4 -> __power_supply_is_supplied_by.bb.5
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][2],__power_supply_is_supplied_by.bb.5
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][3],3968
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][4],126
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][5],next signed index %28 and sign-extended %29; from array %10/query %22/count %26
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][6],PHIs %31/%32 take next index; load next from candidate
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][7],0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[0][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1].length,9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][0],2
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][1],strcmp.bb.3.i3 -> strcmp.bb.1.i1
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][2],strcmp.bb.1.i1
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][3],23152
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][4],134
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][5],advanced query/candidate %49/%48; original query %22; from index and bound
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][6],PHIs %37/%38 take advanced cursors; read query then candidate
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][7],0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[1][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2].length,9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][0],3
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][1],__power_supply_is_supplied_by.bb.8 -> __power_supply_is_supplied_by.bb.9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][2],__power_supply_is_supplied_by.bb.9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][3],1984
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][4],63
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][5],next signed index %64 and sign-extended %65; to array %15/query %58/count %62
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][6],PHIs %67/%68 take next index; load next to candidate
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][7],0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[2][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3].length,9
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][0],4
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][1],strcmp.bb.3.i -> strcmp.bb.1.i
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][2],strcmp.bb.1.i
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][3],11576
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][4],67
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][5],advanced candidate/query %85/%84; original query %58; to index and bound
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][6],PHIs %73/%74 take advanced cursors; read candidate then query
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][7],0
+proto-power-supply-name-20261013-01/published-boundaries.csv.gz,0,json,small_rows[3][8],results/proto-power-supply-name-20261013-01
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,rows,650
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns.length,19
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[0],id
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[1],kind
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[2],mode
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[3],from_count
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[4],to_count
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[5],length
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[6],from_hit
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[7],to_hit
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[8],null_name
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[9],prefix
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[10],duplicate
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[11],alias_name
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[12],null_unused_desc
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[13],result
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[14],traced_result
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[15],expected
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[16],events
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[17],input_errors
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,columns[18],errors
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.0,612
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.1,12
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.2,12
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.3,6
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.4,3
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.5,3
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.kind.6,2
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.result.0,404
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.result.1,246
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.traced_result.0,404
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,counts.traced_result.1,246
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,outcomes.length,650
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.from_count.count,650
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.from_count.min,0.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.from_count.max,257.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.from_count.sum,16392.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.to_count.count,650
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.to_count.min,0.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.to_count.max,257.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,numeric.to_count.sum,14340.0
+proto-power-supply-name-20261013-01/published-native.csv.gz,0,json,small_rows.length,650
+proto-power-supply-name-20261013-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-power-supply-name-20261013-01/work/1.o""], ""rc"": 0}"
+proto-power-supply-name-20261013-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-power-supply-name-20261013-01/compiled/1-verifier.log.gz,1834,observation,text,stack depth 0+0+0
+proto-power-supply-name-20261013-01/compiled/1-verifier.log.gz,1835,observation,text,processed 468 insns (limit 1000000) max_states_per_insn 1 total_states 34 peak_states 34 mark_read 0
+proto-power-supply-name-20261013-01/compiled/0-verifier.log.gz,151701,observation,text,stack depth 0+32+0
+proto-power-supply-name-20261013-01/compiled/0-verifier.log.gz,151702,observation,text,processed 98314 insns (limit 1000000) max_states_per_insn 4 total_states 1506 peak_states 1506 mark_read 0
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,rows,1301
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns.length,19
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-power-supply-name-20261013-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-power-supply-name-20261013-01/compiled/kernel.log.gz,349,observation,text,"[    0.475895] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-power-supply-name-20261013-01/compiled/kernel.log.gz,356,observation,text,[    0.478013] busybox (72) used greatest stack depth: 13848 bytes left
+proto-power-supply-name-20261013-01/compiled/kernel.log.gz,357,observation,text,[    0.481817] busybox (76) used greatest stack depth: 13352 bytes left
+proto-power-supply-name-20261013-01/compiled/kernel.log.gz,362,observation,text,[    4.508130] control (77) used greatest stack depth: 13032 bytes left
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,rows,4
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][3],353
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1932
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[2][5],243296
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][3],416
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][4],2217
+proto-power-supply-name-20261013-01/compiled/admission.csv.gz,0,json,small_rows[3][5],243296
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],1300
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-power-supply-name-20261013-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-power-supply-name-20261013-01/compiled/control.log.gz,62,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-power-supply-name-20261013-01/compiled/control.log.gz,81,observation,text,libbpf: prog 'supply_entry': BPF program load failed: -E2BIG
+proto-power-supply-name-20261013-01/compiled/control.log.gz,82,observation,text,libbpf: prog 'supply_entry': failed to load: -E2BIG
+proto-power-supply-name-20261013-01/compiled/control.log.gz,83,observation,text,libbpf: failed to load object '/0.o'
+proto-power-supply-name-20261013-01/compiled/control.log.gz,145,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-power-supply-name-20261013-01/compiled/control.log.gz,242,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-power-supply-name-20261013-01/compiled/16-verifier.log.gz,2172,observation,text,stack depth 0+0+0+0
+proto-power-supply-name-20261013-01/compiled/16-verifier.log.gz,2173,observation,text,processed 531 insns (limit 1000000) max_states_per_insn 1 total_states 42 peak_states 42 mark_read 0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,rows,650
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns.length,19
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[0],id
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[1],kind
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[2],mode
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[3],from_count
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[4],to_count
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[5],length
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[6],from_hit
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[7],to_hit
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[8],null_name
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[9],prefix
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[10],duplicate
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[11],alias_name
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[12],null_unused_desc
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[13],result
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[14],traced_result
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[15],expected
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[16],events
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[17],input_errors
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,columns[18],errors
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,preface.length,0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,schema_known,true
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.0,612
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.1,12
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.2,12
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.3,6
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.4,3
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.5,3
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.kind.6,2
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.result.0,404
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.result.1,246
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.0,404
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,counts.traced_result.1,246
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,outcomes.length,650
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.from_count.count,650
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.from_count.min,0.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.from_count.max,257.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.from_count.sum,16392.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.to_count.count,650
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.to_count.min,0.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.to_count.max,257.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,numeric.to_count.sum,14340.0
+proto-power-supply-name-20261013-01/native/cases.csv.gz,0,json,small_rows.length,650
+proto-power-supply-name-20261013-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-power-supply-name-20261013-01/native/kernel.log.gz,349,observation,text,"[    0.488069] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-power-supply-name-20261013-01/native/kernel.log.gz,356,observation,text,[    0.490573] busybox (71) used greatest stack depth: 13848 bytes left
+proto-power-supply-name-20261013-01/native/kernel.log.gz,357,observation,text,[    0.498426] busybox (75) used greatest stack depth: 13808 bytes left
+proto-power-supply-name-20261013-01:artifact-counts,0,json,regular_files,105
+proto-power-supply-name-20261013-01:artifact-counts,0,json,member_bytes,3712916
+proto-power-supply-name-20261013-01:artifact-counts,0,json,extensions..gz,105
