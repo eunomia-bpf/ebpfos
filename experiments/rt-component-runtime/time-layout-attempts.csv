@@ -1,0 +1,2 @@
+run,scope,diagnostic
+rt-time-layout-20261013-01,host preparation; no KVM guest,RuntimeError: build-control: 89:7: error: use of undeclared identifier 'component_owned'

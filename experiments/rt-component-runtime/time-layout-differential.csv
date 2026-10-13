@@ -1,0 +1,57 @@
+run,stream,rows,comparison,verdict
+rt-time-layout-20261013-02,cases.csv,160,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,ownership.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,held.csv,8,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,effects.csv,444,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,entries.csv,320,complete native/eBPF stream,pass
+rt-time-layout-20261013-02,migrations.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,cases.csv,160,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,ownership.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,held.csv,8,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,effects.csv,444,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,entries.csv,320,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,migrations.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-04,cases.csv,160,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,ownership.csv,111,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,held.csv,8,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,verdict.csv,1,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,effects.csv,444,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,entries.csv,320,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,cases.csv,160,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,ownership.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,held.csv,8,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,verdict.csv,1,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,effects.csv,444,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,entries.csv,320,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,migrations.csv,111,complete native/eBPF stream,pass
+rt-time-layout-20261013-03,cases.csv,160,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,ownership.csv,111,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,held.csv,8,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,verdict.csv,1,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,effects.csv,444,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-03,entries.csv,320,unchanged complete workflow with poisoned inactive destination,pass
+rt-time-layout-20261013-04,manager.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-04,v1.o,1,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-04,v2.o,1,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-04,component1.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-04,component2.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-03,manager.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-03,v1.o,1,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-03,v2.o,1,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-03,component1.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-20261013-03,component2.o,2,unchanged executable with poisoned inputs and timing,pass
+rt-time-layout-effects-regression-20261013-01,cases.csv,152,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,ownership.csv,51,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,held.csv,8,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,verdict.csv,1,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,effects.csv,204,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,entries.csv,304,fresh complete preceding effect native/eBPF and retained stream,pass
+rt-time-layout-effects-regression-20261013-01,manager.o,2,unchanged preceding effect executable,pass
+rt-time-layout-effects-regression-20261013-01,v1.o,1,unchanged preceding effect executable,pass
+rt-time-layout-effects-regression-20261013-01,v2.o,1,unchanged preceding effect executable,pass
+rt-time-layout-effects-regression-20261013-01,component1.o,2,unchanged preceding effect executable,pass
+rt-time-layout-effects-regression-20261013-01,component2.o,2,unchanged preceding effect executable,pass
+rt-time-layout-20261013-04,v1.o,1,unchanged original Linux provider,pass
+rt-time-layout-20261013-04,cases.csv,144,"unchanged ordinary, held and inverse-reentry source cases",pass

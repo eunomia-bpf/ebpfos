@@ -121,3 +121,22 @@ syscall work. Compiled route medians differ by about +0.116/-0.087 ns per source
 call across the two compilations. Four batches per version/route and a negative
 difference do not prove zero overhead or a latency bound. Distinct private-
 helper inlining also changes code quality independently of switching.
+
+
+## End the operation interval before writing its observations
+
+The [time-record migration step](../../experiments/rt-component-runtime/time-layout-analysis.md)
+adds copy and closed-entry interval timings. Its first timed KVM pair writes the
+layout timing CSV row before stopping the publication clock, so that field
+includes observer output. The corrected pair captures the completion time
+before writing any timing row. Both complete source/control histories and all
+five runtime/component executable sections remain identical; the report labels
+the earlier timing's scope rather than assigning the delta to compiled policy.
+
+Raw `results/rt-time-layout-20261013-03/` retains the broader interval and
+`results/rt-time-layout-20261013-04/` the corrected interval. Final publication
+still includes management/test-run transport, and the closed-entry interval
+includes the diagnostic rollback/retry and observations. Native and compiled
+ordinary calls use different transports; scheduling and clock cost remain.
+A corrected clock boundary does not establish an isolated instruction cost,
+a speed ranking or a wall-time bound.

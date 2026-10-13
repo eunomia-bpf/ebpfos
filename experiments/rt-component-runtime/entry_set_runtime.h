@@ -13,6 +13,9 @@ struct rt_runtime_registration {
  };
 };
 #endif
+#ifdef RT_OWNER_MIGRATION
+#include "../../runtime/compiled/program_migration.h"
+#endif
 #define RT_RUNTIME_INSTRUCTIONS 8192
 struct rt_runtime_owner {
  struct ebpfos_program_owner owner;
@@ -22,7 +25,15 @@ struct rt_runtime_owner {
   struct ebpfos_program_effect_domain domain;
   struct {struct ebpfos_execution_inventory inventory;struct ebpfos_entry_binding binding;};
  };
+#ifdef RT_OWNER_MIGRATION
+ /* The migration domain's exports are the actual entry registry. */
+ union {
+  struct ebpfos_program_migration migration;
+  struct {struct ebpfos_migration_preparation migration_preparation;struct ebpfos_migration_cursor migration_cursor;struct ebpfos_effect_registry registry;struct ebpfos_effect_ledger migration_journal;};
+ };
+#else
  struct ebpfos_effect_registry registry;
+#endif
 #else
  struct ebpfos_program_reference references[2];
  struct ebpfos_execution_inventory inventory;
@@ -44,7 +55,12 @@ struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;
 #endif
 };
 enum rt_runtime_operation { RT_RUNTIME_LOAD,RT_RUNTIME_SELECT,RT_RUNTIME_PUBLISH,
- RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE,RT_RUNTIME_REOPEN };
+ RT_RUNTIME_GATE,RT_RUNTIME_SCAN,RT_RUNTIME_ENTER,RT_RUNTIME_CHANGE,RT_RUNTIME_RELEASE,RT_RUNTIME_REMOVE,RT_RUNTIME_REOPEN,
+ RT_RUNTIME_MIG_BEGIN,RT_RUNTIME_MIG_COPY,RT_RUNTIME_MIG_ABORT,RT_RUNTIME_MIG_PUBLISH };
+#ifdef RT_OWNER_MIGRATION
+/* Fixture supplies the complete, typed object inventory and generated copy. */
+int rt_runtime_migrate_object(unsigned int destination);
+#endif
 extern struct rt_runtime_owner rt_runtime_owner;
 int rt_runtime_manager(struct rt_runtime_request *);
 #ifdef RT_OWNER_REPLY_TEST

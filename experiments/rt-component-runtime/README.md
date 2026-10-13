@@ -1420,3 +1420,28 @@ python3 experiments/rt-component-runtime/run_time.py --effects --out results/rt-
 python3 experiments/rt-component-runtime/run_time.py --out results/rt-time-effects-regression-new
 python3 experiments/rt-component-runtime/extract_time_effects.py --run results/rt-time-effects-new --first results/rt-time-effects-20261013-01 --regression results/rt-time-effects-regression-new --attempts results/rt-time-effects-20261013-02
 ```
+
+
+## Time-record layout migration
+
+`run_time.py --layout` adds an unsigned eight-byte reserved prefix to the
+component's owned time record. The existing C++ LLVM/BTF pass moves the original
+Linux member stores from offsets 0/8 to 8/16. The BTF generator emits actual
+compiled C forward/reverse copies. The runtime's migration domain owns the
+entry registry, copy token, candidate reference and complete single-record
+inventory; both entry registrations publish together after the generated copy.
+The stable value reply has its own type and retains its existing physical ABI.
+
+[Analysis and CSVs](time-layout-analysis.md) retain eight held switches, eight
+cancellations after copying, eight partial publication rollbacks and four
+refused reverse copies with an unchanged destination. A resumed old call changes
+current state after cancellation; retries migrate that completed value. Inactive
+destinations are filled with known bytes before copying. The fresh preceding
+entry-ledger test remains unchanged. Complete real Linux caller/object/alias
+closure, live BusyBox routing and physical storage reclamation remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-layout-new
+python3 experiments/rt-component-runtime/run_time.py --effects --out results/rt-time-layout-regression-new
+python3 experiments/rt-component-runtime/extract_time_layout.py --run results/rt-time-layout-new --first results/rt-time-layout-20261013-02 --regression results/rt-time-layout-regression-new --attempts results/rt-time-layout-20261013-01
+```

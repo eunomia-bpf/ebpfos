@@ -50,6 +50,17 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
 #endif
  long long result=-22;
  switch(request->operation){
+#ifdef RT_OWNER_MIGRATION
+ case RT_RUNTIME_MIG_BEGIN:
+  data->migration.preparation.selection=data->selection;data->migration.preparation.objects=1;
+  result=ebpfos_program_migration_begin(&data->domain,&data->scan,&data->migration,registration);break;
+ case RT_RUNTIME_MIG_COPY:
+  if(reference->state!=EBPFOS_PROGRAM_MIGRATING || reference->handle!=data->migration.transaction.cursor.selected_version){result=-116;break;}
+  result=ebpfos_migration_copy_claim(&data->inventory,&data->binding,&data->migration.transaction,request->expected,request->to);
+  if(!result){int copied=rt_runtime_migrate_object(request->index);result=ebpfos_migration_copy_finish(&data->migration.transaction.cursor,request->expected,request->to,copied);}break;
+ case RT_RUNTIME_MIG_ABORT:result=ebpfos_program_migration_abort(&data->domain,&data->migration,registration,request->expected,-125);break;
+ case RT_RUNTIME_MIG_PUBLISH:result=ebpfos_program_migration_publish(&data->domain,&data->migration,registration,request->expected);break;
+#endif
  case RT_RUNTIME_LOAD:result=ebpfos_program_reference_load(&data->owner,reference,&data->description,data->instructions,data->functions);break;
  case RT_RUNTIME_SELECT:
   ebpfos_link_begin(&data->selection,&data->required,1);
@@ -61,7 +72,13 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
 #endif
   break;
 #ifdef RT_OWNER_EFFECTS
- case RT_RUNTIME_PUBLISH:result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,registration,&data->registry);break;
+ case RT_RUNTIME_PUBLISH:
+#ifdef RT_OWNER_MIGRATION
+  /* A layout update requires generated copies; code-only publication bootstraps
+   * the absent binding, before any owned object is reachable through an entry. */
+  if(data->binding.code_version){result=-22;break;}
+#endif
+  result=ebpfos_program_publish_effects(&data->domain,&data->scan,&data->selection,registration,&data->registry);break;
 #else
  case RT_RUNTIME_PUBLISH:result=ebpfos_program_reference_publish(&data->inventory,&data->binding,&data->scan,&data->selection,reference);break;
 #endif

@@ -1,0 +1,7 @@
+run,mode,target,observed_kernel_calls,scope
+rt-time-layout-20261013-02,native,set_normalized_timespec64,3566,native Linux activity under BusyBox; no replaceable route
+rt-time-layout-20261013-02,compiled,set_normalized_timespec64,4199,native Linux activity under BusyBox; no replaceable route
+rt-time-layout-20261013-04,native,set_normalized_timespec64,3578,native Linux activity under BusyBox; no replaceable route
+rt-time-layout-20261013-04,compiled,set_normalized_timespec64,3825,native Linux activity under BusyBox; no replaceable route
+rt-time-layout-20261013-03,native,set_normalized_timespec64,3424,native Linux activity under BusyBox; no replaceable route
+rt-time-layout-20261013-03,compiled,set_normalized_timespec64,3770,native Linux activity under BusyBox; no replaceable route
