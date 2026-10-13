@@ -1,0 +1,2 @@
+latch,header,phase,after,raw
+_find_last_bit.bb.4,_find_last_bit.bb.2,1,zero-word test; decrement index; set next mask to all ones,results/proto-bitmap-last-20261013-04

@@ -1,0 +1,2 @@
+native_cases,compiled_comparisons,zero_size,empty_result,partial_words,padding_patterns,single_set_bits,maximum_bits,source_extent_width,errors
+696,1392,10,70,468,42,396,65536,64,0

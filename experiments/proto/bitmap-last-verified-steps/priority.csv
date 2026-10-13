@@ -1,0 +1,2 @@
+scope,rank,function,BusyBox_paths_blocked,cause,owner,state,direct_source_callers,evidence,wk_run,direct_BusyBox_event_required,selection,question,raw
+hypothetical next layer,5,_find_last_bit,846,verifier_limit: BPF program is too large. Processed # insn,U,not_checked,,results/wk-20261012T212637Z/busybox-next-layer-readback.json.gz,wk-20261012T212637Z,0,closure callee; next layer assumes top three admission,standalone unsigned-64-bit reverse scan,results/proto-bitmap-last-20261013-04

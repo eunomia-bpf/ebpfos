@@ -32,6 +32,17 @@ completed native evidence is reused after checking the unchanged native
 object, controller and image. Raw `results/proto-hrtimer-active-jit-20261013-01/`
 and `-02/` retain both attempts. This establishes no live timer memory contract.
 
+The same day's [standalone last-bit scan](../../experiments/proto/bitmap-last-verified-steps/analysis.md)
+rejects its first returning load at 800 processed instructions in the private
+reader. Clang checks a byte displacement but constructs the map address from
+its separately shifted word index, whose range remains broad. An empty
+compiler identity barrier keeps that index as the actual checked operand;
+all alignment and extent checks remain. The source scan and saved-state
+encoding are unchanged. The final forms execute 1,392 comparisons and 40,958
+ordered word reads with zero errors, reusing unchanged separate native code.
+Raw `results/proto-bitmap-last-20261013-03/` and `-04/` preserve the refusal
+and repair. This is fixture proof correspondence, not a bitmap authority rule.
+
 On 2026-10-10, [6b1baea1](https://github.com/eunomia-bpf/ebpfos/commit/6b1baea1)
 published the six KVM load verdicts, separate native checks and guard states.
 

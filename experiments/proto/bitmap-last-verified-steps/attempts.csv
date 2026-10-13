@@ -1,0 +1,6 @@
+raw,stage,host_rc,guests,compiled_comparisons,errors,reason,quantum,load_rc,processed,limit
+results/proto-bitmap-last-20261013-01,reader-build.log.gz,1,0,0,setup failure,malformed fixture declaration,unrun,unrun,unrun,unrun
+results/proto-bitmap-last-20261013-02,reader-build.log.gz,0,0,0,setup failure,retired old compiler snapshot,unrun,unrun,unrun,unrun
+results/proto-bitmap-last-20261013-03,separate native completes; source BPF entries unrun,0,2,0,load refusal,instruction limit,0,-7,1000001,1000000
+results/proto-bitmap-last-20261013-03,separate native completes; source BPF entries unrun,0,2,0,load refusal,private reader loses checked index,1,-22,800,1000000
+results/proto-bitmap-last-20261013-04,compiled KVM; checked reuse of separate native oracle,0,1,1392,0,uncut limit refusal; returning forms admit and execute,0;1;16,-7;0;0,1000001;841;910,1000000
