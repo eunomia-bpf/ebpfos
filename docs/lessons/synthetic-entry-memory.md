@@ -62,6 +62,14 @@ Inspect the final BTF linkage and each actual verifier path before attributing a
 
 ## String fixture extent recurrence, 2026-10-11
 
+The [October 13 remaining-regression check/CSV](../../experiments/v-verifier/REMAINING-REGRESSIONS-20261013.md)
+loads the cached UUID body with its already-declared 256-byte output extent
+and admits at 1,609 instructions. Both current drivers already supply it;
+this is no new compiler-rule gain and proves nothing about its real callers'
+16-byte output objects. A second selected unit stops at ELF opening because
+its dependency is not linked; it has no verifier verdict. Raw:
+`results/v-remaining-regressions-20261013/`.
+
 The [string-step prototype](../../experiments/proto/strcmp-verified-steps/analysis.md)
 retains `results/proto-strcmp-verified-steps-20261011-01/`: all compared scalar
 results match, but two input-byte checks fail because an 8,192-byte string

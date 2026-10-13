@@ -1,0 +1,25 @@
+function,metric,value,evidence
+timer_list_next,saved_full_run,wk-20261013T140427Z,results/v-remaining-regressions-20261013/receipts.json.gz
+timer_list_next,cache_key,4a6d38651bc00ee776ef3dc6e9e5a1332dc9e93420686fc8c3ff9be5a59017e2,results/v-remaining-regressions-20261013/receipts.json.gz
+timer_list_next,processed_instructions,12,results/v-remaining-regressions-20261013/timer_list_next.saved-verifier.gz
+timer_list_next,exact_stop,R6 invalid mem access 'scalar',results/v-remaining-regressions-20261013/timer_list_next.saved-verifier.gz
+extract_package,saved_full_run,wk-20261013T140427Z,results/v-remaining-regressions-20261013/receipts.json.gz
+extract_package,cache_key,643fb7466b4fb116f403bfac521ff2489843009e4a6493f3a93bf6d6d2476306,results/v-remaining-regressions-20261013/receipts.json.gz
+extract_package,processed_instructions,39,results/v-remaining-regressions-20261013/extract_package.saved-verifier.gz
+extract_package,exact_stop,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/v-remaining-regressions-20261013/extract_package.saved-verifier.gz
+kthread_probe_data,saved_full_run,wk-20261013T140427Z,results/v-remaining-regressions-20261013/receipts.json.gz
+kthread_probe_data,cache_key,ee36280a696d10028a5e4412523f6f3bd221f597e96df9b9e5609e7def1feccb,results/v-remaining-regressions-20261013/receipts.json.gz
+kthread_probe_data,processed_instructions,22,results/v-remaining-regressions-20261013/kthread_probe_data.saved-verifier.gz
+kthread_probe_data,exact_stop,R8 invalid mem access 'ptr_or_null_',results/v-remaining-regressions-20261013/kthread_probe_data.saved-verifier.gz
+__uuid_parse,scoped_load_rc,0,results/v-remaining-regressions-20261013/records.json.gz
+__uuid_parse,load_stage,load,results/v-remaining-regressions-20261013/records.json.gz
+__uuid_parse,processed_instructions,1609,results/v-remaining-regressions-20261013/records.json.gz
+__uuid_parse,named_global,admitted,results/v-remaining-regressions-20261013/records.json.gz
+__add_preferred_console,scoped_load_rc,-2,results/v-remaining-regressions-20261013/records.json.gz
+__add_preferred_console,load_stage,open,results/v-remaining-regressions-20261013/records.json.gz
+__add_preferred_console,named_global,unmeasured,results/v-remaining-regressions-20261013/records.json.gz
+__uuid_parse,entry_extent_uuid-source-driver.ll,256,results/v-remaining-regressions-20261013/diagnostics.tar.gz
+__uuid_parse,entry_extent_uuid-old-driver.ll,256,results/v-remaining-regressions-20261013/diagnostics.tar.gz
+__uuid_parse,new_rule_attribution,none; current frozen driver already supplies extent,results/v-remaining-regressions-20261013/diagnostics.tar.gz
+scope,new_differential_pairs,0,results/v-remaining-regressions-20261013/identities.json.gz
+scope,native_or_bpf_original_executions,0,results/v-remaining-regressions-20261013/identities.json.gz
