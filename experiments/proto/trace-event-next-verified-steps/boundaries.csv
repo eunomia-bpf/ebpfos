@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved_head_word,saved_next_word,conservative_words,record_bytes,native_backedges,compiled_pending,resumption,raw
+1,t_next.8193.bb.4,t_next.8193.bb.1,already selected next link differs from saved list head,9,14,17,136,80592,80592,read saved next entry event_call; do not increment position or reread previous next link,results/proto-trace-event-next-20261013-03

@@ -1,0 +1,9 @@
+pattern,original_calls,compiled_comparisons,visits,backedges,no_class,no_registration,ignored,flag_reads,positive_results,errors,raw
+0,786,1572,16590,15846,16590,0,0,0,0,0,results/proto-trace-event-next-20261013-03
+1,786,1572,16590,15846,0,16590,0,0,0,0,results/proto-trace-event-next-20261013-03
+2,786,1572,16590,15846,0,0,16590,16590,0,0,results/proto-trace-event-next-20261013-03
+3,786,1572,744,0,0,0,0,744,744,0,results/proto-trace-event-next-20261013-03
+4,786,1572,1794,1050,390,372,372,1032,660,0,results/proto-trace-event-next-20261013-03
+5,786,1572,16236,15492,5415,5364,5067,5457,390,0,results/proto-trace-event-next-20261013-03
+6,786,1572,16236,15492,5067,5415,5364,5754,390,0,results/proto-trace-event-next-20261013-03
+7,786,1572,1764,1020,357,381,330,1026,696,0,results/proto-trace-event-next-20261013-03

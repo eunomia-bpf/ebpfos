@@ -1,0 +1,5 @@
+stage,raw,outcome
+scoped selection,results/proto-trace-format-20261013-preflight/,two t_next bodies inspected; event iterator retained; no guest
+first pair,results/proto-trace-event-next-20261013-01/,native passed; libbpf ENOENT for stripped probe_write function record; no verifier or compiled execution
+helper metadata repair,results/proto-trace-event-next-20261013-02/,6288 native and 12576 compiled matches; unsplit control completion phase mismatch found in review
+corrected final pair,results/proto-trace-event-next-20261013-03,unsplit completion phase corrected; repeated native and compiled pair pass

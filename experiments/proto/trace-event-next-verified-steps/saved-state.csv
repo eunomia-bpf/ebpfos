@@ -1,0 +1,18 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,seq_file argument,,results/proto-trace-event-next-20261013-03
+1,8,previous entry or sentinel argument,,results/proto-trace-event-next-20261013-03
+2,16,position pointer argument,,results/proto-trace-event-next-20261013-03
+3,24,unused,,results/proto-trace-event-next-20261013-03
+4,32,phase 0 initial / 1 saved loop header / 2 complete,1; 2,results/proto-trace-event-next-20261013-03
+5,40,returned entry pointer or NULL,reload word 15,results/proto-trace-event-next-20261013-03
+6,48,captured seq_file,%capture.v1,results/proto-trace-event-next-20261013-03
+7,56,captured previous entry or sentinel,%capture.v4,results/proto-trace-event-next-20261013-03
+8,64,captured position pointer,%capture.v7,results/proto-trace-event-next-20261013-03
+9,72,sampled list-head address,%t_next.8193.bb.0.v9,results/proto-trace-event-next-20261013-03
+10,80,initial selected next link,%t_next.8193.bb.0.v11,results/proto-trace-event-next-20261013-03
+11,88,current event_call pointer,%t_next.8193.bb.1.v3,results/proto-trace-event-next-20261013-03
+12,96,current class pointer,%t_next.8193.bb.1.v7,results/proto-trace-event-next-20261013-03
+13,104,next link loaded at latch,%t_next.8193.bb.4.v1,results/proto-trace-event-next-20261013-03
+14,112,loop cursor PHI; selected next entry,reload word 10; reload word 13,results/proto-trace-event-next-20261013-03
+15,120,source result PHI,0; reload word 16,results/proto-trace-event-next-20261013-03
+16,128,cross-block reload of loop cursor PHI,reload word 14,results/proto-trace-event-next-20261013-03

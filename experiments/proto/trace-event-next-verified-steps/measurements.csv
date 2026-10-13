@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,1,1,0,129,1000000,12,12,1,0,0,0,0,0,0,0,0,infinite loop detected at insn 56,results/proto-trace-event-next-20261013-03
+1,0,185,982,51232,136,11,1,0,1,330,1000000,25,25,1,1,0,6288,371232,6288,80592,62,0,,results/proto-trace-event-next-20261013-03
+16,0,248,1267,51232,136,11,1,0,1,345,1000000,29,29,1,1,1,6288,371232,6288,3324,3,0,,results/proto-trace-event-next-20261013-03

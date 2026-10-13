@@ -56,6 +56,20 @@ loaded verification boundary; original native helper interfaces are retained.
 
 ## Root cause
 
+The [trace-event iterator prototype](../../experiments/proto/trace-event-next-verified-steps/analysis.md)
+repeats the diagnostic-helper metadata omission on October 13. Its inherited
+read-only prototype cleanup preserves `probe_read` and the trace helper but
+clears the newly retained `probe_write` function record. Native KVM passes;
+libbpf reports `probe_write: missing .BTF.ext function info` / ENOENT for
+both initial objects before verification. Preserving the writer's existing
+C debug record repairs relocation. The final pair independently admits
+step/group at 330/345 processed instructions and matches 12,576 compiled
+comparisons against 6,288 separate native cases. Raw attempts
+`results/proto-trace-event-next-20261013-01/`, `-02/` and `-03/` retain the
+failure, successful repair and subsequent unsplit-control phase correction.
+The metadata repair changes no source loop cut or memory contract; actual
+typed-object admission and locking across live resumption remain open.
+
 The [October 13 callback repair/CSV](../../experiments/u-imports/callback-debug-20261013.md)
 finds a preparation counterpart: the compiler inlined Linux calls into a
 callback before creating its debug scope. LLVM discarded their locations;
