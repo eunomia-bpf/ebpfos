@@ -1,0 +1,66 @@
+value,block,instruction
+%capture.v0,capture,"load i64, ptr %0, align 8"
+%capture.v1,capture,inttoptr i64 %capture.v0 to ptr
+%capture.v2,capture,"getelementptr i64, ptr %0, i64 1"
+%capture.v3,capture,"load i64, ptr %capture.v2, align 8"
+%capture.v4,capture,inttoptr i64 %capture.v3 to ptr
+%capture.v5,capture,"getelementptr i64, ptr %0, i64 2"
+%capture.v6,capture,"load i64, ptr %capture.v5, align 8"
+%strnstr.bb.1.v0,strnstr.bb.1,"phi ptr [ %capture.v4, %strnstr.bb.0 ], [ %strnstr.bb.1.v5, %strnstr.bb.1 ]"
+%strnstr.bb.1.v1,strnstr.bb.1,ptrtoint ptr %strnstr.bb.1.v0 to i64
+%strnstr.bb.1.v2,strnstr.bb.1,"call i64 @probe_read(i64 %strnstr.bb.1.v1, i64 1, i64 0)"
+%strnstr.bb.1.v3,strnstr.bb.1,trunc i64 %strnstr.bb.1.v2 to i8
+%strnstr.bb.1.v4,strnstr.bb.1,"icmp eq i8 %strnstr.bb.1.v3, 0"
+%strnstr.bb.1.v5,strnstr.bb.1,"getelementptr i8, ptr %strnstr.bb.1.v0, i64 1"
+%strnstr.bb.2.v0,strnstr.bb.2,"phi ptr [ %strnstr.bb.1.v0, %strnstr.bb.1 ]"
+%strnstr.bb.2.v1,strnstr.bb.2,ptrtoint ptr %strnstr.bb.2.v0 to i64
+%strnstr.bb.2.v2,strnstr.bb.2,ptrtoint ptr %capture.v4 to i64
+%strnstr.bb.2.v3,strnstr.bb.2,"sub i64 %strnstr.bb.2.v1, %strnstr.bb.2.v2"
+%strnstr.bb.2.v4,strnstr.bb.2,"icmp eq ptr %strnstr.bb.2.v0, %capture.v4"
+%strnstr.bb.3.v0,strnstr.bb.3,"icmp ugt i64 %strnstr.bb.2.v3, %capture.v6"
+%strnstr.bb.4.v0,strnstr.bb.4,"phi i64 [ %strnstr.bb.5.v0, %strnstr.bb.5 ], [ %capture.v6, %strnstr.bb.3 ]"
+%strnstr.bb.4.v1,strnstr.bb.4,"phi ptr [ %strnstr.bb.5.v1, %strnstr.bb.5 ], [ %capture.v1, %strnstr.bb.3 ]"
+%strnstr.bb.4.v2,strnstr.bb.4,"icmp ugt i64 %strnstr.bb.2.v3, 7"
+%memcmp.bb.1.i.v0,memcmp.bb.1.i,"phi ptr [ %memcmp.bb.2.i.v0, %memcmp.bb.2.i ], [ %strnstr.bb.4.v1, %strnstr.bb.4 ]"
+%memcmp.bb.1.i.v1,memcmp.bb.1.i,"phi ptr [ %memcmp.bb.2.i.v1, %memcmp.bb.2.i ], [ %capture.v4, %strnstr.bb.4 ]"
+%memcmp.bb.1.i.v2,memcmp.bb.1.i,"phi i64 [ %memcmp.bb.2.i.v2, %memcmp.bb.2.i ], [ %strnstr.bb.2.v3, %strnstr.bb.4 ]"
+%memcmp.bb.1.i.v3,memcmp.bb.1.i,ptrtoint ptr %memcmp.bb.1.i.v0 to i64
+%memcmp.bb.1.i.v4,memcmp.bb.1.i,"call i64 @probe_read(i64 %memcmp.bb.1.i.v3, i64 8, i64 0)"
+%memcmp.bb.1.i.v5,memcmp.bb.1.i,ptrtoint ptr %memcmp.bb.1.i.v1 to i64
+%memcmp.bb.1.i.v6,memcmp.bb.1.i,"call i64 @probe_read(i64 %memcmp.bb.1.i.v5, i64 8, i64 0)"
+%memcmp.bb.1.i.v7,memcmp.bb.1.i,"icmp eq i64 %memcmp.bb.1.i.v4, %memcmp.bb.1.i.v6"
+%memcmp.bb.2.i.v0,memcmp.bb.2.i,"getelementptr i64, ptr %memcmp.bb.1.i.v0, i64 1"
+%memcmp.bb.2.i.v1,memcmp.bb.2.i,"getelementptr i64, ptr %memcmp.bb.1.i.v1, i64 1"
+%memcmp.bb.2.i.v2,memcmp.bb.2.i,"add i64 %memcmp.bb.1.i.v2, -8"
+%memcmp.bb.2.i.v3,memcmp.bb.2.i,"icmp ugt i64 %memcmp.bb.2.i.v2, 7"
+%memcmp.bb.3.i.v0,memcmp.bb.3.i,"phi i64 [ %strnstr.bb.2.v3, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v2, %memcmp.bb.2.i ]"
+%memcmp.bb.3.i.v1,memcmp.bb.3.i,"phi ptr [ %capture.v4, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v1, %memcmp.bb.2.i ]"
+%memcmp.bb.3.i.v2,memcmp.bb.3.i,"phi ptr [ %strnstr.bb.4.v1, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v0, %memcmp.bb.2.i ]"
+%memcmp.bb.3.i.v3,memcmp.bb.3.i,"icmp eq i64 %memcmp.bb.3.i.v0, 0"
+%memcmp.bb.4.i.v0,memcmp.bb.4.i,"phi i64 [ %memcmp.bb.3.i.v0, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v2, %memcmp.bb.1.i ]"
+%memcmp.bb.4.i.v1,memcmp.bb.4.i,"phi ptr [ %memcmp.bb.3.i.v2, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v0, %memcmp.bb.1.i ]"
+%memcmp.bb.4.i.v2,memcmp.bb.4.i,"phi ptr [ %memcmp.bb.3.i.v1, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v1, %memcmp.bb.1.i ]"
+%memcmp.bb.5.i.v0,memcmp.bb.5.i,"phi i64 [ %memcmp.bb.6.i.v2, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v0, %memcmp.bb.4.i ]"
+%memcmp.bb.5.i.v1,memcmp.bb.5.i,"phi ptr [ %memcmp.bb.6.i.v0, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v1, %memcmp.bb.4.i ]"
+%memcmp.bb.5.i.v2,memcmp.bb.5.i,"phi ptr [ %memcmp.bb.6.i.v1, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v2, %memcmp.bb.4.i ]"
+%memcmp.bb.5.i.v3,memcmp.bb.5.i,ptrtoint ptr %memcmp.bb.5.i.v1 to i64
+%memcmp.bb.5.i.v4,memcmp.bb.5.i,"call i64 @probe_read(i64 %memcmp.bb.5.i.v3, i64 1, i64 0)"
+%memcmp.bb.5.i.v5,memcmp.bb.5.i,trunc i64 %memcmp.bb.5.i.v4 to i8
+%memcmp.bb.5.i.v6,memcmp.bb.5.i,zext i8 %memcmp.bb.5.i.v5 to i32
+%memcmp.bb.5.i.v7,memcmp.bb.5.i,ptrtoint ptr %memcmp.bb.5.i.v2 to i64
+%memcmp.bb.5.i.v8,memcmp.bb.5.i,"call i64 @probe_read(i64 %memcmp.bb.5.i.v7, i64 1, i64 0)"
+%memcmp.bb.5.i.v9,memcmp.bb.5.i,trunc i64 %memcmp.bb.5.i.v8 to i8
+%memcmp.bb.5.i.v10,memcmp.bb.5.i,zext i8 %memcmp.bb.5.i.v9 to i32
+%memcmp.bb.5.i.v11,memcmp.bb.5.i,"sub nsw i32 %memcmp.bb.5.i.v6, %memcmp.bb.5.i.v10"
+%memcmp.bb.5.i.v12,memcmp.bb.5.i,"icmp eq i32 %memcmp.bb.5.i.v11, 0"
+%memcmp.bb.6.i.v0,memcmp.bb.6.i,"getelementptr i8, ptr %memcmp.bb.5.i.v1, i64 1"
+%memcmp.bb.6.i.v1,memcmp.bb.6.i,"getelementptr i8, ptr %memcmp.bb.5.i.v2, i64 1"
+%memcmp.bb.6.i.v2,memcmp.bb.6.i,"add i64 %memcmp.bb.5.i.v0, -1"
+%memcmp.bb.6.i.v3,memcmp.bb.6.i,"icmp eq i64 %memcmp.bb.6.i.v2, 0"
+%memcmp.exit.v0,memcmp.exit,"phi i32 [ 0, %memcmp.bb.3.i ], [ %memcmp.bb.5.i.v11, %memcmp.bb.5.i ], [ 0, %memcmp.bb.6.i ]"
+%memcmp.exit.v1,memcmp.exit,"icmp eq i32 %memcmp.exit.v0, 0"
+%strnstr.bb.5.v0,strnstr.bb.5,"add i64 %strnstr.bb.4.v0, -1"
+%strnstr.bb.5.v1,strnstr.bb.5,"getelementptr i8, ptr %strnstr.bb.4.v1, i64 1"
+%strnstr.bb.5.v2,strnstr.bb.5,"icmp ult i64 %strnstr.bb.5.v0, %strnstr.bb.2.v3"
+%strnstr.bb.6.v0,strnstr.bb.6,"phi ptr [ %capture.v1, %strnstr.bb.2 ], [ null, %strnstr.bb.3 ], [ %strnstr.bb.4.v1, %memcmp.exit ], [ null, %strnstr.bb.5 ]"
+%1,strnstr.bb.6,ptrtoint ptr %strnstr.bb.6.v0 to i64

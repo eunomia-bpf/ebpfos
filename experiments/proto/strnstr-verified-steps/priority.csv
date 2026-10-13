@@ -1,0 +1,2 @@
+function,wk_run,cause,trace_root,trace_events,caller_path,overlapping_blocked_paths,previous_measured_readmes,raw
+strnstr,wk-20261013T025513Z,verifier_limit: The sequence of # jumps is too complex.,kmem_cache_alloc_noprof,1089,kmem_cache_alloc_noprof -> tracer_init_tracefs_work_func -> event_trace_init -> early_event_add_tracer -> __trace_early_add_event_dirs -> event_create_dir -> system_callback -> subsystem_filter_write -> apply_subsystem_event_filter -> process_preds -> filter_build_regex -> regex_match_middle -> strnstr,843,0,results/proto-strnstr-20261013-01

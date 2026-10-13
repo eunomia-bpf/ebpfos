@@ -1,0 +1,5 @@
+phase,latch,header,condition,saved,resume
+1,strnstr original 4 / bb.1,strnstr original 4 / bb.1,needle byte nonzero,next needle cursor; original hay/needle/count; exit joins,read next needle byte without rereading previous bytes
+2,strnstr original 20 / bb.5,strnstr .preheader / bb.4,comparison differs; decremented remaining range still at least needle length,next candidate; decremented range; fixed needle base and length; exit joins,initialize comparison for next candidate; do not repeat length scan or range decrement
+3,memcmp original 11 / bb.2.i,memcmp .preheader / bb.1.i,equal eight-byte words; more than seven comparison bytes remain,both comparison cursors plus eight; comparison count minus eight; outer candidate/range,read next pair of words without restarting candidate comparison
+4,memcmp original 29 / bb.6.i,memcmp .loopexit6 / bb.5.i,equal bytes; comparison count minus one is nonzero,both comparison cursors plus one; comparison count minus one; outer candidate/range,read next byte pair; mismatch follows original compare exit

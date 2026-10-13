@@ -1,0 +1,3 @@
+raw,role,executed
+results/proto-strnstr-20261013-preflight,single canonical leaf and real comparison extraction,0
+results/proto-strnstr-20261013-01,separate original/observed native and compiled KVM runs,6482

@@ -1,0 +1,41 @@
+cell,storage_bits,kind,source_value,source_statement,referenced_cell
+6,64,cross-block value,%capture.v1,inttoptr i64 %capture.v0 to ptr,
+7,64,cross-block value,%capture.v4,inttoptr i64 %capture.v3 to ptr,
+8,64,cross-block value,%capture.v6,"load i64, ptr %capture.v5, align 8",
+9,64,cross-block value,%strnstr.bb.1.v5,"getelementptr i8, ptr %strnstr.bb.1.v0, i64 1",
+10,64,cross-block value,%strnstr.bb.2.v3,"sub i64 %strnstr.bb.2.v1, %strnstr.bb.2.v2",
+11,64,cross-block value,%memcmp.bb.2.i.v0,"getelementptr i64, ptr %memcmp.bb.1.i.v0, i64 1",
+12,64,cross-block value,%memcmp.bb.2.i.v1,"getelementptr i64, ptr %memcmp.bb.1.i.v1, i64 1",
+13,64,cross-block value,%memcmp.bb.2.i.v2,"add i64 %memcmp.bb.1.i.v2, -8",
+14,64,cross-block value,%memcmp.bb.5.i.v11,"sub nsw i32 %memcmp.bb.5.i.v6, %memcmp.bb.5.i.v10",
+15,64,cross-block value,%memcmp.bb.6.i.v0,"getelementptr i8, ptr %memcmp.bb.5.i.v1, i64 1",
+16,64,cross-block value,%memcmp.bb.6.i.v1,"getelementptr i8, ptr %memcmp.bb.5.i.v2, i64 1",
+17,64,cross-block value,%memcmp.bb.6.i.v2,"add i64 %memcmp.bb.5.i.v0, -1",
+18,64,cross-block value,%strnstr.bb.5.v0,"add i64 %strnstr.bb.4.v0, -1",
+19,64,cross-block value,%strnstr.bb.5.v1,"getelementptr i8, ptr %strnstr.bb.4.v1, i64 1",
+20,64,PHI,%strnstr.bb.1.v0,"phi ptr [ %capture.v4, %strnstr.bb.0 ], [ %strnstr.bb.1.v5, %strnstr.bb.1 ]",
+21,64,PHI,%strnstr.bb.2.v0,"phi ptr [ %strnstr.bb.1.v0, %strnstr.bb.1 ]",
+22,64,PHI,%strnstr.bb.4.v0,"phi i64 [ %strnstr.bb.5.v0, %strnstr.bb.5 ], [ %capture.v6, %strnstr.bb.3 ]",
+23,64,PHI,%strnstr.bb.4.v1,"phi ptr [ %strnstr.bb.5.v1, %strnstr.bb.5 ], [ %capture.v1, %strnstr.bb.3 ]",
+24,64,PHI,%memcmp.bb.1.i.v0,"phi ptr [ %memcmp.bb.2.i.v0, %memcmp.bb.2.i ], [ %strnstr.bb.4.v1, %strnstr.bb.4 ]",
+25,64,PHI,%memcmp.bb.1.i.v1,"phi ptr [ %memcmp.bb.2.i.v1, %memcmp.bb.2.i ], [ %capture.v4, %strnstr.bb.4 ]",
+26,64,PHI,%memcmp.bb.1.i.v2,"phi i64 [ %memcmp.bb.2.i.v2, %memcmp.bb.2.i ], [ %strnstr.bb.2.v3, %strnstr.bb.4 ]",
+27,64,PHI,%memcmp.bb.3.i.v0,"phi i64 [ %strnstr.bb.2.v3, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v2, %memcmp.bb.2.i ]",
+28,64,PHI,%memcmp.bb.3.i.v1,"phi ptr [ %capture.v4, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v1, %memcmp.bb.2.i ]",
+29,64,PHI,%memcmp.bb.3.i.v2,"phi ptr [ %strnstr.bb.4.v1, %strnstr.bb.4 ], [ %memcmp.bb.2.i.v0, %memcmp.bb.2.i ]",
+30,64,PHI,%memcmp.bb.4.i.v0,"phi i64 [ %memcmp.bb.3.i.v0, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v2, %memcmp.bb.1.i ]",
+31,64,PHI,%memcmp.bb.4.i.v1,"phi ptr [ %memcmp.bb.3.i.v2, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v0, %memcmp.bb.1.i ]",
+32,64,PHI,%memcmp.bb.4.i.v2,"phi ptr [ %memcmp.bb.3.i.v1, %memcmp.bb.3.i ], [ %memcmp.bb.1.i.v1, %memcmp.bb.1.i ]",
+33,64,PHI,%memcmp.bb.5.i.v0,"phi i64 [ %memcmp.bb.6.i.v2, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v0, %memcmp.bb.4.i ]",
+34,64,PHI,%memcmp.bb.5.i.v1,"phi ptr [ %memcmp.bb.6.i.v0, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v1, %memcmp.bb.4.i ]",
+35,64,PHI,%memcmp.bb.5.i.v2,"phi ptr [ %memcmp.bb.6.i.v1, %memcmp.bb.6.i ], [ %memcmp.bb.4.i.v2, %memcmp.bb.4.i ]",
+36,64,PHI,%memcmp.exit.v0,"phi i32 [ 0, %memcmp.bb.3.i ], [ %memcmp.bb.5.i.v11, %memcmp.bb.5.i ], [ 0, %memcmp.bb.6.i ]",
+37,64,PHI,%strnstr.bb.6.v0,"phi ptr [ %capture.v1, %strnstr.bb.2 ], [ null, %strnstr.bb.3 ], [ %strnstr.bb.4.v1, %memcmp.exit ], [ null, %strnstr.bb.5 ]",
+38,64,generated PHI reload,%29,"load i64, ptr %state.slot50, align 8",23
+39,64,generated PHI reload,%32,"load i64, ptr %state.slot49, align 8",22
+40,64,generated PHI reload,%48,"load i64, ptr %state.slot53, align 8",26
+41,64,generated PHI reload,%49,"load i64, ptr %state.slot52, align 8",25
+42,64,generated PHI reload,%52,"load i64, ptr %state.slot51, align 8",24
+43,64,generated PHI reload,%102,"load i64, ptr %state.slot62, align 8",35
+44,64,generated PHI reload,%105,"load i64, ptr %state.slot61, align 8",34
+45,64,generated PHI reload,%108,"load i64, ptr %state.slot60, align 8",33
