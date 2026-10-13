@@ -53,6 +53,15 @@ them is compiled to eBPF. KOperations already landed stay as they are.
 One set of numbers: WK's headline counts a kfunc call into the declared set
 as a satisfied dependency.
 
+Completed WK `wk-20261012T212637Z` uses eleven registered entries and records
+393 satisfied native call edges. Of 342 original callers of these entries,
+45 admit their own bodies and 32 admit with closure; these are included in the
+single headline count. The APIC binding family still blocks 13,266 compiled
+functions, counting originals and auxiliaries together. The entry rows below
+retain their original addition-time source counts. The existing hardware
+boundaries remain the candidates for registration; no new KOperation is added.
+[Completed analysis and CSV](history/wk-runs/wk-20261012T212637Z.md).
+
 ## Entries
 
 | Function | Blocking cause when added | Owner of the eBPF form |

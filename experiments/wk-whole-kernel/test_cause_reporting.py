@@ -6,6 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from unittest.mock import patch
+import report
+
 from report import cause, compiler_cause, failure_clusters, owner, refresh_preparation_failures, incremental_measurement
 
 
@@ -103,3 +106,26 @@ class LinkedCompilerCauses(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+
+class DurableIdiomLabels(unittest.TestCase):
+    def test_committed_labels_work_after_raw_retirement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            labels = root/'idiom-candidates'; labels.mkdir()
+            (labels/'part-01.csv').write_text('function,idioms\nempty,[]\nknown,"[""per_cpu""]"\n')
+            with patch.object(report, 'HERE', root), patch.object(report, 'ROOT', root):
+                self.assertEqual(report.idioms(), {'empty': (), 'known': ('per_cpu',)})
+
+    def test_unavailable_annotations_differ_from_observed_empty_set(self):
+        rows = [dict(function=name, compiled=False, admitted=False,
+                     compiler_cause='same cause') for name in ['missing', 'empty']]
+        with patch.object(report, 'idioms', return_value={'empty': ()}):
+            clusters = report.failure_clusters(rows)
+        self.assertEqual(clusters[0]['functions'], 2)
+        self.assertEqual({x['annotation_status'] for x in clusters[0]['idiom_breakdown']},
+                         {'available', 'unavailable'})
+
+
+if __name__ == '__main__':
+    unittest.main()

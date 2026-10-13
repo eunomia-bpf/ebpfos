@@ -31,7 +31,8 @@ def metadata(results, source):
     names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
              'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz',
-             'completed-clock.json.gz']
+             'completed-clock.json.gz', 'report-recovery.json.gz', 'abandoned.json.gz',
+             'whole-run-audit.json.gz']
     if source.is_dir():
         import retention
         # A running batch can have imported retention before the clock helper
@@ -113,6 +114,10 @@ def render(name, data):
                    'The setup/compile cache clock excludes preparation, KVM and final reporting/publication; it is not complete incremental latency.\n\n')
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
+        if data.get('abandoned.json.gz'):
+            note = data['abandoned.json.gz']
+            text += 'This preparation attempt is explicitly abandoned: '+note['reason']+'. Zero KVM loads ran.\n\n'
+            writer.writerow(['abandoned preparation','KVM_loads',0,'loads','abandoned.json.gz'])
         if checkpoint and checkpoint.get('cache_input_links'):
             text+='After the joined compilation table was pushed, immutable unit/object paths reuse byte-identical existing compressed CAS blobs. Missing/invalid blobs retain original files. The adjacent CSV records actual storage outcomes; compiler/verifier inputs and verdicts do not change.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'
@@ -131,6 +136,34 @@ def render(name, data):
         value = summary.get(metric, summary.get('admitted') if metric=='own_body_admitted' else None)
         if value is not None: row('original functions',metric,value)
     for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
+    for metric,value in summary.get('native_dependencies',{}).items():
+        if metric == 'entries': row('recorded native kfunc boundaries','registered_entries',len(value))
+        elif isinstance(value,int): row('recorded native kfunc boundaries',metric,value)
+    for metric,value in summary.get('idiom_annotation_coverage',{}).items():
+        row('diagnostic idiom annotation coverage',metric,value)
+    audit = data.get('whole-run-audit.json.gz')
+    if audit:
+        for metric in ('kvm_archives','kvm_loads','failed_body_evidence',
+                       'compiler_failures_matching_raw_logs','failed_loads_retaining_global_success',
+                       'closure_fixed_point_rounds','cluster_partition_and_rank',
+                       'blocking_callee_rank','compiled_binding_rank'):
+            row('independent saved-record audit',metric,audit[metric],'observations','whole-run-audit.json.gz')
+        row('independent saved-record audit','missing records with completed retries',
+            len(audit.get('incomplete_records_with_completed_retries',[])),
+            'loads','whole-run-audit.json.gz')
+    recovery = data.get('report-recovery.json.gz')
+    if recovery:
+        for metric in ('functions','csv_parts','csv_bytes','tests_passed','new_compiler_calls','new_KVM_loads'):
+            if metric in recovery: row('saved-log reporting recovery',metric,recovery[metric],
+                                      'observations','report-recovery.json.gz')
+        for name in recovery.get('next_run_missing_inputs',[]):
+            row('next run input blocker',name,'absent','input','report-recovery.json.gz')
+        if recovery.get('next_run_original_elf_sha256'):
+            row('next run input blocker','original assembly ELF',recovery['next_run_original_elf_sha256'],
+                'SHA256','report-recovery.json.gz')
+        for metric,value in recovery.get('after_batch_cache_gc',{}).items():
+            row('after-batch cache collection',metric,value,'bytes',
+                'report-recovery/after-batch-gc.json.gz')
     for metric,value in summary.get('delta',{}).items():row('delta versus '+summary.get('previous','recorded prior'),metric,value)
     transition = summary.get('input_transition')
     limitation = summary.get('verifier_limitation')
@@ -194,7 +227,7 @@ def render(name, data):
     raw = f'results/{name}/'
     admitted = summary.get('own_body_admitted',summary.get('admitted'))
     text = (f'# {name}\n\n'
-        f'This {scope} compiled every recorded IR function independently and loaded '
+        f'This {scope} compiled each eBPF candidate independently and loaded '
         'real compiled callees with the recorded kernel in KVM. It measures per-subprogram admission '
         'and derives closure-complete from the recorded source/auxiliary graph; '
         'test entries are not executed. Missing bodies and bindings remain unmeasured.\n\n'
@@ -210,6 +243,42 @@ def render(name, data):
     if busybox:
         from busybox_coverage import line as busybox_line
         text += busybox_line(busybox)+'\n\n'
+    native = summary.get('native_dependencies',{})
+    if native.get('caller_edges'):
+        text += (f'The compiler records {native["caller_edges"]} native kfunc dependency edges '
+                 f'into {len(native["entries"])} registered entries. '
+                 f'{native.get("original_callers")} original callers contain these edges; '
+                 f'{native.get("own_body_admitted_callers")} admit their own bodies and '
+                 f'{native.get("closure_complete_callers")} admit with closure. '
+                 'These callers are included in the single headline count; native bodies receive no eBPF admission credit. '
+                 'This is recorded edge accounting, not an isolated kfunc-effect experiment.\n\n')
+    if recovery:
+        text += ('Reporting initially failed on the absent historical idiom census archive, after all planned KVM work joined. '
+                 'Report-only recovery reparsed the saved verifier triplets and audited them, with zero new function compilations or KVM loads. '
+                 'The read-only canonical source census was recomputed only for secondary idiom annotations; '
+                 'its durable CSV parts are in `experiments/wk-whole-kernel/idiom-candidates/`. '
+                 f'{recovery.get("tests_passed")} host controls pass. The original failure and recovery logs remain compressed beside this run.\n\n')
+    if audit:
+        text += (f'The independent audit confirms {audit["kvm_loads"]} complete load records in '
+                 f'{audit["kvm_archives"]} saved KVM archives, including '
+                 f'{len(audit.get("incomplete_records_with_completed_retries",[]))} completed missing-record retries. '
+                 f'{audit["failed_loads_retaining_global_success"]} failed loads retain named global successes; '
+                 f'closure converges in {audit["closure_fixed_point_rounds"]} rounds. '
+                 'The compiler-failure partition and cause/callee ranks match saved records.\n\n')
+    if recovery and recovery.get('next_run_missing_inputs'):
+        text += ('Next-run preparation is blocked by absent inputs: '+', '.join(
+            '`'+name+'`' for name in recovery['next_run_missing_inputs'])+'. '
+            'The original assembly ELF is SHA256 `'+recovery['next_run_original_elf_sha256']+'`. '
+            'Thirty distinct canonical ELF candidates were checked without finding those bytes. '
+            'The watcher waits for input restoration before creating another run or compiling tools; '
+            'the completed measurements above are unaffected.\n\n')
+    if recovery and recovery.get('after_batch_cache_gc'):
+        gc = recovery['after_batch_cache_gc']
+        text += (f'After-batch collection measures {gc["before_allocated_bytes"]/1e9:.2f} to '
+                 f'{gc["after_allocated_bytes"]/1e9:.2f} GB of compressed cache allocation '
+                 f'({gc["released_allocated_bytes"]} bytes released); '
+                 f'root free space is {gc["root_free_bytes_after"]/1e9:.2f} GB, above the 150 GB requirement. '
+                 'Linked and active inputs stay protected.\n\n')
     if identity:
         llvm = identity.get('llvm','not recorded').splitlines()[0]
         image = identity.get('input',{}).get('image.bzImage','not recorded')

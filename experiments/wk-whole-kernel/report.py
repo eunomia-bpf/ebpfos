@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Reports only: join M2 idiom candidates and derive current-batch closures."""
 from collections import Counter, defaultdict, deque
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -85,7 +86,7 @@ def refresh_failure_diagnostics(run, rows):
         for record in evidence: stream.write(json.dumps(record, sort_keys=True)+'\n')
 
 
-def recover_auxiliary(run, rows, inventory):
+def recover_auxiliary(run, rows, inventory, refresh=True):
     """Read auxiliary verdicts from raw outputs of the original runner format."""
     original = {r['function'] for r in rows}
     auxiliary = {}
@@ -93,27 +94,33 @@ def recover_auxiliary(run, rows, inventory):
         for record in inventory:
             if record['function'] in original: continue
             index = int(record['id']); data = raw.read(f'{index}.json.gz')
-            if data is None: continue
+            if data is None:
+                if record.get('native_entry'):
+                    from native_dependencies import native_rows
+                    auxiliary.update(native_rows([record]))
+                continue
             row = json.loads(gzip.decompress(data))
             row.update(admitted=False, verification='not_loaded' if row['compiled'] else 'not_compiled')
             auxiliary[index] = row
-    for path in sorted((run/'kvm').glob('*.tar.gz')):
-        with tarfile.open(path) as archive:
-            for member in archive:
-                name = member.name.removeprefix('./')
-                if not member.isfile() or not name.endswith('.json'): continue
-                index = int(name.removesuffix('.json'))
-                if index not in auxiliary: continue
-                measured = json.load(archive.extractfile(member)); row = auxiliary[index]
-                row.update(measured)
-                row['verification'] = 'load_unparsed'
+    # The publisher reparses complete numeric triplets for originals and
+    # auxiliaries together; intermediate capacity-attempt names are not IDs.
     values = list(auxiliary.values())
-    refresh_failure_diagnostics(run, values)
+    if refresh: refresh_failure_diagnostics(run, values)
     return values
 
 
 def idioms():
+    # Diagnostic labels are reporting inputs, not disposable historical raw.
+    tables = sorted((HERE/'idiom-candidates').glob('*.csv'))
+    if tables:
+        labels = {}
+        for table in tables:
+            with table.open() as stream:
+                labels.update((row['function'], tuple(json.loads(row['idioms'])))
+                              for row in csv.DictReader(stream))
+        return labels
     archive = ROOT/'results/m2-closure-census-20261006.tar.gz'
+    if not archive.exists(): return {}
     with tarfile.open(archive) as stream:
         data = json.load(stream.extractfile('m2-closure-census-20261006/census.json'))
     return {r['function']: tuple(sorted(r['idioms'])) for r in data['functions']}
@@ -530,8 +537,10 @@ def failure_clusters(rows, auxiliary=()):
     clusters = []
     callee_lanes = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
     for normalized, members in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0])):
-        breakdown = Counter(tuple(r['idiom_candidates'] if 'idiom_candidates' in r
-            else candidates.get(r['function'], ())) for r in members)
+        breakdown = Counter((r.get('idiom_annotation_status',
+            'available' if 'idiom_candidates' in r or r['function'] in candidates else 'unavailable'),
+            tuple(r['idiom_candidates'] if 'idiom_candidates' in r
+                  else candidates.get(r['function'], ()))) for r in members)
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
         lane = owner(normalized,[])
         if normalized == 'dependency not compiled':
@@ -539,12 +548,13 @@ def failure_clusters(rows, auxiliary=()):
             lane = '/'.join(n for n in ['P','U','V','SC'] if n in lanes)+' (callees)'
         clusters.append(dict(cause=normalized, functions=len(members), owner=lane,
             examples=sorted(r['function'] for r in members)[:3],
-            idiom_breakdown=[dict(idioms=list(i),functions=n) for i,n in breakdown.most_common()],
+            idiom_breakdown=[dict(annotation_status=status,idioms=list(i),functions=n)
+                            for (status,i),n in breakdown.most_common()],
             diagnostic_breakdown=[dict(message=m,functions=n) for m,n in diagnostics.most_common()]))
     return clusters
 
 
-def page_clusters(clusters):
+def page_clusters(clusters, max_rows=20):
     required=[]
     absent=[]
     for match, empty in [
@@ -557,7 +567,7 @@ def page_clusters(clusters):
         found=next((c for c in clusters if match(c)),None)
         if found is not None: required.append(found)
         else: absent.append(empty)
-    selected=required+[c for c in clusters if c not in required][:20-len(required)-len(absent)]
+    selected=required+[c for c in clusters if c not in required][:max_rows-len(required)-len(absent)]
     # Keep the full normalized-cause ranking's order, including any mandatory
     # row selected below the page cutoff. Breakdowns remain in summary.json.gz.
     # Explicit zero display rows document resolved mandatory categories without
@@ -585,7 +595,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if (run/'summary.json.gz').exists():
         with gzip.open(run/'summary.json.gz','rt') as stream: prior_report = json.load(stream)
     candidates = idioms(); graph = {r['function']: r for r in inventory}
-    if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
+    if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory, refresh=False)
     refresh_failure_diagnostics(run, [*rows, *auxiliary])
     refresh_preparation_failures(run, [*rows, *auxiliary])
     enrich_compiler_failures(run, [*rows, *auxiliary])
@@ -598,6 +608,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
     for row in rows:
         row['idiom_candidates'] = list(candidates.get(row['function'], ()))
+        row['idiom_annotation_status'] = 'available' if row['function'] in candidates else 'unavailable'
         row['closure_complete'] = row['function'] in complete
         row.setdefault('own_body_verdict', 'not_compiled' if not row['compiled'] else 'not_checked')
         row['own_body_admitted'] = row['admitted']
@@ -607,6 +618,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters, blocking_callees=dependencies,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
+    summary['idiom_annotation_coverage'] = dict(Counter(r['idiom_annotation_status'] for r in rows))
     from busybox_coverage import measure as measure_busybox, trace_names, line as busybox_line
     trace = ROOT/'experiments/m2-busybox-set/canonical-executed.tsv'
     if trace.exists():
@@ -614,6 +626,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         summary['busybox']['trace'] = str(trace.relative_to(ROOT))
     summary['native_dependencies'] = dict(
         entries=sorted({r['native_entry'] for r in inventory if r.get('native_entry')}),
+        caller_functions=sum(bool(r.get('native_callees')) for r in inventory),
+        original_callers=sum(bool(graph[r['function']].get('native_callees')) for r in rows),
+        own_body_admitted_callers=sum(r['admitted'] and bool(graph[r['function']].get('native_callees')) for r in rows),
+        closure_complete_callers=sum(r['function'] in complete and bool(graph[r['function']].get('native_callees')) for r in rows),
         caller_edges=sum(len(set(filter(None, r.get('native_callees', '').split(','))))
                          for r in inventory),
         accounting='compiler-marked kfunc calls satisfy dependencies; native bodies are not eBPF admissions')
@@ -736,7 +752,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
         header += 'Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.\n\n'
     header += '| Normalized cause | Functions | Owner |\n|---|---:|---|\n'
-    for c in page_clusters(clusters):
+    for c in page_clusters(clusters, max_rows=12):
         label = c['cause'].replace('|','/').replace('\n',' ')
         if label.startswith('assembly: '): label = 'inline assembly: '+label.removeprefix('assembly: ')
         elif label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'

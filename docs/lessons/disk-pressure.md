@@ -232,3 +232,24 @@ directories only on creation/rename, retain files published before installing
 their watch, and stop further deletion on activity-queue overflow. Failed
 controls and the real collection are compressed under
 `results/wk-cache-gc-20261013/`; eighty final controls pass.
+
+## Retired raw was still a batch input, 2026-10-13
+
+WK `212637` finished 148 KVM batches and eight individual missing-record
+retries, then reporting failed because the historical
+`results/m2-closure-census-20261006.tar.gz` was absent. The watcher started
+three unnecessary fresh preparations, which also found the historical
+assembly census/ELF archives absent. Published historical counts did not
+replace the source annotations or original ELF still consumed by these tools.
+
+The [completed run analysis/CSV](../history/wk-runs/wk-20261012T212637Z.md)
+retains that interruption and the saved-log recovery. Recompute only the
+read-only idiom diagnostic from canonical IR; retain compact diagnostic CSV
+parts on the PVC. Distinguish unavailable annotations from observed empty
+sets. A report-only resume reparses the existing KVM triplets and audits them,
+without recompiling bodies or issuing more loads; post-KVM failures queue
+that recovery instead of another full batch. Native auxiliary declarations
+must survive recovery even though they have no compiled row files. Retain
+compiler-consumed historical input separately from disposable experiment raw;
+missing original machine bytes remain an input blocker, never substituted
+bytes or an admission claim.

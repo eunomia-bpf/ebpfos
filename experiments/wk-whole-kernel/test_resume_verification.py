@@ -75,5 +75,55 @@ class ResumeVerification(unittest.TestCase):
             self.assertEqual(sorted(ids), [1, 2])
 
 
+class ReportOnlyRecovery(unittest.TestCase):
+    def test_saved_report_cannot_compile_or_load(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            for name, data in [('identity.json.gz', json.dumps({'source_key':'frozen'})),
+                               ('functions.tsv.gz', 'id\tfunction\n1\tf\n'),
+                               ('per-function.jsonl.gz', json.dumps({'id':1,'function':'f'})+'\n')]:
+                (raw/name).write_bytes(gzip.compress(data.encode()))
+            args = argparse.Namespace(resume_report=raw, watch=False, publish=False)
+            with patch('report.publish') as publish, patch.object(run,'audit_results') as audit, \
+                 patch.object(run,'compile_all',side_effect=AssertionError('unexpected compile')), \
+                 patch.object(run,'verify_all',side_effect=AssertionError('unexpected KVM')):
+                self.assertEqual(run.resume_report(args),'frozen')
+                audit.assert_called_once_with(raw)
+                self.assertEqual(publish.call_args.args[1],[{'id':1,'function':'f'}])
+
+
+class NativeAuxiliaryRecovery(unittest.TestCase):
+    def test_native_declaration_has_no_compiled_row_file(self):
+        from report import recover_auxiliary
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            (raw/'rows').mkdir()
+            auxiliary = recover_auxiliary(raw, [],
+                [dict(id='7',function='apic_alias',native_entry='__SCT__apic_call_read')],
+                refresh=False)
+        self.assertEqual(len(auxiliary),1)
+        self.assertFalse(auxiliary[0]['compiled'])
+        self.assertFalse(auxiliary[0]['admitted'])
+        self.assertEqual(auxiliary[0]['own_body_verdict'],'native')
+
+
+class PreparationInputRecovery(unittest.TestCase):
+    def test_missing_historical_inputs_stop_before_allocating_a_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = argparse.Namespace(compiler_snapshot=None)
+            with patch.object(run,'ROOT',root), patch.object(run,'CANONICAL',root/'canonical'), \
+                 patch.object(run,'configure_image'), \
+                 patch.object(run,'source_key',side_effect=AssertionError('new run key allocated')), \
+                 patch.object(run,'build_all',side_effect=AssertionError('unexpected build')):
+                with self.assertRaises(run.PreparationInputsMissing) as raised:
+                    run.run_once(args)
+                self.assertEqual(len(raised.exception.paths),3)
+                self.assertFalse((root/'results').exists())
+                for path in raised.exception.paths:
+                    path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(b'restored input')
+                run.require_preparation_inputs()
+
+
 if __name__ == '__main__':
     unittest.main()

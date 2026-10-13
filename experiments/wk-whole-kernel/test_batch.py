@@ -1000,10 +1000,13 @@ processed 12 insns (limit 1000000)
         self.assertEqual(rows,before)
         self.assertEqual(cluster['functions'],3)
         self.assertEqual(cluster['idiom_breakdown'],[
-            dict(idioms=[],functions=2),dict(idioms=['lock','per_cpu'],functions=1)])
+            dict(annotation_status='available',idioms=['lock','per_cpu'],functions=1),
+            dict(annotation_status='available',idioms=[],functions=1),
+            dict(annotation_status='unavailable',idioms=[],functions=1)])
         # Already annotated reports and admitted-only rows need no archive.
         rows[0]['idiom_candidates']=['lock','per_cpu']
         rows[2]['idiom_candidates']=[]
+        rows[2]['idiom_annotation_status']='unavailable'
         with patch.object(report,'idioms',side_effect=AssertionError('unnecessary census read')):
             self.assertEqual(report.failure_clusters(rows),[cluster])
             self.assertEqual(report.failure_clusters([

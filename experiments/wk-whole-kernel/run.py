@@ -1062,12 +1062,29 @@ def audit_results(run):
         raise RuntimeError('saved compiler/KVM result audit: '+text[-2000:])
 
 
+class PreparationInputsMissing(FileNotFoundError):
+    def __init__(self, paths):
+        self.paths = paths
+        super().__init__('required assembly preparation inputs absent: '+', '.join(map(str,paths)))
+
+
+def require_preparation_inputs():
+    paths = [ROOT/'results/p-asm-attribution-20261007.tar.gz',
+             ROOT/'results/p-asm-files-20261007.tar.gz',
+             CANONICAL/'assembly-source-objects.tar.gz']
+    missing = [path for path in paths if not path.is_file()]
+    if missing: raise PreparationInputsMissing(missing)
+
+
 def run_once(args):
     global FROZEN_STAGES, CACHE
     FROZEN_STAGES = None
     configure_image(args)
     snapshot = getattr(args,'compiler_snapshot',None)
     reuse_snapshot = reuse_prepared_snapshot(snapshot, getattr(args,'compare_stock',None))
+    # Aged historical raw is still consumed by assembly preparation. Check
+    # before allocating another run/build or spending a compiler build phase.
+    if not reuse_snapshot: require_preparation_inputs()
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
@@ -1418,6 +1435,29 @@ def resume_verification(args):
     return identity['source_key']
 
 
+def resume_report(args):
+    """Finish saved KVM work without rebuilding inputs or issuing new loads."""
+    run = args.resume_report.resolve()
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+        inventory = list(csv.DictReader(stream, delimiter='\t'))
+    with gzip.open(run/'per-function.jsonl.gz', 'rt') as stream:
+        rows = [json.loads(line) for line in stream]
+    from report import publish
+    publish(run, rows, inventory, 0)
+    audit_results(run)
+    if args.watch or args.publish: publish_status(run)
+    print(f'completed saved-log report/audit {run}; no new compiler or KVM calls', flush=True)
+    if args.watch:
+        # No new cache lease/clock belongs to saved-log recovery. The queued
+        # image boundary consumes only the completed run's path and audit.
+        from types import SimpleNamespace
+        from kernel_transition import refresh
+        refresh(args, SimpleNamespace(ROOT=ROOT, HERE=HERE, CANONICAL=CANONICAL,
+                                      CACHE=SimpleNamespace(run=run)))
+    return identity['source_key']
+
+
 def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
@@ -1433,15 +1473,18 @@ def main():
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
     p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
     p.add_argument('--resume-verification', type=Path, help='recover completed KVM loads and retry results lost by interrupted serial transport')
+    p.add_argument('--resume-report', type=Path, help='report and audit saved completed KVM work; no compilation or new loads')
     args = p.parse_args()
     if args.jobs < 1 or args.batch_size < 1 or (args.load_jobs is not None and args.load_jobs < 1):
         p.error('positive jobs, load jobs and batch size required')
     if args.compare_stock:
-        if not args.kernel_build or args.limit or args.resume or args.resume_verification:
+        if not args.kernel_build or args.limit or args.resume or args.resume_verification or args.resume_report:
             p.error('--compare-stock requires a fresh complete --kernel-build run')
         args.compare_stock = args.compare_stock.resolve()
         args.compiler_snapshot = args.compare_stock
     os.chdir(ROOT)
+    if args.resume_report and args.limit:
+        p.error('--resume-report requires a whole-image run')
     # A failed alternate-image attempt must wait on that image's source key,
     # rather than treating configure_image inside run_once as a new change.
     configure_image(args)
@@ -1449,8 +1492,10 @@ def main():
         # A whole-image preparation crash must not kill the compiler-change
         # watcher. Keep its diagnostics and retry when the owner changes code.
         key = source_key()
+        missing_inputs = []
         try:
-            key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            key = resume_report(args) if args.resume_report else resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            args.resume_report = None
             if args.compare_stock:
                 # The paired arm freezes one compiler. Subsequent L1 watch
                 # rounds must adopt compiler fixes rather than freeze forever.
@@ -1460,26 +1505,35 @@ def main():
                 from single_pass_benchmark import pending
                 pending(args, sys.modules[__name__])
         except Exception as error:
+            if isinstance(error,PreparationInputsMissing): missing_inputs = error.paths
             if CACHE is not None:
                 failed_run = CACHE.run
                 packed(failed_run/'batch-failure.json.gz',json.dumps(dict(
                     failure=dict(type=type(error).__name__,message=str(error)),complete=False)).encode())
                 CACHE.close(False); CACHE = None
+                # per-function is written only after all planned KVM batches
+                # join. A report/audit failure must preserve that work rather
+                # than starting another expensive full image on a source edit.
+                if (failed_run/'per-function.jsonl.gz').is_file():
+                    args.resume_report = failed_run
                 from evidence import publish
                 try: publish(ROOT/'results',[failed_run])
                 except RuntimeError as publication:
                     print(f'analysis/CSV publication failed; raw retained: {publication}',flush=True)
             if not args.watch: raise
-            print(f'batch failed; diagnostics retained: {error}', flush=True)
+            print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
+                   else f'batch failed; diagnostics retained: {error}'), flush=True)
         args.resume = None
         args.resume_verification = None
         if not args.watch: break
-        print('watching for compiler changes', flush=True)
-        while source_key() == key: time.sleep(30)
+        print('watching for required input restoration' if missing_inputs else 'watching for compiler changes', flush=True)
+        while (any(not path.is_file() for path in missing_inputs) if missing_inputs
+               else source_key() == key): time.sleep(30)
         # Reload pass wiring and orchestration changes as well as C++ sources.
         argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
         if args.limit: argv.extend(['--limit', str(args.limit)])
         if args.publish: argv.append('--publish')
+        if args.resume_report: argv.extend(['--resume-report', str(args.resume_report)])
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
         if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
         if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])
