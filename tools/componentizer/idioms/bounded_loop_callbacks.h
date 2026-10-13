@@ -5,6 +5,10 @@
 #include "buffer_size_contracts.h"
 #include "scalar_packet_layout.h"
 #include "periodic_read_loops.h"
+#include "numeric_address_uses.h"
+#include "checked_read_body.h"
+#include "checked_pointer_reads.h"
+#include "read_loads.h"
 #include "writer_argument_contracts.h"
 #include "finite_memory_loop_iterators.h"
 #include "../whole_kernel/btf_function_names.h"
@@ -20,6 +24,58 @@ namespace ebpfos {
 // A synchronous helper invocation completes the ordinary source call. The
 // count is a proved source bound, never a compiler allowance for partial work.
 struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
+  // A reconstructed read address carries bits only. It can cross an
+  // independently checked step when every use ends at an existing reader
+  // whose untrusted argument and actual body remain verifier-checked.
+  static bool checkedAddressReads(llvm::Value &root) {
+    using namespace llvm;
+    SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+    while(!pending.empty()) {
+      auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return false;
+      for(Use &use:value->uses()) {
+        auto *user=use.getUser();
+        if(isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+        if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+          if(&use!=&gep->getOperandUse(0))return false;
+          pending.push_back(gep);continue;
+        }
+        if(isa<BitCastInst>(user) || isa<FreezeInst>(user) ||
+            isa<PHINode>(user) || isa<SelectInst>(user)) {
+          pending.push_back(cast<Instruction>(user));continue;
+        }
+        auto *call=dyn_cast<CallInst>(user);
+        if(!call || !call->isArgOperand(&use) || call->getArgOperandNo(&use)!=0 ||
+            call->hasOperandBundles() || call->isMustTailCall() ||
+            !call->getCalledFunction() ||
+            call->getFunctionType()!=call->getCalledFunction()->getFunctionType() ||
+            !checkedReadBody(*call->getCalledFunction()))return false;
+      }
+    }
+    return true;
+  }
+  // Integer offsets remain numeric in a function that also carries address
+  // words. Close each value's origins instead of excluding the whole body;
+  // memory loads, opaque calls and pointer/address arguments grant no codec.
+  static bool numericInteger(llvm::Value &root) {
+    using namespace llvm;
+    SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+    while(!pending.empty()) {
+      auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+      if(!value->getType()->isIntegerTy())return false;
+      if(isa<ConstantInt>(value))continue;
+      if(auto *argument=dyn_cast<Argument>(value)) {
+        for(StringRef role:{"ebpfos.address.word","ebpfos.address.value","ebpfos.read.graph"})
+          if(argument->getParent()->getAttributes().hasParamAttr(argument->getArgNo(),role))return false;
+        continue;
+      }
+      auto *instruction=dyn_cast<Instruction>(value);
+      if(!instruction || !numericAddressOperation(*instruction))return false;
+      if(auto *call=dyn_cast<IntrinsicInst>(instruction))append_range(pending,call->args());
+      else append_range(pending,instruction->operand_values());
+    }
+    return true;
+  }
   static bool branching(llvm::Loop &loop) {
     unsigned choices = 0;
     for (llvm::BasicBlock *block : loop.blocks())
@@ -147,32 +203,29 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
       builder.CreateRet(result); ret->eraseFromParent();
     }
     DenseMap<Value *,returning_steps::IntegerCodec> integerCodecs;
-    bool numericStorage=true;
-    for (Instruction &inst:instructions(source))
-      if (isa<PtrToIntInst>(inst) || isa<IntToPtrInst>(inst))numericStorage=false;
-    for (Argument &argument:source.args())
-      if (argument.getType()->isIntegerTy() &&
-          (source.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.address.value") ||
-           source.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.read.graph")))numericStorage=false;
-    for (Instruction &inst:instructions(source))if (auto *phi=dyn_cast<PHINode>(&inst);
-        numericStorage && phi && phi->getType()->isIntegerTy() && phi->getType()->getIntegerBitWidth()<=64) {
-      auto *recurrence=dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(phi));
-      if (!recurrence || !recurrence->isAffine() ||
-          !isa<SCEVConstant>(recurrence->getStart()) ||
-          !isa<SCEVConstant>(recurrence->getStepRecurrence(evolution)))continue;
-      auto range=evolution.getUnsignedRange(recurrence);
+    for (Instruction &inst:instructions(source)) {
+      if(!inst.getType()->isIntegerTy() || inst.getType()->getIntegerBitWidth()>64 ||
+          !numericInteger(inst))continue;
+      auto range=evolution.getUnsignedRange(evolution.getSCEV(&inst));
       if (range.isEmptySet() || range.isFullSet() || range.isWrappedSet())continue;
       APInt low=range.getUnsignedMin(),size=range.getUnsignedMax()-low+1;
-      // A power-of-two interval has an exact representation: encode v-low
-      // in log2(size) bits and decode by adding low. This never changes a
-      // source value. Non-power-of-two or full-width intervals stay unchanged.
-      if (!size.isPowerOf2())continue;
-      unsigned bits=size.logBase2();
-      if (!bits || bits>=phi->getType()->getIntegerBitWidth())continue;
-      integerCodecs[values.lookup(phi)]={bits,low};
+      // Use a containing bit interval, rounding upwards, never a source cap.
+      // Every legal v-low fits, so decoding reconstructs v exactly. Unused
+      // physical codes supply no source/allocation fact: the verifier checks
+      // the entire decoded interval. Keep full-width/wrapping envelopes out.
+      unsigned bits=size.ceilLogBase2();
+      unsigned width=inst.getType()->getIntegerBitWidth();
+      if (!bits || bits>=width || APInt::getLowBitsSet(width,bits).ugt(
+          APInt::getMaxValue(width)-low))continue;
+      integerCodecs[values.lookup(&inst)]={bits,low};
       errs()<<"loop_integer_storage "<<source.getName()<<" bits="<<bits<<" base="<<low<<'\n';
     }
-    auto plan = returning_steps::cut(*step, *step->getArg(source.arg_size()),2,0,1,&integerCodecs);
+    SmallPtrSet<Value *,32> readAddresses;
+    for(Instruction &inst:instructions(source))
+      if(inst.getType()->isPointerTy() && loadedReadAddress(inst) && checkedAddressReads(inst))
+        readAddresses.insert(values.lookup(&inst));
+    auto plan = returning_steps::cut(*step, *step->getArg(source.arg_size()),2,0,1,
+        &integerCodecs,&readAddresses);
     // Leave room for the wrapper and caller's stack. This is a selection
     // heuristic; the stock verifier still checks the actual combined stack.
     unsigned slots = plan.slots + source.arg_size();
@@ -217,10 +270,14 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     bool scalarState = llvm::all_of(plan.fields, [](Type *type) {
       return type->isIntegerTy() && type->getIntegerBitWidth() <= 64;
     });
-    // Integer spellings of addresses must not become scalar record cells at
-    // an independent entry. Keep those bodies in the caller's typed context.
+    // Real pointer observations retain the caller's typed context. A full
+    // width reconstruction used only by existing checked readers remains
+    // non-dereferenceable bits; it grants no pointer cell or pointee authority.
     for (Instruction &inst : instructions(source))
-      if (isa<PtrToIntInst>(inst) || isa<IntToPtrInst>(inst)) scalarState = false;
+      if (isa<PtrToIntInst>(inst)) scalarState=false;
+      else if(auto *pointer=dyn_cast<IntToPtrInst>(&inst))
+        if(!pointer->getOperand(0)->getType()->isIntegerTy(64) ||
+            !checkedAddressReads(*pointer))scalarState=false;
     for (Argument &argument : source.args())
       if (argument.getType()->isIntegerTy() &&
           (source.getAttributes().hasParamAttr(argument.getArgNo(), "ebpfos.address.value") ||
@@ -387,6 +444,21 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     }
     bool changed = !iterators.areAllPreserved();
     for (auto [function, maximum] : plans) {
+      // The early address ABI can expose the original read graph before the
+      // later type pass outlines it. Reuse that same graph proof and ordinary
+      // checked readers before deciding whether private state is scalar.
+      SmallPtrSet<LoadInst *,32> selectedReads;
+      for(Instruction &inst:instructions(*function))
+        if(auto *pointer=dyn_cast<IntToPtrInst>(&inst);pointer &&
+            pointer->getOperand(0)->getType()->isIntegerTy(64) &&
+            !pointer->getAddressSpace()) {
+          SmallVector<LoadInst *,8> reads;
+          if(chainReads(*pointer,*function,reads,true))
+            selectedReads.insert(reads.begin(),reads.end());
+        }
+      if(outlineReadLoads(module,selectedReads)) {
+        changed=true;functions.invalidate(*function,PreservedAnalyses::none());
+      }
       changed |= lower(*function, maximum, functions.getResult<ScalarEvolutionAnalysis>(*function));
       functions.invalidate(*function, PreservedAnalyses::none());
     }

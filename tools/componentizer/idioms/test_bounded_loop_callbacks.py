@@ -230,5 +230,46 @@ __attribute__((noinline)) word address_state(volatile word *p) {
     assert '@address_state.bounded.step(' not in (args.out/'address-state-after.ll').read_text()
     print('address_bearing_state_kept_in_caller=1 errors=0')
 
+    (args.out/'read-state.c').write_text(r"""
+typedef unsigned long long word;
+extern void observe(void *);
+__attribute__((noinline)) word read_bits(volatile word *out,const word *address) {
+ const volatile word *p=(const volatile word *)address[0];
+ for(unsigned i=0;i<10000;++i)*out+=p[i&7];return *out;
+}
+__attribute__((noinline)) word write_bits(const word *address) {
+ volatile word *p=(volatile word *)address[0];
+ for(unsigned i=0;i<10000;++i)*p+=i;return *p;
+}
+__attribute__((noinline)) word escape_bits(const word *address) {
+ void *p=(void *)address[0];for(unsigned i=0;i<10000;++i)observe(p);return 0;
+}
+__attribute__((noinline)) word narrow_bits(volatile word *out,const word *address) {
+ const volatile word *p=(const volatile word *)(word)(unsigned)address[0];
+ for(unsigned i=0;i<10000;++i)*out+=*p;return *out;
+}
+__attribute__((noinline)) word atomic_bits(volatile word *out,const word *address) {
+ const volatile word *p=(const volatile word *)__atomic_load_n(address,0);
+ for(unsigned i=0;i<10000;++i)*out+=*p;return *out;
+}
+__attribute__((noinline)) word incoming_pointer(volatile word *out,const volatile word *address) {
+ const volatile word *p=address+1;
+ for(unsigned i=0;i<10000;++i)*out+=*p;return *out;
+}
+""")
+    run(['clang-18','-O2','-g','-fno-unroll-loops','-emit-llvm','-c',
+         args.out/'read-state.c','-o',args.out/'read-state.bc'])
+    result=run(['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-bounded-loop-callbacks,verify','-S',args.out/'read-state.bc',
+        '-o',args.out/'read-state-after.ll'])
+    text=(args.out/'read-state-after.ll').read_text()
+    assert '@read_bits.bounded.step(' in text
+    for name in ('write_bits','escape_bits','atomic_bits'):
+        assert '@'+name+'.bounded.step(' not in text,name
+    assert '@narrow_bits.bounded.step(' in text  # Source mask preserves bits, not authority.
+    incoming=next(line for line in text.splitlines() if line.startswith('define ') and '@incoming_pointer.bounded.step(' in line)
+    assert incoming.count('ptr ') == 3  # Original typed inputs stay separate from private state.
+    print('checked_read_bit_state=2 retained_typed_inputs=1 excluded_write_escape_atomic=3 errors=0')
+
 
 if __name__=='__main__':main()

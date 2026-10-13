@@ -337,6 +337,7 @@ bounded-loop family matches560 complete records, including NULL exits, timeout
 boundaries and chunk remainders. Inspect actual saved field types before another
 guest: a closed read graph alone still leaves pointer spills contextual. Raw
 `results/v-private-integer-state-20261013/` retains every earlier failure.
+The merged U/V build preserves the four measured ELFs and reader ELF exactly.
 ## Allocator ordinary effects, 2026-10-13
 
 The [numeric-iterator source rule/CSV](../../experiments/u-imports/numeric-effect-loops-20261013.md)

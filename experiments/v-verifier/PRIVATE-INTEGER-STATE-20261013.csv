@@ -1,0 +1,80 @@
+kind,phase,subject,result,rc,count,detail,evidence
+scoped_KVM,entry-offset,115118,rejected,-22,5,"R3 unbounded memory access, make sure to bounds check any such access | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')",records.json
+scoped_KVM,entry-offset,15118,rejected,-22,5,"R3 unbounded memory access, make sure to bounds check any such access | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')",records.json
+scoped_KVM,entry-offset,15117,rejected,-22,5,"R3 unbounded memory access, make sure to bounds check any such access | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e646e6f74')",records.json
+scoped_KVM,entry-offset,15103,rejected,-22,5,"R3 unbounded memory access, make sure to bounds check any such access | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f77656967687465645f6f72')",records.json
+scoped_KVM,entry-offset,15102,rejected,-22,5,"R3 unbounded memory access, make sure to bounds check any such access | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f77656967687465645f786f72')",records.json
+scoped_KVM,containing-integer-codec,215118,rejected,-28,1000001,BPF program is too large. Processed 1000001 insn,layout-records.json
+scoped_KVM,containing-integer-codec,25118,rejected,-28,1000001,BPF program is too large. Processed 1000001 insn,layout-records.json
+scoped_KVM,containing-integer-codec,25117,rejected,-28,1000001,BPF program is too large. Processed 1000001 insn,layout-records.json
+scoped_KVM,containing-integer-codec,25103,rejected,-28,1000001,138: (5d) if r9 != r6 goto pc+63 BPF program is too large. Processed 1000001 insn,layout-records.json
+scoped_KVM,containing-integer-codec,25102,rejected,-28,1000001,138: (5d) if r9 != r6 goto pc+63 BPF program is too large. Processed 1000001 insn,layout-records.json
+scoped_KVM,reader-use-proof-only,35118,rejected,-28,1000001,BPF program is too large. Processed 1000001 insn,independent-records.json
+scoped_KVM,reader-use-proof-only,35117,rejected,-28,1000001,BPF program is too large. Processed 1000001 insn,independent-records.json
+scoped_KVM,reader-use-proof-only,35103,rejected,-28,1000001,138: (5d) if r9 != r6 goto pc+63 BPF program is too large. Processed 1000001 insn,independent-records.json
+scoped_KVM,reader-use-proof-only,35102,rejected,-28,1000001,138: (5d) if r9 != r6 goto pc+63 BPF program is too large. Processed 1000001 insn,independent-records.json
+scoped_KVM,loaded-read-bit-state,55118,admitted,0,301,original + step + reader independently checked,bits-records.json
+checked_body,loaded-read-bit-state,55118,__wk_btf_5f5f6269746d61705f616e64,,,,bits-records.json
+checked_body,loaded-read-bit-state,55118,__wk_btf_5f5f6269746d61705f616e642e626f756e6465642e73746570,,,,bits-records.json
+checked_body,loaded-read-bit-state,55118,__wk_btf_5f5f656270666f735f726561645f36345f6138,,,,bits-records.json
+scoped_KVM,loaded-read-bit-state,55117,admitted,0,299,original + step + reader independently checked,bits-records.json
+checked_body,loaded-read-bit-state,55117,__wk_btf_5f5f6269746d61705f616e646e6f74,,,,bits-records.json
+checked_body,loaded-read-bit-state,55117,__wk_btf_5f5f6269746d61705f616e646e6f742e626f756e6465642e73746570,,,,bits-records.json
+checked_body,loaded-read-bit-state,55117,__wk_btf_5f5f656270666f735f726561645f36345f6138,,,,bits-records.json
+scoped_KVM,loaded-read-bit-state,55103,admitted,0,342,original + step + reader independently checked,bits-records.json
+checked_body,loaded-read-bit-state,55103,__wk_btf_5f5f6269746d61705f77656967687465645f6f72,,,,bits-records.json
+checked_body,loaded-read-bit-state,55103,__wk_btf_5f5f6269746d61705f77656967687465645f6f722e626f756e6465642e73746570,,,,bits-records.json
+checked_body,loaded-read-bit-state,55103,__wk_btf_5f5f656270666f735f726561645f36345f6138,,,,bits-records.json
+scoped_KVM,loaded-read-bit-state,55102,admitted,0,342,original + step + reader independently checked,bits-records.json
+checked_body,loaded-read-bit-state,55102,__wk_btf_5f5f6269746d61705f77656967687465645f786f72,,,,bits-records.json
+checked_body,loaded-read-bit-state,55102,__wk_btf_5f5f6269746d61705f77656967687465645f786f722e626f756e6465642e73746570,,,,bits-records.json
+checked_body,loaded-read-bit-state,55102,__wk_btf_5f5f656270666f735f726561645f36345f6138,,,,bits-records.json
+scoped_KVM,invalid-caller,65118,rejected,-22,5,"invalid access to map value, value_size=1 off=0 size=536870912 | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')",call-control-records.json
+scoped_KVM,invalid-caller,75118,rejected,-22,5,arg#0 is expected to be non-NULL | Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64'),call-control-records.json
+differential,final reader family,koperation_reader_fold,match,,2048,0 differences; 1808 distinct results; source output write and completion count; separate native Linux,reader-differential-bits/comparison.json.gz
+differential,bounded source family,bounded_poll + bounded_chunks,match,,560,0 differences; complete Input records; final ELF identical to executed ELF,differential/bpf-records.gz
+host_diagnostic,final,existing callback family,pass,,,108 calls + 2 NULL; nested 4; branching 256; source-bound and address-state controls,sources-and-preparation-final.tar.gz/host-final-pass.log
+host_diagnostic,final,loaded address origins and uses,pass,,6,"2 bit-reader cases + typed inputs; writes, escapes and atomics remain contextual",sources-and-preparation-final.tar.gz/host-final-pass.log
+containing_WK,pending,next run containing this rule,not_measured,,,WK alone owns full-image counts,
+remaining_stop,unchanged,VMA real callbacks151/152,rejected,,12,scalar parent/child reload before rotate,experiments/v-verifier/VMA-REAL-CALLERS-20261013.csv
+artifact,retained,loop-counts-read-qualification.so,3a792e50a144f953143422e1b5d78140985cebe4784f2a8a8045b6bdd87f070c,,,,compiler-final.tar.gz
+artifact,retained,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,,,,compiler-final.tar.gz
+artifact,retained,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,,,,compiler-final.tar.gz
+artifact,retained,tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e,,,,compiler-final.tar.gz
+artifact,retained,loop-counts-numeric.so,328b2efa1a01e04a0d74d4e3c1e6a679463d3f527bef94b0c0d14917662cb3a9,,,,compiler-final.tar.gz
+artifact,retained,types.so,913b2cc7538e14a88a5ce0a2402bfa5bfa53b10b956173b76bfdb1609e8a2626,,,,compiler-final.tar.gz
+artifact,retained,memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6,,,,compiler-final.tar.gz
+artifact,retained,loop-counts-early-read.so,a8c6b73d0e53149ad2708be91c0227600193e2c9210ad52b56cf4f00807db377,,,,compiler-final.tar.gz
+artifact,retained,returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b,,,,compiler-final.tar.gz
+artifact,retained,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,,,,compiler-final.tar.gz
+artifact,retained,fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e,,,,compiler-final.tar.gz
+artifact,retained,kop-bindings.so,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569,,,,compiler-final.tar.gz
+artifact,retained,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,,,,compiler-final.tar.gz
+artifact,retained,loop-counts.so,2ff06702e3019540e13c244ab26b5a23060acc5d4544255abbfbf0aebffacad4,,,,compiler-final.tar.gz
+artifact,retained,cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce,,,,compiler-final.tar.gz
+artifact,retained,arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725,,,,compiler-final.tar.gz
+artifact,retained,subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a,,,,compiler-final.tar.gz
+artifact,retained,offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c,,,,compiler-final.tar.gz
+artifact,retained,abi.so,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c,,,,compiler-final.tar.gz
+artifact,retained,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,,,,compiler-final.tar.gz
+artifact,retained,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,,,,compiler-final.tar.gz
+artifact,retained,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,,,,compiler-final.tar.gz
+artifact,retained,assembly.so,967c04c44ba4291bc787b687d6f5658bc012f95b44a450d57ce790576875d77a,,,,compiler-final.tar.gz
+artifact,retained,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,,,,compiler-final.tar.gz
+artifact,retained,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,,,,compiler-final.tar.gz
+artifact,retained,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,,,,compiler-final.tar.gz
+artifact,retained,driver,042dbe3a14866d7db9c409dbf600217bd063471aa5231ef7ad255c8fe0401a4f,,,,compiler-final.tar.gz
+artifact,retained,loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,,,,compiler-final.tar.gz
+artifact,retained,result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,,,,compiler-final.tar.gz
+final_ELF,loaded,__bitmap_and,9ae62eeceec341ea69b0fd75ca7147296f9059cb3a677a1e5e9a9166c4b27392,,,,load-objects/55118.o.gz
+final_ELF,loaded,__bitmap_andnot,62e174d980d72b52530aeb813f4169c4d4cef9951e138c50a7595814c1995bfe,,,,load-objects/55117.o.gz
+final_ELF,loaded,__bitmap_weighted_or,1f87bbaf790130e0f13c242930e38feffe3b0ec62b6278b1d4404f50f5fd58f7,,,,load-objects/55103.o.gz
+final_ELF,loaded,__bitmap_weighted_xor,9161ae1a1bbf392f99ded51abcfb273cbfd847d8fe9f2fde80a1f4efafb992dc,,,,load-objects/55102.o.gz
+image,KVM,l1,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,,,,artifact-hashes.json.gz
+image,KVM,native,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,,,artifact-hashes.json.gz
+merged_build,U/V integration,__bitmap_and,ELF identical to measured,,,,merged-equality.json.gz
+merged_build,U/V integration,__bitmap_andnot,ELF identical to measured,,,,merged-equality.json.gz
+merged_build,U/V integration,__bitmap_weighted_or,ELF identical to measured,,,,merged-equality.json.gz
+merged_build,U/V integration,__bitmap_weighted_xor,ELF identical to measured,,,,merged-equality.json.gz
+merged_build,U/V integration,reader family,ELF identical to measured,,,,merged-equality.json.gz
+artifact,actually loaded/executed compiler,loop-counts-bits-verified.so,f61638f32409a8daa7752ffcbe2e7d8a7873be802bcb5900b2caf235de3a1a13,,,,compiler-final.tar.gz

@@ -314,6 +314,9 @@ int main(int argc, char **argv) {
       auto *global = new GlobalVariable(*m, storage, false, GlobalValue::InternalLinkage,
           ConstantAggregateZero::get(storage), "__wk_arg_" + std::to_string(arg.getArgNo()));
       global->setAlignment(Align(8));
+      // Independent diagnostic buffers must not inherit the offset of a
+      // preceding large output. Keep each supplied extent in its own map.
+      global->setSection(".bss.wkarg" + std::to_string(arg.getArgNo()));
       args.push_back(builder.CreatePointerCast(global, type));
     } else if (type->isIntegerTy()) {
       // Constant arguments can specialize or erase the measurement call

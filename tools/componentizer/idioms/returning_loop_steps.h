@@ -46,7 +46,8 @@ inline bool localCallUse(llvm::CallBase &call, llvm::Value &allocation) {
 inline Plan cut(llvm::Function &function, llvm::Argument &record,
                 unsigned reserved = 2, unsigned phaseSlot = 0,
                 unsigned resultSlot = 1,
-                const llvm::DenseMap<llvm::Value *,IntegerCodec> *integerCodecs=nullptr) {
+                const llvm::DenseMap<llvm::Value *,IntegerCodec> *integerCodecs=nullptr,
+                const llvm::SmallPtrSetImpl<llvm::Value *> *readAddresses=nullptr) {
   using namespace llvm;
   Plan plan;
   auto refuse = [&](StringRef why) { plan.error = why.str(); return plan; };
@@ -252,16 +253,34 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
     });
   };
   collect(true);
-  for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
   DenseMap<AllocaInst *,IntegerCodec> spillCodecs;
+  SmallPtrSet<AllocaInst *,32> addressSpills;
+  auto spill=[&](Instruction *inst) {
+    IntegerCodec codec;
+    bool address=readAddresses && readAddresses->contains(inst);
+    if(integerCodecs)codec=integerCodecs->lookup(inst);
+    // Nested-header demotion can introduce another saved copy of a decoded
+    // value. Its private storage uses the same exact encode/decode pair.
+    if(!codec.bits)if(auto *load=dyn_cast<LoadInst>(inst))
+      if(auto *allocation=dyn_cast<AllocaInst>(load->getPointerOperand()))
+        codec=spillCodecs.lookup(allocation);
+    if(auto *load=dyn_cast<LoadInst>(inst))
+      if(auto *allocation=dyn_cast<AllocaInst>(load->getPointerOperand()))
+        address|=addressSpills.contains(allocation);
+    auto *allocation=DemoteRegToStack(*inst,false,anchor);
+    if(codec.bits)spillCodecs[allocation]=codec;
+    if(address)addressSpills.insert(allocation);
+  };
+  for (Instruction *inst : values) spill(inst);
   for (PHINode *phi : phis) {
     IntegerCodec codec;
     if (integerCodecs)codec=integerCodecs->lookup(phi);
     auto *allocation=DemotePHIToStack(phi, anchor);
     if (codec.bits)spillCodecs[allocation]=codec;
+    if(readAddresses && readAddresses->contains(phi))addressSpills.insert(allocation);
   }
   collect(false); // Includes loads introduced when nested-header PHIs were demoted.
-  for (Instruction *inst : values) DemoteRegToStack(*inst, false, anchor);
+  for (Instruction *inst : values) spill(inst);
   // Demotion can split a critical latch edge. Cut after its PHI stores,
   // using the current CFG rather than the old predecessor's terminator.
   DominatorTree demotedDominance(function);
@@ -303,18 +322,26 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
   for (unsigned i = 0; i < spills.size(); ++i) {
     AllocaInst *allocation = spills[i];
     Type *type = allocation->getAllocatedType();
-    plan.fields.push_back(type);
-    // Preserve pointer values as pointers. Scalarizing a typed pointer here
-    // would discard the verifier's provenance and lifetime obligation.
+    bool address=addressSpills.contains(allocation);
+    plan.fields.push_back(address ? builder.getInt64Ty() : type);
+    // Preserve typed pointer values and their lifetime obligations. Only a
+    // caller-proved loaded read-address representation uses a full-width bit
+    // cell; its reconstruction must feed the existing checked readers.
     SmallVector<Instruction *, 16> uses;
     for (User *user : allocation->users()) uses.push_back(cast<Instruction>(user));
     for (Instruction *use : uses) {
       if (auto *load = dyn_cast<LoadInst>(use)) {
+        if(address) {
+          IRBuilder<> at(load);
+          auto *bits=at.CreateLoad(at.getInt64Ty(),fields[reserved+i]);
+          load->replaceAllUsesWith(at.CreateIntToPtr(bits,type));
+          load->eraseFromParent();continue;
+        }
         load->setOperand(0, fields[reserved + i]);
         if (auto codec=spillCodecs.lookup(allocation);codec.bits) {
           // Decode only compiler-private state. Every valid resume has the
           // source-proved value; arbitrary incoming bits still decode to the
-          // complete supported interval instead of gaining a value fact.
+          // complete containing bit interval instead of gaining a value fact.
           SmallVector<Use *,8> users;
           for (Use &operand:load->uses())users.push_back(&operand);
           IRBuilder<> at(load->getNextNode());
@@ -330,6 +357,10 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       }
       else {
         auto *store=cast<StoreInst>(use);store->setOperand(1, fields[reserved + i]);
+        if(address) {
+          IRBuilder<> at(store);
+          store->setOperand(0,at.CreatePtrToInt(store->getValueOperand(),at.getInt64Ty()));
+        }
         if (auto codec=spillCodecs.lookup(allocation);codec.bits) {
           IRBuilder<> at(store);
           Value *encoded=at.CreateSub(store->getValueOperand(),ConstantInt::get(type,codec.base));

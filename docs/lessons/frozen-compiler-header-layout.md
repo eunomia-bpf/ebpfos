@@ -593,3 +593,12 @@ The completed baseline/candidate receipts and actual restored artifacts are
 compressed in `results/v-console-regression-20261013/`; final measured ELFs
 match rebuilt outputs. This repairs a tool lifetime failure, not a verifier
 rejection, and does not require another whole-image build.
+
+The [private integer-state repair/CSV](../../experiments/v-verifier/PRIVATE-INTEGER-STATE-20261013.md)
+initially overlays a shared header containing another lane's uncommitted include
+onto an archived tree; the missing relative header stops compilation. The final
+frozen candidate removes only those foreign additions in its private snapshot
+and tests the owned patch. Live shared additions remain intact. After U commits them, the merged build
+retains all four loaded ELFs and the executed reader ELF exactly.
+The failed build and complete selected source/tool snapshots stay compressed
+in `results/v-private-integer-state-20261013/`.

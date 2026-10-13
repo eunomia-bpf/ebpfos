@@ -386,3 +386,12 @@ instructions remain identical and none executes; no additional differential is
 needed for this measurement-only layout change. Raw:
 `results/v-bitmap-entry-layout-20261013/`. Separate caller construction failures,
 independent original success and later helper/closure failures in the counts.
+
+The [private integer-state scoped check/CSV](../../experiments/v-verifier/PRIVATE-INTEGER-STATE-20261013.md)
+recurs after early argument packing: the16-byte packet follows a536MB diagnostic
+output in the same map. Its BTF extent and allocated size agree; its constant
+offset exceeds the unchanged limit. Separate each private diagnostic buffer
+into its own data section, retaining every required byte and source contract.
+The first five loads stop at the entry call, before the bitmap callback can be
+assessed. Keep those raw failures beside the repeated scoped check rather than
+crediting a later compiler rule for an earlier measurement-layout change.

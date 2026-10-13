@@ -1,5 +1,22 @@
 /* A decoded scalar KOperation read retains its independently checked extent. */
 typedef unsigned long word;
+#ifdef KOP_CALLBACK_READERS
+// The existing reader family also covers source-bounded private state with
+// optional read addresses and a separately checked scalar output.
+__attribute__((noinline)) word koperation_reader_fold(word *out,
+    const word *left, const word *right, word count, word seed)
+{
+    if (!out) return 7;
+    word value = seed;
+    unsigned i = 0;
+    for (; i < 4097 && i < count; ++i) {
+        if (left && (seed & 1)) value += left[i & 1] ^ i;
+        if (right && (seed & 2)) value ^= right[i & 1] + i;
+    }
+    *out = value;
+    return value ^ i;
+}
+#endif
 #ifdef KOP_REQUIRED_BYTE_READER
 typedef unsigned char input_element;
 #elif defined(KOP_OPTIONAL_BYTE_READER)
@@ -22,7 +39,13 @@ __attribute__((noinline)) word koperation_scalar_read(input_element *pointer)
 }
 __attribute__((noinline)) word koperation_read_control(word first, word second)
 {
-#ifdef KOP_READER_NULL_INPUT
+#ifdef KOP_CALLBACK_READERS
+    word left[2] = {first * 0x9e3779b97f4a7c15UL, second};
+    word right[2] = {second ^ 0xa5a55a5aUL, first};
+    word output = first;
+    word result = koperation_reader_fold(&output, left, right, second & 8191, first);
+    return result ^ (output * 37);
+#elif defined(KOP_READER_NULL_INPUT)
     return koperation_scalar_read(0) ^ first ^ second;
 #elif defined(KOP_READER_SHORT_INPUT)
     static unsigned char short_input[7];
