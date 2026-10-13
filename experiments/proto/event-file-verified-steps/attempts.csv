@@ -1,0 +1,3 @@
+attempt,stage,native_rc,compiled_rc,raw
+preflight,one recursive canonical extraction,unrun,unrun,results/proto-event-file-20261013-preflight
+01,first build and separate native/JIT KVM pass,0,0,results/proto-event-file-20261013-01

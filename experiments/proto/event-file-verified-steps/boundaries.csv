@@ -1,0 +1,4 @@
+phase,latch,header,native_taken_backedges,jit_pending_returns,raw
+1,__find_event_file.bb.10,__find_event_file.bb.1,1361,1361,results/proto-event-file-20261013-01
+2,strcmp.bb.3.i3,strcmp.bb.1.i1,61324,61324,results/proto-event-file-20261013-01
+3,strcmp.bb.3.i,strcmp.bb.1.i,34877,34877,results/proto-event-file-20261013-01

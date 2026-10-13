@@ -1,0 +1,4 @@
+quantum,load_rc,rejection,instructions,jit_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_group,cases,reads,pending,errors,raw
+0,-22,infinite loop detected at insn 51,0,0,48,0,0,163,1000000,16,16,0,0,0,0,0,0,results/proto-event-file-20261013-01
+1,0,,334,1823,360,39,3,469,1000000,38,38,1,0,159,202943,97562,0,results/proto-event-file-20261013-01
+16,0,,397,2108,360,39,3,532,1000000,46,46,1,1,159,202943,6066,0,results/proto-event-file-20261013-01

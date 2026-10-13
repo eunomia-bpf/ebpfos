@@ -1117,3 +1117,18 @@ summaries, idle close/inspection/reopen totals 510/1,740/6,620 ns for 8/32/128
 binding records. No repeated question, carried-state refinement, memory-copy
 work, product change or full run. Diagnostic field adapters leave live lifetime,
 ordering, typed authority and compiled re-entry open; no WK admission gain.
+
+PX2's [event-file lookup prototype](../experiments/proto/event-file-verified-steps/README.md)
+uses canonical `__find_event_file`, an unmeasured 838-path loop blocker in
+completed WK `084455Z`. Both actual string helpers inline; the unchanged
+three-edge split admits at 469/532 processed instructions with a 360-byte
+record. All 318 separate-native/JIT comparisons preserve 405,886 ordered
+reads, input fields and first-match pointer, zero errors; 159 original calls
+match the model. Native traces independently count 1,361 list, 61,324 event
+and 34,877 system backedges, matching single-step phases. The README gives U
+exact latches, saved state and resumption; selector precedence/NULL exits,
+event-before-system reads and positive exit before the next link are preserved.
+First builds/guests pass. No state refinement, bound cap, new KOperation,
+product edit, full run or admission gain; live typing/lifetime/locking and
+compiled re-entry remain open. The distinct parameter-name `parameq` question
+is in progress under `experiments/proto/parameter-name-verified-steps/`.
