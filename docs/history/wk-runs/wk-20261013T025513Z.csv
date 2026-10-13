@@ -5,3 +5,12 @@ incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
 source assembly preparation,assembly alias,47,census functions,assembly-report.json.gz
 source assembly preparation,lifted,46,census functions,assembly-report.json.gz
 source assembly preparation,unavailable,27,census functions,assembly-report.json.gz
+prepared source inventory,originals,20965,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,auxiliary,637,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,inventory,21602,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,compiler_marked_native_edges,1162,edges,prepared-inventory-checkpoint.json.gz
+prepared source inventory,compiler_marked_native_callers,762,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,compiler_marked_native_original_callers,717,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,native_declarations,29,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,native_original_declarations,14,functions,prepared-inventory-checkpoint.json.gz
+prepared source inventory,used_native_functions,27,functions,prepared-inventory-checkpoint.json.gz
