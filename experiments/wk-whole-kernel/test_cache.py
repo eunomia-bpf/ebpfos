@@ -37,8 +37,9 @@ class Caching(unittest.TestCase):
         for path in files: path.write_bytes(b'original linker dependency')
         scripts = self.root/'scripts'; scripts.mkdir()
         assembly = self.root/'experiments/p-asm-files'; assembly.mkdir(parents=True)
-        for name in ('prepare-batch.py', 'rebind-objects.cpp'):
+        for name in ('prepare-batch.py', 'rebind-objects.cpp', 'image_input.py'):
             (assembly/name).write_bytes(b'fixed assembly preparation input')
+        catalog=assembly/'canonical-catalog.csv';catalog.write_bytes(b'original linker dependency');files.append(catalog)
         with patch.object(run, 'ROOT', self.root), patch.object(run, 'TOOLS', tools), \
              patch.object(run, 'HERE', scripts), patch.object(run, 'digest', return_value='fixed canonical input'):
             original = run.source_key()

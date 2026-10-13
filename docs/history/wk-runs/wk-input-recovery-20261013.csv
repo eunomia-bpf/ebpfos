@@ -1,0 +1,15 @@
+scope,metric,value,unit,raw_source
+host input recovery,KVM_loads,0,recorded observation,recovery.json.gz
+host input recovery,catalog_csv_bytes,88977,bytes,recovery.json.gz
+host input recovery,compressed_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,recorded observation,recovery.json.gz
+host input recovery,elf_bytes,15047632,bytes,recovery.json.gz
+host input recovery,elf_sha256,6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4,recorded observation,recovery.json.gz
+host input recovery,functions,497,recorded observation,recovery.json.gz
+host input recovery,matched_source_functions,66,recorded observation,recovery.json.gz
+host input recovery,per_function_compiles,0,recorded observation,recovery.json.gz
+host input recovery,restored_source_objects,29,recorded observation,recovery.json.gz
+host input recovery,source_candidates,139,recorded observation,recovery.json.gz
+host input recovery,tests_passed,47,recorded observation,recovery.json.gz
+host input recovery,unsized_source_entry,ftrace_ops_list_func,recorded observation,recovery.json.gz
+host input recovery,catalog_rows_with_true_candidate_flags,69,rows,catalog.json.gz
+host input recovery,XZ_payload_offset,17059,bytes,canonical image read in memory

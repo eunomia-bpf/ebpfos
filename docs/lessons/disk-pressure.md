@@ -253,3 +253,16 @@ must survive recovery even though they have no compiled row files. Retain
 compiler-consumed historical input separately from disposable experiment raw;
 missing original machine bytes remain an input blocker, never substituted
 bytes or an admission claim.
+
+The [input recovery/CSV](../history/wk-runs/wk-input-recovery-20261013.md)
+subsequently recovers all 497 consumed census records and 139 candidates from
+the already committed data extracts. The ELF was not lost: the canonical
+boot image's XZ payload decompresses in memory to the exact recorded
+`6fd788c71982` ELF, 15,047,632 bytes. Reading the larger neighboring build
+images found no match; the original census had used an extracted boot payload.
+Read that payload directly without a disk copy, and retain consumed metadata
+as a committed CSV. The unchanged C++ rebind checks 29 restored source objects
+and reports 66 matched functions. An unsized source row remains unsized;
+secondary historical candidate flags are not new matches. This repair creates
+no replacement bodies or new verifier verdicts. The sole controller can now
+continue on its already selected image; no canonical input changed.

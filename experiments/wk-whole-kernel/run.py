@@ -151,8 +151,10 @@ def source_key():
     # Assembly input preparation is outside this directory. Its retained
     # source objects restore relocation/constant metadata lost by stripped
     # extents; changed preparation must reach the next image snapshot.
-    for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp')]:
+    for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp','image_input.py')]:
         h.update(p.read_bytes())
+    catalog = ROOT/'experiments/p-asm-files/canonical-catalog.csv'
+    if catalog.is_file(): h.update(catalog.read_bytes())
     assembly_objects=CANONICAL/'assembly-source-objects.tar.gz'
     if assembly_objects.exists():h.update(digest(assembly_objects).encode())
     for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
@@ -1069,9 +1071,11 @@ class PreparationInputsMissing(FileNotFoundError):
 
 
 def require_preparation_inputs():
-    paths = [ROOT/'results/p-asm-attribution-20261007.tar.gz',
-             ROOT/'results/p-asm-files-20261007.tar.gz',
-             CANONICAL/'assembly-source-objects.tar.gz']
+    paths = [CANONICAL/'assembly-source-objects.tar.gz']
+    if not (ROOT/'results/p-asm-files-20261007.tar.gz').is_file():
+        paths.append(CANONICAL/'image.bzImage')
+    if not (ROOT/'results/p-asm-attribution-20261007.tar.gz').is_file():
+        paths.append(ROOT/'experiments/p-asm-files/canonical-catalog.csv')
     missing = [path for path in paths if not path.is_file()]
     if missing: raise PreparationInputsMissing(missing)
 
@@ -1173,10 +1177,13 @@ def run_once(args):
             '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
         if rc: raise RuntimeError(text)
         assembly_source = prepare_native_set(build, run, CANONICAL/'linked-ir.bc')
-        # The persistent vmlinux differs from the canonical build. P's existing
-        # archive retains that build's original ELF; stream it to LLVM in memory.
-        with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
-            original_image = archive.extractfile('p-asm-files-20261007/image.elf').read()
+        # The persistent vmlinux differs from the canonical build. Read the
+        # original ELF from its archive or the byte-identical canonical boot
+        # payload, and stream it to LLVM without writing another image.
+        sys.path.insert(0, str(ROOT/'experiments/p-asm-files'))
+        from image_input import read_original_elf
+        original_image = read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
+                                           'p-asm-files-20261007/image.elf', CANONICAL/'image.bzImage')
         assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
             EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
@@ -1187,7 +1194,8 @@ def run_once(args):
             {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
             assembly_env, timeout=1800, input_bytes=original_image)
         packed(run/'assembly-inputs.json.gz', json.dumps(dict(
-            original_elf_archive='results/p-asm-files-20261007.tar.gz',
+            original_elf_input=('results/p-asm-files-20261007.tar.gz' if
+                (ROOT/'results/p-asm-files-20261007.tar.gz').is_file() else str(CANONICAL/'image.bzImage')),
             elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
         del original_image
         if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
