@@ -120,3 +120,22 @@ claim, and executing inputs cannot defer. The existing registered-only API and
 held journal-retention checks still pass. These are layout-independent scalar
 inputs; captured object layouts, arbitrary queues/producers and reclamation
 still require the existing complete holder/closure obligations.
+
+## Deferred registered inputs span a fresh layout epoch, October 13
+
+The [layout handoff integration](../../experiments/rt-component-runtime/registered-handoff-analysis.md)
+reserves an accepted scalar input in the old registered version before closing
+admission. That pending holder blocks both drain and migration. Only its bound
+pre-execution deferral releases the old target; the full waiting input then
+survives generated copying, cancellation, partial registration rollback and
+publication in both layout directions. Fresh registered dispatch selects the
+new target with a new shared claimant/execution ticket. The old owner cannot
+complete it, and the old program closes before new-version source execution.
+Actual return precedes one completion; another completion refuses unchanged.
+
+The first passing pairs ran the new cycles after the 128-request BusyBox workload
+ended. Extending the producer to 130 requests and acknowledging the last two
+only after their cycles makes the workload synchronization explicit. Both final
+native/eBPF pairs pass. A waiting scalar input acquires no old-object authority;
+this check supplies no rule for dropping captured object references or unknown
+producer lifetimes. Product boundary APIs are unchanged.

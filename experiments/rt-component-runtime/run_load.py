@@ -5,7 +5,10 @@ from pathlib import Path
 from run_minmax import ROOT,HERE,CANONICAL,command,packed,restore_compiler,retained_blob,retained_work_members
 from run_pcpu import guest_launch
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');p.add_argument('--data-arrivals',action='store_true');p.add_argument('--unsafe-data-end',action='store_true');p.add_argument('--program-retention',action='store_true');p.add_argument('--unsafe-retention',action='store_true');p.add_argument('--registered-entry',action='store_true');p.add_argument('--unsafe-registered-entry',action='store_true');p.add_argument('--registered-arrivals',action='store_true');p.add_argument('--unsafe-registered-arrivals',action='store_true');p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/p-native-source-prototypes-20261013/image');p.add_argument('--libbpf',type=Path,default=ROOT/'.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--references',action='store_true');p.add_argument('--effects',action='store_true');p.add_argument('--layout',action='store_true');p.add_argument('--vm',action='store_true');p.add_argument('--arrivals',action='store_true');p.add_argument('--storage',action='store_true');p.add_argument('--storage-unpinned',action='store_true');p.add_argument('--data-arrivals',action='store_true');p.add_argument('--unsafe-data-end',action='store_true');p.add_argument('--program-retention',action='store_true');p.add_argument('--unsafe-retention',action='store_true');p.add_argument('--registered-entry',action='store_true');p.add_argument('--unsafe-registered-entry',action='store_true');p.add_argument('--registered-arrivals',action='store_true');p.add_argument('--registered-handoff',action='store_true');p.add_argument('--unsafe-registered-arrivals',action='store_true');p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/p-native-source-prototypes-20261013/image');p.add_argument('--libbpf',type=Path,default=ROOT/'.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a');a=p.parse_args()
+ if a.registered_handoff:
+  if a.unsafe_registered_arrivals or a.unsafe_registered_entry or a.unsafe_retention:p.error("handoff runs complete positive lifecycle controls")
+  a.registered_arrivals=True
  if a.unsafe_registered_arrivals:a.registered_arrivals=True
  if a.registered_arrivals:a.registered_entry=True
  if a.unsafe_registered_entry:a.registered_entry=True
@@ -36,6 +39,7 @@ def main():
   if a.effects:extra += [ROOT/'runtime/compiled'/n for n in ('program_effects.h','program_effects.c','effects.h','effects.c','execution_effects.c')]
   if a.layout:extra += [ROOT/'runtime/compiled'/n for n in ('program_migration.h','program_migration.c','migration.h','migration.c')]+[HERE/'layout_schema.c',HERE/'pcpu_native.c']+[ROOT/'tools/componentizer/migrate'/n for n in ('typed_migration.cpp','value_layout.h')]
   if a.registered_entry:extra += [ROOT/'runtime/compiled'/n for n in ('registered_entry.c','registered_entry.h','registered_entry_writer.h')]
+  if a.registered_handoff:extra.append(HERE/'registered_handoff.h')
   if a.registered_arrivals:extra += [ROOT/'runtime/compiled'/n for n in ('registered_arrival.c','registered_arrival.h','arrival.c','arrival.h','arrival_writer.h')]
   if a.unsafe_registered_arrivals:extra.append(HERE/'registered_arrival_legacy.c')
   if a.unsafe_registered_entry:extra.append(HERE/'registered_entry_legacy.c')
@@ -58,6 +62,7 @@ def main():
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build.resolve()/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
    EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
   common=['clang-18','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',ROOT/'kernel/tools/include/uapi']
+  if a.registered_handoff:common.append('-DRT_REGISTERED_HANDOFF')
   if a.registered_arrivals:common.append('-DRT_REGISTERED_ARRIVALS')
   if a.unsafe_registered_arrivals:common.append('-DRT_UNSAFE_REGISTERED_ARRIVALS')
   if a.registered_entry:common += ['-DRT_REGISTERED_ENTRY','-DEBPFOS_TEST_REGISTERED_ENTRY_HOLD','-DRT_REFERENCE_HOLD_DELAY']
@@ -133,8 +138,12 @@ def main():
   if a.layout:
    command(out,[*common,'-c',HERE/'pcpu_native.c','-o',work/'oracle.o'],'native-layout-oracle');native += [work/'oracle.o',work/'v2-native.o']
    for variant in (1,2):(work/f'contract{variant}.bin').write_bytes(gzip.decompress(retained_blob(prepared,f'contract-v{variant}-min.bin.gz')))
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_DATA_ARRIVALS'] if a.data_arrivals else []),*(['-DRT_REFERENCE_UNSAFE_DATA_END'] if a.unsafe_data_end else []),*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REGISTERED_ARRIVALS'] if a.registered_arrivals else []),*(['-DRT_UNSAFE_REGISTERED_ARRIVALS'] if a.unsafe_registered_arrivals else []),*(['-DRT_REGISTERED_ENTRY'] if a.registered_entry else []),*(['-DRT_UNSAFE_REGISTERED_ENTRY'] if a.unsafe_registered_entry else []),*(['-DRT_PROGRAM_RETENTION'] if a.program_retention else []),*(['-DRT_PROGRAM_UNSAFE_RETENTION'] if a.unsafe_retention else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
-  (work/'workload').write_bytes(gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz')))
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*(['-DRT_REFERENCE_DATA_ARRIVALS'] if a.data_arrivals else []),*(['-DRT_REFERENCE_UNSAFE_DATA_END'] if a.unsafe_data_end else []),*(['-DRT_REFERENCE_STORAGE'] if a.storage else []),*(['-DRT_REFERENCE_UNPINNED'] if a.storage_unpinned else []),*(['-DRT_REFERENCE_ARRIVALS'] if a.arrivals else []),*(['-DRT_REFERENCE_EFFECTS'] if a.effects else []),*(['-DRT_REFERENCE_LAYOUT'] if a.layout else []),*(['-DRT_REGISTERED_ARRIVALS'] if a.registered_arrivals else []),*(['-DRT_REGISTERED_HANDOFF'] if a.registered_handoff else []),*(['-DRT_UNSAFE_REGISTERED_ARRIVALS'] if a.unsafe_registered_arrivals else []),*(['-DRT_REGISTERED_ENTRY'] if a.registered_entry else []),*(['-DRT_UNSAFE_REGISTERED_ENTRY'] if a.unsafe_registered_entry else []),*(['-DRT_PROGRAM_RETENTION'] if a.program_retention else []),*(['-DRT_PROGRAM_UNSAFE_RETENTION'] if a.unsafe_retention else []),*(['-DRT_REFERENCE_VM'] if a.vm else []),'-I',HERE,*includes,HERE/('reference_control.cpp' if a.references else 'load_control.cpp'),*native,work/'v1-native.o',library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  workload=gzip.decompress(retained_blob(ROOT/'results/rt-busybox-pcpu-20261012-03','workload.gz'))
+  if a.registered_handoff:
+   workload=workload.replace(b'"$i" -le 128',b'"$i" -le 130')
+   packed(out/'handoff-workload.gz',workload)
+  (work/'workload').write_bytes(workload)
   image=a.kernel_build.resolve()/'arch/x86/boot/bzImage'
   scope='Compiled C reference publication/removal; real held allocator entry; shared private owned state; bootstrap ELF/BTF preparation; no live Linux route.' if a.references else 'Compiled C program load/close; bootstrap ELF/BTF preparation; independent private allocator program instances; no live route.'
   if a.effects:scope='Compiled C loaded-reference/effect publication, rollback and removal; real held allocator entry; private owned state and two typed runtime exports; bootstrap ELF/BTF preparation; no live Linux route.'
@@ -143,7 +152,7 @@ def main():
   if a.arrivals:scope+=' Accepted layout-independent scalar operations remain in stable records until bound dispatch; no source continuation transfer.'
   if a.storage:scope+=' Runtime-owned map reference preserves completed accounting after all component programs and bootstrap map descriptors close; compatible absent-domain activation.'
   if a.data_arrivals:scope+=' Object-bound acceptance and complete execution/arrival inspection protect data removal through absent-code intervals.'
-  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),registered_arrivals=a.registered_arrivals,unsafe_registered_arrivals=a.unsafe_registered_arrivals,registered_entry=a.registered_entry,unsafe_registered_entry=a.unsafe_registered_entry,program_retention=a.program_retention,unsafe_retention=a.unsafe_retention,references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,data_arrivals=a.data_arrivals,unsafe_data_end=a.unsafe_data_end,scope=scope),indent=2).encode())
+  packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),compiler=record['compiler'],stages=record['lowering_stages'],libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),registered_handoff=a.registered_handoff,registered_arrivals=a.registered_arrivals,unsafe_registered_arrivals=a.unsafe_registered_arrivals,registered_entry=a.registered_entry,unsafe_registered_entry=a.unsafe_registered_entry,program_retention=a.program_retention,unsafe_retention=a.unsafe_retention,references=a.references,effects=a.effects,layout=a.layout,vm=a.vm,arrivals=a.arrivals,storage=a.storage,storage_unpinned=a.storage_unpinned,data_arrivals=a.data_arrivals,unsafe_data_end=a.unsafe_data_end,scope=scope),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v if v else ""}.o':work/f'component{v if v else ""}.o' for v in variants}}
@@ -165,6 +174,7 @@ def main():
   if a.data_arrivals:comparisons+=('data-scan.csv','data-verdict.csv')
   if a.registered_entry:comparisons+=('registered.csv','registered-verdict.csv')
   if a.registered_arrivals:comparisons+=("registered-inputs.csv","registered-input-verdict.csv")
+  if a.registered_handoff:comparisons+=("registered-handoff.csv","registered-handoff-verdict.csv")
   if a.unsafe_registered_arrivals:comparisons=("registered.csv","registered-inputs.csv","registered-input-verdict.csv")
   if a.unsafe_registered_entry:comparisons=('registered.csv','registered-verdict.csv')
   if a.program_retention:comparisons+=('retention.csv','retention-verdict.csv')

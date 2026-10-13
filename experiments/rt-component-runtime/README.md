@@ -1081,3 +1081,22 @@ python3 experiments/rt-component-runtime/run_load.py --registered-arrivals --pro
 python3 experiments/rt-component-runtime/run_load.py --registered-entry --out results/RT-ENTRY-REGRESSION
 python3 experiments/rt-component-runtime/extract_registered_input.py --run results/RT-REGISTERED-INPUT --counterexample results/RT-SEPARATE-TICKETS --regression results/RT-REGISTERED-INPUT-JOURNAL --entry-regression results/RT-ENTRY-REGRESSION
 ```
+
+## Deferred registered inputs across a layout publication
+
+An accepted input first reserves the old export, returns to waiting before
+source execution, survives copy cancellation and registration rollback, then
+selects the new export after generated migration. Both layout directions run;
+the reverse also refuses an unsupported prefix. The old program closes while
+the input holds the new pending version, before its one source entry and bound
+completion. BusyBox requests 129/130 remain unacknowledged until those cycles
+finish. Separate native/eBPF KVM and held journal checks pass.
+[Analysis and 17 CSVs](registered-handoff-analysis.md) retain final, earlier
+post-workload and failed host-preparation evidence. The product APIs need no
+algorithm change. Live BusyBox entry binding remains zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_load.py --registered-handoff --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-LAYOUT-HANDOFF
+python3 experiments/rt-component-runtime/run_load.py --registered-handoff --program-retention --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a --out results/RT-LAYOUT-HANDOFF-JOURNAL
+python3 experiments/rt-component-runtime/extract_registered_handoff.py --run results/RT-LAYOUT-HANDOFF --regression results/RT-LAYOUT-HANDOFF-JOURNAL
+```

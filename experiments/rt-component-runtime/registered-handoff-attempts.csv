@@ -1,0 +1,3 @@
+run,scope,error
+rt-registered-layout-handoff-20261013-02,host preparation; no KVM execution,RuntimeError: build-link: clang++-18: error: no such file or directory: '/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a'
+rt-registered-layout-handoff-20261013-03,host preparation; no KVM execution,RuntimeError: build-link: clang++-18: error: no such file or directory: '/workspaces/repository/.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a'

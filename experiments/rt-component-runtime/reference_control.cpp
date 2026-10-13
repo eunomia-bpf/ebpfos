@@ -884,6 +884,9 @@ int main(int argc,char **argv)
    std::ofstream("/ack")<<iteration;
   }
  }
+#ifdef RT_REGISTERED_HANDOFF
+#include "registered_handoff.h"
+#endif
 #ifdef RT_REFERENCE_DATA_ARRIVALS
  /* Source has returned, but its client has not completed the claimed input.
   * The execution holder can end while the accepted-operation holder remains. */
