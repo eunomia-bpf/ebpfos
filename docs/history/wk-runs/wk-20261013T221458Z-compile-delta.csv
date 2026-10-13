@@ -1,0 +1,4 @@
+function,current_id,change,previous_compiled,current_compiled,previous_cause,producer_or_triage_lane,current_codegen_rc,current_log_sha256,previous_own_body_admitted,previous_closure_complete,attribution,current_admission
+acpi_ds_init_aml_walk,16485,gained compilation,False,True,codegen: unsupported argument ABI,V,0,cfa3d8dad3f88acc22778e9e1b7f2c97941c775dcab7f3bffe58b70e733d6ef4,False,False,compiler context changed; no isolated causal commit,pending KVM
+init_header,14707,gained compilation,False,True,codegen: unsupported argument ABI,V,0,7247bdb16bfaf3bab5e6859f6018d89d5c3d20810993a51f0db0ac4176f6fdec,False,False,compiler context changed; no isolated causal commit,pending KVM
+sha256_finup_2x_sequential,15422,gained compilation,False,True,codegen: unsupported argument ABI,V,0,7f3db4ab412c04a669c46e832f665131b8e340fad5fb5fba340f092231254b76,False,False,compiler context changed; no isolated causal commit,pending KVM
