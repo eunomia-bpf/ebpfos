@@ -4,6 +4,16 @@ An offline compiler/admission cache can save substantial repeated work, but must
 
 ## What happened
 
+The [October 13 same-image rerun readback/CSV](../history/wk-runs/wk-20261013T132940Z-input-context.md)
+retains identical canonical inputs and descriptor image, but the recorded
+loader changes along with six compiler artifacts. Its full-object verdict key
+and legacy lookups include the loader, so none of the preceding 17,250 load
+receipts match this loader context. Expected prior-load reuse is zero; actual
+current hits/misses remain pending. A same image alone cannot predict reuse.
+The host readback compares recorded identities and hashes the current saved
+loader, without compiling or loading an object, changing the key, or assigning
+a causal admission delta.
+
 The [hub controller/CSV](../history/wk-runs/wk-20261011T210138Z-hub-controller.md) exposes a retention boundary in a real host regression: the ordinary pruner's two completed manifests include any scope. Marking three small scopes whole-run complete deletes both older full manifests, even though hub checks cannot replace whole-image coverage. The controller therefore records scoped completion separately, outside that quota, and retains the latest two published scoped receipt sets. The same existing pruner then preserves both full manifests. Exact committed-source capture, real dependency hashes and full verifier recipes remain unchanged. The 250-test host log and before/after quota fixture are under `results/wk-20261011T210138Z/hub-board-baseline/`; no compiler/KVM is run by the fixture.
 
 The October 11 [image-preparation context repair/CSV](../history/wk-runs/wk-20261011T210138Z-preparation-context.md) finds the same over-invalidation in terminal image preparation and source/driver commands. A real `account_system_time` preparation with its compiled callee misses when only an unconsumed image or loader-library recipe field changes. Exact-current-context legacy migration then restores its complete 246,296-byte ELF and ten original logs in four arms; consumed BTF/LLVM/IR/membership changes still miss, and full-ELF verifier keys still include the actual image, BTF, loader and guest protocol. The 17-trial host control runs no compiler/KVM and supplies no whole-image speedup or admission. All 236 host tests pass. Initial failures expose stale test expectations after already-committed changes: L1 reporting uses KVM rather than stock labels, and `loop-counts` first reaches optimization, so cache-prefix tests must locate the actual earliest loaded stage instead of assuming refinement. Initial output and before/after sources remain under `results/wk-20261011T210138Z/preparation-context/`; an additional passing suite excludes another lane's uncommitted runner hunk. The live watcher adopts the repair at its next boundary.

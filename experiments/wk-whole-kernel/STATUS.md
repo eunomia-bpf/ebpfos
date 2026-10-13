@@ -16,7 +16,7 @@ Last completed run: compiled **18430/20,965**; own-body admitted **3185/20,965**
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `533673dfcfd0` KVM, limits unchanged. Own-body admission is named global-function success, including failed loads. Callees use real global bodies; compiler-kept static helpers are checked in caller context. Missing dependencies or checks stopped before a body remain unmeasured; no placeholders or entry execution. Compiler recipe `aa204a15a736`.
 
-Initial compile-cache population: 16637.2s before reporting/audit; load cache lookups (including recovery): 0 hits / 17250 misses. Cached logs receive the same named-body/closure audit.
+Initial compile-cache population: 16637.2s before reporting/audit; load cache lookups (including recovery): 0 hits / 17250 misses. Cached logs receive the same named-body/closure audit. Active rerun `132940Z` retains this image but changes the loader: content-keyed caching expects **0 of the prior 17,250 loads** to match. Current verdicts remain pending. [Input-context analysis/CSV](../../docs/history/wk-runs/wk-20261013T132940Z-input-context.md).
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
