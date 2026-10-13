@@ -74,3 +74,12 @@ abort diagnostics and the first real loader failure are kept.
 [Measurements](measurements.csv), [native](native.csv), [coverage](coverage.csv),
 [attempts](attempts.csv). Extraction uses `--raw results/proto-acpi-argument-20261013-02
 --prior results/proto-acpi-argument-20261013-01`.
+
+Publication created commit `94ac24206`, then its shared-index replacement
+failed with `EXDEV` because the temporary file was under `/tmp`. The canonical
+index remained unchanged. A same-filesystem retry installed only the owned
+paths and document hunks and verified all foreign entries unchanged before
+push. `publication.json.gz` retains the failure and correction; the existing
+[shared-checkout lesson](../../../docs/lessons/shared-checkout-commits.md)
+records this recurrence. No experiment was rerun and no duplicate prototype
+commit was created during the repair.

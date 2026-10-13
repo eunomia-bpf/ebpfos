@@ -19,6 +19,17 @@ For new report paths, `update-index --cacheinfo` also needs `--add`; the first
 attempt omits it and stops before committing or installing the shared index.
 `index-add-retry.json.gz` retains that failure and the correction.
 
+The [ACPI argument prototype](../../experiments/proto/acpi-argument-local-prefix-boundary/analysis.md)
+creates its verified commit in a private index, then fails to restore the
+shared index: `os.replace` from `/tmp` to `.git/index` returns `EXDEV`.
+The commit exists but the canonical index still has its pre-commit entries.
+While holding the shared index lock, a same-filesystem temporary index installs
+only the owned committed paths and document hunks, preserving every foreign
+entry. `results/proto-acpi-argument-20261013-02/publication.json.gz` records both
+attempts. Put replacement index files on the repository filesystem, inspect
+HEAD after a post-commit failure, and repair the index rather than creating
+a duplicate commit or resetting other lanes' staging.
+
 ## What happened
 
 WK's [October 12 shared publication repair/CSV](../history/wk-runs/wk-publication-batching-20261012.md)
