@@ -13,13 +13,19 @@
 namespace ebpfos {
 inline bool hasBufferSizeArguments(const BTF &image) {
   auto ids=image.find(BTF_KIND_STRUCT,"bpf_subprog_arg_info");
-  if(ids.size()!=1)return false;
-  auto *record=image.type(ids.front());bool size=false,address=false;
-  for(unsigned i=0;i<btf_vlen(record);++i) {
-    llvm::StringRef name=btf__name_by_offset(image.data,btf_members(record)[i].name_off);
-    size|=name=="mem_size_reg";address|=name=="user_address";
+  if(ids.empty())return false;
+  // Multiple retained verifier layouts need not be one nominal object.
+  // This is only a capability query: require the same feature in every
+  // candidate, without selecting or equating their BTF identities.
+  for(unsigned id:ids) {
+    auto *record=image.type(id);bool size=false,address=false;
+    for(unsigned i=0;i<btf_vlen(record);++i) {
+      llvm::StringRef name=btf__name_by_offset(image.data,btf_members(record)[i].name_off);
+      size|=name=="mem_size_reg";address|=name=="user_address";
+    }
+    if(!size || !address)return false;
   }
-  return size && address;
+  return true;
 }
 
 // Read the source ABI tags without the typed DINodeArray iterator: annotation

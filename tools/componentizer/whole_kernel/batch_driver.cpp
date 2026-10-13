@@ -119,6 +119,59 @@ int main(int argc, char **argv) {
     ebpfos::BTF image(imagePath);
     if(image.data && ebpfos::hasBufferSizeArguments(image)) {
       ebpfos::describeBufferSizeArguments(*m);
+      auto contractRecords=image.find(BTF_KIND_FUNC,Entry);
+      const btf_type *contractPrototype=contractRecords.size()==1 ?
+          image.type(image.type(contractRecords.front())->type) : nullptr;
+      if(contractPrototype && (!btf_is_func_proto(contractPrototype) ||
+          btf_vlen(contractPrototype)!=root->arg_size()))contractPrototype=nullptr;
+      // BTF recovery and closed user-address word lowering run later. The
+      // original native prototype can retain a user tag omitted by LLVM DI;
+      // supply its address bits now, never a kernel allocation. This grants
+      // no callee contract: the resulting call still passes normal checking.
+      for(Argument &argument:root->args())
+        if(argument.getType()->isPointerTy() &&
+            !argument.getType()->getPointerAddressSpace() &&
+            !argument.hasByValAttr() && !argument.hasStructRetAttr() &&
+            !argument.hasInAllocaAttr() && !argument.hasPreallocatedAttr()) {
+          bool user=ebpfos::userAddressType(ebpfos::scalarArgumentSource(argument));
+          unsigned id=contractPrototype ? image.strip(btf_params(contractPrototype)[argument.getArgNo()].type,false) : 0;
+          const auto *pointer=image.type(id);
+          if(pointer && btf_is_ptr(pointer)) {
+            id=pointer->type;bool tagged=false,valid=true;std::set<unsigned> seen;
+            while(id) {
+              if(!seen.insert(id).second){valid=false;break;}
+              const auto *type=image.type(id);if(!type){valid=false;break;}
+              if(btf_is_type_tag(type)) {
+                if(image.name(id)!="user"){valid=false;break;}
+                tagged=true;
+              } else if(!btf_is_typedef(type) && !btf_is_const(type) &&
+                  !btf_is_volatile(type) && !btf_is_restrict(type))break;
+              id=type->type;
+            }
+            user|=valid && tagged;
+          }
+          if(user)addressInputs.insert(&argument);
+        }
+      // Argument promotion can change the physical arity while dbg.value
+      // still identifies the original user-address parameter. Accept only
+      // an exact value/empty expression in this function's parameter scope.
+      auto sourceAddress=[&](DILocalVariable *variable,DIExpression *expression,Value *value) {
+        auto *argument=dyn_cast_or_null<Argument>(value);
+        if(argument && argument->getParent()==root && variable->getArg() &&
+            variable->getScope()==root->getSubprogram() && expression &&
+            expression->getElements().empty() && variable->getAnnotations().empty() &&
+            argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
+            !argument->hasByValAttr() && !argument->hasStructRetAttr() &&
+            !argument->hasInAllocaAttr() && !argument->hasPreallocatedAttr() &&
+            ebpfos::userAddressType(variable->getType()))addressInputs.insert(argument);
+      };
+      for(Instruction &instruction:instructions(root)) {
+        if(auto *value=dyn_cast<DbgValueInst>(&instruction);value && value->getNumVariableLocationOps()==1)
+          sourceAddress(value->getVariable(),value->getExpression(),value->getValue());
+        for(DPValue &value:instruction.getDbgValueRange())
+          if(value.isDbgValue() && value.getNumVariableLocationOps()==1)
+            sourceAddress(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0));
+      }
       auto inspect=[&](DILocalVariable *variable) {
         if(variable->getScope()!=root->getSubprogram() || !variable->getArg() ||
             variable->getArg()>root->arg_size() || variable->getAnnotations().empty())return;

@@ -52,6 +52,7 @@ __attribute__((noinline)) word user_value(
  return (word)address ^ (count > bound ? bound : count);
 }
 #endif
+#if !defined(BUFFER_USER_ADDRESS_ONLY) || !BUFFER_USER_ADDRESS_ONLY
 #if BUFFER_PACKED_SPAN
 word copy_fixed_width(void *, const void *, word);
 // The late pointers move ahead of the count in the physical five-slot ABI.
@@ -133,9 +134,19 @@ fault:
  return 1;
 }
 #undef READ
+#endif
 struct request { word argument[5], result; };
 __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
 {
+#if defined(BUFFER_USER_ADDRESS_ONLY) && BUFFER_USER_ADDRESS_ONLY
+ word address=user_value((const void __attribute__((btf_type_tag("user"))) *)
+     r->argument[0],r->argument[1],r->argument[2]);
+ word empty=user_value((const void __attribute__((btf_type_tag("user"))) *)0,
+     r->argument[1],r->argument[2]);
+ r->argument[0]=address;r->argument[1]=empty;
+ r->result=address ^ empty;
+ return 0;
+#else
  byte source[80], destination[80];
 #pragma clang loop unroll(full)
  for (unsigned i = 0; i < 80; ++i) {
@@ -195,5 +206,6 @@ __attribute__((section("syscall"))) int __v_scalar_driver(struct request *r)
  r->argument[4] = size;
  r->result = result ^ complete;
  return 0;
+#endif
 }
 char control_license[] __attribute__((section("license"))) = "GPL";

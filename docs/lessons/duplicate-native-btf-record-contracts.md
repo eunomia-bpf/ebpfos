@@ -13,3 +13,15 @@ Equal layout grants no unique native identity. The kernel's
 of that hypothetical ambiguous contract was executed. Preserve the refusal
 until a source-bound interface establishes the actual type. Existing safety
 rules remain in [AGENTS.md](../../AGENTS.md).
+
+The [user-address caller repair/CSV](../../experiments/v-verifier/USER-ADDRESS-CALLERS-20261013.md)
+finds the related capability-query trap: two retained `bpf_subprog_arg_info`
+layouts both contain buffer/address fields, but an exactly-one-name gate
+disabled early caller construction. Forty saved regressions passed kernel
+buffers where later BTF recovery required address values. Requiring the fields
+in every candidate repairs feature discovery without equating nominal types.
+Exact parameter `dbg.value` also preserves the domain after argument promotion.
+Five host controls, forty unchanged-body caller checks and 2,048 separate-native
+pairs pass; whole-image recovery remains for WK. A reused REP control's frozen
+literal BTF ID rejected before execution; rebuilding the address-only family
+avoids relying on that other image's instruction binding.

@@ -1,0 +1,103 @@
+scope,function,argument,metric,value,evidence
+scoped caller,__get_old_timespec32,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,_copy_to_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,arch_get_shadow_stack_status,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,arch_prctl_get_branch_landing_pad_state,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,bad_inode_readlink,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,bpf_dummy_read,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,bpf_dummy_write,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,bpf_prog_test_run_syscall,2,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,bpf_prog_test_run_tracing,2,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,default_read_file,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,default_write_file,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,fault_in_subpage_writeable,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,generic_read_dir,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,get_old_timespec32,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,get_timespec64,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,get_xsave_addr_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,graph_depth_write,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtobool_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtoint_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtol_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtoll_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtos16_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtos8_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtou16_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtou8_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtouint_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtoul_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,kstrtoull_from_user,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,post_copy_siginfo_from_user,2,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,read_null,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,strnlen_user_nofault,0,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,syscall_user_dispatch_set_config,2,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,token_get_info_by_fd,2,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,tracing_err_log_write,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,tracing_free_buffer_write,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,tracing_nsecs_write,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,tracing_write_stub,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,user_termio_to_kernel_termios,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,write_full,1,unknown_address_value_with_unchanged_body,True,scoped.json
+scoped caller,write_null,1,unknown_address_value_with_unchanged_body,True,scoped.json
+saved WK remaining,__x64_sys_personality,,cause,nullable,__x64_sys_personality.verifier.gz
+saved WK remaining,_aggregate_choices,,cause,offset,_aggregate_choices.verifier.gz
+saved WK remaining,_remove_hidden_choices,,cause,offset,_remove_hidden_choices.verifier.gz
+saved WK remaining,acpi_parse_sbf,,cause,offset,acpi_parse_sbf.verifier.gz
+saved WK remaining,array_map_gen_lookup,,cause,offset,array_map_gen_lookup.verifier.gz
+saved WK remaining,array_map_lookup_elem,,cause,offset,array_map_lookup_elem.verifier.gz
+saved WK remaining,array_of_map_gen_lookup,,cause,offset,array_of_map_gen_lookup.verifier.gz
+saved WK remaining,auxiliary_match,,cause,offset,auxiliary_match.verifier.gz
+saved WK remaining,bpf_map_struct_ops_info_fill,,cause,offset,bpf_map_struct_ops_info_fill.verifier.gz
+saved WK remaining,eprobe_dyn_event_is_busy,,cause,offset,eprobe_dyn_event_is_busy.verifier.gz
+saved WK remaining,eprobe_dyn_event_match,,cause,offset,eprobe_dyn_event_match.verifier.gz
+saved WK remaining,events_ht_sysfs_show,,cause,offset,events_ht_sysfs_show.verifier.gz
+saved WK remaining,fetch_store_strlen,,cause,nullable,fetch_store_strlen.verifier.gz
+saved WK remaining,get_tsc_mode,,cause,nullable,get_tsc_mode.verifier.gz
+saved WK remaining,gup_signal_pending,,cause,nullable,gup_signal_pending.verifier.gz
+saved WK remaining,hybrid_format_is_visible,,cause,offset,hybrid_format_is_visible.verifier.gz
+saved WK remaining,insn_array_lookup_elem,,cause,offset,insn_array_lookup_elem.verifier.gz
+saved WK remaining,internal_container_klist_get,,cause,offset,internal_container_klist_get.verifier.gz
+saved WK remaining,irq_enter,,cause,nullable,irq_enter.verifier.gz
+saved WK remaining,irq_enter_rcu,,cause,nullable,irq_enter_rcu.verifier.gz
+saved WK remaining,irqentry_enter,,cause,nullable,irqentry_enter.verifier.gz
+saved WK remaining,kthread_freezable_should_stop,,cause,nullable,kthread_freezable_should_stop.verifier.gz
+saved WK remaining,kthread_should_park,,cause,nullable,kthread_should_park.verifier.gz
+saved WK remaining,kthread_should_stop,,cause,nullable,kthread_should_stop.verifier.gz
+saved WK remaining,kthread_should_stop_or_park,,cause,nullable,kthread_should_stop_or_park.verifier.gz
+saved WK remaining,map_lsapic_id,,cause,offset,map_lsapic_id.verifier.gz
+saved WK remaining,memalloc_apply_gfp_scope,,cause,nullable,memalloc_apply_gfp_scope.verifier.gz
+saved WK remaining,memalloc_restore_scope,,cause,nullable,memalloc_restore_scope.verifier.gz
+saved WK remaining,mmap_address_hint_valid,,cause,nullable,mmap_address_hint_valid.verifier.gz
+saved WK remaining,nmi_uaccess_okay,,cause,nullable,nmi_uaccess_okay.verifier.gz
+saved WK remaining,node_dirty_ok,,cause,nullable,node_dirty_ok.verifier.gz
+saved WK remaining,percpu_array_map_gen_lookup,,cause,offset,percpu_array_map_gen_lookup.verifier.gz
+saved WK remaining,percpu_array_map_lookup_elem,,cause,offset,percpu_array_map_lookup_elem.verifier.gz
+saved WK remaining,percpu_array_map_lookup_percpu_elem,,cause,offset,percpu_array_map_lookup_percpu_elem.verifier.gz
+saved WK remaining,perf_reg_value,,cause,offset,perf_reg_value.verifier.gz
+saved WK remaining,perf_trace_buf_update,,cause,nullable,perf_trace_buf_update.verifier.gz
+saved WK remaining,pnp_bus_match,,cause,offset,pnp_bus_match.verifier.gz
+saved WK remaining,power_supply_match_device_by_name,,cause,offset,power_supply_match_device_by_name.verifier.gz
+saved WK remaining,ptrace_triggered,,cause,nullable,ptrace_triggered.verifier.gz
+saved WK remaining,serio_bus_match,,cause,offset,serio_bus_match.verifier.gz
+saved WK remaining,set_personality_ia32,,cause,nullable,set_personality_ia32.verifier.gz
+saved WK remaining,task_size_32bit,,cause,nullable,task_size_32bit.verifier.gz
+saved WK remaining,trace_uprobe_is_busy,,cause,offset,trace_uprobe_is_busy.verifier.gz
+saved WK remaining,tracing_gen_ctx_irq_test,,cause,nullable,tracing_gen_ctx_irq_test.verifier.gz
+saved WK remaining,uprobe_get_trap_addr,,cause,nullable,uprobe_get_trap_addr.verifier.gz
+saved WK remaining,uprobe_multi_link_filter,,cause,offset,uprobe_multi_link_filter.verifier.gz
+saved WK remaining,uprobe_pre_sstep_notifier,,cause,nullable,uprobe_pre_sstep_notifier.verifier.gz
+saved WK remaining,vma_is_stack_for_current,,cause,nullable,vma_is_stack_for_current.verifier.gz
+summary,,,classified_saved_WK_losses,88,summary.json
+summary,,,source_address_inputs_fixed,40,summary.json
+summary,,,changed_linux_bodies,0,summary.json
+summary,,,offset_entry_stops_remaining,24,summary.json
+summary,,,nullable_task_body_stops_remaining,24,summary.json
+summary,,,capability_controls,5,summary.json
+summary,,,new_original_KVM_loads,0,summary.json
+summary,,,new_whole_image_runs,0,summary.json
+separate native differential,user_value,,entry,user_value,address-differential-logs/comparison.json
+separate native differential,user_value,,paired_cases,2048,address-differential-logs/comparison.json
+separate native differential,user_value,,differences,0,address-differential-logs/comparison.json
+separate native differential,user_value,,distinct_results,65,address-differential-logs/comparison.json
+KVM,user_value,,processed_insns,24,address-differential-logs/stock-verifier.log
+initial KVM attempt,old REP control,,stop,"stale KOperation BTF ID, 0 BPF executions",differential-logs/stock-verifier.log
