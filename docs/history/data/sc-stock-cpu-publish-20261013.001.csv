@@ -1,0 +1,99 @@
+member,line_in_preview,record,key,value
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,1,observation,text,exact PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,2,observation,text,equivalent_spelling PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,3,observation,text,other_symbol PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,4,observation,text,private_symbol PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,5,observation,text,other_section PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,6,observation,text,volatile PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,7,observation,text,memory_barrier PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,8,observation,text,wrong_segment PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,9,observation,text,changed_result PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,10,observation,text,shifted_source PASS
+sc-stock-cpu-publish-20261013/matcher-controls.log.gz,11,observation,text,missing_provider PASS
+sc-stock-cpu-publish-20261013/python-types-shadowing-refusal.log.gz,12,observation,text,ImportError: dynamic module does not define module export function (PyInit_types)
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,commit,05922586fc4ba0ad2366ce247398238b51082cca
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,prior_head,5481bdf880a4c08356cbf889d66fdf2d92947300
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths.length,13
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[1],docs/lessons/csv-writer-git-whitespace.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[2],docs/lessons/px2-prototype-helper-import-shadowing.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[3],docs/native-set.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[5],experiments/sc-static-calls/STOCK-CPU-20261013.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[6],experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[7],experiments/sc-static-calls/callback-results-20261013.csv
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[8],experiments/sc-static-calls/stock-cpu-published-20261013.csv
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[9],tools/componentizer/btf_type_pass.cpp
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[10],tools/componentizer/native_set/stock_helper_cpu_execute.c
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[11],tools/componentizer/native_set/stock_helper_reads.h
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,paths[12],tools/componentizer/native_set/test_stock_helper_reads.py
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,52c582c7191276ada451949cb8480cb320c7d51f1734b1fd00485aec907ccb87
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/stock_helper_reads.h,cbe63738a7c5f814bf18514aa78a68b7927c3e221ff7e046ca6fea5fe73ea102
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/stock_helper_cpu_execute.c,9176eb587a2923d0203bc20c05512c6c45b98cb077dc111942010b3ecd19dbb1
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_stock_helper_reads.py,0c054ac9ee2059298bc0d480c747a58a1c72b973ae177a66cfb23e0c40fc7070
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.docs/native-set.md,a753e7003d16591452ba1ca8e1414bb43c62d17a2bc2de6bf0d25e0f46ae9c75
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,706f787147725fd06c12946c19d397cbfd31930f23404ec633c7e703ae621452
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/csv-writer-git-whitespace.md,3b7a76814a8f41bb297593d8821c0d9b1bc391b453a9e03eb0bdccdd6f8d1a2f
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STOCK-CPU-20261013.md,4e9a239bbdf79684a3ef65fe423fb7ac9f64dea0f7ed138bb1b3010a55f3bba2
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md,64e59705732029b61f0aa39fb671df4384df7f1c821bae97282d09de24298a22
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/stock-cpu-published-20261013.csv,daec2d74898840c9e0795ef79bb1d999cefc0741e5d059e6ac33fc7d78dd46bd
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md,d6f67e9f5d8e0a01ef02dfbb64e3c8ee0a7ac3c9ad56204ad61c2c19c3dce0c4
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/callback-results-20261013.csv,e5ab36f7e8b7e172f7a5a373bb1129be66919c17ad8c68a6259530805c15749f
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,content_sha256.docs/lessons/px2-prototype-helper-import-shadowing.md,4cfeb8b87ce83f0ea3bbac0f486f25d64db3e86be04e47a03fbca95d55516ae1
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-stock-cpu-publish-20261013/parent-publication.json.gz,0,json,kernel_gitlink,73b977dea2ef23d87c7fc782ab06fa659cf13d38
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,.length,2
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[0].kind,retained_source_match
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[0].name,tools/componentizer/native_set/stock_helper_reads.h
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[0].verdict,pass
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[0].detail,cbe63738a7c5f814bf18514aa78a68b7927c3e221ff7e046ca6fea5fe73ea102
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[0].raw_path,results/sc-stock-cpu-20261013.tar.gz:source-and-tools.tar.gz:compiler-final/tools/componentizer/native_set/stock_helper_reads.h
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[1].kind,retained_source_match
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[1].name,tools/componentizer/native_set/stock_helper_cpu_execute.c
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[1].verdict,pass
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[1].detail,9176eb587a2923d0203bc20c05512c6c45b98cb077dc111942010b3ecd19dbb1
+sc-stock-cpu-publish-20261013/retained-source-matches.json.gz,0,json,[1].raw_path,results/sc-stock-cpu-20261013.tar.gz:source-and-tools.tar.gz:stock_helper_cpu_execute.c
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv.length,24
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[0],clang++-18
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[1],-O1
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[2],-shared
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[3],-fPIC
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[4],.build/sc-stock-cpu-publish-20261013/compiler/tools/componentizer/btf_type_pass.cpp
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[5],-Ikernel/tools/lib
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[6],-Ikernel/tools/include
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[7],-l:libbpf.so.1
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[8],-lelf
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[9],-lz
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[10],-lzstd
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[11],-I/usr/lib/llvm-18/include
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[12],-std=c++17
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[13],-fno-exceptions
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[14],-funwind-tables
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[15],-D_GNU_SOURCE
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[16],-D__STDC_CONSTANT_MACROS
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[17],-D__STDC_FORMAT_MACROS
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[18],-D__STDC_LIMIT_MACROS
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[19],-L/usr/lib/llvm-18/lib
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[20],-lLLVM-18
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[21],-std=c++17
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[22],-o
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,argv[23],.build/sc-stock-cpu-publish-20261013/types.so
+sc-stock-cpu-publish-20261013/build-command.json.gz,0,json,rc,0
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv.length,6
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[0],python3
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[1],.build/sc-stock-cpu-publish-20261013/compiler/tools/componentizer/native_set/test_stock_helper_reads.py
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[2],--plugin
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[3],.build/sc-stock-cpu-publish-20261013/types.so
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[4],--vmlinux
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,argv[5],.build/p-native-source-prototypes-20261013/image/vmlinux
+sc-stock-cpu-publish-20261013/matcher-command.json.gz,0,json,rc,0
+sc-stock-cpu-publish-20261013/plugin-rename.json.gz,0,json,from,types.so
+sc-stock-cpu-publish-20261013/plugin-rename.json.gz,0,json,to,producer-types.so
+sc-stock-cpu-publish-20261013/plugin-rename.json.gz,0,json,sha256,704f5d5052adfb247a47a7bc21200c4c4cfe4025e7de9eb80c6a65dcda2afb8e
+sc-stock-cpu-publish-20261013/plugin-rename.json.gz,0,json,unchanged,true
+sc-stock-cpu-publish-20261013:artifact-counts,0,json,regular_files,11
+sc-stock-cpu-publish-20261013:artifact-counts,0,json,member_bytes,2527947
+sc-stock-cpu-publish-20261013:artifact-counts,0,json,extensions..gz,11
