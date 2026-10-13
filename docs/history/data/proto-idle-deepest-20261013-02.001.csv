@@ -1,0 +1,102 @@
+member,line_in_preview,record,key,value
+proto-idle-deepest-20261013-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-idle-deepest-20261013-02/work/retry.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-idle-deepest-20261013-02/work/retry""], ""rc"": 0}"
+proto-idle-deepest-20261013-02/control-build.log.gz,1,json_log_field,rc,0
+proto-idle-deepest-20261013-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-idle-deepest-20261013-02/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv.length,16
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[3],host
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[5],4
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-idle-deepest-20261013-02/work/compiled-guest/initramfs.gz
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-idle-deepest-20261013-02/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[3],3613938
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-idle-deepest-20261013-02/work/compiled-guest/initramfs.gz
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-idle-deepest-20261013-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-idle-deepest-20261013-02/context.json.gz,0,json,original_run,results/proto-idle-deepest-20261013-01
+proto-idle-deepest-20261013-02/context.json.gz,0,json,scope,same exact two admitted objects; named global loads only; no BPF execution
+proto-idle-deepest-20261013-02/context.json.gz,0,json,log_level,6
+proto-idle-deepest-20261013-02/context.json.gz,0,json,log_capacity,67108864
+proto-idle-deepest-20261013-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-idle-deepest-20261013-02/compiled-serial.log.gz,433,observation,text,PROTO_RESULTS_END
+proto-idle-deepest-20261013-02/compiled/1-verifier.log.gz,1144,observation,text,stack depth 0+0+0+0
+proto-idle-deepest-20261013-02/compiled/1-verifier.log.gz,1145,observation,text,processed 320 insns (limit 1000000) max_states_per_insn 1 total_states 21 peak_states 21 mark_read 0
+proto-idle-deepest-20261013-02/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-idle-deepest-20261013-02/compiled/kernel.log.gz,348,observation,text,[    1.691224] kwatchdog (68) used greatest stack depth: 15048 bytes left
+proto-idle-deepest-20261013-02/compiled/kernel.log.gz,355,observation,text,"[    2.101743] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-idle-deepest-20261013-02/compiled/kernel.log.gz,362,observation,text,[    2.118525] busybox (69) used greatest stack depth: 13848 bytes left
+proto-idle-deepest-20261013-02/compiled/kernel.log.gz,363,observation,text,[    3.513293] control (74) used greatest stack depth: 13032 bytes left
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,rows,3
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns.length,5
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,preface.length,0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,schema_known,false
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0].length,5
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1].length,5
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][3],191
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[1][4],1030
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2].length,5
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][0],16
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][3],254
+proto-idle-deepest-20261013-02/compiled/admission.csv.gz,0,json,small_rows[2][4],1315
+proto-idle-deepest-20261013-02/compiled/16-verifier.log.gz,1477,observation,text,stack depth 0+0+0+0+0
+proto-idle-deepest-20261013-02/compiled/16-verifier.log.gz,1478,observation,text,processed 389 insns (limit 1000000) max_states_per_insn 1 total_states 28 peak_states 28 mark_read 0
+proto-idle-deepest-20261013-02:artifact-counts,0,json,regular_files,21
+proto-idle-deepest-20261013-02:artifact-counts,0,json,member_bytes,5037195
+proto-idle-deepest-20261013-02:artifact-counts,0,json,extensions..gz,21

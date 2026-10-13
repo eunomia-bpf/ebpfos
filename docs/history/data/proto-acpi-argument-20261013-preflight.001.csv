@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+proto-acpi-argument-20261013-preflight/command.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=acpi_ps_get_arg"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-acpi-argument-20261013-preflight/source.bc""], ""rc"": 0}"
+proto-acpi-argument-20261013-preflight/command.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-20261013-preflight/command.log.gz,1,field,func,"acpi_ps_get_arg"","
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--keep-const-init"", ""--func=acpi_ps_get_arg"", ""--glob=acpi_gbl_aml_op_info"", ""--glob=acpi_gbl_short_op_index"", ""--glob=acpi_gbl_long_op_index"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-acpi-argument-20261013-preflight/complete.bc""], ""rc"": 0}"
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,field,func,"acpi_ps_get_arg"","
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,field,glob,"acpi_gbl_aml_op_info"","
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,field,glob,"acpi_gbl_short_op_index"","
+proto-acpi-argument-20261013-preflight/complete-extraction.log.gz,1,field,glob,"acpi_gbl_long_op_index"","
+proto-acpi-argument-20261013-preflight:artifact-counts,0,json,regular_files,6
+proto-acpi-argument-20261013-preflight:artifact-counts,0,json,member_bytes,74390019
+proto-acpi-argument-20261013-preflight:artifact-counts,0,json,extensions..gz,6

@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,2,repeated_observation,occurrences,57
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,2,repeated_observation,last_source_line,1804
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,100,repeated_observation,occurrences,5
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,100,repeated_observation,last_source_line,215
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-nostdinc"", ""-I"", ""kernel"", ""-I"", ""kernel/arch/x86/include"", ""-I"", "".build/kvm-test-kernel-x86_64/arch/x86/include/generated"", ""-I"", ""kernel/include"", ""-I"", "".build/kvm-test-kernel-x86_64/include"", ""-I"", ""kernel/arch/x86/include/uapi"", ""-I"", "".build/kvm-test-kernel-x86_64/arch/x86/include/generated/uapi"", ""-I"", ""kernel/include/uapi"", ""-I"", "".build/kvm-test-kernel-x86_64/include/generated/uapi"", ""-include"", ""kernel/include/linux/compiler-version.h"", ""-include"", ""kernel/include/linux/kconfig.h"", ""-include"", ""kernel/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""-DKBUILD_MODNAME=\""percpu\"""", ""-DKBUILD_BASENAME=\""percpu\"""", ""-DKBUILD_MODFILE=\""mm/percpu\"""", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-strict-aliasing"", ""-fno-delete-null-pointer-checks"", ""-fno-stack-protector"", ""-fno-pic"", ""-mno-red-zone"", ""-mcmodel=kernel"", ""-std=gnu11"", ""-Wno-unknown-warning-option"", ""-emit-llvm"", ""-c"", ""experiments/proto/percpu-zero-area-verified-steps/source.c"", ""-o"", ""/tmp/proto-zero-area-tu.bc""], ""rc"": 1}"
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,json_log_field,rc,1
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,field,DKBUILD_MODNAME,"\""percpu\"""","
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,field,DKBUILD_BASENAME,"\""percpu\"""","
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,field,DKBUILD_MODFILE,"\""mm/percpu\"""","
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,field,mcmodel,"kernel"","
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1,field,std,"gnu11"","
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,2,observation,text,In file included from experiments/proto/percpu-zero-area-verified-steps/source.c:3:
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,100,observation,text,kernel/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1765,observation,text,kernel/include/linux/fs.h:2435:15: error: static assertion failed due to requirement 'sizeof(struct filename) % 64 == 0': sizeof(struct filename) % 64 == 0
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1795,observation,text,kernel/include/linux/ns_common.h:25:23: error: no member named 'ns_id' in 'struct ns_common'
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1808,observation,text,kernel/include/linux/ns_common.h:26:13: error: no member named 'ns_id' in 'struct ns_common'
+proto-percpu-zero-area-20261012-preflight/without-ms.log.gz,1811,observation,text,kernel/include/linux/ns_common.h:62:26: error: no member named '__ns_ref_active' in 'struct ns_common'
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,2,repeated_observation,occurrences,54
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,2,repeated_observation,last_source_line,1735
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,70,repeated_observation,occurrences,5
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,70,repeated_observation,last_source_line,185
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-fms-extensions"", ""-fcf-protection=branch"", ""-nostdinc"", ""-I"", ""kernel"", ""-I"", ""kernel/arch/x86/include"", ""-I"", "".build/kvm-test-kernel-x86_64/arch/x86/include/generated"", ""-I"", ""kernel/include"", ""-I"", "".build/kvm-test-kernel-x86_64/include"", ""-I"", ""kernel/arch/x86/include/uapi"", ""-I"", "".build/kvm-test-kernel-x86_64/arch/x86/include/generated/uapi"", ""-I"", ""kernel/include/uapi"", ""-I"", "".build/kvm-test-kernel-x86_64/include/generated/uapi"", ""-include"", ""kernel/include/linux/compiler-version.h"", ""-include"", ""kernel/include/linux/kconfig.h"", ""-include"", ""kernel/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""-DKBUILD_MODNAME=\""percpu\"""", ""-DKBUILD_BASENAME=\""percpu\"""", ""-DKBUILD_MODFILE=\""mm/percpu\"""", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-strict-aliasing"", ""-fno-delete-null-pointer-checks"", ""-fno-stack-protector"", ""-fno-pic"", ""-mno-red-zone"", ""-mcmodel=kernel"", ""-std=gnu11"", ""-Wno-unknown-warning-option"", ""-emit-llvm"", ""-c"", ""experiments/proto/percpu-zero-area-verified-steps/source.c"", ""-o"", ""/tmp/proto-zero-area-tu.bc""], ""rc"": 0}"
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,json_log_field,rc,0
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,fcf-protection,"branch"","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,DKBUILD_MODNAME,"\""percpu\"""","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,DKBUILD_BASENAME,"\""percpu\"""","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,DKBUILD_MODFILE,"\""mm/percpu\"""","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,mcmodel,"kernel"","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,1,field,std,"gnu11"","
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,2,observation,text,In file included from experiments/proto/percpu-zero-area-verified-steps/source.c:3:
+proto-percpu-zero-area-20261012-preflight/ms.log.gz,70,observation,text,kernel/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+proto-percpu-zero-area-20261012-preflight.tar.gz:artifact-counts,0,json,regular_files,7
+proto-percpu-zero-area-20261012-preflight.tar.gz:artifact-counts,0,json,member_bytes,790485
+proto-percpu-zero-area-20261012-preflight.tar.gz:artifact-counts,0,json,extensions..gz,7

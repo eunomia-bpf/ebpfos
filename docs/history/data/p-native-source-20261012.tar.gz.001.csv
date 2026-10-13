@@ -1,0 +1,391 @@
+member,line_in_preview,record,key,value
+p-native-source-20261012/scoped-link-command.json.gz,0,json,.length,5
+p-native-source-20261012/scoped-link-command.json.gz,0,json,[0],llvm-link-18
+p-native-source-20261012/scoped-link-command.json.gz,0,json,[1],/workspaces/repository/.build/p-native-source-20261012/cpu-retained.bc
+p-native-source-20261012/scoped-link-command.json.gz,0,json,[2],/workspaces/repository/.build/p-native-source-20261012/spin-retained.bc
+p-native-source-20261012/scoped-link-command.json.gz,0,json,[3],-o
+p-native-source-20261012/scoped-link-command.json.gz,0,json,[4],/workspaces/repository/.build/p-native-source-20261012/combined-scope.bc
+p-native-source-20261012/commands.json.gz,0,json,.length,6
+p-native-source-20261012/commands.json.gz,0,json,[0].label,cpu
+p-native-source-20261012/commands.json.gz,0,json,[0].mode,baseline
+p-native-source-20261012/commands.json.gz,0,json,[0].argv.length,119
+p-native-source-20261012/commands.json.gz,0,json,[0].env_native_set,null
+p-native-source-20261012/commands.json.gz,0,json,[0].exit,0
+p-native-source-20261012/commands.json.gz,0,json,[1].label,cpu
+p-native-source-20261012/commands.json.gz,0,json,[1].mode,retained
+p-native-source-20261012/commands.json.gz,0,json,[1].argv.length,120
+p-native-source-20261012/commands.json.gz,0,json,[1].env_native_set,/workspaces/repository/.build/p-native-source-20261012/declared-source-controls.def
+p-native-source-20261012/commands.json.gz,0,json,[1].exit,0
+p-native-source-20261012/commands.json.gz,0,json,[2].label,cpu
+p-native-source-20261012/commands.json.gz,0,json,[2].mode,absent
+p-native-source-20261012/commands.json.gz,0,json,[2].argv.length,120
+p-native-source-20261012/commands.json.gz,0,json,[2].env_native_set,null
+p-native-source-20261012/commands.json.gz,0,json,[2].exit,0
+p-native-source-20261012/commands.json.gz,0,json,[3].label,spin
+p-native-source-20261012/commands.json.gz,0,json,[3].mode,baseline
+p-native-source-20261012/commands.json.gz,0,json,[3].argv.length,120
+p-native-source-20261012/commands.json.gz,0,json,[3].env_native_set,null
+p-native-source-20261012/commands.json.gz,0,json,[3].exit,0
+p-native-source-20261012/commands.json.gz,0,json,[4].label,spin
+p-native-source-20261012/commands.json.gz,0,json,[4].mode,retained
+p-native-source-20261012/commands.json.gz,0,json,[4].argv.length,121
+p-native-source-20261012/commands.json.gz,0,json,[4].env_native_set,/workspaces/repository/.build/p-native-source-20261012/declared-source-controls.def
+p-native-source-20261012/commands.json.gz,0,json,[4].exit,0
+p-native-source-20261012/commands.json.gz,0,json,[5].label,spin
+p-native-source-20261012/commands.json.gz,0,json,[5].mode,absent
+p-native-source-20261012/commands.json.gz,0,json,[5].argv.length,121
+p-native-source-20261012/commands.json.gz,0,json,[5].env_native_set,null
+p-native-source-20261012/commands.json.gz,0,json,[5].exit,0
+p-native-source-20261012/initial-caller-count.json.gz,0,json,expected_new_callers,35
+p-native-source-20261012/initial-caller-count.json.gz,0,json,observed_new_callers,34
+p-native-source-20261012/initial-caller-count.json.gz,0,json,new_sites,182
+p-native-source-20261012/initial-caller-count.json.gz,0,json,all_site_delta,185
+p-native-source-20261012/initial-caller-count.json.gz,0,json,reason,One of 35 retained caller definitions already had its only native call; 34 gain sites
+p-native-source-20261012/checks.json.gz,0,json,.length,73
+p-native-source-20261012/checks.json.gz,0,json,[0].check,cpu: list absent byte-identical
+p-native-source-20261012/checks.json.gz,0,json,[0].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[0].details,
+p-native-source-20261012/checks.json.gz,0,json,[1].check,cpu: selected noinline native_write_cr4
+p-native-source-20261012/checks.json.gz,0,json,[1].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[1].details,
+p-native-source-20261012/checks.json.gz,0,json,[2].check,cpu: selected noinline native_load_gdt
+p-native-source-20261012/checks.json.gz,0,json,[2].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[2].details,
+p-native-source-20261012/checks.json.gz,0,json,[3].check,cpu: selected noinline native_load_tr_desc
+p-native-source-20261012/checks.json.gz,0,json,[3].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[3].details,
+p-native-source-20261012/checks.json.gz,0,json,[4].check,cpu: selected noinline __loadsegment_fs
+p-native-source-20261012/checks.json.gz,0,json,[4].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[4].details,
+p-native-source-20261012/checks.json.gz,0,json,[5].check,cpu: selected noinline native_read_cr4
+p-native-source-20261012/checks.json.gz,0,json,[5].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[5].details,
+p-native-source-20261012/checks.json.gz,0,json,[6].check,cpu: selected noinline __rdmsr
+p-native-source-20261012/checks.json.gz,0,json,[6].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[6].details,
+p-native-source-20261012/checks.json.gz,0,json,[7].check,cpu: selected noinline __wrmsrq
+p-native-source-20261012/checks.json.gz,0,json,[7].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[7].details,
+p-native-source-20261012/checks.json.gz,0,json,[8].check,cpu: selected noinline native_cpuid
+p-native-source-20261012/checks.json.gz,0,json,[8].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[8].details,
+p-native-source-20261012/checks.json.gz,0,json,[9].check,cpu: selected noinline arch_set_bit
+p-native-source-20261012/checks.json.gz,0,json,[9].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[9].details,
+p-native-source-20261012/checks.json.gz,0,json,[10].check,cpu: selected noinline wrpkru
+p-native-source-20261012/checks.json.gz,0,json,[10].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[10].details,
+p-native-source-20261012/checks.json.gz,0,json,[11].check,cpu: selected noinline native_read_msr_safe
+p-native-source-20261012/checks.json.gz,0,json,[11].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[11].details,
+p-native-source-20261012/checks.json.gz,0,json,[12].check,cpu: selected noinline native_write_msr_safe
+p-native-source-20261012/checks.json.gz,0,json,[12].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[12].details,
+p-native-source-20261012/checks.json.gz,0,json,[13].check,cpu: selected noinline native_store_gdt
+p-native-source-20261012/checks.json.gz,0,json,[13].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[13].details,
+p-native-source-20261012/checks.json.gz,0,json,[14].check,cpu: selected noinline native_irq_disable
+p-native-source-20261012/checks.json.gz,0,json,[14].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[14].details,
+p-native-source-20261012/checks.json.gz,0,json,[15].check,cpu: selected noinline native_irq_enable
+p-native-source-20261012/checks.json.gz,0,json,[15].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[15].details,
+p-native-source-20261012/checks.json.gz,0,json,[16].check,cpu: selected noinline arch_atomic_inc
+p-native-source-20261012/checks.json.gz,0,json,[16].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[16].details,
+p-native-source-20261012/checks.json.gz,0,json,[17].check,cpu: selected noinline native_set_ldt
+p-native-source-20261012/checks.json.gz,0,json,[17].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[17].details,
+p-native-source-20261012/checks.json.gz,0,json,[18].check,cpu: caller survives cet_disable
+p-native-source-20261012/checks.json.gz,0,json,[18].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[18].details,
+p-native-source-20261012/checks.json.gz,0,json,[19].check,cpu: caller survives check_null_seg_clears_base
+p-native-source-20261012/checks.json.gz,0,json,[19].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[19].details,
+p-native-source-20261012/checks.json.gz,0,json,[20].check,cpu: caller survives cpu_detect
+p-native-source-20261012/checks.json.gz,0,json,[20].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[20].details,
+p-native-source-20261012/checks.json.gz,0,json,[21].check,cpu: caller survives cpu_detect_cache_sizes
+p-native-source-20261012/checks.json.gz,0,json,[21].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[21].details,
+p-native-source-20261012/checks.json.gz,0,json,[22].check,cpu: caller survives cpu_init
+p-native-source-20261012/checks.json.gz,0,json,[22].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[22].details,
+p-native-source-20261012/checks.json.gz,0,json,[23].check,cpu: caller survives cpu_init_exception_handling
+p-native-source-20261012/checks.json.gz,0,json,[23].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[23].details,
+p-native-source-20261012/checks.json.gz,0,json,[24].check,cpu: caller survives cpu_set_bug_bits
+p-native-source-20261012/checks.json.gz,0,json,[24].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[24].details,
+p-native-source-20261012/checks.json.gz,0,json,[25].check,cpu: caller survives cr4_init
+p-native-source-20261012/checks.json.gz,0,json,[25].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[25].details,
+p-native-source-20261012/checks.json.gz,0,json,[26].check,cpu: caller survives early_identify_cpu
+p-native-source-20261012/checks.json.gz,0,json,[26].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[26].details,
+p-native-source-20261012/checks.json.gz,0,json,[27].check,cpu: caller survives enable_lass
+p-native-source-20261012/checks.json.gz,0,json,[27].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[27].details,
+p-native-source-20261012/checks.json.gz,0,json,[28].check,cpu: caller survives get_cpu_address_sizes
+p-native-source-20261012/checks.json.gz,0,json,[28].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[28].details,
+p-native-source-20261012/checks.json.gz,0,json,[29].check,cpu: caller survives get_cpu_cap
+p-native-source-20261012/checks.json.gz,0,json,[29].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[29].details,
+p-native-source-20261012/checks.json.gz,0,json,[30].check,cpu: caller survives ibt_restore
+p-native-source-20261012/checks.json.gz,0,json,[30].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[30].details,
+p-native-source-20261012/checks.json.gz,0,json,[31].check,cpu: caller survives ibt_save
+p-native-source-20261012/checks.json.gz,0,json,[31].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[31].details,
+p-native-source-20261012/checks.json.gz,0,json,[32].check,cpu: caller survives identify_cpu
+p-native-source-20261012/checks.json.gz,0,json,[32].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[32].details,
+p-native-source-20261012/checks.json.gz,0,json,[33].check,cpu: caller survives load_direct_gdt
+p-native-source-20261012/checks.json.gz,0,json,[33].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[33].details,
+p-native-source-20261012/checks.json.gz,0,json,[34].check,cpu: caller survives load_fixmap_gdt
+p-native-source-20261012/checks.json.gz,0,json,[34].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[34].details,
+p-native-source-20261012/checks.json.gz,0,json,[35].check,cpu: caller survives parse_set_clear_cpuid
+p-native-source-20261012/checks.json.gz,0,json,[35].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[35].details,
+p-native-source-20261012/checks.json.gz,0,json,[36].check,cpu: caller survives switch_gdt_and_percpu_base
+p-native-source-20261012/checks.json.gz,0,json,[36].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[36].details,
+p-native-source-20261012/checks.json.gz,0,json,[37].check,cpu: caller survives syscall_init
+p-native-source-20261012/checks.json.gz,0,json,[37].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[37].details,
+p-native-source-20261012/checks.json.gz,0,json,[38].check,cpu: caller survives x86_read_arch_cap_msr
+p-native-source-20261012/checks.json.gz,0,json,[38].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[38].details,
+p-native-source-20261012/checks.json.gz,0,json,[39].check,cpu baseline: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[39].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[39].details,
+p-native-source-20261012/checks.json.gz,0,json,[40].check,cpu retained: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[40].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[40].details,
+p-native-source-20261012/checks.json.gz,0,json,[41].check,cpu absent: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[41].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[41].details,
+p-native-source-20261012/checks.json.gz,0,json,[42].check,cpu: no import fabricated
+p-native-source-20261012/checks.json.gz,0,json,[42].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[42].details,
+p-native-source-20261012/checks.json.gz,0,json,[43].check,spin: list absent byte-identical
+p-native-source-20261012/checks.json.gz,0,json,[43].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[43].details,
+p-native-source-20261012/checks.json.gz,0,json,[44].check,spin: selected noinline native_irq_disable
+p-native-source-20261012/checks.json.gz,0,json,[44].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[44].details,
+p-native-source-20261012/checks.json.gz,0,json,[45].check,spin: selected noinline native_irq_enable
+p-native-source-20261012/checks.json.gz,0,json,[45].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[45].details,
+p-native-source-20261012/checks.json.gz,0,json,[46].check,spin: selected noinline arch_atomic_sub
+p-native-source-20261012/checks.json.gz,0,json,[46].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[46].details,
+p-native-source-20261012/checks.json.gz,0,json,[47].check,spin: caller survives _raw_read_lock_irq
+p-native-source-20261012/checks.json.gz,0,json,[47].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[47].details,
+p-native-source-20261012/checks.json.gz,0,json,[48].check,spin: caller survives _raw_read_lock_irqsave
+p-native-source-20261012/checks.json.gz,0,json,[48].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[48].details,
+p-native-source-20261012/checks.json.gz,0,json,[49].check,spin: caller survives _raw_read_trylock
+p-native-source-20261012/checks.json.gz,0,json,[49].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[49].details,
+p-native-source-20261012/checks.json.gz,0,json,[50].check,spin: caller survives _raw_read_unlock_irq
+p-native-source-20261012/checks.json.gz,0,json,[50].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[50].details,
+p-native-source-20261012/checks.json.gz,0,json,[51].check,spin: caller survives _raw_read_unlock_irqrestore
+p-native-source-20261012/checks.json.gz,0,json,[51].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[51].details,
+p-native-source-20261012/checks.json.gz,0,json,[52].check,spin: caller survives _raw_spin_lock_irq
+p-native-source-20261012/checks.json.gz,0,json,[52].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[52].details,
+p-native-source-20261012/checks.json.gz,0,json,[53].check,spin: caller survives _raw_spin_lock_irqsave
+p-native-source-20261012/checks.json.gz,0,json,[53].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[53].details,
+p-native-source-20261012/checks.json.gz,0,json,[54].check,spin: caller survives _raw_spin_unlock_irq
+p-native-source-20261012/checks.json.gz,0,json,[54].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[54].details,
+p-native-source-20261012/checks.json.gz,0,json,[55].check,spin: caller survives _raw_spin_unlock_irqrestore
+p-native-source-20261012/checks.json.gz,0,json,[55].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[55].details,
+p-native-source-20261012/checks.json.gz,0,json,[56].check,spin: caller survives _raw_write_lock_irq
+p-native-source-20261012/checks.json.gz,0,json,[56].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[56].details,
+p-native-source-20261012/checks.json.gz,0,json,[57].check,spin: caller survives _raw_write_lock_irqsave
+p-native-source-20261012/checks.json.gz,0,json,[57].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[57].details,
+p-native-source-20261012/checks.json.gz,0,json,[58].check,spin: caller survives _raw_write_unlock_irq
+p-native-source-20261012/checks.json.gz,0,json,[58].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[58].details,
+p-native-source-20261012/checks.json.gz,0,json,[59].check,spin: caller survives _raw_write_unlock_irqrestore
+p-native-source-20261012/checks.json.gz,0,json,[59].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[59].details,
+p-native-source-20261012/checks.json.gz,0,json,[60].check,spin baseline: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[60].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[60].details,
+p-native-source-20261012/checks.json.gz,0,json,[61].check,spin retained: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[61].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[61].details,
+p-native-source-20261012/checks.json.gz,0,json,[62].check,spin absent: context warnings retained
+p-native-source-20261012/checks.json.gz,0,json,[62].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[62].details,
+p-native-source-20261012/checks.json.gz,0,json,[63].check,spin: no import fabricated
+p-native-source-20261012/checks.json.gz,0,json,[63].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[63].details,
+p-native-source-20261012/checks.json.gz,0,json,[64].check,34 original caller definitions gain sites
+p-native-source-20261012/checks.json.gz,0,json,[64].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[64].details,
+p-native-source-20261012/checks.json.gz,0,json,[65].check,182 additional original caller sites
+p-native-source-20261012/checks.json.gz,0,json,[65].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[65].details,
+p-native-source-20261012/checks.json.gz,0,json,[66].check,185 additional total boundary sites
+p-native-source-20261012/checks.json.gz,0,json,[66].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[66].details,
+p-native-source-20261012/checks.json.gz,0,json,[67].check,configured frontend LTO retains same boundary calls
+p-native-source-20261012/checks.json.gz,0,json,[67].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[67].details,
+p-native-source-20261012/checks.json.gz,0,json,[68].check,late pass cannot restore inlined calls
+p-native-source-20261012/checks.json.gz,0,json,[68].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[68].details,
+p-native-source-20261012/checks.json.gz,0,json,[69].check,standalone source pass changes no instructions
+p-native-source-20261012/checks.json.gz,0,json,[69].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[69].details,
+p-native-source-20261012/checks.json.gz,0,json,[70].check,standalone repeat changes no instructions
+p-native-source-20261012/checks.json.gz,0,json,[70].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[70].details,
+p-native-source-20261012/checks.json.gz,0,json,[71].check,standalone repeat changes no attributes or metadata
+p-native-source-20261012/checks.json.gz,0,json,[71].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[71].details,
+p-native-source-20261012/checks.json.gz,0,json,[72].check,linked local names change
+p-native-source-20261012/checks.json.gz,0,json,[72].pass_,true
+p-native-source-20261012/checks.json.gz,0,json,[72].details,
+p-native-source-20261012/spin-late-readback.log.gz,1301,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !11, globals: !32, splitDebugInlining: false, nameTableKind: None)"
+p-native-source-20261012/spin-late-readback.log.gz,1400,observation,text,"!101 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-source-20261012/extra-commands.json.gz,0,json,.length,13
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].label,committed-api-build
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv.length,18
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[0],clang++-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[1],-fPIC
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[2],-shared
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/p-native-source-20261012/committed-api/source_boundaries.cpp
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[4],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/p-native-source-20261012/committed-api/source-boundaries.so
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[6],-I/usr/lib/llvm-18/include
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[7],-std=c++17
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[8],-fno-exceptions
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[9],-funwind-tables
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[10],-D_GNU_SOURCE
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[11],-D__STDC_CONSTANT_MACROS
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[12],-D__STDC_FORMAT_MACROS
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[13],-D__STDC_LIMIT_MACROS
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[14],-L/usr/lib/llvm-18/lib
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[15],-lLLVM-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[16],-std=c++17
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].argv[17],-O2
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[0].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].label,committed-api-runtime
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv.length,6
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[0],opt-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-native-source-20261012/committed-api/source-boundaries.so
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[2],"-passes=ebpfos-native-source,verify"
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/p-native-source-20261012/spin-baseline.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[4],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/p-native-source-20261012/spin-late.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[1].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[2].label,configured-lto
+p-native-source-20261012/extra-commands.json.gz,0,json,[2].argv.length,120
+p-native-source-20261012/extra-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/sc-native-set/image
+p-native-source-20261012/extra-commands.json.gz,0,json,[2].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[3].label,precursor-source
+p-native-source-20261012/extra-commands.json.gz,0,json,[3].argv.length,121
+p-native-source-20261012/extra-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/sc-native-set/image
+p-native-source-20261012/extra-commands.json.gz,0,json,[3].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].label,precursor-preserve
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv.length,6
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[0],opt-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-native-source-20261012/source-boundaries.so
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[2],"-passes=ebpfos-native-source,verify"
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/p-native-source-20261012/spin-precursor.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[4],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-retained.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[4].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].label,precursor-instruction-diff
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].argv.length,3
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].argv[0],llvm-diff-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-precursor.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-retained.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[5].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].label,precursor-idempotence
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv.length,6
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[0],opt-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/p-native-source-20261012/source-boundaries.so
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[2],"-passes=ebpfos-native-source,verify"
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-retained.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[4],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-twice.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[6].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].label,precursor-repeat-diff
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].argv.length,3
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].argv[0],llvm-diff-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-retained.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-twice.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[7].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].label,spin-late-readback
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].argv.length,4
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].argv[0],llvm-dis-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-late.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].argv[2],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].argv[3],-
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[8].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].label,spin-lto-readback
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].argv.length,4
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].argv[0],llvm-dis-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-lto.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].argv[2],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].argv[3],-
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[9].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].label,spin-precursor-readback
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].argv.length,4
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].argv[0],llvm-dis-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-precursor.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].argv[2],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].argv[3],-
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[10].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].label,spin-precursor-retained-readback
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].argv.length,4
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].argv[0],llvm-dis-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-retained.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].argv[2],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].argv[3],-
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[11].exit,0
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].label,spin-precursor-twice-readback
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].argv.length,4
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].argv[0],llvm-dis-18
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].argv[1],/workspaces/repository/.build/p-native-source-20261012/spin-precursor-twice.bc
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].argv[2],-o
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].argv[3],-
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].cwd,/workspaces/repository
+p-native-source-20261012/extra-commands.json.gz,0,json,[12].exit,0
+p-native-source-20261012/spin-lto-readback.log.gz,1368,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !11, globals: !32, splitDebugInlining: false, nameTableKind: None)"
+p-native-source-20261012/spin-lto-readback.log.gz,1468,observation,text,"!102 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-source-20261012/spin-precursor-readback.log.gz,3076,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !11, globals: !32, splitDebugInlining: false, nameTableKind: None)"
+p-native-source-20261012/spin-precursor-readback.log.gz,3174,observation,text,"!100 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-source-20261012/spin-precursor-twice-readback.log.gz,3077,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !11, globals: !32, splitDebugInlining: false, nameTableKind: None)"
+p-native-source-20261012/spin-precursor-twice-readback.log.gz,3175,observation,text,"!100 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-source-20261012/spin-precursor-retained-readback.log.gz,3077,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !4, retainedTypes: !11, globals: !32, splitDebugInlining: false, nameTableKind: None)"
+p-native-source-20261012/spin-precursor-retained-readback.log.gz,3175,observation,text,"!100 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+p-native-source-20261012.tar.gz:artifact-counts,0,json,regular_files,56
+p-native-source-20261012.tar.gz:artifact-counts,0,json,member_bytes,2552353
+p-native-source-20261012.tar.gz:artifact-counts,0,json,extensions..gz,56
