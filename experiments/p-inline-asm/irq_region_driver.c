@@ -23,6 +23,15 @@ volatile unsigned long irq_region_word SEC(".bss.irq_word");
 #define DISABLE() asm volatile("cli" : : : "memory")
 #define ENABLE() asm volatile("sti" : : : "memory")
 #endif
+#ifdef IRQ_IDLE_CONTROL
+#ifndef IRQ_NATIVE_HEADERS
+#error "Idle control requires the original Linux declarations"
+#endif
+#include <asm/processor.h>
+#define IDLE() default_idle()
+#else
+#define IDLE() do { } while (0)
+#endif
 #ifdef IRQ_EXPORT_DRIVER
 #if defined(IRQ_EXPORT_MISSING_RESTORE) && defined(NATIVE_KERNEL_BUILTIN)
 #error "Missing-restore control is compile/load only; never execute it natively"
@@ -48,7 +57,7 @@ static __attribute__((__noinline__)) void restoreflags(unsigned long *flags)
 #endif
 #define REGION() do { \
  unsigned long saved; \
- READ_FLAGS(before);saveflags(&saved);READ_FLAGS(during); \
+ READ_FLAGS(before);saveflags(&saved);IDLE();READ_FLAGS(during); \
  irq_region_word=irq_region_word^delta; \
  RESTORE_EXPORT(&saved); \
  READ_FLAGS(after); \
@@ -56,7 +65,7 @@ static __attribute__((__noinline__)) void restoreflags(unsigned long *flags)
 #else
 #define REGION() do { \
  unsigned long saved; \
- READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); READ_FLAGS(during); \
+ READ_FLAGS(before); SAVE_FLAGS(saved); DISABLE(); IDLE(); READ_FLAGS(during); \
  irq_region_word=irq_region_word^delta; \
  if(saved&512UL) ENABLE(); \
  READ_FLAGS(after); \

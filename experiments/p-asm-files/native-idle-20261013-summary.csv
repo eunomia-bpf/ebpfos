@@ -1,0 +1,20 @@
+kind,check,key_data,verdict
+family,native region/seed cases,1024,pass
+family,candidate cases across four CPUs,4096,pass
+family,IF/data differences,0,pass
+family,entry/final IF guard failures,0,pass
+contract,direct original call,void(void),admitted
+contract,without CAP_SYS_BOOT,-13,rejected
+contract,ordinary import,-13,rejected
+original,default_idle body,VERW refusal -> native declaration,host; not an eBPF admission
+scope,WK source compiled ancestors,13165,overlapping source reach; gains pending
+scope,new original eBPF admissions,0,not claimed
+image,registered imports,27,pass
+correction,prior IRQ registration count,21 -> 26,ELF set8 header and 216-byte extent
+guest,oracle:elapsed_seconds,13.075951335020363,completed
+guest,oracle:host_reclaimed,True,pass
+guest,candidate:elapsed_seconds,29.08473730739206,completed
+guest,candidate:host_reclaimed,True,pass
+contract,no_boot:diagnostic,destructive kfunc calls require CAP_SYS_BOOT capability,observed
+contract,ordinary:diagnostic,calling kernel function default_idle is not allowed,observed
+image,registration set extent,224,bytes; header count 27

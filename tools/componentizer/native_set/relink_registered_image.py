@@ -19,6 +19,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "source", "native-set", "output", "raw", "pahole"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--extra-object", type=Path, action="append", default=[],
+                        help="Additional diagnostic objects, linked with Linux's initcall ordering")
     args = parser.parse_args()
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
@@ -102,6 +104,7 @@ def main():
     for name in ("native_set", "native_inline"):
         suffix = "/kernel/ebpfos/" + name + ".o"
         members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
+    members.extend(str(path.resolve()) for path in args.extra_object)
     run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
     initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", "vmlinux.a"],
                     env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})

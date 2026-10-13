@@ -19,10 +19,12 @@ retained; comparisons check IF, restored entry state and the data word.
 The candidate calls original header functions. Missing `CAP_SYS_BOOT` and
 ordinary imports reject with `-EACCES`; no new KOperation or verifier change.
 
-Frozen 21-import image `.build/p-native-irq-enable-20261013/image`
+Frozen 26-import image `.build/p-native-irq-enable-20261013/image`
 (`726b8225b451`, registration `0d1a9d8a0`) reuses original objects in place,
-including the three already-landed clocks; concurrent APIC additions are
-excluded. Seventeen prior registered prototypes/tags remain unchanged.
+including the three already-landed clocks and five APIC bindings. The ELF
+registration set contains 26 entries (216 bytes); the earlier report and CSV
+count of 21 are corrected by the [idle readback](native-idle-20261013.md).
+Seventeen selected prior registered prototypes/tags remain unchanged.
 Both 240-second owned guests complete and are reclaimed. Their power-off
 requests halt these configurations; host cleanup terminates QEMU.
 

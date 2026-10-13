@@ -10,7 +10,7 @@ source,native_irq_enable,void(void); 6 executable bytes,pass
 source,restored original frames,3,pass
 scope,BusyBox spin-unlock functions,2,compiled; WK admission pending
 scope,original functions compiled,3,compiled; WK admission pending
-image,registered imports,21,pass
+image,registered imports,26,pass
 host,external oracle module build,CONFIG_MODULES disabled,failed; builtin oracle used
 caller,_raw_spin_unlock_irq:before,assembly-requirements,host
 caller,_raw_spin_unlock_irq:after,compiled,host

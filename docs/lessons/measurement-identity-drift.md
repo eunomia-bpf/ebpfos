@@ -4,6 +4,15 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+P's [idle-family readback/CSVs](../../experiments/p-asm-files/native-idle-20261013.md)
+finds a reporting recurrence: the earlier IRQ report says 21 imports and
+excludes five APIC bindings, but its retained list and actual ELF registration
+header contain 26 (216 bytes). `results/p-native-idle-20261013/prior-irq-count-correction.json.gz`
+records the observed header and extent. The earlier report and summary CSV are
+corrected; its image hash, 4,096 paired observations and 17 selected prototype
+checks are unchanged. Derive registration counts from the retained image's
+actual set rather than a manually remembered build scope.
+
 SC's [IPI binding check/CSV](../../experiments/sc-static-calls/NATIVE-IPI-20261013.md)
 finds thirteen synthetic APIC bindings in saved WK callee edges and none in
 its body rows. Selecting candidates from body names alone omitted every APIC

@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Idle hardware boundary/CSVs](native-idle-20261013.md): original `default_idle`
+is registered, retaining buffer clearing and STI/HLT adjacency. One IRQ/idle
+family matches 4,096 compiled/1,024 native cases; three direct contract controls
+pass and both guests are reclaimed. WK gain pending; SC's smaller inline-frame
+recovery remains. Prior IRQ image's reported import count is corrected to 26.
+
 [Queued-image copy contracts/CSV](copy-contracts-20261013.md): 11 existing
 copy/REP controls pass. Nonzero NULL and wrong-space inputs reject; empty
 copies admit. Shared family preparation and internal-map loader setup avoid
