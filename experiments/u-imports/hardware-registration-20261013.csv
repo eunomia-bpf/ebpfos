@@ -1,0 +1,7 @@
+scope,item,result,raw
+baseline KVM initialization,rdmsr_register,-E2BIG (-7),results/u-hardware-registration-20261013/baseline-registration-initcalls-dmesg.gz
+baseline KVM initialization,wrmsr_register,-E2BIG (-7),results/u-hardware-registration-20261013/baseline-registration-initcalls-dmesg.gz
+baseline KVM initialization,window_register,-E2BIG (-7),results/u-hardware-registration-20261013/baseline-registration-initcalls-dmesg.gz
+host kernel compile,rdmsr.c,0,results/u-hardware-registration-20261013/common-object-commands.json.gz
+host kernel compile,wrmsr.c,0,results/u-hardware-registration-20261013/common-object-commands.json.gz
+host kernel compile,user_access_window.c,0,results/u-hardware-registration-20261013/common-object-commands.json.gz
