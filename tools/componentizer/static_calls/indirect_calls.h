@@ -2938,7 +2938,10 @@ struct IndirectAnalysis {
         }
         if(c->isInlineAsm() && !ebpfos::readOnlyKoperation(*c) && !loweredMemory(c) &&
            !loweredCpuMemory(c) && ebpfos::assemblyMemoryEffectsEligible(*c))
-          if(auto &summary=assemblyEffects.at(c);summary) {
+          // Source-effect contracts can answer callEffects without decoding
+          // assembly. Those calls have no MC cache entry to count here.
+          if(auto found=assemblyEffects.find(c);found!=assemblyEffects.end() && found->second) {
+            auto &summary=found->second;
             if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
             if(summary->writes && !memory.writes)++assemblyDataOwners[&f][1];
             if(summary->writes){++assemblyWrites;++assemblyEffectOwners[&f][2];}

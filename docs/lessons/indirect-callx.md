@@ -256,3 +256,16 @@ ordinary function cleanup before both compiler arms, so its retained source
 call is genuinely indirect. Source/native behavior and loops are unchanged.
 Raw frontend IR, both actual call forms and KVM logs remain under
 `results/sc-immutable-callbacks-20261013/`.
+
+## Source-effect paths can bypass the assembly cache, 2026-10-13
+
+The [cache regression/CSV](../../experiments/sc-static-calls/EFFECT-CACHE-20261013.md)
+reproduces `std::out_of_range` when a source effect answers a call without MC
+decoding and reporting uses `assemblyEffects.at`. Reporting now counts only
+entries actually decoded. Five boundaries retain body stores, missing-body
+uncertainty and ordinary decoded writes; all 96 callback controls pass.
+The first test incorrectly assumed a protected function operand had no cache:
+constructor code-value discovery already decodes it. That failed assertion
+and the corrected opaque-token control remain in
+`results/sc-effect-cache-20261013/`. WK's same-class abort remains unisolated
+until a containing full run; no admission or KVM execution is inferred.

@@ -605,6 +605,69 @@ static void checkKoperationLookupControls() {
       {"function",function},{"memory",memory},{"readonly",readonly},{"pass",true}})<<'\n';
   }
 }
+static void checkEffectCacheControls(const char *path,const char *btf) {
+  for(StringRef mode:{"protected-body","protected-store","protected-declaration",
+      "source-token","ordinary-write"}) {
+    LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
+    assert(module);module->setTargetTriple("x86_64-pc-linux-gnu");
+    // Module assembly keeps the private-storage pre-scan conservative. The
+    // instruction scan must work without that pre-scan filling the MC cache.
+    module->setModuleInlineAsm(".text\n");
+    IRBuilder<> builder(context);
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"effect_cache_control",*module);
+    builder.SetInsertPoint(BasicBlock::Create(context,"entry",owner));
+    CallBase *call=nullptr;
+    if(mode.starts_with("protected-")) {
+      auto *callee=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+        GlobalValue::InternalLinkage,"effect_cache_target",*module);
+      if(mode=="protected-declaration")callee->setLinkage(GlobalValue::ExternalLinkage);
+      else {
+        auto *entry=builder.GetInsertBlock();
+        builder.SetInsertPoint(BasicBlock::Create(context,"entry",callee));
+        if(mode=="protected-store")builder.CreateStore(module->getFunction("target_add"),
+          module->getNamedGlobal("mutable_operations"));
+        builder.CreateRetVoid();builder.SetInsertPoint(entry);
+      }
+      auto *normal=BasicBlock::Create(context,"normal",owner);
+      auto *fault=BasicBlock::Create(context,"fault",owner);
+      auto *type=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
+      auto *assembly=InlineAsm::get(type,"callq $0; jmp ${1:l}","i,!i,~{memory}",true);
+      call=builder.CreateCallBr(type,assembly,normal,{fault},{callee});
+      call->setMetadata("ebpfos.asm.protected-call",MDNode::get(context,{
+        ValueAsMetadata::get(callee),ConstantAsMetadata::get(builder.getInt32(1234))}));
+      builder.SetInsertPoint(normal);builder.CreateRetVoid();
+      builder.SetInsertPoint(fault);builder.CreateRetVoid();
+    } else if(mode=="source-token") {
+      auto *value=koperation_data::emitSourceMemoryFreeKoperation(builder,1234,0,
+        {ConstantPointerNull::get(builder.getPtrTy())},64);
+      call=cast<CallInst>(cast<ExtractValueInst>(value)->getAggregateOperand());
+      builder.CreateRetVoid();
+    } else {
+      auto *type=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
+      call=builder.CreateCall(type,InlineAsm::get(type,"movq $$0, ($0)","r,~{memory}",true),
+        {module->getNamedGlobal("mutable_operations")});
+      builder.CreateRetVoid();
+    }
+    assert(call && ebpfos::assemblyMemoryEffectsEligible(*call) && !verifyModule(*module,&errs()));
+    Analysis source(*module,btf,false);IndirectAnalysis effects(source);effects.discover();
+    bool bypassed=mode=="source-token";
+    assert(effects.assemblyEffects.count(call)==!bypassed);
+    auto memory=effects.callEffects(call);
+    if(bypassed || mode=="protected-body" || mode=="protected-store")assert(!memory.writes);
+    if(mode=="protected-store") {
+      bool retained=false;
+      for(auto &[field,row]:effects.fields)for(auto &producer:row.sources)
+        retained|=producer.instruction && producer.instruction->getFunction()->getName()=="effect_cache_target";
+      assert(retained);
+    }
+    if(mode=="protected-declaration")assert(memory.writes && effects.opaqueWrites);
+    if(mode=="ordinary-write")assert(effects.assemblyWrites==1);
+    assert(!verifyModule(*module,&errs()));
+    outs()<<json::Value(json::Object{{"kind","effect_cache_control"},{"mode",mode},
+      {"decoded_cache_present",!bypassed},{"source_writes",memory.writes},{"pass",true}})<<'\n';
+  }
+}
 static void checkCpuSelectionControls(const char *path,const char *btf) {
   {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
@@ -893,6 +956,7 @@ int main(int argc,char **argv) {
   checkImmutableLoadControls(argv[6],argv[7]);
   checkReadOnlyKoperationControls(argv[6],argv[7]);
   checkKoperationLookupControls();
+  checkEffectCacheControls(argv[6],argv[7]);
   checkCpuSelectionControls(argv[6],argv[7]);
   checkCpuInitializerControls(argv[6],argv[7]);
   checkCpuAssemblyDomainControls(argv[6],argv[7]);
