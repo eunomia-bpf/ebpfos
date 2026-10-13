@@ -1,0 +1,11 @@
+kind,function,stores,data_before,data_after,scoped_before,scoped_after,unresolved_before,unresolved_after,ir_identical,verdict
+source_effect,bpf_fixup_kfunc_call,130,48,72,11,23,71,35,True,host diagnostic; admission pending
+source_effect,percpu_array_map_gen_lookup,42,3,10,1,5,38,27,True,host diagnostic; admission pending
+source_effect,ebpfos_kop_bit64_instantiate,128,15,69,5,32,108,27,True,host diagnostic; admission pending
+total,,300,66,151,17,60,217,89,True,85 data gains; 43 scoped gains; no losses
+control,old_new_positive,,,,,,,,,reject
+control,candidate_missing_parent,,,,,,,,,reject
+control,isolated_final_cpp,,,,,,,,,pass
+control,final_indirect_suite,,,,,,,,,pass
+control,KVM,,,,,,,,,not run
+control,WK_admission,,,,,,,,,pending

@@ -1609,7 +1609,9 @@ struct IndirectAnalysis {
         if(enclosing && *enclosing!=span)return false;
         enclosing=span;
       }
-      return enclosing && visit(enclosing->first,enclosing->second,bytes);
+      if(enclosing)return visit(enclosing->first,enclosing->second,bytes);
+      if(auto instance=recordInstanceSpan(address,bytes,displacement,use,visit))return *instance;
+      return false;
     }
     if(!visit(root,offset,bytes))return false;
     for(auto &view:a.sourceViews[base]) {
@@ -1633,15 +1635,19 @@ struct IndirectAnalysis {
     auto leave=make_scope_exit([&]{spanInstances.erase(base);});
     SmallVector<int64_t,8> offsets;
     auto *first=dyn_cast<ConstantInt>(gep->idx_begin()->get());
-    if(!first) {
-      // A variable first index selects a record instance; all remaining
+    if(!first || !first->isZero()) {
+      // A variable or positive constant first index selects a record instance; all remaining
       // indices must name constant members. Byte walks retain interval proof.
       for(auto it=std::next(gep->idx_begin());it!=gep->idx_end();++it)
         if(!isa<ConstantInt>(it->get()))return {};
       MapVector<Value *,APInt> indices;APInt constant(64,0);
-      if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
-         indices.front().first!=gep->idx_begin()->get() ||
-         indices.front().second!=APInt(64,extent.getFixedValue()))return {};
+      if(!gep->collectOffset(layout,64,indices,constant))return {};
+      if(first) {
+        if(first->isNegative() || first->getValue().getActiveBits()>63 ||
+           first->getZExtValue()>uint64_t(INT64_MAX)/extent.getFixedValue() || !indices.empty())return {};
+        constant-=APInt(64,first->getZExtValue()*extent.getFixedValue());
+      } else if(indices.size()!=1 || indices.front().first!=gep->idx_begin()->get() ||
+                indices.front().second!=APInt(64,extent.getFixedValue()))return {};
       if(!a.recordAddressSafe(base,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
       offsets.push_back(constant.getSExtValue());
     } else {
@@ -1703,6 +1709,18 @@ struct IndirectAnalysis {
     // Prove the seed's entire native storage domain before projecting a
     // field. Keep every actual input and overlapping declaration. A larger
     // containing object, changed stride or unknown input supplies no schema.
+    // Every retained declaration also constrains the indexing schema. The
+    // seed's nominal type cannot hide an unrelated overlay or shorter view.
+    for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+      auto found=views->find(gep->getPointerOperand());if(found==views->end())continue;
+      for(auto &view:found->second)if(spanViewApplies(view,use)) {
+        if(view.offset || btf__resolve_size(a.btf.data,view.record)!=int64_t(extent.getFixedValue()) ||
+           !matchesStorage(*a.sourceTypes,gep->getSourceElementType(),view.record))return {};
+        std::set<Field> fields;
+        if(!codeSpanFields(view.record,0,extent.getFixedValue(),fields))return {};
+        records.insert(a.btf.strip(view.record));
+      }
+    }
     bool complete=visitSpanDomains(gep->getPointerOperand(),extent.getFixedValue(),0,use,
       [&](unsigned type,int64_t at,uint64_t width) {
         if(at || width!=extent.getFixedValue() ||
@@ -2076,7 +2094,10 @@ struct IndirectAnalysis {
         if(enclosing && *enclosing!=span)return false;
         enclosing=span;
       }
-      return enclosing && dataSpan(enclosing->first,enclosing->second,bytes);
+      if(enclosing)return dataSpan(enclosing->first,enclosing->second,bytes);
+      if(auto instance=recordInstanceSpan(address,bytes,displacement,use,
+          [&](unsigned type,int64_t at,uint64_t width){return at>=0 && dataSpan(type,at,width);}))return *instance;
+      return false;
     }
     // An actual definition, or its retained per-CPU source template, supplies
     // the complete native object even for scalar/array storage. Exposure is

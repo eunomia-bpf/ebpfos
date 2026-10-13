@@ -157,3 +157,11 @@ The typed parameter registry records producer functions and the receiving
 function/argument alongside its BTF prototype and target set. These source
 producer dependencies must participate in the same publication transaction
 as field writers and dispatch readers when a new target is stored.
+
+Positive constant record indices use the same complete native storage-domain
+proof as variable instances. The compiler subtracts the proved non-wrapping
+record stride only for effect coordinates; actual addresses and instructions
+stay unchanged. Every applicable source view must match that entire record,
+and every projected byte remains within it. Unknown callback writes retain
+their field obligations, including code transported in scalar fields. This
+proves neither allocation capacity nor a call target.

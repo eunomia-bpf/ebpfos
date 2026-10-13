@@ -3038,6 +3038,48 @@ int main(int argc,char **argv) {
      !identityEffects.scopeUnknownWrite(powerCode,8,identityWrite,powerRow)) {
     errs()<<"power-of-two record stride lost data/callback effect domains\n";return 1;
   }
+  // Constant record instances retain the exact native field effects, not
+  // allocation capacity, a nominal pointer type or a callback target.
+  auto *constantData=instanceBuilder.CreateGEP(powerLayout,powerObject,
+    {builder.getInt64(2),builder.getInt32(0)});
+  auto *constantCode=instanceBuilder.CreateGEP(powerLayout,powerObject,
+    {builder.getInt64(2),builder.getInt32(1),builder.getInt32(0),builder.getInt32(1)});
+  auto *negativeData=instanceBuilder.CreateGEP(powerLayout,powerObject,
+    {builder.getInt64(-1),builder.getInt32(0)});
+  auto *overflowData=instanceBuilder.CreateGEP(powerLayout,powerObject,
+    {builder.getInt64(uint64_t(INT64_MAX)/32+1),builder.getInt32(0)});
+  auto *changedData=instanceBuilder.CreateGEP(instanceLayout,powerObject,
+    {builder.getInt64(2),builder.getInt32(0)});
+  auto constantNative=recovered.objectType(constantData);
+  auto constantField=recovered.addressField(constantData,0,identityWrite);
+  json::Object constantRow;
+  if(!identityEffects.nonCodeSpan(constantData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(constantCode,8,0,identityWrite) ||
+     !identityEffects.scopeUnknownWrite(constantCode,8,identityWrite,constantRow) ||
+     identityEffects.nonCodeSpan(negativeData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(overflowData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(changedData,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(constantData,17,0,identityWrite) ||
+     recovered.objectType(constantData)!=constantNative ||
+     recovered.addressField(constantData,0,identityWrite)!=constantField) {
+    errs()<<"constant record instance lost effects or discarded a refusal\n";return 1;
+  }
+  recovered.sourceViews[powerObject].push_back({powerObject,0,unsigned(ordinaryParent),{identityPhi}});
+  if(identityEffects.nonCodeSpan(constantData,8,0,identityWrite) ||
+     identityEffects.scopeUnknownWrite(constantCode,8,identityWrite,constantRow)) {
+    errs()<<"constant record instance discarded an incompatible parent\n";return 1;
+  }
+  recovered.sourceViews[powerObject].pop_back();
+  auto *constantTransport=instanceBuilder.CreateStore(
+    instanceBuilder.CreatePtrToInt(module->getFunction("target_add"),builder.getInt64Ty()),constantData);
+  identityEffects.markErasedCode(constantData,constantTransport);
+  if(identityEffects.nonCodeSpan(constantData,8,0,identityWrite) ||
+     !identityEffects.erasedCodeFields.count({unsigned(powerRecord),0})) {
+    errs()<<"constant record instance discarded transported code\n";return 1;
+  }
+  identityEffects.erasedCodeFields.erase({unsigned(powerRecord),0});
+  identityEffects.erasedCodeObjects.erase(powerObject);constantTransport->eraseFromParent();
+  outs()<<"Constant record instances retain native fields, code transport and all input domains; negative, wrapping, changed-stride and crossing accesses refuse: pass\n";
   auto *strideLayout=StructType::get(builder.getInt64Ty(),add->getType(),add->getType());
   auto *strideObject=new GlobalVariable(*module,strideLayout,false,GlobalValue::InternalLinkage,
     ConstantAggregateZero::get(strideLayout),"strided_callback_member_object");

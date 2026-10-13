@@ -555,3 +555,8 @@ The corrected emission returns 0. Exact failed/corrected arguments and stderr:
 `results/p-native-busybox-ipi-20261013/initial-source-emission-command.json.gz`
 and adjacent compressed logs. This is a diagnostic replay repair, not a new
 compiler or admission gate.
+
+
+## Separate generated BTF outputs for paired controls, 2026-10-13
+
+The [constant-record check/CSV](../../experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) initially omits `binding.h` from its selected-file snapshot and returns 1 at compilation. Two later control executables share one fixture path and its generated BTF files; one reports `cannot parse source BTF: -5`, so that paired launch supplies no control verdict. A complete committed include tree and separate output directories repair the setup; the isolated old control fails the intended positive and the final compiler suite passes. Raw attempts remain in `results/sc-constant-record-effects-20261013/`.
