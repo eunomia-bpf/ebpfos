@@ -92,7 +92,8 @@ static int execute(struct engine *engine, struct user_window_ioctl *data)
 int main(int argc, char **argv)
 {
 	int reads = argc == 4 && !strcmp(argv[3], "reads");
-	if ((!reads && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
+	int blocks = argc == 4 && !strcmp(argv[3], "blocks");
+	if ((!reads && !blocks && argc != 3) || (strcmp(argv[1], "native") && strcmp(argv[1], "compiled"))) return 2;
 	struct engine engine = { .native = !strcmp(argv[1], "native"), .fd = -1, .map = -1 };
 	int error = initialize(&engine, argv[2]);
 	if (error) { fprintf(stderr, "setup failed: %d\n", error); return 3; }
@@ -100,14 +101,16 @@ int main(int argc, char **argv)
 	unsigned char *memory = mmap(NULL, 8192, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	if (memory == MAP_FAILED) return 5;
 	if (reads) printf("seed,");
-	printf("case,operation,count,offset,returned,guard_before,guard_after,destination\n");
+	printf("case,operation,count,offset,returned,guard_before,guard_after,destination");
+	printf(blocks ? ",user_destination\n" : "\n");
 	unsigned calls = 0;
 	for (unsigned seed = 0; seed < (reads ? 16u : 1u); seed++)
 	for (unsigned test = 0; test < sizeof(cases) / sizeof(cases[0]); test++) {
 		const struct test_case *c = &cases[test];
-		if (!reads && c->address) continue;
-		for (unsigned operation = reads ? USER_WINDOW_READ_1 : USER_WINDOW_COPY;
-		     operation <= (reads ? USER_WINDOW_READ_8 : USER_WINDOW_ZERO); operation++) {
+		if (!reads && !blocks && c->address) continue;
+		if (blocks && c->count < 0) continue;
+		for (unsigned operation = blocks ? USER_WINDOW_BLOCK_TO : reads ? USER_WINDOW_READ_1 : USER_WINDOW_COPY;
+		     operation <= (blocks ? USER_WINDOW_BLOCK_FROM : reads ? USER_WINDOW_READ_8 : USER_WINDOW_ZERO); operation++) {
 			if (!reads && c->count < 0 && operation != USER_WINDOW_LENGTH) continue;
 			if (mprotect(memory + 4096, 4096, PROT_READ | PROT_WRITE)) return 6;
 			memset(memory, c->nonzero == -2 ? 0 : 'q', 8192);
@@ -120,14 +123,19 @@ int main(int argc, char **argv)
 			}
 			if (c->fault && mprotect(memory + 4096, 4096, PROT_NONE)) return 7;
 			struct user_window_ioctl data = {
-				.request = { operation, c->address ? c->address : c->null ? 0 : (unsigned long)(memory + c->offset), c->count },
+				.request = { operation, c->address ? c->address : c->null ? 0 : (unsigned long)(memory + c->offset), blocks && c->address ? 16 : c->count },
 			};
 			error = execute(&engine, &data);
 			if (error) { fprintf(stderr, "case=%s operation=%u execution_rc=%d\n", c->name, operation, error); return 8; }
 			if (reads) printf("%u,", seed);
-			printf("%s,%u,%ld,%u,%ld,%016lx,%016lx,", c->name, operation, c->count, c->offset,
+			printf("%s,%u,%ld,%u,%ld,%016lx,%016lx,", c->name, operation, data.request.count, c->offset,
 			       data.observation.returned, data.observation.guard_before, data.observation.guard_after);
 			for (unsigned i = 0; i < USER_WINDOW_BYTES; i++) printf("%02x", data.observation.destination[i]);
+			if (blocks) {
+				putchar(',');
+				for (unsigned i = 0; i < USER_WINDOW_BYTES; i++)
+					printf("%02x", c->address || c->null || (c->fault && c->offset + i >= 4096) ? 0xdd : memory[c->offset + i]);
+			}
 			putchar('\n');
 			if (data.observation.guard_before != USER_WINDOW_GUARD || data.observation.guard_after != USER_WINDOW_GUARD) return 9;
 			calls++;

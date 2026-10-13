@@ -133,3 +133,18 @@ now refuses assembly pointers without source extent contracts. Retaining an
 actual C declaration supplies the ABI, not its array access span. Raw
 `results/p-native-source-prototypes-20261013/` keeps that proposal and the
 corrected controls. No source function or verifier rule is changed.
+
+## Opaque user addresses require the original range check, 2026-10-13
+
+The [checked block-copy boundary/CSVs](../../experiments/p-asm-files/native-user-copy-20261013.md)
+correct the earlier proposed `raw_copy_to_user` selection. The configured
+`asm/uaccess_64.h` explicitly says the raw routine omits `access_ok`; a checked
+kernel source span does not validate an opaque user destination. Retain the
+existing `_copy_to_user` body, including its range check, rather than alias the
+unchecked raw call to a different interface. All 42 separate-native cases match,
+including invalid addresses returning the remaining count; three load controls
+refuse short/NULL sources and a kernel-pointer destination. The source caller
+imports before LTO, while its saved canonical inline frame remains unchanged.
+Registration is no retrospective repair of already-inlined source logic. Raw:
+`results/p-native-user-copy-20261013/`; the initial kernel-pointer diagnostic-label
+failure remains alongside its correct verifier refusal.

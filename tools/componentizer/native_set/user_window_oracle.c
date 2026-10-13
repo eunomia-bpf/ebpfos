@@ -47,6 +47,16 @@ static long user_window_ioctl(struct file *file, unsigned int cmd, unsigned long
 	case USER_WINDOW_READ_8:
 		data.observation.returned = get_user(*((u64 *)data.observation.destination), (const u64 __user *)source);
 		break;
+	case USER_WINDOW_BLOCK_TO:
+		if (count < 0) return -EINVAL;
+		for (unsigned byte = 0; byte < USER_WINDOW_BYTES; byte++)
+			data.observation.destination[byte] = (u8)(count + byte * 17);
+		data.observation.returned = copy_to_user((void __user *)source, data.observation.destination, count);
+		break;
+	case USER_WINDOW_BLOCK_FROM:
+		if (count < 0) return -EINVAL;
+		data.observation.returned = copy_from_user(data.observation.destination, source, count);
+		break;
 	default:
 		return -EINVAL;
 	}

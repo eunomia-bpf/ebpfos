@@ -4,6 +4,12 @@ Current stage: [declared native set](../../docs/native-set.md). No new lifting
 or KOperations; landed KOperations remain. P identifies the smallest original
 native boundary; SC resolves its prototype/dispatch; WK registers and measures.
 
+[Checked user-copy boundary/CSVs](native-user-copy-20261013.md): original
+`_copy_to_user` registered, 125 total / 187 declared, 62 preparation failures.
+42 separate-native block-copy observations match; three valid/three refused
+load contracts. Checked source import precedes LTO; saved canonical sysinfo
+still needs the early boundary. WK image `1cebc9028178`; original admission pending.
+
 [Checked user-read ABI/CSVs](native-user-read-20261013.md): four original
 Linux macro boundaries registered, 124 total / 187 declared; all nine saved
 syscall/exec callers now compile. Three valid/nine total ABI controls and

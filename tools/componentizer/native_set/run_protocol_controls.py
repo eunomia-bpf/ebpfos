@@ -138,6 +138,12 @@ CASES = [
     (99, "apic_ipi_cpu_guarded", "accept", ""),
     (100, "apic_ipi_cpu_unknown_vector", "reject", "scalar exceeds declared maximum"),
     (101, "apic_ipi_cpu_guarded_vector", "accept", ""),
+    (102, "user_copy_to_sized_source", "accept", ""),
+    (103, "user_copy_to_empty_null", "accept", ""),
+    (104, "user_copy_to_short_source", "reject", "invalid"),
+    (105, "user_copy_to_null_source", "reject", "NULL"),
+    (106, "user_copy_to_kernel_destination", "reject", "incompatible address space"),
+    (107, "user_copy_to_readonly_source", "accept", ""),
     (93, "apic_ipi_cpu_no_boot", "reject", "destructive kfunc calls require CAP_SYS_BOOT"),
     (93, "apic_ipi_cpu_ordinary_import_filtered", "reject", "calling kernel function"),
 ]

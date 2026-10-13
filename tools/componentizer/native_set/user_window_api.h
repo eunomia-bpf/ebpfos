@@ -9,6 +9,8 @@
 #define USER_WINDOW_READ_2 5
 #define USER_WINDOW_READ_4 6
 #define USER_WINDOW_READ_8 7
+#define USER_WINDOW_BLOCK_TO 8
+#define USER_WINDOW_BLOCK_FROM 9
 #define USER_WINDOW_BYTES 64
 #define USER_WINDOW_GUARD 0x0123456789abcdefULL
 struct user_window_request {

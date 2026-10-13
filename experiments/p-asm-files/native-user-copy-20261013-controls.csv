@@ -1,0 +1,7 @@
+case,control,expected,rc,stage,initial_harness_pass,final_diagnostic_match,executed
+sized_source,102,accept,0,load,True,True,False
+empty_null,103,accept,0,load,True,True,False
+short_source,104,reject,-22,load,True,True,False
+null_source,105,reject,-13,load,True,True,False
+kernel_destination,106,reject,-13,load,False,True,False
+readonly_source,107,accept,0,load,True,True,False

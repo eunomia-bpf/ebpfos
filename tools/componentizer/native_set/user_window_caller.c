@@ -8,6 +8,8 @@ extern int ebpfos_native_get_user_1(const unsigned char *, unsigned char *);
 extern int ebpfos_native_get_user_2(const unsigned short *, unsigned short *);
 extern int ebpfos_native_get_user_4(const unsigned int *, unsigned int *);
 extern int ebpfos_native_get_user_8(const unsigned long long *, unsigned long long *);
+extern unsigned long _copy_to_user(void *, const void *, unsigned long);
+extern unsigned long _copy_from_user(void *, const void *, unsigned long);
 struct user_window_observation user_window_observation;
 
 __attribute__((section("syscall"))) int user_window_entry(struct user_window_request *request)
@@ -37,6 +39,16 @@ __attribute__((section("syscall"))) int user_window_entry(struct user_window_req
 		user_window_observation.returned = ebpfos_native_get_user_4((const unsigned int *)source, (unsigned int *)user_window_observation.destination);
 	else if (operation == USER_WINDOW_READ_8)
 		user_window_observation.returned = ebpfos_native_get_user_8((const unsigned long long *)source, (unsigned long long *)user_window_observation.destination);
+	else if (operation == USER_WINDOW_BLOCK_TO) {
+		if (count < 0) { user_window_observation.returned = -22; return 0; }
+#pragma clang loop unroll(full)
+		for (unsigned byte = 0; byte < USER_WINDOW_BYTES; byte++)
+			user_window_observation.destination[byte] = (unsigned char)(count + byte * 17);
+		user_window_observation.returned = _copy_to_user((void *)source, user_window_observation.destination, count);
+	} else if (operation == USER_WINDOW_BLOCK_FROM) {
+		if (count < 0) { user_window_observation.returned = -22; return 0; }
+		user_window_observation.returned = _copy_from_user(user_window_observation.destination, source, count);
+	}
 	else
 		user_window_observation.returned = -22;
 	return 0;

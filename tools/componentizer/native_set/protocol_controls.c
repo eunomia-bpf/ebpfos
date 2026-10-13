@@ -27,6 +27,8 @@ extern unsigned long native_read_cr4(void);
 extern void native_write_cr4(unsigned long);
 extern void native_irq_disable(void);
 extern unsigned long _copy_from_user(void *, const void *, unsigned long);
+extern unsigned long _copy_to_user(void *, const void *, unsigned long);
+static const unsigned char readonly_copy_source[16] = {1, 2, 3};
 extern long copy_from_kernel_nofault(void *, const void *, unsigned long);
 extern long strncpy_from_user(char *, const char *, long);
 extern long strnlen_user(const char *, long);
@@ -340,6 +342,18 @@ __attribute__((section("syscall"))) int native_control(void *ctx)
 	__ebpfos_bound_apic_call_send_IPI(0, *(u32 *)ctx);
 #elif CONTROL_CASE == 101
 	__ebpfos_bound_apic_call_send_IPI(0, *(u32 *)ctx & 255);
+#elif CONTROL_CASE == 102
+	_copy_to_user((void *)0x1234UL, source, sizeof(source));
+#elif CONTROL_CASE == 103
+	_copy_to_user((void *)0, (const void *)0, 0);
+#elif CONTROL_CASE == 104
+	_copy_to_user((void *)0x1234UL, source, sizeof(source) + 1);
+#elif CONTROL_CASE == 105
+	_copy_to_user((void *)0x1234UL, (const void *)0, 1);
+#elif CONTROL_CASE == 106
+	_copy_to_user(destination, source, sizeof(source));
+#elif CONTROL_CASE == 107
+	_copy_to_user((void *)0x1234UL, readonly_copy_source, sizeof(readonly_copy_source));
 #else
 #error unknown CONTROL_CASE
 #endif

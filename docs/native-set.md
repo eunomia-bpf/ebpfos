@@ -87,6 +87,11 @@ missing FUNC prototypes; array-decayed pointers remain refused. WK next boundary
 four checked Linux macro boundaries preserve status and value. Nine saved
 callers compile and 1,408 separate-native observations match; WK admission pending.
 
+[Checked user-copy boundary/CSVs](../experiments/p-asm-files/native-user-copy-20261013.md):
+187 declared / 125 registered, 62 preparation failures. Original `_copy_to_user`
+replaces the unchecked raw-copy candidate; 42 block-copy observations match.
+Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9028178`.
+
 | Function | Blocking cause when added | Owner of the eBPF form |
 |---|---|---|
 | `_copy_from_user` | nullable pointer arithmetic after the access window | V / P |
@@ -147,7 +152,7 @@ callers compile and 1,408 separate-native observations match; WK admission pendi
 | `insl` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
 | `outsl` | String port I/O: original BUILDIO expansion; source boundary/registration pending | P (SC prototype/dispatch) |
 | `raw_copy_from_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
-| `raw_copy_to_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
+| `_copy_to_user` | Checked original user-copy boundary retains access_ok, alternatives and REP recovery; replaces the unchecked raw-copy candidate | P (SC prototype/dispatch) |
 | `__clear_user` | User access window and REP recovery: original complete inline function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `native_flush_tlb_global` | TLB maintenance: existing out-of-line Linux function; source boundary/registration pending | P (SC prototype/dispatch) |
 | `clflush` | Cache maintenance and serialization: original inline function; source boundary/registration pending | P (SC prototype/dispatch) |
