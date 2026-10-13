@@ -373,3 +373,16 @@ Fresh native/eBPF histories are compared completely. All actual accepted scalar
 arguments, operation identity, errors, states, targets and source multiplicity
 remain measured. A schedule must follow the actual lifetime transitions, not
 assume a close is idempotent or replay work after relinquishing its reservation.
+
+The [bitmap entry-layout repair/CSV](../../experiments/v-verifier/BITMAP-ENTRY-LAYOUT-20261013.md)
+finds seven original bodies hidden by the measurement caller: its scalar inputs
+share a data map with a536MB required output and exceed the verifier's unchanged
+constant-offset range. Keep the full existing output contract and place private
+scalar/address inputs in a separate data section. Do not clamp Linux counts,
+shrink required buffers or raise limits. One repeated baseline stops at2;
+all seven actual WK bodies then independently admit, while four complete loads
+still reject callback signed offsets. Three complete loads pass. The originals'
+instructions remain identical and none executes; no additional differential is
+needed for this measurement-only layout change. Raw:
+`results/v-bitmap-entry-layout-20261013/`. Separate caller construction failures,
+independent original success and later helper/closure failures in the counts.

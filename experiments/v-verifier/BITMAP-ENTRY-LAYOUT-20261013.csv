@@ -1,0 +1,73 @@
+kind,function,metric,value,raw_member
+baseline,__bitmap_and,rc,-13,records.json.gz;objects.json.gz
+baseline,__bitmap_and,own_body_admitted,False,records.json.gz;objects.json.gz
+baseline,__bitmap_and,processed,2,records.json.gz;objects.json.gz
+baseline,__bitmap_and,object_sha256,11fcfb3235c847a06c42df6898fc3af69533126705585e9a39881fc3a7e49e03,records.json.gz;objects.json.gz
+candidate,__bitmap_andnot,rc,-22,records.json.gz;objects.json.gz
+candidate,__bitmap_andnot,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_andnot,processed,167,records.json.gz;objects.json.gz
+candidate,__bitmap_andnot,object_sha256,17a20a1e932df40989a36010f62f5783e1ea18903d59d8056344f0e1a9f19906,records.json.gz;objects.json.gz
+remaining,__bitmap_andnot,stop,loop callback signed offset has unbounded minimum,records.json.gz
+candidate,__bitmap_xor,rc,0,records.json.gz;objects.json.gz
+candidate,__bitmap_xor,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_xor,processed,191,records.json.gz;objects.json.gz
+candidate,__bitmap_xor,object_sha256,1c7bac6c03d611dc5c8909fb9808c1b8552d7c5ccf27ec20b9a34bc2c9fd9346,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_xor,rc,-22,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_xor,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_xor,processed,169,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_xor,object_sha256,a8611736898ed766663decf1bb0a610ee866ce9845dfbc1782f2da636dbcce19,records.json.gz;objects.json.gz
+remaining,__bitmap_weighted_xor,stop,loop callback signed offset has unbounded minimum,records.json.gz
+candidate,__bitmap_weighted_or,rc,-22,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_or,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_or,processed,169,records.json.gz;objects.json.gz
+candidate,__bitmap_weighted_or,object_sha256,3ea05247c754844b25c9db4c94f496ae176814c9571da4116cd1acf16bd13f5c,records.json.gz;objects.json.gz
+remaining,__bitmap_weighted_or,stop,loop callback signed offset has unbounded minimum,records.json.gz
+candidate,__bitmap_or,rc,0,records.json.gz;objects.json.gz
+candidate,__bitmap_or,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_or,processed,191,records.json.gz;objects.json.gz
+candidate,__bitmap_or,object_sha256,90154dd3a6f04b2c0110e644f60c053bb0879b70f8d59294368b9a1c378b61ae,records.json.gz;objects.json.gz
+candidate,__bitmap_complement,rc,0,records.json.gz;objects.json.gz
+candidate,__bitmap_complement,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_complement,processed,181,records.json.gz;objects.json.gz
+candidate,__bitmap_complement,object_sha256,2e5ff07f4a738c221ef112cb0f9cbd2c706c38fd62c66a51fca8bcdbccb4765b,records.json.gz;objects.json.gz
+candidate,__bitmap_and,rc,-22,records.json.gz;objects.json.gz
+candidate,__bitmap_and,own_body_admitted,True,records.json.gz;objects.json.gz
+candidate,__bitmap_and,processed,168,records.json.gz;objects.json.gz
+candidate,__bitmap_and,object_sha256,ab1e3312fbe4ad5d7da8e924f47f869cdf26ce9a053b7056690d510d79357880,records.json.gz;objects.json.gz
+remaining,__bitmap_and,stop,loop callback signed offset has unbounded minimum,records.json.gz
+source,__bitmap_andnot,compiled_unit_sha256,6f29135e32f85892eee4efeb9e159b265f9685b93b11fa52c880b2530acd23e2,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_andnot,receipt_key,72a210bd22e35a59b64bd8e18a273a05ceb57d9bc4b35927c1d0586bac311c94,diagnostics.tar.gz/receipts.json
+body,__bitmap_andnot,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_xor,compiled_unit_sha256,6ec070fb5631a3f791202747f46a3c71d4f3e89d201e24e0eef6d8f8b6ef269f,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_xor,receipt_key,86f4b0cb581bb0896bb33fd92b20d09b13a1a39b0404a47cb8152e7900b5646b,diagnostics.tar.gz/receipts.json
+body,__bitmap_xor,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_weighted_xor,compiled_unit_sha256,5d6ce3e9b28f860b7c0f2ee54ec6846fd46d18a88317c0956ea1831c4caf8d8f,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_weighted_xor,receipt_key,e9701027986476c86c7715fbd1ab8aeda564668be90a83a53c2e01e0ac3484b3,diagnostics.tar.gz/receipts.json
+body,__bitmap_weighted_xor,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_weighted_or,compiled_unit_sha256,1d0befa323e2330475f8763842fc5bd0366d5665dc70820fe560da7aa11c7da7,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_weighted_or,receipt_key,d1913d2d597af19098bf737f0b5caab1b99d62f672d778eb81fe63c36334abb7,diagnostics.tar.gz/receipts.json
+body,__bitmap_weighted_or,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_or,compiled_unit_sha256,9f7be906aebd71a781af33ef50258085566054cf62f035664cf5411faa0736ed,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_or,receipt_key,4f06525de9681acc282a571609a7be18033a8e10d71662769c99a89d59f8176e,diagnostics.tar.gz/receipts.json
+body,__bitmap_or,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_complement,compiled_unit_sha256,5df3957452806cb0a5702d2c4b72723597db4490d911d59682f726bfeef753c2,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_complement,receipt_key,2e46ec4745de7c5535730c68286db172f44a3e568be269b0eba0cbd1ebae3849,diagnostics.tar.gz/receipts.json
+body,__bitmap_complement,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+source,__bitmap_and,compiled_unit_sha256,781f7fdf43fe56cdbb0f4728e5406c9ab0d24a885816d003edfb7462e5ea3225,diagnostics.tar.gz/compiled-receipts.json
+WK184705,__bitmap_and,receipt_key,898d7b2a223e2a88dda602d4b0887700ae197316fd8599e42ccc0acf5d2353c5,diagnostics.tar.gz/receipts.json
+body,__bitmap_and,instructions_unchanged,True,diagnostics.tar.gz/body-diffs.json
+identity,driver,sha256,2c5d7df81ef48596e41f05f8f3c8e011f218baa9a94561f1b5dcb78bb3825efa,compiler-artifacts.tar.gz/driver
+identity,loader,sha256,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,compiler-artifacts.tar.gz/loader
+identity,result-codec,sha256,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,compiler-artifacts.tar.gz/result-codec
+identity,image,sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784,kvm/0.serial.gz
+scope,original Linux bodies,executed,0,kvm/0.tar.gz
+scope,containing WK gain,status,pending,experiments/wk-whole-kernel/STATUS.md
+scope,semantic compiler rule,changed,False,diagnostics.tar.gz/batch_driver.cpp
+scope,additional differential,status,not run; only private measurement entry layout changes,diagnostics.tar.gz/body-diffs.json
+final artifact,__bitmap_andnot,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_xor,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_weighted_xor,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_weighted_or,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_or,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_complement,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json
+final artifact,__bitmap_and,original_text_and_BTF_contracts_equal,True,contract-inspection.tar.gz/executable-contract-match.json

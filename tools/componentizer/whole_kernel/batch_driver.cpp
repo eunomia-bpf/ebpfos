@@ -255,6 +255,10 @@ int main(int argc, char **argv) {
       auto *slot=new GlobalVariable(*m,word,false,GlobalValue::InternalLinkage,
           builder.getInt64(0),"__wk_address_"+std::to_string(arg.getArgNo()));
       slot->setAlignment(Align(8));
+      // Keep small measurement inputs addressable even when a required output
+      // buffer occupies most of the verifier's constant-offset range. This
+      // changes only private entry storage, never a source body or contract.
+      slot->setSection(".data.wkinputs");
       auto *value=builder.CreateLoad(word,slot);value->setVolatile(true);
       args.push_back(builder.CreateIntToPtr(value,type));
     } else if (type->isPointerTy()) {
@@ -318,6 +322,7 @@ int main(int argc, char **argv) {
       auto *slot = new GlobalVariable(*m, type, false, GlobalValue::InternalLinkage,
           ConstantInt::get(type, 0), "__wk_scalar_" + std::to_string(arg.getArgNo()));
       slot->setAlignment(Align(8));
+      slot->setSection(".data.wkinputs");
       auto *value = builder.CreateLoad(type, slot);
       value->setVolatile(true);
       // All diagnostic buffers above own at least one initialized byte.
